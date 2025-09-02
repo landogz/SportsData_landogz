@@ -196,13 +196,32 @@
             <tr>
                 <td class="first-column">NOTRE DAME</td>
                 <td class="categories-border-right">08/31</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
-                <td class="categories-border-right"></td>
-                <td>&nbsp;50</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-24</td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right">HDW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td>50' OVR</td>
             </tr>
        
+     <tr>
+                <td class="first-column">BETH-COOKMAN</td>
+                <td class="categories-border-right">09/06</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -213,14 +232,6 @@
             </tr>
 
            
-
-            
-            <tr>
-                <td class="first-column">NOTRE DAME</td>
-                <td class="categories-border-right">08/31</td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">BETH-COOKMAN</td>
                 <td class="categories-border-right">09/06</td>
@@ -310,7 +321,7 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>7-11</h6>
+                <h6>8-11</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
@@ -318,7 +329,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
-                <h6>2-2</h6>
+                <h6>3-2</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
@@ -370,7 +381,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">HURRICANES Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 1-1 • FAVS: 4-1 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 1-1 • FAVS: 4-1 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -383,44 +394,71 @@
                     <h6>HURRICANES Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>5-0 L5 Games</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>6-0 L6 Games</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>4-0 1st BB Home</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>5-0 1st BB Home</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>9-1 Btwn -3 to +3 pts</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>10-1 Btwn -3 to +3 pts</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6></h6>
                 </div>
             </div>
             
+            @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                    <h6>&nbsp;</h6>
                 </div>
             </div>
+            @else
+            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                </div>
+            </div>
+            @endauth
         </div>
     </div>
 
@@ -497,15 +535,15 @@
             <div class="border-orange-violet-solid-header-between-white">
             <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>2-6</h6>
+                    <h6>2-5</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>1-3</h6>
+                    <h6>1-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>A Dogs</h6>
-                    <h6>1-3</h6>
+                    <h6>H Dogs</h6>
+                    <h6>1-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
@@ -516,38 +554,38 @@
             <div class="border-orange-violet-solid-header-between-white">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>4-6</h6>
+                    <h6>3-7</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-1</h6>
+                    <h6>1-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>DD RF</h6>
-                    <h6>3-5</h6>
+                    <h6>A Dog</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>3-2</h6>
+                    <h6>2-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>Vs Top 16</h6>
-                    <h6>3-10</h6>
+                    <h6>Off Win</h6>
+                    <h6>6-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>Home</h6>
+                    <h6>Off Loss</h6>
                     <h6>3-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>Away</h6>
-                    <h6>6-9</h6>
+                    <h6>vs Conf</h6>
+                    <h6>8-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>N Conf</h6>
-                    <h6>0-3</h6>
+                    <h6>Vs N Conf</h6>
+                    <h6>3-1</h6>
                 </div>
             </div>
         </div>

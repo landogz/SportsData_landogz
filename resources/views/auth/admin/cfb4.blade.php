@@ -168,8 +168,8 @@
                                                                         <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
                                                                             <select class="form-select foe-select" data-id="{{ $team->cfb4s_id }}" data-column="foe" style="flex: 1;">
                                                                                 <option value="">Select Opponent</option>
-                                                                                @foreach ($teamsWithCfb4 as $opponent)
-                                                                                    @if($opponent->cfb4s_id != $team->cfb4s_id)
+                                                                                @foreach ($allCfbTeams as $opponent)
+                                                                                    @if($opponent->team_id != $team->team_id)
                                                                                         @php
                                                                                             // Get the team nickname from teams_name table
                                                                                             $opponentNickname = DB::table('teams_name')
