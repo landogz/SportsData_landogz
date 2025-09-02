@@ -542,7 +542,7 @@
                     <h6>1-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>A Dogs</h6>
+                    <h6>H Dogs</h6>
                     <h6>1-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
@@ -561,7 +561,7 @@
                     <h6>1-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>DD RF</h6>
+                    <h6>A Dog</h6>
                     <h6>2-3</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
