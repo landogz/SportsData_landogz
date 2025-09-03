@@ -971,7 +971,7 @@
 					<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 25px;    ">
 						<div class="row_score performance_height" style="height: 50px;">
 							<div class="col col-heading">
-								<h2 id="" style="text-align: center;font-weight: bold;" class="core_date">4 Square FB {{ $fourcorerecordDate }}</h2>
+								<h2 id="" style="text-align: center;font-weight: bold;" class="core_date">4 Square FB 2025</h2>
 							</div>
 						</div>
 						<div class="row_score performance_height" style="height: 50px;">
@@ -1613,12 +1613,12 @@ else{
                 $('.core_win').text(response.data.win);
                 $('.core_loss').text(response.data.loss);
                 $('.core_profit').html("Y'Day Profit<br>" + response.data.profit);
-                $('.core_date').html("4 Square FB " + response.data.date);
+                $('.core_date').html("4 Square FB 2025");
 
                 $('.core_win_mobile').text(response.data.win);
                 $('.core_loss_mobile').text(response.data.loss);
                 $('.core_profit_mobile').html("Y'Day Profit<br>" + response.data.profit);
-                $('.core_date_mobile').html("4 Square FB " + response.data.date);
+                $('.core_date_mobile').html("4 Square FB 2025");
 			}
 			else{
                 // Assuming response contains the necessary data
