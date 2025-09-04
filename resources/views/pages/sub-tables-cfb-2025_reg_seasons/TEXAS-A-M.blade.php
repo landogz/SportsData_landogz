@@ -409,6 +409,7 @@
                     <h6>AGGIES Q1 TENDENCIES</h6>
                 </div>
 
+                <!-- OLD DATA COMMENTED OUT
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>4-1 w Revenge</h6>
                 </div>
@@ -419,6 +420,20 @@
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>3-8 Away 2nd BB Nconf</h6>
+                </div>
+                -->
+                
+                <!-- NEW Q1T 2021 DATA -->
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>7-1 Hm vs Foe off Su Hm Win</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>5-1 DD Favs off $ATS Loss</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>17-9 both off Non Conf Games</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">

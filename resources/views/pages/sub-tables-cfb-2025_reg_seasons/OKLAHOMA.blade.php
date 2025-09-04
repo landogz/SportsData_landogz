@@ -199,7 +199,7 @@
                 <td class="categories-border-right">08/30</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>35-0</td>
+                <td>35-3</td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 @else

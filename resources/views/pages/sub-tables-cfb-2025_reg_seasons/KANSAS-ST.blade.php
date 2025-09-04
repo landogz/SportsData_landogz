@@ -445,6 +445,7 @@
                     <h6>WILDCATS Q1 TENDENCIES</h6>
                 </div>
 
+                <!-- OLD DATA COMMENTED OUT
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
                     <h6>9-3 vs Foe off Home Game</h6>
                 </div>
@@ -455,6 +456,20 @@
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
                     <h6>6-1 vs Foe off Dog Role</h6>
+                </div>
+                -->
+                
+                <!-- NEW Q1T 2021 DATA -->
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>7-1 Home vs Foe off Hm Game</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>16-4 off Non Lined Game</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>16-5 vs Foe off Su Loss</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">

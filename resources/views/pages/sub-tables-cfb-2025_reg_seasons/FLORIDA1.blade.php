@@ -418,12 +418,27 @@
                     <h6>GATORS Q1 TENDENCIES</h6>
                 </div>
 
+                <!-- OLD DATA COMMENTED OUT
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>8-2 Dogs vs Same Conf</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>7-16 L23 ( 4-12 favs )</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>4-1 Ou Away One</h6>
+                </div>
+                -->
+                
+                <!-- NEW Q1T 2021 DATA -->
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>8-2 Dogs vs SEC</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>1-8 HF's vs Foes off DD Su Win</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">

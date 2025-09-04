@@ -408,6 +408,7 @@
                     <h6>WOLVERINES Q1 TENDENCIES</h6>
                 </div>
 
+                <!-- OLD DATA COMMENTED OUT
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>1-7 vs Foe off BB Wins</h6>
                 </div>
@@ -418,6 +419,20 @@
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>3-10 Away ( 1-6 favs )</h6>
+                </div>
+                -->
+                
+                <!-- NEW Q1T 2021 DATA -->
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>2-9 ( 0-3 A ) off $ATS HFL</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>17-36 ( 2-6 A ) vs Foe off Home</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>5-1 Ou vs Foe allow 7 < pts</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">

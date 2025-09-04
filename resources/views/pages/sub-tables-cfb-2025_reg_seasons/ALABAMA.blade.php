@@ -400,6 +400,7 @@ padding: 0px 5px !important;
                     <h6>ROLL TIDE Q1 TENDENCIES</h6>
                 </div>
 
+                <!-- OLD DATA COMMENTED OUT
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>8-1 vs ACC Foes</h6>
                 </div>
@@ -410,6 +411,20 @@ padding: 0px 5px !important;
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>0-5 2nd BB Home Games</h6>
+                </div>
+                -->
+                
+                <!-- NEW Q1T 2021 DATA -->
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>8-2 Favs -30 > ( 6-1 Hm )</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>1-8 vs H vs Foes off 20 > pt Win</h6>
+                </div>                   
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>3-9 Favs -19 > vs 1.000 Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">

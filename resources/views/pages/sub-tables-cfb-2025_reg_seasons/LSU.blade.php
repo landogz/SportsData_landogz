@@ -412,6 +412,7 @@
                     <h6>TIGERS Q1 TENDENCIES</h6>
                 </div>
 
+                <!-- OLD DATA COMMENTED OUT
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
                     <h6>6-1 Doggies</h6>
                 </div>
@@ -422,6 +423,20 @@
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>2-4 L6 Games</h6>
+                </div>
+                -->
+                
+                <!-- NEW Q1T 2021 DATA -->
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>9-2 aft score < 35 pts</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>9-3 off ATS Win 6 > pts</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>15-4 vs Foes off Home Gm</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">

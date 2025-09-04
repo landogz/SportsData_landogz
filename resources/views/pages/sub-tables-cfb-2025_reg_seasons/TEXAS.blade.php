@@ -410,6 +410,7 @@
                     <h6>LONGHORNS Q1 TENDENCIES</h6>
                 </div>
 
+                <!-- OLD DATA COMMENTED OUT
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
                     <h6>17-9 vs Nconf ( 4-1 Dogs )</h6>
                 </div>
@@ -420,6 +421,20 @@
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
                     <h6>6-2 Ou Away</h6>
+                </div>
+                -->
+                
+                <!-- NEW Q1T 2021 DATA -->
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>26-14 vs New Foe L3Y</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>5-1 DD Favs vs -500 Foes</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>0-7 oU vs MWST Conf Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
