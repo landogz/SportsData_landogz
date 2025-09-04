@@ -408,7 +408,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>11-3 L13 [ 7-2 HF's ]</h6>
+                    <h6>11-3 L14 [ 7-2 HF's ]</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
