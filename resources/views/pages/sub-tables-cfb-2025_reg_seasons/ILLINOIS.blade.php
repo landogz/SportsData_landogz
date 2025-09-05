@@ -401,13 +401,13 @@
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-2 • FAVS: 3-1 • DOGS: 2-3</h6>
     </div>
 
-    <div class="tendencies-light-red-light-blue-wrapper-ill">
+    <div class="tendencies-light-red-light-blue-wrapper-ill" style="padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/2020 Illinois.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
                     <h6> ILLINI Q1 TENDENCIES</h6>
                 </div>
 
@@ -430,25 +430,59 @@
             
             @auth
             <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="illinois-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex illinois-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsIllinois('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                   
+                        
+                        <!-- Data Rows for G1 -->
+                        <div id="illinois-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6></h6>
+                        </div>
+                        
+                        <div id="illinois-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="illinois-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="illinois-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex illinois-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsIllinois('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="illinois-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="illinois-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="illinois-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>&nbsp;</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>&nbsp;</h6>
-                </div>
             </div>
             @else
             <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -610,3 +644,31 @@
         
     </div>
 </div>
+
+<script>
+function toggleColumnsIllinois(selectedColumn) {
+    const g1Data = document.getElementById('illinois-g1-data');
+    const g1Data2 = document.getElementById('illinois-g1-data-2');
+    const g1Data3 = document.getElementById('illinois-g1-data-3');
+    const g2Data = document.getElementById('illinois-g2-data');
+    const g2Data2 = document.getElementById('illinois-g2-data-2');
+    const g2Data3 = document.getElementById('illinois-g2-data-3');
+    
+    if (selectedColumn === 'g1') {
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+    }
+}
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsIllinois('g1'); });
+</script>
