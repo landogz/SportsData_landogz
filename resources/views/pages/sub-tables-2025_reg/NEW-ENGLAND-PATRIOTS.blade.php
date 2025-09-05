@@ -185,6 +185,15 @@
         </thead>
 
         <tbody class="table_ou">
+        <tr>
+                <td class="first-column">LAS VEGAS</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right"></td>
+                <td>43'</td>
+            </tr>
        
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>

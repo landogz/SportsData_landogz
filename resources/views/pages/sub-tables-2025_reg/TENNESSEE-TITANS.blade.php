@@ -186,6 +186,15 @@
         </thead>
 
         <tbody class="table_ou">
+        <tr>
+                <td class="first-column">@ Denver</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">8'</td>
+                <td class="categories-border-right"></td>
+                <td>42'</td>
+            </tr>
        
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>

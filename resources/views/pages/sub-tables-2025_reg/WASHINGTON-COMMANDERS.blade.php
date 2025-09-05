@@ -185,6 +185,15 @@
         </thead>
 
         <tbody>
+        <tr>
+                <td class="first-column">NY GIANTS •</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">6'</td>
+                <td class="categories-border-right"></td>
+                <td>45'</td>
+            </tr>
        
         <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>

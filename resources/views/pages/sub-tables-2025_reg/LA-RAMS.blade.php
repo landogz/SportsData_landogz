@@ -187,6 +187,15 @@
         </thead>
 
         <tbody class="table_ou">
+        <tr>
+                <td class="first-column">HOUSTON</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right"></td>
+                <td>43'</td>
+            </tr>
         
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>

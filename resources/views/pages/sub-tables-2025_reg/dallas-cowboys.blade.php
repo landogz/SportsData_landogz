@@ -44,6 +44,23 @@
         </thead>
 
         <tbody>
+        <tr>
+                <td class="first-column">@ Philadelphia • T</td>
+                <td class="categories-border-right">9/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-24</td>
+                <td style="text-align: center;">8'</td>
+                <td class="categories-border-right">RDW</td>
+                <td>47' Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY GIANTS •</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -51,12 +68,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">@ Philadelphia • T</td>
-                <td class="categories-border-right">9/4</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
+       
 
             <tr>
                 <td class="first-column">NY GIANTS •</td>
@@ -227,7 +239,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-1 • FAVS: 6-3 • DOGS: 5-1 </h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 6-1 • FAVS: 6-3 • DOGS: 6-1 </h6>
         
     </div>
 
@@ -241,20 +253,20 @@
                     <h6>COWBOYS Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>9-0 vs Division Foes</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>10-0 vs Division Foes</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>7-1 vs Foe off Loss w Rvng</h6>
                 </div>                   
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>7-2 aft Division Foes</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>14-4 Away One</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>15-5 Away One</h6>
                 </div>
             </div>
             
@@ -262,19 +274,19 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <!-- <h6>W • W • W</h6> -->
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <!-- <h6>L • W • W</h6> -->
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>&nbsp;</h6>
                 </div>                   
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <!-- <h6>W • W • W</h6> -->
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                <h6>&nbsp;</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <!-- <h6>W • W • W</h6> -->
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>
@@ -304,16 +316,16 @@
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Away</h6><h6>21-13</h6>
+                <h6>Away</h6><h6>22-13</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6><h6>12-4</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>A Dog</h6><h6>9-9</h6>
+                <h6>A Dog</h6><h6>10-9</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>15-9</h6>
+                <h6>A Conf</h6><h6>16-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -355,16 +367,16 @@
                     <h6>A Favs</h6><h6>5-1</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>2-3</h6>
+                    <h6>A Dogs</h6><h6>3-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>1-1</h6>
+                    <h6>A wRvg</h6><h6>2-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>14-9</h6>
+                    <h6>Before Div</h6><h6>15-9</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6><h6>6-0</h6>

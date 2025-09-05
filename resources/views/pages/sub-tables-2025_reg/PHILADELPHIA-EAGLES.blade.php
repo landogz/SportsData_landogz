@@ -185,7 +185,24 @@
         </thead>
 
         <tbody>
+        <tr>
+                <td class="first-column">DALLAS • T</td>
+                <td class="categories-border-right">9/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-20</td>
+                <td style="text-align: center;">-8'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>47' Und</td>
+            </tr>
         
+
+            <tr>
+                <td class="first-column">@ Kansas City</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+            
         <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -194,13 +211,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-            
-            <tr>
-                <td class="first-column">DALLAS • T</td>
-                <td class="categories-border-right">9/4</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
+
 
             <tr>
                 <td class="first-column">@ Kansas City</td>
@@ -361,7 +372,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-3 • FAVS: 6-5 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -374,19 +385,19 @@
                     <h6>EAGLES Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>1-7 off Su Dog Win</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>4-17 Favs vs -500 Foes</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>2-10 Home vs Div Foes</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>2-11 Home vs Div Foes</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6>2-10 vs Foes off Su Fav Loss</h6>
                 </div>
             </div>
@@ -394,19 +405,19 @@
             <div style="flex: 0.3;"><div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;"><h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6></h6>
                 </div>
             </div>
@@ -422,16 +433,16 @@
     <div class="tendecies-dark-light-green-wrapper-table-between">
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Home</h6><h6>19-17</h6>
+                <h6>Home</h6><h6>19-18</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>18-12</h6>
+                <h6>H Fav</h6><h6>18-13</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6><h6>1-5</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>H Conf</h6><h6>14-13</h6>
+                <h6>H Conf</h6><h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -473,13 +484,13 @@
         <div class="border-dark-light-green-solid-header-between mt-2">
             <div class="border-dark-light-green-solid-header-between-white">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>8-4</h6>
+                    <h6>H Favs</h6><h6>8-5</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H Dogs</h6><h6>0-1</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>4-3</h6>
+                    <h6>H vRvg</h6><h6>4-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

@@ -184,6 +184,15 @@
         </thead>
 
         <tbody class="table_ou">
+        <tr>
+                <td class="first-column">CAROLINA</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right"></td>
+                <td>47</td>
+            </tr>
         
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
