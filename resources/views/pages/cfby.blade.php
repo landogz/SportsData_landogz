@@ -581,8 +581,6 @@ a:hover{
 @endforeach
 
 
-{{-- 
-
 <!-- the tv good -->
 <div class="nba-container06">
    @if ($tvgoodCount > 0) 
@@ -892,7 +890,6 @@ a:hover{
    @endforeach
    
    </div>
-    --}}
 
 
 <!-- misc-->
