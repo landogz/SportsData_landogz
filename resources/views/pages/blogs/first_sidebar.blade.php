@@ -4,12 +4,92 @@
     margin-top: 45px !important;
     }
 }
+
+/* Lightbox Modal Styles */
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.lightbox-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    max-height: 90%;
+    animation: zoomIn 0.3s ease-in-out;
+}
+
+.lightbox-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10000;
+    transition: color 0.3s ease;
+}
+
+.lightbox-close:hover {
+    color: #ccc;
+}
+
+.clickable-image {
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.clickable-image:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .lightbox-content {
+        max-width: 95%;
+        max-height: 95%;
+    }
+    
+    .lightbox-close {
+        top: 10px;
+        right: 20px;
+        font-size: 30px;
+    }
+}
 </style>
 
-<div class="single-sidebar" style="display: flex;justify-content: center;flex-direction: column;    align-items: center;">
+<div class="single-sidebar" style="display: flex;justify-content: center;flex-direction: column;    align-items: center;padding: 10px 0px;">
     {{-- <h4 class="title">Conference Tipoff</h4> --}}
-    <img src="{{ asset('img/blog/finals1.jpg') }}" alt="" style="width: 90%;height: auto;">
-    <h4 class="" style="margin-top: 20px;">The Rematch</h4>
+    <img src="{{ asset('img/blog/PastedGraphic-1.png') }}" alt="" class="clickable-image" style="width: 100%;height: auto;" onclick="openLightbox('{{ asset('img/blog/PastedGraphic-1.png') }}')">
+    <h4 class="" style="margin-top: 20px;">Tipoff Sept 14th</h4>
     {{-- <img src="{{ asset('img/blog/four1.jpg') }}" alt="" style="width: 80%;height: auto;"><br>
     <img src="{{ asset('img/blog/four3.jpg') }}" alt="" style="width: 80%;height: auto;"> --}}
     <style>
@@ -82,11 +162,47 @@
     </div>
 </div>
 
-
+<!-- Lightbox Modal -->
+<div id="lightboxModal" class="lightbox-modal">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <div class="lightbox-content">
+        <img id="lightboxImage" src="" alt="">
+    </div>
+</div>
 
  
 <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
 <script>
+// Lightbox Functions
+function openLightbox(imageSrc) {
+    const modal = document.getElementById('lightboxModal');
+    const lightboxImage = document.getElementById('lightboxImage');
+    
+    lightboxImage.src = imageSrc;
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+}
+
+function closeLightbox() {
+    const modal = document.getElementById('lightboxModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto'; // Restore scrolling
+}
+
+// Close lightbox when clicking outside the image
+document.getElementById('lightboxModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeLightbox();
+    }
+});
+
+// Close lightbox with Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeLightbox();
+    }
+});
+
         document.getElementById('magic_modal_1').addEventListener('click', function () {
 var modal = new bootstrap.Modal(document.getElementById('MARQUEE_modal'));
 modal.show();
