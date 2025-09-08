@@ -127,7 +127,7 @@
                                                         @foreach ($teamsByDivision as $division => $teams)
                                                             <!-- Division Header -->
                                                             <tr class="division-header">
-                                                                <td colspan="9" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                <td colspan="10" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                     {{ $division }}
                                                                 </td>
                                                             </tr>
@@ -142,6 +142,7 @@
                                                                 <th>Away</th>
                                                                 <th>Dogs</th>
                                                                 <th>Foe</th>
+                                                                <th>Status</th>
                                                                 <th>Actions</th>
                                                             </tr>
                                                 
@@ -195,6 +196,17 @@
                                                                                 @endif
                                                                             </div>
                                                                         </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select class="form-select status-select" data-id="{{ $team->nfl4s_id }}" data-column="status">
+                                                                            <option value="">Select Here</option>
+                                                                            <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                                            <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                                            <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                                            <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                                            <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                                            <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                                        </select>
                                                                     </td>
                                                                     <td width="200">
                                                                         <!-- Save Button with Icon -->
@@ -271,7 +283,7 @@
                                                             @foreach ($teamsByDivision_yesterday as $division => $teams)
                                                                 <!-- Division Header -->
                                                                 <tr class="division-header">
-                                                                    <td colspan="10" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                    <td colspan="11" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                         {{ $division }}
                                                                     </td>
                                                                 </tr>
@@ -286,6 +298,7 @@
                                                                     <th>Day</th>
                                                                     <th>Away</th>
                                                                     <th>Dogs</th>
+                                                                    <th>Status</th>
                                                                     <th>Actions</th>
                                                                 </tr>
                                                      
@@ -309,6 +322,17 @@
                                                                         <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="dogs">{{ $team->dogs }}</td>
+                                                                        <td>
+                                                                            <select class="form-select status-select" data-id="{{ $team->nfl4s_id }}" data-column="status">
+                                                                                <option value="">Select Here</option>
+                                                                                <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                                                <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                                                <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                                                <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                                                <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                                                <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                                            </select>
+                                                                        </td>
                                                                         {{-- <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td> --}}
                                                                         <td width="200">
                                                                             <!-- Save Button with Icon -->
@@ -865,6 +889,36 @@ function hide_load(){
                     positionClass: 'toast-top-right',
                     timeOut: 5000
                 });
+            }
+        });
+    });
+
+    // Listen for changes in the Status dropdown
+    $('.status-select').on('change', function () {
+        var row = $(this).closest('tr');
+        var id = $(this).data('id');
+        var selectedStatus = $(this).val();
+
+        var data = {
+            id: id,
+            column: 'status',
+            value: selectedStatus,
+            _token: '{{ csrf_token() }}'
+        };
+
+        $.ajax({
+            url: '{{ route("nfl4.nfl4update") }}',
+            method: 'POST',
+            data: data,
+            success: function (response) {
+                if (response.success) {
+                    toastr.success('Status updated successfully.', 'Success', { positionClass: 'toast-top-right', timeOut: 5000 });
+                } else {
+                    toastr.error('Failed to update status.', 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error('There was an error updating the status.', 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
             }
         });
     });

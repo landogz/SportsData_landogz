@@ -358,7 +358,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
      $allTeamsWithNfl4 = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'today') // Additional condition on 'game yday/today'
      ->get();
 
@@ -377,7 +377,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
      $allTeamsWithNfl4_yesterday = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'yesterday') // Additional condition on 'game yday/today'
      ->get();
 
@@ -424,6 +424,7 @@ public function nfl4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'status' => null,
                 'dup_line' => null,
                 'Active' => 'no',
             ]);
@@ -451,6 +452,7 @@ public function nfl4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'status' => null,
                 'dup_line' => null,
             ]);
 
@@ -490,6 +492,8 @@ public function setyesterday_nfl4(Request $request)
                 'favs' => $record->favs,
                 'dogs' => $record->dogs,
                 'foe' => $record->foe,
+                'status' => $record->status,
+                'Active' => $record->Active,
                 'dup_line' => $record->dup_line,
                 'game' => 'yesterday',
             ];
@@ -497,16 +501,19 @@ public function setyesterday_nfl4(Request $request)
             DB::table('nfl4s')->insert($yesterdayData);
         }
 
-        // Step 3: Reset all 'today' records (except team_id = 0 which keeps line/home)
+        // Step 3: Reset all 'today' records (including team_id = 0)
         $updated = DB::table('nfl4s')
             ->where('game', 'today')
-            ->where('team_id', '!=', 0)
+            ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
             ->update([
+                'line' => null,
+                'home' => null,
                 'away' => null,
                 'day' => null,
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'status' => null,
                 'dup_line' => null,
             ]);
 
@@ -548,6 +555,15 @@ public function nfl4update(Request $request)
                 ->where('game', 'today')
                 ->update(['foe' => $value]);
                 
+        } elseif ($validated['column'] === 'status') {
+            // Convert empty string to null for status field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the status field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['status' => $value]);
 
         } else {
             // For other columns, use the original logic
@@ -668,7 +684,7 @@ public function cfb4(){
      // Perform the INNER JOIN between cfb4s and teams based on team_id and id
      $allTeamsWithCfb4 = DB::table('cfb4s')
      ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
-     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('cfb4s.game', 'today') // Additional condition on 'game yday/today'
      ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
      ->get();
@@ -688,7 +704,7 @@ public function cfb4(){
      // Perform the INNER JOIN between cfb4s and teams based on team_id and id for yesterday
      $allTeamsWithCfb4_yesterday = DB::table('cfb4s')
      ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
-     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('cfb4s.game', 'yesterday') // Additional condition on 'game yday/today'
      ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
      ->get();
@@ -744,6 +760,7 @@ public function cfb4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'status' => null,
                 'dup_line' => null,
                 'Active' => 'no',
             ]);
@@ -771,6 +788,7 @@ public function cfb4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'status' => null,
                 'dup_line' => null,
             ]);
 
@@ -810,6 +828,8 @@ public function setyesterday_cfb4(Request $request)
                 'favs' => $record->favs,
                 'dogs' => $record->dogs,
                 'foe' => $record->foe,
+                'status' => $record->status,
+                'Active' => $record->Active,
                 'dup_line' => $record->dup_line,
                 'game' => 'yesterday',
             ];
@@ -817,16 +837,19 @@ public function setyesterday_cfb4(Request $request)
             DB::table('cfb4s')->insert($yesterdayData);
         }
 
-        // Step 3: Reset all 'today' records (except team_id = 0 which keeps line/home)
+        // Step 3: Reset all 'today' records (including team_id = 0)
         $updated = DB::table('cfb4s')
             ->where('game', 'today')
-            ->where('team_id', '!=', 0)
+            ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
             ->update([
+                'line' => null,
+                'home' => null,
                 'away' => null,
                 'day' => null,
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'status' => null,
                 'dup_line' => null,
             ]);
 
@@ -864,6 +887,15 @@ public function cfb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['foe' => $value]);
                 
+        } elseif ($validated['column'] === 'status') {
+            // Convert empty string to null for status field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the status field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['status' => $value]);
 
         } else {
             // For other columns, use the original logic

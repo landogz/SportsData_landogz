@@ -393,11 +393,11 @@ a:hover{
                         <div class="nfl-container14">
                             <h1 class="nfl-text025">Dogs</h1>
                         </div>
-                        <div class="nfl-container15">
-                            <h1 class="nfl-text025">Line</h1>
-                        </div>
                         <div class="nfl-container12">
                             <h1 class="nfl-text025">Foe</h1>
+                        </div>
+                        <div class="nfl-container15">
+                            <h1 class="nfl-text025">Status</h1>
                         </div>
                     </div>
          
@@ -513,24 +513,6 @@ a:hover{
                                     @endif
                                 @endauth
                             </div>
-                            <div class="nfl-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
-                                @auth
-                                    <h1 class="nfl-text053">{!! $data->line !!}</h1>
-                                @else
-                                    @if(!empty($data->line) && $data->line != '-' && $data->line != '' && $data->line != '0')
-                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
-                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
-                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                                                    <span style="font-size: 16px;">🔒</span>
-                                                    <span class="login-text">Login Required</span>
-                                                </h6>
-                                            </div>
-                                        </a>
-                                    @else
-                                        <h1 class="nfl-text053">{!! $data->line !!}</h1>
-                                    @endif
-                                @endauth
-                            </div>
                             <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
                                 @auth
                                     @if($data->foe)
@@ -547,7 +529,7 @@ a:hover{
                                             <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->foe }}</h1>
                                         @endif
                                     @else
-                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">-</h1>
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left"></h1>
                                     @endif
                                 @else
                                     @if(!empty($data->foe) && $data->foe != '-' && $data->foe != '')
@@ -560,7 +542,57 @@ a:hover{
                                             </div>
                                         </a>
                                     @else
-                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">-</h1>
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left"></h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    @php
+                                        $image_display = '';
+                                        $is_image = true;
+                                        switch ($data->status) {
+                                            case 'Win':
+                                                $image_display = 'img/adds/money.png';
+                                                break;
+                                            case 'Loss':
+                                                $image_display = 'img/adds/trash.png';
+                                                break;
+                                            case 'Rain':
+                                                $image_display = 'img/adds/rain.png';
+                                                break;
+                                            case 'Rain1':
+                                                $image_display = 'img/adds/rain1.png';
+                                                break;
+                                            case 'Push':
+                                                $image_display = 'img/adds/push.png';
+                                                break;
+                                            case 'Ghost':
+                                                $image_display = 'img/adds/ghost.png';
+                                                break;
+                                            default:
+                                                $image_display = ''; // Default to empty if no status
+                                                $is_image = false;
+                                                break;
+                                        }
+                                    @endphp
+                                    @if($is_image)
+                                        <img alt="image" src="{{ asset($image_display) }}" class="nfl-image1" style="width: 30px; height: 30px; object-fit: cover;">
+                                    @else
+                                        <h1 class="nfl-text053">{!! $image_display !!}</h1>
+                                    @endif
+                                @else
+                                    @if(!empty($data->status) && $data->status != '-' && $data->status != '')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text053"></h1>
                                     @endif
                                 @endauth
                             </div>
