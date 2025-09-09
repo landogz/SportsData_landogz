@@ -187,13 +187,20 @@
         <tr>
                 <td class="first-column">at LA Chargers* • F</td>
                 <td class="categories-border-right">9/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-27</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td>46'</td>
+                <td class="categories-border-right">NFL</td>
+                <td>47' OVR</td>
             </tr>
         
+            <tr>
+                <td class="first-column">PHILADELPHIA</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -203,13 +210,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">at LA Chargers* • F</td>
-                <td class="categories-border-right">9/5</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">9-1 OU Game One</td>
-            </tr>
-
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td class="categories-border-right">9/14</td>
@@ -364,7 +364,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-3 • FAVS: 6-8 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-4 • FAVS: 6-9 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -443,13 +443,13 @@
                 <h6>Away</h6><h6>21-17</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
-                <h6>A Fav</h6><h6>14-15</h6>
+                <h6>A Fav</h6><h6>14-16</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6><h6>7-2</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>11-14</h6>
+                <h6>A Conf</h6><h6>11-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -491,7 +491,7 @@
                     <h6>A Favs</h6><h6>4-5</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>1-1</h6>
+                    <h6>A Dogs</h6><h6>4-6</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6><h6>1-1</h6>

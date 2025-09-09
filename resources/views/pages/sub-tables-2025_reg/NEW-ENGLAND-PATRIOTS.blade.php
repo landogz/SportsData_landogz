@@ -188,13 +188,20 @@
         <tr>
                 <td class="first-column">LAS VEGAS</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-20</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>44' Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">@ Miami •</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -204,13 +211,6 @@
             </tr>   
 
             
-            <tr>
-                <td class="first-column">LAS VEGAS</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Miami •</td>
                 <td class="categories-border-right">9/14</td>
@@ -366,7 +366,8 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-5 • AWAY: 4-4 • FAVS: 2-2 • DOGS: 3-7</h6>
+
+        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 4-4 • FAVS: 2-3 • DOGS: 3-7</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -427,16 +428,16 @@
     <div class="tendecies-dark-blue-light-red-wrapper-table-between">
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
-                <h6>Home</h6><h6>12-19</h6>
+                <h6>Home</h6><h6>12-20</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>7-8</h6>
+                <h6>H Fav</h6><h6>7-9</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Dog</h6><h6>5-11</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
-                <h6>H Conf</h6><h6>10-12</h6>
+                <h6>H Conf</h6><h6>10-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -502,7 +503,7 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>6-16</h6>
+                    <h6>Before Div</h6><h6>6-17</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6><h6>2-4</h6>

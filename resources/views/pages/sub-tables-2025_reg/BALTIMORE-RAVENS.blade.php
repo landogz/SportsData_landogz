@@ -190,13 +190,20 @@
         <tr>
                 <td class="first-column">@ Buffalo</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1</td>
-                <td class="categories-border-right"></td>
-                <td>51</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>40-41</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">RFL</td>
+                <td>51' OVR</td>
             </tr>
       
+            <tr>
+                <td class="first-column">CLEVELAND •</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -206,13 +213,6 @@
 
 
             
-            <tr>
-                <td class="first-column">@ Buffalo</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">CLEVELAND •</td>
                 <td class="categories-border-right">9/14</td>
@@ -372,7 +372,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-3 • FAVS: 5-5 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-4 • FAVS: 5-6 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -448,16 +448,16 @@
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
-                <h6>Away</h6><h6>20-14</h6>
+                <h6>Away</h6><h6>20-15</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
-                <h6>A Fav</h6><h6>12-11</h6>
+                <h6>A Fav</h6><h6>12-12</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Dog</h6><h6>8-3</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>13-11</h6>
+                <h6>A Conf</h6><h6>13-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

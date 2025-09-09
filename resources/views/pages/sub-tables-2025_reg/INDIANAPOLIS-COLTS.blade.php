@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">MIAMI</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">pk</td>
-                <td class="categories-border-right"></td>
-                <td>45</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>33-8</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">HFW</td>
+                <td>47 Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">DENVER</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
                 <td>DATE</td>
@@ -206,13 +213,6 @@
 
 
             
-            <tr>
-                <td class="first-column">MIAMI</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-9 ATS Game One</td>
-            </tr>
-
             <tr>
                 <td class="first-column">DENVER</td>
                 <td class="categories-border-right">9/14</td>
@@ -369,7 +369,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-4 • FAVS: 1-4 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 3-4 • FAVS: 2-4 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -395,7 +395,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>12-5 vs Ndiv Foes</h6>
+                    <h6>13-5 vs Ndiv Foes</h6>
                 </div>
             </div>
             
@@ -415,7 +415,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>
@@ -430,16 +430,16 @@
     <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between">
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
-                <h6>Home</h6><h6>16-18</h6>
+                <h6>Home</h6><h6>17-18</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>9-9</h6>
+                <h6>H Fav</h6><h6>10-9</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6><h6>7-9</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
-                <h6>H Conf</h6><h6>12-12</h6>
+                <h6>H Conf</h6><h6>13-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

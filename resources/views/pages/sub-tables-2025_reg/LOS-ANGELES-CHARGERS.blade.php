@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">n Kansas City • * F</td>
                 <td class="categories-border-right">9/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-21</td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right">NDW</td>
+                <td>47' OVR</td>
             </tr>
        
+            <tr>
+                <td class="first-column">@ Las Vegas • M</td>
+                <td class="categories-border-right">9/15</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -206,17 +213,10 @@
 
             
             <tr>
-                <td class="first-column">n Kansas City • * F</td>
-                <td class="categories-border-right">9/5</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
-            <tr>
                 <td class="first-column">@ Las Vegas • M</td>
                 <td class="categories-border-right">9/15</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-5 OU Game Two</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
@@ -364,7 +364,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-2 • FAVS: 6-4 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 7-2 • FAVS: 6-4 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -377,20 +377,20 @@
                     <h6>CHARGERS Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>7-0 vs Division Foes</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>8-0 vs Division Foes</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>10-1 w Revenge</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>11-1 w Revenge</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>6-1 Doggies</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>7-1 Doggies</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>8-2 Away Games</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>9-2 Away Games</h6>
                 </div>
             </div>
             
@@ -398,19 +398,19 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>
@@ -440,16 +440,16 @@
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
-                <h6>Away</h6><h6>20-15</h6>
+                <h6>Away</h6><h6>21-15</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
-                <h6>A Fav</h6><h6>11-9</h6>
+                <h6>A Fav</h6><h6>10-6</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Dog</h6><h6>9-6</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>13-12</h6>
+                <h6>A Conf</h6><h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -491,7 +491,7 @@
                     <h6>A Favs</h6><h6>2-2</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>4-4</h6>
+                    <h6>A Dogs</h6><h6>3-2</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>A wRvg</h6><h6>3-2</h6>
@@ -500,10 +500,10 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>11-9</h6>
+                    <h6>Before Div</h6><h6>12-9</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>3-3</h6>
+                    <h6>2nd BB Div</h6><h6>4-2</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>After Div</h6><h6>10-12</h6>

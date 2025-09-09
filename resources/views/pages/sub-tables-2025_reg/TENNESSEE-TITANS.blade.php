@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">@ Denver</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>12-20</td>
                 <td style="text-align: center;">8'</td>
-                <td class="categories-border-right"></td>
-                <td>42'</td>
+                <td class="categories-border-right">RDW</td>
+                <td>42' Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">LA RAMS</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -205,13 +212,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">@ Denver</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">LA RAMS</td>
                 <td class="categories-border-right">9/14</td>
@@ -366,7 +366,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 1-4 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-4 • FAVS: 1-4 • DOGS: 8-4</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -442,16 +442,16 @@
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
-                <h6>Away</h6><h6>14-20</h6>
+                <h6>Away</h6><h6>15-20</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
-                <h6>A Fav</h6><h6>3-4</h6>
+                <h6>A Fav</h6><h6>12-16</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Dog</h6><h6>11-16</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>9-15</h6>
+                <h6>A Conf</h6><h6>10-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">@ Cleveland •</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-5</td>
-                <td class="categories-border-right"></td>
-                <td>48</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-16</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">RFL</td>
+                <td>47' Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">JACKSONVILLE</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -205,13 +212,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">@ Cleveland •</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td class="categories-border-right">9/14</td>
@@ -366,7 +366,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 4-4 • FAVS: 3-8 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 4-5 • FAVS: 3-9 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -380,7 +380,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>Home  1:  2-6 | Away 1: 7-3</h6>
+                    <h6>Home  1:  2-6 | Away 1: 7-4</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -388,7 +388,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>1-6 vs Foe w Revenge</h6>
+                    <h6>1-7 vs Foe w Revenge</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -400,7 +400,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -408,7 +408,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -451,7 +451,7 @@
                 <h6>A Dog</h6><h6>13-5</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>18-11</h6>
+                <h6>A Conf</h6><h6>18-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -493,7 +493,7 @@
                     <h6>A Favs</h6><h6>2-4</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>5-1</h6>
+                    <h6>A Dogs</h6><h6>2-5</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6><h6>4-4</h6>

@@ -190,13 +190,20 @@
         <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">2</td>
-                <td class="categories-border-right"></td>
-                <td>47</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-23</td>
+                <td style="text-align: center;">1'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>46' Und</td>
             </tr>
           
+            <tr>
+                <td class="first-column">@ Minnesota</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
         <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -207,13 +214,6 @@
 
 
         
-            <tr>
-                <td class="first-column">TAMPA BAY •</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Minnesota</td>
                 <td class="categories-border-right">9/14</td>
@@ -379,7 +379,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-2 • FAVS: 1-4 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 4-2 • FAVS: 1-4 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -440,13 +440,13 @@
     <div class="tendecies-red-black-wrapper-table-between">
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
-                <h6>Home</h6><h6>11-22</h6>
+                <h6>Home</h6><h6>11-23</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6><h6>7-15</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
-                <h6>H Dog</h6><h6>4-7</h6>
+                <h6>H Dog</h6><h6>4-8</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Conf</h6><h6>9-15</h6>
@@ -494,10 +494,10 @@
                     <h6>H Favs</h6><h6>3-5</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>2-2</h6>
+                    <h6>H Dogs</h6><h6>2-3</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>0-5</h6>
+                    <h6>H vRvg</h6><h6>0-6</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

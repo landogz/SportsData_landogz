@@ -188,13 +188,20 @@
         <tr>
                 <td class="first-column">DETROIT •</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-13</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td>47</td>
+                <td class="categories-border-right">HFW</td>
+                <td>48 Und</td>
             </tr>
       
+            <tr>
+                <td class="first-column">WASHINGTON T</td>
+                <td class="categories-border-right">9/11</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -205,17 +212,10 @@
 
             
             <tr>
-                <td class="first-column">DETROIT •</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
-            <tr>
                 <td class="first-column">WASHINGTON T</td>
                 <td class="categories-border-right">9/11</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">7-0 ATS Game Two</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
@@ -364,7 +364,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-1 • FAVS: 4-3 • DOGS: 6-3</h6>
+        <h6 class="fourteen-px">HOME: 22-13 • AWAY: 5-1 • FAVS: 6-2 • DOGS: 17-8</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -425,13 +425,13 @@
     <div class="tendecies-green-yellow-wrapper-table-between">
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>Home</h6><h6>21-13</h6>
+                <h6>Home</h6><h6>22-13</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6><h6>16-11</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>H Dog</h6><h6>5-2</h6>
+                <h6>H Dog</h6><h6>6-2</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6><h6>16-8</h6>

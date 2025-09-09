@@ -188,13 +188,20 @@
         <tr>
                 <td class="first-column">CINCINNATI •</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">5</td>
-                <td class="categories-border-right"></td>
-                <td>48</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-17</td>
+                <td style="text-align: center;">4'</td>
+                <td class="categories-border-right">HDW</td>
+                <td>47' Und</td>
             </tr>
     
+            <tr>
+                <td class="first-column">@ Baltimore •</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -204,13 +211,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">CINCINNATI •</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Baltimore •</td>
                 <td class="categories-border-right">9/14</td>
@@ -366,7 +366,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-3 • FAVS: 4-7 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-3 • FAVS: 4-7 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -427,10 +427,10 @@
     <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between">
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
-                <h6>Home</h6><h6>16-16</h6>
+                <h6>Home</h6><h6>17-16</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>9-11</h6>
+                <h6>H Fav</h6><h6>8-5</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6><h6>7-5</h6>
@@ -481,7 +481,7 @@
                     <h6>H Favs</h6><h6>3-3</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>4-2</h6>
+                    <h6>H Dogs</h6><h6>5-2</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H vRvg</h6><h6>3-3</h6>
@@ -502,7 +502,7 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>11-12</h6>
+                    <h6>Before Div</h6><h6>12-12</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6><h6>5-3</h6>

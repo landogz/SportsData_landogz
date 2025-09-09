@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">@ New England</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">3</td>
-                <td class="categories-border-right"></td>
-                <td>46'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-13</td>
+                <td style="text-align: center;">2'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>44' Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">LA CHARGERS • M</td>
+                <td class="categories-border-right">9/15</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -205,13 +212,6 @@
             </tr>
         
             
-            <tr>
-                <td class="first-column">@ New England</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">LA CHARGERS • M</td>
                 <td class="categories-border-right">9/15</td>
@@ -364,7 +364,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 3-6 • FAVS: 1-5 • DOGS: 4-8</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-6 • FAVS: 1-5 • DOGS: 5-8</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -440,16 +440,16 @@
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>Away</h6><h6>15-20</h6>
+                <h6>Away</h6><h6>16-20</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Fav</h6><h6>1-7</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>A Dog</h6><h6>14-13</h6>
+                <h6>A Dog</h6><h6>15-13</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>11-14</h6>
+                <h6>A Conf</h6><h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -500,7 +500,7 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>10-10</h6>
+                    <h6>Before Div</h6><h6>11-10</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6><h6>3-0</h6>

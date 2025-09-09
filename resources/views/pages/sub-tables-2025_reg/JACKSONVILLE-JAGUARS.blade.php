@@ -187,13 +187,20 @@
         <tr>
                 <td class="first-column">CAROLINA</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td>47</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-10</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>45 Und</td>
             </tr>
         
+            <tr>
+                <td class="first-column">@ Cincinnati</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -203,13 +210,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">CAROLINA</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">5-1 OU Game One</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Cincinnati</td>
                 <td class="categories-border-right">9/14</td>
@@ -364,7 +364,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-5 • AWAY: 6-4 • FAVS: 2-3 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 6-4 • FAVS: 3-3 • DOGS: 5-6</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -386,7 +386,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>6-17 Home Games</h6>
+                    <h6>7-17 Home Games</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -402,7 +402,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -425,10 +425,10 @@
     <div class="tendecies-golden-with-blue-green-black-wrapper-table-between">
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
-                <h6>Home</h6><h6>14-17</h6>
+                <h6>Home</h6><h6>15-17</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>3-8</h6>
+                <h6>H Fav</h6><h6>4-8</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Dog</h6><h6>11-9</h6>

@@ -189,34 +189,33 @@
         <tr>
                 <td class="first-column">@ Washington •</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">6</td>
-                <td class="categories-border-right"></td>
-                <td>45'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>6-21</td>
+                <td style="text-align: center;">-6'</td>
+                <td class="categories-border-right">RDW</td>
+                <td>46 Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">@ Dallas •</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="2">ATS SERIES</td>
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-       
-            <tr>
-                <td class="first-column">@ Washington •</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-7 SUATS Game One</td>
-            </tr>
-
+            
             <tr>
                 <td class="first-column">@ Dallas •</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">2-9 OU Game Two</td>
             </tr>
-            
 
             <tr>
                 <td class="first-column">KANSAS CITY</td>
@@ -369,7 +368,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-3 • FAVS: 1-3 • DOGS: 5-6 </h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-4 • FAVS: 1-3 • DOGS: 5-7 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -496,7 +495,7 @@
                     <h6>A Favs</h6><h6>0-0</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>6-7</h6>
+                    <h6>A Dogs</h6><h6>6-8</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6><h6>3-4</h6>
@@ -505,7 +504,7 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>10-14</h6>
+                    <h6>Before Div</h6><h6>10-15</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6><h6>3-2</h6>

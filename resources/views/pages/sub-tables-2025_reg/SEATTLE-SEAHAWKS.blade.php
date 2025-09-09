@@ -190,13 +190,20 @@
         <tr>
                 <td class="first-column">SAN FRANCISCO •</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">2'</td>
-                <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-17</td>
+                <td style="text-align: center;">2</td>
+                <td class="categories-border-right">HDL</td>
+                <td>43' Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">@ Pittsburgh</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -207,13 +214,6 @@
 
 
             
-            <tr>
-                <td class="first-column">SAN FRANCISCO •</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Pittsburgh</td>
                 <td class="categories-border-right">9/14</td>
@@ -367,7 +367,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHAWKS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -389,11 +389,11 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>17-9 Home ( 5-0 Doggies )</h6>
+                    <h6>17-10 Home ( 5-1 Doggies )</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>2-11 oU vs Division Foes</h6>
+                    <h6>2-12 oU vs Division Foes</h6>
                 </div>
             </div>
             
@@ -409,11 +409,11 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>

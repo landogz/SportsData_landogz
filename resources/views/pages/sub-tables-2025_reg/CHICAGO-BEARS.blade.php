@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">MINNESOTA • M</td>
                 <td class="categories-border-right">9/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-20</td>
                 <td style="text-align: center;">1</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
                 <td>44</td>
             </tr>
      
+            <tr>
+                <td class="first-column">@ Detroit •</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
         <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -204,13 +211,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">MINNESOTA • M</td>
-                <td class="categories-border-right">9/8</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-7 OU Game Two</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Detroit •</td>
                 <td class="categories-border-right">9/14</td>

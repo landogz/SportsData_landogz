@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">@ Chicago • M</td>
                 <td class="categories-border-right">9/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-13</td>
                 <td style="text-align: center;">-1</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFW</td>
                 <td>44</td>
             </tr>
       
+            <tr>
+                <td class="first-column">ATLANTA</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -205,13 +212,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">@ Chicago • M</td>
-                <td class="categories-border-right">9/8</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td class="categories-border-right">9/14</td>

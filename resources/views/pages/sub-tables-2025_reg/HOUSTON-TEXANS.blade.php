@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">@ LA Rams</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>9-14</td>
                 <td style="text-align: center;">3</td>
-                <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>43 Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">TAMPA BAY M</td>
+                <td class="categories-border-right">9/15</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -206,17 +213,10 @@
 
             
             <tr>
-                <td class="first-column">@ LA Rams</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
-            <tr>
                 <td class="first-column">TAMPA BAY M</td>
                 <td class="categories-border-right">9/15</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">2-7 OU Game Two</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
@@ -366,7 +366,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 3-4 • FAVS: 0-4 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 3-5 • FAVS: 0-4 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">

@@ -185,16 +185,23 @@
         </thead>
 
         <tbody>
-        <tr>
+            <tr>
                 <td class="first-column">NY GIANTS •</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-6</td>
                 <td style="text-align: center;">6'</td>
-                <td class="categories-border-right"></td>
-                <td>45'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>46 Und</td>
             </tr>
        
+            <tr>
+                <td class="first-column">@ Green Bay T</td>
+                <td class="categories-border-right">9/11</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
         <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -204,13 +211,6 @@
             </tr>
    
             
-            <tr>
-                <td class="first-column">NY GIANTS •</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Green Bay T</td>
                 <td class="categories-border-right">9/11</td>
@@ -354,7 +354,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-4 • FAVS: 3-4 • DOGS: 4-5</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-4 • FAVS: 4-4 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -380,7 +380,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>17-6 Ou vs Foes w Revenge</h6>
+                    <h6>17-7 Ou vs Foes w Revenge</h6>
                 </div>
             </div>
             
@@ -400,7 +400,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>
@@ -415,16 +415,16 @@
     <div class="tendecies-red-yellow-wrapper-table-between">
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
-                <h6>Home</h6><h6>14-18</h6>
+                <h6>Home</h6><h6>15-18</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>6-9</h6>
+                <h6>H Fav</h6><h6>7-9</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6><h6>8-9</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
-                <h6>H Conf</h6><h6>11-11</h6>
+                <h6>H Conf</h6><h6>12-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -466,10 +466,10 @@
         <div class="border-red-yellow-solid-header-between mt-2">
             <div class="border-red-yellow-solid-header-between-white">
                 <div class="border-red-yellow-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>1-4</h6>
+                    <h6>H Favs</h6><h6>2-4</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>3-3</h6>
+                    <h6>H Dogs</h6><h6>1-1</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>H vRvg</h6><h6>0-1</h6>

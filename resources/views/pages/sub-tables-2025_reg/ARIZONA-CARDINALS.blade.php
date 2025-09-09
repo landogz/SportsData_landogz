@@ -189,13 +189,20 @@
         <tr>
                 <td class="first-column">@ New Orleans</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-6'</td>
-                <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-13</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>46' Und</td>
             </tr>
            
+            <tr>
+                <td class="first-column">CAROLINA</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -206,17 +213,10 @@
 
 
             <tr>
-                <td class="first-column">@ New Orleans</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game One</td>
-            </tr>
-
-            <tr>
                 <td class="first-column">CAROLINA</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Two</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
@@ -366,7 +366,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 7-1 • FAVS: 1-2 • DOGS: 9-4</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 8-1 • FAVS: 2-2 • DOGS: 9-4</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -384,7 +384,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>3-13 Favorites</h6>
+                    <h6>4-13 Favorites</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -404,7 +404,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -442,16 +442,16 @@
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>Away</h6><h6>21-14</h6>
+                <h6>Away</h6><h6>22-14</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6><h6>2-4</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>A Dog</h6><h6>19-10</h6>
+                <h6>A Dog</h6><h6>20-10</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>13-12</h6>
+                <h6>A Conf</h6><h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

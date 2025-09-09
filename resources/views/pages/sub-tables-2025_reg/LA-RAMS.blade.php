@@ -190,13 +190,20 @@
         <tr>
                 <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>14-9</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>43 Und</td>
             </tr>
         
+            <tr>
+                <td class="first-column">@ Tennessee</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -206,13 +213,6 @@
             </tr>
 
             
-            <tr>
-                <td class="first-column">HOUSTON</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-
             <tr>
                 <td class="first-column">@ Tennessee</td>
                 <td class="categories-border-right">9/14</td>
@@ -369,7 +369,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-5 • FAVS: 4-4 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
