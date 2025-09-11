@@ -250,7 +250,7 @@
                 <td class="first-column">OHIO</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 OU Game Three</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
 
            

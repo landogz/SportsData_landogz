@@ -276,7 +276,7 @@
                 <td class="first-column">@ ARIZONA •</td>
                 <td class="categories-border-right">09/12</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 OU Game Four</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>

@@ -242,8 +242,8 @@
      <tr>
                 <td class="first-column">FLORIDA •</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="2" style="color: black !important;">4-1 L5</td>
-                <td colspan="3" style="color: black !important;">5-1 OU Game Three</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
 
         <tr style="background-color: #4E2984;color:white !important;">

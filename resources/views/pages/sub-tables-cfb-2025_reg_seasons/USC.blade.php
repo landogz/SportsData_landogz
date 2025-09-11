@@ -238,7 +238,7 @@
                 <td class="first-column">@ Purdue •</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-1 ATS Game Three</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
