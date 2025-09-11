@@ -241,7 +241,7 @@
                 <td class="first-column">UTEP</td>
                 <td class="categories-border-right">09/13</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">-41'</td>
                 <td class="categories-border-right"></td>
