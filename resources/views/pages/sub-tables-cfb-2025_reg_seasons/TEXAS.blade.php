@@ -218,10 +218,10 @@
                 <td class="first-column">SAN JOSE ST</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-36'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-7</td>
+                <td style="text-align: center;">-34</td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -234,9 +234,15 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td>52</td>
+                <td>52 Und</td>
             </tr>
             
+     <tr>
+                <td class="first-column">UTEP</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
@@ -245,13 +251,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
-        
-     <tr>
-                <td class="first-column">SAN JOSE ST</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">UTEP</td>
                 <td class="categories-border-right">09/13</td>
@@ -337,11 +336,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>13-8</h6>
+                <h6>13-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>12-8</h6>
+                <h6>12-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -379,7 +378,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>1-0</h6>
+                <h6>1-1</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -387,7 +386,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>6-6</h6>
+                <h6>6-7</h6>
             </div> 
         </div> 
    </div>
@@ -397,7 +396,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">LONGHORNS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 2-1 • FAVS: 5-3 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 2-1 • FAVS: 5-4 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper" style="padding: 10px 0px !important;">
@@ -410,35 +409,42 @@
                     <h6>LONGHORNS Q1 TENDENCIES</h6>
                 </div>
 
-                <!-- OLD DATA COMMENTED OUT
+                <!-- G1 Tendencies Data -->
+                <div id="texas-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>17-9 vs Nconf ( 4-1 Dogs )</h6>
+                        <h6>26-14 vs New Foe L3Y</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>5-1 DD Favs vs -500 Foes</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>0-7 oU vs MWST Conf Foes</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>6-1 Favs -30 > pts</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="texas-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>26-14 vs New Foe L3Y</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>6-2 Ou Away</h6>
-                </div>
-                -->
-                
-                <!-- NEW Q1T 2021 DATA -->
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>26-14 vs New Foe L3Y</h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>5-1 DD Favs vs -500 Foes</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>5-1 DD Favs vs -500 Foes</h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>0-7 oU vs MWST Conf Foes</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>0-7 oU vs MWST Conf Foes</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6></h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
             </div>
             
@@ -480,15 +486,15 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="texas-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
@@ -669,6 +675,10 @@ function toggleColumnsTexas(selectedColumn) {
     const g2Data2 = document.getElementById('texas-g2-data-2');
     const g2Data3 = document.getElementById('texas-g2-data-3');
     
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('texas-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('texas-tendencies-g2-data');
+    
     if (selectedColumn === 'g1') {
         // Show G1 data, hide G2 data
         g1Data.style.display = 'flex';
@@ -677,6 +687,10 @@ function toggleColumnsTexas(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+        
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         // Show G2 data, hide G1 data
         g2Data.style.display = 'flex';
@@ -685,11 +699,15 @@ function toggleColumnsTexas(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+        
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsTexas('g1');
+    toggleColumnsTexas('g2');
 });
 </script>

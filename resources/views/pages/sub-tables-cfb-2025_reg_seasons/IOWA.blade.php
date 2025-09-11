@@ -217,10 +217,10 @@
              <td class="first-column">@ Iowa St</td>
              <td class="categories-border-right">09/06</td>
              @auth
-             <td class="categories-border-right" style="text-align: center !important;"></td>
-             <td></td>
+             <td class="categories-border-right" style="text-align: center !important;">L</td>
+             <td>13-16</td>
              <td style="text-align: center;">3</td>
-             <td class="categories-border-right"></td>
+             <td class="categories-border-right">RDT</td>
              @else
              <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                  <span style="font-size: 14px;">🔒</span>
@@ -233,7 +233,14 @@
                  <span style="font-size: 14px;">🔒</span>
              </td>
              @endauth
-             <td>41'</td>
+             <td>43 Und</td>
+         </tr>
+  
+  <tr>
+             <td class="first-column">U MASS</td>
+             <td class="categories-border-right">09/13</td>
+             <td colspan="2" style="color: black !important;"></td>
+             <td colspan="3" style="color: black !important;"></td>
          </tr>
         <tr style="background-color: #030919;color:white;">
                 <td class="first-column">SITE/ FOE </td>
@@ -244,12 +251,6 @@
             </tr>
        
   
-     <tr>
-                <td class="first-column">@ Iowa St</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-6 OU Game Two</td>
-            </tr>
      <tr>
                 <td class="first-column">U MASS</td>
                 <td class="categories-border-right">09/13</td>
@@ -666,5 +667,5 @@ function toggleColumnsIowa(selectedColumn) {
         g1Data3.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g2'); });
 </script>

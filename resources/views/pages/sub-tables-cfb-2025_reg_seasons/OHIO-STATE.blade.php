@@ -222,15 +222,37 @@
                 @endauth
                 <td>46' Und</td>
             </tr>
-            
 
-            
-     <tr>
+            <tr>
                 <td class="first-column">GRAMBLING</td>
                 <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>70-0</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td></td>
             </tr>
+            
+     <tr>
+                <td class="first-column">OHIO</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Three</td>
+            </tr>
+
            
         <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
@@ -242,13 +264,6 @@
             </tr>
         
 
-            
-     <tr>
-                <td class="first-column">GRAMBLING</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-6 OU Game Two</td>
-            </tr>
      <tr>
                 <td class="first-column">OHIO</td>
                 <td class="categories-border-right">09/13</td>
@@ -669,6 +684,6 @@ function toggleColumnsOhioState(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsOhioState('g1');
+    toggleColumnsOhioState('g2');
 });
 </script>

@@ -209,10 +209,10 @@ padding: 0px 5px !important;
                 <td class="first-column">LA MONROE</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-37</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>73-0</td>
+                <td style="text-align: center;">-34'</td>
+                <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -220,12 +220,12 @@ padding: 0px 5px !important;
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-37</td>
+                <td style="text-align: center;">-34'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td>51</td>
+                <td>49 OVR</td>
             </tr>
         <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
@@ -326,11 +326,11 @@ padding: 0px 5px !important;
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>14-5</h6>
+                <h6>15-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>13-5</h6>
+                <h6>14-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -368,11 +368,11 @@ padding: 0px 5px !important;
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>3-3</h6>
+                <h6>4-3</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>14-9</h6>
+                <h6>15-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -386,7 +386,7 @@ padding: 0px 5px !important;
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">ROLL TIDE Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-3 • FAVS: 5-5 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 1-3 • FAVS: 6-5 • DOGS: 0-0</h6>
         
     </div>
 
@@ -470,20 +470,17 @@ padding: 0px 5px !important;
                         
                         <!-- Data Rows for G2 -->
                         <div id="alabama-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="alabama-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="alabama-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6>&nbsp;</h6>
-                        </div>
                     </div>
                 </div>
 
@@ -677,6 +674,6 @@ function toggleColumnsAlabama(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsAlabama('g1');
+    toggleColumnsAlabama('g2');
 });
 </script>

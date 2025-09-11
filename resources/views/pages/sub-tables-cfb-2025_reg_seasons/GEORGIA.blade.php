@@ -213,14 +213,39 @@
                 @endauth
                 <td>51 OVR</td>
             </tr>
+
+            <tr>
+                <td class="first-column">AUSTIN PEAY</td>
+                <td class="categories-border-right">09/06</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28-6</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right">HFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td></td>
+            </tr>
             
 
      <tr>
-                <td class="first-column">AUSTIN PEAY</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
+                <td class="first-column">@ Tennessee •</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
+
+
         <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -230,12 +255,6 @@
             </tr>
             
 
-     <tr>
-                <td class="first-column">AUSTIN PEAY</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ Tennessee •</td>
                 <td class="categories-border-right">09/13</td>
@@ -650,6 +669,6 @@ function toggleColumnsGeorgia(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsGeorgia('g1');
+    toggleColumnsGeorgia('g2');
 });
 </script>

@@ -222,10 +222,10 @@
                 <td class="first-column">MICHIGAN</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-5'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-13</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -233,12 +233,18 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;">-4</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td>46'</td>
+                <td>44 Und</td>
+            </tr>
+     <tr>
+                <td class="first-column">@ Temple</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #A90533;color:white !important;">
                     <td class="first-column"></td>
@@ -249,13 +255,6 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
 
-
-     <tr>
-                <td class="first-column">MICHIGAN</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ Temple</td>
                 <td class="categories-border-right">09/13</td>
@@ -341,11 +340,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>10-8</h6>
+                <h6>11-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>9-7</h6>
+                <h6>10-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -379,7 +378,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>10-12</h6>
+                <h6>11-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -387,7 +386,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>8-9</h6>
+                <h6>9-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -401,7 +400,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 2-0 • FAVS: 7-2 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 2-0 • FAVS: 8-2 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper" style="padding: 10px 0px !important;">
@@ -426,9 +425,6 @@
                     <h6>20-7 off Su Win vs Nconf</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6></h6>
-                </div>
             </div>
             
             @auth
@@ -473,16 +469,13 @@
                         </div>
                         
                         <div id="oklahoma-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="oklahoma-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6>&nbsp;</h6>
-                        </div>
                     </div>
                 </div>
 
@@ -589,11 +582,11 @@
             <div class="border-sky-blue-black-solid-header-between-white">
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>2-1</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>1-0</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>H Dog</h6>
@@ -628,7 +621,7 @@
             <div class="">
             <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>5-6</h6>
+                    <h6>6-6</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
@@ -640,7 +633,7 @@
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>4-5</h6>
+                    <h6>5-5</h6>
                 </div>
             </div>
         </div>
@@ -675,5 +668,5 @@ function toggleColumnsOklahoma(selectedColumn) {
         g1Data3.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsOklahoma('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsOklahoma('g2'); });
 </script>

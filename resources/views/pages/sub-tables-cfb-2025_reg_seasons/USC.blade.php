@@ -216,10 +216,10 @@
               <td class="first-column">GA SOUTHER</td>
               <td class="categories-border-right">09/06</td>
               @auth
-              <td class="categories-border-right" style="text-align: center !important;"></td>
-              <td></td>
-              <td style="text-align: center;">-28</td>
-              <td class="categories-border-right"></td>
+              <td class="categories-border-right" style="text-align: center !important;">W</td>
+              <td>31-13</td>
+              <td style="text-align: center;">-29</td>
+              <td class="categories-border-right">HFW</td>
               @else
               <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                   <span style="font-size: 14px;">🔒</span>
@@ -227,13 +227,19 @@
               <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                   <span style="font-size: 14px;">🔒</span>
               </td>
-              <td style="text-align: center;">-28</td>
+              <td style="text-align: center;">-29</td>
               <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                   <span style="font-size: 14px;">🔒</span>
               </td>
               @endauth
-              <td>62</td>
+              <td>62 Und</td>
           </tr>
+     <tr>
+                <td class="first-column">@ Purdue •</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-1 ATS Game Three</td>
+            </tr>
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -242,13 +248,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
      
-   
-     <tr>
-                <td class="first-column">GA SOUTHER</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ Purdue •</td>
                 <td class="categories-border-right">09/13</td>
@@ -334,11 +333,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>12-8</h6>
+                <h6>13-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>11-6</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -372,7 +371,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
             <h6 style="margin-top:0px;">Off Loss</h6>
@@ -384,7 +383,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>8-12</h6>
+                <h6>9-12</h6>
             </div> 
         </div> 
    </div>
@@ -394,7 +393,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t" >
         <h6 class="fourteen-px">TROJANS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 1-1 • FAVS: 7-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 7-1 • AWAY: 1-1 • FAVS: 8-2 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t" style="    padding: 10px 0px !important;">
@@ -459,15 +458,15 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="usc-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="usc-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="usc-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
@@ -669,7 +668,7 @@ function toggleColumnsUsc(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsUsc('g1');
+    toggleColumnsUsc('g2');
 });
 </script>
 

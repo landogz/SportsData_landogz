@@ -228,10 +228,10 @@
                 <td class="first-column">BALL ST</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-3</td>
                 <td style="text-align: center;">-43'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -244,7 +244,14 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td>53'</td>
+                <td>52 Und</td>
+            </tr>
+            
+     <tr>
+                <td class="first-column">S ALABAMA</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #002B5C;color: white;">
             <td class="first-column"></td>
@@ -256,12 +263,6 @@
             </tr>
         
 
-     <tr>
-                <td class="first-column">BALL ST</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 ATS Game Two</td>
-            </tr>
      <tr>
                 <td class="first-column">S ALABAMA</td>
                 <td class="categories-border-right">09/13</td>
@@ -346,11 +347,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>9-11</h6>
+                <h6>9-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>6-8</h6>
+                <h6>6-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -384,7 +385,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>4-10</h6>
+                <h6>4-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -396,7 +397,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>7-3</h6>
+                <h6>7-4</h6>
             </div> 
         </div> 
    </div>
@@ -406,7 +407,7 @@
 <div class="purple-yellow-auburn-solid-table-auburn">
     <div class="border-purple-yellow-auburn-solid-header">
         <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-0 • FAVS: 3-2 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 1-0 • FAVS: 4-2 • DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-purple-yellow-auburn-wrapper" style="padding: 10px 0px !important;">
@@ -431,9 +432,6 @@
                     <h6>1-7 off DD Su Win</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6></h6>
-                </div>
             </div>
             
             @auth
@@ -474,20 +472,17 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="auburn-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="auburn-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="auburn-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6>&nbsp;</h6>
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6>&nbsp;</h6>
-                        </div>
                     </div>
                 </div>
 
@@ -677,5 +672,5 @@ function toggleColumnsAuburn(selectedColumn) {
         g1Data3.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g2'); });
 </script>

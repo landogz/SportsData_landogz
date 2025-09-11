@@ -254,10 +254,10 @@
                 <td class="first-column">ARMY</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-24</td>
                 <td style="text-align: center;">-17</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -270,7 +270,13 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td>47</td>
+                <td>48 Und</td>
+            </tr>
+     <tr>
+                <td class="first-column">@ ARIZONA •</td>
+                <td class="categories-border-right">09/12</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 OU Game Four</td>
             </tr>
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
@@ -281,13 +287,6 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
       
-
-     <tr>
-                <td class="first-column">ARMY</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ ARIZONA •</td>
                 <td class="categories-border-right">09/12</td>
@@ -372,11 +371,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>12-6</h6>
+                <h6>12-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>12-5</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -410,7 +409,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>11-15</h6>
+                <h6>11-16</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -422,7 +421,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>6-5</h6>
+                <h6>6-6</h6>
             </div> 
         </div> 
    </div>
@@ -432,7 +431,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
         <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-3 • FAVS: 3-5 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 0-3 • FAVS: 3-6 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats" style="padding: 10px 0px !important;">
@@ -472,9 +471,6 @@
                     <h6>16-5 vs Foe off Su Loss</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6></h6>
-                </div>
             </div>
             
             @auth
@@ -515,20 +511,17 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="kansas-st-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="kansas-st-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="kansas-st-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6>&nbsp;</h6>
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6>&nbsp;</h6>
-                        </div>
                     </div>
                 </div>
 
@@ -719,5 +712,5 @@ function toggleColumnsKansasSt(selectedColumn) {
         g1Data3.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsKansasSt('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsKansasSt('g2'); });
 </script>
