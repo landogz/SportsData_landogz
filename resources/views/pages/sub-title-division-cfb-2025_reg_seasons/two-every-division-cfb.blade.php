@@ -136,7 +136,7 @@
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
                     @auth
-                    <h6>0-0</h6>
+                    <h6>5-2</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -144,7 +144,7 @@
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
                     @auth
-                    <h6>0-0</h6>
+                    <h6>2-4</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -152,7 +152,7 @@
                 <div class="py-1">
                     <h6>OU</h6>
                     @auth
-                    <h6>0-0</h6>
+                    <h6>3-4</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
