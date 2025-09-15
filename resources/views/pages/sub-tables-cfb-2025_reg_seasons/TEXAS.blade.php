@@ -211,7 +211,13 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>46' Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr> 
 
             <tr>
@@ -234,7 +240,13 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>52 Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
             
      <tr>
