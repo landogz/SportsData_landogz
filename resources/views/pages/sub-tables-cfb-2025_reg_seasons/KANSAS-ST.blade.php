@@ -270,13 +270,51 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>48 Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
      <tr>
                 <td class="first-column">@ ARIZONA •</td>
                 <td class="categories-border-right">09/12</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-23</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">RFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>56' Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+             
+     <tr>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">09/20</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>               
+                <td></td>
             </tr>
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
@@ -287,12 +325,6 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
       
-     <tr>
-                <td class="first-column">@ ARIZONA •</td>
-                <td class="categories-border-right">09/12</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 OU Game Four</td>
-            </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">09/20</td>
@@ -390,11 +422,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>7-13</h6>
+                <h6>7-14</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6>3-10</h6>
+                <h6>3-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -413,11 +445,11 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>8-2</h6>
+                <h6>8-3</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -431,7 +463,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
         <h6 class="fourteen-px">WILDCATS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 0-3 • FAVS: 3-6 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 3-0 • AWAY: 2-5 • FAVS: 3-5 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats" style="padding: 10px 0px !important;">
@@ -458,17 +490,42 @@
                 </div>
                 -->
                 
-                <!-- NEW Q1T 2021 DATA -->
+                <!-- G1 Tendencies Data -->
+                <div id="kansas-st-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>7-1 Home vs Foe off Hm Game</h6>
+                        <h6>7-1 Home vs Foe off Hm Game</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>16-4 off Non Lined Game</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>16-5 vs Foe off Su Loss</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>16-4 off Non Lined Game</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="kansas-st-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>8-2 off AFL vs Conf Foes</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>16-5 vs Foe off Su Loss</h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>21-10 off Away Game</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>19-6 Home vs Foe w Revenge</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
 
             </div>
@@ -490,15 +547,15 @@
                         
                         <!-- Data Rows for G1 -->
                         <div id="kansas-st-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="kansas-st-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="kansas-st-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -511,15 +568,15 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="kansas-st-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="kansas-st-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="kansas-st-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6>&nbsp;</h6>
                         </div>
                         
                     </div>
@@ -584,11 +641,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>6-8</h6>
+                <h6>6-9</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-7</h6>
+                <h6>2-8</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -611,7 +668,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>4-9</h6>
+                <h6>4-10</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -695,6 +752,10 @@ function toggleColumnsKansasSt(selectedColumn) {
     const g2Data = document.getElementById('kansas-st-g2-data');
     const g2Data2 = document.getElementById('kansas-st-g2-data-2');
     const g2Data3 = document.getElementById('kansas-st-g2-data-3');
+
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('kansas-st-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('kansas-st-tendencies-g2-data');
     
     if (selectedColumn === 'g1') {
         g1Data.style.display = 'flex';
@@ -703,6 +764,10 @@ function toggleColumnsKansasSt(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         g2Data.style.display = 'flex';
         g2Data2.style.display = 'flex';
@@ -710,6 +775,10 @@ function toggleColumnsKansasSt(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 document.addEventListener('DOMContentLoaded', function() { toggleColumnsKansasSt('g2'); });

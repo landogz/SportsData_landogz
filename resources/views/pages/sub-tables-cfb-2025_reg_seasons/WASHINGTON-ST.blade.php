@@ -349,20 +349,42 @@
                     <h6>HUSKIES Q2 TENDENCIES</h6>
                 </div>
 
+                <!-- G1 Tendencies Data -->
+                <div id="washington-st-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 vs foe allowed 35 > pts</h6>
+                        <h6>0-0 vs foe allowed 35 > pts</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6>0-0 off DD ATS win</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6>0-0 vs foe allowed 35 ></h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6>0-0 favs (( 0-0 vs 500 > ))</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 off DD ATS win</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="washington-st-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 vs foe allowed 35 ></h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 favs (( 0-0 vs 500 > ))</h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
                 </div>
             </div>
             

@@ -349,44 +349,130 @@
                     <h6>CARDINALS Q2 TENDENCIES</h6>
                 </div>
 
+                <!-- G1 Tendencies Data -->
+                <div id="louisville-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0vs Foe off DD Loss</h6>
+                        <h6>0-0vs Foe off DD Loss</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6>0-0 Favs vs Foe off Loss</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6>0-0 Favs 3 > & < 12 Pts</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6>0-0 aft Score < 30 Pts</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 Favs vs Foe off Loss</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="louisville-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 Favs 3 > & < 12 Pts</h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 aft Score < 30 Pts</h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
                 </div>
             </div>
             
+            @auth
             <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="louisville-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex louisville-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsLouisville('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                   
+                        
+                        <!-- Data Rows for G1 -->
+                        <div id="louisville-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="louisville-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="louisville-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="louisville-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex louisville-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsLouisville('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="louisville-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="louisville-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="louisville-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+            </div>
+            @else
+            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div style="flex: 1;">
+                        
+                        <!-- Data Rows for G1 -->
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                        </div>
+                    </div>
                 </div>
             </div>
+            @endauth
         </div>
     </div>
 
@@ -519,3 +605,37 @@
         </div>
     </div>
 </div>
+
+<script>
+function toggleColumnsLouisville(selectedColumn) {
+    const g1Data = document.getElementById('louisville-g1-data');
+    const g1Data2 = document.getElementById('louisville-g1-data-2');
+    const g1Data3 = document.getElementById('louisville-g1-data-3');
+    const g2Data = document.getElementById('louisville-g2-data');
+    const g2Data2 = document.getElementById('louisville-g2-data-2');
+    const g2Data3 = document.getElementById('louisville-g2-data-3');
+    
+    if (selectedColumn === 'g1') {
+        // Show G1 data, hide G2 data
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        // Show G2 data, hide G1 data
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+    }
+}
+
+// Initialize with G1 active by default
+document.addEventListener('DOMContentLoaded', function() {
+    toggleColumnsLouisville('g1');
+});
+</script>
