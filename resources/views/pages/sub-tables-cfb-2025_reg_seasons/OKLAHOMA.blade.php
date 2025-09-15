@@ -199,7 +199,7 @@
                 <td class="categories-border-right">08/30</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>35-0</td>
+                <td>35-3</td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 @else
@@ -215,14 +215,52 @@
                 </td>
                 @endauth
                 <td></td>
-            </tr>
-
+                        </tr>
+            
 
             <tr>
                 <td class="first-column">MICHIGAN</td>
                 <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-13</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td>44 Und</td>
+            </tr>
+     <tr>
+                <td class="first-column">@ Temple</td>
+                <td class="categories-border-right">09/13</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-24'</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-24'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td>51'</td>
             </tr>
         <tr style="background-color: #A90533;color:white !important;">
                     <td class="first-column"></td>
@@ -233,13 +271,6 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
 
-
-     <tr>
-                <td class="first-column">MICHIGAN</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ Temple</td>
                 <td class="categories-border-right">09/13</td>
@@ -325,11 +356,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>10-8</h6>
+                <h6>11-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>9-7</h6>
+                <h6>10-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -363,7 +394,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>10-12</h6>
+                <h6>11-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -371,7 +402,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>8-9</h6>
+                <h6>9-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -385,16 +416,16 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 2-0 • FAVS: 7-2 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 2-0 • FAVS: 8-2 • DOGS: 0-0</h6>
     </div>
 
-    <div class="tendencies-sky-blue-black-wrapper">
+    <div class="tendencies-sky-blue-black-wrapper" style="padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/oklahoma.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
                     <h6>SOONERS Q1 TENDENCIES</h6>
                 </div>
 
@@ -410,32 +441,60 @@
                     <h6>20-7 off Su Win vs Nconf</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6></h6>
-                </div>
             </div>
             
             @auth
             <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="oklahoma-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex oklahoma-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsOklahoma('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                   
+                        
+                        <!-- Data Rows for G1 -->
+                        <div id="oklahoma-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6></h6>
+                        </div>
+                        
+                        <div id="oklahoma-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="oklahoma-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="oklahoma-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex oklahoma-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsOklahoma('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="oklahoma-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="oklahoma-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="oklahoma-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>&nbsp;</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>&nbsp;</h6>
-                </div>
             </div>
             @else
             <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -466,7 +525,7 @@
         </div>
     </div>
 
-    <div class="tendencies-sky-blue-black-wrapper">
+    <div class="tendencies-sky-blue-black-wrapper" >
         <div class="outline-tendencies w-100">
             <h6>SOONERS ATS RESULTS VS SEC FOES SINCE 2022</h6>
         </div>
@@ -539,11 +598,11 @@
             <div class="border-sky-blue-black-solid-header-between-white">
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>2-1</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>1-0</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>H Dog</h6>
@@ -578,7 +637,7 @@
             <div class="">
             <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>5-6</h6>
+                    <h6>6-6</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
@@ -590,7 +649,7 @@
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>4-5</h6>
+                    <h6>5-5</h6>
                 </div>
             </div>
         </div>
@@ -599,3 +658,31 @@
         
     </div>
 </div>
+
+<script>
+function toggleColumnsOklahoma(selectedColumn) {
+    const g1Data = document.getElementById('oklahoma-g1-data');
+    const g1Data2 = document.getElementById('oklahoma-g1-data-2');
+    const g1Data3 = document.getElementById('oklahoma-g1-data-3');
+    const g2Data = document.getElementById('oklahoma-g2-data');
+    const g2Data2 = document.getElementById('oklahoma-g2-data-2');
+    const g2Data3 = document.getElementById('oklahoma-g2-data-3');
+    
+    if (selectedColumn === 'g1') {
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+    }
+}
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsOklahoma('g2'); });
+</script>

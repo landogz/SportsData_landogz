@@ -215,9 +215,49 @@
    <tr>
               <td class="first-column">GA SOUTHER</td>
               <td class="categories-border-right">09/06</td>
-              <td colspan="2" style="color: black !important;"></td>
-              <td colspan="3" style="color: black !important;"></td>
+              @auth
+              <td class="categories-border-right" style="text-align: center !important;">W</td>
+              <td>31-13</td>
+              <td style="text-align: center;">-29</td>
+              <td class="categories-border-right">HFW</td>
+              @else
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td style="text-align: center;">-29</td>
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              @endauth
+              <td>62 Und</td>
           </tr>
+
+                
+     <tr>
+                <td class="first-column">@ Purdue •</td>
+                <td class="categories-border-right">09/13</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td>58'</td>
+            </tr>
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -226,13 +266,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
      
-   
-     <tr>
-                <td class="first-column">GA SOUTHER</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ Purdue •</td>
                 <td class="categories-border-right">09/13</td>
@@ -318,11 +351,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>12-8</h6>
+                <h6>13-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>11-6</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -356,7 +389,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
             <h6 style="margin-top:0px;">Off Loss</h6>
@@ -368,7 +401,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>8-12</h6>
+                <h6>9-12</h6>
             </div> 
         </div> 
    </div>
@@ -376,23 +409,23 @@
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
-    <div class="border-dark-red-light-brown-solid-header-usc-t">
+    <div class="border-dark-red-light-brown-solid-header-usc-t" >
         <h6 class="fourteen-px">TROJANS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 1-1 • FAVS: 7-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 7-1 • AWAY: 1-1 • FAVS: 8-2 • DOGS: 1-0</h6>
     </div>
 
-    <div class="tendencies-dark-red-light-brown-wrapper-usc-t">
+    <div class="tendencies-dark-red-light-brown-wrapper-usc-t" style="    padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/usc.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 37px;">
                     <h6>TROJANS Q1 TENDENCIES</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>11-3 L13 [ 7-2 HF's ]</h6>
+                    <h6>11-3 L14 [ 7-2 HF's ]</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -407,20 +440,53 @@
             
             @auth
             <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="usc-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex usc-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsUsc('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                   
+                        
+                        <!-- Data Rows for G1 -->
+                        <div id="usc-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="usc-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="usc-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="usc-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex usc-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsUsc('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="usc-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="usc-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="usc-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -433,20 +499,27 @@
                     </h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div style="flex: 1;">
+                        
+                        <!-- Data Rows for G1 -->
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                        </div>
+                    </div>
                 </div>
             </div>
             @endauth
@@ -582,3 +655,38 @@
         </div>
     </div>
 </div>
+
+<script>
+function toggleColumnsUsc(selectedColumn) {
+    const g1Data = document.getElementById('usc-g1-data');
+    const g1Data2 = document.getElementById('usc-g1-data-2');
+    const g1Data3 = document.getElementById('usc-g1-data-3');
+    const g2Data = document.getElementById('usc-g2-data');
+    const g2Data2 = document.getElementById('usc-g2-data-2');
+    const g2Data3 = document.getElementById('usc-g2-data-3');
+    
+    if (selectedColumn === 'g1') {
+        // Show G1 data, hide G2 data
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        // Show G2 data, hide G1 data
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+    }
+}
+
+// Initialize with G1 active by default
+document.addEventListener('DOMContentLoaded', function() {
+    toggleColumnsUsc('g2');
+});
+</script>
+

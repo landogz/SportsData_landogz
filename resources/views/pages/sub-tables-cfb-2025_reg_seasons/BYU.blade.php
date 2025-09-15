@@ -219,8 +219,32 @@
      <tr>
                 <td class="first-column">STANFORD</td>
                 <td class="categories-border-right">09/06</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-3</td>
+                <td style="text-align: center;">-19'</td>
+                <td class="categories-border-right">HFW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-19'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td>43' Und</td>
+            </tr>
+            
+
+     <tr>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 ATS Game Two</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #003876;color:white;">
                 <td class="first-column"></td>
@@ -231,12 +255,6 @@
             </tr>
        
 
-     <tr>
-                <td class="first-column">STANFORD</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 ATS Game Two</td>
-            </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">09/13</td>
@@ -322,11 +340,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>8-8</h6>
+                <h6>9-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>5-6</h6>
+                <h6>6-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -360,7 +378,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>11-9</h6>
+                <h6>12-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -372,7 +390,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>8-6</h6>
+                <h6>9-6</h6>
             </div> 
         </div> 
    </div>
@@ -383,16 +401,16 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-byu">
         <h6 class="fourteen-px">COUGARS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 4-1 • FAVS: 4-1 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 4-1 • FAVS: 5-1 • DOGS: 2-1</h6>
     </div>
 
-    <div class="tendencies-light-red-light-blue-wrapper-byu">
+    <div class="tendencies-light-red-light-blue-wrapper-byu" style="padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/byu.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
                     <h6>COUGARS Q1 TENDENCIES</h6>
                 </div>
 
@@ -415,25 +433,58 @@
             
             @auth
             <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="byu-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex byu-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsByu('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                   
+                        
+                        <!-- Data Rows for G1 -->
+                        <div id="byu-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6></h6>
+                        </div>
+                        
+                        <div id="byu-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="byu-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="byu-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex byu-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsByu('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="byu-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="byu-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">   
+                                                 <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+
+                        </div>
+                        
+                        <div id="byu-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">                
+                                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+
+                        </div>
+                        
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>&nbsp;</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>&nbsp;</h6>
-                </div>
             </div>
             @else
             <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -595,3 +646,31 @@
         
     </div>
 </div>
+
+<script>
+function toggleColumnsByu(selectedColumn) {
+    const g1Data = document.getElementById('byu-g1-data');
+    const g1Data2 = document.getElementById('byu-g1-data-2');
+    const g1Data3 = document.getElementById('byu-g1-data-3');
+    const g2Data = document.getElementById('byu-g2-data');
+    const g2Data2 = document.getElementById('byu-g2-data-2');
+    const g2Data3 = document.getElementById('byu-g2-data-3');
+    
+    if (selectedColumn === 'g1') {
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+    }
+}
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsByu('g2'); });
+</script>
