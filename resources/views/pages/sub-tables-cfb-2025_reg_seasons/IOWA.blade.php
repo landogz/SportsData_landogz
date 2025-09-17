@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-iowa">
     <div class="border-dark-red-light-brown-outline-header-iowa">
         <div>
-            <h6>RUSH: 157</h6>
+            <h6>RUSH: 166</h6>
             <h6>OYPR: 4.2</h6>
-            <h6>PASS: 129</h6>
+            <h6>PASS: 159</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 91</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 216</h6>
+            <h6>RUSH: 65</h6>
+            <h6>DYPR: 2.3</h6>
+            <h6>PASS: 114</h6>
         </div>
     </div>
 
@@ -233,17 +233,23 @@
                  <span style="font-size: 14px;">🔒</span>
              </td>
              @endauth
+             @auth
              <td>43 Und</td>
+             @else
+             <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                 <span style="font-size: 14px;">🔒</span>
+             </td>
+             @endauth
          </tr>
   
   <tr>
              <td class="first-column">U MASS</td>
              <td class="categories-border-right">09/13</td>
              @auth
-             <td class="categories-border-right" style="text-align: center !important;"></td>
-             <td></td>
-             <td style="text-align: center;">-34'</td>
-             <td class="categories-border-right"></td>
+             <td class="categories-border-right" style="text-align: center !important;">W</td>
+             <td>47-7</td>
+             <td style="text-align: center;">-35</td>
+             <td class="categories-border-right">HFW</td>
              @else
              <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                  <span style="font-size: 14px;">🔒</span>
@@ -251,13 +257,30 @@
              <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                  <span style="font-size: 14px;">🔒</span>
              </td>
-             <td style="text-align: center;">-34'</td>
+             <td style="text-align: center;">-35</td>
              <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                  <span style="font-size: 14px;">🔒</span>
              </td>
              @endauth
-             <td>44</td>
+             @auth
+             <td>45 OVR</td>
+             @else
+             <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                 <span style="font-size: 14px;">🔒</span>
+             </td>
+             @endauth
          </tr>
+         
+  
+     <tr>
+                <td class="first-column">@ Rutgers •</td>
+                <td class="categories-border-right">09/20</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>               
+                <td></td>
+            </tr>
         <tr style="background-color: #030919;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>
@@ -267,12 +290,6 @@
             </tr>
        
   
-     <tr>
-                <td class="first-column">U MASS</td>
-                <td class="categories-border-right">09/13</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ Rutgers •</td>
                 <td class="categories-border-right">09/20</td>
@@ -353,11 +370,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>9-13</h6>
+                <h6>10-13</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>8-11</h6>
+                <h6>9-11</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -395,7 +412,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>3-2</h6>
+                <h6>4-2</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -403,7 +420,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>6-7</h6>
+                <h6>7-7</h6>
             </div> 
         </div> 
    </div>
@@ -412,8 +429,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
-        <h6 class="fourteen-px">HAWKEYES Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-0 • FAVS: 3-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HAWKEYES Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 3-2 • FAVS: 4-1 • DOGS: 1-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa" style="padding: 10px 0px !important;">
@@ -423,23 +440,45 @@
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
-                    <h6>HAWKEYES Q1 TENDENCIES</h6>
+                    <h6>HAWKEYES Q2 TENDENCIES</h6>
                 </div>
 
+                <!-- G1 Tendencies Data -->
+                <div id="iowa-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>4-0 Away One w Revenge</h6>
+                        <h6>4-0 Away One w Revenge</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>6-1 off HF Role</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>17-6 vs New Foe ( Ø rvg L3Y )</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>6-1 off HF Role</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="iowa-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>17-8 off HFW ( 10-3 vs Rvng )</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>17-6 vs New Foe ( Ø rvg L3Y )</h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>20-6 vs Foe off DD Home Win</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6></h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>1-5 off FCS Game</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
             </div>
             
@@ -489,10 +528,6 @@
                         </div>
                         
                         <div id="iowa-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6>&nbsp;</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6>&nbsp;</h6>
                         </div>
                     </div>
@@ -666,6 +701,11 @@ function toggleColumnsIowa(selectedColumn) {
     const g2Data = document.getElementById('iowa-g2-data');
     const g2Data2 = document.getElementById('iowa-g2-data-2');
     const g2Data3 = document.getElementById('iowa-g2-data-3');
+
+
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('iowa-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('iowa-tendencies-g2-data');
     
     if (selectedColumn === 'g1') {
         g1Data.style.display = 'flex';
@@ -674,6 +714,10 @@ function toggleColumnsIowa(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         g2Data.style.display = 'flex';
         g2Data2.style.display = 'flex';
@@ -681,6 +725,10 @@ function toggleColumnsIowa(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g2'); });

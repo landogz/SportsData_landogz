@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-arizona-st">
     <div class="border-dark-red-light-brown-outline-header-arizona-st">
         <div>
-            <h6>RUSH: 201</h6>
-            <h6>OYPR: 4.8</h6>
-            <h6>PASS: 230</h6>
+            <h6>RUSH: 248</h6>
+            <h6>OYPR: 5.3</h6>
+            <h6>PASS: 135</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 119</h6>
-            <h6>DYPR: 3.9</h6>
-            <h6>PASS: 211</h6>
+            <h6>RUSH: 93</h6>
+            <h6>DYPR: 2.6</h6>
+            <h6>PASS: 232</h6>
         </div>
     </div>
 
@@ -234,16 +234,22 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>59 Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
      <tr>
                 <td class="first-column">TEXAS ST</td>
                 <td class="categories-border-right">09/13</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-14'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-15</td>
+                <td style="text-align: center;">-18'</td>
+                <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -251,12 +257,27 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-14'</td>
+                <td style="text-align: center;">-18'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td>59</td>
+                @auth
+                <td>61' Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+     <tr>
+                <td class="first-column">@ Baylor •</td>
+                <td class="categories-border-right">09/20</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>               
+                <td></td>
             </tr>
         <tr style="background-color: #FEC559;color:#A2224B;">
                 <td class="first-column"> </td>
@@ -265,13 +286,7 @@
                 <td colspan="2" style="color: #A2224B !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: #A2224B !important;">GAME NO. MRT</td>
             </tr>
-         
-     <tr>
-                <td class="first-column">TEXAS ST</td>
-                <td class="categories-border-right">09/13</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+       
      <tr>
                 <td class="first-column">@ Baylor •</td>
                 <td class="categories-border-right">09/20</td>
@@ -352,11 +367,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>10-8</h6>
+                <h6>11-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>5-1</h6>
+                <h6>6-1</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -364,7 +379,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6>8-4</h6>
+                <h6>9-4</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -394,11 +409,11 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>12-7</h6>
+                <h6>13-7</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>9-12</h6>
+                <h6>10-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -411,8 +426,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-arizona-st">
     <div class="border-dark-red-light-brown-solid-header-arizona-st">
-        <h6 class="fourteen-px">SUN DEVILS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-2 • FAVS: 2-2 • DOGS: 1-3</h6>
+        <h6 class="fourteen-px">SUN DEVILS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 2-1 • FAVS: 6-2 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st" style="padding: 10px 0px !important;">
@@ -422,7 +437,7 @@
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
-                    <h6>SUN DEVILS Q1 TENDENCIES</h6>
+                    <h6>SUN DEVILS Q2 TENDENCIES</h6>
                 </div>
 
                 <!-- OLD DATA COMMENTED OUT
@@ -439,17 +454,34 @@
                 </div>
                 -->
                 
-                <!-- NEW Q1T 2021 DATA -->
+                <!-- G1 Tendencies Data -->
+                <div id="arizona-state-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>5-14 ( 1-9 Favs ) vs +500 Foes</h6>
+                        <h6>5-14 ( 1-9 Favs ) vs +500 Foes</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>8-17 L25 Games ( 4-11 Favs )</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>4-11 oU 500+</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>8-17 L25 Games ( 4-11 Favs )</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="arizona-state-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>26-8 vs BIG12 off Home Gm</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>4-11 oU 500+</h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>13-3 Away ( 8-2 Foe off Win )</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>1-6 Away vs Foe off FCS Game</h6>
+                    </div>
                 </div>
 
             </div>
@@ -471,15 +503,15 @@
                         
                         <!-- Data Rows for G1 -->
                         <div id="arizona-state-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="arizona-state-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="arizona-state-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -492,15 +524,15 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="arizona-state-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="arizona-state-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="arizona-state-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                     </div>
@@ -674,6 +706,10 @@ function toggleColumnsArizonaState(selectedColumn) {
     const g2Data = document.getElementById('arizona-state-g2-data');
     const g2Data2 = document.getElementById('arizona-state-g2-data-2');
     const g2Data3 = document.getElementById('arizona-state-g2-data-3');
+
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('arizona-state-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('arizona-state-tendencies-g2-data');
     
     if (selectedColumn === 'g1') {
         g1Data.style.display = 'flex';
@@ -682,6 +718,10 @@ function toggleColumnsArizonaState(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         g2Data.style.display = 'flex';
         g2Data2.style.display = 'flex';
@@ -689,6 +729,10 @@ function toggleColumnsArizonaState(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 document.addEventListener('DOMContentLoaded', function() { toggleColumnsArizonaState('g2'); });

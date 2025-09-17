@@ -157,9 +157,9 @@
 <div class="red-brown-table">
     <div class="border-red-brown-outline-header">
         <div>
-            <h6>RUSH: 203</h6>
-            <h6>OYPR: 5.3</h6>
-            <h6>PASS: 238</h6>
+            <h6>RUSH: 172</h6>
+            <h6>OYPR: 5.1</h6>
+            <h6>PASS: 252</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 103</h6>
+            <h6>RUSH: 110</h6>
             <h6>DYPR: 3.1</h6>
-            <h6>PASS: 193</h6>
+            <h6>PASS: 137</h6>
         </div>
     </div>
 
@@ -210,7 +210,13 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>55' OVR</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
 
             
@@ -235,7 +241,13 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>54 Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
 
             
@@ -243,8 +255,8 @@
                 <td class="first-column">VILLANOVA</td>
                 <td class="categories-border-right">09/13</td> 
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-0</td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 @else
@@ -261,8 +273,17 @@
                 @endauth
                 <td></td>
             </tr>
+            <tr>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">09/20</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>               
+                <td></td>
+            </tr>
             
-            
+  
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -273,12 +294,6 @@
             </tr>
        
   
-     <tr>
-                <td class="first-column">VILLANOVA</td>
-                <td class="categories-border-right">09/13</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 SUATS Game Three</td>
-            </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">09/20</td>
@@ -420,8 +435,8 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-0 • FAVS: 7-3 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-2 • FAVS: 3-5 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper" style="padding: 10px 0px !important;">
@@ -431,34 +446,45 @@
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
-                    <h6>NITTANY LIONS Q1 TENDENCIES</h6>
+                    <h6>NITTANY LIONS Q2 TENDENCIES</h6>
                 </div>
 
+                <!-- G1 Tendencies Data -->
+                <div id="penn-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>10-2 L12 Games</h6>
+                        <h6>10-2 L12 Games</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>10-3 vs New Foe L3Y</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>6-2 aft allow 14 < pts</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
 
-                <!-- OLD DATA COMMENTED OUT
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>6-1 off BB Wins</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="penn-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>6-1 vs +500 Foe Gm Away 2</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>6-1 favs 14 < pts</h6>
-                </div>
-                -->
-                
-                <!-- NEW Q1T 2021 DATA -->
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>10-3 vs New Foe L3Y</h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>7-3 Hm w Revenge ( 7-1 Dog )</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>6-2 aft allow 14 < pts</h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6>4-14 oU Hm both +500 W/loss</h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6></h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
             </div>
             
@@ -483,11 +509,11 @@
                         </div>
                         
                         <div id="penn-st-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="penn-st-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -500,15 +526,15 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="penn-st-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="penn-st-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="penn-st-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                     </div>
                 </div>
@@ -682,6 +708,10 @@ function toggleColumnsPennSt(selectedColumn) {
     const g2Data2 = document.getElementById('penn-st-g2-data-2');
     const g2Data3 = document.getElementById('penn-st-g2-data-3');
     
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('penn-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('penn-tendencies-g2-data');
+    
     if (selectedColumn === 'g1') {
         // Show G1 data, hide G2 data
         g1Data.style.display = 'flex';
@@ -690,6 +720,10 @@ function toggleColumnsPennSt(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+        
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         // Show G2 data, hide G1 data
         g2Data.style.display = 'flex';
@@ -698,6 +732,10 @@ function toggleColumnsPennSt(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+        
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 

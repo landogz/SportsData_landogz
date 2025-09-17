@@ -160,9 +160,9 @@
 <div class="orange-violet-table-lsu">
     <div class="border-orange-violet-outline-header-lsu">
         <div>
-            <h6>RUSH: 112</h6>
+            <h6>RUSH: 113</h6>
             <h6>OYPR: 3.9</h6>
-            <h6>PASS: 320</h6>
+            <h6>PASS: 235</h6>
         </div>
 
         <div class="title_align">
@@ -171,9 +171,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 136</h6>
-            <h6>DYPR: 4.2</h6>
-            <h6>PASS: 210</h6>
+            <h6>RUSH: 56</h6>
+            <h6>DYPR: 2.3</h6>
+            <h6>PASS: 204</h6>
         </div>
     </div>
 
@@ -213,7 +213,13 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>56' Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
             
      <tr>
@@ -236,17 +242,23 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                @auth
                 <td>49' Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
        
      <tr>
                 <td class="first-column">FLORIDA •</td>
                 <td class="categories-border-right">09/13</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-10</td>
                 <td style="text-align: center;">-9'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -259,7 +271,24 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td>49'</td>
+                @auth
+                <td>47' Und</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+            
+
+     <tr>
+                <td class="first-column">SE LOUISIANA</td>
+                <td class="categories-border-right">09/20</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>               
+                <td></td>
             </tr>
 
         <tr style="background-color: #4E2984;color:white !important;">
@@ -272,12 +301,6 @@
             </tr>
 
 
-     <tr>
-                <td class="first-column">FLORIDA •</td>
-                <td class="categories-border-right">09/13</td>
-                <td colspan="2" style="color: black !important;">4-1 L5</td>
-                <td colspan="3" style="color: black !important;">5-1 OU Game Three</td>
-            </tr>
      <tr>
                 <td class="first-column">SE LOUISIANA</td>
                 <td class="categories-border-right">09/20</td>
@@ -356,11 +379,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>13-8</h6>
+                <h6>14-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>9-6</h6>
+                <h6>10-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -394,7 +417,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -406,7 +429,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>5-7</h6>
+                <h6>6-7</h6>
             </div> 
         </div> 
    </div>
@@ -415,8 +438,8 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
-        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-3 • FAVS: 1-6 • DOGS: 2-0 </h6>
+        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 1-2 • FAVS: 3-4 • DOGS: 1-1 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper" style="padding: 10px 0px !important;">
@@ -443,21 +466,42 @@
                 </div>
                 -->
                 
-                <!-- NEW Q1T 2021 DATA -->
+                <!-- G1 Tendencies Data -->
+                <div id="lsu-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>9-2 aft score < 35 pts</h6>
+                        <h6>9-2 aft score < 35 pts</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>9-3 off ATS Win 6 > pts</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>15-4 vs Foes off Home Gm</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>9-3 off ATS Win 6 > pts</h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="lsu-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>15-4 vs Foes off Home Gm</h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6></h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6></h6>
+                    </div>
                 </div>
             </div>
             
@@ -478,7 +522,7 @@
                         
                         <!-- Data Rows for G1 -->
                         <div id="lsu-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="lsu-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
@@ -486,7 +530,7 @@
                         </div>
                         
                         <div id="lsu-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -499,15 +543,15 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="lsu-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="lsu-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="lsu-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6>&nbsp;</h6>
                         </div>
                         
                     </div>
@@ -553,11 +597,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>8-4</h6>
+                <h6>9-4</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-2</h6>
+                <h6>5-2</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -595,7 +639,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>9-0</h6>
+                <h6>10-0</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
@@ -681,6 +725,11 @@ function toggleColumnsLsu(selectedColumn) {
     const g2Data = document.getElementById('lsu-g2-data');
     const g2Data2 = document.getElementById('lsu-g2-data-2');
     const g2Data3 = document.getElementById('lsu-g2-data-3');
+
+    
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('lsu-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('lsu-tendencies-g2-data');
     
     if (selectedColumn === 'g1') {
         // Show G1 data, hide G2 data
@@ -690,6 +739,10 @@ function toggleColumnsLsu(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         // Show G2 data, hide G1 data
         g2Data.style.display = 'flex';
@@ -698,6 +751,10 @@ function toggleColumnsLsu(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 

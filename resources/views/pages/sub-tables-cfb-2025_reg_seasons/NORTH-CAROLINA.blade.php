@@ -348,20 +348,42 @@
                     <h6>TAR HEELS Q2 TENDENCIES</h6>
                 </div>
 
+                <!-- G1 Tendencies Data -->
+                <div id="north-carolina-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>4</h6>
+                        <h6>4</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6>n</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
+                <!-- G2 Tendencies Data -->
+                <div id="north-carolina-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>n</h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6></h6>
+                    </div>
                 </div>
             </div>
             
