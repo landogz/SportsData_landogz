@@ -101,7 +101,7 @@
 
     .tendecies-blue-light-gray-with-darker-wrapper-table-between { 
         display: flex;
-        justify-content: center;
+        justify-content: center; padding: 5px 0px;
         /* padding-inline: 20px; */
         margin: 0.5rem 0 1rem;
     }
@@ -125,7 +125,7 @@
 
     .border-blue-light-gray-with-darker-solid-header-between { 
         display: flex;
-        justify-content: center;
+        justify-content: center; padding: 5px 0px;
         /* padding-inline: 20px; */
     }
 
@@ -408,57 +408,73 @@
         <h6 class="fourteen-px">HOME: @auth 3-4 @else 🔒 @endauth • AWAY: @auth 4-6 @else 🔒 @endauth • FAVS: @auth 1-5 @else 🔒 @endauth • DOGS: @auth 5-8 @else 🔒 @endauth</h6>
     </div>
 
-    <div class="tendencies-blue-light-gray-with-darker-wrapper">
+    <div class="tendencies-blue-light-gray-with-darker-wrapper" style="    padding: 10px;">
         <div>
             <img src="{{ asset('img/helmets/LAS VEGAS RAIDERS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
                     <h6>RAIDERS Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
                     <h6>10-4 off Fav Role vs Ndiv</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
                     <h6>6-18 vs Foe off $ATS Loss</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
                     <h6>3-14 vs Foe off Home Loss</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
                     <h6>2-10 vs Foe off Away Game</h6>
                 </div>
             </div>
             
-            <div style="flex: 0.3;"><div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;"><h6>2025 RESULTS</h6>
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; margin-bottom: 0px !important;">
+                    <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G1</h6>
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G2</h6>
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G3</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                </div>                   
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>
         @else
         <div class="locked-content" style="cursor: pointer;width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                 <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
                     <span style="font-size: 16px;">🔒</span>
                     <span>Login Required</span>
@@ -468,16 +484,16 @@
             <div style="display: flex; gap: 20px;">
                 <!-- G1 Column -->
                 <div style="flex: 1;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">and data</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">🔒</h6>
                     </div>
                 </div>
