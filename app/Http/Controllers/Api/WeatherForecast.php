@@ -88,12 +88,82 @@ $team = Teams::where('team_id', $id)->firstOrFail();
                 return $pStart->between($startOfDay, $endOfDay);
             })->values();
         }
+       $shortForecast = $periods[0]['shortForecast'] ?? null;
+       $temperature =  $periods[0]['temperature'] ?? null;
+       $detailedForecast =  $periods[0]['detailedForecast']?? null;
+       $rainChance =  $periods[0]['probabilityOfPrecipitation']['value']?? null;
+       $windSpeed = $periods[0]['windSpeed']?? null;
+       $windDirection = $periods[0]['windDirection']?? null;
+       $icon = '';
+         switch (true) {
+            case str_contains($shortForecast, 'Rain Showers'):
+            case str_contains($shortForecast, 'Showers Likely'):
+            case str_contains($shortForecast, 'Chance Rain Showers'):
+            case str_contains($shortForecast, 'Slight Chance Rain Showers'):
+                $icon = 'rain.png';
+                break;
 
+            case str_contains($shortForecast, 'Thunderstorms'):
+                $icon = 'thunder.png';
+                 break;
+            case str_contains($shortForecast, 'Partly Sunny'):
+                $icon = 'haze.jpg';
+                 break;
+            case str_contains($shortForecast, 'Sunny'):
+                $icon = 'sunny.jpg';
+                 break;
+            case str_contains($shortForecast, 'Cloudy'):
+                $icon = 'cloudy.png';
+                 break;
+            case str_contains($shortForecast, 'Partly Clear'):
+                $icon = 'partlyClear.png';
+                 break;
+            case str_contains($shortForecast, 'Clear'):
+                $icon = 'clear.png';
+                 break;
+            case str_contains($shortForecast, 'Fog'):
+                $icon = 'fog.png';
+                 break;
+            case str_contains($shortForecast, 'Snow'):
+                $icon = 'snow.png';
+                 break;
+            case str_contains($shortForecast, 'Sleet'):
+            case str_contains($shortForecast, 'Freezing'):
+            case str_contains($shortForecast, 'Ice'):
+                $icon = 'sleet.png';
+                 break;
+            case str_contains($shortForecast, 'Haze'):
+                $icon = 'haze.png';
+                 break;
+            case str_contains($shortForecast, 'Smoke'):
+                $icon = 'smoke.png';
+                 break;
+            case str_contains($shortForecast, 'Dust'):
+                $icon = 'dust.png';
+                 break;
+            case str_contains($shortForecast, 'Sand'):
+                $icon = 'sand.png';
+                 break;
+            case str_contains($shortForecast, 'Windy'):
+            case str_contains($shortForecast, 'Breezy'):
+                $icon = 'wind.png';
+                 break;
+            default:
+                $icon = 'default.png';
+                 break;
+        }
+        
         return response()->json([
             'team'     => $team->team_name,
             'city'     => $point['properties']['relativeLocation']['properties']['city'] ?? null,
             'state'    => $point['properties']['relativeLocation']['properties']['state'] ?? null,
-            'forecast' => $periods,
+            'weatherIcon' =>'/img/weather/' . $icon,
+            'shortForecast' =>$shortForecast,
+            'detailedForecast' =>$detailedForecast,
+            'temperature' => $temperature,
+            'chanceofrain' => $rainChance . '%',
+            'windSpeed' => $windSpeed, 
+            'windDirection' => $windDirection
         ]);
     }
 
