@@ -159,9 +159,9 @@
 <div class="light-red-light-blue-table-byu">
     <div class="border-light-red-light-blue-outline-header-byu">
         <div>
-            <h6>RUSH: 161</h6>
-            <h6>OYPR: 4.6</h6>
-            <h6>PASS: 227</h6>
+            <h6>RUSH: </h6>
+            <h6>OYPR: </h6>
+            <h6>PASS: </h6>
         </div>
 
         <div class="title_align">
@@ -170,9 +170,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 126</h6>
-            <h6>DYPR: 3.9</h6>
-            <h6>PASS: 182</h6>
+            <h6>RUSH: </h6>
+            <h6>DYPR: </h6>
+            <h6>PASS: </h6>
         </div>
     </div>
 

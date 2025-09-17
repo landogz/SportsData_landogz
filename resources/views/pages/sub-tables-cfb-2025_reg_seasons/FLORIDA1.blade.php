@@ -167,9 +167,9 @@
 <div class="purple-yellow-floridagators-table-floridagators">
     <div class="border-purple-yellow-floridagators-outline-header">
         <div>
-            <h6>RUSH: 161</h6>
-            <h6>OYPR: 4.5</h6>
-            <h6>PASS: 226</h6>
+            <h6>RUSH: 106</h6>
+            <h6>OYPR: 3.7</h6>
+            <h6>PASS: 255</h6>
         </div>
 
         <div class="title_align">
@@ -178,9 +178,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 152</h6>
-            <h6>DYPR: 3.8</h6>
-            <h6>PASS: 231</h6>
+            <h6>RUSH: 115</h6>
+            <h6>DYPR: 4.5</h6>
+            <h6>PASS: 242</h6>
         </div>
     </div>
 

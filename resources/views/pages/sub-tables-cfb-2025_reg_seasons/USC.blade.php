@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-usc-t">
     <div class="border-dark-red-light-brown-outline-header-usc-t">
         <div>
-            <h6>RUSH: 149</h6>
-            <h6>OYPR: 5.3</h6>
-            <h6>PASS: 286</h6>
+            <h6>RUSH: 240</h6>
+            <h6>OYPR: 7.1</h6>
+            <h6>PASS: 364</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 152</h6>
-            <h6>DYPR: 4.7</h6>
-            <h6>PASS: 250</h6>
+            <h6>RUSH: 86</h6>
+            <h6>DYPR: 2.9</h6>
+            <h6>PASS: 233</h6>
         </div>
     </div>
 

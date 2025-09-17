@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-smu">
     <div class="border-dark-red-light-brown-outline-header-smu">
         <div>
-            <h6>RUSH: 168</h6>
-            <h6>OYPR: 4.4</h6>
-            <h6>PASS: 262</h6>
+            <h6>RUSH: 165</h6>
+            <h6>OYPR: 4.2</h6>
+            <h6>PASS: 288</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 100</h6>
-            <h6>DYPR: 2.9</h6>
-            <h6>PASS: 225</h6>
+            <h6>RUSH: 107</h6>
+            <h6>DYPR: 3.0</h6>
+            <h6>PASS: 358</h6>
         </div>
     </div>
 

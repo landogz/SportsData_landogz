@@ -151,9 +151,9 @@ padding: 0px 5px !important;
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
-            <h6>RUSH: 174</h6>
-            <h6>DYPR: 4.6</h6>
-            <h6>PASS: 237</h6>
+            <h6>RUSH: 124</h6>
+            <h6>OYPR: 4.3</h6>
+            <h6>PASS: 336</h6>
         </div>
 
         <div class="title_align">
@@ -162,9 +162,9 @@ padding: 0px 5px !important;
         </div>
 
         <div>
-            <h6>RUSH: 139</h6>
-            <h6>DYPR: 3.7</h6>
-            <h6>PASS: 182</h6>
+            <h6>RUSH: 138</h6>
+            <h6>DYPR: 3.6</h6>
+            <h6>PASS: 108</h6>
         </div>
     </div>
     <table class="table_ou">

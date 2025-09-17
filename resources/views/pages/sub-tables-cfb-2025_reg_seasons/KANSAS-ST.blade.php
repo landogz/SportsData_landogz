@@ -170,9 +170,9 @@
 <div class="light-red-light-blue-table-wildcats">
     <div class="border-light-red-light-blue-outline-header-wildcats">
         <div>
-            <h6>RUSH: 217</h6>
-            <h6>OYPR: 6.2</h6>
-            <h6>PASS: 211</h6>
+            <h6>RUSH: 96</h6>
+            <h6>OYPR: 4.2</h6>
+            <h6>PASS: 177</h6>
         </div>
 
         <div class="title_align">
@@ -181,9 +181,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 119</h6>
-            <h6>DYPR: 3.6</h6>
-            <h6>PASS: 225</h6>
+            <h6>RUSH: 200</h6>
+            <h6>DYPR: 3.7</h6>
+            <h6>PASS: 152</h6>
         </div>
     </div>
 

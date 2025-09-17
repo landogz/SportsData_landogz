@@ -163,9 +163,9 @@
 <div class="red-black-table">
     <div class="border-red-black-outline-header">
         <div>
-            <h6>RUSH: 202</h6>
-            <h6>OYPR: 5.8</h6>
-            <h6>PASS: 198</h6>
+            <h6>RUSH: 120</h6>
+            <h6>OYPR: </h6>
+            <h6>PASS: 257</h6>
         </div>
 
         <div class="title_align">
@@ -174,9 +174,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 141</h6>
-            <h6>DYPR: 3.9</h6>
-            <h6>PASS: 171</h6>
+            <h6>RUSH: </h6>
+            <h6>DYPR: </h6>
+            <h6>PASS: </h6>
         </div>
     </div>
 
@@ -437,7 +437,7 @@
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>11-23 Won 10+ LY vs Ncon</h6>
+                    <h6>5-20 Favs off 10+ Wins LY</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -456,7 +456,7 @@
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>1-10 RFs vs Foe w Revenge</h6>
+                        <h6>5-20 Favs off 10+ Wins LY</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -511,7 +511,7 @@
                         </div>
                         
                         <div id="notre-dame-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="notre-dame-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
@@ -572,7 +572,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>0-0</h6>
+                <h6>2-0</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
@@ -692,6 +692,11 @@ function toggleColumnsNotreDame(selectedColumn) {
     const g2Data = document.getElementById('notre-dame-g2-data');
     const g2Data2 = document.getElementById('notre-dame-g2-data-2');
     const g2Data3 = document.getElementById('notre-dame-g2-data-3');
+
+
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('notre-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('notre-tendencies-g2-data');
     
     if (selectedColumn === 'g1') {
         // Show G1 data, hide G2 data
@@ -701,6 +706,10 @@ function toggleColumnsNotreDame(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         // Show G2 data, hide G1 data
         g2Data.style.display = 'flex';
@@ -709,11 +718,15 @@ function toggleColumnsNotreDame(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsNotreDame('g1');
+    toggleColumnsNotreDame('g2');
 });
 </script>

@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-arizona-st">
     <div class="border-dark-red-light-brown-outline-header-arizona-st">
         <div>
-            <h6>RUSH: 201</h6>
-            <h6>OYPR: 4.8</h6>
-            <h6>PASS: 230</h6>
+            <h6>RUSH: 248</h6>
+            <h6>OYPR: 5.3</h6>
+            <h6>PASS: 135</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 119</h6>
-            <h6>DYPR: 3.9</h6>
-            <h6>PASS: 211</h6>
+            <h6>RUSH: 93</h6>
+            <h6>DYPR: 2.6</h6>
+            <h6>PASS: 232</h6>
         </div>
     </div>
 

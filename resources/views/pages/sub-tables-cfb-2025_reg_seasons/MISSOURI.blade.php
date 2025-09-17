@@ -160,9 +160,9 @@
 <div class="orange-violet-table-misso">
     <div class="border-orange-violet-outline-header-misso">
         <div>
-            <h6>RUSH: 166</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 224</h6>
+            <h6>RUSH: 344</h6>
+            <h6>OYPR: 6.3</h6>
+            <h6>PASS: 257</h6>
         </div>
 
         <div class="title_align">
@@ -171,9 +171,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 142</h6>
-            <h6>DYPR: 4.2</h6>
-            <h6>PASS: 184</h6>
+            <h6>RUSH: 74</h6>
+            <h6>DYPR: 3.6</h6>
+            <h6>PASS: 114</h6>
         </div>
     </div>
 

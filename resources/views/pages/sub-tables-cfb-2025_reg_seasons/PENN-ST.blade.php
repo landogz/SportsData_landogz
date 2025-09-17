@@ -157,9 +157,9 @@
 <div class="red-brown-table">
     <div class="border-red-brown-outline-header">
         <div>
-            <h6>RUSH: 203</h6>
-            <h6>OYPR: 5.3</h6>
-            <h6>PASS: 238</h6>
+            <h6>RUSH: 172</h6>
+            <h6>OYPR: 5.1</h6>
+            <h6>PASS: 252</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 103</h6>
+            <h6>RUSH: 110</h6>
             <h6>DYPR: 3.1</h6>
-            <h6>PASS: 193</h6>
+            <h6>PASS: 137</h6>
         </div>
     </div>
 

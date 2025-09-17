@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-iowa">
     <div class="border-dark-red-light-brown-outline-header-iowa">
         <div>
-            <h6>RUSH: 157</h6>
+            <h6>RUSH: 166</h6>
             <h6>OYPR: 4.2</h6>
-            <h6>PASS: 129</h6>
+            <h6>PASS: 159</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 91</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 216</h6>
+            <h6>RUSH: 65</h6>
+            <h6>DYPR: 2.3</h6>
+            <h6>PASS: 114</h6>
         </div>
     </div>
 

@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-texas-a-m">
     <div class="border-dark-red-light-brown-outline-header-texas-a-m">
         <div>
-            <h6>RUSH: 196</h6>
-            <h6>OYPR: 4.9</h6>
-            <h6>PASS: 210</h6>
+            <h6>RUSH: 157</h6>
+            <h6>OYPR: 4.7</h6>
+            <h6>PASS: 323</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 115</h6>
-            <h6>DYPR: 3.5</h6>
-            <h6>PASS: 242</h6>
+            <h6>RUSH: 143</h6>
+            <h6>DYPR: 4.0</h6>
+            <h6>PASS: 212</h6>
         </div>
     </div>
 

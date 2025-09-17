@@ -160,9 +160,9 @@
 <div class="orange-violet-table-lsu">
     <div class="border-orange-violet-outline-header-lsu">
         <div>
-            <h6>RUSH: 112</h6>
+            <h6>RUSH: 113</h6>
             <h6>OYPR: 3.9</h6>
-            <h6>PASS: 320</h6>
+            <h6>PASS: 235</h6>
         </div>
 
         <div class="title_align">
@@ -171,9 +171,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 136</h6>
-            <h6>DYPR: 4.2</h6>
-            <h6>PASS: 210</h6>
+            <h6>RUSH: 56</h6>
+            <h6>DYPR: 2.3</h6>
+            <h6>PASS: 204</h6>
         </div>
     </div>
 
