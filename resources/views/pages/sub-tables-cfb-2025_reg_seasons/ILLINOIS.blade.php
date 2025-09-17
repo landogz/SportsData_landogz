@@ -278,7 +278,6 @@
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>               
                 <td></td>
-                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr style="background-color: #F5821F;color: white;">
                 <td class="first-column"></td> 
