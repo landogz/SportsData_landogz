@@ -433,7 +433,7 @@
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
-        <h6 class="fourteen-px">SOONERS Q2 • ATS RESULTS GAMES 1-3 • 2022</h6>
+        <h6 class="fourteen-px">SOONERS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
         <h6 class="fourteen-px">HOME: 1-3 • AWAY: 3-2 • FAVS: 2-2 • DOGS: 2-3</h6>
     </div>
 

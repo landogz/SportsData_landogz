@@ -430,7 +430,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
-        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 1-3 • 2022</h6>
+        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-2 • AWAY: 4-1 • FAVS: 3-1 • DOGS: 3-2</h6>
     </div>
 

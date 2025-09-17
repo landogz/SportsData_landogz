@@ -433,7 +433,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t" >
-        <h6 class="fourteen-px">TROJANS Q2 • ATS RESULTS GAMES 1-3 • 2022</h6>
+        <h6 class="fourteen-px">TROJANS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-4 • FAVS: 2-6 • DOGS: 1-0</h6>
     </div>
 
