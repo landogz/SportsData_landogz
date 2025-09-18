@@ -219,10 +219,10 @@
                 <td class="first-column">LA CHARGERS • M</td>
                 <td class="categories-border-right">9/15</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>9-20</td>
                 <td style="text-align: center;">3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -236,13 +236,22 @@
                 </td>
                 @endauth
                 @auth
-                <td>47</td>
+                <td>47 Und</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
             </tr>
+
+<tr>
+    <td class="first-column">@ Washington</td>
+    <td class="categories-border-right">9/21</td>
+    <td colspan="2" style="color: black !important;">&nbsp;</td>
+    <td colspan="3" style="color: black !important;">0-8 ATS Game Three</td>
+</tr>
+
+
 
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
@@ -252,14 +261,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-            
-            <tr>
-                <td class="first-column">LA CHARGERS • M</td>
-                <td class="categories-border-right">9/15</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
+         
 
             <tr>
                 <td class="first-column">@ Washington</td>
@@ -405,7 +407,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 3-4 @else 🔒 @endauth • AWAY: @auth 4-6 @else 🔒 @endauth • FAVS: @auth 1-5 @else 🔒 @endauth • DOGS: @auth 5-8 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 3-5 @else 🔒 @endauth • AWAY: @auth 4-6 @else 🔒 @endauth • FAVS: @auth 1-5 @else 🔒 @endauth • DOGS: @auth 5-9 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper" style="    padding: 10px;">
@@ -432,7 +434,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>2-10 vs Foe off Away Game</h6>
+                    <h6>2-11 vs Foe off Away Game</h6>
                 </div>
             </div>
             
@@ -467,7 +469,7 @@
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>

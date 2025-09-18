@@ -254,7 +254,13 @@
                 </td>
                 @endauth
             </tr>
-
+            <tr>
+                <td class="first-column">@ Cleveland</td>
+                <td class="categories-border-right">9/21</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+            
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -263,14 +269,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
 
-            
-            <tr>
-                <td class="first-column">WASHINGTON T</td>
-                <td class="categories-border-right">9/11</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
+   
 
             <tr>
                 <td class="first-column">@ Cleveland</td>
