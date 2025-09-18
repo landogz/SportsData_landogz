@@ -1,5 +1,5 @@
-import { percentageColor } from "../public/js/helpers.js";
-import { mediumRangePercentageColor } from "../public/js/config.js";
+import { percentageColor } from "../public/js/helpers2.js";
+import { mediumRangePercentageColor } from "../public/js/config2.js";
 class GameView {
   async renderGamesList(notRotatedgames, rotatedgames, parentHtmlId) {
     try {
