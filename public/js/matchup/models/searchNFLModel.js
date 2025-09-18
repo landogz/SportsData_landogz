@@ -1,7 +1,7 @@
 import { searchParams } from "../public/js/config2.js";
 import { buildJsonFileNameToProcessDinamicallyPrefix } from "../public/js/config2.js";
 import { pageUrl } from "../public/js/config2.js";
-import { buildJsonFileNameToProcessDinamically } from "../public/js/helpers.js";
+import { buildJsonFileNameToProcessDinamically } from "../public/js/helpers2.js";
 
 class SearchModel {
   async getSearchParams() {
