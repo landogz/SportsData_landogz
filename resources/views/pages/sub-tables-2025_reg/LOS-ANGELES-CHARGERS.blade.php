@@ -37,7 +37,7 @@
         padding: 3px;
         background-color: #FFC20E;
         border-bottom: 1px solid #0080C6;
-        color: #0080C6;
+        color: white;
     }
 
     .yellow-orange-with-blueish-table table tbody tr {
@@ -83,7 +83,7 @@
     .tendencies-yellow-orange-with-blueish-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #0080C6;
+        color: white;
         font-weight: 800;
     }
 
