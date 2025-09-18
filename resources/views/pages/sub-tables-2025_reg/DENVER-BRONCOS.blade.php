@@ -242,22 +242,6 @@
                 @endauth
             </tr>    
 
-<tr>
-    <td class="first-column">@ LA Chargers •</td>
-    <td class="categories-border-right">9/21</td>
-    <td colspan="2" style="color: black !important;">&nbsp;</td>
-    <td colspan="3" style="color: black !important;">&nbsp;</td>
-</tr>
-
-            <tr style="background-color: #002A5C;color: white;">
-                <td class="first-column"></td>
-                <td style="color: white !important;">DATE</td>
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>
-                
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-
-            
 
             <tr>
                 <td class="first-column">@ LA Chargers •</td>
@@ -286,6 +270,24 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+            </tr>
+            
+
+            <tr style="background-color: #002A5C;color: white;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+            </tr>
+
+            
+
+            <tr>
+                <td class="first-column">@ LA Chargers •</td>
+                <td class="categories-border-right">9/21</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 

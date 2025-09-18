@@ -244,24 +244,6 @@
                 @endauth
             </tr>
 
-<tr>
-    <td class="first-column">@ Washington</td>
-    <td class="categories-border-right">9/21</td>
-    <td colspan="2" style="color: black !important;">&nbsp;</td>
-    <td colspan="3" style="color: black !important;">0-8 ATS Game Three</td>
-</tr>
-
-
-
-            <tr style="background-color: #6D8295;color: white;">
-                <td class="first-column"></td>
-                <td style="color: white !important;">DATE</td>
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>
-                
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        
-         
 
             <tr>
                 <td class="first-column">@ Washington</td>
@@ -290,6 +272,26 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+            </tr>
+            
+
+
+
+            <tr style="background-color: #6D8295;color: white;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+            </tr>
+        
+         
+
+            <tr>
+                <td class="first-column">@ Washington</td>
+                <td class="categories-border-right">9/21</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-8 ATS Game Three</td>
             </tr>
             
 
