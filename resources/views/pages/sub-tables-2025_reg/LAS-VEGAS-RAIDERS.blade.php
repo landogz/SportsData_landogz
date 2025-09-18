@@ -266,8 +266,30 @@
             <tr>
                 <td class="first-column">@ Washington</td>
                 <td class="categories-border-right">9/21</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">0-8 ATS Game Three</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+                <td>&nbsp;</td>
+                <td style="text-align: center;">3'</td>
+                <td class="categories-border-right">&nbsp;</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">3'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>44</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
             
 
@@ -514,7 +536,7 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Home</h6>@auth
-                <h6>18-14</h6>
+                <h6>18-15</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -528,14 +550,14 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Dog</h6>@auth
-                <h6>7-7</h6>
+                <h6>7-8</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Conf</h6>@auth
-                <h6>14-10</h6>
+                <h6>14-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -576,7 +598,7 @@
         <div class="">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H off Away</h6>@auth
-                <h6>13-12</h6>
+                <h6>13-13</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -620,7 +642,7 @@
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>H Dogs</h6>@auth
-                <h6>3-5</h6>
+                <h6>3-6</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
