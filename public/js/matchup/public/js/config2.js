@@ -13,7 +13,7 @@ export const searchParams = {
 export const pageUrl = 'https://sportsdata.com' + "/"; 
 //use sportdata url
 // https://sportsdata.com/
-
+// https://sportsdata.com/sss
 export const buildJsonFileNameToProcessDinamicallyPrefix = "NFL_GAMES_MRTs_";
 
 export const equivalentVsRoleTable = [
