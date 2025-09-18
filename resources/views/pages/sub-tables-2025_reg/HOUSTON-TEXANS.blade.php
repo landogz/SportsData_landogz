@@ -101,7 +101,7 @@
 
     .tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between { 
         display: flex;
-        justify-content: center;
+        justify-content: center; padding: 5px 0px;
         /* padding-inline: 20px; */
         margin: 0.5rem 0 1rem;
     }
@@ -125,7 +125,7 @@
 
     .border-pure-dark-purple-with-crimson-red-solid-header-between { 
         display: flex;
-        justify-content: center;
+        justify-content: center; padding: 5px 0px;
         /* padding-inline: 20px; */
     }
 
@@ -219,10 +219,10 @@
                 <td class="first-column">TAMPA BAY M</td>
                 <td class="categories-border-right">9/15</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-20</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -237,13 +237,21 @@
                 @endauth
                 
                 @auth
-                <td>43</td>
+                <td>43 Und</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
             </tr>
+
+<tr>
+    <td class="first-column">@ Jacksonville •</td>
+    <td class="categories-border-right">9/21</td>
+    <td colspan="2" style="color: black !important;">&nbsp;</td>
+    <td colspan="3" style="color: black !important;">&nbsp;</td>
+</tr>
+
 
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -253,14 +261,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            
-            <tr>
-                <td class="first-column">TAMPA BAY M</td>
-                <td class="categories-border-right">9/15</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
 
             <tr>
                 <td class="first-column">@ Jacksonville •</td>
@@ -408,60 +408,76 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 3-4 @else 🔒 @endauth • AWAY: @auth 3-5 @else 🔒 @endauth • FAVS: @auth 0-4 @else 🔒 @endauth • DOGS: @auth 6-5 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 3-5 @else 🔒 @endauth • AWAY: @auth 3-5 @else 🔒 @endauth • FAVS: @auth 0-5 @else 🔒 @endauth • DOGS: @auth 6-5 @else 🔒 @endauth</h6>
     </div>
 
-    <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
+    <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper" style="    padding: 10px;">
         <div>
             <img src="{{ asset('img/helmets/HOUSTON TEXANS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
                     <h6>TEXANS Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>1-9 Favorites</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>1-10 Favorites</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>2-11 off Su Loss</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>2-12 off Su Loss</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>4-16 off Ndiv Game</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>4-17 off Ndiv Game</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>1-6 vs Foe off Su Win</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>1-7 vs Foe off Su Win</h6>
                 </div>
             </div>
             
-            <div style="flex: 0.3;"><div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;"><h6>2025 RESULTS</h6>
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; margin-bottom: 0px !important;">
+                    <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G1</h6>
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G2</h6>
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G3</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                </div>                   
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>
         @else
         <div class="locked-content" style="cursor: pointer;width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                 <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
                     <span style="font-size: 16px;">🔒</span>
                     <span>Login Required</span>
@@ -471,16 +487,16 @@
             <div style="display: flex; gap: 20px;">
                 <!-- G1 Column -->
                 <div style="flex: 1;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">and data</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">🔒</h6>
                     </div>
                 </div>
@@ -498,10 +514,10 @@
     <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between">
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>Home</h6>@auth<h6>16-18</h6>@else<h6>🔒</h6>@endauth
+                <h6>Home</h6>@auth<h6>16-19</h6>@else<h6>🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H Fav</h6>@auth<h6>4-7</h6>@else<h6>🔒</h6>@endauth
+                <h6>H Fav</h6>@auth<h6>4-8</h6>@else<h6>🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>@auth<h6>12-11</h6>@else<h6>🔒</h6>@endauth
@@ -528,7 +544,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H off Away</h6>@auth<h6>12-15</h6>@else<h6 >🔒</h6>@endauth
+                <h6>H off Away</h6>@auth<h6>12-16</h6>@else<h6 >🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>@auth<h6>4-3</h6>@else<h6 >🔒</h6>@endauth
@@ -573,7 +589,7 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>Before Div</h6>@auth<h6>6-15</h6>@else<h6 >🔒</h6>@endauth
+                    <h6>Before Div</h6>@auth<h6>6-16</h6>@else<h6 >🔒</h6>@endauth
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>@auth<h6>3-2</h6>@else<h6 >🔒</h6>@endauth
