@@ -439,7 +439,7 @@
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 5-1 • FAVS: 6-3 • DOGS: 17-8</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 5-1 • FAVS: 6-3 • DOGS: 6-3</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth
