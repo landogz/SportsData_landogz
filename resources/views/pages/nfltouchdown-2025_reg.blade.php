@@ -440,6 +440,9 @@
 
     /* Mobile optimization for Q1 Tendencies section */
     @media (max-width: 768px) {
+        .title-box-nfl{
+            width: 100% !important;
+        }
         .outline-tendencies-wrapper {
             gap: 10px !important;
         }
@@ -521,7 +524,7 @@
                 <div class="breadcrumb-content">
                     <h2 class="sdexperts-text-air">NFLTouchDown</h2>
                     <div class="nfl-playoff-header-outer">
-                    <div class=""  style="width: 72%;" >
+                    <div class="title-box-nfl"  style="width: 72%;" >
                             <div class="nfl-playoff-header-double-border" style="width: 100% !important;    padding: 0px 0px !important;">
                                 <div class="nfl-playoff-header-single-border"  style="background-color: white;    padding: 10px 10px !important;">
                                     <table class="nfl-playoff-header-table">
