@@ -276,10 +276,10 @@
                 <td class="first-column">@ Rutgers •</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-28</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">RFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -287,18 +287,25 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;">-1</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>46'</td>
+                <td>45 OVR</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+            </tr>
+             
+     <tr>
+                <td class="first-column">INDIANA •</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #030919;color:white;">
                 <td class="first-column">SITE/ FOE </td>
@@ -308,13 +315,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-  
-     <tr>
-                <td class="first-column">@ Rutgers •</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">INDIANA •</td>
                 <td class="categories-border-right">09/27</td>
@@ -408,11 +408,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>11-5</h6>
+                <h6>12-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;"> A Fav</h6>
-                <h6>7-4</h6>
+                <h6>8-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -427,7 +427,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>16-14</h6>
+                <h6>17-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -435,7 +435,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>13-9</h6>
+                <h6>14-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -449,7 +449,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
         <h6 class="fourteen-px">HAWKEYES Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 3-2 • FAVS: 4-1 • DOGS: 1-3</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 4-2 • FAVS: 5-1 • DOGS: 1-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa" style="padding: 10px 0px !important;">
@@ -465,15 +465,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="iowa-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>4-0 Away One w Revenge</h6>
+                <h6>18-8 off HFW ( 10-3 vs Rvng )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>6-1 off HF Role</h6>
+                    <h6>21-6 vs Foe off DD Home Win</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>17-6 vs New Foe ( Ø rvg L3Y )</h6>
+                    <h6>2-5 off FCS Game</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -484,15 +484,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="iowa-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>17-8 off HFW ( 10-3 vs Rvng )</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>20-6 vs Foe off DD Home Win</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>1-5 off FCS Game</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -518,15 +518,15 @@
                         
                         <!-- Data Rows for G1 -->
                         <div id="iowa-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div id="iowa-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6>&nbsp;</h6>
+                        <div id="iowa-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 2px 0px;">
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="iowa-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -611,11 +611,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-6</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>3-3</h6>
+                <h6>4-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -638,7 +638,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>8-1</h6>
+                <h6>9-1</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -750,5 +750,5 @@ function toggleColumnsIowa(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g2'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g1'); });
 </script>

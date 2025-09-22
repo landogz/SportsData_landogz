@@ -284,11 +284,36 @@
      <tr>
                 <td class="first-column">SE LOUISIANA</td>
                 <td class="categories-border-right">09/20</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>               
-                <td></td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>56-0</td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right">&nbsp;</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>&nbsp;</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+     <tr>
+                <td class="first-column">@ Ole Miss •</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
 
         <tr style="background-color: #4E2984;color:white !important;">
@@ -300,13 +325,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-
-     <tr>
-                <td class="first-column">SE LOUISIANA</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-2 OU Game Four</td>
-            </tr>
      <tr>
                 <td class="first-column">@ Ole Miss •</td>
                 <td class="categories-border-right">09/27</td>
@@ -469,15 +487,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="lsu-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>9-2 aft score < 35 pts</h6>
+                <h6>&nbsp;</h6> 
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>9-3 off ATS Win 6 > pts</h6>
+                    <h6>&nbsp;</h6> 
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>15-4 vs Foes off Home Gm</h6>
+                    <h6>&nbsp;</h6> 
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -522,15 +540,15 @@
                         
                         <!-- Data Rows for G1 -->
                         <div id="lsu-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6> 
                         </div>
                         
                         <div id="lsu-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6> 
                         </div>
                         
                         <div id="lsu-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6> 
                         </div>
                     </div>
                     

@@ -275,10 +275,10 @@
                 <td class="first-column">@ Tcu</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>24-35</td>
                 <td style="text-align: center;">7</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right">RDL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -292,7 +292,7 @@
                 </td>
                 @endauth
                 @auth
-                <td>64'</td>
+                <td>63' Und</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -300,6 +300,12 @@
                 @endauth
             </tr>
 
+            <tr>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
         <tr style="background-color: #005FAF;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
@@ -308,12 +314,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-     <tr>
-                <td class="first-column">@ Tcu</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;">4-1 L5A</td>
-                <td colspan="3" style="color: black !important;">6-2 ATS Game Four</td>
-            </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">09/27</td>
@@ -408,7 +408,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>8-14</h6>
+                <h6>7-7</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;"> A Fav</h6>
@@ -416,7 +416,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6>1-7</h6>
+                <h6>2-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
@@ -427,7 +427,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>14-12</h6>
+                <h6>14-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -435,7 +435,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>9-13</h6>
+                <h6>9-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -449,7 +449,7 @@
 <div class="dark-red-light-brown-solid-table-smu">
     <div class="border-dark-red-light-brown-solid-header-smu">
         <h6 class="fourteen-px">MUSTANGS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-3 • FAVS: 2-1 • DOGS: 2-4</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-4 • FAVS: 2-1 • DOGS: 2-5</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-smu" style="padding: 10px 0px !important;">
@@ -479,15 +479,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="smu-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>4-1 2nd BB Home Games</h6>
+                <h6>7-2 2nd BB Aw vs Foe off Win</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>6-15 vs Big12 Foes</h6>
+                    <h6>12-4 off Su N Conf Win</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>1-4 oU Favs < -10 pts</h6>
+                    <h6>8-1 Ou 1st Conf Gm Foe off W</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -498,15 +498,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="smu-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>7-1 2nd BB Aw vs Foe off Win</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>12-3 off Su N Conf Win</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>8-1 Ou 1st Conf Gm Foe off W</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -535,7 +535,7 @@
                         </div>
                         
                         <div id="smu-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="smu-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -768,6 +768,6 @@ function toggleColumnsSmu(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsSmu('g2');
+    toggleColumnsSmu('g1');
 });
 </script>

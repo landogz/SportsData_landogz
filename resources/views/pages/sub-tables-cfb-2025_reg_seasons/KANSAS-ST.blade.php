@@ -499,15 +499,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="kansas-st-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>7-1 Home vs Foe off Hm Game</h6>
+                <h6>8-2 off AFL vs Conf Foes</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>16-4 off Non Lined Game</h6>
+                    <h6>21-10 off Away Game</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>16-5 vs Foe off Su Loss</h6>
+                    <h6>19-6 Home vs Foe w Revenge</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -518,15 +518,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="kansas-st-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>8-2 off AFL vs Conf Foes</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>21-10 off Away Game</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>19-6 Home vs Foe w Revenge</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -553,15 +553,15 @@
                         
                         <!-- Data Rows for G1 -->
                         <div id="kansas-st-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="kansas-st-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="kansas-st-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                     </div>
                     
@@ -787,5 +787,5 @@ function toggleColumnsKansasSt(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsKansasSt('g2'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsKansasSt('g1'); });
 </script>

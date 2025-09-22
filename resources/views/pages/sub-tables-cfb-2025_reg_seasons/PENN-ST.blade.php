@@ -452,15 +452,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="penn-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>10-2 L12 Games</h6>
+                <h6>6-1 vs +500 Foe Gm Away 2</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>10-3 vs New Foe L3Y</h6>
+                    <h6>7-3 Hm w Revenge ( 7-1 Dog )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>6-2 aft allow 14 < pts</h6>
+                    <h6>4-14 oU Hm both +500 W/loss</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -471,15 +471,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="penn-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>6-1 vs +500 Foe Gm Away 2</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>7-3 Hm w Revenge ( 7-1 Dog )</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>4-14 oU Hm both +500 W/loss</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -504,16 +504,16 @@
                    
                         
                         <!-- Data Rows for G1 -->
-                        <div id="penn-st-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <div id="penn-st-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="penn-st-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="penn-st-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                     </div>
                     
@@ -741,6 +741,6 @@ function toggleColumnsPennSt(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsPennSt('g2');
+    toggleColumnsPennSt('g1');
 });
 </script>

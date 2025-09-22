@@ -456,15 +456,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="ohio-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>4-8 L11 ( 1-4 Game One )</h6>
+                <h6>5-1 Away One</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>7-0 Ou off BB Wins</h6>
+                    <h6>16-5 Aw off Hm vs Foe off Aw</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>5-2 Ou L6 Games</h6>
+                    <h6>12-5 vs New Foe ( 4-1 Away )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -475,15 +475,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="ohio-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>5-1 Away One</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>16-5 Aw off Hm vs Foe off Aw</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>12-5 vs New Foe ( 4-1 Away )</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -754,6 +754,6 @@ function toggleColumnsOhioState(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsOhioState('g2');
+    toggleColumnsOhioState('g1');
 });
 </script>

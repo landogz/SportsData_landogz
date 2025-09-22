@@ -250,10 +250,10 @@
                 <td class="first-column">@ E Carolina</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-13</td>
                 <td style="text-align: center;">-6'</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right">RDW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -267,12 +267,19 @@
                 </td>
                 @endauth
                 @auth
-                <td>49'</td>
+                <td>50 Und</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+            </tr>
+               
+     <tr>
+                <td class="first-column">@ Colorado •</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #003876;color:white;">
                 <td class="first-column"></td>
@@ -281,20 +288,7 @@
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-       
-
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">09/13</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ E Carolina</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-1 ATS Game Three</td>
-            </tr>
+      
      <tr>
                 <td class="first-column">@ Colorado •</td>
                 <td class="categories-border-right">09/27</td>
@@ -387,11 +381,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>11-9</h6>
+                <h6>12-9</h6>
             </div>    
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6>3-2</h6>
+                <h6>4-2</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -406,7 +400,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>12-9</h6>
+                <h6>13-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -414,7 +408,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>9-10</h6>
+                <h6>10-10</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -428,8 +422,8 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-byu">
-        <h6 class="fourteen-px">COUGARS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 4-1 • FAVS: 5-1 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">COUGARS Q2 • ATS RESULTS GAMES 1-3 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 1-3 • FAVS: 2-2 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-byu" style="padding: 10px 0px !important;">
@@ -439,21 +433,21 @@
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
-                    <h6>COUGARS Q1 TENDENCIES</h6>
+                    <h6>COUGARS Q2 TENDENCIES</h6>
                 </div>
 
                 <!-- G1 Tendencies Data -->
                 <div id="byu-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>12-1 Away Games</h6>
+                <h6>1-7 Favs both off DD Su Wins</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>13-3 L16 Games</h6>
+                    <h6>2-7 2nd BB Away ( 0-5 off Win )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                           <h6>12-3 off Su Win</h6>
+                    <h6>11-28 vs Foe off 1st Conf Win</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -523,12 +517,12 @@
                         </div>
                         
                         <div id="byu-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">   
-                                                 <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
 
                         </div>
                         
-                        <div id="byu-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">                
-                                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <div id="byu-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">             
+                        <h6>&nbsp;</h6>
 
                         </div>
                         

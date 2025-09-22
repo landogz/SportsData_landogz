@@ -285,10 +285,10 @@
                 <td class="first-column">@ Missouri •</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-29</td>
                 <td style="text-align: center;">10</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right">RDW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -302,12 +302,19 @@
                 </td>
                 @endauth
                 @auth
-                <td>48</td>
+                <td>48' OVR</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+            </tr>
+            
+     <tr>
+                <td class="first-column">KENTUCKY •</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: black;color: white;">
             <td class="first-column" style="background-color: black;color: white;"></td>
@@ -317,13 +324,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             
             </tr>
-        
-     <tr>
-                <td class="first-column">@ Missouri •</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
      <tr>
                 <td class="first-column">KENTUCKY •</td>
                 <td class="categories-border-right">09/27</td>
@@ -415,7 +416,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>10-7</h6>
+                <h6>11-7</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
@@ -423,7 +424,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6>8-6</h6>
+                <h6>9-6</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
@@ -438,11 +439,11 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>8-4</h6>
+                <h6>9-4</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>10-12</h6>
+                <h6>11-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -456,7 +457,7 @@
 <div class="purple-yellow-scarolina-solid-table-scarolina">
     <div class="border-purple-yellow-scarolina-solid-header">
         <h6 class="fourteen-px">GAMECOCKS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-2 • FAVS: 3-1 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-2 • FAVS: 3-2 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-purple-yellow-scarolina-wrapper" style="padding: 10px 0px !important;">
@@ -472,15 +473,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="south-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>8-2 First Lined Game</h6>
+                        <h6>4-12 off Su Win ( 2-9 $ATS )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>7-2 vs ACC Foes</h6>
+                        <h6>5-11 Away Games</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>8-3 vs New Foe ( Ø rvg L3y )</h6>
+                        <h6>2-11 oU w Revenge</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -491,15 +492,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="south-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>4-12 off Su Win ( 2-9 $ATS )</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>4-11 Away Games</h6>
+                    <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>2-11 oU w Revenge</h6>
+                    <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -524,15 +525,15 @@
                    
                         
                         <!-- Data Rows for G1 -->
-                        <div id="south-carolina-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <div id="south-carolina-g1-data" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                         <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="south-carolina-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center; ">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div id="south-carolina-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <div id="south-carolina-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                         <h6>&nbsp;</h6>
                         </div>
                     </div>
@@ -622,7 +623,7 @@
         <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-4</h6>
+                <h6>9-4</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -630,7 +631,7 @@
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>6-4</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
@@ -649,7 +650,7 @@
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>8-3</h6>
+                <h6>9-3</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>2 BB A</h6>
@@ -762,5 +763,5 @@ function toggleColumnsSouthCarolina(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsSouthCarolina('g2'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsSouthCarolina('g1'); });
 </script>

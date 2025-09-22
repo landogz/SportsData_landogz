@@ -449,15 +449,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="georgia-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>9-3 vs New Foe ( Ø rvg L3Y)</h6>
+                <h6>8-22 +500 both off Fav roles</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>6-2 Game One</h6>
+                    <h6>3-10 2nd BB Home Games</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>4-12 Ou DD favs</h6>
+                    <h6>6-2 Ou w Revenge</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -468,15 +468,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="georgia-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>8-22 +500 both off Fav roles</h6>
+                    <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>3-10 2nd BB Home Games</h6>
+                    <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>6-2 Ou w Revenge</h6>
+                    <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -739,6 +739,6 @@ function toggleColumnsGeorgia(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsGeorgia('g2');
+    toggleColumnsGeorgia('g1');
 });
 </script>

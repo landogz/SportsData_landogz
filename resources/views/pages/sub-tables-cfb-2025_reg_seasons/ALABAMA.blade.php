@@ -456,15 +456,15 @@ padding: 0px 5px !important;
                 <!-- G1 Tendencies Data -->
                 <div id="alabama-tendencies-g1-data">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>8-2 Favs -30 > ( 6-1 Hm )</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>1-8 vs H vs Foes off 20 > pt Win</h6>
+                    <h6>&nbsp;</h6>
                     </div>                   
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>3-9 Favs -19 > vs 1.000 Foes</h6>
+                    <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -475,15 +475,15 @@ padding: 0px 5px !important;
                 <!-- G2 Tendencies Data -->
                 <div id="alabama-tendencies-g2-data" style="display: none;">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>8-2 Favs -30 > ( 6-1 Hm )</h6>
+                <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>1-8 vs H vs Foes off 20 > pt Win</h6>
+                    <h6>&nbsp;</h6>
                     </div>                   
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>3-9 Favs -19 > vs 1.000 Foes</h6>
+                    <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -509,15 +509,15 @@ padding: 0px 5px !important;
                         
                         <!-- Data Rows for G1 -->
                         <div id="alabama-g1-data" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="alabama-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="alabama-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                     </div>
                     
@@ -734,6 +734,6 @@ function toggleColumnsAlabama(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsAlabama('g2');
+    toggleColumnsAlabama('g1');
 });
 </script>

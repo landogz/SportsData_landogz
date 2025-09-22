@@ -279,10 +279,10 @@
                 <td class="first-column">S CAROLINA •</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>29-20</td>
                 <td style="text-align: center;">-10</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -296,13 +296,21 @@
                 </td>
                 @endauth
                 @auth
-                <td>48</td>
+                <td>48' OVR</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
             </tr>
+            
+     <tr>
+                <td class="first-column">UMASS</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+
         <tr style="background-color: #BD8927;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -311,13 +319,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-          
-     <tr>
-                <td class="first-column">S CAROLINA •</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;">6-0 L6</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+ 
      <tr>
                 <td class="first-column">UMASS</td>
                 <td class="categories-border-right">09/27</td>
@@ -390,11 +392,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>14-7</h6>
+                <h6>14-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>9-6</h6>
+                <h6>9-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -428,7 +430,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>14-11</h6>
+                <h6>14-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -440,7 +442,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>6-9</h6>
+                <h6>6-10</h6>
             </div> 
         </div> 
    </div>
@@ -450,7 +452,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
         <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 4-1 • FAVS: 3-1 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 4-1 • FAVS: 3-2 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper" style="padding: 10px 0px !important;">
@@ -466,30 +468,30 @@
                 <!-- G1 Tendencies Data -->
                 <div id="missouri-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>6-1 off DD $ATS Loss</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>11-4 Home Two</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>2-7 vs Foe off Fav Role</h6>
+                        <h6>&nbsp;</h6>
                     </div>
                 </div>
 
                 <!-- G2 Tendencies Data -->
                 <div id="missouri-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>22-12 First SEC Conf Game</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>5-1 off Nconf vs Foe off HFL</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>1-8 vs Foe scored < 20 pts LG</h6>
+                        <h6>&nbsp;</h6>
                     </div>
                 </div>
 
@@ -516,7 +518,7 @@
                         </div>
                         
                         <div id="missouri-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6>&nbsp;</h6>
                         </div>
                         
                         <div id="missouri-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
@@ -587,11 +589,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>6-5</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>2-4</h6>
+                <h6>2-5</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -629,7 +631,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-4</h6>
+                <h6>4-5</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
@@ -744,5 +746,5 @@ function toggleColumnsMissouri(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsMissouri('g2'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsMissouri('g1'); });
 </script>

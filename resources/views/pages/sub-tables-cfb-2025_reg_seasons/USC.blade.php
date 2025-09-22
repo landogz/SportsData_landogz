@@ -281,10 +281,10 @@
                 <td class="first-column">MICHIGAN ST</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td style="text-align: center;">-18'</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>45-31</td>
+                <td style="text-align: center;">-18</td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -292,18 +292,25 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-18'</td>
+                <td style="text-align: center;">-18</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>56</td>
+                <td>56 OVR</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+            </tr>
+                 
+     <tr>
+                <td class="first-column">@ Illinois •</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
@@ -313,13 +320,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
      
-   
-     <tr>
-                <td class="first-column">MICHIGAN ST</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">@ Illinois •</td>
                 <td class="categories-border-right">09/27</td>
@@ -393,11 +393,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>13-8</h6>
+                <h6>13-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>12-6</h6>
+                <h6>12-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -431,7 +431,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>12-14</h6>
+                <h6>12-15</h6>
             </div> 
             <div class="tendecies-score-data-flex">
             <h6 style="margin-top:0px;">Off Loss</h6>
@@ -439,7 +439,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>7-8</h6>
+                <h6>7-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -453,7 +453,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t" >
         <h6 class="fourteen-px">TROJANS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-4 • FAVS: 2-6 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 0-4 • FAVS: 2-7• DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t" style="    padding: 10px 0px !important;">
@@ -469,30 +469,30 @@
                 <!-- G1 Tendencies Data -->
                 <div id="usc-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>11-3 L14 [ 7-2 HF's ]</h6>
+                <h6>2-11 off DD Su Win & $ATS Loss</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>6-1 vs 500+ Foes</h6>
+                    <h6>4-11 ( 0-7 Won ) aft 1st Conf Gm</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>9-2 vs Nw Foe ( Ø rvn L3Y )</h6>
+                    <h6>24-45 vs Foe off Home Game</h6>
                     </div>
                 </div>
 
                 <!-- G2 Tendencies Data -->
                 <div id="usc-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>2-10 off DD Su Win & $ATS Loss</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>4-10 ( 0-6 Won ) aft 1st Conf Gm</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>24-44 vs Foe off Home Game</h6>
+                        <h6>&nbsp;</h6>
                     </div>
                 </div>
 
@@ -518,7 +518,7 @@
                         <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div id="usc-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <div id="usc-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
                         <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
@@ -596,11 +596,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>6-6</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-5</h6>
+                <h6>5-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -634,7 +634,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>7-8</h6>
+                <h6>7-9</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -659,11 +659,11 @@
             <div class="border-dark-red-light-brown-solid-header-usc-t-between-white">
             <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside" >
                     <h6>Home</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>2-1</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6>H Dog</h6>
@@ -697,7 +697,7 @@
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>3-8</h6>
+                    <h6>3-9</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6> Off Loss</h6>
@@ -705,7 +705,7 @@
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>3-6</h6>
+                    <h6>3-7</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6>Non Conf </h6>
@@ -759,7 +759,7 @@ function toggleColumnsUsc(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsUsc('g2');
+    toggleColumnsUsc('g1');
 });
 </script>
 

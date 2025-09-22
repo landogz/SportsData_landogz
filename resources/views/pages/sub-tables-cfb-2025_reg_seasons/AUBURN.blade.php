@@ -292,10 +292,10 @@
                 <td class="first-column">@ Oklahoma •</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td style="text-align: center;">6'</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-24</td>
+                <td style="text-align: center;">7</td>
+                <td class="categories-border-right">RDT</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -303,18 +303,25 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">6'</td>
+                <td style="text-align: center;">7</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>47'</td>
+                <td>47' Und</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+            </tr>
+            
+     <tr>
+                <td class="first-column">@ Texas A&M •</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr style="background-color: #002B5C;color: white;">
             <td class="first-column"></td>
@@ -325,12 +332,6 @@
             
             </tr>
         
-     <tr>
-                <td class="first-column">@ Oklahoma •</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-5 ATS Game Four</td>
-            </tr>
      <tr>
                 <td class="first-column">@ Texas A&M •</td>
                 <td class="categories-border-right">09/27</td>
@@ -479,30 +480,30 @@
                 <!-- G1 Tendencies Data -->
                 <div id="auburn-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>5-0 vs Foe off Su Loss</h6>
+                <h6>6-0 vs Foe off 3 Su Ws Exact</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>14-6 Favs [ 1-4 dogs ]</h6>
+                    <h6>10-4 w Revenge ( 6-1 off Win )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>1-7 off DD Su Win</h6>
+                    <h6>7-2 Dogs vs Foe off N Conf Gm</h6>
                     </div>
                 </div>
 
                 <!-- G2 Tendencies Data -->
                 <div id="auburn-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>6-0 vs Foe off 3 Su Ws Exact</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>10-4 w Revenge ( 6-1 off Win )</h6>
+                        <h6>&nbsp;</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>7-2 Dogs vs Foe off N Conf Gm</h6>
+                        <h6>&nbsp;</h6>
                     </div>
                 </div>
 
@@ -524,16 +525,16 @@
                    
                         
                         <!-- Data Rows for G1 -->
-                        <div id="auburn-g1-data" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <div id="auburn-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="auburn-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div id="auburn-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <div id="auburn-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -758,5 +759,5 @@ function toggleColumnsAuburn(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
         }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g2'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g1'); });
 </script>
