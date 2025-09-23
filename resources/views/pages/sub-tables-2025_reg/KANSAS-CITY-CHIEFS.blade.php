@@ -246,10 +246,10 @@
                 <td class="first-column">@ NY Giants</td>
                 <td class="categories-border-right">9/21</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>22-9</td>
                 <td style="text-align: center;">-6</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right">RFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -263,13 +263,21 @@
                 </td>
                 @endauth
                 @auth
-                <td>45</td>
+                <td>43' Und</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
             </tr>
+
+<tr>
+    <td class="first-column">BALTIMORE</td>
+    <td class="categories-border-right">9/28</td>
+    <td colspan="2" style="color: black !important;">&nbsp;</td>
+    <td colspan="3" style="color: black !important;">&nbsp;</td>
+</tr>
+
             
 
             <tr style="background-color: #FFC20E;color: white;">
@@ -281,13 +289,7 @@
             </tr>
 
         
-            <tr>
-                <td class="first-column">@ NY Giants</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
+     
 
             <tr>
                 <td class="first-column">BALTIMORE</td>
@@ -427,7 +429,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 2-6 @else 🔒 @endauth • AWAY: @auth 5-4 @else 🔒 @endauth • FAVS: @auth 6-9 @else 🔒 @endauth • DOGS: @auth 1-1 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 2-6 @else 🔒 @endauth • AWAY: @auth 6-4 @else 🔒 @endauth • FAVS: @auth 7-9 @else 🔒 @endauth • DOGS: @auth 1-1 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper" style="    padding: 10px;"> 
@@ -437,7 +439,7 @@
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
+                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
                     <h6>CHIEFS Q1 TENDENCIES</h6>
                 </div>
 
@@ -445,16 +447,16 @@
                     <h6>5-1 Doggies</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
                     <h6>7-1 off Su Win vs NFC Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>8-2 vs Foe off $ATS Win</h6>
+                    <h6>9-2 vs Foe off $ATS Win</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>17-8 vs Ndiv ( 8-1 off Win )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
+                    <h6>18-8 vs Ndiv ( 8-1 off Win )</h6>
                 </div>
             </div>
             
@@ -484,13 +486,13 @@
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>
@@ -565,14 +567,14 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>@auth
-                <h6>21-17</h6>
+                <h6>22-17</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>@auth
-                <h6>14-16</h6>
+                <h6>15-16</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -610,7 +612,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>@auth
-                <h6>15-9</h6>
+                <h6>16-9</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth

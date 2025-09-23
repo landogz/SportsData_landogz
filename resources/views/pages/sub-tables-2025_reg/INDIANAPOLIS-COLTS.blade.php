@@ -249,10 +249,10 @@
                 <td class="first-column">@ Tennessee •</td>
                 <td class="categories-border-right">9/21</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-41</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">RFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -260,19 +260,26 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>43'</td>
+                <td>42' OVR</td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
             </tr>
+
+<tr>
+    <td class="first-column">@ LA Rams</td>
+    <td class="categories-border-right">9/28</td>
+    <td colspan="2" style="color: black !important;">&nbsp;</td>
+    <td colspan="3" style="color: black !important;">&nbsp;</td>
+</tr>
             
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
@@ -283,13 +290,6 @@
             </tr>
 
 
-            <tr>
-                <td class="first-column">@ Tennessee •</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
 
             <tr>
                 <td class="first-column">@ LA Rams</td>
@@ -431,7 +431,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 7-4 @else 🔒 @endauth • AWAY: @auth 3-4 @else 🔒 @endauth • FAVS: @auth 2-4 @else 🔒 @endauth • DOGS: @auth 8-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 7-4 @else 🔒 @endauth • AWAY: @auth 4-4 @else 🔒 @endauth • FAVS: @auth 3-4 @else 🔒 @endauth • DOGS: @auth 8-4 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper" style="    padding: 10px;">
@@ -441,7 +441,7 @@
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
+                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
                     <h6>COLTS Q1 TENDENCIES</h6>
                 </div>
 
@@ -449,7 +449,7 @@
                     <h6>11-1 vs +500 Foes</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
                     <h6>9-2 vs Foe off Su Win</h6>
                 </div>
 
@@ -457,7 +457,7 @@
                     <h6>9-3 Win/loss -500</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
                     <h6>14-5 vs Ndiv Foes</h6>
                 </div>
             </div>
@@ -574,7 +574,7 @@
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
                 @auth
-                <h6>18-16</h6>
+                <h6>19-16</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -582,7 +582,7 @@
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
                 @auth
-                <h6>4-8</h6>
+                <h6>5-8</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -598,7 +598,7 @@
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
                 @auth
-                <h6>14-10</h6>
+                <h6>15-10</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -625,7 +625,7 @@
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A off Home</h6>
                 @auth
-                <h6>11-11</h6>
+                <h6>12-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -677,7 +677,7 @@
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>A Favs</h6>
                     @auth
-                    <h6>2-3</h6>
+                    <h6>3-3</h6>
                     @else
                     <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
