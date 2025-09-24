@@ -261,7 +261,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>38-30</td>
                 <td style="text-align: center;">2'</td>
-                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">ADW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>

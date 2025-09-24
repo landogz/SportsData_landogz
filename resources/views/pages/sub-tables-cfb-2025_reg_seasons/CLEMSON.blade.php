@@ -487,15 +487,17 @@
                 <!-- G1 Tendencies Data -->
                 <div id="clemson-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                <h6>&nbsp;</h6> 
+                <h6>5-0 & Ou both off Away Gms
+                </h6> 
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>&nbsp;</h6> 
+                    <h6>2-9 vs +500 w Revenge
+                    </h6> 
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>&nbsp;</h6> 
+                    <h6>2-7 ( 0-4 Aw ) off 2 Loss Exact</h6> 
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">

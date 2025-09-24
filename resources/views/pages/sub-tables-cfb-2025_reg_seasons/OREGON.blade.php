@@ -497,15 +497,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="oregon-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>‎ </h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>‎ </h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>‎ </h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -768,6 +768,6 @@ function toggleColumnsOregon(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsOregon('g2');
+    toggleColumnsOregon('g1');
 });
 </script>

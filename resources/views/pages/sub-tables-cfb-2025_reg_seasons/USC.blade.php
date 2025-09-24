@@ -484,15 +484,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="usc-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>12-2 B10 RFs off B10 HFL</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>1-6 vs Foes score 10 < pts</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>2-12 off DD Hm W vs +500 off Aw</h6>
                     </div>
                 </div>
 
@@ -759,7 +759,7 @@ function toggleColumnsUsc(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsUsc('g1');
+    toggleColumnsUsc('g2');
 });
 </script>
 

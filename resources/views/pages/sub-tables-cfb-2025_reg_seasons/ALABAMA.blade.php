@@ -277,6 +277,16 @@ padding: 0px 5px !important;
                 <td class="categories-border-right"></td>               
                 <td></td>
             </tr>
+            
+     <tr>
+                <td class="first-column">@ Georgia •</td>
+                <td class="categories-border-right">09/27</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>               
+                <td></td>
+            </tr>
         <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -285,12 +295,6 @@ padding: 0px 5px !important;
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-0 ATS Game Four</td>
-            </tr>
      <tr>
                 <td class="first-column">@ Georgia •</td>
                 <td class="categories-border-right">09/27</td>
@@ -456,15 +460,15 @@ padding: 0px 5px !important;
                 <!-- G1 Tendencies Data -->
                 <div id="alabama-tendencies-g1-data">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                    <h6>7-0 vs Rested Foe off Su Win</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
+                    <h6>10-2 vs Foes w Revenge</h6>
                     </div>                   
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
+                    <h6>9-2 off N Conf Game</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">

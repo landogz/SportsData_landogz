@@ -491,15 +491,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="arizona-state-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>17-2 off Away vs Foes off Hm</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>13-2 off Dog vs Foes off Fav role</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>22-6 vs Conf Foes off DD Su Wins</h6>
                     </div>
                 </div>
 

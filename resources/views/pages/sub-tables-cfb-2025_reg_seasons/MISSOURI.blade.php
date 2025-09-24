@@ -468,30 +468,30 @@
                 <!-- G1 Tendencies Data -->
                 <div id="missouri-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>22-12 First SEC Conf Game</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>5-1 off Nconf vs Foe off HFL</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>1-8 vs Foe scored < 20 pts LG</h6>
                     </div>
                 </div>
 
                 <!-- G2 Tendencies Data -->
                 <div id="missouri-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>16-5 bef 2nd BB Hm ( 5-0 vs -500 )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>1-7 Hm vs Foes off Away Gm</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>2-8 Hm vs Foe off Loss ( 1-5 DD F )</h6>
                     </div>
                 </div>
 
@@ -746,5 +746,5 @@ function toggleColumnsMissouri(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsMissouri('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsMissouri('g2'); });
 </script>

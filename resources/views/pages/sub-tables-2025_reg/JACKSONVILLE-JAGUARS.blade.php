@@ -444,7 +444,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>1-8 vs Foe off HFL Role</h6>
+                    <h6>1-11 Doggies ( 7-1 Ou A ) vs NFC Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">

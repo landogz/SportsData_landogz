@@ -492,15 +492,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="south-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>21-5 HFs off Dog Role</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
+                    <h6>18-7 ( 11-1 Favs ) off BB Losses</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
+                    <h6>2-9 vs Foes off HFL</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">

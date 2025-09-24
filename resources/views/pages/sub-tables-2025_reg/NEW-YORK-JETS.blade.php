@@ -451,7 +451,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>0-7 vs Foe off Su Fav Loss</h6>
+                    <h6>7-1 $ATS & Ou Away off Doggie Role</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">

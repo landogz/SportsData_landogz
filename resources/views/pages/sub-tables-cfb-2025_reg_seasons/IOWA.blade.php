@@ -484,15 +484,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="iowa-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>7-0 off BB Wins vs Indiana +500</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>27-11 vs Foes scored 30 > pts</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>1-8 Hm off BI10 Su Away Win</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -750,5 +750,5 @@ function toggleColumnsIowa(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g2'); });
 </script>

@@ -312,10 +312,10 @@
                 </td>
                 @endauth
             </tr>
-             
+  
      <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">09/20</td>
+                <td class="first-column">C FLORIDA •</td>
+                <td class="categories-border-right">09/27</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -331,12 +331,6 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
       
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">C FLORIDA •</td>
                 <td class="categories-border-right">09/27</td>
