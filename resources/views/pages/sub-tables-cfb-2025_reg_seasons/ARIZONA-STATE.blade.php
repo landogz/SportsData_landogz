@@ -754,5 +754,5 @@ function toggleColumnsArizonaState(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsArizonaState('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsArizonaState('g2'); });
 </script>

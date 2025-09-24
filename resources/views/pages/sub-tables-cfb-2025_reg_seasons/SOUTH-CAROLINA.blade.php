@@ -763,5 +763,5 @@ function toggleColumnsSouthCarolina(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsSouthCarolina('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsSouthCarolina('g2'); });
 </script>
