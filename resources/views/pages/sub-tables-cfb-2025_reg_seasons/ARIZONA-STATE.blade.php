@@ -297,6 +297,7 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                
             </tr>  
      <tr>
                 <td class="first-column">TCU •</td>

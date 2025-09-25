@@ -466,7 +466,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>1-7 off Su Dog Win</h6>
+                    <h6>7-1 vs NFC Foes off BB Wins</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">

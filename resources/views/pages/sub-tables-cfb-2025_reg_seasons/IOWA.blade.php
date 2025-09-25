@@ -522,7 +522,7 @@
                         </div>
                         
                         <div id="iowa-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 2px 0px;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="iowa-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">

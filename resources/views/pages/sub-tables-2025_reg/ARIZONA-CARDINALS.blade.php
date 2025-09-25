@@ -472,7 +472,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>12-2 Dogs vs Foe off 20 > pts Su Win</h6>
+                    <h6>12-2 Dogs vs Foe off 20<br> > pts Su Win</h6>
                 </div>
             </div>
             
