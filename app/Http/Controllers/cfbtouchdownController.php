@@ -71,7 +71,7 @@ class cfbtouchdownController extends Controller
 
     $weatherData = [];
     foreach ($teamIds as $team => $id) {
-        $response = Http::get("https://sportsdata.com/api/weather/{$id}");
+        $response = Http::get("https://sportsdata.com/api/weather/0");
         //  $response = Http::get("http://test.sportsdataodds.com/api/weather/{$id}");
         $weatherData[$team] = $response->json();
     }
