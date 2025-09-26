@@ -6,7 +6,18 @@
         padding: 0px 8px;
         text-align: center;
     }
+.forecast-text {
+    display: inline-flex;    /* text + image in one line */
+    align-items: center;     /* vertically align icon with text */
+    gap: 6px;                /* spacing between text and image */
+    margin: 0;               /* reset default paragraph spacing */
+    flex-wrap: wrap;         /* allow wrapping if text is long */
+}
 
+.forecast-icon {
+    width: 80px;             /* adjust size */
+    height: auto;
+}
     .border-dark-red-light-brown-outline-header h6 { 
         font-size: 10px;
         color: #C55E18;
@@ -121,6 +132,9 @@
         font-size: 10px;
         font-weight: 800;
         text-align: left;
+        white-space: normal;   /* allow wrapping */
+        word-wrap: break-word; /* break long words if needed */
+        overflow-wrap: anywhere; /* modern alternative for breaking */
     }
 
     .border-dark-red-light-brown-solid-header-between { 
@@ -727,6 +741,37 @@
             </div>
         </div>
     </div>
+    <!-- Added by Ian -->
+    <div class="tendencies-dark-red-light-brown-wrapper">
+@if(!empty($data) && !empty($data['team']))
+
+        <div>
+            <h2>{{ $data['team'] }} Weather</h2>
+
+            <p class="forecast-text">
+                Short Forecast: {{ $data['shortForecast'] ?? '' }}
+                @if(!empty($data['weatherIcon']))
+                    <img src="{{ asset($data['weatherIcon']) }}" 
+                         alt="Weather Icon" 
+                         class="forecast-icon">
+                @endif
+            </p>
+
+            <p>Temp: {{ $data['temperature'] ?? '' }}</p>
+            <p>Chance of Rain: {{ $data['chanceofrain'] ?? '' }}</p>
+            <p>Wind Speed: {{ $data['windSpeed'] ?? '' }}</p>
+            <p>Wind Direction: {{ $data['windDirection'] ?? '' }}</p>
+            <p>Detailed Forecast: {{ $data['detailedForecast'] ?? '' }}</p>
+
+        </div>
+  
+    @else
+   
+            <!-- <h2>NO Weather</h2> -->
+     
+@endif
+  </div>
+     <!-- End Added -->
 </div>
 
 <script>

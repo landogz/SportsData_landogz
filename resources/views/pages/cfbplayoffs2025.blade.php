@@ -584,10 +584,10 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.one-every-division-cfb')
         </div>
-        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.PENN-ST')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OHIO-STATE')  
+        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS',['data' => $weatherData['TEXAS']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.PENN-ST',['data' => $weatherData['PENN-ST']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA',['data' => $weatherData['GEORGIA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.OHIO-STATE',['data' => $weatherData['OHIO-STATE']])  
 
 
 
@@ -596,10 +596,10 @@
         </div>
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons.CLEMSON')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.LSU')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MIAMI')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.NOTRE-DAME')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.CLEMSON',['data' => $weatherData['CLEMSON']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.LSU',['data' => $weatherData['LSU']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.MIAMI',['data' => $weatherData['MIAMI']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.NOTRE-DAME',['data' => $weatherData['NOTRE-DAME']])
 
       
 
@@ -609,10 +609,10 @@
         </div> 
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA',['data' => $weatherData['ALABAMA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON',['data' => $weatherData['OREGON']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA',['data' => $weatherData['SOUTH-CAROLINA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M',['data' => $weatherData['TEXAS-A-M']])
         
 
           <div class="column-span-every-division">
@@ -620,12 +620,12 @@
         </div> 
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons.SMU')        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1')        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.SMU',['data' => $weatherData['SMU']])        
+        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1',['data' => $weatherData['FLORIDA1']])        
+        @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST',['data' => $weatherData['KANSAS-ST']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN',['data' => $weatherData['MICHIGAN']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU',['data' => $weatherData['BYU']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS',['data' => $weatherData['ILLINOIS']])
 
         
         <div class="column-span-every-division">
@@ -633,12 +633,12 @@
         </div>
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.USC')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA',['data' => $weatherData['IOWA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI',['data' => $weatherData['MISSOURI']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA',['data' => $weatherData['OKLAHOMA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN',['data' => $weatherData['AUBURN']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.USC',['data' => $weatherData['USC']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE',['data' => $weatherData['ARIZONA-STATE']])
 
         <!-- <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
