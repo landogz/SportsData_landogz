@@ -515,7 +515,7 @@
     </div>
 
     <div class="border-orange-violet-solid-header-lsu" style="background-color:#FDB826;">
-        <h6>TIGERS vs CFB PLAYOFF TEAMS 2014</h6>
+        <h6>TIGERSzz vs CFB PLAYOFF TEAMS 2014</h6>
         
 
         <div class="border-orange-violet-solid-header-lsu-between mt-2">
