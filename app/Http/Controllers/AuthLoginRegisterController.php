@@ -151,7 +151,7 @@ class AuthLoginRegisterController extends Controller
             }
             
             // Determine redirect URL (use provided redirect or fallback)
-            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('member') : route('dashboard'));
+            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('/') : route('dashboard'));
             
             // Redirect with success message
             return redirect()->to($redirectUrl)->with('success', 'You have successfully logged in!');

@@ -463,15 +463,15 @@
                 <!-- G1 Tendencies Data -->
                 <div id="illinois-tendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>6-0 Away off BB Su Wins</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>7-1 A vs Foe allow 10 < pts</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                           <h6>&nbsp;</h6>
+                        <h6>2-17 Home Favorites</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -482,15 +482,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="illinois-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>1-10 Home aft score 14 < pts</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>14-34 Home Games</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>7-1 Ou +500 vs Foe off $ATS L</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -516,11 +516,11 @@
                         
                         <!-- Data Rows for G1 -->
                         <div id="illinois-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="illinois-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="illinois-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
@@ -781,5 +781,5 @@ function toggleColumnsIllinois(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsIllinois('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsIllinois('g2'); });
 </script>

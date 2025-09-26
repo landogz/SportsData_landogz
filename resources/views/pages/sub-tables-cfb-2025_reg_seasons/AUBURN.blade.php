@@ -495,15 +495,15 @@
                 <!-- G2 Tendencies Data -->
                 <div id="auburn-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>10-2 off Aw vs Foes off Su$ Win</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>0-7 Away aft score 20 < pts</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>4-1 Ou Away vs Rested Foes</h6>
                     </div>
                 </div>
 
@@ -790,5 +790,5 @@ function toggleColumnsAuburn(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
         }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g1'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g2'); });
 </script>

@@ -292,8 +292,30 @@
             <tr>
                 <td class="first-column">@ Arkansas</td>
                 <td class="categories-border-right">09/27</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+                <td>&nbsp;</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">&nbsp;</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>64'</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
         <tr style="background-color: #001641;color: white;">
                 <td class="first-column"></td>
@@ -435,7 +457,7 @@
 <!--### red-black TABLE SOLID COLOR-->
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
-        <h6 class="fourteen-px">IRISH Q2 • ATS RESULTS GAMES 1-3 • 2022</h6>
+        <h6 class="fourteen-px">IRISH Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-3 • AWAY: 3-0 • FAVS: 4-3 • DOGS: 2-0</h6>
     </div>
 

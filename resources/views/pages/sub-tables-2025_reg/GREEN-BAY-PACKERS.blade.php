@@ -287,8 +287,30 @@
    <tr>
        <td class="first-column">@ Dallas</td>
        <td class="categories-border-right">9/28</td>
-       <td colspan="2" style="color: black !important;">&nbsp;</td>
-       <td colspan="3" style="color: black !important;">&nbsp;</td>
+       @auth
+       <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+       <td>&nbsp;</td>
+       <td style="text-align: center;">-7</td>
+       <td class="categories-border-right">&nbsp;</td>
+       @else
+       <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+           <span style="font-size: 14px;">🔒</span>
+       </td>
+       <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+           <span style="font-size: 14px;">🔒</span>
+       </td>
+       <td style="text-align: center;">-7</td>
+       <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+           <span style="font-size: 14px;">🔒</span>
+       </td>
+       @endauth
+       @auth
+       <td>47</td>
+       @else
+       <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+           <span style="font-size: 14px;">🔒</span>
+       </td>
+       @endauth
    </tr>
             
             <tr style="background-color: #FFECBC;color: #005F40;">
@@ -469,7 +491,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>11-4 vs Foes off Su Win</h6>
+                    <h6>2-7 Away Favs -7 > pts</h6>
                 </div>
             </div>
             
@@ -503,7 +525,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>

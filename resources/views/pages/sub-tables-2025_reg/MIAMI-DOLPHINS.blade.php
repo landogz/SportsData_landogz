@@ -263,7 +263,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>21-31</td>
                 <td style="text-align: center;">11</td>
-                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">ADW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -288,8 +288,30 @@
 <tr>
     <td class="first-column">NY JETS • M</td>
     <td class="categories-border-right">9/29</td>
-    <td colspan="2" style="color: black !important;">&nbsp;</td>
-    <td colspan="3" style="color: black !important;"></td>
+    @auth
+    <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+    <td>&nbsp;</td>
+    <td style="text-align: center;">-3</td>
+    <td class="categories-border-right">&nbsp;</td>
+    @else
+    <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+        <span style="font-size: 14px;">🔒</span>
+    </td>
+    <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+        <span style="font-size: 14px;">🔒</span>
+    </td>
+    <td style="text-align: center;">-3</td>
+    <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+        <span style="font-size: 14px;">🔒</span>
+    </td>
+    @endauth
+    @auth
+    <td>45</td>
+    @else
+    <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+        <span style="font-size: 14px;">🔒</span>
+    </td>
+    @endauth
 </tr>
 
             <tr style="background-color: #005778;color: #fff;">
@@ -459,7 +481,7 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>7-4 Away One ( 2-9 oU )</h6>
+                    <h6>1-10 vs Foe off BB Su<br> & any $ATS Loss</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
@@ -486,8 +508,8 @@
                     <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G3</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;margin-bottom: 13px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>                   
