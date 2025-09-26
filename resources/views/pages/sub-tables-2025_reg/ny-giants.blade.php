@@ -210,7 +210,7 @@
         <tbody>
         <tr>
                 <td class="first-column">@ Washington •</td>
-                <td class="categories-border-right text-center second-column-background">Y2</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
                 <td class="categories-border-right">9/7</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
@@ -245,7 +245,7 @@
        
             <tr>
                 <td class="first-column">@ Dallas •</td>
-                <td class="categories-border-right text-center second-column-background">Y8</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y8</td>
                 <td class="categories-border-right">9/14</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L OT</td>
@@ -280,7 +280,7 @@
             
             <tr>
                 <td class="first-column">KANSAS CITY</td>
-                <td class="categories-border-right text-center second-column-background">Y1</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">9/21</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
@@ -355,7 +355,7 @@
 
             <tr>
                 <td class="first-column">LA CHARGERS</td>
-                <td class="categories-border-right text-center second-column-background">Y5</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y5</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">5-1 ATS Game Four</td>
@@ -364,7 +364,7 @@
 
             <tr>
                 <td class="first-column">@ New Orleans</td>
-                <td class="categories-border-right text-center second-column-background">Y2</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -373,7 +373,7 @@
 
             <tr>
                 <td class="first-column">PHILADELPHIA T</td>
-                <td class="categories-border-right text-center second-column-background">Y2</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
                 <td class="categories-border-right">10/9</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">0-5 OU Game Six</td>
@@ -382,7 +382,7 @@
 
             <tr>
                 <td class="first-column">@ Denver</td>
-                <td class="categories-border-right text-center second-column-background">Y1</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">10/19</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -391,7 +391,7 @@
 
             <tr>
                 <td class="first-column">@ Philadelphia •</td>
-                <td class="categories-border-right text-center second-column-background">Z</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">10/26</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -400,7 +400,7 @@
 
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
-                <td class="categories-border-right text-center second-column-background">Y2</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
                 <td class="categories-border-right">11/2</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -409,7 +409,7 @@
 
             <tr>
                 <td class="first-column">@ Chicago</td>
-                <td class="categories-border-right text-center second-column-background">N1</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">11/9</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -418,7 +418,7 @@
 
             <tr>
                 <td class="first-column">GREEN BAY</td>
-                <td class="categories-border-right text-center second-column-background">N2</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -427,7 +427,7 @@
 
             <tr>
                 <td class="first-column">@ Detroit</td>
-                <td class="categories-border-right text-center second-column-background">Y3</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y3</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -436,7 +436,7 @@
 
             <tr>
                 <td class="first-column">@ New England M</td>
-                <td class="categories-border-right text-center second-column-background">N1</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">12/1</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -445,7 +445,7 @@
 
             <tr>
                 <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right text-center second-column-background">&nbsp;</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
                 <td class="categories-border-right">12/7</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -454,7 +454,7 @@
 
             <tr>
                 <td class="first-column">WASHINGTON •</td>
-                <td class="categories-border-right text-center second-column-background">Y3</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y3</td>
                 <td class="categories-border-right">12/14</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -463,7 +463,7 @@
 
             <tr>
                 <td class="first-column">MINNESOTA</td>
-                <td class="categories-border-right text-center second-column-background">Y1</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">12/21</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -472,7 +472,7 @@
 
             <tr>
                 <td class="first-column">@ Las Vegas •</td>
-                <td class="categories-border-right text-center second-column-background">Y1</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">12/28</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -481,7 +481,7 @@
 
             <tr>
                 <td class="first-column">DALLAS •</td>
-                <td class="categories-border-right text-center second-column-background">Y9</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y9</td>
                 <td class="categories-border-right">1/4</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
