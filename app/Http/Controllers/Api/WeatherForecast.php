@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Teams;
+use Illuminate\Support\Facades\DB;
+
 
 
 class WeatherForecast extends Controller
@@ -40,10 +42,24 @@ class WeatherForecast extends Controller
      */
     public function weather(Request $request, $id)
     {
-$team = Teams::where('team_id', $id)->firstOrFail();
 
+     $fetchid = DB::table('odds as odds1')
+    ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
+    ->where('odds1.team_id', $id) // team must be in this game (home or away)
+    ->where('odds2.side', 'HOME') // only fetch the HOME record
+    ->whereDate('odds2.event_datetime_input', '>=', Carbon::today()) // today or future
+    ->select('odds2.*') // get home side info
+    ->orderBy('odds2.event_datetime_input', 'asc')
+    ->first();
+    if (!$fetchid) {
+    return response()->json([
+        'error' => 'No upcoming game found for this team.'
+    ], 404);
+}
+        $team = Teams::where('team_id', $fetchid->team_id)->firstOrFail();
         $lat = $team->lat;
         $lon = $team->long;
+        $dome = $team->dome;
 
         // Step 1: Get point metadata
         $point = Http::withHeaders([
@@ -64,7 +80,7 @@ $team = Teams::where('team_id', $id)->firstOrFail();
         $periods = $forecast['properties']['periods'] ?? [];
 
         // Step 3: Check for event_date
-        $eventDate = $request->query('event_date');
+        $eventDate = $fetchid->event_datetime_input;
          
 //this is for live
     // if ($eventDate) {
@@ -94,8 +110,12 @@ $team = Teams::where('team_id', $id)->firstOrFail();
        $rainChance =  $periods[0]['probabilityOfPrecipitation']['value']?? null;
        $windSpeed = $periods[0]['windSpeed']?? null;
        $windDirection = $periods[0]['windDirection']?? null;
+       $time = $periods[0]['startTime']?? 'FTIME';
        $icon = '';
          switch (true) {
+            case str_contains($shortForecast, 'Patchy Fog then Partly Sunny'):
+                $icon = 'fog.png';
+                 break;
             case str_contains($shortForecast, 'Rain Showers'):
             case str_contains($shortForecast, 'Showers Likely'):
             case str_contains($shortForecast, 'Chance Rain Showers'):
@@ -107,16 +127,19 @@ $team = Teams::where('team_id', $id)->firstOrFail();
                 $icon = 'thunder.png';
                  break;
             case str_contains($shortForecast, 'Partly Sunny'):
-                $icon = 'haze.jpg';
+                $icon = 'haze.png';
                  break;
             case str_contains($shortForecast, 'Sunny'):
-                $icon = 'sunny.jpg';
+                $icon = 'sunny.png';
                  break;
             case str_contains($shortForecast, 'Cloudy'):
                 $icon = 'cloudy.png';
                  break;
             case str_contains($shortForecast, 'Partly Clear'):
                 $icon = 'partlyClear.png';
+                 break;
+            case str_contains($shortForecast, 'Patchy Fog'):
+                $icon = 'fog.png';
                  break;
             case str_contains($shortForecast, 'Clear'):
                 $icon = 'clear.png';
@@ -163,7 +186,9 @@ $team = Teams::where('team_id', $id)->firstOrFail();
             'temperature' => $temperature . '°F',
             'chanceofrain' => $rainChance . '%',
             'windSpeed' => $windSpeed, 
-            'windDirection' => $windDirection
+            'windDirection' => $windDirection,
+             'time' => $time
+
         ]);
     }
 

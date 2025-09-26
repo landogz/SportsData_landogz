@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class cfbtouchdownController extends Controller
 {
@@ -40,7 +41,41 @@ class cfbtouchdownController extends Controller
         ->limit(1)
         ->first(); 
 
-        
+       $teamIds = [
+        'TEXAS'      => 49,
+        'PENN-ST'    => 57,
+        'GEORGIA'    => 107,
+        'OHIO-STATE' => 56,
+        'CLEMSON'    => 35,
+        'LSU'        => 117,
+        'MIAMI'      => 65,
+        'NOTRE-DAME' => 137,
+        'ALABAMA'    => 116,
+        'OREGON'     => 97,
+        'SOUTH-CAROLINA' => 111,
+        'TEXAS-A-M'  => 50,
+        'SMU'        => 133,
+        'FLORIDA1'   => 108,
+        'KANSAS-ST'  => 43,
+        'MICHIGAN'   => 59,
+        'BYU'        => 121,
+        'ILLINOIS'   => 64,
+        'IOWA'       => 58,
+        'MISSOURI'   => 45,
+        'OKLAHOMA'   => 48,
+        'AUBURN'     => 113,
+        'USC'        => 104,
+        'ARIZONA-STATE' => 99,
+
+    ];
+
+    $weatherData = [];
+    foreach ($teamIds as $team => $id) {
+        $response = Http::get("https://sportsdata.com/api/weather/{$id}");
+        //  $response = Http::get("http://test.sportsdataodds.com/api/weather/{$id}");
+        $weatherData[$team] = $response->json();
+    }
+
     // Prepare data for the view
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
@@ -51,7 +86,7 @@ class cfbtouchdownController extends Controller
 
 
 
-    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
         // return view('pages.cfbplayoffs');
     }

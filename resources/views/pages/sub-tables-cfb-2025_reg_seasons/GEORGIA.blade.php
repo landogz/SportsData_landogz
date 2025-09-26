@@ -153,7 +153,6 @@
         font-size:12px !important;
     }
 </style>
-
 <!--GREEN GREEN TABLE OUTLINE COLOR-->
 <div class="dark-light-green-table">
     <div class="border-dark-light-green-outline-header">
@@ -695,6 +694,40 @@
             </div>
         </div>
     </div>
+    <!-- Added by Ian -->
+    <div class="tendencies-dark-red-light-brown-wrapper">
+@if(!empty($data) && !empty($data['team']))
+
+        <div>
+            <h2>{{ $data['team'] }} Weather</h2>
+
+            <p class="forecast-text">
+                Short Forecast: {{ $data['shortForecast'] ?? '' }}
+                @if(!empty($data['weatherIcon']))
+                    <img src="{{ asset($data['weatherIcon']) }}" 
+                         alt="Weather Icon" 
+                         class="forecast-icon">
+                @endif
+            </p>
+
+            <p>Temp: {{ $data['temperature'] ?? '' }}</p>
+            <p>Chance of Rain: {{ $data['chanceofrain'] ?? '' }}</p>
+            <p>Wind Speed: {{ $data['windSpeed'] ?? '' }}</p>
+            <p>Wind Direction: {{ $data['windDirection'] ?? '' }}</p>
+            <p>Detailed Forecast: {{ $data['detailedForecast'] ?? '' }}</p>
+       @php
+       $date = new DateTime($data['time']);
+       @endphp
+             <!-- <p>Match Date: {{$date->format("l, F j, Y g:i A") ?? '' }}</p> -->
+        </div>
+  
+    @else
+   
+            <!-- <h2>NO Weather</h2> -->
+     
+@endif
+  </div>
+     <!-- End Added -->
 </div>
 
 <script>
