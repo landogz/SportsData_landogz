@@ -214,8 +214,8 @@
                 <td class="categories-border-right">9/4</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>24-20</td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-8'</td>
+                <td>24 - 20</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-8'</td>
                 <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -224,13 +224,18 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-8'</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-8'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>47' Und</td>
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">47'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -245,8 +250,8 @@
                 <td class="categories-border-right">9/14</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>20-17</td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-1</td>
+                <td>20 - 17</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-1</td>
                 <td class="categories-border-right">RFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -255,13 +260,18 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-1</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-1</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>47 Und</td>
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">47</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -277,8 +287,8 @@
                 <td class="categories-border-right">9/21</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>33-26</td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-4</td>
+                <td>33 - 26</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-4</td>
                 <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -287,13 +297,18 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-4</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-4</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>45' OVR</td>
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">45'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+                    </div>
+                </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -308,7 +323,7 @@
     @auth
     <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
     <td>&nbsp;</td>
-    <td style="text-align: center;padding: 0px !important;">&nbsp;-3'</td>
+    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-3'</td>
     <td class="categories-border-right">&nbsp;</td>
     @else
     <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -317,7 +332,7 @@
     <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
     </td>
-    <td style="text-align: center;padding: 0px !important;">&nbsp;-3'</td>
+    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-3'</td>
     <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
     </td>
