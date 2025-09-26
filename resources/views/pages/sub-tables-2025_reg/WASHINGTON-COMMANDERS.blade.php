@@ -275,7 +275,7 @@
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-24</td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-3</td>
+                <td style="text-align: center;padding: 0px !important;">-3</td>
                 <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -284,7 +284,7 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-3</td>
+                <td style="text-align: center;padding: 0px !important;">-3</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
@@ -307,7 +307,7 @@
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
                 <td>&nbsp;</td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-1</td>
+                <td style="text-align: center;padding: 0px !important;">-1</td>
                 <td class="categories-border-right">&nbsp;</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -316,7 +316,7 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;padding: 0px !important;">&nbsp;-1</td>
+                <td style="text-align: center;padding: 0px !important;">-1</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
