@@ -337,7 +337,7 @@
                 <td>
                     <div style="display: flex; align-items: baseline;">
                         <span style="width: 15px;text-align: left;flex-shrink: 0;">48'</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
                     </div>
                 </td>
                 @else
