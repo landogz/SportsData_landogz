@@ -148,6 +148,14 @@
     .categories-border-right-headerari{
     border-right: 1px solid black !important;
 }
+
+.text-center{
+    text-align: center !important;
+}
+.second-column-background{
+    background-color: white;
+    color: black;
+}
 </style>
 
 <!--light-gold-red TABLE OUTLINE COLOR-->
@@ -187,12 +195,13 @@
         <thead>
             <tr>
                 <th class="categories-border-right-headerari">SITE/FOE</th>
+                <th class="categories-border-right-headerari" style="padding-inline: 0px !important;">RVNG</th>
                 <th class="categories-border-right-headerari">DATE</th>
-                <th class="categories-border-right-headerari">SU</th>
-                <th class="categories-border-right-headerari">PF-PA</th>
-                <th class="categories-border-right-headerari">LINE</th>
-                <th class="categories-border-right-headerari">ROLE</th>
-                <th colspan="2">OU RESULTS</th>
+                <th class="categories-border-right-headerari" style="text-align: center !important;">SU</th>
+                <th class="categories-border-right-headerari" style="text-align: center !important;">PF-PA</th>
+                <th class="categories-border-right-headerari" style="padding: 0px !important;text-align: center !important;">LINE</th>
+                <th class="categories-border-right-headerari" style="text-align: center !important;">ROLE</th>
+                <th style="text-align: center !important;">OU</th>
 
             </tr>
         </thead>
@@ -200,11 +209,12 @@
         <tbody class="table_ou">
         <tr>
                 <td class="first-column">@ New Orleans</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">9/7</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>20-13</td>
-                <td style="text-align: center;">-5'</td>
+                <td>20 - 13</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-5'</td>
                 <td class="categories-border-right">RFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -213,13 +223,18 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-5'</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-5'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>46' Und</td>
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">46'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -229,11 +244,12 @@
            
             <tr>
                 <td class="first-column">CAROLINA</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">9/14</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>27-22</td>
-                <td style="text-align: center;">-6'</td>
+                <td>27 - 22</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-6'</td>
                 <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -242,13 +258,18 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-6'</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-6'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>45 OVR</td>
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">45</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+                    </div>
+                </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -258,11 +279,12 @@
 
             <tr>
                 <td class="first-column">@ San Francisco •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">9/21</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>15-16</td>
-                <td style="text-align: center;">2'</td>
+                <td>15 - 16</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;2'</td>
                 <td class="categories-border-right">RDW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -271,13 +293,18 @@
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">2'</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;2'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>44 Und</td>
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">44</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -287,11 +314,12 @@
 
 <tr>
     <td class="first-column">SEATTLE • T</td>
+    <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y7</td>
     <td class="categories-border-right">9/25</td>
     @auth
     <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
     <td>&nbsp;</td>
-    <td style="text-align: center;">1</td>
+    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;1</td>
     <td class="categories-border-right">&nbsp;</td>
     @else
     <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -300,13 +328,18 @@
     <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
     </td>
-    <td style="text-align: center;">1</td>
+    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;1</td>
     <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
     </td>
     @endauth
     @auth
-    <td>43</td>
+    <td>
+        <div style="display: flex; align-items: baseline;">
+            <span style="width: 15px;text-align: left;flex-shrink: 0;">43</span>
+            <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+        </div>
+    </td>
     @else
     <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
@@ -316,10 +349,11 @@
             
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
-                <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
+                <td style="color: white !important;"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 
-                <td colspan="3">GAME NO. MRT</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
 
@@ -327,6 +361,7 @@
 
             <tr>
                 <td class="first-column">SEATTLE • T</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y7</td>
                 <td class="categories-border-right">9/25</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -335,6 +370,7 @@
 
             <tr>
                 <td class="first-column">TENNESSEE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N3</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-1 ATS Game Five</td>
@@ -343,6 +379,7 @@
 
             <tr>
                 <td class="first-column">@ Indianapolis</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">10/12</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -351,6 +388,7 @@
 
             <tr>
                 <td class="first-column">GREEN BAY</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
                 <td class="categories-border-right">10/19</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">5-1 ATS Game Seven</td>
@@ -359,6 +397,7 @@
 
             <tr>
                 <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
                 <td class="categories-border-right">10/26</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -367,6 +406,7 @@
 
             <tr>
                 <td class="first-column">@ Dallas M</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N3</td>
                 <td class="categories-border-right">11/3</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -375,6 +415,7 @@
 
             <tr>
                 <td class="first-column">@ Seattle •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">11/9</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -383,6 +424,7 @@
 
             <tr>
                 <td class="first-column">SAN FRAN •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -391,6 +433,7 @@
 
             <tr>
                 <td class="first-column">JACKSONVILLE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N4</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -399,6 +442,7 @@
 
             <tr>
                 <td class="first-column">@ Tampa Bay</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
                 <td class="categories-border-right">11/30</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -407,6 +451,7 @@
 
             <tr>
                 <td class="first-column">LA RAMS •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">12/7</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -415,6 +460,7 @@
 
             <tr>
                 <td class="first-column">@ Houston</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">12/14</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -423,6 +469,7 @@
 
             <tr>
                 <td class="first-column">ATLANTA</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">12/21</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
@@ -431,6 +478,7 @@
 
             <tr>
                 <td class="first-column">@ Cincinnati</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">12/28</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">4-0 ATS Game Sixteen</td>
@@ -439,6 +487,7 @@
 
             <tr>
                 <td class="first-column">@ LA Rams •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">1/4</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
