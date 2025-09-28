@@ -392,25 +392,32 @@
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center;margin-bottom: 0px;">
                     <h6>COWBOYS Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>10-1 vs Division Foes</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                    <h6 style="justify-content: center;color:white; border: 1px solid; border-radius: 4px; transition: all 0.3s ease;">‎ </h6>
+                    <h6 style="justify-content: center;color:white; border: 1px solid; border-radius: 4px; transition: all 0.3s ease;">‎ </h6>
+                    <h6 style="justify-content: center;color:white; border: 1px solid; border-radius: 4px; transition: all 0.3s ease;">‎ </h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>7-3 vs Foe off Loss w Rvng</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                <h6 style="height: 20px;">10-1 vs Division Foes</h6>
+                </div>                   
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                <h6 style="height: 20px;">7-3 vs Foe off Loss w Rvng</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>8-0 -500 Doggies</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                <h6 style="height: 20px;">8-0 -500 Doggies</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding:5px 0px;">
-                    <h6>15-5 Away One</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                <h6 style="height: 20px;">15-5 Away One</h6>
                 </div>
+
             </div>
             
             <div style="flex: 0.3;">
