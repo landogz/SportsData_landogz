@@ -514,6 +514,17 @@
     .table-of-contents-grid.collapsible-content.collapsed {
         display: none !important;
     }
+    .text-center{
+    text-align: center !important;
+}
+.second-column-background{
+    background-color: white;
+    color: black;
+}
+.rvng-overlay::before {
+    content: "🔒";
+    font-size: 25px !important;
+}
 </style>
 
 <!-- breadcrumb begin -->

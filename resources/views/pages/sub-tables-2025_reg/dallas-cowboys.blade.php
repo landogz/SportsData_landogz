@@ -17,7 +17,101 @@
     background-color: white;
     color: black;
 }
+
+/* RVNG Column Lock Styles */
+.rvng-column-locked {
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+    cursor: pointer !important;
+    position: relative;
+}
+
+.rvng-column-locked::after {
+    content: "🔒";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+    z-index: 10;
+}
     </style>
+
+@if(!auth()->check())
+<style>
+/* Single overlay for entire RVNG column */
+.blue-table {
+    position: relative;
+}
+
+.rvng-overlay {
+    position: absolute;
+    background-color: rgb(248, 249, 250);
+    z-index: 1000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #6c757d;
+    border: 2px dashed #6c757d;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.rvng-overlay::before {
+    content: "🔒";
+    font-size: 32px;
+}
+
+.blue-table.loaded .rvng-overlay {
+    opacity: 1;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for page to fully load
+    window.addEventListener('load', function() {
+        // Get the table with class table_ou
+        const table = document.querySelector('.table_ou');
+        if (table) {
+            // Get the first RVNG cell (2nd column, first row)
+            const firstRvngCell = table.querySelector('tbody tr:first-child td:nth-child(2)');
+            const lastRvngCell = table.querySelector('tbody tr:last-child td:nth-child(2)');
+            
+            if (firstRvngCell && lastRvngCell) {
+                // Create overlay element
+                const overlay = document.createElement('div');
+                overlay.className = 'rvng-overlay';
+                overlay.onclick = function() {
+                    window.location.href = "{{ route('login') }}?redirect={{ urlencode(request()->url()) }}";
+                };
+                
+                // Get positions
+                const firstRect = firstRvngCell.getBoundingClientRect();
+                const lastRect = lastRvngCell.getBoundingClientRect();
+                const containerRect = document.querySelector('.blue-table').getBoundingClientRect();
+                
+                // Calculate position and size
+                overlay.style.left = (firstRect.left - containerRect.left) + 'px';
+                overlay.style.top = (firstRect.top - containerRect.top) + 'px';
+                overlay.style.width = firstRect.width + 'px';
+                overlay.style.height = (lastRect.bottom - firstRect.top) + 'px';
+                
+                // Add to container
+                document.querySelector('.blue-table').appendChild(overlay);
+                
+                // Show overlay after positioning
+                setTimeout(function() {
+                    document.querySelector('.blue-table').classList.add('loaded');
+                }, 100);
+            }
+        }
+    });
+});
+</script>
+@endif
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
@@ -53,7 +147,7 @@
         <thead>
             <tr>
                 <th class="categories-border-right-header">SITE/FOE</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;">RVNG</th>
+                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
                 <th class="categories-border-right-header">DATE</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>

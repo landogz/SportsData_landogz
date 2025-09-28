@@ -1,3 +1,79 @@
+@if(!auth()->check())
+<style>
+/* Single overlay for entire RVNG column */
+.crimson-dark-bluey-table {
+    position: relative;
+}
+
+.rvng-overlay {
+    position: absolute;
+    background-color: rgb(248, 249, 250);
+    z-index: 1000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #6c757d;
+    border: 2px dashed #6c757d;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.rvng-overlay::before {
+    content: "🔒";
+    font-size: 32px;
+}
+
+.crimson-dark-bluey-table.loaded .rvng-overlay {
+    opacity: 1;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for page to fully load
+    window.addEventListener('load', function() {
+        // Get the table with id tentable
+        const table = document.querySelector('#tentable');
+        if (table) {
+            // Get the first RVNG cell (2nd column, first row)
+            const firstRvngCell = table.querySelector('tbody tr:first-child td:nth-child(2)');
+            const lastRvngCell = table.querySelector('tbody tr:last-child td:nth-child(2)');
+            
+            if (firstRvngCell && lastRvngCell) {
+                // Create overlay element
+                const overlay = document.createElement('div');
+                overlay.className = 'rvng-overlay';
+                overlay.onclick = function() {
+                    window.location.href = "{{ route('login') }}?redirect={{ urlencode(request()->url()) }}";
+                };
+                
+                // Get positions
+                const firstRect = firstRvngCell.getBoundingClientRect();
+                const lastRect = lastRvngCell.getBoundingClientRect();
+                const containerRect = document.querySelector('.crimson-dark-bluey-table').getBoundingClientRect();
+                
+                // Calculate position and size
+                overlay.style.left = (firstRect.left - containerRect.left) + 'px';
+                overlay.style.top = (firstRect.top - containerRect.top) + 'px';
+                overlay.style.width = firstRect.width + 'px';
+                overlay.style.height = (lastRect.bottom - firstRect.top) + 'px';
+                
+                // Add to container
+                document.querySelector('.crimson-dark-bluey-table').appendChild(overlay);
+                
+                // Show overlay after positioning
+                setTimeout(function() {
+                    document.querySelector('.crimson-dark-bluey-table').classList.add('loaded');
+                }, 100);
+            }
+        }
+    });
+});
+</script>
+@endif
+
 <style>
     .border-crimson-dark-bluey-outline-header { 
         display: flex;
@@ -179,7 +255,7 @@
         </div>
     </div>
 
-    <table>
+    <table id="tentable">
         <thead>
             <tr>
                 <th class="categories-border-right-header">SITE/FOE</th>

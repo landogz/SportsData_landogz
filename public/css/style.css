@@ -1165,7 +1165,7 @@ ul {
     top: 0;
     width: 100%;
     left: 0;
-    z-index: 55;
+    z-index: 1001;
     -webkit-transition: all 0.3s ease-in;
     -moz-transition: all 0.3s ease-in;
     -o-transition: all 0.3s ease-in;
