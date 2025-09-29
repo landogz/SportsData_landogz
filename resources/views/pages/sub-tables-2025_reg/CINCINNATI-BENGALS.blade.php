@@ -573,7 +573,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-6 • FAVS: 4-9 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 8-2 • FAVS: 8-3 • DOGS: 3-1</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth
@@ -591,19 +591,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>Home  1:  3-6 | Away 1: 7-4</h6>
+                    <h6>11-1 vs Foe Ø NDv Gm</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>13-3 off Su$ Ndiv Loss</h6>
+                    <h6>14-4 L18 Gm ( 8-1 -500 )</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>2-8 vs Foe w Revenge</h6>
+                    <h6>14-2 Ou 46 < pts vs NFC</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>Home off W 11-4 | off L 4-12</h6>
+                    <h6>14-2 Ou vs F Ø Ls -3 < pts</h6>
                 </div>
             </div>
             

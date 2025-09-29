@@ -393,10 +393,10 @@ document.addEventListener('DOMContentLoaded', function() {
     <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
     <td class="categories-border-right">9/28</td>
     @auth
-    <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="categories-border-right" style="text-align: center !important;">L</td>
+    <td>21 - 24</td>
     <td style="padding: 0px !important;">&nbsp;&nbsp;-2'</td>
-    <td class="categories-border-right">&nbsp;</td>
+    <td class="categories-border-right">NFL</td>
     @else
     <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <td>
         <div style="display: flex; align-items: baseline;">
             <span style="width: 15px;text-align: left;flex-shrink: 0;">41</span>
-            <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+            <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
         </div>
     </td>
     @else
@@ -422,6 +422,15 @@ document.addEventListener('DOMContentLoaded', function() {
     </td>
     @endauth
 </tr>
+            <tr>
+                <td class="first-column">@ Cleveland **</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
             
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
@@ -432,15 +441,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-
-            <tr>
-                <td class="first-column">@ Pittsburgh *</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
 
             <tr>
                 <td class="first-column">@ Cleveland **</td>
@@ -575,7 +575,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-2 • FAVS: 4-6 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-1 • FAVS: 6-5 • DOGS: 3-1</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth
@@ -593,19 +593,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>14-3 off Su$ Loss</h6>
+                    <h6>9-0 vs Exactly =500 Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>6-1 off BB Su Wins</h6>
+                    <h6>11-1 vs AFC Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>1-11 off DD $ATS Win</h6>
+                    <h6>15-4 Aw Gms</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>6-17 oU vs Foes off Su Loss</h6>
+                    <h6>6-22 oU vs Foes Ø Aw Gm</h6>
                 </div>
             </div>
             

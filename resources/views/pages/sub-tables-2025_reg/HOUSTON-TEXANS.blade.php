@@ -382,10 +382,10 @@ document.addEventListener('DOMContentLoaded', function() {
     <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
     <td class="categories-border-right">9/28</td>
     @auth
-    <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-    <td>&nbsp;</td>
+    <td class="categories-border-right" style="text-align: center !important;">W</td>
+    <td>26 - 0</td>
     <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
-    <td class="categories-border-right">&nbsp;</td>
+    <td class="categories-border-right">HFW</td>
     @else
     <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
@@ -401,8 +401,8 @@ document.addEventListener('DOMContentLoaded', function() {
     @auth
     <td>
         <div style="display: flex; align-items: baseline;">
-            <span style="width: 15px;text-align: left;flex-shrink: 0;">38'</span>
-            <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+            <span style="width: 15px;text-align: left;flex-shrink: 0;">39'</span>
+            <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
         </div>
     </td>
     @else
@@ -411,6 +411,16 @@ document.addEventListener('DOMContentLoaded', function() {
     </td>
     @endauth
 </tr>
+
+
+<tr>
+                <td class="first-column">@ Baltimore</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y6</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
 
 
             <tr class="site-foe-texas">
@@ -422,15 +432,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-
-            <tr>
-                <td class="first-column">TENNESSEE •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-5 ATS Game Four</td>
-            </tr>
-            
 
             <tr>
                 <td class="first-column">@ Baltimore</td>
@@ -576,7 +577,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 3-5 @else 🔒 @endauth • AWAY: @auth 3-6 @else 🔒 @endauth • FAVS: @auth 0-5 @else 🔒 @endauth • DOGS: @auth 6-6 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 5-3 @else 🔒 @endauth • AWAY: @auth 4-4 @else 🔒 @endauth • FAVS: @auth 2-3 @else 🔒 @endauth • DOGS: @auth 7-4 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper" style="    padding: 10px;">
@@ -591,19 +592,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>1-10 Favorites</h6>
+                    <h6>8-1 vs F Ø BB $ATS Ls</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>2-13 off Su Loss</h6>
+                    <h6>2-9 Ø $ATS W vs F Ø Aw</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>4-18 off Ndiv Game</h6>
+                    <h6>1-7 +500 > vs Foe Ø HFW</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>1-7 vs Foe off Su Win</h6>
+                    <h6>9-2 Ou vs F Ø L -9 < pts</h6>
                 </div>
             </div>
             

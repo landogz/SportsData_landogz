@@ -382,10 +382,10 @@ document.addEventListener('DOMContentLoaded', function() {
          <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
          <td class="categories-border-right">9/28</td>
          @auth
-         <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-         <td>&nbsp;</td>
+         <td class="categories-border-right" style="text-align: center !important;">W</td>
+         <td>24 - 21</td>
          <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;2'</td>
-         <td class="categories-border-right">&nbsp;</td>
+         <td class="categories-border-right">NDW</td>
          @else
          <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
              <span style="font-size: 14px;">🔒</span>
@@ -402,7 +402,7 @@ document.addEventListener('DOMContentLoaded', function() {
          <td>
              <div style="display: flex; align-items: baseline;">
                  <span style="width: 15px;text-align: left;flex-shrink: 0;">41</span>
-                 <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                 <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
              </div>
          </td>
          @else
@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 2-5 @else 🔒 @endauth • AWAY: @auth 6-5 @else 🔒 @endauth • FAVS: @auth 3-7 @else 🔒 @endauth • DOGS: @auth 5-3 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 6-4 @else 🔒 @endauth • AWAY: @auth 4-2 @else 🔒 @endauth • FAVS: @auth 3-3 @else 🔒 @endauth • DOGS: @auth 7-3 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper" style="    padding: 10px;">
@@ -592,19 +592,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>7-1 vs NFC Foes off BB Wins</h6>
+                    <h6>9-0 vs Foe Ø Ws & HFL</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>5-18 vs Foe off $ATS Loss</h6>
+                    <h6>15-4 vs Foe Ø BB Wss</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>2-12 vs Foe off 1 Score Loss</h6>
+                    <h6>12-3 Ou Hm vs F Ø Su$ L</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>3-13 oU off $ATS Win</h6>
+                    <h6>8-22 oU vs Foe Ø Su Ws</h6>
                 </div>
             </div>
             

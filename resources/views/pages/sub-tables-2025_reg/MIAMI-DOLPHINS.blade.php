@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <td>
         <div style="display: flex; align-items: baseline;">
             <span style="width: 15px;text-align: left;flex-shrink: 0;">45</span>
-            <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+            <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
         </div>
     </td>
     @else
@@ -588,7 +588,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-4 • FAVS: 3-5 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 3-5 • FAVS: 5-4 • DOGS: 1-5</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth
@@ -606,19 +606,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>1-10 vs Foe off BB Su<br> & any $ATS Loss</h6>
+                    <h6>11-2 W/Ls 333- Doggies</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>9-23 off $ATS Loss</h6>
+                    <h6>7-1 vs Foes Ø DD Ls</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>4-15 -500 vs Foe off Home</h6>
+                    <h6>14-3 vs +500 Ø Su$ Ws</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>4-13 vs Foe off Su$ Loss</h6>
+                    <h6>20-5 -500 vs Foes Ø NDv</h6>
                 </div>
             </div>
             

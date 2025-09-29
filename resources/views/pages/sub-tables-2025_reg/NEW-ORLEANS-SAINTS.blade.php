@@ -393,10 +393,10 @@ document.addEventListener('DOMContentLoaded', function() {
     <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
     <td class="categories-border-right">9/28</td>
     @auth
-    <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-    <td>&nbsp;</td>
-    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;16'</td>
-    <td class="categories-border-right">&nbsp;</td>
+    <td class="categories-border-right" style="text-align: center !important;">L</td>
+    <td>19 - 31</td>
+    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;14'</td>
+    <td class="categories-border-right">RDW</td>
     @else
     <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
     </td>
-    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;16'</td>
+    <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;14'</td>
     <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
         <span style="font-size: 14px;">🔒</span>
     </td>
@@ -412,8 +412,8 @@ document.addEventListener('DOMContentLoaded', function() {
     @auth
     <td>
         <div style="display: flex; align-items: baseline;">
-            <span style="width: 15px;text-align: left;flex-shrink: 0;">47'</span>
-            <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+            <span style="width: 15px;text-align: left;flex-shrink: 0;">49</span>
+            <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
         </div>
     </td>
     @else
@@ -422,7 +422,14 @@ document.addEventListener('DOMContentLoaded', function() {
     </td>
     @endauth
 </tr>
-            
+          
+<tr>
+                <td class="first-column">NY GIANTS</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>  
 
         <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
@@ -433,15 +440,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
 
-
-            <tr>
-                <td class="first-column">@ Buffalo</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">8-2 ATS Game Four</td>
-            </tr>
-            
 
             <tr>
                 <td class="first-column">NY GIANTS</td>
@@ -577,7 +575,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 3-6 • FAVS: 1-8 • DOGS: 5-5</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 3-6</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth
@@ -595,19 +593,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>7-2 vs Foe off Su Dog Win</h6>
+                    <h6>8-0 w Revenge Ø NDv</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>8-3 off BB Su Losses</h6>
+                    <h6>19-4 vs Foes Ø Su Ws</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>2-9 Home One ( 0-6 vs Ndiv )</h6>
+                    <h6>19-4 vs Foes Ø Hm Gm</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>7-1 Ou vs Foe off BB Wins</h6>
+                    <h6>20-7 Ou Hm ( 14-4 vs Rvng )</h6>
                 </div>
             </div>
             

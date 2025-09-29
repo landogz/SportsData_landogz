@@ -381,10 +381,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y5</td>
                 <td class="categories-border-right">9/28</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;1</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26 - 21</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3</td>
+                <td class="categories-border-right">ADW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;1</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
@@ -400,8 +400,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 @auth
                 <td>
                     <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">43</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">46</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
                     </div>
                 </td>
                 @else
@@ -411,6 +411,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 @endauth
             </tr>
             
+    
+            <tr>
+                <td class="first-column">KANSAS CITY M</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y8</td>
+                <td class="categories-border-right">10/6</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
 
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -422,16 +430,6 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
 
     
-
-            <tr>
-                <td class="first-column">@ San Francisco</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y5</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
             <tr>
                 <td class="first-column">KANSAS CITY M</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y8</td>
@@ -576,7 +574,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 7-5 @else 🔒 @endauth • AWAY: @auth 6-4 @else 🔒 @endauth • FAVS: @auth 4-3 @else 🔒 @endauth • DOGS: @auth 5-7 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 3-4 @else 🔒 @endauth • AWAY: @auth 5-4 @else 🔒 @endauth • FAVS: @auth 3-4 @else 🔒 @endauth • DOGS: @auth 5-4 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper" style="    padding: 10px;">
@@ -591,19 +589,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>1-11 Doggies ( 7-1 Ou A )<br> vs NFC Foes</h6>
+                    <h6>Su Ws 8-0 $ATS London</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>14-24 off Ndiv ( 6-17  BB )</h6>
+                    <h6>6-1 aft London</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>7-18 Home Games</h6>
+                    <h6>12-2 -500 Aw aft +500 Foe</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>8-17 vs Foe off $ATS Win</h6>
+                    <h6>3-12 vs +500 Ø Dog Ws</h6>
                 </div>
             </div>
             

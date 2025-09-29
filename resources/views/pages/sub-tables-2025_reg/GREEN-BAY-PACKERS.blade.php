@@ -392,10 +392,10 @@ document.addEventListener('DOMContentLoaded', function() {
        <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N5</td>
        <td class="categories-border-right">9/28</td>
        @auth
-       <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-       <td>&nbsp;</td>
-       <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
-       <td class="categories-border-right">&nbsp;</td>
+       <td class="categories-border-right" style="text-align: center !important;">T</td>
+       <td>40 - 40</td>
+       <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-6'</td>
+       <td class="categories-border-right">RFL</td>
        @else
        <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
            <span style="font-size: 14px;">🔒</span>
@@ -403,7 +403,7 @@ document.addEventListener('DOMContentLoaded', function() {
        <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
            <span style="font-size: 14px;">🔒</span>
        </td>
-       <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+       <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-6</td>
        <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
            <span style="font-size: 14px;">🔒</span>
        </td>
@@ -411,8 +411,8 @@ document.addEventListener('DOMContentLoaded', function() {
        @auth
        <td>
            <div style="display: flex; align-items: baseline;">
-               <span style="width: 15px;text-align: left;flex-shrink: 0;">47</span>
-               <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+               <span style="width: 15px;text-align: left;flex-shrink: 0;">46'</span>
+               <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
            </div>
        </td>
        @else
@@ -422,26 +422,26 @@ document.addEventListener('DOMContentLoaded', function() {
        @endauth
             </tr>
             
-            <tr style="background-color: #FFECBC;color: #005F40;">
-                <td class="first-column"></td>
-                <td style="color: white !important;"></td>
-                <td style="color: white !important;">DATE</td>
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>
-                
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-
-            
-
+       
             <tr>
-                <td class="first-column">@ Dallas</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N5</td>
-                <td class="categories-border-right">9/28</td>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
+                <td class="categories-border-right">10/5</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
+            <tr style="background-color: #FFECBC;color: #005F40 !important;">
+                <td class="first-column"></td>
+                <td ></td>
+                <td>DATE</td>
+                <td colspan="2" >ATS SERIES</td>
+                
+                <td colspan="3" >GAME NO. MRT</td>
+            </tr>
+
+       
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 5-2 • FAVS: 6-4 • DOGS: 6-3</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 5-5 • FAVS: 6-7 • DOGS: 2-1</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth
@@ -604,19 +604,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>13-1 off Div Game</h6>
+                    <h6>11-2 NDv Favs Ø DD $ATS W</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>12-5 Away Games</h6>
+                    <h6>1-9 aft AFC Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>11-4 vs -500 Foes</h6>
+                    <h6>1-7 Ø Exactly 2 $ATS Ls</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>2-7 Away Favs -7 > pts</h6>
+                    <h6>4-14 oU Hm vs Revenge</h6>
                 </div>
             </div>
             

@@ -574,7 +574,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: @auth 2-6 @else 🔒 @endauth • AWAY: @auth 5-5 @else 🔒 @endauth • FAVS: @auth 3-7 @else 🔒 @endauth • DOGS: @auth 4-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 5-5 @else 🔒 @endauth • AWAY: @auth 3-3 @else 🔒 @endauth • FAVS: @auth 4-4 @else 🔒 @endauth • DOGS: @auth 4-4 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper" style="    padding: 10px;">
@@ -589,19 +589,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>7-1 Both off 1 Score Wins</h6>
+                    <h6>12-2 -500 vs +600 < Foes</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>17-9 off Su$ Win</h6>
+                    <h6>2-11 of $ATS Ls -7 > pts</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>3-10 Favs ( 1-7 Home )</h6>
+                    <h6>11-1 Ou +500 Ø W 7 > pts</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>2-12 oU Home Games</h6>
+                    <h6>2-11 oU Doggies vs +500</h6>
                 </div>
             </div>
             
