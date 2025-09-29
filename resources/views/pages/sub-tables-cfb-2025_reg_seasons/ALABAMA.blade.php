@@ -38,8 +38,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const table = document.querySelector('#alabamatable');
         if (table) {
             // Get the first RVNG cell (2nd column, first row)
-            const firstRvngCell = table.querySelector('tbody tr:first-child td:nth-child(2)');
-            const lastRvngCell = table.querySelector('tbody tr:last-child td:nth-child(2)');
+            const firstRvngCell = table.querySelector('tbody tr:first-child td:last-child');
+            const lastRvngCell = table.querySelector('tbody tr:last-child td:last-child');
+
             
             if (firstRvngCell && lastRvngCell) {
                 // Create overlay element
@@ -247,13 +248,13 @@ padding: 0px 5px !important;
         <thead>
             <tr>
                 <th>SITE/FOE</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
                 <th>DATE</th>
                 <th>SU</th>
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th colspan="2">OU</th>
+                <th style="text-align: center !important;">OU</th>
+                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
 
             </tr>
         </thead>
@@ -262,7 +263,6 @@ padding: 0px 5px !important;
             
             <tr>
                 <td class="first-column">@ Florida St</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z0</td>
                 <td class="categories-border-right">08/30</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
@@ -293,10 +293,10 @@ padding: 0px 5px !important;
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
             <tr>
                 <td class="first-column">LA MONROE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z0</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -327,10 +327,10 @@ padding: 0px 5px !important;
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
             <tr>
                 <td class="first-column">WISCONSIN</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">09/13</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -361,28 +361,28 @@ padding: 0px 5px !important;
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">N2</td>
             </tr>
    
      <tr>
                 <td class="first-column">IDLE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;"></td>
                 <td class="categories-border-right">09/20</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>               
                 <td></td>
+                <td class="first-column" style="text-align: center !important;"></td>
             </tr>
             
      <tr>
                 <td class="first-column">@ Georgia •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">09/27</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;3</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-21</td>
+                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;2'</td>
+                <td class="categories-border-right">ADW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -390,7 +390,7 @@ padding: 0px 5px !important;
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;3</td>
+                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;2'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
@@ -398,8 +398,8 @@ padding: 0px 5px !important;
                 @auth
                 <td>
                     <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">52'</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">54</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
                     </div>
                 </td>
                 @else
@@ -407,82 +407,86 @@ padding: 0px 5px !important;
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">N2</td>
+            </tr>
+            
+     <tr>
+                <td class="first-column">VANDERBILT •</td>
+                <td class="categories-border-right">10/04</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
         <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td class="first-column"></td>
             </tr>
    
      <tr>
-                <td class="first-column">@ Georgia •</td>
-                <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;">4-1 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
                 <td class="first-column">VANDERBILT •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Missouri •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N5</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;">4-1 L5</td>
+                <td colspan="2" style="color: black !important;">4-1 L5</td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N5</td>
             </tr>
      <tr>
                 <td class="first-column">TENNESSEE •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">@ S Carolina •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="2" style="color: black !important;">1-5 L6</td>
                 <td colspan="3" style="color: black !important;">9-0 ATS Game Eight</td>
+                <td class="first-column" style="text-align: center !important;">N2</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">11/01</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">LSU •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">11/08</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N2</td>
             </tr>
      <tr>
                 <td class="first-column">OKLAHOMA •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">5-1 ATS Game Ten</td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">E ILLINOIS</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z0</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
      <tr>
                 <td class="first-column">@ Auburn •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N5</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="2" style="color: black !important;">0-4 L4 A</td>
                 <td colspan="3" style="color: black !important;">2-6-1 ATS Game Twelve</td>
+                <td class="first-column" style="text-align: center !important;">N5</td>
             </tr>
             
            
@@ -517,7 +521,7 @@ padding: 0px 5px !important;
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>7-11</h6>
+                <h6>8-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
@@ -525,7 +529,7 @@ padding: 0px 5px !important;
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6>0-0</h6>
+                <h6>1-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
@@ -536,7 +540,7 @@ padding: 0px 5px !important;
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>16-12</h6>
+                <h6>17-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -544,7 +548,7 @@ padding: 0px 5px !important;
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>16-9</h6>
+                <h6>17-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -558,7 +562,7 @@ padding: 0px 5px !important;
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">ROLL TIDE Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-1 • FAVS: 5-3 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 4-1 • FAVS: 5-3 • DOGS: 2-0</h6>
         
     </div>
 
@@ -568,7 +572,7 @@ padding: 0px 5px !important;
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
                     <h6>ROLL TIDE Q2 TENDENCIES</h6>
                 </div>
 
@@ -588,40 +592,39 @@ padding: 0px 5px !important;
                 
                 <!-- G1 Tendencies Data -->
                 <div id="alabama-tendencies-g1-data">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>7-0 vs Rested Foe off Su Win</h6>
-                    </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">8-0 vs Rested Foe off Su Win</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">11-2 vs Foes w Revenge</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">10-2 off N Conf Game</h6>
+                        </div>
 
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>10-2 vs Foes w Revenge</h6>
-                    </div>                   
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>9-2 off N Conf Game</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
                 </div>
 
                 <!-- G2 Tendencies Data -->
                 <div id="alabama-tendencies-g2-data" style="display: none;">
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
-                    </div>                   
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div  class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">11-1 vs Foe score 35+ pts</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">7-1 vs F off BB & 20+ Win</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">0-3 off Georgia Dog Win</h6>
+                        </div>
                 </div>
             </div>
             
@@ -641,16 +644,16 @@ padding: 0px 5px !important;
                    
                         
                         <!-- Data Rows for G1 -->
-                        <div id="alabama-g1-data" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <div id="alabama-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
                         <div id="alabama-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
                         <div id="alabama-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                     </div>
                     
@@ -666,7 +669,7 @@ padding: 0px 5px !important;
                         <h6>&nbsp;</h6> 
                         </div>
                         
-                        <div id="alabama-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                        <div id="alabama-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                         <h6>&nbsp;</h6> 
                         </div>
                         
@@ -736,7 +739,7 @@ padding: 0px 5px !important;
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>6-7</h6>
+                <h6>7-7</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -744,7 +747,7 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>1-0</h6>
+                <h6>2-0</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
@@ -763,7 +766,7 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>6-9</h6>
+                <h6>7-9</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -799,7 +802,7 @@ padding: 0px 5px !important;
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>10-13</h6>
+                    <h6>11-13</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Fav</h6>
@@ -807,7 +810,7 @@ padding: 0px 5px !important;
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>2-2</h6>
+                    <h6>3-2</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
@@ -818,7 +821,7 @@ padding: 0px 5px !important;
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>11-15</h6>
+                    <h6>12-15</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
@@ -826,7 +829,7 @@ padding: 0px 5px !important;
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>7-7</h6>
+                    <h6>8-7</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
@@ -845,6 +848,12 @@ function toggleColumnsAlabama(selectedColumn) {
     const g2Data = document.getElementById('alabama-g2-data');
     const g2Data2 = document.getElementById('alabama-g2-data-2');
     const g2Data3 = document.getElementById('alabama-g2-data-3');
+
+
+        
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('alabama-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('alabama-tendencies-g2-data');
     
     if (selectedColumn === 'g1') {
         // Show G1 data, hide G2 data
@@ -854,6 +863,10 @@ function toggleColumnsAlabama(selectedColumn) {
         g2Data.style.display = 'none';
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
     } else if (selectedColumn === 'g2') {
         // Show G2 data, hide G1 data
         g2Data.style.display = 'flex';
@@ -862,11 +875,15 @@ function toggleColumnsAlabama(selectedColumn) {
         g1Data.style.display = 'none';
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
     }
 }
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsAlabama('g1');
+    toggleColumnsAlabama('g2');
 });
 </script>

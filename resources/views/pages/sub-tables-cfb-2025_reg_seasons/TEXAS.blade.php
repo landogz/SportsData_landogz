@@ -37,9 +37,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // Get the table with id texastable
         const table = document.querySelector('#texastable');
         if (table) {
-            // Get the first RVNG cell (2nd column, first row)
-            const firstRvngCell = table.querySelector('tbody tr:first-child td:nth-child(2)');
-            const lastRvngCell = table.querySelector('tbody tr:last-child td:nth-child(2)');
+        // Get the first RVNG cell (last column, first row)
+        const firstRvngCell = table.querySelector('tbody tr:first-child td:last-child');
+        const lastRvngCell = table.querySelector('tbody tr:last-child td:last-child');
             
             if (firstRvngCell && lastRvngCell) {
                 // Create overlay element
@@ -254,13 +254,13 @@ document.addEventListener('DOMContentLoaded', function() {
         <thead>
             <tr>
                 <th>SITE/FOE</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
                 <th>DATE</th>
                 <th>SU</th>
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th colspan="2">OU</th>
+                <th style="text-align: center !important;">OU</th>
+                <th colspan="2" class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
 
             </tr>
         </thead>
@@ -270,7 +270,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
             <tr>
                 <td class="first-column">@ Ohio St</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">08/30</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
@@ -301,11 +300,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td  colspan="2" class="first-column" style="text-align: center !important;">Y1</td>
             </tr> 
 
             <tr>
                 <td class="first-column">SAN JOSE ST</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -336,11 +335,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
             </tr>
             
      <tr>
                 <td class="first-column">UTEP</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">09/13</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -371,11 +370,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
             </tr>
                
             <tr>
                 <td class="first-column">SAM HOUSTON ST</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">09/20</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -406,14 +405,15 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
             </tr>
                    
      <tr>
                 <td class="first-column">IDLE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
             </tr>
 
         <tr style="background-color: #C55E18;color:white;">
@@ -423,77 +423,78 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td style="color: white !important;"></td>
             </tr>
         
      <tr>
                 <td class="first-column">IDLE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
             </tr>
      <tr>
                 <td class="first-column">@ Florida •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">vs Oklahoma •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">10/11</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Kentucky •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-7 ATS Game Seven</td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Miss State •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-6 ATS Game Eight</td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
             </tr>
      <tr>
                 <td class="first-column">VANDERBILT •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">11/01</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">11/08</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
             </tr>
      <tr>
                 <td class="first-column">@ Georgia •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-4 ATS Game Ten</td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">ARKANSAS •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;">1-7 L8</td>
+                <td colspan="2" style="color: black !important;">1-7 L8</td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">vs Texas AM •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">11/28</td>
                 <td colspan="2" style="color: black !important;">6-2 L8H</td>
                 <td colspan="3" style="color: black !important;">5-0 SUATS Game Twelve</td>
+                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
             </tr>
 
         </tbody>
@@ -599,15 +600,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 <!-- G2 Tendencies Data -->
                 <div id="texas-tendencies-g2-data" style="display: none;">
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>8-1 RFs Ø BB Wins</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>11-3 RFs allowed < 40</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
+                        <h6>2-8 oU 1st Conf Gm</h6>
                     </div>
 
                 </div>
