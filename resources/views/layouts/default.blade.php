@@ -6,6 +6,7 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="csrf-token" content="{{ csrf_token() }}" />
+        <script src="{{ asset('js/csrf-token-manager.js') }}"></script>
         <title>SPORTSDATA ODDS</title>
          <!-- Meta Description -->
          <meta name="description" content="A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!">

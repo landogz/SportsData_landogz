@@ -104,6 +104,9 @@
 
 
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="{{ asset('js/csrf-token-manager.js') }}"></script>
   <script>
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -115,22 +118,113 @@
             confirmButtonText: 'OK'
         });
         @endif
+
+        @if(session('error'))
+        Swal.fire({
+            title: 'Error!',
+            text: "{{ session('error') }}",
+            icon: 'error',
+            confirmButtonText: 'OK'
+        });
+        @endif
+
+        // Handle form submission with AJAX
+        $('form').on('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading
+            Swal.fire({
+                title: 'Logging in...',
+                text: 'Please wait while we authenticate you.',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                willOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Get form data
+            const formData = {
+                email: $('#email').val(),
+                password: $('#password').val(),
+                remember: $('#rememberMe').is(':checked'),
+                redirect: $('input[name="redirect"]').val(),
+                _token: window.csrfTokenManager ? window.csrfTokenManager.getToken() : $('meta[name="csrf-token"]').attr('content')
+            };
+
+            // Submit via AJAX
+            $.ajax({
+                url: $(this).attr('action'),
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    // Stop token refresh since we're redirecting
+                    if (window.csrfTokenManager) {
+                        window.csrfTokenManager.stopTokenRefresh();
+                    }
+                    
+                    // Show success message
+                    Swal.fire({
+                        title: 'Login Successful!',
+                        text: 'Redirecting to dashboard...',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    }).then(() => {
+                        // Redirect to the response URL or default
+                        if (response.redirect) {
+                            window.location.href = response.redirect;
+                        } else {
+                            window.location.href = '/dashboard';
+                        }
+                    });
+                },
+                error: function(xhr) {
+                    let errorMessage = 'Login failed. Please try again.';
+                    
+                    if (xhr.status === 419) {
+                        // CSRF token expired
+                        errorMessage = 'Session expired. Please refresh the page and try again.';
+                        if (window.csrfTokenManager) {
+                            window.csrfTokenManager.forceRefresh();
+                        }
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    } else if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        const errors = xhr.responseJSON.errors;
+                        if (errors.email) {
+                            errorMessage = errors.email[0];
+                        } else if (errors.password) {
+                            errorMessage = errors.password[0];
+                        }
+                    }
+                    
+                    Swal.fire({
+                        title: 'Login Failed',
+                        text: errorMessage,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            });
+        });
     });
+
     // Function to get URL parameters
-function getURLParam(paramName) {
-    const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get(paramName);
-}
-
-// Set the email input value if the "email" parameter is present in the URL
-document.addEventListener('DOMContentLoaded', function () {
-    const emailField = document.getElementById('email');
-    const emailParam = getURLParam('email'); // Get 'email' parameter from the URL
-
-    if (emailParam) {
-        emailField.value = emailParam; // Set the email field value
+    function getURLParam(paramName) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(paramName);
     }
-});
+
+    // Set the email input value if the "email" parameter is present in the URL
+    document.addEventListener('DOMContentLoaded', function () {
+        const emailField = document.getElementById('email');
+        const emailParam = getURLParam('email'); // Get 'email' parameter from the URL
+
+        if (emailParam) {
+            emailField.value = emailParam; // Set the email field value
+        }
+    });
 </script>
   <!-- Vendor JS Files -->
   <script src="{{ asset('rolan/assets/vendor/apexcharts/apexcharts.min.js') }}"></script>

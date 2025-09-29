@@ -489,6 +489,13 @@ Route::post('/check-auth', function () {
     ]);
 });
 
+// Add CSRF token refresh route
+Route::get('/refresh-csrf', function () {
+    return response()->json([
+        'csrf_token' => csrf_token()
+    ]);
+});
+
 Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']);
 
 // CFB 4-Core Routes

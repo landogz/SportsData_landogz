@@ -147,14 +147,35 @@ class AuthLoginRegisterController extends Controller
             $user = Auth::user();
 
             if (!$user) {
+                if ($request->ajax()) {
+                    return response()->json(['error' => 'Please log in first.'], 401);
+                }
                 return redirect()->route('login')->with('error', 'Please log in first.');
             }
             
             // Determine redirect URL (use provided redirect or fallback)
             $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('/') : route('dashboard'));
             
+            // Handle AJAX requests
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'You have successfully logged in!',
+                    'redirect' => $redirectUrl
+                ]);
+            }
+            
             // Redirect with success message
             return redirect()->to($redirectUrl)->with('success', 'You have successfully logged in!');
+        }
+
+        // Handle AJAX requests for failed authentication
+        if ($request->ajax()) {
+            return response()->json([
+                'errors' => [
+                    'email' => ['Your provided credentials do not match in our records.']
+                ]
+            ], 422);
         }
 
         return back()->withErrors([
