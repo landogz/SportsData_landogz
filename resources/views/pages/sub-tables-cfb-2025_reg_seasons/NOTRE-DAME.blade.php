@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column">BOISE ST</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 OU Game Five</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
         <tr style="background-color: #001641;color: white;">
