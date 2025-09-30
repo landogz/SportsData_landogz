@@ -1,5 +1,65 @@
 @if(!auth()->check())
 <style>
+                    /* Weather Card Styles */
+.weather-card {
+    background: #ffffff; /* white background */
+    border: 2px solid #2e8b57; /* green outline */
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.weather-header {
+    border-bottom: 2px solid #90ee90; /* light green line */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.weather-team {
+    font-size: 1.5rem;
+    color: #2e8b57; /* green accent */
+    margin: 0;
+}
+
+/* Content */
+.weather-content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.weather-forecast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.weather-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Details */
+.weather-detail {
+    margin: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+    color: #000000ff; /* green */
+    margin-right: 6px;
+}
+
+.value {
+    color: #444;
+}
+/* END WEATHER CSS */
 /* Single overlay for entire RVNG column */
 .pure-yellow-with-black-color-table {
     position: relative;
@@ -869,6 +929,56 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+                     <!-- Added by Ian -->
+
+    @if(!empty($data) && !empty($data['team']))
+<div class="weather-card">
+        <header class="weather-header">
+            <h2 class="weather-team">{{ $data['team'] }} Weather</h2>
+        </header>
+
+        <div class="weather-content">
+            <p class="weather-forecast">
+                <span class="label">Short Forecast:</span>
+                <span class="value">{{ $data['shortForecast'] ?? '' }}</span>
+                @if(!empty($data['weatherIcon']))
+                    <img src="{{ asset($data['weatherIcon']) }}" 
+                         alt="Weather Icon" 
+                         class="weather-icon">
+                @endif
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Temp:</span>
+                <span class="value">{{ $data['temperature'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Chance of Rain:</span>
+                <span class="value">{{ $data['chanceofrain'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Wind Speed:</span>
+                <span class="value">{{ $data['windSpeed'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Wind Direction:</span>
+                <span class="value">{{ $data['windDirection'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Detailed Forecast:</span>
+                <span class="value">{{ $data['detailedForecast'] ?? '' }}</span>
+            </p>
+        </div>
+    </div>
+    @else
+        <!-- <h2>No Weather Data</h2> -->
+    @endif
+
+<!-- End Added -->
 </div>
 
 
