@@ -613,6 +613,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 <!-- G1 Tendencies Data -->
                 <div id="oregon-tendencies-g1-data">
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">15-6 off 1st Conf Gm</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">2-8 DD Favs both Ø Aw</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">1-6 oU Ø $L vs F Ø BB Ls</h6>
+                        </div>
+
+                </div>
+
+                <!-- G2 Tendencies Data -->
+                <div id="oregon-tendencies-g2-data" style="display: none;">
                 <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
@@ -627,26 +646,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:21px;">11-2 off BB Su$ Wins vs Rvng</h6>
                         </div>
-
-                </div>
-
-                <!-- G2 Tendencies Data -->
-                <div id="oregon-tendencies-g2-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>‎ </h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>‎ </h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>‎ </h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
                 </div>
             </div>
             
@@ -667,11 +666,11 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <div id="oregon-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
                         <div id="oregon-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
                         <div id="oregon-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
@@ -904,6 +903,6 @@ function toggleColumnsOregon(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsOregon('g1');
+    toggleColumnsOregon('g2');
 });
 </script>
