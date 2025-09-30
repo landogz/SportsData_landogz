@@ -705,21 +705,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <!-- G2 Tendencies Data -->
                 <div id="clemson-tendencies-g2-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>&nbsp;</h6> 
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>&nbsp;</h6> 
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>&nbsp;</h6> 
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:22px;">5-1 both off $ATS Loss</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:22px;">1-5 Favs off Su Fav Loss</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:22px;">1-8 oU Rested</h6>
+                        </div>
                 </div>
             </div>
             
