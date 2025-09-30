@@ -1,65 +1,79 @@
- <!--##########################################################################################-->
 @if(!auth()->check())
-/* Weather Card Styles */
-.weather-card {
-    background: #ffffff; /* white background */
-    border: 2px solid #2e8b57; /* green outline */
-    border-radius: 12px;
-    padding: 20px;
-    max-width: 500px;
-    margin: 20px auto;
-    font-family: Arial, sans-serif;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+<style>
+/* Single overlay for entire RVNG column */
+.red-black-table {
+    position: relative;
 }
 
-/* Header */
-.weather-header {
-    border-bottom: 2px solid #90ee90; /* light green line */
-    margin-bottom: 15px;
-    padding-bottom: 5px;
-}
-
-.weather-team {
-    font-size: 1.5rem;
-    color: #2e8b57; /* green accent */
-    margin: 0;
-}
-
-/* Content */
-.weather-content {
-    font-size: 0.95rem;
-    line-height: 1.4;
-    color: #333;
-}
-
-.weather-forecast {
+.rvng-overlay {
+    position: absolute;
+    background-color: rgb(248, 249, 250);
+    z-index: 1000;
+    cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-weight: bold;
+    justify-content: center;
+    font-size: 24px;
+    color: #6c757d;
+    border: 2px dashed #6c757d;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-.weather-icon {
-    width: 40px;
-    height: 40px;
+.rvng-overlay::before {
+    content: "🔒";
+    font-size: 25px;
 }
 
-/* Details */
-.weather-detail {
-    margin: 6px 0;
+.red-black-table.loaded .rvng-overlay {
+    opacity: 1;
 }
+</style>
 
-.label {
-    font-weight: bold;
-    color: #000000ff; /* green */
-    margin-right: 6px;
-}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for page to fully load
+    window.addEventListener('load', function() {
+        // Get the table with id notredametable
+        const table = document.querySelector('#notredametable');
+        if (table) {
+            // Get the first RVNG cell (2nd column, first row)
+            const firstRvngCell = table.querySelector('tbody tr:first-child td:nth-child(2)');
+            const lastRvngCell = table.querySelector('tbody tr:last-child td:nth-child(2)');
+            
+            if (firstRvngCell && lastRvngCell) {
+                // Create overlay element
+                const overlay = document.createElement('div');
+                overlay.className = 'rvng-overlay';
+                overlay.onclick = function() {
+                    window.location.href = "{{ route('login') }}?redirect={{ urlencode(request()->url()) }}";
+                };
+                
+                // Get positions
+                const firstRect = firstRvngCell.getBoundingClientRect();
+                const lastRect = lastRvngCell.getBoundingClientRect();
+                const containerRect = document.querySelector('.red-black-table').getBoundingClientRect();
+                
+                // Calculate position and size
+                overlay.style.left = (firstRect.left - containerRect.left) + 'px';
+                overlay.style.top = (firstRect.top - containerRect.top) + 'px';
+                overlay.style.width = firstRect.width + 'px';
+                overlay.style.height = (lastRect.bottom - firstRect.top) + 'px';
+                
+                // Add to container
+                document.querySelector('.red-black-table').appendChild(overlay);
+                
+                // Show overlay after positioning
+                setTimeout(function() {
+                    document.querySelector('.red-black-table').classList.add('loaded');
+                }, 100);
+            }
+        }
+    });
+});
+</script>
+@endif
 
-.value {
-    color: #444;
-}
-/* END WEATHER CSS */
 <style>
 /* Single overlay for entire RVNG column */
 .red-black-table {
@@ -137,6 +151,66 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 
 <style>
+    
+/* Weather Card Styles */
+.weather-card {
+    background: #ffffff; /* white background */
+    border: 2px solid #2e8b57; /* green outline */
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.weather-header {
+    border-bottom: 2px solid #90ee90; /* light green line */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.weather-team {
+    font-size: 1.5rem;
+    color: #2e8b57; /* green accent */
+    margin: 0;
+}
+
+/* Content */
+.weather-content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.weather-forecast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.weather-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Details */
+.weather-detail {
+    margin: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+    color: #000000ff; /* green */
+    margin-right: 6px;
+}
+
+.value {
+    color: #444;
+}
     .border-red-black-outline-header {
         display: flex;
         justify-content: space-between;
