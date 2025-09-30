@@ -1,3 +1,80 @@
+@if(!auth()->check())
+<style>
+/* Single overlay for entire RVNG column */
+.red-brown-table {
+    position: relative;
+}
+
+.rvng-overlay {
+    position: absolute;
+    background-color: rgb(248, 249, 250);
+    z-index: 1000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #6c757d;
+    border: 2px dashed #6c757d;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.rvng-overlay::before {
+    content: "🔒";
+    font-size: 25px;
+}
+
+.red-brown-table.loaded .rvng-overlay {
+    opacity: 1;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for page to fully load
+    window.addEventListener('load', function() {
+        // Get the table with id pennsttable
+        const table = document.querySelector('#florida1table');
+        if (table) {
+            // Get the first RVNG cell (2nd column, first row)
+            
+        // Get the first RVNG cell (last column, first row)
+        const firstRvngCell = table.querySelector('tbody tr:first-child td:last-child');
+        const lastRvngCell = table.querySelector('tbody tr:last-child td:last-child');
+            
+            if (firstRvngCell && lastRvngCell) {
+                // Create overlay element
+                const overlay = document.createElement('div');
+                overlay.className = 'rvng-overlay';
+                overlay.onclick = function() {
+                    window.location.href = "{{ route('login') }}?redirect={{ urlencode(request()->url()) }}";
+                };
+                
+                // Get positions
+                const firstRect = firstRvngCell.getBoundingClientRect();
+                const lastRect = lastRvngCell.getBoundingClientRect();
+                const containerRect = document.querySelector('.red-brown-table').getBoundingClientRect();
+                
+                // Calculate position and size
+                overlay.style.left = (firstRect.left - containerRect.left) + 'px';
+                overlay.style.top = (firstRect.top - containerRect.top) + 'px';
+                overlay.style.width = firstRect.width + 'px';
+                overlay.style.height = (lastRect.bottom - firstRect.top) + 'px';
+                
+                // Add to container
+                document.querySelector('.red-brown-table').appendChild(overlay);
+                
+                // Show overlay after positioning
+                setTimeout(function() {
+                    document.querySelector('.red-brown-table').classList.add('loaded');
+                }, 100);
+            }
+        }
+    });
+});
+</script>
+@endif
 <style>
     .border-purple-yellow-floridagators-outline-header { 
         display: flex;
@@ -184,7 +261,7 @@
         </div>
     </div>
 
-    <table class="table_ou">
+    <table class="table_ou" id="florida1table">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -193,7 +270,9 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th colspan="2">OU RESULTS</th>
+                <th style="text-align: center !important;">OU</th>
+                <th colspan="2" class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
+
 
             </tr>
         </thead>
@@ -221,7 +300,8 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td></td>
+                <td></td>                
+                <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
 
             <tr>
@@ -251,6 +331,7 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
      <tr>
                 <td class="first-column">@ Lsu •</td>
@@ -279,6 +360,7 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
             
      <tr>
@@ -308,12 +390,14 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
             <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;"></td>
             </tr>
             
         <tr style="background-color: #EF6220;color: white;">
@@ -322,6 +406,7 @@
                 
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td class="first-column" style="text-align: center !important;"></td>
             
             </tr>
      
@@ -330,60 +415,70 @@
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TEXAS •</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Texas AM •</td>
                 <td class="categories-border-right">10/11</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Six</td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Six</td>                
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">Miss State •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N2</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">vs Georgia •</td>
                 <td class="categories-border-right">11/01</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y4</td>
             </tr>
      <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">11/08</td>
                 <td colspan="2" style="color: black !important;">1-7 L8</td>
                 <td colspan="3" style="color: black !important;">1-12 ATS Game Nine</td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Ole Miss •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">6-1 OU Game Ten</td>
+                <td class="first-column" style="text-align: center !important;">N3</td>
             </tr>
      <tr>
                 <td class="first-column">TENNESSEE •</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;">4-0 L4</td>
+                <td colspan="2" style="color: black !important;">4-0 L4</td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">FLORIDA ST</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">6-2 OU Game Twelve</td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
 
         </tbody>
@@ -466,7 +561,7 @@
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
                     <h6>GATORS Q2 TENDENCIES</h6>
                 </div>
 
@@ -486,40 +581,39 @@
                 
                 <!-- G1 Tendencies Data -->
                 <div id="florida1-tendencies-g1-data">
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                <h6>9-2 off Away Game</h6>
-                    </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">9-2 off Away Game</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">11-4 vs Foe off DD Su Win</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">13-6 vs Foe off N Conf ( 7-3 A )</h6>
+                        </div>
 
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>11-4 vs Foe off DD Su Win</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>13-6 vs Foe off N Conf ( 7-3 A )</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
                 </div>
 
                 <!-- G2 Tendencies Data -->
                 <div id="florida1-tendencies-g2-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">8-0 Home off Aw</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">5-0 Rested</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">10-2 vs F allowed 17 < pts</h6>
+                        </div>
                 </div>
             </div>
             
@@ -580,7 +674,7 @@
             <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                     <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 16px;">🔒</span>
+                        <span style="font-size: 16px;">🔒</span>`
                         <span>Login Required</span>
                     </h6>
                 </div>
@@ -734,37 +828,6 @@
             </div>
         </div>
     </div>
-    <!-- Added by Ian -->
-    <div class="tendencies-dark-red-light-brown-wrapper">
-@if(!empty($data) && !empty($data['team']))
-
-        <div>
-            <h2>{{ $data['team'] }} Weather</h2>
-
-            <p class="forecast-text">
-                Short Forecast: {{ $data['shortForecast'] ?? '' }}
-                @if(!empty($data['weatherIcon']))
-                    <img src="{{ asset($data['weatherIcon']) }}" 
-                         alt="Weather Icon" 
-                         class="forecast-icon">
-                @endif
-            </p>
-
-            <p>Temp: {{ $data['temperature'] ?? '' }}</p>
-            <p>Chance of Rain: {{ $data['chanceofrain'] ?? '' }}</p>
-            <p>Wind Speed: {{ $data['windSpeed'] ?? '' }}</p>
-            <p>Wind Direction: {{ $data['windDirection'] ?? '' }}</p>
-            <p>Detailed Forecast: {{ $data['detailedForecast'] ?? '' }}</p>
-
-        </div>
-  
-    @else
-   
-            <!-- <h2>NO Weather</h2> -->
-     
-@endif
-  </div>
-     <!-- End Added -->
 </div>
 
 <script>
@@ -809,6 +872,6 @@ function toggleColumnsFlorida1(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsFlorida1('g1');
+    toggleColumnsFlorida1('g2');
 });
 </script>
