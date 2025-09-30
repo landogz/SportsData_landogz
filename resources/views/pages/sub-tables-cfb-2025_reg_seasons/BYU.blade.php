@@ -75,6 +75,66 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 
 <style>
+    /* Weather Card Styles */
+.weather-card {
+    background: #ffffff; /* white background */
+    border: 2px solid #2e8b57; /* green outline */
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.weather-header {
+    border-bottom: 2px solid #90ee90; /* light green line */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.weather-team {
+    font-size: 1.5rem;
+    color: #2e8b57; /* green accent */
+    margin: 0;
+}
+
+/* Content */
+.weather-content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.weather-forecast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.weather-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Details */
+.weather-detail {
+    margin: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+    color: #000000ff; /* green */
+    margin-right: 6px;
+}
+
+.value {
+    color: #444;
+}
+/* END WEATHER CSS */
     .border-light-red-light-blue-outline-header-byu { 
         display: flex;
         justify-content: space-between;

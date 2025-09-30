@@ -457,7 +457,7 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-2025.one-every-division-NFC-super')
         </div>
-        @include('pages.sub-tables-2025.PHILADELPHIA-EAGLES-NFC-super')
+        @include('pages.sub-tables-2025.PHILADELPHIA-EAGLES-NFC-super', ['data' => $weatherData['PHILADELPHIA-EAGLES']])
         @include('pages.sub-tables-2025.KANSAS-CITY-CHIEFS-super')
   
         <div class="column-span-every-division">
