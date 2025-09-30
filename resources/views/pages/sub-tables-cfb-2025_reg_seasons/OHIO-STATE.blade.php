@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                
      <tr>
-                <td class="first-column">vs MINNESOTA •</td>
+                <td class="first-column">MINNESOTA •</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

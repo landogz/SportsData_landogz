@@ -382,7 +382,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right" style="text-align: center !important;">L OT</td>
                 <td>24-30</td>
                 <td style="text-align: center;">&nbsp;&nbsp;-4</td>
-                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td class="first-column" style="text-align: center !important;">Z</td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
 
               
