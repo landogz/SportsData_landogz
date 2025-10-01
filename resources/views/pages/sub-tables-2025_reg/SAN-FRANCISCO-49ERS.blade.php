@@ -829,13 +829,13 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
-                    <h6>Before Div</h6>@auth<h6>12-14</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                    <h6>Before Div</h6>@auth<h6>12-15</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>@auth<h6>4-1</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
-                    <h6>After Div</h6>@auth<h6>16-9</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                    <h6>After Div</h6>@auth<h6>16-10</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
                 </div>
             </div>
         </div>

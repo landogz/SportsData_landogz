@@ -50,8 +50,9 @@
                     <p class="text-center small">Enter your personal details to create account</p>
                   </div>
 
-                    <form action="{{ route('store_user') }}" method="post" class="row g-3 needs-validation" >
+                    <form action="{{ route('store_user') }}" method="post" class="row g-3" >
                         @csrf
+                        <input type="hidden" name="redirect" value="{{ request()->query('redirect') }}">
                     <div class="col-12">
                       <label for="yourName" class="form-label">Your Name</label>
                       <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name"  value="{{ request()->query('email') ?: old('email') }}" required>
@@ -73,8 +74,15 @@
 
                     <div class="col-12">
                       <label for="yourPassword" class="form-label">Password</label>
-                      <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
-                      
+                      <div class="position-relative">
+                        <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
+                        <span class="position-absolute top-50 end-0 translate-middle-y pe-3" style="cursor: pointer;" onclick="togglePassword('password', 'passwordToggle')">
+                          <i class="bi bi-eye" id="passwordToggle"></i>
+                        </span>
+                      </div>
+                      <div class="form-text text-muted small">
+                        <i class="bi bi-info-circle me-1"></i>Minimum 8 Characters
+                      </div>
                             @if ($errors->has('password'))
                                 <span class="text-danger"></span><div class="invalid-feedback">{{ $errors->first('password') }}</div>
                             @endif
@@ -82,21 +90,25 @@
 
                      <div class="col-12">
                       <label for="yourPassword" class="form-label">Confirm Password</label>
-                      <input type="password" class="form-control" id="password_confirmation" name="password_confirmation"  required>
+                      <div class="position-relative">
+                        <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required>
+                        <span class="position-absolute top-50 end-0 translate-middle-y pe-3" style="cursor: pointer;" onclick="togglePassword('password_confirmation', 'passwordConfirmationToggle')">
+                          <i class="bi bi-eye" id="passwordConfirmationToggle"></i>
+                        </span>
+                      </div>
                     </div>
 
                     <div class="col-12">
                       <div class="form-check">
-                        <input class="form-check-input" name="terms" type="checkbox" value="" id="acceptTerms" required>
-                        <label class="form-check-label" for="acceptTerms">Receive SportsData Announcements • Promotions • Winning Information</a></label>
-                        <div class="invalid-feedback">You must agree before submitting.</div>
+                        <input class="form-check-input" name="terms" type="checkbox" value="1" id="acceptTerms">
+                        <label class="form-check-label" for="acceptTerms">Receive SportsData Announcements • Promotions • Winning Information</label>
                       </div>
                     </div>
                     <div class="col-12">
                       <button class="btn btn-primary w-100" type="submit">Create Account</button>
                     </div>
                     <div class="col-12">
-                      <p class="small mb-0">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
+                      <p class="small mb-0">Already have an account? <a href="{{ route('login', ['redirect' => request()->query('redirect')]) }}">Log in</a></p>
                     </div>
                   </form>
 
@@ -131,6 +143,24 @@
 
   <!-- Template Main JS File -->
   <script src="{{ asset('rolan/assets/js/main.js') }}"></script>
+  
+  <!-- Password Toggle Script -->
+  <script>
+    function togglePassword(inputId, iconId) {
+      const passwordInput = document.getElementById(inputId);
+      const toggleIcon = document.getElementById(iconId);
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('bi-eye');
+        toggleIcon.classList.add('bi-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('bi-eye-slash');
+        toggleIcon.classList.add('bi-eye');
+      }
+    }
+  </script>
  
   
 </body>

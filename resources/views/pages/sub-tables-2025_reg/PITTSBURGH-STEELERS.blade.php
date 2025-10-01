@@ -472,6 +472,14 @@ document.addEventListener('DOMContentLoaded', function() {
          @endauth
      </tr>
      
+     <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
             
 
             <tr class="site-foe-pitts">
@@ -483,15 +491,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-     
-            <tr>
-                <td class="first-column">n Minnesota *</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
+
 
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -904,7 +904,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>@auth
                 @auth
-                <h6>12-11</h6>
+                <h6>13-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth

@@ -477,8 +477,35 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column">@ Baltimore</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y6</td>
                 <td class="categories-border-right">10/5</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+                <td>&nbsp;</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;9'</td>
+                <td class="categories-border-right">&nbsp;</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;9'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">46</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
             
 
@@ -794,13 +821,13 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="border-pure-dark-purple-with-crimson-red-solid-header-between mt-2">
             <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>H Favs</h6>@auth<h6>1-4</h6>@else<h6 >🔒</h6>@endauth
+                    <h6>H Favs</h6>@auth<h6>2-4</h6>@else<h6 >🔒</h6>@endauth
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>@auth<h6>3-4</h6>@else<h6 >🔒</h6>@endauth
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>H vRvg</h6>@auth<h6>3-5</h6>@else<h6 >🔒</h6>@endauth
+                    <h6>H vRvg</h6>@auth<h6>4-5</h6>@else<h6 >🔒</h6>@endauth
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -824,7 +851,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>2nd BB Div</h6>@auth<h6>3-2</h6>@else<h6 >🔒</h6>@endauth
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>After Div</h6>@auth<h6>13-8</h6>@else<h6 >🔒</h6>@endauth
+                    <h6>After Div</h6>@auth<h6>14-8</h6>@else<h6 >🔒</h6>@endauth
                 </div>
             </div>
         </div>

@@ -133,41 +133,34 @@ p a{
                 <div class="col-xl-6 col-lg-6 col-sm-6">
                     <div class="right-area">
                         <ul>
-                            <li>
-                                <a class="link" href="{{url('login')}}">
-                                    Login
-                                </a>
-                            </li>
-                            <li>
-                                <a class="link" href="{{url('register')}}">
-                                    Register
-                                </a>
-                            </li>
+                            @if(Auth::check())
+                                <li>
+                                    <span class="link" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                                        Welcome, {{ Auth::user()->name }}
+                                    </span>
+                                </li>
+                                <li>
+                                    <a class="link" href="{{ route('logout') }}" 
+                                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                        Logout
+                                    </a>
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                                        @csrf
+                                    </form>
+                                </li>
+                            @else
+                                <li>
+                                    <a class="link" href="{{url('login')}}">
+                                        Login
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="link" href="{{url('register')}}">
+                                        Register
+                                    </a>
+                                </li>
+                            @endif
                         </ul>
-                        {{-- <ul>
-                          @if(Auth::check())
-                              @php
-                                $user = auth()->user();
-                                $dashboardUrl = $user && $user->privilege == 'User' ? url('member') : url('dashboard');
-                              @endphp
-                              <li>
-                                  <a class="link" href="{{ $dashboardUrl }}">
-                                      Go to Dashboard
-                                  </a>
-                              </li>
-                          @else
-                              <li>
-                                  <a class="link" href="{{ url('login') }}">
-                                      Login
-                                  </a>
-                              </li>
-                              <li>
-                                  <a class="link" href="{{ url('register') }}">
-                                      Register
-                                  </a>
-                              </li>
-                          @endif
-                      </ul> --}}
                     </div>
                 </div>
             </div>
