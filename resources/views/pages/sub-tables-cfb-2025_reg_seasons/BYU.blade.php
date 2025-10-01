@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34-13</td>
                 <td style="text-align: center;">&nbsp;&nbsp;-6'</td>
-                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">RFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>

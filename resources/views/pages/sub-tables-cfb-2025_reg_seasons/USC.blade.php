@@ -304,11 +304,11 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
    
    <tr>
-              <td class="first-column">GA SOUTHER</td>
+              <td class="first-column">GA SOUTHERN</td>
               <td class="categories-border-right">09/06</td>
               @auth
               <td class="categories-border-right" style="text-align: center !important;">W</td>
-              <td>31-13</td>
+              <td>59-20</td>
               <td style="text-align: center;">&nbsp;&nbsp;-29</td>
               <td class="categories-border-right">HFW</td>
               @else
@@ -614,6 +614,24 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">2-10 off DD Su Win & $ATS Loss</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">4-10 ( 0-6 Won ) aft 1st Conf Gm</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">24-44 vs Foe off Home Game</h6>
+                        </div>
+                </div>
+
+                <!-- G2 Tendencies Data -->
+                <div id="usc-tendencies-g2-data" style="display: none;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:21px;">12-3 B10 RFs off B10 HFL</h6>
                         </div>
                         
@@ -624,21 +642,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:21px;">2-13 off DD Hm W vs +500 off Aw</h6>
                         </div>
-                </div>
-
-                <!-- G2 Tendencies Data -->
-                <div id="usc-tendencies-g2-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
                 </div>
 
             </div>
@@ -660,7 +663,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <div id="usc-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="usc-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
@@ -681,15 +684,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G2 -->
                         <div id="usc-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
-                        <div id="usc-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                        <h6>&nbsp;</h6>
+                        <div id="usc-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="usc-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
@@ -904,7 +907,7 @@ function toggleColumnsUsc(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsUsc('g1');
+    toggleColumnsUsc('g2');
 });
 </script>
 

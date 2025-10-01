@@ -964,6 +964,6 @@ function toggleColumnsGeorgia(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsGeorgia('g1');
+    toggleColumnsGeorgia('g2');
 });
 </script>
