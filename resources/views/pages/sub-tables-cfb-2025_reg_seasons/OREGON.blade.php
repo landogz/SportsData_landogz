@@ -747,15 +747,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G2 -->
                         <div id="oregon-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
-                        <div id="oregon-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                        <h6>&nbsp;</h6>
+                        <div id="oregon-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
                         <div id="oregon-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
                     </div>
