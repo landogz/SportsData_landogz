@@ -301,9 +301,9 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-light-red-light-blue-outline-header">
         <div>
             @auth
-            <h6>RUSH: 136</h6>
-            <h6>OYPR: 4.5</h6>
-            <h6>PASS: 224</h6>
+            <h6>RUSH: 164</h6>
+            <h6>OYPR: 4.9</h6>
+            <h6>PASS: 241</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">OYPR: 🔒</h6>
@@ -318,9 +318,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div>
             @auth
-            <h6>RUSH: 117</h6>
-            <h6>DYPR: 4.6</h6>
-            <h6>PASS: 223</h6>
+            <h6>RUSH: 165</h6>
+            <h6>DYPR: 6.0</h6>
+            <h6>PASS: 126</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">DYPR: 🔒</h6>
@@ -657,7 +657,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
+        <h6 class="fourteen-px">BILLS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         @auth
         <h6 class="fourteen-px">HOME: 2-3 • AWAY: 4-6 • FAVS: 5-8 • DOGS: 1-1</h6>
         @else
@@ -673,7 +673,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
-                    <h6>BILLS Q1 TENDENCIES</h6>
+                    <h6>BILLS Q2 TENDENCIES</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -706,14 +706,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>                   
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
@@ -724,7 +724,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>

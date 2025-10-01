@@ -179,9 +179,9 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-blue-outline-header">
         <div>
             @auth
-            <h6>RUSH: 100</h6>
-            <h6>OYPR: 4.0</h6>
-            <h6>PASS: 227</h6>
+            <h6>RUSH: 123</h6>
+            <h6>OYPR: 5.1</h6>
+            <h6>PASS: 281</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">OYPR: 🔒</h6>
@@ -196,9 +196,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div>
             @auth
-            <h6>RUSH: 137</h6>
-            <h6>DYPR: 4.8</h6>
-            <h6>PASS: 218</h6>
+            <h6>RUSH: 123</h6>
+            <h6>DYPR: 4.0</h6>
+            <h6>PASS: 297</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">DYPR: 🔒</h6>
@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
+        <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         @auth
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 5-4 • FAVS: 6-1 • DOGS: 3-5</h6>
         @else
@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center;margin-bottom: 0px;">
-                    <h6>COWBOYS Q1 TENDENCIES</h6>
+                    <h6>COWBOYS Q2 TENDENCIES</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
@@ -595,15 +595,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>                   
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
@@ -613,7 +613,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
@@ -658,7 +658,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
                 @auth
-                <h6>20-17</h6>
+                <h6>21-17</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -674,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
                 @auth
-                <h6>3-5</h6>
+                <h6>4-5</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -682,7 +682,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
                 @auth
-                <h6>16-11</h6>
+                <h6>17-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -728,7 +728,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 @auth
-                <h6>13-11</h6>
+                <h6>14-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth

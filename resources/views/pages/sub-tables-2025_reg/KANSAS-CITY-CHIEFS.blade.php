@@ -296,9 +296,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="crimson-yellow-crimson-red-table">
     <div class="border-crimson-yellow-crimson-red-outline-header">
         <div>
-            <h6>RUSH: @auth 104 @else 🔒 @endauth</h6>
-            <h6>OYPR: @auth 3.9 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 220 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 111 @else 🔒 @endauth</h6>
+            <h6>OYPR: @auth 4.3 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 222 @else 🔒 @endauth</h6>
         </div>
 
         <div>
@@ -307,9 +307,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6>RUSH: @auth 107 @else 🔒 @endauth</h6>
-            <h6>DYPR: @auth 4.1 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 218 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 127 @else 🔒 @endauth</h6>
+            <h6>DYPR: @auth 4.9 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 186 @else 🔒 @endauth</h6>
         </div>
     </div>
 
@@ -630,7 +630,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### crimson-yellow-crimson-red TABLE SOLID COLOR-->
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
-        <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
+        <h6 class="fourteen-px">CHIEFS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         <h6 class="fourteen-px">HOME: @auth 3-6 @else 🔒 @endauth • AWAY: @auth 4-3 @else 🔒 @endauth • FAVS: @auth 6-8 @else 🔒 @endauth • DOGS: @auth 1-1 @else 🔒 @endauth</h6>
     </div>
 
@@ -642,7 +642,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
-                    <h6>CHIEFS Q1 TENDENCIES</h6>
+                    <h6>CHIEFS Q2 TENDENCIES</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -675,7 +675,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>                   
 
@@ -688,13 +688,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>
         </div>

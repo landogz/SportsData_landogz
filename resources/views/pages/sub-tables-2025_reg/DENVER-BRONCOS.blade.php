@@ -296,9 +296,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="crimson-orange-with-darky-blue-table">
     <div class="border-crimson-orange-with-darky-blue-outline-header">
         <div>
-            <h6>RUSH: @auth 110 @else 🔒 @endauth</h6>
-            <h6>OYPR: @auth 4.2 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 209 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 143 @else 🔒 @endauth</h6>
+            <h6>OYPR: @auth 5.1 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 211 @else 🔒 @endauth</h6>
         </div>
 
         <div>
@@ -307,9 +307,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6>RUSH: @auth 103 @else 🔒 @endauth</h6>
-            <h6>DYPR: @auth 4.0 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 223 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 99 @else 🔒 @endauth</h6>
+            <h6>DYPR: @auth 4.1 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 186 @else 🔒 @endauth</h6>
         </div>
     </div>
 
@@ -633,7 +633,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### crimson-orange-with-darky-blue TABLE SOLID COLOR-->
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
-        <h6 class="fourteen-px">BRONCOS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
+        <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         <h6 class="fourteen-px">HOME: @auth 5-5 @else 🔒 @endauth • AWAY: @auth 3-3 @else 🔒 @endauth • FAVS: @auth 4-4 @else 🔒 @endauth • DOGS: @auth 4-4 @else 🔒 @endauth</h6>
     </div>
 
@@ -645,7 +645,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
-                    <h6>BRONCOS Q1 TENDENCIES</h6>
+                    <h6>BRONCOS Q2 TENDENCIES</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -689,13 +689,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
