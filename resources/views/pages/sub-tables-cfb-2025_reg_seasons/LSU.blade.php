@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies-lsu" style="margin-bottom: 5px; height: 40px; display: flex; align-items: center; justify-content: center;">
-                    <h6>TIGERS Q1 TENDENCIES</h6>
+                    <h6>TIGERS Q2 TENDENCIES</h6>
                 </div>
 
                 <!-- OLD DATA COMMENTED OUT

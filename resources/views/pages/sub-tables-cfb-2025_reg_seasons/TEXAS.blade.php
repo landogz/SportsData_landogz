@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th>LINE</th>
                 <th>ROLE</th>
                 <th style="text-align: center !important;">OU</th>
-                <th colspan="2" class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
+                <th class="first-column" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
 
             </tr>
         </thead>
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td  colspan="2" class="first-column" style="text-align: center !important;">Y1</td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr> 
 
             <tr>
@@ -395,7 +395,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+                <td  class="first-column" style="text-align: center !important;">Z</td>
             </tr>
             
      <tr>
@@ -430,7 +430,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+                <td  class="first-column" style="text-align: center !important;">Z</td>
             </tr>
                
             <tr>
@@ -465,7 +465,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+                <td  class="first-column" style="text-align: center !important;">Z</td>
             </tr>
                    
      <tr>
@@ -473,88 +473,116 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+                <td class="first-column" style="text-align: center !important;">Z</td>
+            </tr>
+
+            
+     <tr>
+                <td class="first-column">@ Florida •</td>
+                <td class="categories-border-right">10/04</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;&nbsp;-6'</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-6'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">43'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
 
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
-                <td style="color: white !important;"></td>
                 <td style="color: white !important;">DATE</td>
 
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 <td style="color: white !important;"></td>
             </tr>
-        
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">09/27</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
-            </tr>
+  
      <tr>
                 <td class="first-column">@ Florida •</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">vs Oklahoma •</td>
                 <td class="categories-border-right">10/11</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
+                <td  class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-7 ATS Game Seven</td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
+                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Miss State •</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-6 ATS Game Eight</td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
+                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
             </tr>
      <tr>
                 <td class="first-column">VANDERBILT •</td>
                 <td class="categories-border-right">11/01</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
+                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">11/08</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
+                <td  class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
             </tr>
      <tr>
                 <td class="first-column">@ Georgia •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-4 ATS Game Ten</td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
+                <td  class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>
                 <td class="first-column">ARKANSAS •</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="2" style="color: black !important;">1-7 L8</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
+                <td  class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">vs Texas AM •</td>
                 <td class="categories-border-right">11/28</td>
                 <td colspan="2" style="color: black !important;">6-2 L8H</td>
                 <td colspan="3" style="color: black !important;">5-0 SUATS Game Twelve</td>
-                <td  colspan="2" class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
+                <td  class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
             </tr>
 
         </tbody>
@@ -945,6 +973,6 @@ function toggleColumnsTexas(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsTexas('g1');
+    toggleColumnsTexas('g2');
 });
 </script>

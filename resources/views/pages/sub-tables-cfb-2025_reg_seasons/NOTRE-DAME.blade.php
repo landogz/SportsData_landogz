@@ -1,66 +1,5 @@
- <!--##########################################################################################-->
 @if(!auth()->check())
 <style>
-    /* Weather Card Styles */
-.weather-card {
-    background: #ffffff; /* white background */
-    border: 2px solid #2e8b57; /* green outline */
-    border-radius: 12px;
-    padding: 20px;
-    max-width: 500px;
-    margin: 20px auto;
-    font-family: Arial, sans-serif;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-/* Header */
-.weather-header {
-    border-bottom: 2px solid #90ee90; /* light green line */
-    margin-bottom: 15px;
-    padding-bottom: 5px;
-}
-
-.weather-team {
-    font-size: 1.5rem;
-    color: #2e8b57; /* green accent */
-    margin: 0;
-}
-
-/* Content */
-.weather-content {
-    font-size: 0.95rem;
-    line-height: 1.4;
-    color: #333;
-}
-
-.weather-forecast {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-weight: bold;
-}
-
-.weather-icon {
-    width: 40px;
-    height: 40px;
-}
-
-/* Details */
-.weather-detail {
-    margin: 6px 0;
-}
-
-.label {
-    font-weight: bold;
-    color: #000000ff; /* green */
-    margin-right: 6px;
-}
-
-.value {
-    color: #444;
-}
-/* END WEATHER CSS */
 /* Single overlay for entire RVNG column */
 .red-black-table {
     position: relative;
@@ -137,6 +76,66 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 
 <style>
+    
+/* Weather Card Styles */
+.weather-card {
+    background: #ffffff; /* white background */
+    border: 2px solid #2e8b57; /* green outline */
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.weather-header {
+    border-bottom: 2px solid #90ee90; /* light green line */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.weather-team {
+    font-size: 1.5rem;
+    color: #2e8b57; /* green accent */
+    margin: 0;
+}
+
+/* Content */
+.weather-content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.weather-forecast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.weather-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Details */
+.weather-detail {
+    margin: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+    color: #000000ff; /* green */
+    margin-right: 6px;
+}
+
+.value {
+    color: #444;
+}
     .border-red-black-outline-header {
         display: flex;
         justify-content: space-between;
@@ -483,8 +482,35 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr>
                 <td class="first-column">BOISE ST</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;&nbsp;-19'</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-19'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">65</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
                 <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
         <tr style="background-color: #001641;color: white;">
