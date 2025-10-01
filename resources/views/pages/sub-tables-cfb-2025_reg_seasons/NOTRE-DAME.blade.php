@@ -1,6 +1,7 @@
  <!--##########################################################################################-->
 @if(!auth()->check())
-/* Weather Card Styles */
+<style>
+    /* Weather Card Styles */
 .weather-card {
     background: #ffffff; /* white background */
     border: 2px solid #2e8b57; /* green outline */
@@ -60,7 +61,6 @@
     color: #444;
 }
 /* END WEATHER CSS */
-<style>
 /* Single overlay for entire RVNG column */
 .red-black-table {
     position: relative;

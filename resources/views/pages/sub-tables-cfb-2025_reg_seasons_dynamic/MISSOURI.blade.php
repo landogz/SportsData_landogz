@@ -1,0 +1,841 @@
+<style>
+    /* Weather Card Styles */
+.weather-card {
+    background: #ffffff; /* white background */
+    border: 2px solid #2e8b57; /* green outline */
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.weather-header {
+    border-bottom: 2px solid #90ee90; /* light green line */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.weather-team {
+    font-size: 1.5rem;
+    color: #2e8b57; /* green accent */
+    margin: 0;
+}
+
+/* Content */
+.weather-content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.weather-forecast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.weather-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Details */
+.weather-detail {
+    margin: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+    color: #000000ff; /* green */
+    margin-right: 6px;
+}
+
+.value {
+    color: #444;
+}
+/* END WEATHER CSS */
+    .border-orange-violet-outline-header-misso { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid black;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-orange-violet-outline-header-misso h6 { 
+        font-size: 10px;
+        color: #BD8927;
+        font-weight: 800;
+    }
+
+    .border-orange-violet-outline-header-misso small { 
+        /* font-size: 80% !important; */
+        color: #BD8927;
+    }
+
+    .orange-violet-table-misso th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .orange-violet-table-misso table { 
+    margin: 20px auto;
+        border: 2px solid #000000;
+    }
+
+    .orange-violet-table-misso thead tr { 
+        background-color: black;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+    .orange-violet-table-misso table tbody tr .first-column {
+        font-size:9px;
+        padding: 3px;
+        background-color: #BD8927;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+
+    .orange-violet-table-misso table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .orange-violet-table-misso table tbody tr td {
+        font-size:9px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 5px !important;
+    }
+
+    .border-orange-violet-solid-header-misso { 
+        background-color: #BD8927;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .orange-violet-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-orange-violet-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-orange-violet-wrapper .outline-tendencies-misso {
+        background-color: white;
+        border: 1px solid #BD8927;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-orange-violet-wrapper .outline-tendencies-misso h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: black;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-orange-violet-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+   
+
+    .tendecies-orange-violet-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-orange-violet-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-orange-violet-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-orange-violet-solid-header-misso-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-orange-violet-solid-header-misso-between div {
+        padding-inline: 5px;
+    } 
+
+    
+
+    .border-orange-violet-solid-header-misso-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-orange-violet-solid-header-misso-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
+</style>
+
+<!--orange-violet TABLE OUTLINE COLOR-->
+<div class="orange-violet-table-misso">
+    <div class="border-orange-violet-outline-header-misso">
+        <div>
+            <h6>RUSH: 344</h6>
+            <h6>OYPR: 6.3</h6>
+            <h6>PASS: 257</h6>
+        </div>
+
+        <div class="title_align">
+            <h6 class="team_name">MISSOURI TIGERS</h6>
+            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #20</small>
+        </div>
+
+        <div>
+            <h6>RUSH: 74</h6>
+            <h6>DYPR: 3.6</h6>
+            <h6>PASS: 114</h6>
+        </div>
+    </div>
+
+    <table class="table_ou">
+        <thead>
+            <tr>
+                <th>SITE/FOE</th>
+                <th>DATE</th>
+                <th>SU</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
+                <th>ROLE</th>
+                <th colspan="2">OU RESULTS</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            
+            <tr>
+                <td class="first-column">C ARKANSAS</td>
+                <td class="categories-border-right">08/28</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>61-0</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td></td>
+            </tr>
+            
+
+            
+     <tr>
+                <td class="first-column">KANSAS</td>
+                <td class="categories-border-right">09/06</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-32</td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right">HFW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>51 OVR</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+     <tr>
+                <td class="first-column">LOUISIANA</td>
+                <td class="categories-border-right">09/13</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-10</td>
+                <td style="text-align: center;">-27</td>
+                <td class="categories-border-right">HFW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-27</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>47' OVR</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+                
+     <tr>
+                <td class="first-column">S CAROLINA •</td>
+                <td class="categories-border-right">09/20</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>29-20</td>
+                <td style="text-align: center;">-10</td>
+                <td class="categories-border-right">HFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-10</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>48' OVR</td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+            
+     <tr>
+                <td class="first-column">UMASS</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+
+        <tr style="background-color: #BD8927;color:white !important;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+            </tr>
+ 
+     <tr>
+                <td class="first-column">UMASS</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">10/04</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">ALABAMA •</td>
+                <td class="categories-border-right">10/11</td>
+                <td colspan="3" style="color: black !important;">1-4 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">@ Auburn •</td>
+                <td class="categories-border-right">10/18</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">@ Vanderbilt •</td>
+                <td class="categories-border-right">10/25</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">11/01</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">TEXAS A&M •</td>
+                <td class="categories-border-right">11/08</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">MISS STATE •</td>
+                <td class="categories-border-right">11/15</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">@ Oklahoma •</td>
+                <td class="categories-border-right">11/22</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+     <tr>
+                <td class="first-column">@ Arkansas •</td>
+                <td class="categories-border-right">11/29</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+       
+        </tbody>
+    </table>
+    <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
+        <div class="outline-tendencies-misso w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">TIGERS ATS RESULTS vs ALL FOES SINCE 2022</h6>
+        </div>
+    </div>
+    <div class="tendecies-blue-wrapper-table-between">
+    <div class="col-sm-4" style="width:33.3%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6>14-8</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">H Fav</h6>
+                <h6>9-7</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">H Dog</h6>
+                <h6>5-1</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">H vRvg</h6>
+                <h6>5-5</h6>
+            </div>
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:33.3%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6>10-6</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">A Fav</h6>
+                <h6>4-1</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">A Dog</h6>
+                <h6>6-5</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">AwRvg</h6>
+                <h6>8-4</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:33.3%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6>14-12</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6>8-2</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Foe off Win</h6>
+                <h6>16-4</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Foe off Loss</h6>
+                <h6>6-10</h6>
+            </div> 
+        </div> 
+   </div>
+</div>
+ 
+<!--### orange-violet TABLE SOLID COLOR-->
+<div class="orange-violet-solid-table">
+    <div class="border-orange-violet-solid-header-misso">
+        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 4-1 • FAVS: 3-2 • DOGS: 3-2</h6>
+    </div>
+
+    <div class="tendencies-orange-violet-wrapper" style="padding: 10px 0px !important;">
+        <div>
+            <img src="{{ asset('img/CFB_Helmets/missouri.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies-misso" style="margin-bottom: 37px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>TIGERS Q2 TENDENCIES</h6>
+                </div>
+
+                <!-- G1 Tendencies Data -->
+                <div id="missouri-tendencies-g1-data">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>22-12 First SEC Conf Game</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>5-1 off Nconf vs Foe off HFL</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>1-8 vs Foe scored < 20 pts LG</h6>
+                    </div>
+                </div>
+
+                <!-- G2 Tendencies Data -->
+                <div id="missouri-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>16-5 bef 2nd BB Hm ( 5-0 vs -500 )</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>1-7 Hm vs Foes off Away Gm</h6>
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6>2-8 Hm vs Foe off Loss ( 1-5 DD F )</h6>
+                    </div>
+                </div>
+
+            </div>
+            
+            @auth
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies-misso" style="margin-bottom: 5px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>2025 RESULTS</h6>
+                </div>
+
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="missouri-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex missouri-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsMissouri('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                   
+                        
+                        <!-- Data Rows for G1 -->
+                        <div id="missouri-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="missouri-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="missouri-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="missouri-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex missouri-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsMissouri('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="missouri-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="missouri-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                        <h6>&nbsp;</h6>
+                        </div>
+                        
+                        <div id="missouri-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6>&nbsp;</h6>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+            @else
+            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies-misso" style="margin-bottom: 1rem; height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                </div>
+            </div>
+            @endauth
+        </div>
+    </div>
+
+    <div class="tendencies-orange-violet-wrapper">
+        <div class="outline-tendencies-misso w-100" style="margin-bottom: 1rem;">
+            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2022</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-orange-violet-wrapper-table-between">
+        <div class="tendecies-orange-violet-wrapper-table-between-border">
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>6-7</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>2-5</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>H Dog</h6>
+                <h6>4-1</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>H vRvg</h6>
+                <h6>2-2</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="tendecies-orange-violet-wrapper-table-between-border">
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>9-3</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>3-0</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>A Dog</h6>
+                <h6>6-3</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>AwRvg</h6>
+                <h6>2-1</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="">
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>Hm off Away</h6>
+                <h6>8-3</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>
+                <h6>4-5</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>Aw off Home</h6>
+                <h6>8-6</h6>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>
+                <h6>2-0</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-orange-violet-solid-header-misso" style="background-color:black;">
+        <h6>TIGERS vs CFB PLAYOFF TEAMS 2014</h6>
+        
+
+        <div class="border-orange-violet-solid-header-misso-between mt-2">
+            <div class="border-orange-violet-solid-header-misso-between-white">
+            <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>Home</h6>
+                    <h6>4-2</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>H Fav</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>H Dog</h6>
+                    <h6>4-2</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>H vRvg</h6>
+                    <h6>0-0</h6>
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="border-orange-violet-solid-header-misso-between-white">
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>Away</h6>
+                    <h6>4-4</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>A Favs</h6>
+                    <h6>1-0</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>A Dog</h6>
+                    <h6>3-4</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>AwRvg</h6>
+                    <h6>3-2</h6>
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="">
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>Off Win</h6>
+                    <h6>3-4</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>Off Loss</h6>
+                    <h6>4-2</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>vs Conf</h6>
+                    <h6>8-6</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+                    <h6>Non Conf</h6>
+                    <h6>0-0</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Added by Ian -->
+    <div class="tendencies-dark-red-light-brown-wrapper">
+@if(!empty($data) && !empty($data['team']))
+
+        <div>
+            <h2>{{ $data['team'] }} Weather</h2>
+
+            <p class="forecast-text">
+                Short Forecast: {{ $data['shortForecast'] ?? '' }}
+                @if(!empty($data['weatherIcon']))
+                    <img src="{{ asset($data['weatherIcon']) }}" 
+                         alt="Weather Icon" 
+                         class="forecast-icon">
+                @endif
+            </p>
+
+            <p>Temp: {{ $data['temperature'] ?? '' }}</p>
+            <p>Chance of Rain: {{ $data['chanceofrain'] ?? '' }}</p>
+            <p>Wind Speed: {{ $data['windSpeed'] ?? '' }}</p>
+            <p>Wind Direction: {{ $data['windDirection'] ?? '' }}</p>
+            <p>Detailed Forecast: {{ $data['detailedForecast'] ?? '' }}</p>
+
+        </div>
+  
+    @else
+   
+            <!-- <h2>NO Weather</h2> -->
+     
+@endif
+  </div>
+     <!-- End Added -->
+</div>
+
+<script>
+function toggleColumnsMissouri(selectedColumn) {
+    const g1Data = document.getElementById('missouri-g1-data');
+    const g1Data2 = document.getElementById('missouri-g1-data-2');
+    const g1Data3 = document.getElementById('missouri-g1-data-3');
+    const g2Data = document.getElementById('missouri-g2-data');
+    const g2Data2 = document.getElementById('missouri-g2-data-2');
+    const g2Data3 = document.getElementById('missouri-g2-data-3');
+
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('missouri-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('missouri-tendencies-g2-data');
+    
+    if (selectedColumn === 'g1') {
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
+    }
+}
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsMissouri('g2'); });
+</script>

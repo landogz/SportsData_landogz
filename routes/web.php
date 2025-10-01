@@ -10,6 +10,7 @@ use App\Http\Controllers\MembersController;
 use App\Http\Controllers\MatchupController;
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\CbftouchdownManageController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -404,7 +405,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/fetchSettings_sou_yday', [AdminController::class, 'fetchSettings_sou_yday'])->name('fetchSettings_sou_yday');
 	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
 	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
-
+		
 
 		// all time
 		
@@ -459,8 +460,9 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 
 });
+	//cbf touchdown manage. 
 
-
+Route::get('/fetchCbfTouchdownGames', [CbftouchdownManageController::class, 'cbfFetch'])->name('CbfFetch');
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');

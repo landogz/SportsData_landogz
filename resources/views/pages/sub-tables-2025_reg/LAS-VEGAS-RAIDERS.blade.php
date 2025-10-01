@@ -1,6 +1,6 @@
 @if(!auth()->check())
 <style>
-                        /* Weather Card Styles */
+/* Weather Card Styles */
 .weather-card {
     background: #ffffff; /* white background */
     border: 2px solid #2e8b57; /* green outline */
