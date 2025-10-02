@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">9/8</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>13 - 20</td>
+                <td>24-27</td>
                 <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;1</td>
                 <td class="categories-border-right">HDL</td>
                 @else
