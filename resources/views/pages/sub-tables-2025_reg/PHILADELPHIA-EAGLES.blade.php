@@ -167,12 +167,24 @@ document.addEventListener('DOMContentLoaded', function() {
         background-color: #d3dae4;
         border-bottom: 1px solid #AFBFCE;
     }
-    .dark-light-green-table table tbody tr .first-column {
-        padding: 3px;
-        background-color: #2B6B6B;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+.dark-light-green-table table tbody tr .first-column {
+    padding: 3px;
+    background-color: #2B6B6B;
+    border-bottom: 1px solid #AFBFCE;
+    color: white;
+    font-size: 10px !important;
+}
+
+/* Mobile responsive font sizes */
+@media (max-width: 768px) {
+    .dark-light-green-table table tbody tr td.first-column {
+        font-size: 9px !important;
     }
+    
+    .dark-light-green-table table tbody tr td {
+        font-size: 9px !important;
+    }
+}
 
     .dark-light-green-table table tbody tr {
         border-bottom: 1px solid #AFBFCE;

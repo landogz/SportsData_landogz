@@ -169,12 +169,24 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom: 1px solid #AFBFCE;
         color: #fff;
   }
-    .red-black-table table tbody tr .first-column {
-        padding: 3px;
-        background-color: #CF1F25;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+.red-black-table table tbody tr .first-column {
+    padding: 3px;
+    background-color: #CF1F25;
+    border-bottom: 1px solid #AFBFCE;
+    color: white;
+    font-size: 10px !important;
+}
+
+/* Mobile responsive font sizes */
+@media (max-width: 768px) {
+    .red-black-table table tbody tr td.first-column {
+        font-size: 9px !important;
     }
+    
+    .red-black-table table tbody tr td {
+        font-size: 9px !important;
+    }
+}
 
     .red-black-table table tbody tr {
         border-bottom: 1px solid #AFBFCE;
@@ -420,7 +432,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">9/21</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>0 - 30</td>
+                <td>&lrm; &lrm; 0 - 30</td>
                 <td style="padding: 0px !important;">&nbsp;&nbsp;-4'</td>
                 <td class="categories-border-right">RFL</td>
                 @else

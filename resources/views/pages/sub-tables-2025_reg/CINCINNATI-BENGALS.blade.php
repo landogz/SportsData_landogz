@@ -169,12 +169,24 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom: 1px solid #000;
         color: white;
     }
-    .light-orange-with-dark-color-table table tbody tr .first-column {
-        padding: 3px;
-        background-color: #F04E23;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+.light-orange-with-dark-color-table table tbody tr .first-column {
+    padding: 3px;
+    background-color: #F04E23;
+    border-bottom: 1px solid #AFBFCE;
+    color: white;
+    font-size: 10px !important;
+}
+
+/* Mobile responsive font sizes */
+@media (max-width: 768px) {
+    .light-orange-with-dark-color-table table tbody tr td.first-column {
+        font-size: 9px !important;
     }
+    
+    .light-orange-with-dark-color-table table tbody tr td {
+        font-size: 9px !important;
+    }
+}
 
     .light-orange-with-dark-color-table table tbody tr {
         border-bottom: 1px solid #AFBFCE;
@@ -441,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">9/29</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>3 - 28</td>
+                <td>&lrm; &lrm; 3 - 28</td>
                 <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;7</td>
                 <td class="categories-border-right">RDL</td>
                 @else

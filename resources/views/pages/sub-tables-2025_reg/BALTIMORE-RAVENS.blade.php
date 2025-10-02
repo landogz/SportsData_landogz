@@ -174,7 +174,18 @@ document.addEventListener('DOMContentLoaded', function() {
         background-color: #2C2D8B;
         border-bottom: 1px solid #AFBFCE;
         color: white;
-        font-size:9px;
+        font-size: 10px !important;
+    }
+
+    /* Mobile responsive font sizes */
+    @media (max-width: 768px) {
+        .light-brown-light-purple-table table tbody tr td.first-column {
+            font-size: 9px !important;
+        }
+        
+        .light-brown-light-purple-table table tbody tr td {
+            font-size: 9px !important;
+        }
     }
 
     .light-brown-light-purple-table table tbody tr {

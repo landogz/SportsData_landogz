@@ -81,6 +81,27 @@
     color: black;
 }
 
+/* Ensure consistent font size for first column regardless of auth */
+.blue-table table tbody tr .first-column {
+    font-size: 10px !important;
+}
+
+/* More specific rule to override any other CSS */
+div.blue-table table tbody tr td.first-column {
+    font-size: 10px !important;
+}
+
+/* Mobile responsive font sizes */
+@media (max-width: 768px) {
+    .blue-table table tbody tr td.first-column {
+        font-size: 9px !important;
+    }
+    
+    .blue-table table tbody tr td {
+        font-size: 9px !important;
+    }
+}
+
 /* RVNG Column Lock Styles */
 .rvng-column-locked {
     background-color: #f8f9fa !important;
@@ -175,6 +196,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endif
+
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
@@ -552,7 +574,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <td class="first-column"> WASHINGTON •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
             <td class="categories-border-right" style="text-align: center !important;">L</td>
-            <td>0 - 0</td>
+            <td>&lrm; &lrm; 0 - 0</td>
             <td style="text-align: center;">&nbsp;7</td>
             <td class="categories-border-right">HDW</td>
             <td>43'</td>

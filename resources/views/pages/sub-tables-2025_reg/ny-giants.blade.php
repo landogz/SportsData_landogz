@@ -168,12 +168,24 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
-    .red-table table tbody tr .first-column {
-        padding: 3px;
-        background-color: #B21E3D;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+.red-table table tbody tr .first-column {
+    padding: 3px;
+    background-color: #B21E3D;
+    border-bottom: 1px solid #AFBFCE;
+    color: white;
+    font-size: 10px !important;
+}
+
+/* Mobile responsive font sizes */
+@media (max-width: 768px) {
+    .red-table table tbody tr td.first-column {
+        font-size: 9px !important;
     }
+    
+    .red-table table tbody tr td {
+        font-size: 9px !important;
+    }
+}
 
     .red-table table tbody tr {
         border-bottom: 1px solid #AFBFCE;
@@ -349,7 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">9/7</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>6 - 21</td>
+                <td>&lrm; &lrm; 6 - 21</td>
                 <td style="padding: 0px !important;">&nbsp;&nbsp;-6'</td>
                 <td class="categories-border-right">RDW</td>
                 @else
@@ -419,7 +431,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">9/21</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>9 - 22</td>
+                <td>&lrm; &lrm; 9 - 22</td>
                 <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;6</td>
                 <td class="categories-border-right">HDL</td>
                 @else
