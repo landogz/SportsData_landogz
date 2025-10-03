@@ -38,28 +38,35 @@ class ClearOldRecords extends Command
     $threeDaysAgo = Carbon::now()->subDays(3);
     $sevenDaysAgo = Carbon::now()->subDays(7);
 
-    $eventIdsToDelete = Odds::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
-        $query->whereIn('league_id', [1,2])
-              ->where('created_at', '<', $sevenDaysAgo)
-              ->orWhere(function ($query) use ($threeDaysAgo) {
-                  $query->whereNotIn('league_id', [1,2])
-                        ->where('created_at', '<', $threeDaysAgo);
-              });
-    })->pluck('event_id');
+$eventIdsToDelete = Odds::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
+        $query->where(function ($q) use ($sevenDaysAgo) {
+            $q->whereIn('league_id', [1, 2])
+              ->where('created_at', '<', $sevenDaysAgo);
+        })
+        ->orWhere(function ($q) use ($threeDaysAgo) {
+            $q->whereNotIn('league_id', [1, 2])
+              ->where('created_at', '<', $threeDaysAgo);
+        });
+    })
+    ->distinct()
+    ->pluck('event_id');
 
     LastHour::whereIn('event_id', $eventIdsToDelete)->delete();
 
-    $tables = [Odds::class, OpenOdds::class, Scores::class];
+$tables = [Odds::class, OpenOdds::class, Scores::class];
 
-    foreach ($tables as $table) {
-        $table::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
-            $query->whereIn('league_id', [1,2])
-                  ->where('created_at', '<', $sevenDaysAgo);
-        })->orWhere(function ($query) use ($threeDaysAgo) {
-            $query->whereNotIn('league_id', [1,2])
-                  ->where('created_at', '<', $threeDaysAgo);
-        })->delete();
-    }
+foreach ($tables as $table) {
+    $table::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
+        $query->where(function ($q) use ($sevenDaysAgo) {
+            $q->whereIn('league_id', [1,2])
+              ->where('created_at', '<', $sevenDaysAgo);
+        })
+        ->orWhere(function ($q) use ($threeDaysAgo) {
+            $q->whereNotIn('league_id', [1,2])
+              ->where('created_at', '<', $threeDaysAgo);
+        });
+    })->delete();
+}
 
     $this->info('Old records deleted from LastHour and other tables successfully.');
 }

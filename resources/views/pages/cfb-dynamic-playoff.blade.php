@@ -584,10 +584,14 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.one-every-division-cfb')
         </div>
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.TEXAS',['data' => $weatherData['TEXAS']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.PENN-ST',['data' => $weatherData['PENN-ST']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.GEORGIA',['data' => $weatherData['GEORGIA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.OHIO-STATE',['data' => $weatherData['OHIO-STATE']])  
+       @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.TEXAS', ['weather' => $weatherData['TEXAS'],
+       'games'   => $games['TEXAS']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.PENN-ST',['data' => $weatherData['PENN-ST'],
+       'games'   => $games['PENN-ST']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.GEORGIA',['data' => $weatherData['GEORGIA'],
+       'games'   => $games['GEORGIA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.OHIO-STATE',['data' => $weatherData['OHIO-STATE'],
+       'games'   => $games['OHIO-STATE']])  
 
 
 
@@ -596,10 +600,14 @@
         </div>
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.CLEMSON',['data' => $weatherData['CLEMSON']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.LSU',['data' => $weatherData['LSU']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.MIAMI',['data' => $weatherData['MIAMI']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.NOTRE-DAME',['data' => $weatherData['NOTRE-DAME']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.CLEMSON',['data' => $weatherData['CLEMSON'],
+       'games'   => $games['CLEMSON']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.LSU',['data' => $weatherData['LSU'],
+       'games'   => $games['LSU']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.MIAMI',['data' => $weatherData['MIAMI'],
+       'games'   => $games['MIAMI']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.NOTRE-DAME',['data' => $weatherData['NOTRE-DAME'],
+       'games'   => $games['NOTRE-DAME']])
 
       
 
@@ -609,10 +617,14 @@
         </div> 
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.ALABAMA',['data' => $weatherData['ALABAMA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.OREGON',['data' => $weatherData['OREGON']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.SOUTH-CAROLINA',['data' => $weatherData['SOUTH-CAROLINA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.TEXAS-A-M',['data' => $weatherData['TEXAS-A-M']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.ALABAMA',['data' => $weatherData['ALABAMA'],
+       'games'   => $games['ALABAMA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.OREGON',['data' => $weatherData['OREGON'],
+       'games'   => $games['OREGON']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.SOUTH-CAROLINA',['data' => $weatherData['SOUTH-CAROLINA'],
+       'games'   => $games['SOUTH-CAROLINA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.TEXAS-A-M',['data' => $weatherData['TEXAS-A-M'],
+       'games'   => $games['TEXAS-A-M']])
         
 
           <div class="column-span-every-division">
@@ -620,12 +632,18 @@
         </div> 
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.SMU',['data' => $weatherData['SMU']])        
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.FLORIDA1',['data' => $weatherData['FLORIDA1']])        
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.KANSAS-ST',['data' => $weatherData['KANSAS-ST']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.MICHIGAN',['data' => $weatherData['MICHIGAN']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.BYU',['data' => $weatherData['BYU']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.ILLINOIS',['data' => $weatherData['ILLINOIS']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.SMU',['data' => $weatherData['SMU'],
+       'games'   => $games['SMU']])        
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.FLORIDA1',['data' => $weatherData['FLORIDA1'],
+       'games'   => $games['FLORIDA1']])        
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.KANSAS-ST',['data' => $weatherData['KANSAS-ST'],
+       'games'   => $games['KANSAS-ST']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.MICHIGAN',['data' => $weatherData['MICHIGAN'],
+       'games'   => $games['MICHIGAN']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.BYU',['data' => $weatherData['BYU'],
+       'games'   => $games['BYU']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.ILLINOIS',['data' => $weatherData['ILLINOIS'],
+       'games'   => $games['ILLINOIS']])
 
         
         <div class="column-span-every-division">
@@ -633,12 +651,18 @@
         </div>
 
         
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.IOWA',['data' => $weatherData['IOWA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.MISSOURI',['data' => $weatherData['MISSOURI']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.OKLAHOMA',['data' => $weatherData['OKLAHOMA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.AUBURN',['data' => $weatherData['AUBURN']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.USC',['data' => $weatherData['USC']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.ARIZONA-STATE',['data' => $weatherData['ARIZONA-STATE']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.IOWA',['data' => $weatherData['IOWA'],
+       'games'   => $games['IOWA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.MISSOURI',['data' => $weatherData['MISSOURI'],
+       'games'   => $games['MISSOURI']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.OKLAHOMA',['data' => $weatherData['OKLAHOMA'],
+       'games'   => $games['OKLAHOMA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.AUBURN',['data' => $weatherData['AUBURN'],
+       'games'   => $games['AUBURN']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.USC',['data' => $weatherData['USC'],
+       'games'   => $games['USC']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.ARIZONA-STATE',['data' => $weatherData['ARIZONA-STATE'],
+       'games'   => $games['ARIZONA-STATE']])
 
         <!-- <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')

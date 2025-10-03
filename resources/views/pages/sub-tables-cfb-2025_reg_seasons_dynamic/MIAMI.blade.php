@@ -475,76 +475,21 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column" style="text-align: center !important;"></td>
             </tr>
 
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">09/27</td>
+            @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">@ Florida St •</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 ATS Game Five</td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">LOUISVILLE •</td>
-                <td class="categories-border-right">10/17</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
-     <tr>
-                <td class="first-column">STANFORD •</td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Smu •</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
-            </tr>
-     <tr>
-                <td class="first-column">SYRACUSE •</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Y1</td>
-            </tr>
-     <tr>
-                <td class="first-column">NC STATE •</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Y1</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Virginia Tech •</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-0 OU Game Eleven</td>
-                <td class="first-column" style="text-align: center !important;">N4</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Pitt •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="2" style="color: black !important;">4-1 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
-            </tr>
+        @empty
+        
+        @endforelse
+        
         </tbody>
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">

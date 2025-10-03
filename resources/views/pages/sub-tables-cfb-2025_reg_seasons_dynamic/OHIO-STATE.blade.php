@@ -496,70 +496,20 @@ document.addEventListener('DOMContentLoaded', function() {
             
             </tr>
        
-     <tr>
-                <td class="first-column">vs MINNESOTA •</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0-1 ATS Game Five</td>
-                <td class="first-column" style="text-align: center !important;">N13</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Illinois •</td>
-                <td class="categories-border-right">10/11</td>
+           @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">@ Wisconsin •</td>
-                <td class="categories-border-right">10/18</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Seven</td>
-                <td class="first-column" style="text-align: center !important;">N10</td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">PENN ST •</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;">1-3 L4H</td>
-                <td colspan="3" style="color: black !important;">0-5 ATS Game Eight</td>
-                <td class="first-column" style="text-align: center !important;">N8</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Purdue •</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N3</td>
-            </tr>
-     <tr>
-                <td class="first-column">UCLA •</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
-            </tr>
-     <tr>
-                <td class="first-column">RUTGERS •</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N10</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Michigan •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="2" style="color: black !important;">0-4 L4</td>
-                <td colspan="3" style="color: black !important;">0-4 SUATS Game Twelve</td>
-                <td class="first-column" style="text-align: center !important;">Y4</td>
-            </tr>
-
+        @empty
+        
+        @endforelse
         </tbody>
     </table>
     <div class="tendencies-purple-yellow-wrapper"  style="margin-top:10px;">

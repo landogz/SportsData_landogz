@@ -487,69 +487,20 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
   
     
-     <tr>
-                <td class="first-column">KENTUCKY •</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;">1-5 L6</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N15</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Auburn •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;">6-2 L8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N8</td>
-            </tr>
-     <tr>
-                <td class="first-column">OLE MISS •</td>
-                <td class="categories-border-right">10/18</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">2-11 ATS Game Seven</td>
-                <td class="first-column" style="text-align: center !important;">Y1</td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/25</td>
+            @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">vs Florida •</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-2 ATS Game Eight</td>
-                <td class="first-column" style="text-align: center !important;">N4</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Miss State •</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N5</td>
-            </tr>
-     <tr>
-                <td class="first-column">TEXAS •</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 SUATS Game Ten</td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
-     <tr>
-                <td class="first-column">CHARLOTTE</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Georgia Tech</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="2" style="color: black !important;">12-1 L1</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N7</td>
-            </tr>
+        @empty
+        
+        @endforelse
           
         
         </tbody>
