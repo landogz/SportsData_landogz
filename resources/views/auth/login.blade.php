@@ -81,7 +81,10 @@
                       <button class="btn btn-primary w-100" type="submit">Login</button>
                     </div>
                     <div class="col-12">
-                     <p class="small mb-0">Don't have account? <a href="{{ route('register') }}">Create an account</a></p>
+                     <p class="small mb-0">Don't have account? <a href="{{ route('register', ['redirect' => request()->query('redirect')]) }}">Create an account</a></p>
+                    </div>
+                    <div class="col-12">
+                     <p class="small mb-0 text-center"><a href="{{ route('home') }}">← Go to Homepage</a></p>
                     </div>
                   </form>
 
@@ -166,7 +169,7 @@
                     // Show success message
                     Swal.fire({
                         title: 'Login Successful!',
-                        text: 'Redirecting to dashboard...',
+                        text: 'Redirecting...',
                         icon: 'success',
                         timer: 2000,
                         showConfirmButton: false

@@ -327,6 +327,7 @@ b.text-danger {
     padding: 3px;
     background-color: #d3dae4;
     color: #1B3A6A;
+    font-size: 10px !important;
 }
 
 .blue-table table tbody tr {

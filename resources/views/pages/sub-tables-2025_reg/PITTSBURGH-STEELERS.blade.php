@@ -169,12 +169,24 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom: 1px solid #000;
         color: white;
     }
-    .pure-yellow-with-black-color-table table tbody tr .first-column {
-        padding: 3px;
-        background-color: #000;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+.pure-yellow-with-black-color-table table tbody tr .first-column {
+    padding: 3px;
+    background-color: #000;
+    border-bottom: 1px solid #AFBFCE;
+    color: white;
+    font-size: 10px !important;
+}
+
+/* Mobile responsive font sizes */
+@media (max-width: 768px) {
+    .pure-yellow-with-black-color-table table tbody tr td.first-column {
+        font-size: 9px !important;
     }
+    
+    .pure-yellow-with-black-color-table table tbody tr td {
+        font-size: 9px !important;
+    }
+}
 
     .pure-yellow-with-black-color-table table tbody tr {
         border-bottom: 1px solid #AFBFCE;
@@ -298,9 +310,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="pure-yellow-with-black-color-table">
     <div class="border-pure-yellow-with-black-color-outline-header">
         <div>
-            <h6>RUSH: @auth 122 @else 🔒 @endauth</h6>
-            <h6>OYPR: @auth 4.0 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 195 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 80 @else 🔒 @endauth</h6>
+            <h6>OYPR: @auth 3.3 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 184 @else 🔒 @endauth</h6>
         </div>
 
         <div>
@@ -309,9 +321,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6>RUSH: @auth 110 @else 🔒 @endauth</h6>
-            <h6>DYPR: @auth 4.3 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 225 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 122 @else 🔒 @endauth</h6>
+            <h6>DYPR: @auth 4.2 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 261 @else 🔒 @endauth</h6>
         </div>
     </div>
 
@@ -472,6 +484,14 @@ document.addEventListener('DOMContentLoaded', function() {
          @endauth
      </tr>
      
+     <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
             
 
             <tr class="site-foe-pitts">
@@ -483,15 +503,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-     
-            <tr>
-                <td class="first-column">n Minnesota *</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
+
 
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -636,7 +648,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### pure-yellow-with-black-color TABLE SOLID COLOR-->
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
-        <h6 class="fourteen-px">STEELERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
+        <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         <h6 class="fourteen-px">HOME: @auth 6-4 @else 🔒 @endauth • AWAY: @auth 4-2 @else 🔒 @endauth • FAVS: @auth 3-3 @else 🔒 @endauth • DOGS: @auth 7-3 @else 🔒 @endauth</h6>
     </div>
 
@@ -648,7 +660,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
-                    <h6>STEELERS Q1 TENDENCIES</h6>
+                    <h6>STEELERS Q2 TENDENCIES</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -687,13 +699,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
@@ -904,7 +916,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>@auth
                 @auth
-                <h6>12-11</h6>
+                <h6>13-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth

@@ -169,12 +169,24 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom: 1px solid #000;
         color: white;
     }
-    .yellow-orange-with-blueish-table table tbody tr .first-column {
-        padding: 3px;
-        background-color: #FFC20E;
-        border-bottom: 1px solid #0080C6;
-        color: white;
+.yellow-orange-with-blueish-table table tbody tr .first-column {
+    padding: 3px;
+    background-color: #FFC20E;
+    border-bottom: 1px solid #0080C6;
+    color: white;
+    font-size: 10px !important;
+}
+
+/* Mobile responsive font sizes */
+@media (max-width: 768px) {
+    .yellow-orange-with-blueish-table table tbody tr td.first-column {
+        font-size: 9px !important;
     }
+    
+    .yellow-orange-with-blueish-table table tbody tr td {
+        font-size: 9px !important;
+    }
+}
 
     .yellow-orange-with-blueish-table table tbody tr {
         border-bottom: 1px solid #AFBFCE;
@@ -298,9 +310,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="yellow-orange-with-blueish-table">
     <div class="border-yellow-orange-with-blueish-outline-header">
         <div>
-            <h6>RUSH: @auth 111 @else 🔒 @endauth</h6>
-            <h6>OYPR: @auth 4.1 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 215 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 107 @else 🔒 @endauth</h6>
+            <h6>OYPR: @auth 4.7 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 249 @else 🔒 @endauth</h6>
         </div>
 
         <div>
@@ -309,9 +321,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6>RUSH: @auth 124 @else 🔒 @endauth</h6>
-            <h6>DYPR: @auth 4.8 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 217 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth 111 @else 🔒 @endauth</h6>
+            <h6>DYPR: @auth 4.5 @else 🔒 @endauth</h6>
+            <h6>PASS: @auth 159 @else 🔒 @endauth</h6>
         </div>
     </div>
 
@@ -476,8 +488,35 @@ document.addEventListener('DOMContentLoaded', function() {
     <td class="first-column">WASHINGTON</td>
     <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
     <td class="categories-border-right">10/5</td>
-    <td colspan="2" style="color: black !important;">&nbsp;</td>
-    <td colspan="3" style="color: black !important;">&nbsp;</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+                <td>&nbsp;</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-3</td>
+                <td class="categories-border-right">&nbsp;</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-3</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">48'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
 </tr>
 
 
@@ -634,7 +673,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
+        <h6 class="fourteen-px">CHARGERS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         <h6 class="fourteen-px">HOME: @auth 3-4 @else 🔒 @endauth • AWAY: @auth 5-3 @else 🔒 @endauth • FAVS: @auth 8-4 @else 🔒 @endauth • DOGS: @auth 0-3 @else 🔒 @endauth</h6>
     </div>
 
@@ -646,7 +685,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
-                    <h6>CHARGERS Q1 TENDENCIES</h6>
+                    <h6>CHARGERS Q2 TENDENCIES</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
@@ -678,26 +717,26 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>                   
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                     <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
             </div>

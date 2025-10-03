@@ -72,9 +72,13 @@ class AuthLoginRegisterController extends Controller
         // Auth::attempt($credentials);
         // $request->session()->regenerate();
     
-        // Redirect with success message
-        return redirect()->route('login')
-            ->withSuccess('You have successfully registered & logged in!');
+        // Redirect with success message and redirect parameter
+        $redirectUrl = route('login');
+        if ($request->input('redirect')) {
+            $redirectUrl .= '?redirect=' . urlencode($request->input('redirect'));
+        }
+        return redirect($redirectUrl)
+            ->withSuccess('You have successfully registered and logged in!');
     }
     
 
@@ -154,7 +158,7 @@ class AuthLoginRegisterController extends Controller
             }
             
             // Determine redirect URL (use provided redirect or fallback)
-            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('/') : route('dashboard'));
+            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('home') : route('dashboard'));
             
             // Handle AJAX requests
             if ($request->ajax()) {

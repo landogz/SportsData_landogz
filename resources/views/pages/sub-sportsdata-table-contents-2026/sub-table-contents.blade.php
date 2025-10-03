@@ -313,7 +313,7 @@ h4.interactive {
                           <div class="box-hr-line mt-2">
                             <div class="box-lightblue-small mt-2">
                               <ul class="list-unstyled">
-                                <li><h6>REVENGE DATA</h6></li>
+                                <li><h6>REVENGE CHART</h6></li>
                                 <li><h6>DIVISION DATA</h6></li>
                               </ul>
                             </div>
@@ -342,7 +342,7 @@ h4.interactive {
                       <div class="box-lightblue-small mt-3">
                           <ul class="list-unstyled">
                             <li><h6>SEASON SCHEDULES</h6></li>
-                            <li><h6>ATS WEEKLY RESULTS</h6></li>
+                            <li><h6> ATS SEASON STREAKS</h6></li>
                           </ul>
                       </div>
                   </div>
@@ -369,7 +369,7 @@ h4.interactive {
                       <div class="box-lightblue-small mt-4">
                         <ul class="list-unstyled">
                           <li><h6>EMERGING TRENDS</h6></li>
-                          <li><h6>YTD ATS SPOTLIGHT</h6></li>
+                          <li><h6>BEF & AFTER DIVISION</h6></li>
                         </ul>
                       </div>
                   </div>
@@ -392,7 +392,7 @@ h4.interactive {
             <div class="col-md-7 my-3">
                 <div class="box-lightblue-col-top">
                   <ul class="list-unstyled">
-                    <li><h4 class="interactive  mb-4 mt-4">2024 SPORTSDATA</h4></li>
+                    <li><h4 class="interactive  mb-4 mt-4">2025 SPORTSDATA</h4></li>
                     <li><h4 class="interactive  mb-4">NFL TOUCHDOWN</h4></li>
                     <li><h4 class="interactive  mb-4">DIVISION DATA</h4></li>
                     <!-- <li><h4 class="interactive">NFL INTERACTIVE</h4></li> -->
@@ -442,16 +442,16 @@ h4.interactive {
               <div class="col col-heading">
                   <h1> Wins </h1>
               </div>
-              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">14</div>
+              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">15</div>
           </div>
           <div class="row_score" style="height: 139px;width: 30%;">
               <div class="col col-heading">
                   <h1> Loss </h1>
               </div>
-              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">9</div>
+              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">16</div>
           </div>
           <div class="row_score" style="height: 139px;width: 40%;">
-              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>+410</div>
+              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Weekly Profits<br>-260</div>
           </div>
       </div>
   </div>
@@ -480,7 +480,7 @@ h4.interactive {
                 <p>
                     Our unique approach emulates the Quarterly format of football game play by quarters. We often hear Coaching strategies preparing their teams to win games by the quarter in their quest for victory. This model synthesizes our 4-Core application isolating the prowess or lack thereof as the season unfolds.
                     <br><br>
-                    This perspective illuminates each Teams Tendencies with a spotlight on Games 1-4 dating back to 2021 season revealing individual performances while isolating home and away characteristics previously unseen.
+                    This perspective illuminates each Teams Tendencies with a spotlight on Games 5-8 dating back to 2021 season revealing individual performances while isolating home and away characteristics previously unseen.
                     <br><br>
                     Strengths & Weaknesses are illustrated for every team in Division, Conference and Non-Conference action along with highlighting 4 team tendencies associated with the current quarter of the season
                     <br><br>
