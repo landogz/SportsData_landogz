@@ -200,168 +200,89 @@
 
         <tbody>
             
-        <tr>
-                <td class="first-column">AKRON</td>
-                <td class="categories-border-right">8/31</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>52-6</td>
-                <td style="text-align: center;">-48'</td>
-                <td class="categories-border-right">HFL</td>
-                <td>56</td>
-                <td class="categories-border-right">OVR</td>
+                    <tr>
+                <td class="first-column">vs Texas</td>
+                <td class="categories-border-right">08/30</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-0 OU Game One</td>
             </tr>
             <tr>
-                <td class="first-column"> W MICHIGAN</td>
-                <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>56-0</td>
-                <td style="text-align: center;">-38</td>
-                <td class="categories-border-right">HFW</td>
-                <td>54'</td>
-                <td class="categories-border-right">OVR</td>
-            </tr> 
-          
-            <tr>
-                <td class="first-column">MARSHALL</td>
-                <td class="categories-border-right">9/21</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>49-14</td>
-                <td style="text-align: center;">-39</td>
-                <td class="categories-border-right">HFL</td>
-                <td>56'</td>
-                <td class="categories-border-right"> OVR</td>
-            </tr>
-
-            <tr>
-                <td class="first-column">@ Michigan St •</td>
-                <td class="categories-border-right">9/28</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>38-7</td>
-                <td style="text-align: center;">-24</td>
-                <td class="categories-border-right">RFW</td>
-                <td>49</td>
-                <td class="categories-border-right">Und</td>
+                <td class="first-column">GRAMBLING ST</td>
+                <td class="categories-border-right">09/06</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-6 OU Game Two</td>
             </tr>
             <tr>
-                <td class="first-column">IOWA •</td>
-                <td class="categories-border-right">10/5</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>35-7</td>
-                <td style="text-align: center;">-17</td>
-                <td class="categories-border-right">HFW</td>
-                <td>46</td>
-                <td class="categories-border-right">Und</td>
+                <td class="first-column">OHIO</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Three</td>
             </tr>
             <tr>
-                <td class="first-column">@ Oregon •</td>
-                <td class="categories-border-right">10/12</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>31-32</td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right">RFL</td>
-                <td>54'</td>
-                <td class="categories-border-right">OVR</td>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">09/20</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr>
-                <td class="first-column">NEBRASKA •</td>
-                <td class="categories-border-right">10/26</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>21-17</td>
-                <td style="text-align: center;">-25</td>
-                <td class="categories-border-right">HFL</td>
-                <td>49</td>
-                <td class="categories-border-right">Und</td>
+                <td class="first-column">@ Washington •</td>
+                <td class="categories-border-right">09/27</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr>
-                <td class="first-column">@ Penn St •</td>
-                <td class="categories-border-right">11/2</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>20-13</td>
-                <td style="text-align: center;">-3</td>
-                <td class="categories-border-right">RFW</td>
-                <td>47'</td>
-                <td class="categories-border-right"> Und</td>
+                <td class="first-column">MINNESOTA •</td>
+                <td class="categories-border-right">10/04</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0-1 ATS Game Five</td>
             </tr>
             <tr>
-                <td class="first-column">PURDUE •</td>
-                <td class="categories-border-right">11/9</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>45-0</td>
-                <td style="text-align: center;">-37'</td>
-                <td class="categories-border-right">HFW</td>
-                <td>55</td>
-                <td class="categories-border-right"> Und</td>
+                <td class="first-column">@ Illinois •</td>
+                <td class="categories-border-right">10/11</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr>
-                <td class="first-column">at Northwestern •*</td>
-                <td class="categories-border-right">11/16</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>31-7</td>
-                <td style="text-align: center;">-28</td>
-                <td class="categories-border-right">RFL</td>
-                <td>49'</td>
-                <td class="categories-border-right">Und</td>
+                <td class="first-column">@ Wisconsin •</td>
+                <td class="categories-border-right">10/18</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Seven</td>
             </tr>
             <tr>
-                <td class="first-column">INDIANA •</td>
-                <td class="categories-border-right">11/23</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>38-15</td>
-                <td style="text-align: center;">-10'</td>
-                <td class="categories-border-right">HFW</td>
-                <td>52'</td>
-                <td class="categories-border-right">OVR</td>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">10/25</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr>
-                <td class="first-column">MICHIGAN •</td>
-                <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>10-13</td>
-                <td style="text-align: center;">-19</td>
-                <td class="categories-border-right">HFL</td>
-                <td>41</td>
-                <td class="categories-border-right">Und</td>
+                <td class="first-column">PENN ST •</td>
+                <td class="categories-border-right">11/01</td>
+                <td colspan="3" style="color: black !important;">1-3 L4H</td>
+                <td colspan="3" style="color: black !important;">0-5 ATS Game Eight</td>
             </tr>
             <tr>
-                <td class="first-column">vs Tennesse</td>
-                <td class="categories-border-right">12/21</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>42-17</td>
-                <td style="text-align: center;">-7'</td>
-                <td class="categories-border-right">HFW</td>
-                <td>47</td>
-                <td class="categories-border-right">OVR</td>
+                <td class="first-column">@ Purdue •</td>
+                <td class="categories-border-right">11/08</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr>
-                <td class="first-column">Oregon</td>
-                <td class="categories-border-right">1/1</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>41-21</td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right">NFW</td>
-                <td>55'</td>
-                <td class="categories-border-right">OVR</td>
-            </tr> 
+                <td class="first-column">UCLA •</td>
+                <td class="categories-border-right">11/15</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
             <tr>
-                <td class="first-column">Texas</td>
-                <td class="categories-border-right">1/10</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>28-14</td>
-                <td style="text-align: center;">-6</td>
-                <td class="categories-border-right">NFW</td>
-                <td>53</td>
-                <td class="categories-border-right">Und</td>
-            </tr> 
-            
+                <td class="first-column">RUTGERS •</td>
+                <td class="categories-border-right">11/22</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
             <tr>
-                <td class="first-column">vs Notre Dame</td>
-                <td class="categories-border-right">1/20</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>34-23</td>
-                <td style="text-align: center;">-8</td>
-                <td class="categories-border-right">NFW</td>
-                <td>45'</td>
-                <td class="categories-border-right">OVR</td>
+                <td class="first-column">@ Michigan •</td>
+                <td class="categories-border-right">11/29</td>
+                <td colspan="3" style="color: black !important;">0-4 L4</td>
+                <td colspan="3" style="color: black !important;">0-4 SUATS Game Twelve</td>
             </tr> 
         <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
