@@ -470,14 +470,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column" style="text-align: center !important;">Y2</td>
             </tr>
   
-            <tr>
+    <tr>
                 <td class="first-column">KENTUCKY •</td>
                 <td class="categories-border-right">10/04</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>35-14</td>
                 <td style="text-align: center;">&nbsp;&nbsp;-20'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -494,7 +494,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td>
                     <div style="display: flex; align-items: baseline;">
                         <span style="width: 15px;text-align: left;flex-shrink: 0;">48'</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
                     </div>
                 </td>
                 @else
@@ -590,11 +590,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>8-12</h6>
+                <h6>9-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>8-12</h6>
+                <h6>9-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -602,7 +602,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6>5-4</h6>
+                <h6>6-4</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -632,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>1-1</h6>
+                <h6>2-1</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -640,7 +640,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>5-12</h6>
+                <h6>6-12</h6>
             </div> 
         </div> 
    </div>
@@ -651,7 +651,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">BULLDOGS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 0-3 • FAVS: 2-8 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 0-3 • FAVS: 3-8 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper" style="padding: 10px 0px !important;">
@@ -801,11 +801,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>6-5</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-5</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -813,7 +813,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>5-4</h6>
+                <h6>6-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -824,7 +824,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-11</h6>
+                <h6>3-6</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
