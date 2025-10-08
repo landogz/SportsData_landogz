@@ -712,8 +712,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
-        <h6 class="fourteen-px">WILDCATS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 2-5 • FAVS: 4-5 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">WILDCATS Q3 • ATS RESULTS GAMES 4-6 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 3-2 • FAVS: 6-2 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats" style="padding: 10px 0px !important;">
@@ -723,7 +723,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>WILDCATS Q2 TENDENCIES</h6>
+                    <h6>WILDCATS Q3 TENDENCIES</h6>
                 </div>
 
                 <!-- OLD DATA COMMENTED OUT
