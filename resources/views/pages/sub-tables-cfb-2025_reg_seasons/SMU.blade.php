@@ -488,22 +488,6 @@ document.addEventListener('DOMContentLoaded', function() {
      <tr>
                 <td class="first-column">STANDFORD •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
-        <tr style="background-color: #005FAF;color:white;">
-                <td class="first-column"> </td>
-                <td style="color: white !important;">DATE</td>
-
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
-
-     <tr>
-                <td class="first-column">STANDFORD •</td>
-                <td class="categories-border-right">10/11</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -533,6 +517,22 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">N1</td>
+            </tr>
+        <tr style="background-color: #005FAF;color:white;">
+                <td class="first-column"> </td>
+                <td style="color: white !important;">DATE</td>
+
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td class="first-column" style="text-align: center !important;"></td>
+            </tr>
+
+     <tr>
+                <td class="first-column">STANDFORD •</td>
+                <td class="categories-border-right">10/11</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>

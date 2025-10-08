@@ -498,23 +498,6 @@ document.addEventListener('DOMContentLoaded', function() {
      <tr>
                 <td class="first-column">@ Texas AM •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>                
-                <td class="first-column" style="text-align: center !important;">Y1</td>
-            </tr>
-        <tr style="background-color: #EF6220;color: white;">
-            <td class="first-column"></td>
-                <td style="color: white !important;">DATE</td>
-                
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            
-            </tr>
-   
-     <tr>
-                <td class="first-column">@ Texas AM •</td>
-                <td class="categories-border-right">10/11</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -543,7 +526,24 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                @endauth
+                @endauth             
+                <td class="first-column" style="text-align: center !important;">Y1</td>
+            </tr>
+        <tr style="background-color: #EF6220;color: white;">
+            <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td class="first-column" style="text-align: center !important;"></td>
+            
+            </tr>
+   
+     <tr>
+                <td class="first-column">@ Texas AM •</td>
+                <td class="categories-border-right">10/11</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
      <tr>

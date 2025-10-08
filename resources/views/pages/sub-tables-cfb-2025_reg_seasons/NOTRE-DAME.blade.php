@@ -832,11 +832,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-8</h6>
+                <h6>13-8</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-8</h6>
+                <h6>11-8</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -851,19 +851,19 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>4-0</h6>
+                <h6>16-4</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-0</h6>
+                <h6>13-4</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>0-0</h6>
+                <h6>3-1</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>2-0</h6>
+                <h6>1-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

@@ -439,7 +439,7 @@ padding: 0px 5px !important;
                 <td class="first-column">@ Georgia •</td>
                 <td class="categories-border-right">09/27</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
                 <td>24-21</td>
                 <td style="text-align: center;">&nbsp;&nbsp;&nbsp;2'</td>
                 <td class="categories-border-right">ADW</td>

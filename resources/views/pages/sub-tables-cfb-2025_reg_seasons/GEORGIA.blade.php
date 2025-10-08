@@ -439,7 +439,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column">ALABAMA •</td>
                 <td class="categories-border-right">09/27</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
                 <td>21-24</td>
                 <td style="text-align: center;">&nbsp;&nbsp;-2'</td>
                 <td class="categories-border-right">HFL</td>
