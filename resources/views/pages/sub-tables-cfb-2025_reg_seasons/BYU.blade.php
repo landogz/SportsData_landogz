@@ -493,6 +493,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 @endauth
                 <td class="first-column" style="text-align: center !important;">Y2</td>
             </tr>
+            
+     <tr>
+                <td class="first-column">@ Arizona •</td>
+                <td class="categories-border-right">10/11</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N4</td>
+            </tr>
         <tr style="background-color: #003876;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -501,13 +509,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column" style="text-align: center !important;"></td>
             </tr>
    
-     <tr>
-                <td class="first-column">W VIRGINIA •</td>
-                <td class="categories-border-right">10/03</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Y2</td>
-            </tr>
      <tr>
                 <td class="first-column">@ Arizona •</td>
                 <td class="categories-border-right">10/11</td>
@@ -657,15 +658,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">1-8 Favs both off DD Su Wins</h6>
+                            <h6 style="height:21px;">8-2 vs +400 Ø Su$ Loss</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">2-8 2nd BB Away ( 0-6 off Win )</h6>
+                            <h6 style="height:21px;">0-7 w Revenge</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">11-29 vs Foe off 1st Conf Win</h6>
+                            <h6 style="height:21px;">9-30 Gms allow 24 > pts</h6>
                         </div>
 
                 </div>
@@ -676,15 +677,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">8-1 vs +400 Ø Su$ Loss</h6>
+                            <h6 style="height:21px;">1-8 ( oU ) Favs vs Foe off HFW</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">0-6 w Revenge</h6>
+                            <h6 style="height:21px;">1-10 Favs vs Foe off Win 20 ></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">9-29 Gms allow 24 > pts</h6>
+                            <h6 style="height:21px;">1-10 oU both off Ws vs Rvng</h6>
                         </div>
 
                 </div>
@@ -707,7 +708,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <div id="byu-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="byu-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">

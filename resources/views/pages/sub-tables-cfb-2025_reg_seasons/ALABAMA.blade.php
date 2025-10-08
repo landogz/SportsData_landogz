@@ -504,6 +504,41 @@ padding: 0px 5px !important;
                 @endauth
                 <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
+            
+     <tr>
+                <td class="first-column">@ Missouri •</td>
+                <td class="categories-border-right">10/11</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;&nbsp;-3'</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-3'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">53</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">N5</td>
+            </tr>
         <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -512,13 +547,6 @@ padding: 0px 5px !important;
                 <td class="first-column"></td>
             </tr>
    
-     <tr>
-                <td class="first-column">VANDERBILT •</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Y1</td>
-            </tr>
      <tr>
                 <td class="first-column">@ Missouri •</td>
                 <td class="categories-border-right">10/11</td>
@@ -682,16 +710,16 @@ padding: 0px 5px !important;
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">8-0 vs Rested Foe off Su Win</h6>
+                        <div  class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">12-1 vs Foe score 35+ pts</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">11-2 vs Foes w Revenge</h6>
+                            <h6 style="height:20px;">8-1 vs F off BB & 20+ Win</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">10-2 off N Conf Game</h6>
+                            <h6 style="height:20px;">1-3 off Georgia Dog Win</h6>
                         </div>
 
                 </div>
@@ -702,15 +730,15 @@ padding: 0px 5px !important;
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div  class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">11-1 vs Foe score 35+ pts</h6>
+                            <h6 style="height:20px;">14-5 Away Games</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">7-1 vs F off BB & 20+ Win</h6>
+                            <h6 style="height:20px;">14-4 vs Foes off BB Wins</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">0-3 off Georgia Dog Win</h6>
+                            <h6 style="height:20px;">10-2 vs Foe off N Conf Gm</h6>
                         </div>
                 </div>
             </div>
@@ -740,7 +768,7 @@ padding: 0px 5px !important;
                         </div>
                         
                         <div id="alabama-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                     </div>
                     

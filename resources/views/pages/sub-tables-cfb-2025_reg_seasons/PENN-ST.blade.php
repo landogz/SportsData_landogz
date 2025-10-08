@@ -506,7 +506,41 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
             
-  
+    
+            <tr>
+                <td class="first-column">N'WESTERN •</td>
+                <td class="categories-border-right">10/11</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;&nbsp;-22</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-22</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">48</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">N3</td>
+            </tr>
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -515,13 +549,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column" style="text-align: center !important;"></td>
             </tr>
     
-     <tr>
-                <td class="first-column">@ Ucla •</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-6 OU Game Five</td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
      <tr>
                 <td class="first-column">N'WESTERN •</td>
                 <td class="categories-border-right">10/11</td>
@@ -676,15 +703,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">6-2 vs +500 Foe Gm Away 2</h6>
+                            <h6 style="height:20px;">1-8 vs B10 -400 < W/loss</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">7-4 Hm w Revenge ( 7-2 Dog )</h6>
+                            <h6 style="height:20px;">2-7 oU Ø SL -7 > vs -500</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">5-14 oU Hm both +500 W/loss</h6>
+                            <h6 style="height:20px;">1-5 oU Ø 1st Conf Gm</h6>
                         </div>
                      
                 </div>
@@ -698,15 +725,15 @@ document.addEventListener('DOMContentLoaded', function() {
                    
                         <!-- Data Rows for G1 -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">1-7 vs B10 -400 < W/loss</h6>
+                            <h6 style="height:20px;">12-1 Ø B10 vs Foe Ø Win</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">1-7 oU Ø SL -7 > vs -500</h6>
+                            <h6 style="height:20px;">7-1 vs 600+ Foes Ø Su$</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">0-5 oU Ø 1st Conf Gm</h6>
+                            <h6 style="height:20px;">1-10 oU DD B10 HFs</h6>
                         </div>
 
                     
@@ -730,7 +757,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                             <div id="penn-st-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="penn-st-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
