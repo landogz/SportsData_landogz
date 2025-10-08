@@ -91,11 +91,11 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 2-0</h6>
-                    <h6>RF 0-3</h6>
+                    <h6>HF 3-1</h6>
+                    <h6>RF 2-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-1</h6>
+                    <h6>HD 1-0</h6>
                     <h6>RD 2-0</h6>
                 </div>
             </div>
@@ -106,13 +106,13 @@
         <div class="d-flex justify-content-center align-items-center custom-gap-division">
             <div class="su-ats-ou">
                 <div class="py-1">
-                    <h6 class="h6-border-right-white">SU</h6><h6>9-8</h6>
+                    <h6 class="h6-border-right-white">SU</h6><h6>11-6</h6>
                 </div>
                 <div class="py-1">
-                    <h6 class="h6-border-right-white">ATS</h6><h6>9-7</h6>
+                    <h6 class="h6-border-right-white">ATS</h6><h6>11-7</h6>
                 </div>
                 <div class="py-1">
-                    <h6>OU</h6><h6>9-7</h6>
+                    <h6>OU</h6><h6>11-7</h6>
                 </div>
                 
             </div>

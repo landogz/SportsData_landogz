@@ -502,6 +502,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
+       
+     
+       <tr>
+           <td class="first-column">CINCINNATI</td>
+           <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
+           <td class="categories-border-right">10/12</td>
+           <td colspan="2" style="color: black !important;">&nbsp;</td>
+           <td colspan="3" style="color: black !important;">&nbsp;</td>
+       </tr>
+       
+
             
 
             <tr style="background-color: #FFECBC;color: #005F40 !important;">
@@ -514,15 +525,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
 
        
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
-                <td class="categories-border-right">10/5</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
+     
             <tr>
                 <td class="first-column">CINCINNATI</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
