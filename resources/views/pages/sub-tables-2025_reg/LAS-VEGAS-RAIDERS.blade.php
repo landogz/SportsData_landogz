@@ -491,7 +491,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <td class="categories-border-right">10/5</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>6 - 40</td>
+                <td>&lrm; &lrm; 6 - 40</td>
                 <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;6'</td>
                 <td class="categories-border-right">RDL</td>
                 @else
