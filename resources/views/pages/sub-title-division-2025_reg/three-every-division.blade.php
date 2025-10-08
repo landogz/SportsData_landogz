@@ -121,7 +121,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 8
+                    Rank 7
                 </h6>
             </div>
         </div>

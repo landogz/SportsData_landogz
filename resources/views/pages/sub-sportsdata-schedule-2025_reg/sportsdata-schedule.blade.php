@@ -1382,7 +1382,7 @@ padding: 0px;
                     <div class="box-lightblue-small home mt-3">
                       <ul class="list-unstyled mb-3">
                         <li><h6>Last Week Home: 4-9</h6></li>
-                        <li><h6>YTD Home:  10-5</h6></li>
+                        <li><h6>YTD Home:  36-39</h6></li>
                       </ul>
 
                       <ul class="list-unstyled">
