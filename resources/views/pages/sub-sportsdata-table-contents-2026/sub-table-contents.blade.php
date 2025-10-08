@@ -428,7 +428,7 @@ h4.interactive {
       <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
           <div class="row_score performance_height" style="height: 50px;">
               <div class="col col-heading">
-                  <h2 id="" style="text-align: center;font-weight: bold;">4 Core FB 2025</h2>
+                  <h2 id="" style="text-align: center;font-weight: bold;">4 Core NFL 2025</h2>
               </div>
           </div>
           <div class="row_score performance_height" style="height: 50px;">
@@ -442,16 +442,16 @@ h4.interactive {
               <div class="col col-heading">
                   <h1> Wins </h1>
               </div>
-              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">15</div>
+              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">20</div>
           </div>
           <div class="row_score" style="height: 139px;width: 30%;">
               <div class="col col-heading">
                   <h1> Loss </h1>
               </div>
-              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">16</div>
+              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">17</div>
           </div>
           <div class="row_score" style="height: 139px;width: 40%;">
-              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Weekly Profits<br>-260</div>
+              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Weekly Profits<br>+130</div>
           </div>
       </div>
   </div>
