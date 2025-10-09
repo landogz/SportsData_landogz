@@ -533,8 +533,35 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column">@ Tampa Bay</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N4</td>
                 <td class="categories-border-right">10/12</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+                <td>&nbsp;</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3</td>
+                <td class="categories-border-right">&nbsp;</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">47'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">&nbsp;</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
             </tr>
             
             <tr style="background-color: #891829;color:white;">
