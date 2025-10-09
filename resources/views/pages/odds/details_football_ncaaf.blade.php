@@ -169,7 +169,7 @@ $highestCount++;
                             <span class="desktop-text14">{{ $odd_team_data->rot }}</span>
                         </div>
                         <div class="desktop-container19">
-                            <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
+                            <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" style="@if($odd_team_data->team_abbreviation == 'MAR') transform: scale(1.8); @endif"/>
                             <span class="desktop-text15">
                                 <span>{{ $odd_team_data->team_name }}</span>
                                 @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))
