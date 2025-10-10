@@ -514,3 +514,36 @@ Route::post('/cfb4/setyesterday_cfb4', 'AdminController@setyesterday_cfb4')->nam
 Route::get('/fetchSettings_cfb4', [AdminController::class, 'fetchSettings_cfb4'])->name('fetchSettings_cfb4')->middleware('auth');
 Route::get('/editSettings_cfb4', [AdminController::class, 'editSettings_cfb4'])->name('editSettings_cfb4')->middleware('auth');
 Route::post('/updateSettings_cfb4', [AdminController::class, 'updateSettings_cfb4'])->name('updateSettings_cfb4')->middleware('auth');
+
+// Injuries Routes
+Route::get('/injuries', [App\Http\Controllers\InjuriesController::class, 'index'])->name('injuries.index')->middleware('auth');
+Route::post('/injuries', [App\Http\Controllers\InjuriesController::class, 'store'])->name('injuries.store')->middleware('auth');
+Route::get('/injuries/{id}', [App\Http\Controllers\InjuriesController::class, 'show'])->name('injuries.show')->middleware('auth');
+Route::put('/injuries/{id}', [App\Http\Controllers\InjuriesController::class, 'update'])->name('injuries.update')->middleware('auth');
+Route::delete('/injuries/{id}', [App\Http\Controllers\InjuriesController::class, 'destroy'])->name('injuries.destroy')->middleware('auth');
+
+// Test route for debugging
+Route::get('/injuries-test', function() {
+    try {
+        $injuries = DB::table('injuries')->get();
+        return response()->json(['count' => $injuries->count(), 'data' => $injuries]);
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()]);
+    }
+})->middleware('auth');
+
+Route::get('/test-url-detection', function() {
+    return response()->json([
+        'url' => request()->url(),
+        'path' => request()->path(),
+        'is_nfl' => str_contains(request()->url(), 'nfl4'),
+        'sport' => str_contains(request()->url(), 'nfl4') ? 'NFL' : 'CFB'
+    ]);
+})->middleware('auth');
+
+// Margins Routes
+Route::get('/margins', [App\Http\Controllers\MarginsController::class, 'index'])->name('margins.index')->middleware('auth');
+Route::post('/margins', [App\Http\Controllers\MarginsController::class, 'store'])->name('margins.store')->middleware('auth');
+Route::get('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'show'])->name('margins.show')->middleware('auth');
+Route::put('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'update'])->name('margins.update')->middleware('auth');
+Route::delete('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'destroy'])->name('margins.destroy')->middleware('auth');
