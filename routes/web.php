@@ -532,14 +532,6 @@ Route::get('/injuries-test', function() {
     }
 })->middleware('auth');
 
-Route::get('/test-url-detection', function() {
-    return response()->json([
-        'url' => request()->url(),
-        'path' => request()->path(),
-        'is_nfl' => str_contains(request()->url(), 'nfl4'),
-        'sport' => str_contains(request()->url(), 'nfl4') ? 'NFL' : 'CFB'
-    ]);
-})->middleware('auth');
 
 // Margins Routes
 Route::get('/margins', [App\Http\Controllers\MarginsController::class, 'index'])->name('margins.index')->middleware('auth');

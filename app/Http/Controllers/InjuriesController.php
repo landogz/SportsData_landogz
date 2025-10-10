@@ -10,14 +10,11 @@ class InjuriesController extends Controller
     public function index()
     {
         try {
-            // Debug: Check what URL and sport detection is happening
+            // Check sport detection
             $currentUrl = request()->url();
             $referer = request()->header('referer');
             $isNFL = str_contains($currentUrl, 'nfl4') || str_contains($referer, 'nfl4');
             $sport = $isNFL ? 'NFL' : 'CFB';
-            
-            // Log for debugging
-            \Log::info('InjuriesController Index - URL: ' . $currentUrl . ', Referer: ' . $referer . ', isNFL: ' . ($isNFL ? 'true' : 'false') . ', sport: ' . $sport);
             
             // First, let's check if the injuries table exists and has data
             $injuries = DB::table('injuries')
