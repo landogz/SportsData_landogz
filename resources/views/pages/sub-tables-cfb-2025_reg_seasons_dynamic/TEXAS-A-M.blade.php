@@ -98,8 +98,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const table = document.querySelector('#texasamtable');
         if (table) {
             // Get the first RVNG cell (2nd column, first row)
-            const firstRvngCell = table.querySelector('tbody tr:first-child td:nth-child(2)');
-            const lastRvngCell = table.querySelector('tbody tr:last-child td:nth-child(2)');
+            const firstRvngCell = table.querySelector('tbody tr:first-child td:last-child');
+            const lastRvngCell = table.querySelector('tbody tr:last-child td:last-child');
             
             if (firstRvngCell && lastRvngCell) {
                 // Create overlay element
@@ -314,13 +314,13 @@ document.addEventListener('DOMContentLoaded', function() {
         <thead>
             <tr>
                 <th>SITE/FOE</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
                 <th>DATE</th>
                 <th>SU</th>
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th colspan="2">OU</th>
+                <th style="text-align: center !important;">OU</th>
+                <th class="first-column" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
 
             </tr>
         </thead>
@@ -329,7 +329,6 @@ document.addEventListener('DOMContentLoaded', function() {
             
             <tr>
                 <td class="first-column">UTSA</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">08/30</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -361,11 +360,11 @@ document.addEventListener('DOMContentLoaded', function() {
                         <span style="font-size: 14px;">🔒</span>
                     </td>
                     @endauth
+                    <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
             
      <tr>
                 <td class="first-column">UTAH ST</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
                 <td class="categories-border-right">09/06</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -396,12 +395,12 @@ document.addEventListener('DOMContentLoaded', function() {
                         <span style="font-size: 14px;">🔒</span>
                     </td>
                     @endauth
+                    <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
          
     
      <tr>
                 <td class="first-column">@ Notre Dame</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">09/13</td>
                     @auth
                     <td class="categories-border-right" style="text-align: center !important;">W</td>
@@ -432,18 +431,18 @@ document.addEventListener('DOMContentLoaded', function() {
                         <span style="font-size: 14px;">🔒</span>
                     </td>
                     @endauth
+                    <td class="first-column" style="text-align: center !important;">Y1</td>
                 </tr>
        
               
-     <tr>
+            <tr>
                 <td class="first-column">AUBURN •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">09/27</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>16-10</td>
                 <td style="text-align: center;">&nbsp;&nbsp;-6'</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -459,7 +458,76 @@ document.addEventListener('DOMContentLoaded', function() {
                 @auth
                 <td>
                     <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">53</span>
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">51'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">Y1</td>
+            </tr>
+            
+     <tr>
+                <td class="first-column">MISS STATE •</td>
+                <td class="categories-border-right">10/04</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-9</td>
+                <td style="text-align: center;">&nbsp;&nbsp;-17'</td>
+                <td class="categories-border-right">HFW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-17'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">57</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">N2</td>
+            </tr>
+            <tr>
+                <td class="first-column">FLORIDA •</td>
+                <td class="categories-border-right">10/11</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;&nbsp;-7'</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-7'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">46</span>
                         <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
                     </div>
                 </td>
@@ -468,86 +536,31 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
-                <td style="color: white !important;"></td>
                 <td style="color: white !important;">DATE</td>
 
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td class="first-column" style="color: white !important;"></td>
             </tr>
   
-     <tr>
-                <td class="first-column">AUBURN •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">09/27</td>
+    @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">MISS STATE •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 ATS Game Five</td>
-            </tr>
-     <tr>
-                <td class="first-column">FLORIDA •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Arkansas •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N3</td>
-                <td class="categories-border-right">10/18</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ LSU •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="2" style="color: black !important;">2-8 L10</td>
-                <td colspan="3" style="color: black !important;">5-1 OU Game Eight</td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;"></td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Missouri •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">S CAROLINA •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">SAMFORD</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">vs Texas •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y2</td>
-                <td class="categories-border-right">11/28</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-10 ATS Game Twelve</td>
-            </tr>
+        @empty
+        
+        @endforelse
         
 
         </tbody>
@@ -562,11 +575,11 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>8-13</h6>
+                <h6>9-13</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>7-11</h6>
+                <h6>8-11</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -574,7 +587,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6>5-5</h6>
+                <h6>6-5</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -600,7 +613,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>9-10</h6>
+                <h6>10-10</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -612,7 +625,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>3-9</h6>
+                <h6>4-9</h6>
             </div> 
         </div> 
    </div>
@@ -622,7 +635,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
         <h6 class="fourteen-px">AGGIES Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 3-1 • FAVS: 4-2 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 3-1 • FAVS: 5-2 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m" style="padding: 10px 0px !important;">
@@ -631,7 +644,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 37px;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
                     <h6>AGGIES Q2 TENDENCIES</h6>
                 </div>
 
@@ -651,40 +664,39 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 <!-- G1 Tendencies Data -->
                 <div id="texas-am-tendencies-g1-data">
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                <h6>2-7 Home vs Foes off Away</h6>
-                    </div>
+                      <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">5-15 off BB Wins</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">2-9 vs Foe off Dog Role</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">2-6 vs Foe off 1 score Loss</h6>
+                        </div>
 
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>3-11 vs Conf Foes off Rvng Gm</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>16-4 Ou both off Su Fav Wins</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
                 </div>
 
                 <!-- G2 Tendencies Data -->
                 <div id="texas-am-tendencies-g2-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
-                    </div>
-
-                    <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6></h6>
-                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">2-9 vs .400+ off Doggie Role</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">2-9 off DD Win</h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;">2-11 .750 > off $ATS Win</h6>
+                        </div>
                 </div>
             </div>
             
@@ -705,15 +717,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <div id="texas-a-m-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-a-m-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-a-m-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6>&nbsp;</h6>
+                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -779,11 +791,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-5</h6>
+                <h6>6-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-3</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -791,7 +803,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>0-2</h6>
+                <h6>1-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -821,7 +833,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-4</h6>
+                <h6>5-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
@@ -840,13 +852,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div class="border-dark-red-light-brown-solid-header-texas-a-m-between mt-2">
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white">
-            <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Home</h6>
-                    <h6>5-5</h6>
+                    <h6>6-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>1-2</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H Dog</h6>
@@ -854,7 +866,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>1-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -880,7 +892,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>8-8</h6>
+                    <h6>9-8</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6> Off Loss</h6>
@@ -888,7 +900,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>7-10</h6>
+                    <h6>8-10</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Non Conf </h6>
@@ -941,7 +953,6 @@ function toggleColumnsTexasAM(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsTexasAM('g1');
+    toggleColumnsTexasAM('g2');
 });
-
 </script>

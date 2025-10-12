@@ -377,66 +377,21 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-     <tr>
-                <td class="first-column">INDIANA •</td>
-                <td class="categories-border-right">09/27</td>
+         @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Wisconsin •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">PENN ST •</td>
-                <td class="categories-border-right">10/18</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">MINNESOTA •</td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;">6-1 L7</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">OREGON •</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 OU Game Ten</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Usc •</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">MICH STATE •</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Nebraska •</td>
-                <td class="categories-border-right">11/28</td>
-                <td colspan="2" style="color: black !important;">4-1 L5A</td>
-                <td colspan="3" style="color: black !important;">7-1 OU Game Twelve</td>
-            </tr>
+        @empty
+        
+        @endforelse
+        
         
 
         </tbody>

@@ -491,69 +491,21 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: black !important;"></td>
                 <td class="first-column" style="text-align: center !important;"></td>
             </tr>
-     <tr>
-                <td class="first-column">WISCONSIN •</td>
-                <td class="categories-border-right">10/04</td>
+        @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">@ Usc •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 OU Game Six</td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
-     <tr>
-                <td class="first-column">WASHINGTON •</td>
-                <td class="categories-border-right">10/18</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Seven</td>
-                <td class="first-column" style="text-align: center !important;">Y1</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Mich State •</td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N3</td>
-            </tr>
-     <tr>
-                <td class="first-column">PURDUE •</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N6</td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ N'Western •</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 ATS Game Ten</td>
-                <td class="first-column" style="text-align: center !important;">N8</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Maryland •</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;">6-2 L8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N8</td>
-            </tr>
-     <tr>
-                <td class="first-column">OHIO ST •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="2" style="color: black !important;">4-0 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N4</td>
-            </tr>
+        @empty
+        
+        @endforelse
+        
         
         </tbody>
     </table>

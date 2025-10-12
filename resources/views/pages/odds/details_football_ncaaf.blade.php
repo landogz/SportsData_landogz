@@ -169,7 +169,7 @@ $highestCount++;
                             <span class="desktop-text14">{{ $odd_team_data->rot }}</span>
                         </div>
                         <div class="desktop-container19">
-                            <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" style="@if($odd_team_data->team_abbreviation == 'MAR') transform: scale(1.8); @endif"/>
+                            <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" style="@if($odd_team_data->team_id == 38) transform: scale(1.8); @endif"/>
                             <span class="desktop-text15">
                                 <span>{{ $odd_team_data->team_name }}</span>
                                 @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))
@@ -416,10 +416,10 @@ $highestCount++;
                     @forelse ($odd as $odd_team_data)
                     <div class="desktop-container32">
                         <div class="desktop-container33">
-                            <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? '0' : $odd_team_data->open_game) }}</span>
-                            <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? '0' : $odd_team_data->last_hour_value }}</span>
-                            <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '0' : $odd_team_data->game) }}</span>
-                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? '0' : $odd_team_data->first_half_game) }}</span>
+                            <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
+                            <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
+                            <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
+                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
                             <span class="desktop-text35">
                                 @if((int)$odd_team_data->league_id == 9)
                                 @if($odd_team_data->money_line == '+0')
