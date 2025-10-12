@@ -380,66 +380,21 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
  
-     <tr>
-                <td class="first-column">UMASS</td>
-                <td class="categories-border-right">09/27</td>
+        @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">ALABAMA •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Auburn •</td>
-                <td class="categories-border-right">10/18</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Vanderbilt •</td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">TEXAS A&M •</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">MISS STATE •</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Oklahoma •</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Arkansas •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+        @empty
+        
+        @endforelse
+        
        
         </tbody>
     </table>

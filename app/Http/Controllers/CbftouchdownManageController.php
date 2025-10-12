@@ -87,6 +87,9 @@ $mainTeam = DB::table('teams')->where('team_id', $request->team_id)->first();
         'ARIZONA-STATE' => 99,
 
     ];
+
+
+
     return view('pages.add-manual-games', compact('teams', 'teamIds'));
 
 }
@@ -171,56 +174,120 @@ $mainTeam = DB::table('teams')->where('team_id', $request->team_id)->first();
 
     ];
 
-    $weatherData = [];
-    $games = []; 
-    foreach ($teamIds as $team => $id) {
-        // $response = Http::get("https://sportsdata.com/api/weather/0");
-         $response = Http::get("http://test.sportsdataodds.com/api/weather/{$id}");
-        $weatherData[$team] = $response->json();
-        //  $teamIdFromWeather = $weatherData[$team]['id'];
-$query1 = DB::table('odds as odds1')
-    ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
-    ->where('odds1.team_id', $id)
-    ->where('odds2.team_id', '!=', $id)
-    ->select([
-        'odds2.id',
-        'odds2.event_id',
-        'odds2.team_name',
-        'odds2.event_datetime_input'
-    ]);
+$weatherData = [];
+$games = []; 
+$teamStats = []; 
 
-// Second query (upcoming_events)
-$query2 = DB::table('upcoming_events as ue1')
-    ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
-    ->where('ue1.team_id', $id)
-    ->where('ue2.team_id', '!=', $id)
-    ->whereNotExists(function ($sub) {
-        $sub->select(DB::raw(1))
-            ->from('odds as o1')
-            ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
-            ->whereColumn('o2.id', 'ue2.id')              // same id
-            ->whereColumn('o2.event_datetime_input', 'ue2.game_date'); // same date
-    })
-    ->select([
-        'ue2.id',
-        'ue2.event_id',
-        'ue2.team_name',
-        'ue2.game_date'
-    ]);
+foreach ($teamIds as $teamName => $teamId) {
 
-// Union ALL both queries
-$games[$team] = DB::query()
-    ->fromSub(
-        $query1->unionAll($query2),
-        'combined'
-    )
-    ->orderBy('event_datetime_input', 'asc')
-    ->get();
- 
-    }
+    // ✅ Weather API
+    $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
+    $weatherData[$teamName] = $response->json();
 
-    // dd($games);
-    // Prepare data for the view
+    // ✅ First query (odds)
+    $query1 = DB::table('odds as odds1')
+        ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
+        ->where('odds1.team_id', $teamId)
+        ->where('odds2.team_id', '!=', $teamId)
+        ->where('odds2.event_datetime_input', '>=', Carbon::now())
+        ->select([
+            'odds2.id',
+            'odds2.event_id',
+            'odds2.team_name',
+            'odds2.event_datetime_input'
+        ]);
+
+    // ✅ Second query (upcoming_events)
+    $query2 = DB::table('upcoming_events as ue1')
+        ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+        ->where('ue1.team_id', $teamId)
+        ->where('ue2.team_id', '!=', $teamId)
+        ->where('ue2.game_date', '>=', Carbon::now())
+        ->whereNotExists(function ($sub) {
+            $sub->select(DB::raw(1))
+                ->from('odds as o1')
+                ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
+                ->whereColumn('o2.id', 'ue2.id')
+                ->whereColumn('o2.event_datetime_input', 'ue2.game_date');
+        })
+        ->select([
+            'ue2.id',
+            'ue2.event_id',
+            'ue2.team_name',
+            DB::raw('ue2.game_date as event_datetime_input')
+        ]);
+
+    // ✅ Combine both (upcoming games)
+    $games[$teamName] = DB::query()
+        ->fromSub($query1->unionAll($query2), 'combined')
+        ->orderBy('event_datetime_input', 'asc')
+        ->get();
+
+    // ✅ Now also fetch team score stats for same team
+    $subQuery = DB::table('odds as main_odds')
+        ->leftJoin('odds as related_odds', 'main_odds.event_id', '=', 'related_odds.event_id')
+        ->where('main_odds.team_id', $teamId)
+        ->select('related_odds.*');
+
+    $teamStats[$teamName] = DB::query()
+        ->fromSub($subQuery, 'odds_data')
+        ->join('scores as scores', 'odds_data.event_id', '=', 'scores.event_id')
+        ->leftJoin('teams as teams', 'odds_data.team_id', '=', 'teams.team_id')
+        ->select([
+            'teams.team_name',
+            DB::raw("
+                CASE 
+                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'W'
+                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'W'
+                    WHEN odds_data.team_id = {$teamId} AND (scores.home_score + scores.away_score) = 0 THEN ''
+                    ELSE 'L'
+                END AS straight_up_result
+            "),
+            DB::raw("
+                CASE 
+                    WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
+                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.home_score, ' - ', scores.away_score)
+                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.away_score, ' - ', scores.home_score)
+                    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.home_score, ' - ', scores.away_score)
+                    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.away_score, ' - ', scores.home_score)
+                    ELSE 'N/A'
+                END AS points_summary
+            "),
+            DB::raw("
+                ABS(
+                    CASE 
+                        WHEN (odds_data.game - FLOOR(odds_data.game)) > 0.5 THEN FLOOR(odds_data.game) + 1
+                        ELSE FLOOR(odds_data.game)
+                    END
+                ) AS game_line
+            "),
+            DB::raw("
+                CASE
+                    WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
+                    WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
+                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' ovr\")
+                    WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
+                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' und\")
+                    WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
+                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' tie\")
+                    ELSE ''
+                END AS over_under_result
+            "),
+            'odds_data.team_id',
+            'odds_data.created_at'
+        ])
+        ->get();
+}
+
+// ✅ Check results
+dd([
+    'weather' => $weatherData,
+    'games'   => $games,
+    'stats'   => $teamStats,
+]);
+
+
+//  dd($teamStats);
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column

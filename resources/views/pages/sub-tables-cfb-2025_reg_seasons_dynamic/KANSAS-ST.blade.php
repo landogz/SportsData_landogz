@@ -523,69 +523,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     <td class="first-column" style="text-align: center !important;"></td>
                 </tr>
       
-     <tr>
-                <td class="first-column">@ Baylor •</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">1-15 SU Game Six</td>
-                <td class="first-column" style="text-align: center !important;">N2</td>
-            </tr>
-     <tr>
-                <td class="first-column">TCU •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;">6-1 L7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N2</td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/18</td>
+       @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column">@ Kansas •</td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-0 OU Game Eight</td>
-                <td class="first-column" style="text-align: center !important;">N16</td>
-            </tr>
-     <tr>
-                <td class="first-column">TEXAS TECH •</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;">6-0-1 L7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N8</td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Oklahoma St •</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Utah •</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-1 ATS Game Eleven</td>
-                <td class="first-column" style="text-align: center !important;">Z</td>
-            </tr>
-     <tr>
-                <td class="first-column">COLORADO •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 OU Game Twelve</td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
+        @empty
+        
+        @endforelse
+        
         </tbody>
     </table>
 

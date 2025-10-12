@@ -261,84 +261,21 @@
        
 
             
+              @forelse($games as $game)
             <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
             </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+        @empty
+        
+        @endforelse
+        
         </tbody>
     </table>
 
