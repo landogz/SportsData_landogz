@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use App\Libraries\RequestResponse;
 use App\Models\Odds;
 use App\Models\OpenOdds;
 use App\Models\Scores;
@@ -13,62 +12,45 @@ use Carbon\Carbon;
 class ClearOldRecords extends Command
 {
     protected $signature = 'clear:old_records';
-
-    protected $description = 'Deletes records older than 3 days from three database tables';
-
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
-    // public function handle()
-    // {
-    //     $threeDaysAgo = Carbon::now()->subDays(7);
-
-    //     Odds::where('created_at', '<', $threeDaysAgo)->delete();
-    //     OpenOdds::where('created_at', '<', $threeDaysAgo)->delete();
-    //     Scores::where('created_at', '<', $threeDaysAgo)->delete();
-    //     LastHour::where('created_at', '<', $threeDaysAgo)->delete();
-
-    //     $this->info('Old records deleted from all three tables successfully.');
-    // }
+    protected $description = 'Deletes old records based on league type and age';
 
     public function handle()
-{
-    $threeDaysAgo = Carbon::now()->subDays(3);
-    $sevenDaysAgo = Carbon::now()->subDays(7);
+    {
+        // 🗓 Define date thresholds
+        $threeDaysAgo = Carbon::now()->subDays(3);
+        $oneYearAgo = Carbon::now()->subYear();
 
-$eventIdsToDelete = Odds::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
-        $query->where(function ($q) use ($sevenDaysAgo) {
-            $q->whereIn('league_id', [1, 2])
-              ->where('created_at', '<', $sevenDaysAgo);
-        })
-        ->orWhere(function ($q) use ($threeDaysAgo) {
-            $q->whereNotIn('league_id', [1, 2])
-              ->where('created_at', '<', $threeDaysAgo);
-        });
-    })
-    ->distinct()
-    ->pluck('event_id');
+        // 🏈 League IDs 1 & 2 will keep 1 year of data
+        $specialLeagues = [1, 2];
 
-    LastHour::whereIn('event_id', $eventIdsToDelete)->delete();
+        // 🔍 Common filter closure
+        $dateFilter = function ($query) use ($specialLeagues, $threeDaysAgo, $oneYearAgo) {
+            $query->where(function ($q) use ($specialLeagues, $oneYearAgo) {
+                $q->whereIn('league_id', $specialLeagues)
+                  ->where('created_at', '<', $oneYearAgo);
+            })
+            ->orWhere(function ($q) use ($specialLeagues, $threeDaysAgo) {
+                $q->whereNotIn('league_id', $specialLeagues)
+                  ->where('created_at', '<', $threeDaysAgo);
+            });
+        };
 
-$tables = [Odds::class, OpenOdds::class, Scores::class];
+        // 🧹 Step 1: Identify event IDs to delete from LastHour
+        $eventIdsToDelete = Odds::where($dateFilter)
+            ->distinct()
+            ->pluck('event_id');
 
-foreach ($tables as $table) {
-    $table::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
-        $query->where(function ($q) use ($sevenDaysAgo) {
-            $q->whereIn('league_id', [1,2])
-              ->where('created_at', '<', $sevenDaysAgo);
-        })
-        ->orWhere(function ($q) use ($threeDaysAgo) {
-            $q->whereNotIn('league_id', [1,2])
-              ->where('created_at', '<', $threeDaysAgo);
-        });
-    })->delete();
-}
+        // 🧹 Step 2: Delete from LastHour first
+        LastHour::whereIn('event_id', $eventIdsToDelete)->delete();
 
-    $this->info('Old records deleted from LastHour and other tables successfully.');
-}
+        // 🧹 Step 3: Delete from other tables
+        $tables = [Odds::class, OpenOdds::class, Scores::class];
 
+        foreach ($tables as $table) {
+            $deleted = $table::where($dateFilter)->delete();
+            $this->info($table . " — deleted {$deleted} records.");
+        }
+
+        $this->info('✅ Old records cleanup completed successfully.');
+    }
 }
