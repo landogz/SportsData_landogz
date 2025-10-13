@@ -251,7 +251,27 @@
         </thead>
 
         <tbody>
+            <!-- Dynamic Scores and Stats -->
+@foreach ($teamStats as $stat)
+
+        <tr>
+            <td class="first-column">{{  $stat->team_name }}</td>
+                <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
+        @auth
+            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+            @endauth
+            <td>{{ $stat->points_summary }}</td>
+            <td  style="text-align: center;">&nbsp;&nbsp;-{{ $stat->game_line }}'</td>
+             <td class="categories-border-right">HFW</td>
             
+            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
+                    <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+        
+        </tr>
+
+@endforeach
+
+<!-- END -->
         <tr style="background-color: #003876;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

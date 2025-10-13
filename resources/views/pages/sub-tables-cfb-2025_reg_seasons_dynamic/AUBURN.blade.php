@@ -260,129 +260,38 @@
 
         <tbody>
             
-            <tr>
-                <td class="first-column">@ Baylor</td>
-                <td class="categories-border-right">08/29</td>
-                @auth
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>38-24</td>
-                <td style="text-align: center;">-1</td>
-                <td class="categories-border-right">RFW</td>
-                @else
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td style="text-align: center;">-1</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-                @auth
-                <td>56' OVR</td>
-                @else
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-            </tr>
-           
+                    <!-- Dynamic Scores and Stats -->
+@foreach ($teamStats as $stat)
 
-     <tr>
-                <td class="first-column">BALL ST</td>
-                <td class="categories-border-right">09/06</td>
-                @auth
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>42-3</td>
-                <td style="text-align: center;">-43'</td>
-                <td class="categories-border-right">HFL</td>
-                @else
+        <tr>
+            <td class="first-column">{{  $stat->team_name }}</td>
+                <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
+        @auth
+            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+           
+            <td>{{ $stat->points_summary }}</td>
+            <td  style="text-align: center;">&nbsp;&nbsp;-{{ $stat->game_line }}'</td>
+             <td class="categories-border-right">HFW</td>
+               @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">-43'</td>
+                <td style="text-align: center;">&nbsp;&nbsp;-3'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                @endauth
-                @auth
-                <td>52 Und</td>
-                @else
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-            </tr>
-            
-     <tr>
-                <td class="first-column">S ALABAMA</td>
-                <td class="categories-border-right">09/13</td>
-                @auth
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>31-15</td>
-                <td style="text-align: center;">-26'</td>
-                <td class="categories-border-right">HFL</td>
-                @else
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td style="text-align: center;">-26'</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-                @auth
-                <td>56' Und</td>
-                @else
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-            </tr>
-              
-     <tr>
-                <td class="first-column">@ Oklahoma •</td>
-                <td class="categories-border-right">09/20</td>
-                @auth
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>17-24</td>
-                <td style="text-align: center;">7</td>
-                <td class="categories-border-right">RDT</td>
-                @else
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td style="text-align: center;">7</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-                @auth
-                <td>47' Und</td>
-                @else
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-            </tr>
-            
-     <tr>
-                <td class="first-column">@ Texas A&M •</td>
-                <td class="categories-border-right">09/27</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+                 @endauth
+            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
+                    <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+        
+        </tr>
+
+@endforeach
+
+<!-- END -->
         <tr style="background-color: #002B5C;color: white;">
             <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

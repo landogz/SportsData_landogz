@@ -233,6 +233,7 @@ foreach ($teamIds as $teamName => $teamId) {
         ->fromSub($subQuery, 'odds_data')
         ->join('scores as scores', 'odds_data.event_id', '=', 'scores.event_id')
         ->leftJoin('teams as teams', 'odds_data.team_id', '=', 'teams.team_id')
+        ->where('odds_data.team_id', '!=', $teamId)
         ->select([
             'teams.team_name',
             DB::raw("
@@ -246,10 +247,10 @@ foreach ($teamIds as $teamName => $teamId) {
             DB::raw("
                 CASE 
                     WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
-                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.home_score, ' - ', scores.away_score)
-                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.away_score, ' - ', scores.home_score)
-                    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.home_score, ' - ', scores.away_score)
-                    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.away_score, ' - ', scores.home_score)
+                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.home_score, '-', scores.away_score)
+                    WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.home_score, '-', scores.away_score)
+                    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.away_score, '-', scores.home_score)
                     ELSE 'N/A'
                 END AS points_summary
             "),
@@ -265,11 +266,11 @@ foreach ($teamIds as $teamName => $teamId) {
                 CASE
                     WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
                     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
-                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' ovr\")
+                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' OVR\")
                     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
-                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' und\")
+                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Und\")
                     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
-                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' tie\")
+                        THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Tie\")
                     ELSE ''
                 END AS over_under_result
             "),
@@ -278,13 +279,6 @@ foreach ($teamIds as $teamName => $teamId) {
         ])
         ->get();
 }
-
-// ✅ Check results
-dd([
-    'weather' => $weatherData,
-    'games'   => $games,
-    'stats'   => $teamStats,
-]);
 
 
 //  dd($teamStats);
@@ -297,7 +291,7 @@ dd([
 
 
 
-    return view('pages.cfb-dynamic-playoff', compact('fourcorewinCount','games','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+    return view('pages.cfb-dynamic-playoff', compact('fourcorewinCount','games','teamStats','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
         // return view('pages.cfbplayoffs');
         // return view('pages.cfb-dynamic-playoff');
