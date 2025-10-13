@@ -1,4 +1,33 @@
 <style>
+    /* RVNG Overlay Styles */
+    .light-red-light-blue-table-indiana {
+        position: relative;
+    }
+
+    .rvng-overlay {
+        position: absolute;
+        background-color: rgb(248, 249, 250);
+        z-index: 1000;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #6c757d;
+        border: 2px dashed #6c757d;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .rvng-overlay::before {
+        content: "🔒";
+        font-size: 25px;
+    }
+
+    .light-red-light-blue-table-indiana.loaded .rvng-overlay {
+        opacity: 1;
+    }
+
     /* Weather Card Styles */
 .weather-card {
     background: #ffffff; /* white background */
@@ -70,13 +99,13 @@
 
     .border-light-red-light-blue-outline-header-indiana h6 { 
         font-size: 10px;
-        color: #A71C20;
+        color: #990000;
         font-weight: 800;
     }
 
     .border-light-red-light-blue-outline-header-indiana small { 
         /* font-size: 80% !important; */
-        color: #A71C20;
+        color: #990000;
     }
 
     .light-red-light-blue-table-indiana th{ 
@@ -90,14 +119,14 @@
     }
 
     .light-red-light-blue-table-indiana thead tr { 
-        background-color: #EEEDEB;;
+        background-color: #EEEDEB;
         border-bottom: 1px solid #083050;
         color: black;
     }
     .light-red-light-blue-table-indiana table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #A71C20;
+        background-color: #990000;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -115,7 +144,7 @@
     }
 
     .border-light-red-light-blue-solid-header-indiana { 
-        background-color: #A71C20;
+        background-color: #990000;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -145,7 +174,7 @@
     .tendencies-light-red-light-blue-wrapper-indiana .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #A71C20;
+        color: #990000;
         font-weight: 800;
     }
 
@@ -219,24 +248,24 @@
 <div class="light-red-light-blue-table-indiana">
     <div class="border-light-red-light-blue-outline-header-indiana">
         <div>
-            <h6>RUSH: 160</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 255</h6>
+            <h6>RUSH: 230</h6>
+            <h6>OYPR: 5.2</h6>
+            <h6>PASS: 238</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">INDIANA HOOSIERS</h6>
-            <small class="team_rank">2025 Wins 5.5  •  BIG 10  •  Rank </small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG 10  •  Rank #26</small>
         </div>
 
         <div>
-            <h6>RUSH: 76</h6>
-            <h6>DYPR: 2.6</h6>
-            <h6>PASS: 180</h6>
+            <h6>RUSH: 96</h6>
+            <h6>DYPR: 3.5</h6>
+            <h6>PASS: 163</h6>
         </div>
     </div>
 
-    <table class="table_ou">
+    <table class="table_ou" id="indianatable">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -245,68 +274,89 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th colspan="2">OU RESULTS</th>
+                <th style="text-align: center !important;">OU</th>
+                <th class="first-column" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
 
             </tr>
         </thead>
 
         <tbody>
-            
-  
-                                                <tr style="background-color: #A71C20;color: white;">
-                                                    <td class="first-column"></td> 
-                                                    <td style="color: white !important;">DATE</td>
-                                                    
-                                                    <td colspan="2" style="color: white !important;">ATS SERIES</td>                
-                                                    <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-                                                </tr>
-                                             
-                                          
-                  
-
-            
-            <tr>
-                <td class="first-column">OLD DOMINI</td>
+        <tr>
+                <td class="first-column">OLD DOMINION</td>
                 <td class="categories-border-right">08/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">KENNESAW S</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">INDIANA ST</td>
-                <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">ILLINOIS •</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Iowa •</td>
-                <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Oregon •</td>
-                <td class="categories-border-right">10/11</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-14</td>
+                <td style="text-align: center;">&nbsp;&nbsp;-23'</td>
+                <td class="categories-border-right">HFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-23'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">53'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">Z</td>
+                                                </tr>
+   
+   <tr>
+              <td class="first-column">KENNESAW ST</td>
+                <td class="categories-border-right">09/06</td>
+              @auth
+              <td class="categories-border-right" style="text-align: center !important;">W</td>
+              <td>56-9</td>
+              <td style="text-align: center;">&nbsp;&nbsp;-35'</td>
+              <td class="categories-border-right">HFL</td>
+              @else
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td style="text-align: center;">&nbsp;&nbsp;-35'</td>
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">51</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">Z</td>
+            </tr>
+   
+   <tr>
+              <td class="first-column">ZINDIANA ST</td>
+              <td class="categories-border-right">09/12</td>
+                @auth
+              <td class="categories-border-right" style="text-align: center !important;">W</td>
+              <td>73-0</td>
                 <td style="text-align: center;">&nbsp;&nbsp;</td>
                 <td class="categories-border-right"></td>
                 @else
@@ -333,48 +383,185 @@
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
+                <td class="first-column" style="text-align: center !important;">N4</td>
+          </tr>
+   
+   <tr>
+              <td class="first-column">ILLINOIS •</td>
+              <td class="categories-border-right">09/20</td>
+              @auth
+              <td class="categories-border-right" style="text-align: center !important;">W</td>
+              <td>63-10</td>
+              <td style="text-align: center;">&nbsp;&nbsp;-7</td>
+              <td class="categories-border-right">HFW</td>
+              @else
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td style="text-align: center;">&nbsp;&nbsp;-7</td>
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">51'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">Y1</td>
+          </tr>
+   
+   <tr>
+              <td class="first-column">@ Iowa •</td>
+              <td class="categories-border-right">09/27</td>
+              @auth
+              <td class="categories-border-right" style="text-align: center !important;">W</td>
+              <td>20-15</td>
+              <td style="text-align: center;">&nbsp;&nbsp;-8'</td>
+              <td class="categories-border-right">RFL</td>
+              @else
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td style="text-align: center;">&nbsp;&nbsp;-8'</td>
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">47'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">Z</td>
+          </tr>
+   
+   <tr>
+              <td class="first-column">IDLE</td>
+              <td class="categories-border-right">10/04</td>
+              <td colspan="2" style="color: black !important;"></td>
+              <td colspan="3" style="color: black !important;"></td>
+              <td class="first-column" style="text-align: center !important;"></td>
+          </tr>
+   
+   <tr>
+              <td class="first-column">@ Oregon •</td>
+              <td class="categories-border-right">10/11</td>
+              @auth
+              <td class="categories-border-right" style="text-align: center !important;">W</td>
+              <td>30-20</td>
+              <td style="text-align: center;">&nbsp;&nbsp;&nbsp;8</td>
+              <td class="categories-border-right">ADW</td>
+              @else
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              <td style="text-align: center;">&nbsp;&nbsp;&nbsp;8</td>
+              <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                  <span style="font-size: 14px;">🔒</span>
+              </td>
+              @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">51</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
+   
      <tr>
-                <td class="first-column">MICHIGAN ST</td>
+                <td class="first-column">MICHIGAN ST •</td>
                 <td class="categories-border-right">10/18</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
+            </tr>
+        <tr style="background-color: #990000;color:white;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td class="first-column" style="text-align: center !important;"></td>
+            </tr>
+     
+     <tr>
+                <td class="first-column">MICHIGAN ST •</td>
+                <td class="categories-border-right">10/18</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 Ou Game 7</td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">UCLA •</td>
                 <td class="categories-border-right">10/25</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Maryland •</td>
                 <td class="categories-border-right">11/01</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
      <tr>
                 <td class="first-column">@ Penn St •</td>
                 <td class="categories-border-right">11/08</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y3</td>
             </tr>
      <tr>
                 <td class="first-column">WISCONSIN •</td>
                 <td class="categories-border-right">11/15</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N2</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">11/22</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Purdue •</td>
-                <td class="categories-border-right">11/29</td>
+                <td class="categories-border-right">11/28</td>
+                <td colspan="2" style="color: black !important;">7-0L7 Ou at Purdue</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
 
         </tbody>
@@ -389,57 +576,57 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>0-0</h6>
+                <h6>14-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>0-0</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
-                <h6>0-0</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6>0-0</h6> 
+                <h6>0-2</h6> 
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>0-0</h6>
+                <h6>8-8</h6>
             </div>    
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6>0-0</h6>
+                <h6>3-1</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6>0-0</h6>
+                <h6>5-7</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
-                <h6>0-0</h6>
+                <h6>4-6</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>0-0</h6>
+                <h6>13-7</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>0-0</h6>
+                <h6>7-8</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>0-0</h6>
+                <h6>11-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>0-0</h6>
+                <h6>10-6</h6>
             </div> 
         </div> 
    </div>
@@ -449,58 +636,140 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
-        <h6 class="fourteen-px">HOOSIERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOOSIERS Q3 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-1 • FAVS: 3-0 • DOGS: 3-3</h6>
     </div>
 
-    <div class="tendencies-light-red-light-blue-wrapper-indiana">
+    <div class="tendencies-light-red-light-blue-wrapper-indiana"style="    padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/indiana.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
-                    <h6>HOOSIERS Q4 TENDENCIES</h6>
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 5px;">
+                    <h6>HOOSIERS Q3 TENDENCIES</h6>
+                </div>
+
+                <!-- G1 Tendencies Data -->
+                <div id="indianatendencies-g1-data">
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 vs Foes off Home</h6>
+                            <h6 style="height:21px;"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 Home Games ( 0-0 L6 )</h6>
+                            <h6 style="height:21px;"></h6>
+                        </div>
+                </div>
+
+                <!-- G2 Tendencies Data -->
+                <div id="indianatendencies-g2-data" style="display: none;">
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:21px;"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                       <h6>0-0 Ou vs Foes off $ATS W</h6>
+                            <h6 style="height:21px;"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 Ou A vs Foe off Away</h6>
+                            <h6 style="height:21px;"></h6>
                 </div>
             </div>
             
+            </div>
+            
+            @auth
             <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="indiana-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex indiana-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsindiana('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                        <div id="indiana-g1-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="indiana-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="indiana-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="indiana-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex indiana-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsindiana('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="indiana-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="indiana-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="indiana-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+            </div>
+            @else
+            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div style="flex: 1;">
+                        
+                        <!-- Data Rows for G1 -->
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                </div>
+
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
                 </div>
             </div>
+                </div>
+            </div>
+            @endauth
         </div>
     </div>
 
@@ -514,57 +783,57 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>0-0</h6>
+                <h6>10-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>0-0</h6>
+                <h6>6-2</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>0-0</h6>
+                <h6>4-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>0-0</h6>
+                <h6>0-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>0-0</h6>
+                <h6>8-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>0-0</h6>
+                <h6>3-1</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>0-0</h6>
+                <h6>5-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>0-0</h6>
+                <h6>4-5</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>0-0</h6>
+                <h6>7-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>0-0</h6>
+                <h6>7-2</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>0-0</h6>
+                <h6>6-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>0-0</h6>
+                <h6>2-2</h6>
             </div>
         </div>
     </div>
@@ -576,15 +845,15 @@
             <div class="border-light-red-light-blue-solid-header-indiana-between-white">
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Home</h6>
-                    <h6>0-0</h6>
+                    <h6>5-3</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>0-0</h6>
+                    <h6>1-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>0-0</h6>
+                    <h6>4-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>H vRvg</h6>
@@ -596,7 +865,7 @@
             <div class="border-light-red-light-blue-solid-header-indiana-between-white">
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Away</h6>
-                    <h6>0-0</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>A&nbsp;Fav</h6>
@@ -604,30 +873,30 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>0-0</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>1-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
             <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>0-0</h6>
+                    <h6>4-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>0-0</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>0-0</h6>
+                    <h6>7-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>0-0</h6>
+                    <h6>0-1</h6>
                 </div>
             </div>
         </div>
@@ -635,3 +904,99 @@
         
     </div>
 </div>
+
+<script>
+function toggleColumnsindiana(selectedColumn) {
+    const g1Data = document.getElementById('indiana-g1-data');
+    const g1Data2 = document.getElementById('indiana-g1-data-2');
+    const g1Data3 = document.getElementById('indiana-g1-data-3');
+    const g2Data = document.getElementById('indiana-g2-data');
+    const g2Data2 = document.getElementById('indiana-g2-data-2');
+    const g2Data3 = document.getElementById('indiana-g2-data-3');
+    
+
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('indianatendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('indianatendencies-g2-data');
+    
+    if (selectedColumn === 'g1') {
+        // Show G1 data, hide G2 data
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        // Show G2 data, hide G1 data
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
+    }
+}
+
+// Initialize with G2 active by default
+document.addEventListener('DOMContentLoaded', function() {
+    toggleColumnsindiana('g2');
+});
+
+// RVNG Overlay functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for page to fully load
+    window.addEventListener('load', function() {
+        // Get the table with id indianatable
+        const table = document.querySelector('#indianatable');
+        if (table) {
+            // Find first and last RVNG cells
+            const firstRvngCell = table.querySelector('tbody tr:first-child td:last-child');
+            const lastRvngCell = table.querySelector('tbody tr:last-child td:last-child');
+            
+            if (firstRvngCell && lastRvngCell) {
+                // Create overlay element
+                const overlay = document.createElement('div');
+                overlay.className = 'rvng-overlay';
+                overlay.onclick = function() {
+                    window.location.href = "{{ route('login') }}?redirect={{ urlencode(request()->url()) }}";
+                };
+                
+                // Get positions
+                const firstRect = firstRvngCell.getBoundingClientRect();
+                const lastRect = lastRvngCell.getBoundingClientRect();
+                const containerRect = document.querySelector('.light-red-light-blue-table-indiana').getBoundingClientRect();
+                
+                // Calculate position and size
+                const top = firstRect.top - containerRect.top;
+                const left = firstRect.left - containerRect.left;
+                const width = firstRect.width;
+                const height = lastRect.bottom - firstRect.top;
+                
+                // Set overlay position and size
+                overlay.style.position = 'absolute';
+                overlay.style.top = top + 'px';
+                overlay.style.left = left + 'px';
+                overlay.style.width = width + 'px';
+                overlay.style.height = height + 'px';
+                
+                // Add overlay to container
+                document.querySelector('.light-red-light-blue-table-indiana').appendChild(overlay);
+                
+                // Show overlay after a short delay
+                setTimeout(() => {
+                    document.querySelector('.light-red-light-blue-table-indiana').classList.add('loaded');
+                }, 100);
+            }
+        }
+    });
+});
+</script>

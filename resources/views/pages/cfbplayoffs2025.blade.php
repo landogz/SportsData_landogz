@@ -104,8 +104,8 @@
 
     
 
-    .border-blue-solid-header .fourteen-px, .border-red-solid-header .fourteen-px, .border-dark-light-green-solid-header .fourteen-px, .border-red-yellow-solid-header .fourteen-px, .border-orange-violet-solid-header .fourteen-px, .border-sky-blue-solid-header .fourteen-px, .border-green-yellow-solid-header .fourteen-px, .border-purple-yellow-solid-header .fourteen-px, .border-red-black-solid-header .fourteen-px, .border-sky-blue-black-solid-header .fourteen-px, .border-gold-black-solid-header .fourteen-px, .border-red-brown-solid-header .fourteen-px, .border-light-gold-red-solid-header .fourteen-px, .border-light-blue-yellow-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header .fourteen-px, .border-light-green-dark-blue-solid-header .fourteen-px, .border-light-red-light-blue-solid-header .fourteen-px, .border-light-blue-orange-blue-green-solid-header .fourteen-px, .border-dark-blue-light-red-solid-header .fourteen-px, .border-medium-green-solid-header .fourteen-px, 
-    .border-medium-green-solid-header .fourteen-px,
+    .border-dark-red-light-brown-solid-header-memphis .fourteen-px,.border-dark-red-light-brown-solid-header-texastech .fourteen-px,.border-dark-red-light-brown-solid-header-unlv .fourteen-px,.border-blue-solid-header .fourteen-px, .border-red-solid-header .fourteen-px, .border-dark-light-green-solid-header .fourteen-px, .border-red-yellow-solid-header .fourteen-px, .border-orange-violet-solid-header .fourteen-px, .border-sky-blue-solid-header .fourteen-px, .border-green-yellow-solid-header .fourteen-px, .border-purple-yellow-solid-header .fourteen-px, .border-red-black-solid-header .fourteen-px, .border-sky-blue-black-solid-header .fourteen-px, .border-gold-black-solid-header .fourteen-px, .border-red-brown-solid-header .fourteen-px, .border-light-gold-red-solid-header .fourteen-px, .border-light-blue-yellow-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header .fourteen-px, .border-light-green-dark-blue-solid-header .fourteen-px, .border-light-red-light-blue-solid-header .fourteen-px, .border-light-blue-orange-blue-green-solid-header .fourteen-px, .border-dark-blue-light-red-solid-header .fourteen-px, .border-medium-green-solid-header .fourteen-px, 
+    .border-medium-green-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header-georgiatech 
     .border-purple-yellow-auburn-solid-header .fourteen-px,
     .border-purple-yellow-floridagators-solid-header .fourteen-px,
     .border-purple-yellow-scarolina-solid-header .fourteen-px,
@@ -127,7 +127,7 @@
     ,.border-dark-red-light-brown-solid-header-usc-t .fourteen-px ,.border-dark-red-light-brown-solid-header-kansas-j .fourteen-px
     ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px,.border-light-red-light-blue-solid-header-boise .fourteen-px,.border-light-red-light-blue-solid-header-byu .fourteen-px
     ,.border-light-red-light-blue-solid-header-ill .fourteen-px,.border-light-red-light-blue-solid-header-indiana .fourteen-px,.border-light-red-light-blue-solid-header-iowa-st .fourteen-px,.border-light-red-light-blue-solid-header-pitt .fourteen-px
-    ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px{
+    ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px,.border-dark-red-light-brown-solid-header-georgiatech .fourteen-px{
         font-size: 13px !important;
     }
 
@@ -314,6 +314,29 @@
         }
         .dark-red-light-brown-table-arizona-st {
             grid-area: 53;
+        }
+
+
+        
+        /* Dirty Dozen - Second Six - INDIANA, MEMPHIS, OLE-MISS, TEXAS-TECH, UNLV, GEORGIA-TECH */
+        .light-red-light-blue-table-indiana {
+            grid-area: 56;
+        }
+        .dark-red-light-brown-table-memphis {
+            grid-area: 58;
+        }
+        .sky-blue-table {
+            grid-area: 60;
+        }
+        .dark-red-light-brown-table-texastech{
+            grid-area: 62;
+        }
+        
+        .dark-red-light-brown-table-unlv {
+            grid-area: 64;
+        }
+        .dark-red-light-brown-table-georgiatech {
+            grid-area: 66;
         }
 
         .first-col{
@@ -574,14 +597,14 @@
     <!--TABLE OF CONTENTS-->
     @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents_cfb')
 
-    <!--VARIOUS COLOR TABLES-->
-    <div class="bulk-various-color-table-wrapper">
+<!--VARIOUS COLOR TABLES-->
+<div class="bulk-various-color-table-wrapper">
 
-        <!--#####################################################################-->
-        <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division.one-every-division')
-        </div> -->
-        <div class="column-span-every-division">
+    <!--#####################################################################-->
+    <!-- <div class="column-span-every-division">
+        @include('pages.sub-title-division.one-every-division')
+    </div> -->
+    <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.one-every-division-cfb')
         </div>
         @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS',['data' => $weatherData['TEXAS']])
@@ -640,12 +663,19 @@
         @include('pages.sub-tables-cfb-2025_reg_seasons.USC',['data' => $weatherData['USC']])
         @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE',['data' => $weatherData['ARIZONA-STATE']])
 
-        <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
-        </div> -->
-
-
+    
+    <div class="column-span-every-division">
+        @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
     </div>
+    @include('pages.sub-tables-cfb-2025_reg_seasons.UNLV')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-TECH')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.OLE-MISS')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.MEMPHIS')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.INDIANA')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA-TECH')
+    
+</div>
+
 </div>
 
 @endsection
