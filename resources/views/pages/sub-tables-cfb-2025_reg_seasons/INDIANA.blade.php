@@ -953,6 +953,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // RVNG Overlay functionality
 document.addEventListener('DOMContentLoaded', function() {
+    // Only show overlay if user is not authenticated
+    @if(!auth()->check())
     // Wait for page to fully load
     window.addEventListener('load', function() {
         // Get the table with id indianatable
@@ -998,5 +1000,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+    @endif
 });
 </script>
