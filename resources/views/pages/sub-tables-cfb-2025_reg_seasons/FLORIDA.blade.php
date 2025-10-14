@@ -296,9 +296,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="red-table">
     <div class="border-red-outline-header">
         <div>
-            <h6>RUSH: 142</h6>
-            <h6>OYPR: 4.4</h6>
-            <h6>PASS: 250</h6>
+            <h6>RUSH: 105</h6>
+            <h6>OYPR: 3.5</h6>
+            <h6>PASS: 223</h6>
         </div>
 
         <div class="title_align">
@@ -307,9 +307,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6>RUSH: 152</h6>
-            <h6>DYPR: 4.2</h6>
-            <h6>PASS: 187</h6>
+            <h6>RUSH: 130</h6>
+            <h6>DYPR: 3.9</h6>
+            <h6>PASS: 233</h6>
         </div>
     </div>
 

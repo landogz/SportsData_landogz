@@ -666,15 +666,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="height:21px;">24-44 vs Foe off Home Game</h6>
                         </div> -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">Allow 23+ 13-25 | 20-4 if 22-
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">1-8 Ø Fav & scor'd 35 > pts
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">14-4 Ø Avenge vs 500+ Ø Win
+                            </h6>
                         </div>
                 </div>
 
@@ -969,7 +972,7 @@ function toggleColumnsgeorgiatech(selectedColumn) {
 
 // Initialize with G2 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsgeorgiatech('g2');
+    toggleColumnsgeorgiatech('g1');
 });
 </script>
 

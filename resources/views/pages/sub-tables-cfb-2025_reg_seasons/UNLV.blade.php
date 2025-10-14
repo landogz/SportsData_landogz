@@ -636,7 +636,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 5px;">
-                    <h6>REBELS Q2 TENDENCIES</h6>
+                    <h6>REBELS Q3 TENDENCIES</h6>
                 </div>
 
                 <!-- G1 Tendencies Data -->
@@ -656,15 +656,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="height:21px;">24-44 vs Foe off Home Game</h6>
                         </div> -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">14-5 RD's vs 500+ ( 6-0 500+ )
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">10-1 Dogs allwd 30+ Foe Ø $W
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">9-2 Dogs Ø $ATS L vs $ATS W
+                            </h6>
                         </div>
                 </div>
 
@@ -959,7 +962,7 @@ function toggleColumnsunlv(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsunlv('g2');
+    toggleColumnsunlv('g1');
 });
 </script>
 

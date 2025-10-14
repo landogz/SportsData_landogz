@@ -659,15 +659,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="height:21px;">24-44 vs Foe off Home Game</h6>
                         </div> -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">9-25 w Revenge
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">29 pts: Allow 10-33 | 19-5 Less 
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">5-20 Favs or Dogs 8- off Su$ W 
+                            </h6>
                         </div>
                 </div>
 
@@ -962,7 +965,7 @@ function toggleColumnstexastech(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnstexastech('g2');
+    toggleColumnstexastech('g1');
 });
 </script>
 

@@ -656,15 +656,18 @@
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">6-1 Ou vs Foe Ø Hm Fav $Loss
+                            </h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">7-1 500+ W/loss
+                            </h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">6-1 off Su Win
+                            </h6>
                         </div>
                 </div>
 
@@ -948,7 +951,7 @@ function toggleColumnsindiana(selectedColumn) {
 
 // Initialize with G2 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsindiana('g2');
+    toggleColumnsindiana('g1');
 });
 
 // RVNG Overlay functionality

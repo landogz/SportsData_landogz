@@ -301,15 +301,18 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
+    .purple-yellow-auburn-solid-table-auburn .fourteen-px{
+        font-size: 13px !important;
+    }
 </style>
 
 <!--purple-yellow-auburn TABLE OUTLINE COLOR-->
 <div class="purple-yellow-auburn-table-auburn">
     <div class="border-purple-yellow-auburn-outline-header">
         <div>
-            <h6>RUSH: 243</h6>
-            <h6>OYPR: 5.9</h6>
-            <h6>PASS: 174</h6>
+            <h6>RUSH: 164</h6>
+            <h6>OYPR: 4.5</h6>
+            <h6>PASS: 161</h6>
         </div>
 
         <div class="title_align">
@@ -318,9 +321,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6>RUSH: 67</h6>
-            <h6>DYPR: 2.0</h6>
-            <h6>PASS: 220</h6>
+            <h6>RUSH: 87</h6>
+            <h6>DYPR: 2.6</h6>
+            <h6>PASS: 226</h6>
         </div>
     </div>
 
@@ -531,10 +534,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column">GEORGIA •</td>
                 <td class="categories-border-right">10/11</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-20</td>
                 <td style="text-align: center;">&nbsp;&nbsp;3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -551,7 +554,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td>
                     <div style="display: flex; align-items: baseline;">
                         <span style="width: 15px;text-align: left;flex-shrink: 0;">46</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
                     </div>
                 </td>
                 @else
@@ -560,6 +563,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @endauth
                 <td class="first-column" style="text-align: center !important;">Y8</td>
+            </tr>
+            
+     <tr>
+                <td class="first-column">MISSOURI •</td>
+                <td class="categories-border-right">10/18</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Y1</td>
             </tr>
         <tr style="background-color: #002B5C;color: white;">
             <td class="first-column"></td>
@@ -571,13 +582,6 @@ document.addEventListener('DOMContentLoaded', function() {
             
             </tr>
       
-     <tr>
-                <td class="first-column">GEORGIA •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;">2-6 L8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;">Y8</td>
-            </tr>
      <tr>
                 <td class="first-column">MISSOURI •</td>
                 <td class="categories-border-right">10/18</td>
@@ -698,8 +702,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### purple-yellow-auburn TABLE SOLID COLOR-->
 <div class="purple-yellow-auburn-solid-table-auburn">
     <div class="border-purple-yellow-auburn-solid-header">
-        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 2-3 • FAVS: 0-3 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">TIGERS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 4-0 • FAVS: 2-1 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-purple-yellow-auburn-wrapper" style="padding: 10px 0px !important;">
@@ -709,7 +713,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>TIGERS Q2 TENDENCIES</h6>
+                    <h6>TIGERS Q3 TENDENCIES</h6>
                 </div>
 
                 <!-- G1 Tendencies Data -->
@@ -718,15 +722,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">11-2 off Aw vs Foes off Su$ Win</h6>
+                            <h6 style="height:21px;">14-4 vs Foes Ø Loss ( 6-1 Dogs )
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">1-7 Away aft score 20 < pts</h6>
+                            <h6 style="height:21px;">7-1 both 500+ vs Foe off Loss
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">4-2 Ou Away vs Rested Foes</h6>
+                            <h6 style="height:21px;">8-1 500+ vs F off 1-Score Loss
+                            </h6>
                         </div>
                 </div>
 
@@ -736,15 +743,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">5-0 Hm vs SEC Foe off Over</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">3-15 oU vs Foe off Su$ Win</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">2-12 oU Foe off HF -7 > pts</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                 </div>
 
@@ -767,15 +774,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <div id="auburn-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="auburn-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="auburn-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -842,7 +849,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-purple-yellow-auburn-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-7</h6>
+                <h6>5-8</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -850,7 +857,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-2</h6>
+                <h6>3-3</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
@@ -880,7 +887,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="">
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>3-4</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>2nd BB H</h6>
@@ -905,7 +912,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="border-purple-yellow-auburn-solid-header-between-white">
                 <div class="border-purple-yellow-auburn-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>4-2</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-purple-yellow-auburn-solid-header-between-white-inside">
                     <h6>H Fav</h6>
@@ -913,7 +920,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="border-purple-yellow-auburn-solid-header-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>4-2</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-purple-yellow-auburn-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
@@ -948,11 +955,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="border-purple-yellow-auburn-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>2-2</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-purple-yellow-auburn-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>4-6</h6>
+                    <h6>4-7</h6>
                 </div>
                 <div class="border-purple-yellow-auburn-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
@@ -1000,5 +1007,5 @@ function toggleColumnsAuburn(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
         }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g2'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g1'); });
 </script>

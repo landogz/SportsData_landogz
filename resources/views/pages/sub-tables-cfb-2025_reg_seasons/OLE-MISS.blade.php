@@ -653,15 +653,18 @@
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                     </div>
                     <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">1-7 vs Foe off Win w Revenge
+                            </h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">1-7vs Foe off Su Win & Under
+                            </h6>
                     </div>
 
                     <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">1-7 Aw vs Foe off Avenge Gm
+                            </h6>
                     </div>
                 </div>
 
@@ -669,18 +672,18 @@
                 <div id="ole-miss-tendencies-g2-data" style="display: none;">
                 <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    </div>
+
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:21px;"></h6>
-                        </div>
+                    </div>
                 </div>
             </div>
             
@@ -730,7 +733,7 @@
 
                         <div id="olemiss-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
                         <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
+                </div>
                     </div>
                 </div>
 
@@ -910,7 +913,7 @@ function toggleColumnsolemiss(selectedColumn) {
 
 // Initialize with G2 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsolemiss('g2');
+    toggleColumnsolemiss('g1');
 });
 
 // RVNG Overlay functionality

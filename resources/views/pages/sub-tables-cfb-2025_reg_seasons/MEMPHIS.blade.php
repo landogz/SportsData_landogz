@@ -105,9 +105,9 @@ document.addEventListener('DOMContentLoaded', function() {
         border: 2px solid #003087;
     }
     .dark-red-light-brown-table-memphis thead tr { 
-        background-color: #000000;
+        background-color: #CAC8C9;
         border-bottom: 1px solid #000;
-        color: white;
+        color: #003087;
     }
 
     .dark-red-light-brown-table-memphis table tbody tr .first-column {
@@ -659,15 +659,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="height:21px;">24-44 vs Foe off Home Game</h6>
                         </div> -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">2-15 Favs -2- off AAC Win
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">1-8 vs Foes w Revenge
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:21px;">3-15 off AAC & BB Wins
+                            </h6>
                         </div>
                 </div>
 
@@ -962,7 +965,7 @@ function toggleColumnsmemphis(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsmemphis('g2');
+    toggleColumnsmemphis('g1');
 });
 </script>
 
