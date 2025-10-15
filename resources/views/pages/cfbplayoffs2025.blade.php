@@ -328,14 +328,14 @@
         .dark-red-light-brown-table-texastech {
             grid-area: 60;
         }
-        .dark-red-light-brown-table-memphis{
+        .dark-red-light-brown-table-unlv{
             grid-area: 62;
         }
         
-        .dark-red-light-brown-table-georgiatech {
+        .dark-red-light-brown-table-memphis {
             grid-area: 64;
         }
-        .dark-red-light-brown-table-unlv {
+        .dark-red-light-brown-table-georgiatech {
             grid-area: 66;
         }
 
@@ -670,9 +670,9 @@
     @include('pages.sub-tables-cfb-2025_reg_seasons.OLE-MISS')
     @include('pages.sub-tables-cfb-2025_reg_seasons.INDIANA')
     @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-TECH')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.UNLV')
     @include('pages.sub-tables-cfb-2025_reg_seasons.MEMPHIS')
     @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA-TECH')
-    @include('pages.sub-tables-cfb-2025_reg_seasons.UNLV')
 
     
 </div>

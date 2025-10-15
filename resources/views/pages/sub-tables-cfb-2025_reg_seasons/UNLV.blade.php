@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div class="title_align">
             <h6 class="team_name">UNLV REBELS</h6>
-            <small class="team_rank">2025 Wins 8.5  •  MWST  •  Rank #30</small>
+            <small class="team_rank">2025 Wins 8.5  •  MWST  •  Rank #28</small>
         </div>
 
         <div>

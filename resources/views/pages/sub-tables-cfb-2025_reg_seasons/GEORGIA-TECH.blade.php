@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div class="title_align">
             <h6 class="team_name">GEORGIA TECH BEES</h6>
-            <small class="team_rank">2025 Wins 7.5  •  ACC  •  Rank #29</small>
+            <small class="team_rank">2025 Wins 7.5  •  ACC  •  Rank #30</small>
         </div>
 
         <div>
