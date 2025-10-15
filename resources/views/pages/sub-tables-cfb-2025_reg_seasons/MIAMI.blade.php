@@ -1026,6 +1026,6 @@ function toggleColumnsMiami(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsMiami('g2');
+    toggleColumnsMiami('g3');
 });
 </script>

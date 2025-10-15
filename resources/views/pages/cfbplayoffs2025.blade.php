@@ -319,7 +319,7 @@
 
         
         /* Dirty Dozen - Second Six - INDIANA, MEMPHIS, OLE-MISS, TEXAS-TECH, UNLV, GEORGIA-TECH */
-        .sky-blue-table {
+           .sky-blue-table {
             grid-area: 56;
         }
         .light-red-light-blue-table-indiana {
@@ -340,7 +340,7 @@
         }
 
         .first-col{
-   width: 40% !important;
+   width: 50% !important;
 }
 .second-col{
    width: 30%;
@@ -674,6 +674,7 @@
     @include('pages.sub-tables-cfb-2025_reg_seasons.MEMPHIS')
     @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA-TECH')
 
+    
     
 </div>
 
