@@ -319,20 +319,20 @@
 
         
         /* Dirty Dozen - Second Six - INDIANA, MEMPHIS, OLE-MISS, TEXAS-TECH, UNLV, GEORGIA-TECH */
-        .light-red-light-blue-table-indiana {
+        .sky-blue-table {
             grid-area: 56;
         }
-        .dark-red-light-brown-table-memphis {
+        .light-red-light-blue-table-indiana {
             grid-area: 58;
         }
-        .sky-blue-table {
+        .dark-red-light-brown-table-texastech {
             grid-area: 60;
         }
-        .dark-red-light-brown-table-texastech{
+        .dark-red-light-brown-table-unlv{
             grid-area: 62;
         }
         
-        .dark-red-light-brown-table-unlv {
+        .dark-red-light-brown-table-memphis {
             grid-area: 64;
         }
         .dark-red-light-brown-table-georgiatech {
@@ -667,12 +667,13 @@
     <div class="column-span-every-division">
         @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
     </div>
-    @include('pages.sub-tables-cfb-2025_reg_seasons.UNLV')
-    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-TECH')
     @include('pages.sub-tables-cfb-2025_reg_seasons.OLE-MISS')
-    @include('pages.sub-tables-cfb-2025_reg_seasons.MEMPHIS')
     @include('pages.sub-tables-cfb-2025_reg_seasons.INDIANA')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-TECH')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.UNLV')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.MEMPHIS')
     @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA-TECH')
+
     
 </div>
 

@@ -526,10 +526,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
                 <td class="categories-border-right">10/12</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;-4'</td>
-                <td class="categories-border-right">&nbsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20 - 10</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-3'</td>
+                <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -537,10 +537,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;-4'</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-3'</td>
+                <td class="categories-border-right">Und</td>
                 @endauth
                 @auth
                 <td>
@@ -556,6 +554,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 @endauth
             </tr>
             
+            <tr>
+                <td class="first-column">@ Kansas City •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
+                <td class="categories-border-right">10/19</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
 
 
             <tr style="background-color: #6D8295;color: white;">
@@ -567,16 +573,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-     
-
-            <tr>
-                <td class="first-column">TENNESSEE</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
-                <td class="categories-border-right">10/12</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
 
             <tr>
                 <td class="first-column">@ Kansas City •</td>
@@ -702,7 +698,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
-        <h6 class="fourteen-px">HOME: @auth 5-2 @else 🔒 @endauth • AWAY: @auth 3-7 @else 🔒 @endauth • FAVS: @auth 4-5 @else 🔒 @endauth • DOGS: @auth 4-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 6-2 @else 🔒 @endauth • AWAY: @auth 3-7 @else 🔒 @endauth • FAVS: @auth 5-5 @else 🔒 @endauth • DOGS: @auth 4-4 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper" style="    padding: 10px;">
@@ -809,14 +805,14 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Home</h6>@auth
-                <h6>18-16</h6>
+                <h6>19-16</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Fav</h6>@auth
-                <h6>11-7</h6>
+                <h6>12-8</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -830,7 +826,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Conf</h6>@auth
-                <h6>14-11</h6>
+                <h6>15-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -871,7 +867,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H off Away</h6>@auth
-                <h6>13-13</h6>
+                <h6>14-13</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -956,7 +952,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>Before Div</h6>@auth
-                <h6>11-10</h6>
+                <h6>12-10</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
