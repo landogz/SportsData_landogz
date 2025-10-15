@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>18 - 27</td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;14</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;14</td>
                 <td class="categories-border-right">RDW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;14</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;14</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
