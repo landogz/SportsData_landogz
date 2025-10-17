@@ -103,7 +103,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>Favs</h6>
                     @auth
-                    <h6>4-12</h6>
+                    <h6>7-13</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -111,7 +111,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
                     @auth
-                    <h6>3-8</h6>
+                    <h6>3-9</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -124,7 +124,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>DD HF</h6>
                     @auth
-                    <h6>3-6</h6>
+                    <h6>3-7</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -148,7 +148,7 @@
                   <div class="py-1">
                      <h6 class="h6-border-right-white">SU</h6>
                      @auth
-                    <h6>15-5</h6>
+                    <h6>18-6</h6>
                      @else
                      <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                      @endauth
@@ -156,7 +156,7 @@
                   <div class="py-1">
                      <h6 class="h6-border-right-white">ATS</h6>
                      @auth
-                    <h6>5-12</h6>
+                    <h6>8-13</h6>
                      @else
                      <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                      @endauth
@@ -164,7 +164,7 @@
                   <div class="py-1">
                      <h6>OU</h6>
                      @auth
-                    <h6>11-8</h6>
+                    <h6>11-11</h6>
                      @else
                      <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                      @endauth
@@ -208,7 +208,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>DD RF</h6>
                     @auth
-                    <h6>0-1</h6>
+                    <h6>1-1</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -216,7 +216,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>R Favs</h6>
                     @auth
-                    <h6>1-4</h6>
+                    <h6>4-4</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth

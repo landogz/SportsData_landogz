@@ -508,6 +508,41 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: black !important;"></td>
                 <td class="first-column" style="text-align: center !important;"></td>
             </tr>
+            
+     <tr>
+                <td class="first-column">LOUISVILLE •</td>
+                <td class="categories-border-right">10/17</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;&nbsp;-13'</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-13'</td>  
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">53'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">N1</td>
+            </tr>
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -518,13 +553,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column" style="text-align: center !important;"></td>
             </tr>
 
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">LOUISVILLE •</td>
                 <td class="categories-border-right">10/17</td>
@@ -644,7 +672,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">HURRICANES Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HURRICANES Q2 • ATS RESULTS Games 4-6 • 2022</h6>
         <h6 class="fourteen-px">HOME: 1-4 • AWAY: 3-3 • FAVS: 4-6 • DOGS: 0-1</h6>
     </div>
 
@@ -654,7 +682,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; cursor: pointer;" onclick="toggleColumnsMiami('g3')">
                     <h6>HURRICANES Q2 TENDENCIES</h6>
                 </div>
 
@@ -699,6 +727,30 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="height:22px;">5-0 Away 1st ACC Gm</h6>
                         </div>
                 </div>
+
+                 <!-- G2 Tendencies Data -->
+                 <div id="miami-tendencies-g3-data" style="display: none;">
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:22px;">0-7 Rested Home Games
+                            </h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:22px;">1-9 Home off $AFW Results
+                            </h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:22px;">1-7 500+ vs Rested Foes
+                            </h6>
+                        </div>
+                </div>
+
+
             </div>
             
             @auth
@@ -750,6 +802,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
+
+
                 </div>
 
             </div>
@@ -921,10 +975,10 @@ function toggleColumnsMiami(selectedColumn) {
     const g2Data2 = document.getElementById('miami-g2-data-2');
     const g2Data3 = document.getElementById('miami-g2-data-3');
     
-    
     // Tendencies data
     const tendenciesG1Data = document.getElementById('miami-tendencies-g1-data');
     const tendenciesG2Data = document.getElementById('miami-tendencies-g2-data');
+    const tendenciesG3Data = document.getElementById('miami-tendencies-g3-data');
     
 
     if (selectedColumn === 'g1') {
@@ -936,9 +990,10 @@ function toggleColumnsMiami(selectedColumn) {
         g2Data2.style.display = 'none';
         g2Data3.style.display = 'none';
 
-        // Show G1 tendencies, hide G2 tendencies
+        // Show G1 tendencies, hide G2 and G3 tendencies
         tendenciesG1Data.style.display = 'block';
         tendenciesG2Data.style.display = 'none';
+        tendenciesG3Data.style.display = 'none';
         } else if (selectedColumn === 'g2') {
         // Show G2 data, hide G1 data
         g2Data.style.display = 'flex';
@@ -948,14 +1003,29 @@ function toggleColumnsMiami(selectedColumn) {
         g1Data2.style.display = 'none';
         g1Data3.style.display = 'none';
 
-        // Show G2 tendencies, hide G1 tendencies
+        // Show G2 tendencies, hide G1 and G3 tendencies
         tendenciesG2Data.style.display = 'block';
         tendenciesG1Data.style.display = 'none';
+        tendenciesG3Data.style.display = 'none';
+    } else if (selectedColumn === 'g3') {
+        // Show G3 data, hide G1 and G2 data
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+
+        // Show G3 tendencies, hide G1 and G2 tendencies
+        tendenciesG3Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
+        tendenciesG2Data.style.display = 'none';
     }
 }
 
+
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsMiami('g2');
+    toggleColumnsMiami('g3');
 });
 </script>

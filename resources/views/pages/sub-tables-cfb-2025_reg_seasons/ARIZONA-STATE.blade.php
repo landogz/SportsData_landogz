@@ -235,9 +235,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-red-light-brown-table-arizona-st">
     <div class="border-dark-red-light-brown-outline-header-arizona-st">
         <div>
-            <h6>RUSH: 248</h6>
-            <h6>OYPR: 5.3</h6>
-            <h6>PASS: 135</h6>
+            <h6>RUSH: 203</h6>
+            <h6>OYPR: 4.5</h6>
+            <h6>PASS: 181</h6>
         </div>
 
         <div class="title_align">
@@ -246,9 +246,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6>RUSH: 93</h6>
-            <h6>DYPR: 2.6</h6>
-            <h6>PASS: 232</h6>
+            <h6>RUSH: 116</h6>
+            <h6>DYPR: 3.6</h6>
+            <h6>PASS: 222</h6>
         </div>
     </div>
 
@@ -445,10 +445,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column">@ Utah •</td>
                 <td class="categories-border-right">10/11</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;&nbsp;5'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-42</td>
+                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;5'</td>
+                <td class="categories-border-right">RDL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">&nbsp;&nbsp;5'</td>
+                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;5'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
@@ -464,8 +464,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 @auth
                 <td>
                     <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">49</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">45</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
                     </div>
                 </td>
                 @else
@@ -474,6 +474,41 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @endauth
                 <td class="first-column" style="text-align: center !important;">N1</td>
+            </tr>
+            
+     <tr>
+                <td class="first-column">TEXAS TECH •</td>
+                <td class="categories-border-right">10/18</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;10</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;10</td>    
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">49'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td class="first-column" style="text-align: center !important;">Y2</td>
             </tr>
         <tr style="background-color: #FEC559;color:#A2224B;">
                 <td class="first-column"> </td>
@@ -485,13 +520,6 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
     
      
-     <tr>
-                <td class="first-column">@ Utah •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;">14-1 ATS Game Six</td>
-                <td class="first-column" style="text-align: center !important;">N1</td>
-            </tr>
      <tr>
                 <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">10/18</td>
@@ -614,8 +642,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-arizona-st">
     <div class="border-dark-red-light-brown-solid-header-arizona-st">
-        <h6 class="fourteen-px">SUN DEVILS Q2 • ATS RESULTS GAMES 4-6 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 3-1 • FAVS: 7-2 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">SUN DEVILS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 4-2 • FAVS: 2-0 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st" style="padding: 10px 0px !important;">
@@ -625,7 +653,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>SUN DEVILS Q2 TENDENCIES</h6>
+                    <h6>SUN DEVILS Q3 TENDENCIES</h6>
                 </div>
 
                 
@@ -646,15 +674,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="height:21px;">2-6 Away vs Foe off FCS Game</h6>
                         </div> -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">26-8 vs BIG12 off Home Gm</h6>
+                            <h6 style="height:21px;">11-2 ( Ou ) aft scor'd 21- pts
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">13-3 Away ( 8-2 Foe off Win )</h6>
+                            <h6 style="height:21px;">10-2 Ou Dogs w Revenge
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">1-6 Away vs Foe off FCS Game</h6>
+                            <h6 style="height:21px;">11-2 Ou Ø DD Loss & allwd 28+
+                            </h6>
                         </div>
                 </div>
 
@@ -664,15 +695,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">21-5 vs Foes off Su$ Win</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">10-2 Ø B12 vs Foe off DD Win</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">11-1 vs Foes off Away Gm</h6>
+                                    <h6 style="height:21px;"></h6>
                         </div>
                 </div>
 
@@ -706,15 +737,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div> -->
                         <div id="arizona-state-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="arizona-state-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="arizona-state-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                     </div>
@@ -801,7 +832,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-4</h6>
+                <h6>11-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -809,7 +840,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-4</h6>
+                <h6>9-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
@@ -828,7 +859,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>9-4</h6>
+                <h6>9-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -939,5 +970,5 @@ function toggleColumnsArizonaState(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsArizonaState('g2'); });
+document.addEventListener('DOMContentLoaded', function() { toggleColumnsArizonaState('g1'); });
 </script>

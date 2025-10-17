@@ -433,15 +433,15 @@
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 vs Foes off Su Dog Win</h6>
+                <h6 style="height:21px;"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 vs New Foes ( No Rvng )</h6>
+                <h6 style="height:21px;"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>0-0 vs Foes off Home Gm</h6>
+                <h6 style="height:21px;"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
