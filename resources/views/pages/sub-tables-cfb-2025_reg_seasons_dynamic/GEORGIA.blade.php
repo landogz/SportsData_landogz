@@ -341,7 +341,7 @@ document.addEventListener('DOMContentLoaded', function() {
            
             <td>{{ $stat->points_summary }}</td>
             <td  style="text-align: center;">&nbsp;&nbsp;-{{ $stat->game_line }}'</td>
-             <td class="categories-border-right">HFW</td>
+             <td class="categories-border-right">HFL</td>
                @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>

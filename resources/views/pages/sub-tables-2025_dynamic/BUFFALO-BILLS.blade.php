@@ -1,0 +1,692 @@
+@if(!auth()->check())
+<style>
+                    /* Weather Card Styles */
+.weather-card {
+    background: #ffffff; /* white background */
+    border: 2px solid #2e8b57; /* green outline */
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.weather-header {
+    border-bottom: 2px solid #90ee90; /* light green line */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.weather-team {
+    font-size: 1.5rem;
+    color: #2e8b57; /* green accent */
+    margin: 0;
+}
+
+/* Content */
+.weather-content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.weather-forecast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.weather-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Details */
+.weather-detail {
+    margin: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+    color: #000000ff; /* green */
+    margin-right: 6px;
+}
+
+.value {
+    color: #444;
+}
+/* END WEATHER CSS */
+/* Single overlay for entire RVNG column */
+.light-red-light-blue-table {
+    position: relative;
+}
+
+.rvng-overlay {
+    position: absolute;
+    background-color: rgb(248, 249, 250);
+    z-index: 1000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #6c757d;
+    border: 2px dashed #6c757d;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.rvng-overlay::before {
+    content: "🔒";
+    font-size: 32px;
+}
+
+.light-red-light-blue-table.loaded .rvng-overlay {
+    opacity: 1;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for page to fully load
+    window.addEventListener('load', function() {
+        // Get the table with id buftable
+        const table = document.querySelector('#buftable');
+        if (table) {
+            // Get the first RVNG cell (2nd column, first row)
+            const firstRvngCell = table.querySelector('tbody tr:first-child td:nth-child(2)');
+            const lastRvngCell = table.querySelector('tbody tr:last-child td:nth-child(2)');
+            
+            if (firstRvngCell && lastRvngCell) {
+                // Create overlay element
+                const overlay = document.createElement('div');
+                overlay.className = 'rvng-overlay';
+                overlay.onclick = function() {
+                    window.location.href = "{{ route('login') }}?redirect={{ urlencode(request()->url()) }}";
+                };
+                
+                // Get positions
+                const firstRect = firstRvngCell.getBoundingClientRect();
+                const lastRect = lastRvngCell.getBoundingClientRect();
+                const containerRect = document.querySelector('.light-red-light-blue-table').getBoundingClientRect();
+                
+                // Calculate position and size
+                overlay.style.left = (firstRect.left - containerRect.left) + 'px';
+                overlay.style.top = (firstRect.top - containerRect.top) + 'px';
+                overlay.style.width = firstRect.width + 'px';
+                overlay.style.height = (lastRect.bottom - firstRect.top) + 'px';
+                
+                // Add to container
+                document.querySelector('.light-red-light-blue-table').appendChild(overlay);
+                
+                // Show overlay after positioning
+                setTimeout(function() {
+                    document.querySelector('.light-red-light-blue-table').classList.add('loaded');
+                }, 100);
+            }
+        }
+    });
+});
+</script>
+@endif
+
+<style>
+    .border-light-red-light-blue-outline-header { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #083050;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-light-red-light-blue-outline-header h6 { 
+        font-size: 10px;
+        color: #083050;
+        font-weight: 800;
+    }
+
+    .border-light-red-light-blue-outline-header small { 
+        font-size: 80% !important;
+    }
+
+    .light-red-light-blue-table th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .light-red-light-blue-table table { 
+        margin-top: 0.25rem;
+        border: 2px solid #000000;
+    }
+
+    .light-red-light-blue-table thead tr { 
+        background-color: #B21E3D;
+        border-bottom: 1px solid #083050;
+        color: #fff;
+    }
+    .light-red-light-blue-table table tbody tr .first-column {
+        padding: 3px;
+        background-color: #083050;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+        font-size: 10px !important;
+    }
+
+    /* Mobile responsive font sizes */
+    @media (max-width: 768px) {
+        .light-red-light-blue-table table tbody tr td.first-column {
+            font-size: 9px !important;
+        }
+        
+        .light-red-light-blue-table table tbody tr td {
+            font-size: 9px !important;
+        }
+    }
+
+    .light-red-light-blue-table table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .light-red-light-blue-table table tbody tr td {
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 5px !important;
+    }
+
+    .border-light-red-light-blue-solid-header { 
+        background-color: #B21E3D;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .light-red-light-blue-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-light-red-light-blue-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-light-red-light-blue-wrapper .outline-tendencies {
+        background-color: #1B3A6A;
+        border: 2px solid #B21E3D;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-light-red-light-blue-wrapper .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: white;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-light-red-light-blue-wrapper-table-between { 
+        display: flex;
+        justify-content: center; padding: 5px 0px;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+
+    .tendecies-light-red-light-blue-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-light-red-light-blue-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-light-red-light-blue-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-light-red-light-blue-solid-header-between { 
+        display: flex;
+        justify-content: center; padding: 5px 0px;
+        /* padding-inline: 20px; */
+    }
+
+    .border-light-red-light-blue-solid-header-between div {
+        padding-inline: 5px;
+    } 
+
+ 
+
+    .border-light-red-light-blue-solid-header-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-light-red-light-blue-solid-header-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+
+    .categories-border-right-header{
+    border-right: 1px solid white !important;
+}
+
+.text-center{
+    text-align: center !important;
+}
+.second-column-background{
+    background-color: white;
+    color: black;
+}
+
+</style>
+
+<!--light-red-light-blue TABLE OUTLINE COLOR-->
+<div class="light-red-light-blue-table">
+    <div class="border-light-red-light-blue-outline-header">
+        <div>
+            @auth
+            <h6>RUSH: 164</h6>
+            <h6>OYPR: 4.9</h6>
+            <h6>PASS: 241</h6>
+            @else
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">OYPR: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PASS: 🔒</h6>
+            @endauth
+        </div>
+
+        <div>
+            <h6>BUFFALO BILLS • AFC EAST</h6>
+            <small>2024 • 13-4 | 1st • Win Total: 11.5</small>
+        </div>
+
+        <div>
+            @auth
+            <h6>RUSH: 165</h6>
+            <h6>DYPR: 6.0</h6>
+            <h6>PASS: 126</h6>
+            @else
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">DYPR: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PASS: 🔒</h6>
+            @endauth
+        </div>
+    </div>
+
+    <table id="buftable">
+        <thead>
+            <tr>
+                <th class="categories-border-right-header">SITE/FOE</th>
+                <th class="categories-border-right-header" style="padding-inline: 0px !important;">RVNG</th>
+                <th class="categories-border-right-header">DATE</th>
+                <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
+                <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
+                <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
+                <th class="categories-border-right-header" style="text-align: center !important;">ROLE</th>
+                <th style="text-align: center !important;">OU</th>
+
+            </tr>
+        </thead>
+
+        <tbody class="table_ou">
+        @foreach ($teamStats as $stat)
+
+        <tr>
+            <td class="first-column">{{  $stat->team_name }}</td>
+                <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
+        @auth
+            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+           
+            <td>{{ $stat->points_summary }}</td>
+            <td  style="text-align: center;">&nbsp;&nbsp;-{{ $stat->game_line }}'</td>
+             <td class="categories-border-right">HFL</td>
+               @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">&nbsp;&nbsp;-3'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                 @endauth
+            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
+                    <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+        
+        </tr>
+
+@endforeach
+        <tr class="site-foe">
+                <td class="first-column"></td>
+                <td class="categories-border-right text-center"></td>
+                <td>DATE</td>
+                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">GAME NO. MRT</td>
+            </tr>
+
+    
+
+           
+            @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+           
+                
+            </tr>
+        @empty
+        
+        @endforelse
+       
+         
+  
+      
+     
+            <!-- <tr style="background-color: #B21E3D;color: #fff;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+            </tr> -->
+            <!-- <tr>
+                <td class="first-column">@Miami •</td>
+                <td>1/7</td>
+                <td colspan="3">^0-3 L3</td>
+                <td colspan="3"></td>
+            </tr> -->
+
+        </tbody>
+    </table>
+</div>
+
+<!--### light-red-light-blue TABLE SOLID COLOR-->
+<div class="light-red-light-blue-solid-table">
+    <div class="border-light-red-light-blue-solid-header">
+        <h6 class="fourteen-px">BILLS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
+        @auth
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 4-6 • FAVS: 5-9 • DOGS: 1-1</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
+    </div>
+
+    <div class="tendencies-light-red-light-blue-wrapper" style="    padding: 10px;">
+        <div>
+            <img src="{{ asset('img/helmets/BUFFALO BILLS.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        @auth
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
+                    <h6>BILLS Q2 TENDENCIES</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>0-6 Ø $ATS Ws 7 > vsDv</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
+                    <h6>4-18 Ø Ws vs Foe Ø NDv</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>4-15 Favs -6 > ( 0-6 Aw )</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
+                    <h6>1-6 oU Ø Ls vs NFC</h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; margin-bottom: 0px !important;">
+                    <h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G1</h6>
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G2</h6>
+                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G3</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                </div>                   
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                </div>
+            </div>
+        </div>
+        @else
+        <div class="locked-content" style="cursor: pointer;width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">🔒</span>
+                    <span>Login Required</span>
+                </h6>
+            </div>
+            <!-- G1, G2, G3 Columns -->
+            <div style="display: flex; gap: 20px;">
+                <!-- G1 Column -->
+                <div style="flex: 1;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endauth
+    </div>
+
+    <div class="tendencies-light-red-light-blue-wrapper">
+        <div class="outline-tendencies w-100">
+            <h6>BILLS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-light-red-light-blue-wrapper-table-between">
+        <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>Home</h6>@auth<h6>22-19</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Fav</h6>@auth<h6>20-19</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Dog</h6>@auth<h6>2-0</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Conf</h6>@auth<h6>18-13</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>Away</h6>@auth<h6>18-18</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Fav</h6>@auth<h6>13-12</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Dog</h6>@auth<h6>5-6</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Conf</h6>@auth<h6>12-15</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H off Away</h6>@auth<h6>13-14</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>@auth<h6>8-5</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A off Home</h6>@auth<h6>12-14</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>@auth<h6>6-4</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
+        </div>
+    </div>
+
+    <div class="border-light-red-light-blue-solid-header">
+        <h6>BILLS DIVISION DATA SINCE 2021</h6>
+        
+
+        <div class="border-light-red-light-blue-solid-header-between mt-2">
+            <div class="border-light-red-light-blue-solid-header-between-white">
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>H Favs</h6>@auth<h6>6-9</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>H Dogs</h6>@auth<h6>0-0</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>H vRvg</h6>@auth<h6>6-6</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="border-light-red-light-blue-solid-header-between-white">
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>A Favs</h6>@auth<h6>6-5</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>A Dogs</h6>@auth<h6>2-0</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>A wRvg</h6>@auth<h6>2-0</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="">
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>Before Div</h6>@auth<h6>13-14</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>2nd BB Div</h6>@auth<h6>3-4</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+                <div class="border-light-red-light-blue-solid-header-between-white-inside">
+                    <h6>After Div</h6>@auth<h6>11-15</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+                </div>
+            </div>
+        </div>
+    </div>
+                <!-- Added by Ian -->
+
+    @if(!empty($data) && !empty($data['team']))
+<div class="weather-card">
+        <header class="weather-header">
+            <h2 class="weather-team">{{ $data['team'] }} Weather</h2>
+        </header>
+
+        <div class="weather-content">
+            <p class="weather-forecast">
+                <span class="label">Short Forecast:</span>
+                <span class="value">{{ $data['shortForecast'] ?? '' }}</span>
+                @if(!empty($data['weatherIcon']))
+                    <img src="{{ asset($data['weatherIcon']) }}" 
+                         alt="Weather Icon" 
+                         class="weather-icon">
+                @endif
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Temp:</span>
+                <span class="value">{{ $data['temperature'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Chance of Rain:</span>
+                <span class="value">{{ $data['chanceofrain'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Wind Speed:</span>
+                <span class="value">{{ $data['windSpeed'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Wind Direction:</span>
+                <span class="value">{{ $data['windDirection'] ?? '' }}</span>
+            </p>
+
+            <p class="weather-detail">
+                <span class="label">Detailed Forecast:</span>
+                <span class="value">{{ $data['detailedForecast'] ?? '' }}</span>
+            </p>
+        </div>
+    </div>
+    @else
+        <!-- <h2>No Weather Data</h2> -->
+    @endif
+
+<!-- End Added -->
+</div>
+
+
+
+
+
+

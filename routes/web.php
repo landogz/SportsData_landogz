@@ -11,6 +11,9 @@ use App\Http\Controllers\MatchupController;
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CbftouchdownManageController;
+use App\Http\Controllers\NfltouchdownManageController;
+use App\Http\Controllers\PreviousScoreController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -461,14 +464,30 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 });
 	//cbf touchdown manage. 
-Route::get('/games/add', [CbftouchdownManageController::class, 'create'])->name('create');
-Route::post('/games', [CbftouchdownManageController::class, 'store'])->name('games.store');
-Route::get('/games', [CbftouchdownManageController::class, 'index'])->name('games.index'); // list games
-Route::get('/games/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('games.edit');
-Route::post('/games/{id}/update', [CbftouchdownManageController::class, 'update'])->name('games.update');
+Route::get('/cbfgames/add', [CbftouchdownManageController::class, 'create'])->name('cbf.create');
+Route::post('/cbfStore', [CbftouchdownManageController::class, 'store'])->name('games.store');
+Route::get('/cbfgames', [CbftouchdownManageController::class, 'index'])->name('games.index'); // list games
+Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit');
+Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageController::class, 'update'])->name('cbfgames.update');
+// Route::post('/games/{id}/update', [CbftouchdownManageController::class, 'update'])->name('games.update');
 
 
 Route::get('/fetchCbfTouchdownGames', [CbftouchdownManageController::class, 'cbfFetch'])->name('CbfFetch');
+
+	//nfl touchdown manage. 
+
+Route::get('/nflgames/add', [NfltouchdownManageController::class, 'create'])->name('nfl.create');
+Route::post('/nflStore', [NfltouchdownManageController::class, 'store'])->name('games.store');
+Route::get('/nflgames', [NfltouchdownManageController::class, 'index'])->name('games.index'); // list games
+Route::get('/nflgames/{id}/edit', [NfltouchdownManageController::class, 'edit'])->name('nflgames.edit');
+Route::post('/nflupcoming-event/{event_id}/update-pair', [NfltouchdownManageController::class, 'update'])->name('nflgames.update');
+
+
+Route::get('/fetchNflTouchdownGames', [NfltouchdownManageController::class, 'index2025_reg_dynamic'])->name('index2025_reg_dynamic');
+//manual scores add and update 
+Route::get('/previous-scores', [PreviousScoreController::class, 'index']);
+Route::get('/previous-scores/{id}/edit', [PreviousScoreController::class, 'edit']);
+Route::post('/previous-scores/{id}', [PreviousScoreController::class, 'update']);
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
