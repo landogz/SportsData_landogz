@@ -1,45 +1,43 @@
 @extends('layouts.default')
 @section('content')
-<div class="container mx-auto p-6">
-    <div class="bg-white shadow-md rounded-lg p-6">
-        <h2 class="text-xl font-bold mb-4">Games List</h2>
+<div class="container d-flex flex-column align-items-center">
+    <h2 class="mb-4 text-center">Upcoming Games</h2>
 
-        @if(session('success'))
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                {{ session('success') }}
-            </div>
-        @endif
+    @if($games->isEmpty())
+        <div class="alert alert-info text-center w-75">No games available.</div>
+    @else
+        <!-- ✅ Centered Table Wrapper -->
+        <div class="table-responsive w-75">
+            <table class="table table-bordered table-striped text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Event</th>
+                        <th>Game Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($games as $index => $game)
+                        <tr>
+                            <td>{{ ($games->currentPage() - 1) * $games->perPage() + $loop->iteration }}</td>
+                            <td>{{ $game['event_name'] }}</td>
+                            <td>{{ \Carbon\Carbon::parse($game['game_date'])->format('M d, Y h:i A') }}</td>
+                            <td>
+                                <a href="{{ route('cbfgames.edit', $game['event_id']) }}" class="btn btn-sm btn-primary">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
 
-       <table class="min-w-full border border-gray-300">
-    <thead class="bg-gray-100">
-        <tr>
-            <th class="border px-4 py-2">Event ID</th>
-            <th class="border px-4 py-2">Team ID</th>
-            <th class="border px-4 py-2">Team Name</th>
-            <th class="border px-4 py-2">Game Date</th>
-            <th class="border px-4 py-2">Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse($games as $game)
-            <tr>
-                <td class="border px-4 py-2">{{ $game->event_id }}</td>
-                <td class="border px-4 py-2">{{ $game->team_id }}</td>
-                <td class="border px-4 py-2">{{ $game->team_name }}</td>
-                <td class="border px-4 py-2">{{ \Carbon\Carbon::parse($game->game_date)->format('Y-m-d H:i') }}</td>
-                <td class="border px-4 py-2 text-center">
-                    <a href="{{ route('games.edit', $game->id) }}" class="text-blue-600 hover:underline">Edit</a>
-                </td>
-            </tr>
-        @empty
-            <tr>
-                <td colspan="5" class="border px-4 py-2 text-center text-gray-500">
-                    No games found.
-                </td>
-            </tr>
-        @endforelse
-    </tbody>
-</table>
-    </div>
+        <!-- ✅ Centered Pagination -->
+        <div class="d-flex justify-content-center mt-3 w-75">
+            {{ $games->links() }}
+        </div>
+    @endif
 </div>
 @endsection

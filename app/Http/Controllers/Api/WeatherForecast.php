@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Teams;
+use App\Models\Injuries;
 use Illuminate\Support\Facades\DB;
 
 
@@ -56,6 +57,7 @@ class WeatherForecast extends Controller
         'error' => 'No upcoming game found for this team.'
     ], 404);
 }
+
         $team = Teams::where('team_id', $fetchid->team_id)->firstOrFail();
         $lat = $team->lat;
         $lon = $team->long;
@@ -175,8 +177,25 @@ class WeatherForecast extends Controller
                 $icon = 'default.png';
                  break;
         }
-        
-        return response()->json([
+        if($team->dome == 1)
+        {
+           return response()->json([
+            'team'     => $team->team_name,
+            'city'     => $point['properties']['relativeLocation']['properties']['city'] ?? null,
+            'state'    => $point['properties']['relativeLocation']['properties']['state'] ?? null,
+            'weatherIcon' =>'/img/weather/dome.png',
+            'shortForecast' => 'Controlled weather',
+            'detailedForecast' => 'Controlled weather',
+            'temperature' => '68°F to 72°F',
+            'chanceofrain' => '0%',
+            'windSpeed' => 'Controlled weather', 
+            'windDirection' => 'Controlled weather',
+             'time' => $time
+
+        ]);  
+        }
+        else{
+    return response()->json([
             'team'     => $team->team_name,
             'city'     => $point['properties']['relativeLocation']['properties']['city'] ?? null,
             'state'    => $point['properties']['relativeLocation']['properties']['state'] ?? null,
@@ -190,6 +209,8 @@ class WeatherForecast extends Controller
              'time' => $time
 
         ]);
+        }
+    
     }
 
     /**

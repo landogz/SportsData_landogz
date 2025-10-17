@@ -1,0 +1,519 @@
+<?php
+
+namespace App\Http\Controllers;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB; // Import the DB facade
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Http;
+use App\Models\ApiDetails;
+use App\Models\Odds;
+use App\Models\OpenOdds;
+use App\Models\Scores;
+use App\Models\Teams;
+use Illuminate\Http\Request;
+
+class NfltouchdownManageController extends Controller
+{
+     public function edit($id)
+{
+    $game = DB::table('upcoming_events')
+        ->where('event_id', $id)
+        ->orderBy('id')
+        ->get();
+
+    if ($game->isEmpty()) {
+        return redirect()->back()->with('error', 'No records found for this event.');
+    }
+
+   
+  
+
+    if (!$game) {
+        return redirect()->route('games.index')->with('error', 'Game not found.');
+    }
+
+    // load teams list for dropdown if needed
+   $teams = DB::table('teams')
+    ->select('team_id', 'team_name')
+    ->where('league_id', 1)
+    ->orderBy('team_name')
+    ->get();
+
+    return view('pages.edit-manual-game-nfl', compact('game', 'teams'));
+}
+public function update(Request $request, $event_id)
+{
+    // dd($request->event); // ← Uncomment this to inspect incoming data if needed
+
+    // ✅ Fetch all team names once
+    $teamNames = DB::table('teams')
+        ->where('league_id', 1)
+        ->pluck('team_name', 'team_id');
+
+    foreach ($request->event as $data) {
+        // ✅ Update the record
+        $updated = DB::table('upcoming_events')
+            ->where('id', $data['id']) // change 'id' to 'event_id' if that's your real column
+            ->update([
+                'team_id'   => $data['team_id'] ?? null,
+                'team_name' => $teamNames[$data['team_id']] ?? null,
+                'su'        => $data['su'] ?? null,
+                'pf_pa'     => $data['pf_pa'] ?? null,
+                'line'      => $data['line'] ?? null,
+                'role'      => $data['role'] ?? null,
+                'ou'        => $data['ou'] ?? null,
+                'game_date' => $request->game_date, // ✅ shared editable date
+                'rvng'      => $data['rvng'] ?? null,
+            ]);
+
+        if ($updated === 0) {
+            \Log::info("⚠️ No update for record ID {$data['id']}");
+        } else {
+            \Log::info("✅ Updated record ID {$data['id']}");
+        }
+    }
+
+    return redirect()->back()->with('success', 'Game pair updated successfully!');
+}
+// public function update(Request $request, $id)
+// {
+//     $request->validate([
+//         'team_id'   => 'required',
+//         'game_date' => 'required|date',
+//     ]);
+// $mainTeam = DB::table('teams')->where('team_id', $request->team_id)->first();
+//     DB::table('upcoming_events')->where('id', $id)->update([
+//         'team_id'   => $request->team_id,
+//         'team_name' => $mainTeam->team_name,
+//         'game_date' => $request->game_date,
+//     ]);
+
+//     return redirect()->route('games.index')->with('success', 'Game updated successfully!');
+// }
+    public function index(Request $request)
+{
+$games = DB::table('upcoming_events')
+    ->where('league', 1)
+    ->orderBy('game_date', 'desc')
+    ->get()
+    ->groupBy('event_id')
+    ->map(function ($group) {
+        $teamNames = $group->pluck('team_name')->toArray();
+        $eventName = isset($teamNames[1])
+            ? "{$teamNames[0]} vs {$teamNames[1]}"
+            : $teamNames[0];
+
+        return [
+            'event_id'   => $group->first()->event_id,
+            'event_name' => $eventName,
+            'game_date'  => $group->first()->game_date,
+        ];
+    })
+    ->values(); // reset array keys
+
+// ✅ Manual pagination setup
+$perPage = 20;
+$currentPage = LengthAwarePaginator::resolveCurrentPage();
+$currentItems = $games->slice(($currentPage - 1) * $perPage, $perPage)->all();
+
+$paginatedGames = new LengthAwarePaginator(
+    $currentItems,
+    $games->count(),
+    $perPage,
+    $currentPage,
+    [
+        'path'  => $request->url(),
+        'query' => $request->query(),
+    ]
+);
+
+return view('pages.list-manual-games-nfl', ['games' => $paginatedGames]);
+}
+    public function create()
+{
+    // You can also fetch teams from DB if you want a dropdown instead of manual entry
+      $teams = DB::table('teams')
+    ->where('league_id', 1)
+    ->select('team_id', 'team_name')
+    ->get();
+        $teamIds = [
+         'dallas-cowboys'        => 3,
+        'ny-giants'             => 4,
+        'PHILADELPHIA-EAGLES'   => 2,
+        'WASHINGTON-COMMANDERS' => 1,
+        'CHICAGO-BEARS'         => 5,
+        'DETROIT-LIONS'         => 7,
+        'GREEN-BAY-PACKERS'     => 6,
+        'MINNESOTA-VIKINGS'     => 8,
+        'ATLANTA-FALCONS'       => 11,
+        'CAROLINA-PANTHERS'     => 10,
+        'NEW-ORLEANS-SAINTS'    => 9,
+        'TAMPA-BAY-BUCANEERS'   => 12,
+        'ARIZONA-CARDINALS'     => 16,
+        'LA-RAMS'               => 14,
+        'SAN-FRANCISCO-49ERS'   => 13,
+        'SEATTLE-SEAHAWKS'      => 15,
+        'BUFFALO-BILLS'         => 20,
+        'MIAMI-DOLPHINS'        => 17,
+        'NEW-ENGLAND-PATRIOTS'  => 18,
+        'NEW-YORK-JETS'         => 19,
+        'BALTIMORE-RAVENS'      => 22,
+        'CINCINNATI-BENGALS'    => 24,
+        'CLEVELAND-BROWNS'      => 21,
+        'PITTSBURGH-STEELERS'   => 23,
+        'HOUSTON-TEXANS'        => 26,
+        'INDIANAPOLIS-COLTS'    => 25,
+        'JACKSONVILLE-JAGUARS'  => 28,
+        'TENNESSEE-TITANS'      => 27,
+        'DENVER-BRONCOS'        => 32,
+        'KANSAS-CITY-CHIEFS'    => 30,
+        'LAS-VEGAS-RAIDERS'     => 31,
+        'LOS-ANGELES-CHARGERS'  => 29,
+
+    ];
+
+
+
+    return view('pages.add-manual-game-nfl', compact('teams', 'teamIds'));
+
+}
+    public function store(Request $request)
+{
+    $request->validate([
+        'team1_id' => 'required|integer',
+        'team1_id'   => 'required|integer|different:team2_id', // prevent same team
+        'game_date' => 'required|date',
+    ]);
+
+    $eventId = rand(100000000, 999999999); // 9-digit random ID
+   $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
+    $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
+    $records = [
+        [
+            'event_id'   => $eventId,
+            'team_id'    => $request->team1_id,
+            'team_name'  => $mainTeam->team_name,
+            'game_date'  => $request->game_date,
+            'su'         =>$request->team1_su,
+            'pf_pa'      =>$request->team1_pfpa,
+            'line'       =>$request->team1_line,
+            'role'       =>$request->team1_role,
+            'ou'         =>$request->team1_ou,
+            'rvng'       =>$request->team1_rvng,
+            'league'     =>1,
+        ],
+        [
+            'event_id'   => $eventId,
+            'team_id'    => $request->team2_id,
+            'team_name'  => $vsTeam->team_name,
+            'game_date'  => $request->game_date,
+             'su'         =>$request->team2_su,
+            'pf_pa'      =>$request->team2_pfpa,
+            'line'       =>$request->team2_line,
+            'role'       =>$request->team2_role,
+            'ou'         =>$request->team2_ou,
+            'rvng'       =>$request->team2_rvng,
+            'league'     =>1,
+
+        ],
+    ];
+
+    DB::table('upcoming_events')->insert($records);
+
+    return redirect()->back()->with('success', 'Game successfully added!');
+}
+    // public function index(){
+    //     return view('pages.nfltouchdown');
+    // }
+
+    public function indexTwo(){
+        $fourcore = DB::table('alltimes')
+        ->where('alltimes.sport', 'LYear NFL')
+        ->where('alltimes.category', '4core')
+         ->orderBy('id', 'desc')
+        ->limit(1)
+        ->first(); 
+
+        
+    // Prepare data for the view
+    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
+    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
+    $fourcorerecordDate = isset($fourcore->date_week) 
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+    : 'Week 00';
+
+
+
+    return view('pages.nfltouchdown-2', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+   
+        // return view('pages.cfbplayoffs');
+    }
+
+    public function index2024(){
+
+        $fourcore = DB::table('alltimes')
+        // ->where('alltimes.sport', '4core NFL')
+        // ->where('alltimes.category', '4core')
+        ->where('id', '343')
+         ->orderBy('id', 'desc')
+        ->limit(1)
+        ->first(); 
+
+        
+    // Prepare data for the view
+    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
+    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
+    $fourcorerecordDate = isset($fourcore->date_week) 
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+    : 'Week 00';
+
+    return view('pages.nfltouchdown-2024', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+   
+        // return view('pages.cfbplayoffs2023');
+    }
+
+    public function index2025(){
+
+        $fourcore = DB::table('alltimes')
+        // ->where('alltimes.sport', '4core NFL')
+        // ->where('alltimes.category', '4core')
+        ->where('id', '343')
+         ->orderBy('id', 'desc')
+        ->limit(1)
+        ->first(); 
+
+
+    // Prepare data for the view
+    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
+    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
+    $fourcorerecordDate = isset($fourcore->date_week) 
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+    : 'Week 00';
+
+    return view('pages.nfltouchdown-2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+   
+        // return view('pages.cfbplayoffs2023');
+    }
+
+    public function index2025_reg_dynamic(){
+
+        $fourcore = DB::table('alltimes')
+        // ->where('alltimes.sport', '4core NFL')
+        // ->where('alltimes.category', '4core')
+        ->where('id', '343')
+         ->orderBy('id', 'desc')
+        ->limit(1)
+        ->first(); 
+
+                  $teamIds = [
+        'dallas-cowboys'        => 3,
+        'ny-giants'             => 4,
+        'PHILADELPHIA-EAGLES'   => 2,
+        'WASHINGTON-COMMANDERS' => 1,
+        'CHICAGO-BEARS'         => 5,
+        'DETROIT-LIONS'         => 7,
+        'GREEN-BAY-PACKERS'     => 6,
+        'MINNESOTA-VIKINGS'     => 8,
+        'ATLANTA-FALCONS'       => 11,
+        'CAROLINA-PANTHERS'     => 10,
+        'NEW-ORLEANS-SAINTS'    => 9,
+        'TAMPA-BAY-BUCANEERS'   => 12,
+        'ARIZONA-CARDINALS'     => 16,
+        'LA-RAMS'               => 14,
+        'SAN-FRANCISCO-49ERS'   => 13,
+        'SEATTLE-SEAHAWKS'      => 15,
+        'BUFFALO-BILLS'         => 20,
+        'MIAMI-DOLPHINS'        => 17,
+        'NEW-ENGLAND-PATRIOTS'  => 18,
+        'NEW-YORK-JETS'         => 19,
+        'BALTIMORE-RAVENS'      => 22,
+        'CINCINNATI-BENGALS'    => 24,
+        'CLEVELAND-BROWNS'      => 21,
+        'PITTSBURGH-STEELERS'   => 23,
+        'HOUSTON-TEXANS'        => 26,
+        'INDIANAPOLIS-COLTS'    => 25,
+        'JACKSONVILLE-JAGUARS'  => 28,
+        'TENNESSEE-TITANS'      => 27,
+        'DENVER-BRONCOS'        => 32,
+        'KANSAS-CITY-CHIEFS'    => 30,
+        'LAS-VEGAS-RAIDERS'     => 31,
+        'LOS-ANGELES-CHARGERS'  => 29,
+
+    ];
+
+$weatherData = [];
+$games = []; 
+$teamStats = []; 
+
+foreach ($teamIds as $teamName => $teamId) {
+
+    // ✅ Weather API
+    $response = Http::get("https://sportsdata.com/api/weather/{$teamId}");
+    // $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
+    $weatherData[$teamName] = $response->json();
+
+// ✅ First query (odds)
+$query1 = DB::table('odds as odds1')
+    ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
+    ->leftJoin('teams as teams1', 'odds2.team_id', '=', 'teams1.Team_id')
+    ->where('odds1.team_id', $teamId)
+    ->where('odds2.team_id', '!=', $teamId)
+    ->where('odds2.event_datetime_input', '>=', Carbon::now())
+    ->select([
+        'odds2.id',
+        'odds2.event_id',
+        'odds2.team_id',
+        'teams1.team_name',
+        'odds2.event_datetime_input'
+    ]);
+
+// ✅ Second query (upcoming_events)
+$query2 = DB::table('upcoming_events as ue1')
+    ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.team_id', $teamId)
+    ->where('ue2.team_id', '!=', $teamId)
+    ->where('ue2.game_date', '>=', Carbon::now())
+    ->whereNotExists(function ($sub) use ($teamId) {
+        $sub->select(DB::raw(1))
+            ->from('odds as o1')
+            ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
+            ->whereRaw('
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+                AND (
+                    (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
+                    OR
+                    (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
+                )
+            ');
+    })
+    ->select([
+        'ue2.id',
+        DB::raw('NULL as event_id'),
+        'ue2.team_id',
+        'ue2.team_name',
+        DB::raw('ue2.game_date as event_datetime_input')
+    ]);
+
+// ✅ Combine both (upcoming games)
+$games[$teamName] = DB::query()
+    ->fromSub($query1->unionAll($query2), 'combined')
+    ->orderBy('event_datetime_input', 'asc')
+    ->get();
+
+
+    // ✅ Now also fetch team score stats for same team
+    $subQuery = DB::table('odds as main_odds')
+        ->leftJoin('odds as related_odds', 'main_odds.event_id', '=', 'related_odds.event_id')
+        ->where('main_odds.team_id', $teamId)
+        ->select('related_odds.*');
+
+$baseQuery = DB::query()
+    ->fromSub($subQuery, 'odds_data')
+    ->join('scores as scores', 'odds_data.event_id', '=', 'scores.event_id')
+    ->leftJoin('teams as teams', 'odds_data.team_id', '=', 'teams.team_id')
+    ->where('odds_data.team_id', '!=', $teamId)
+    ->select([
+        'teams.team_name',
+        DB::raw("
+            CASE 
+                WHEN (scores.home_score + scores.away_score) = 0 THEN ''
+                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
+                ELSE 'W'
+            END AS straight_up_result
+        "),
+        DB::raw("
+            CASE 
+                WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
+                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.home_score, '-', scores.away_score)
+                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.home_score, '-', scores.away_score)
+                WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                ELSE 'N/A'
+            END AS points_summary
+        "),
+        DB::raw("
+            ABS(
+                CASE 
+                    WHEN (odds_data.game - FLOOR(odds_data.game)) > 0.5 THEN FLOOR(odds_data.game) + 1
+                    ELSE FLOOR(odds_data.game)
+                END
+            ) AS game_line
+        "),
+        DB::raw("
+            CASE
+                WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
+                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
+                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Und\")
+                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
+                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' OVR\")
+                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
+                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Tie\")
+                ELSE ''
+            END AS over_under_result
+        "),
+        'odds_data.team_id',
+        'odds_data.created_at'
+    ]);
+
+
+// --- SECOND QUERY: Upcoming events (no odds/scores) ---
+$query2 = DB::table('upcoming_events as ue1')
+    ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.team_id', $teamId)
+    ->where('ue2.team_id', '!=', $teamId)
+    ->where('ue2.game_date', '<=', Carbon::now())
+    ->whereNotExists(function ($sub) use ($teamId) {
+        $sub->select(DB::raw(1))
+            ->from('odds as o1')
+            ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
+            ->whereRaw('
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+                AND (
+                    (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
+                    OR
+                    (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
+                )
+            ');
+    })
+    ->select([
+        'ue2.team_name',
+        DB::raw("ue2.su as straight_up_result"),
+        DB::raw("ue2.pf_pa as points_summary"),
+        DB::raw("ue2.line as game_line"),
+        DB::raw("ue2.ou as over_under_result"),
+        'ue2.team_id',
+        'ue2.game_date'
+    ]);
+
+
+// --- UNION ---
+$teamStats[$teamName] = $baseQuery
+    ->union($query2) // or ->unionAll($query2) if you want duplicates
+    ->orderBy('created_at', 'desc')
+    ->get();
+}
+
+
+
+
+    // Prepare data for the view
+    // dd($games);
+    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
+    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
+    $fourcorerecordDate = isset($fourcore->date_week) 
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+    : 'Week 00';
+
+    return view('pages.nfltouchdown-2025-dynamic', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+   
+        // return view('pages.cfbplayoffs2023');
+    }
+
+
+}
