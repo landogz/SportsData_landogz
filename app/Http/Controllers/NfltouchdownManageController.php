@@ -352,7 +352,8 @@ $teamStats = [];
 foreach ($teamIds as $teamName => $teamId) {
 
     // ✅ Weather API
-    $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
+    $response = Http::get("https://sportsdata.com/api/weather/{$teamId}");
+    // $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
     $weatherData[$teamName] = $response->json();
 
 // ✅ First query (odds)
