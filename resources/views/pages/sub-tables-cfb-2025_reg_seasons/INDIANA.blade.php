@@ -663,7 +663,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
-        <h6 class="fourteen-px">HOOSIERS Q3 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">HOOSIERS Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-1 • FAVS: 3-0 • DOGS: 3-3</h6>
     </div>
 

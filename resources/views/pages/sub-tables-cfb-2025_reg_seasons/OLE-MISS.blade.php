@@ -660,7 +660,7 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">REBELS Q3 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">REBELS Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
         <h6 class="fourteen-px">HOME: 1-2 • AWAY: 2-2 • FAVS: 3-4 • DOGS: 0-0</h6>
     </div>
 

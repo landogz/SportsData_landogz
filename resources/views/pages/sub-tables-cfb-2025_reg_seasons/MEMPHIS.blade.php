@@ -655,7 +655,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-memphis" >
-        <h6 class="fourteen-px">TIGERS Q3 • ATS RESULTS GAMES 4-6 • 2022</h6>
+        <h6 class="fourteen-px">TIGERS Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
         <h6 class="fourteen-px">HOME: 0-4 • AWAY: 2-3 • FAVS: 1-5 • DOGS: 1-2</h6>
     </div>
 
