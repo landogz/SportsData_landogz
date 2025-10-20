@@ -68,7 +68,7 @@ class WeatherForecast extends Controller
             'User-Agent' => 'MyLaravelApp (me@example.com)',
         ])->get("https://api.weather.gov/points/{$lat},{$lon}")->json();
 
-        $forecastUrl = $point['properties']['forecast'] ?? null;
+        $forecastUrl = $point['properties']['forecastHourly'] ?? null;
 
         if (!$forecastUrl) {
             return response()->json(['error' => 'Forecast URL not found'], 500);
