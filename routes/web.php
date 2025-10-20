@@ -465,7 +465,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 });
 	//cbf touchdown manage. 
 Route::get('/cbfgames/add', [CbftouchdownManageController::class, 'create'])->name('cbf.create');
-Route::post('/cbfStore', [CbftouchdownManageController::class, 'store'])->name('games.store');
+Route::post('/cbfStore', [CbftouchdownManageController::class, 'store'])->name('cbfgames.store');
 Route::get('/cbfgames', [CbftouchdownManageController::class, 'index'])->name('games.index'); // list games
 Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit');
 Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageController::class, 'update'])->name('cbfgames.update');
