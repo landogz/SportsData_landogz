@@ -773,7 +773,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>8-23 oU ( 3-20 Favs )</h6>
+                    <h6>9-23 oU ( 3-20 Favs )</h6>
                 </div>
             </div>
             
