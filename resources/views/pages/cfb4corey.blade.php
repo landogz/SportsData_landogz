@@ -337,12 +337,174 @@ a:hover{
      background-color: #0056b3;
  }
  
+ /* 2025 YTD Wins Loss Section Styles */
+ .ytd-wins-loss {
+     border-radius: 8px;
+     text-align: center;
+ }
+ 
+ .ytd-wins-loss .ytd-label {
+     color: white;
+     font-size: 20px;
+     margin-bottom: 5px;
+     display: block;
+ }
+ 
+ .ytd-wins-loss .wins-loss-label {
+     color: white;
+     font-size: 20px;
+     margin-bottom: 10px;
+     display: block;
+ }
+ 
+ .ytd-wins-loss .values-container {
+     display: flex;
+     justify-content: center;
+     gap: 15px;
+     margin-top: 10px;
+ }
+ 
+ .ytd-wins-loss .value-box {
+     background: white;
+     color: black;
+     padding: 12px;
+     border-radius: 4px;
+     font-weight: bold;
+     min-width: 30px;
+     text-align: center;
+ }
+ 
+ /* Mobile responsive styles for YTD section */
+ @media (max-width: 768px) {
+     .ytd-wins-loss {
+         padding: 0px;
+         border-radius: 4px;
+         min-width: 70px;
+         max-width: 90px;
+         margin: 0 auto;
+     }
+     
+     .ytd-wins-loss .ytd-label {
+         font-size: 6px;
+         line-height: 0px;
+         margin-bottom: 0px;
+         font-weight: bold;
+     }
+     
+     .ytd-wins-loss .wins-loss-label {
+         font-size: 5px;
+         line-height: 0px;
+         margin-bottom: 0px;
+         font-weight: normal;
+     }
+     
+     .ytd-wins-loss .values-container {
+         gap: 4px;
+         margin-top: 3px;
+         flex-wrap: nowrap;
+     }
+     
+     .ytd-wins-loss .value-box {
+         padding: 1px;
+         border-radius: 2px;
+         min-width: 15px;
+         font-size: 7px;
+         font-weight: bold;
+         flex: 1;
+         text-align: center;
+     }
+ }
+ 
+ /* Extra small mobile devices */
+ @media (max-width: 480px) {
+     .ytd-wins-loss {
+         padding: 0px;
+         min-width: 60px;
+         max-width: 80px;
+     }
+     
+     .ytd-wins-loss .ytd-label {
+         font-size: 5px;
+     }
+     
+     .ytd-wins-loss .wins-loss-label {
+         font-size: 4px;
+     }
+     
+     .ytd-wins-loss .value-box {
+         padding: 2px 3px;
+         font-size: 6px;
+         min-width: 12px;
+     }
+     
+     .ytd-wins-loss .values-container {
+         gap: 3px;
+     }
+ }
+ 
+ /* Mobile styles for left side (Today/Date) */
+ @media (max-width: 768px) {
+     .sports-flex-start {
+         display: flex !important;
+         flex-direction: column !important;
+         align-items: flex-start !important;
+         justify-content: center !important;
+         padding: 5px 0 !important;
+     }
+     
+     .sports-flex-start div {
+         display: flex !important;
+         flex-direction: column !important;
+         align-items: flex-start !important;
+     }
+     
+     .sports-flex-start span {
+         font-size: 8px !important;
+         line-height: 1.2 !important;
+         margin-bottom: 2px !important;
+     }
+     
+     .sports-flex-start span:first-child {
+         font-size: 8px !important;
+         font-weight: bold !important;
+     }
+     
+     .sports-flex-start span:last-child {
+         font-size: 7px !important;
+         color: white !important;
+     }
+     
+     /* Mobile styles for right side (2025 YTD Wins Loss) */
+     .sports-flex-end {
+         display: flex !important;
+         flex-direction: column !important;
+         align-items: center !important;
+         justify-content: center !important;
+         padding: 5px 0 !important;
+         width: 100% !important;
+     }
+     
+     .sports-flex-end .ytd-wins-loss {
+         width: 100% !important;
+         max-width: 90px !important;
+         margin: 0 auto !important;
+     }
+ }
+ 
  /* Hide "Login Required" text on mobile devices */
  @media (max-width: 768px) {
      .login-text {
          display: none !important;
      }
  }
+ .sports-flex-start {
+    display: flex
+;
+    align-content: center;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+}
 </style>
 
 <div>
@@ -352,15 +514,22 @@ a:hover{
             <div class="sports-data-division-wrapper" id="overtime" style="width: 100%;">
                 <div class="sports-data-header">
                     <div class="col-sm-4 sports-flex-start">
-                        <!-- <span>OU</span> -->
+                            <span style="cursor:pointer; color: #FF6600;; font-weight: bold;" onclick="window.location.href='{{url('cfb4core')}}';">Today</span>
+                            <span id="date_today" style="color: white; margin-top: 2px;">{{ $zeroTeamData->first()->home ?? '' }}</span>
                     </div>
                     <div class="col-sm-4 sports-flex-center">
                         <h2>CFB 4 Core</h2>
                         <span id="middletext">{{ $zeroTeamData->first()->line ?? '' }}</span>
                     </div>
                     <div class="col-sm-4 sports-flex-end">
-                        <span style="cursor:pointer" onclick="window.location.href='{{url('cfb4core')}}';">Today</span>
-                        <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
+                        <div class="ytd-wins-loss">
+                            <span class="ytd-label">2025 YTD</span>
+                            <span class="wins-loss-label">Wins Loss</span>
+                            <div class="values-container">
+                                <div class="value-box">{{ $zeroTeamData->first()->away ?? '0' }}</div>
+                                <div class="value-box">{{ $zeroTeamData->first()->day ?? '0' }}</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div> 
@@ -597,6 +766,143 @@ a:hover{
                     @endforeach
                 @endforeach
             </div>
+
+            <!-- Series-based view (hidden by default) -->
+            <div class="nfl-container06" id="series-view" style="display: none;">
+                @php
+                    // Teams are already sorted by ranking, no need to group by conference
+                    $currentConference = '';
+                @endphp
+
+                <!-- Series 5 Section -->
+                @if($series5Teams->count() > 0)
+                    <div style="margin-bottom: 30px; width: 100%;">
+                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SERIES 5</h2>
+                        
+                        @foreach ($series5Teams as $index => $data)
+                            @if($data->conference !== $currentConference)
+                                @php $currentConference = $data->conference; @endphp
+                                <!-- Display conference header -->
+                                <div class="nfl-container07" style="height: 70px; display: flex;">
+                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                        <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                    </div>
+                                    <div class="nfl-container09">
+                                        <h1 class="nfl-text025">Line</h1>
+                                    </div>
+                                    <div class="nfl-container10">
+                                        <h1 class="nfl-text025">Home</h1>
+                                    </div>
+                                    <div class="nfl-container12">
+                                        <h1 class="nfl-text025">Favs</h1>
+                                    </div>
+                                    <div class="nfl-container11">
+                                        <h1 class="nfl-text025">Away</h1>
+                                    </div>
+                                    <div class="nfl-container14">
+                                        <h1 class="nfl-text025">Dogs</h1>
+                                    </div>
+                                    <div class="nfl-container12">
+                                        <h1 class="nfl-text025">Foe</h1>
+                                    </div>
+                                    <div class="nfl-container15">
+                                        <h1 class="nfl-text025">Status</h1>
+                                    </div>
+                                </div>
+                            @endif
+             
+                            <!-- Team row -->
+                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                        @endforeach
+                    </div>
+                @endif
+
+                <!-- Series 4 Section -->
+                @if($series4Teams->count() > 0)
+                    <div style="margin-bottom: 30px; width: 100%;">
+                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SERIES 4</h2>
+                        
+                        @foreach ($series4Teams as $index => $data)
+                            @if($data->conference !== $currentConference)
+                                @php $currentConference = $data->conference; @endphp
+                                <!-- Display conference header -->
+                                <div class="nfl-container07" style="height: 70px; display: flex;">
+                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                        <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                    </div>
+                                    <div class="nfl-container09">
+                                        <h1 class="nfl-text025">Line</h1>
+                                    </div>
+                                    <div class="nfl-container10">
+                                        <h1 class="nfl-text025">Home</h1>
+                                    </div>
+                                    <div class="nfl-container12">
+                                        <h1 class="nfl-text025">Favs</h1>
+                                    </div>
+                                    <div class="nfl-container11">
+                                        <h1 class="nfl-text025">Away</h1>
+                                    </div>
+                                    <div class="nfl-container14">
+                                        <h1 class="nfl-text025">Dogs</h1>
+                                    </div>
+                                    <div class="nfl-container12">
+                                        <h1 class="nfl-text025">Foe</h1>
+                                    </div>
+                                    <div class="nfl-container15">
+                                        <h1 class="nfl-text025">Status</h1>
+                                    </div>
+                                </div>
+                            @endif
+             
+                            <!-- Team row -->
+                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                        @endforeach
+                    </div>
+                @endif
+
+                <!-- Sleeper Cell Section -->
+                @if($sleeperCellTeams->count() > 0)
+                    <div style="margin-bottom: 30px; width: 100%;">
+                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SLEEPER CELL</h2>
+                        
+                        @foreach ($sleeperCellTeams as $index => $data)
+                            @if($data->conference !== $currentConference)
+                                @php $currentConference = $data->conference; @endphp
+                                <!-- Display conference header -->
+                                <div class="nfl-container07" style="height: 70px; display: flex;">
+                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                        <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                    </div>
+                                    <div class="nfl-container09">
+                                        <h1 class="nfl-text025">Line</h1>
+                                    </div>
+                                    <div class="nfl-container10">
+                                        <h1 class="nfl-text025">Home</h1>
+                                    </div>
+                                    <div class="nfl-container12">
+                                        <h1 class="nfl-text025">Favs</h1>
+                                    </div>
+                                    <div class="nfl-container11">
+                                        <h1 class="nfl-text025">Away</h1>
+                                    </div>
+                                    <div class="nfl-container14">
+                                        <h1 class="nfl-text025">Dogs</h1>
+                                    </div>
+                                    <div class="nfl-container12">
+                                        <h1 class="nfl-text025">Foe</h1>
+                                    </div>
+                                    <div class="nfl-container15">
+                                        <h1 class="nfl-text025">Status</h1>
+                                    </div>
+                                </div>
+                            @endif
+             
+                            <!-- Team row -->
+                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                        @endforeach
+                    </div>
+                @endif
+            </div>
             
             <div class="" style="text-align: center; width: 100%; margin-top:50px;">
                 <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
@@ -611,10 +917,10 @@ $(document).ready(function () {
     function updateButtonText() {
         if ($(window).width() < 768) {
             // Mobile view
-            $('#toggle-view').text('View All');
+            $('#toggle-view').text('View Active');
         } else if ($(window).width() >= 768 && $(window).width() <= 1024) {
             // Tablet view
-            $('#toggle-view').text('View All');
+            $('#toggle-view').text('View Active');
         } else {
             // Desktop view
             $('#toggle-view').text('View Active');
@@ -646,26 +952,24 @@ $(document).ready(function () {
 
     // Toggle the view button functionality
     $('#toggle-view').on('click', function () {
-        var isActiveView = $(this).text() === "View Active"; // Check if currently active teams are being shown
-
-        if (isActiveView) {
-            // Show only active teams
-            $('.nfl-container18').each(function () {
-                if ($(this).data('active') === 'yes') {
-                    $(this).css('display', 'flex'); // Set display to flex for active teams
-                } else {
-                    $(this).css('display', 'none'); // Hide non-active teams
-                }
+        var currentText = $(this).text().trim();
+        console.log('Button clicked, current text:', currentText);
+        console.log('Conference view exists:', $('.nfl-container06').first().length);
+        console.log('Series view exists:', $('#series-view').length);
+        
+        if (currentText === "View Active" || currentText === "Show Active") {
+            console.log('Switching to series view');
+            $('.nfl-container06').first().fadeOut(300, function() {
+                $('#series-view').fadeIn(300);
             });
             $(this).text("View All");
         } else {
-            // Show all teams
-            $('.nfl-container18').css('display', 'flex'); // Set display to flex for all teams
+            console.log('Switching to conference view');
+            $('#series-view').fadeOut(300, function() {
+                $('.nfl-container06').first().fadeIn(300);
+            });
             $(this).text("View Active");
         }
-
-        // Update conference headers visibility
-        updateConferenceHeaders();
     });
 
     // Initial conference headers update

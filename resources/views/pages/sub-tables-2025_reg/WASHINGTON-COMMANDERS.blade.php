@@ -761,7 +761,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;padding: 3px 0px;">
-                    <h6>13-32 oU Aw Gm ( 1-12 $L )</h6>
+                    <h6>13-33 oU Aw Gm ( 1-13 $L )</h6>
                 </div>
             </div>
             

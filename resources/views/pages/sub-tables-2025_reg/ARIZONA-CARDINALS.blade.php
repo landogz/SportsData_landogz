@@ -769,7 +769,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>21-8 ( 11-4 Ø BB L ) vs -500</h6>
+                    <h6>21-9 ( 11-5 Ø BB L ) vs -500</h6>
                 </div>
             </div>
             

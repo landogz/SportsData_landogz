@@ -14,8 +14,14 @@ class Margins extends Model
     protected $fillable = [
         'team_id',
         'opposite_team_id',
+        'rot1',
+        'rot2',
         'text1',
         'text2',
+        'text3',
+        'text4',
+        'logo',
+        'duplicate',
         'result',
         'rating',
         'sport'
@@ -23,6 +29,8 @@ class Margins extends Model
 
     protected $casts = [
         'team_id' => 'integer',
+        'rot1' => 'string',
+        'rot2' => 'string',
     ];
 
     // Relationship with Teams model
