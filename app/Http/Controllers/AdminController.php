@@ -684,7 +684,7 @@ public function cfb4(){
      // Perform the INNER JOIN between cfb4s and teams based on team_id and id
      $allTeamsWithCfb4 = DB::table('cfb4s')
      ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
-     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('cfb4s.game', 'today') // Additional condition on 'game yday/today'
      ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
      ->get();
@@ -704,7 +704,7 @@ public function cfb4(){
      // Perform the INNER JOIN between cfb4s and teams based on team_id and id for yesterday
      $allTeamsWithCfb4_yesterday = DB::table('cfb4s')
      ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
-     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('cfb4s.game', 'yesterday') // Additional condition on 'game yday/today'
      ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
      ->get();
@@ -760,6 +760,7 @@ public function cfb4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'series' => null,
                 'status' => null,
                 'dup_line' => null,
                 'Active' => 'no',
@@ -897,6 +898,16 @@ public function cfb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['status' => $value]);
 
+        } elseif ($validated['column'] === 'series') {
+            // Convert empty string to null for series field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the series field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['series' => $value]);
+
         } else {
             // For other columns, use the original logic
             DB::table('cfb4s')
@@ -934,6 +945,8 @@ public function fetchSettings_cfb4(Request $request) {
             <tr>
                 <th>Middle Text</th>
                 <th>Date</th>
+                <th>Win</th>
+                <th>Loss</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -943,6 +956,8 @@ public function fetchSettings_cfb4(Request $request) {
             $output .= '<tr>
                 <td>' . $employee->line . '</td>
                 <td>' . $employee->home . '</td>
+                <td>' . $employee->away . '</td>
+                <td>' . $employee->day . '</td>
                 <td>
                     <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
                 </td>
@@ -974,7 +989,9 @@ public function updateSettings_cfb4(Request $request) {
     // Prepare the data to be updated
     $empData = [
         'line' => $request->middletext_today,
-        'home' => $request->date_today
+        'home' => $request->date_today,
+        'away' => $request->win_today,
+        'day' => $request->loss_today
     ];
 
     // Update the record in the database

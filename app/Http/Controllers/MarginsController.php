@@ -25,20 +25,21 @@ class MarginsController extends Controller
         $output = '';
         
         if ($margins->count() > 0) {
-            $output .= '<div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>Main Team</th>
-                            <th>Logo Displayed</th>
-                            <th>Title</th>
-                            <th>Synopsis</th>
-                            <th>Result</th>
-                            <th>Rating</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>';
+        $output .= '<div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center" style="min-width: 40px;">+</th>
+                        <th class="text-center" style="min-width: 120px;">Main Team</th>
+                        <th class="text-center" style="min-width: 60px;">Rot #</th>
+                        <th class="text-center" style="min-width: 120px;">Logo Displayed</th>
+                        <th class="text-center" style="min-width: 80px;">Result</th>
+                        <th class="text-center" style="min-width: 80px;">Rating</th>
+                        <th class="text-center" style="min-width: 100px;">Double Top</th>
+                        <th class="text-center" style="min-width: 100px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>';
             
             foreach ($margins as $margin) {
                 // Result image based on status
@@ -63,7 +64,7 @@ class MarginsController extends Controller
                         $resultImage = '<img src="img/adds/ghost.png" alt="Ghost" style="width: 24px; height: 24px;">';
                         break;
                     default:
-                        $resultImage = '<img src="img/adds/null.png" alt="Unknown" style="width: 24px; height: 24px;">';
+                        $resultImage = '';
                 }
                 
                 // Rating display
@@ -104,31 +105,85 @@ class MarginsController extends Controller
                     $oppositeTeamDisplay = ($margin->opposite_team_name ?? 'Unknown Team');
                 }
                 
-                $output .= '<tr>
-                    <td>' . $mainTeamDisplay . '</td>
-                    <td>' . $oppositeTeamDisplay . '</td>
-                    <td>' . ($margin->text1 ?? '') . '</td>
-                    <td>' . strip_tags(substr($margin->text2, 0, 100)) . (strlen($margin->text2) > 100 ? '...' : '') . '</td>
-                    <td>' . $resultImage . '</td>
-                    <td>' . $ratingDisplay . '</td>
-                    <td>
-                        <button class="btn btn-sm btn-warning me-1" onclick="editMargin(' . $margin->id . ')">
+                // Logo Displayed team display with logo
+                $logoDisplayedTeam = '';
+                if ($margin->logo) {
+                    $logoTeam = DB::table('teams')->where('team_id', $margin->logo)->first();
+                    if ($logoTeam) {
+                        if ($logoTeam->logo && $logoTeam->logo !== '') {
+                            $logoDisplayedTeam = '<div class="d-flex align-items-center">
+                                <img src="' . asset($logoTeam->logo) . '" alt="' . ($logoTeam->team_name ?? 'Team') . '" style="width: 24px; height: 24px; margin-right: 8px;">
+                                <span>' . ($logoTeam->team_name ?? 'Unknown Team') . '</span>
+                            </div>';
+                        } else {
+                            $logoDisplayedTeam = ($logoTeam->team_name ?? 'Unknown Team');
+                        }
+                    } else {
+                        $logoDisplayedTeam = 'Team not found';
+                    }
+                } else {
+                    $logoDisplayedTeam = 'Not set';
+                }
+
+            $output .= '<tr class="align-middle">
+                <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary expand-btn" onclick="toggleDetails(' . $margin->id . ')" title="Show Details">
+                        <i class="fas fa-plus" id="icon-' . $margin->id . '"></i>
+                    </button>
+                </td>
+                <td class="text-center">' . $mainTeamDisplay . '</td>
+                <td class="text-center"><span class="badge bg-secondary">' . e($margin->rot1 ?? 'N/A') . '</span></td>
+                <td class="text-center">' . $logoDisplayedTeam . '</td>
+                <td class="text-center">' . $resultImage . '</td>
+                <td class="text-center">' . $ratingDisplay . '</td>
+                <td class="text-center">' . ($margin->duplicate == 1 ? '<span class="badge bg-success"><i class="fas fa-check"></i> Yes</span>' : '<span class="badge bg-secondary"><i class="fas fa-times"></i> No</span>') . '</td>
+                <td class="text-center">
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-sm btn-warning" onclick="editMargin(' . $margin->id . ')" title="Edit Margin" data-bs-toggle="tooltip">
                             <i class="fas fa-edit"></i>
                         </button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteMargin(' . $margin->id . ')">
+                        <button class="btn btn-sm btn-danger" onclick="deleteMargin(' . $margin->id . ')" title="Delete Margin" data-bs-toggle="tooltip">
                             <i class="fas fa-trash"></i>
                         </button>
-                    </td>
-                </tr>';
+                    </div>
+                </td>
+            </tr>
+            <tr id="details-' . $margin->id . '" class="details-row" style="display: none;">
+                <td colspan="8" style="padding: 20px;">
+                    <div class="card">
+                        <div class="card-body" style="padding: 20px;">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3"><i class="fas fa-users me-2"></i>Team Details</h6>
+                                    <p class="mb-2"><strong>Main Team:</strong> ' . $mainTeamDisplay . '</p>
+                                    <p class="mb-2"><strong>Rot #:</strong> <span class="badge bg-secondary">' . e($margin->rot1 ?? 'N/A') . '</span></p>
+                                    <p class="mb-2"><strong>Title:</strong> ' . e($margin->text1 ?? 'N/A') . '</p>
+                                    <p class="mb-2"><strong>Synopsis:</strong> ' . strip_tags(substr($margin->text2 ?? '', 0, 200)) . ((isset($margin->text2) && strlen(strip_tags($margin->text2)) > 200) ? '...' : '') . '</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-success mb-3"><i class="fas fa-handshake me-2"></i>Opposite Team Details</h6>
+                                    <p class="mb-2"><strong>Opposite Team:</strong> ' . $oppositeTeamDisplay . '</p>
+                                    <p class="mb-2"><strong>Rot #:</strong> <span class="badge bg-secondary">' . e($margin->rot2 ?? 'N/A') . '</span></p>
+                                    <p class="mb-2"><strong>Title Opposite Team:</strong> ' . e($margin->text3 ?? 'N/A') . '</p>
+                                    <p class="mb-2"><strong>Synopsis Opposite Team:</strong> ' . strip_tags(substr($margin->text4 ?? '', 0, 200)) . ((isset($margin->text4) && strlen(strip_tags($margin->text4)) > 200) ? '...' : '') . '</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>';
             }
             
             $output .= '</tbody>
                 </table>
             </div>';
         } else {
-            $output = '<div class="alert alert-info text-center">
-                <i class="fas fa-info-circle me-2"></i>
-                No margins found. Add your first margin using the form above.
+            $output = '<div class="alert alert-info text-center py-4">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                    <h5 class="mb-2">No Margins Found</h5>
+                    <p class="mb-0 text-muted">Start by adding your first margin using the form above.</p>
+                </div>
             </div>';
         }
         
@@ -140,18 +195,30 @@ class MarginsController extends Controller
         try {
             $validated = $request->validate([
                 'team_id' => 'required|integer',
-                'opposite_team_id' => 'required|integer',
+                'opposite_team_id' => 'nullable|integer',
+                'rot1' => 'nullable|string|max:20',
+                'rot2' => 'nullable|string|max:20',
                 'text1' => 'nullable|string|max:255',
                 'text2' => 'nullable|string',
-                'result' => 'required|string|in:Win,Loss,Rain,Rain1,Push,Ghost',
+                'text3' => 'nullable|string|max:255',
+                'text4' => 'nullable|string',
+                'logo' => 'nullable|integer',
+                'duplicate' => 'nullable|integer|in:0,1',
+                'result' => 'nullable|string|in:Win,Loss,Rain,Rain1,Push,Ghost',
                 'rating' => 'required|string|in:1,2,Pass'
             ]);
 
             $margin = DB::table('margins')->insert([
                 'team_id' => $validated['team_id'],
                 'opposite_team_id' => $validated['opposite_team_id'],
+                'rot1' => $validated['rot1'] ?? null,
+                'rot2' => $validated['rot2'] ?? null,
                 'text1' => $validated['text1'],
                 'text2' => $validated['text2'],
+                'text3' => $validated['text3'] ?? null,
+                'text4' => $validated['text4'] ?? null,
+                'logo' => $validated['logo'],
+                'duplicate' => $validated['duplicate'] ?? 0,
                 'result' => $validated['result'],
                 'rating' => $validated['rating'],
                 'sport' => (str_contains(request()->url(), 'nfl4') || str_contains(request()->header('referer'), 'nfl4')) ? 'NFL' : 'CFB',
@@ -200,10 +267,16 @@ class MarginsController extends Controller
         try {
             $validated = $request->validate([
                 'team_id' => 'required|integer',
-                'opposite_team_id' => 'required|integer',
+                'opposite_team_id' => 'nullable|integer',
+                'rot1' => 'nullable|string|max:20',
+                'rot2' => 'nullable|string|max:20',
                 'text1' => 'nullable|string|max:255',
                 'text2' => 'nullable|string',
-                'result' => 'required|string|in:Win,Loss,Rain,Rain1,Push,Ghost',
+                'text3' => 'nullable|string|max:255',
+                'text4' => 'nullable|string',
+                'logo' => 'required|integer',
+                'duplicate' => 'nullable|integer|in:0,1',
+                'result' => 'nullable|string|in:Win,Loss,Rain,Rain1,Push,Ghost',
                 'rating' => 'required|string|in:1,2,Pass'
             ]);
 
@@ -212,8 +285,14 @@ class MarginsController extends Controller
                 ->update([
                     'team_id' => $validated['team_id'],
                     'opposite_team_id' => $validated['opposite_team_id'],
+                    'rot1' => $validated['rot1'] ?? null,
+                    'rot2' => $validated['rot2'] ?? null,
                     'text1' => $validated['text1'],
                     'text2' => $validated['text2'],
+                    'text3' => $validated['text3'] ?? null,
+                    'text4' => $validated['text4'] ?? null,
+                    'logo' => $validated['logo'],
+                    'duplicate' => $validated['duplicate'] ?? 0,
                     'result' => $validated['result'],
                     'rating' => $validated['rating'],
                     'updated_at' => now()

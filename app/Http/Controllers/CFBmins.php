@@ -192,13 +192,51 @@ class CFBmins extends Controller
             }
         }
 
+        // Create series-based grouping for active teams only, ordered by team ranking
+        $activeTeams = $allCombinedData->where('Active', 'yes');
+        
+        // Get teams for each series and sort by their original conference order
+        $series5Teams = $activeTeams->where('series', 'Series 5')->sortBy(function($team) {
+            // Sort by conference order (Teams Ranked 1-4, 5-8, 9-12, etc.)
+            $conferenceOrder = [
+                'Teams Ranked 1-4' => 1,
+                'Teams Ranked 5-8' => 2, 
+                'Teams Ranked 9-12' => 3,
+                'Teams Ranked 13-18' => 4,
+                'Teams Ranked 19-24' => 5
+            ];
+            return $conferenceOrder[$team->conference] ?? 999;
+        });
+        
+        $series4Teams = $activeTeams->where('series', 'Series 4')->sortBy(function($team) {
+            $conferenceOrder = [
+                'Teams Ranked 1-4' => 1,
+                'Teams Ranked 5-8' => 2, 
+                'Teams Ranked 9-12' => 3,
+                'Teams Ranked 13-18' => 4,
+                'Teams Ranked 19-24' => 5
+            ];
+            return $conferenceOrder[$team->conference] ?? 999;
+        });
+        
+        $sleeperCellTeams = $activeTeams->where('series', 'Sleeper Cell')->sortBy(function($team) {
+            $conferenceOrder = [
+                'Teams Ranked 1-4' => 1,
+                'Teams Ranked 5-8' => 2, 
+                'Teams Ranked 9-12' => 3,
+                'Teams Ranked 13-18' => 4,
+                'Teams Ranked 19-24' => 5
+            ];
+            return $conferenceOrder[$team->conference] ?? 999;
+        });
+
         // Get zero team data for header
         $zeroTeamData = DB::table('cfb4s')
             ->where('team_id', 0)
             ->where('game', 'today')
             ->get();
 
-        return view('pages.cfb4core', compact('combinedData', 'zeroTeamData'));
+        return view('pages.cfb4core', compact('combinedData', 'zeroTeamData', 'series5Teams', 'series4Teams', 'sleeperCellTeams'));
     }
 
     public function cfb4corey(){
@@ -242,13 +280,51 @@ class CFBmins extends Controller
             }
         }
 
+        // Create series-based grouping for active teams only, ordered by team ranking
+        $activeTeams = $allCombinedData->where('Active', 'yes');
+        
+        // Get teams for each series and sort by their original conference order
+        $series5Teams = $activeTeams->where('series', 'Series 5')->sortBy(function($team) {
+            // Sort by conference order (Teams Ranked 1-4, 5-8, 9-12, etc.)
+            $conferenceOrder = [
+                'Teams Ranked 1-4' => 1,
+                'Teams Ranked 5-8' => 2, 
+                'Teams Ranked 9-12' => 3,
+                'Teams Ranked 13-18' => 4,
+                'Teams Ranked 19-24' => 5
+            ];
+            return $conferenceOrder[$team->conference] ?? 999;
+        });
+        
+        $series4Teams = $activeTeams->where('series', 'Series 4')->sortBy(function($team) {
+            $conferenceOrder = [
+                'Teams Ranked 1-4' => 1,
+                'Teams Ranked 5-8' => 2, 
+                'Teams Ranked 9-12' => 3,
+                'Teams Ranked 13-18' => 4,
+                'Teams Ranked 19-24' => 5
+            ];
+            return $conferenceOrder[$team->conference] ?? 999;
+        });
+        
+        $sleeperCellTeams = $activeTeams->where('series', 'Sleeper Cell')->sortBy(function($team) {
+            $conferenceOrder = [
+                'Teams Ranked 1-4' => 1,
+                'Teams Ranked 5-8' => 2, 
+                'Teams Ranked 9-12' => 3,
+                'Teams Ranked 13-18' => 4,
+                'Teams Ranked 19-24' => 5
+            ];
+            return $conferenceOrder[$team->conference] ?? 999;
+        });
+
         // Get zero team data for header
         $zeroTeamData = DB::table('cfb4s')
             ->where('team_id', 0)
             ->where('game', 'yesterday')
             ->get();
 
-        return view('pages.cfb4corey', compact('combinedData', 'zeroTeamData'));
+        return view('pages.cfb4corey', compact('combinedData', 'zeroTeamData', 'series5Teams', 'series4Teams', 'sleeperCellTeams'));
     }
 
 }
