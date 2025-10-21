@@ -341,17 +341,265 @@ document.addEventListener('DOMContentLoaded', function() {
         </thead>
 
         <tbody class="table_ou">
-        @foreach ($teamStats as $stat)
+        <tr>
+                <td class="first-column">TENNESSEE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
+                <td class="categories-border-right">9/7</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20 - 12</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-8'</td>
+                <td class="categories-border-right">HFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-8'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">42'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+     
+            <tr>
+                <td class="first-column">@ Indianapolis</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
+                <td class="categories-border-right">9/14</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>28 - 29</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-1</td>
+                <td class="categories-border-right">RFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-1</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">43</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">OVR</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>    
+
+
+            <tr>
+                <td class="first-column">@ LA Chargers •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
+                <td class="categories-border-right">9/21</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20 - 23</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;2'</td>
+                <td class="categories-border-right">RDL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;2'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">45'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+            <tr>
+                <td class="first-column">CINCINNATI M</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
+                <td class="categories-border-right">9/29</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28 - 3</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+                <td class="categories-border-right">HFW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">44'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+            
+            
+            <tr>
+                <td class="first-column">@ Philadelphia</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
+                <td class="categories-border-right">10/5</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21 - 17</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;4</td>
+                <td class="categories-border-right">ADW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;4</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">43'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">n NY Jets *</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
+                <td class="categories-border-right">10/12</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>13 - 11</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+                <td class="categories-border-right">NFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">43'</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+            </tr>
+
+<tr>
+    <td class="first-column">NY GIANTS</td>
+    <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
+    <td class="categories-border-right">10/19</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+                <td class="categories-border-right"></td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                @auth
+                <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">40</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
+                    </div>
+                </td>
+                @else
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+</tr>
+                         @foreach ($teamStats as $stat)
 
         <tr>
             <td class="first-column">{{  $stat->team_name }}</td>
+            <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
                 <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
         @auth
             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
            
             <td>{{ $stat->points_summary }}</td>
-            <td  style="text-align: center;">&nbsp;&nbsp;-{{ $stat->game_line }}'</td>
+            <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;{{ $stat->game_line }}</td>
              <td class="categories-border-right">HFL</td>
+             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
                @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -359,42 +607,150 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="text-align: center;">&nbsp;&nbsp;-3'</td>
+                <td  style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                 @endauth
-            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
-                    <td  colspan="2" class="first-column" style="text-align: center !important;">Z</td>
+               
+             <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                   @endauth   
         
         </tr>
 
 @endforeach
-        <tr class="site-foe">
+            <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
-                <td class="categories-border-right text-center"></td>
-                <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
-                <td colspan="3">GAME NO. MRT</td>
+                <td style="color: white !important;"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-    
-
-           
-            @forelse($games as $game)
+                        @forelse($games as $game)
             <tr>
                  <td class="first-column">{{ $game->team_name }} •</td>
+                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
                 <td class="categories-border-right">   
                     {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td  colspan="2" class="first-column" style="text-align: center !important;">N1</td>
+          
            
                 
             </tr>
         @empty
         
         @endforelse
+
+            <tr>
+                <td class="first-column">NY GIANTS</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
+                <td class="categories-border-right">10/19</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">DALLAS</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N7</td>
+                <td class="categories-border-right">10/26</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">@ Houston</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
+                <td class="categories-border-right">11/2</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">LAS VEGAS • T</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
+                <td class="categories-border-right">11/6</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">KANSAS CITY •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
+                <td class="categories-border-right">11/16</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
+                <td class="categories-border-right">11/23</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">@ Washington</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
+                <td class="categories-border-right">11/30</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">@ Las Vegas •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
+                <td class="categories-border-right">12/7</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">6-0 ATS Game Thirteen</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">GREEN BAY</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
+                <td class="categories-border-right">12/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">JACKSONVILLE</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
+                <td class="categories-border-right">12/21</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">@ Kansas City • T</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
+                <td class="categories-border-right">12/25</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">LA CHARGERS •</td>
+                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y3</td>
+                <td class="categories-border-right">1/4</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
        
          
        
@@ -414,7 +770,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
-        <h6 class="fourteen-px">HOME: @auth 5-5 @else 🔒 @endauth • AWAY: @auth 4-3 @else 🔒 @endauth • FAVS: @auth 4-4 @else 🔒 @endauth • DOGS: @auth 5-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">HOME: @auth 5-5 @else 🔒 @endauth • AWAY: @auth 4-4 @else 🔒 @endauth • FAVS: @auth 4-5 @else 🔒 @endauth • DOGS: @auth 5-4 @else 🔒 @endauth</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper" style="    padding: 10px;">
@@ -552,7 +908,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>@auth
-                <h6>16-21</h6>
+                <h6>16-22</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -566,14 +922,14 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>@auth
-                <h6>11-16</h6>
+                <h6>12-16</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>@auth
-                <h6>10-17</h6>
+                <h6>10-18</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth

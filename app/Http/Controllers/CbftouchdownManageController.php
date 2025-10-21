@@ -305,9 +305,9 @@ $query2 = DB::table('upcoming_events as ue1')
         DB::raw('ue2.game_date as event_datetime_input')
     ]);
 
-// ✅ Combine both (upcoming games)
+// ✅ games
 $games[$teamName] = DB::query()
-    ->fromSub($query1->unionAll($query2), 'combined')
+    ->fromSub($query1, 'combined')
     ->orderBy('event_datetime_input', 'asc')
     ->get();
 
