@@ -69,6 +69,8 @@ class WeatherForecast extends Controller
         ])->get("https://api.weather.gov/points/{$lat},{$lon}")->json();
 
         $forecastUrl = $point['properties']['forecastHourly'] ?? null;
+        $forecastUrl2 = $point['properties']['forecast'] ?? null;
+        
 
         if (!$forecastUrl) {
             return response()->json(['error' => 'Forecast URL not found'], 500);
@@ -78,8 +80,12 @@ class WeatherForecast extends Controller
         $forecast = Http::withHeaders([
             'User-Agent' => 'MyLaravelApp (me@example.com)',
         ])->get($forecastUrl)->json();
+        $forecast2 = Http::withHeaders([
+            'User-Agent' => 'MyLaravelApp (me@example.com)',
+        ])->get($forecastUrl2)->json();
 
         $periods = $forecast['properties']['periods'] ?? [];
+        $periods2 = $forecast2['properties']['periods'] ?? [];
 
         // Step 3: Check for event_date
         $eventDate = $fetchid->event_datetime_input;
@@ -97,22 +103,33 @@ class WeatherForecast extends Controller
     //     $eventDateFormatted = null; // or fallback default
     // }
 
-        if ($eventDate) {
-            $startOfDay = Carbon::parse($eventDate)->startOfDay();
-            $endOfDay   = Carbon::parse($eventDate)->endOfDay();
+       if ($eventDate) {
+    $startOfDay = Carbon::parse($eventDate)->startOfDay();
+    $endOfDay   = Carbon::parse($eventDate)->endOfDay();
 
-            $periods = collect($periods)->filter(function ($period) use ($startOfDay, $endOfDay) {
-                $pStart = Carbon::parse($period['startTime']);
-                return $pStart->between($startOfDay, $endOfDay);
-            })->values();
-        }
+    $periods = collect($periods)->filter(function ($period) use ($startOfDay, $endOfDay) {
+        $pStart = Carbon::parse($period['startTime']);
+        $pEnd   = Carbon::parse($period['endTime']);
+
+        // ✅ Check if the event day is within the forecast period range
+        return $startOfDay->between($pStart, $pEnd);
+    })->values();
+      $periods2 = collect($periods2)->filter(function ($period2) use ($startOfDay, $endOfDay) {
+        $pStart2 = Carbon::parse($period2['startTime']);
+        $pEnd2   = Carbon::parse($period2['endTime']);
+
+        // ✅ Check if the event day is within the forecast period range
+        return $startOfDay->between($pStart2, $pEnd2);
+    })->values();
+    }
+
        $shortForecast = $periods[0]['shortForecast'] ?? null;
        $temperature =  $periods[0]['temperature'] ?? null;
-       $detailedForecast =  $periods[0]['detailedForecast']?? null;
+       $detailedForecast =  $periods2[0]['detailedForecast']?? null;
        $rainChance =  $periods[0]['probabilityOfPrecipitation']['value']?? null;
        $windSpeed = $periods[0]['windSpeed']?? null;
        $windDirection = $periods[0]['windDirection']?? null;
-       $time = $periods[0]['startTime']?? 'FTIME';
+       $time = $periods[0]['startTime'] ?? 'FTIME';
        $icon = '';
          switch (true) {
             case str_contains($shortForecast, 'Patchy Fog then Partly Sunny'):
