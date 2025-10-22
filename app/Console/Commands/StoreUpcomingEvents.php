@@ -91,7 +91,7 @@ class StoreUpcomingEvents extends Command
             ->whereIn('odds_data.league_id', [1, 2]) // only leagues 1 and 2
        
             ->get();
-// 
+
         $this->info('📊 Found ' . $records->count() . ' records.');
 
         foreach ($records as $record) {
@@ -107,7 +107,7 @@ class StoreUpcomingEvents extends Command
                     'line' => $record->game_line,
                     'ou' => $record->over_under_result,
                     'role' => $record->role,
-                    'game_date' => $record->game_date,
+                    'game_date' => $record->event_datetime_input,
                     'league' => $record->league_id,
                     
                 ]
