@@ -106,7 +106,7 @@ class StoreUpcomingEvents extends Command
                     'pf_pa' => $record->points_summary,
                     'line' => $record->game_line,
                     'ou' => $record->over_under_result,
-                    'role' => $record->role,
+                    'role' => $record->RH . $record->DF . $record->WLP,
                     'game_date' => $record->event_datetime_input,
                     'league' => $record->league_id,
                     
