@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+
+class StoreUpcomingEvents extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * php artisan store:upcoming_events
+     */
+    protected $signature = 'store:upcoming_events';
+
+    /**
+     * The console command description.
+     */
+    protected $description = 'Store odds and scores into upcoming_events table';
+
+    /**
+     * Execute the console command.
+     */
+    public function handle()
+    {
+        $this->info('Fetching odds and scores...');
+
+        // Example join of odds + scores (adjust table and field names as needed)
+      $records = DB::table('odds as odds_data')
+    ->leftJoin('scores', 'odds_data.event_id', '=', 'scores.event_id')
+    ->leftJoin('teams', 'odds_data.team_id', '=', 'teams.team_id')
+    ->select([
+        DB::raw("
+            CASE 
+                WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
+                ELSE teams.team_name
+            END AS team_name
+        "),
+        DB::raw("
+            CASE 
+                WHEN (scores.home_score + scores.away_score) = 0 THEN ''
+                WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'W'
+                WHEN odds_data.side = 'AWAY' AND scores.away_score > scores.home_score THEN 'W'
+                ELSE 'L'
+            END AS straight_up_result
+        "),
+        DB::raw("
+            CASE 
+                WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
+                WHEN odds_data.side = 'HOME' THEN CONCAT(scores.home_score, '-', scores.away_score)
+                WHEN odds_data.side = 'AWAY' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                ELSE ''
+            END AS points_summary
+        "),
+        DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
+        DB::raw("
+            CASE
+                WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
+                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
+                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Und\")
+                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
+                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' OVR\")
+                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
+                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Tie\")
+                ELSE ''
+            END AS over_under_result
+        "),
+        DB::raw("CASE WHEN odds_data.side = 'HOME' THEN 'H' ELSE 'R' END AS RH"),
+        DB::raw("
+            CASE 
+                WHEN odds_data.game > 0 THEN 'D'
+                WHEN odds_data.game < 0 THEN 'F'
+                ELSE ''
+            END AS DF
+        "),
+        DB::raw("
+            CASE 
+                WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
+                WHEN odds_data.side = 'HOME' AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'W'
+                WHEN odds_data.side = 'AWAY' AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'W'
+                WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                ELSE 'L'
+            END AS WLP
+        "),
+        'odds_data.team_id',
+        'odds_data.event_id',
+        'odds_data.game_date',
+        'odds_data.role',
+        'odds_data.created_at'
+    ])
+    ->whereIn('odds_data.league_id', [1, 2]) // ✅ only these leagues
+    ->whereBetween('odds_data.game_date', [
+        Carbon::now()->subWeeks(2),
+        Carbon::now()->addDays(7)
+    ])
+    ->get();
+
+
+        $this->info('Found ' . $records->count() . ' records.');
+
+        foreach ($records as $record) {
+            DB::table('upcoming_events')->updateOrInsert(
+                [
+                    'event_id' => $record->event_id,
+                    'team_id' => $record->team_id,
+                ],
+                [
+                    'team_name' => $record->team_name,
+                    'straight_up_result' => $record->straight_up_result,
+                    'points_summary' => $record->points_summary,
+                    'game_line' => $record->game_line,
+                    'over_under_result' => $record->over_under_result,
+                    'role' => $record->role,
+                    'game_date' => $record->game_date,
+                    'updated_at' => Carbon::now(),
+                ]
+            );
+        }
+
+        $this->info('✅ Upcoming events table updated successfully.');
+    }
+}

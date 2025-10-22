@@ -501,7 +501,7 @@ $query2 = DB::table('upcoming_events as ue1')
         DB::raw("ue2.pf_pa as points_summary"),
         DB::raw("ue2.line as game_line"),
         DB::raw("ue2.ou as over_under_result"),
-       DB::raw("'' as RH"),
+        DB::raw("'' as RH"),
         DB::raw("'' as DF"),
         DB::raw("ue2.role  as WLP"),
         'ue2.team_id',
