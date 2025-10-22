@@ -113,7 +113,7 @@ class StoreUpcomingEvents extends Command
                     'role' => $record->role,
                     'game_date' => $record->game_date,
                     'league' => $record->league_id,
-                    'updated_at' => Carbon::now(),
+                    
                 ]
             );
         }
