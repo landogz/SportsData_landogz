@@ -85,17 +85,13 @@ class StoreUpcomingEvents extends Command
                 "),
                 'odds_data.team_id',
                 'odds_data.event_id',
-                'odds_data.game_date',
-                'odds_data.role',
+                'odds_data.event_datetime_input',
                 'odds_data.league_id',
             ])
             ->whereIn('odds_data.league_id', [1, 2]) // only leagues 1 and 2
-            ->whereBetween('odds_data.game_date', [
-                Carbon::now()->subWeeks(2),
-                Carbon::now()->addDays(7),
-            ])
+       
             ->get();
-
+// 
         $this->info('📊 Found ' . $records->count() . ' records.');
 
         foreach ($records as $record) {
