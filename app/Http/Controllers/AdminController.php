@@ -830,6 +830,7 @@ public function setyesterday_cfb4(Request $request)
                 'favs' => $record->favs,
                 'dogs' => $record->dogs,
                 'foe' => $record->foe,
+                'series' => $record->series,
                 'status' => $record->status,
                 'Active' => $record->Active,
                 'dup_line' => $record->dup_line,
@@ -851,7 +852,9 @@ public function setyesterday_cfb4(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'series' => null,
                 'status' => null,
+                'Active' => null,
                 'dup_line' => null,
             ]);
 
