@@ -339,14 +339,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td style="text-align: center;">&nbsp;&nbsp;-38'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 
@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 <td class="first-column" style="text-align: center !important;">Z</td>
@@ -375,14 +375,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right"></td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 <td></td>
@@ -400,14 +400,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">RFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td style="text-align: center;">&nbsp;&nbsp;-3'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 @auth
@@ -419,7 +419,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 <td   class="first-column" style="text-align: center !important;">N8</td>
@@ -445,14 +445,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">HFL</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td style="text-align: center;">&nbsp;&nbsp;-2</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 @auth
@@ -464,7 +464,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 <td class="first-column" style="text-align: center !important;">Y2</td>
@@ -480,14 +480,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td style="text-align: center;">&nbsp;&nbsp;-20'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 @auth
@@ -499,7 +499,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 <td class="first-column" style="text-align: center !important;">N15</td>
@@ -515,14 +515,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">RFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td style="text-align: center;">&nbsp;&nbsp;-3'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 @auth
@@ -534,7 +534,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 <td class="first-column" style="text-align: center !important;">N8</td>
@@ -549,14 +549,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right"></td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 <td style="text-align: center;">&nbsp;&nbsp;-7'</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 @auth
@@ -568,7 +568,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
+                    <span style="font-size: 12px;">🔒</span>
                 </td>
                 @endauth
                 <td class="first-column" style="text-align: center !important;">Y1</td>
@@ -644,57 +644,129 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
+                @auth
                 <h6>9-12</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
+                @auth
                 <h6>9-12</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
+                @auth
                 <h6>0-0</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
+                @auth
                 <h6>6-4</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
+                @auth
                 <h6>9-13</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;"> A Fav</h6>
+                @auth
                 <h6>7-12</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
+                @auth
                 <h6>2-1</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
+                @auth
                 <h6>6-10</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
+                @auth
                 <h6>14-23</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
+                @auth
                 <h6>2-1</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
+                @auth
                 <h6>9-12</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
+                @auth
                 <h6>7-12</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div> 
         </div> 
    </div>
@@ -856,57 +928,129 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
+                @auth
                 <h6>7-5</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
+                @auth
                 <h6>7-5</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
+                @auth
                 <h6>0-0</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
+                @auth
                 <h6>6-4</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
+                @auth
                 <h6>7-11</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
+                @auth
                 <h6>6-11</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
+                @auth
                 <h6>1-0</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
+                @auth
                 <h6>0-1</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
+                @auth
                 <h6>6-5</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
+                @auth
                 <h6>2-6</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
+                @auth
                 <h6>8-5</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
+                @auth
                 <h6>2-7</h6>
+                @else
+                <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 12px;">🔒</span>
+                </h6>
+                @endauth
             </div>
         </div>
     </div>
@@ -919,57 +1063,129 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="border-dark-light-green-solid-header-between-white">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Home</h6>
+                    @auth
                     <h6>2-3</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H Fav</h6>
+                    @auth
                     <h6>2-3</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H Dog</h6>
+                    @auth
                     <h6>0-0</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
+                    @auth
                     <h6>0-1</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-dark-light-green-solid-header-between-white">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Away</h6>
+                    @auth
                     <h6>11-7</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>A Fav</h6>
+                    @auth
                     <h6>6-5</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>A Dog</h6>
+                    @auth
                     <h6>5-2</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
+                    @auth
                     <h6>3-4</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Off Win</h6>
+                    @auth
                     <h6>8-10</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
+                    @auth
                     <h6>2-0</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
+                    @auth
                     <h6>7-8</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
+                    @auth
                     <h6>6-2</h6>
+                    @else
+                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                        <span style="font-size: 12px;">🔒</span>
+                    </h6>
+                    @endauth
                 </div>
             </div>
         </div>
