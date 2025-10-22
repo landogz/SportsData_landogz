@@ -417,12 +417,17 @@ $baseQuery = DB::query()
     ->leftJoin('teams as teams', 'odds_data.team_id', '=', 'teams.team_id')
     ->where('odds_data.team_id', '!=', $teamId)
     ->select([
-        'teams.team_name',
+              DB::raw("
+            CASE 
+                WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
+                ELSE teams.team_name
+            END AS team_name
+                    "),
         DB::raw("
             CASE 
                 WHEN (scores.home_score + scores.away_score) = 0 THEN ''
-                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
-                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
+                WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
                 ELSE 'W'
             END AS straight_up_result
         "),
@@ -436,14 +441,7 @@ $baseQuery = DB::query()
                 ELSE 'N/A'
             END AS points_summary
         "),
-        DB::raw("
-            ABS(
-                CASE 
-                    WHEN (odds_data.game - FLOOR(odds_data.game)) > 0.5 THEN FLOOR(odds_data.game) + 1
-                    ELSE FLOOR(odds_data.game)
-                END
-            ) AS game_line
-        "),
+DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
         DB::raw("
             CASE
                 WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
@@ -455,6 +453,23 @@ $baseQuery = DB::query()
                     THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Tie\")
                 ELSE ''
             END AS over_under_result
+        "),
+      DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
+
+        // D/F
+        DB::raw("CASE WHEN odds_data.game > 0 THEN 'F' WHEN odds_data.game < 0 THEN 'D' ELSE NULL END AS DF"),
+
+        // W/L/P/T result vs spread
+        DB::raw("
+            CASE 
+              
+                WHEN odds_data.side = 'HOME' 
+                    AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
+                WHEN odds_data.side = 'AWAY' 
+                    AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
+                WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                ELSE 'W'
+            END AS WLP
         "),
         'odds_data.team_id',
         'odds_data.created_at'
@@ -486,6 +501,9 @@ $query2 = DB::table('upcoming_events as ue1')
         DB::raw("ue2.pf_pa as points_summary"),
         DB::raw("ue2.line as game_line"),
         DB::raw("ue2.ou as over_under_result"),
+       DB::raw("'' as RH"),
+        DB::raw("'' as DF"),
+        DB::raw("ue2.role  as WLP"),
         'ue2.team_id',
         'ue2.game_date'
     ]);
@@ -502,7 +520,7 @@ $teamStats[$teamName] = $baseQuery
 
 
     // Prepare data for the view
-    // dd($games);
+    // dd($teamStats);
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
