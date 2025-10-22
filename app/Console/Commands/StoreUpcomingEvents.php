@@ -118,6 +118,6 @@ class StoreUpcomingEvents extends Command
             );
         }
 
-        $this->info('✅ Upcoming events table updated successfully.');
+        $this->info('✅ Upcoming events table updated successfully.');//jjkhkjhk
     }
 }
