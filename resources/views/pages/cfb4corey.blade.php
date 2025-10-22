@@ -6,7 +6,7 @@
 
 <style>
     .nfl-text044,.nfl-text048,.nfl-text045,.nfl-text052,.nfl-text053{
-        font-size: 21px !important;
+        font-size: 20px !important;
     }
    body{
      font-family: 'Times New Roman', sans-serif;
