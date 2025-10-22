@@ -158,7 +158,8 @@ class CFBmins extends Controller
             'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
             'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
             'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
-            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99] // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99], // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+            'Teams Ranked 25-30' => [4580, 60, 53, 550, 77, 37] // OLE MISS REBELS, INDIANA HOOSIERS, TEXAS TECH RED RAIDERS, UNLV REBELS, MEMPHIS TIGERS, GEORGIA TECH BEES
         ];
 
         // Create a flat list of all team IDs from the groupings
@@ -177,6 +178,16 @@ class CFBmins extends Controller
             ->where('cfb4s.game', 'today')
             ->whereIn('cfb4s.team_id', $allGroupedTeamIds)
             ->get();
+
+        // Ensure all teams have conference property set
+        $allCombinedData->each(function($team) use ($cfbTeamGroupings) {
+            foreach ($cfbTeamGroupings as $groupName => $teamIds) {
+                if (in_array($team->team_id, $teamIds)) {
+                    $team->conference = $groupName;
+                    break;
+                }
+            }
+        });
 
         // Arrange teams in the same order as /cfb4 admin
         $combinedData = collect();
@@ -203,7 +214,8 @@ class CFBmins extends Controller
                 'Teams Ranked 5-8' => 2, 
                 'Teams Ranked 9-12' => 3,
                 'Teams Ranked 13-18' => 4,
-                'Teams Ranked 19-24' => 5
+                'Teams Ranked 19-24' => 5,
+                'Teams Ranked 25-30' => 6
             ];
             return $conferenceOrder[$team->conference] ?? 999;
         });
@@ -214,7 +226,8 @@ class CFBmins extends Controller
                 'Teams Ranked 5-8' => 2, 
                 'Teams Ranked 9-12' => 3,
                 'Teams Ranked 13-18' => 4,
-                'Teams Ranked 19-24' => 5
+                'Teams Ranked 19-24' => 5,
+                'Teams Ranked 25-30' => 6
             ];
             return $conferenceOrder[$team->conference] ?? 999;
         });
@@ -225,7 +238,8 @@ class CFBmins extends Controller
                 'Teams Ranked 5-8' => 2, 
                 'Teams Ranked 9-12' => 3,
                 'Teams Ranked 13-18' => 4,
-                'Teams Ranked 19-24' => 5
+                'Teams Ranked 19-24' => 5,
+                'Teams Ranked 25-30' => 6
             ];
             return $conferenceOrder[$team->conference] ?? 999;
         });
@@ -246,7 +260,8 @@ class CFBmins extends Controller
             'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
             'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
             'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
-            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99] // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99], // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+            'Teams Ranked 25-30' => [4580, 60, 53, 550, 77, 37] // OLE MISS REBELS, INDIANA HOOSIERS, TEXAS TECH RED RAIDERS, UNLV REBELS, MEMPHIS TIGERS, GEORGIA TECH BEES
         ];
 
         // Create a flat list of all team IDs from the groupings
@@ -265,6 +280,16 @@ class CFBmins extends Controller
             ->where('cfb4s.game', 'yesterday')
             ->whereIn('cfb4s.team_id', $allGroupedTeamIds)
             ->get();
+
+        // Ensure all teams have conference property set
+        $allCombinedData->each(function($team) use ($cfbTeamGroupings) {
+            foreach ($cfbTeamGroupings as $groupName => $teamIds) {
+                if (in_array($team->team_id, $teamIds)) {
+                    $team->conference = $groupName;
+                    break;
+                }
+            }
+        });
 
         // Arrange teams in the same order as /cfb4 admin
         $combinedData = collect();
@@ -291,7 +316,8 @@ class CFBmins extends Controller
                 'Teams Ranked 5-8' => 2, 
                 'Teams Ranked 9-12' => 3,
                 'Teams Ranked 13-18' => 4,
-                'Teams Ranked 19-24' => 5
+                'Teams Ranked 19-24' => 5,
+                'Teams Ranked 25-30' => 6
             ];
             return $conferenceOrder[$team->conference] ?? 999;
         });
@@ -302,7 +328,8 @@ class CFBmins extends Controller
                 'Teams Ranked 5-8' => 2, 
                 'Teams Ranked 9-12' => 3,
                 'Teams Ranked 13-18' => 4,
-                'Teams Ranked 19-24' => 5
+                'Teams Ranked 19-24' => 5,
+                'Teams Ranked 25-30' => 6
             ];
             return $conferenceOrder[$team->conference] ?? 999;
         });
@@ -313,7 +340,8 @@ class CFBmins extends Controller
                 'Teams Ranked 5-8' => 2, 
                 'Teams Ranked 9-12' => 3,
                 'Teams Ranked 13-18' => 4,
-                'Teams Ranked 19-24' => 5
+                'Teams Ranked 19-24' => 5,
+                'Teams Ranked 25-30' => 6
             ];
             return $conferenceOrder[$team->conference] ?? 999;
         });

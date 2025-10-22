@@ -849,7 +849,7 @@ a:hover{
                 <!-- Sleeper Cell Section -->
                 @if($sleeperCellTeams->count() > 0)
                     <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SLEEPER CELL</h2>
+                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">TEAMS RANKED 25-30</h2>
                         
                         @foreach ($sleeperCellTeams as $index => $data)
                             @if($data->conference !== $currentConference)
