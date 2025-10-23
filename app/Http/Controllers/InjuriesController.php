@@ -95,7 +95,9 @@ class InjuriesController extends Controller
                     }
                     
                     $output .= '<tr>
-                        <td style="width: 20%;">' . $activeBadge . '</td>
+                        <td style="width: 20%;">
+                            <input type="checkbox" class="injury-active-checkbox" data-id="' . $injury->id . '" ' . ($injury->Active === 'yes' ? 'checked' : '') . ' style="transform: scale(1.5);">
+                        </td>
                         <td style="width: 20%;">' . $injury->first_name . ' ' . $injury->last_name . '</td>
                         <td style="width: 20%;"><span class="badge bg-info">' . $injury->position . '</span></td>
                         <td style="width: 20%;">' . $statusBadge . '</td>
@@ -189,26 +191,41 @@ class InjuriesController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            $validated = $request->validate([
-                'Active' => 'required|in:yes,no',
-                'team_id' => 'required|integer',
-                'first_name' => 'required|string|max:255',
-                'last_name' => 'required|string|max:255',
-                'position' => 'required|string|in:QB,RB,WR,OL,C,DL,LB,DB,CB,P,PK',
-                'status' => 'required|string|in:Doubtful,Game Time,Out,Probable,Personal,Questions,Unknown'
-            ]);
-
-            $updated = DB::table('injuries')
-                ->where('id', $id)
-                ->update([
-                    'Active' => $validated['Active'],
-                    'team_id' => $validated['team_id'],
-                    'first_name' => $validated['first_name'],
-                    'last_name' => $validated['last_name'],
-                    'position' => $validated['position'],
-                    'status' => $validated['status'],
-                    'updated_at' => now()
+            // Check if this is just an Active status update
+            if ($request->has('Active') && !$request->has('first_name') && !$request->has('last_name')) {
+                $validated = $request->validate([
+                    'Active' => 'required|in:yes,no'
                 ]);
+
+                $updated = DB::table('injuries')
+                    ->where('id', $id)
+                    ->update([
+                        'Active' => $validated['Active'],
+                        'updated_at' => now()
+                    ]);
+            } else {
+                // Full update with all fields
+                $validated = $request->validate([
+                    'Active' => 'required|in:yes,no',
+                    'team_id' => 'required|integer',
+                    'first_name' => 'required|string|max:255',
+                    'last_name' => 'required|string|max:255',
+                    'position' => 'required|string|in:QB,RB,WR,OL,C,DL,LB,DB,CB,P,PK',
+                    'status' => 'required|string|in:Doubtful,Game Time,Out,Probable,Personal,Questions,Unknown'
+                ]);
+
+                $updated = DB::table('injuries')
+                    ->where('id', $id)
+                    ->update([
+                        'Active' => $validated['Active'],
+                        'team_id' => $validated['team_id'],
+                        'first_name' => $validated['first_name'],
+                        'last_name' => $validated['last_name'],
+                        'position' => $validated['position'],
+                        'status' => $validated['status'],
+                        'updated_at' => now()
+                    ]);
+            }
 
             if ($updated) {
                 return response()->json([

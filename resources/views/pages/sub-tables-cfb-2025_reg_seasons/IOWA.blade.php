@@ -716,6 +716,43 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+   
+@php
+    $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
+    $hasMargins = isset($margins) && $margins && count($margins) > 0;
+    $hasData = $hasInjuries || $hasMargins;
+@endphp
+
+<!-- Always visible headers -->
+@if($hasData)
+<div style="margin: 20px 0;">
+    <!-- Left Header - Weather -->
+    <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+        <h2 style="padding-top: 0px; font-size: 19px;">Weather</h2>
+        <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
+    </div>
+</div>
+@endif
+
+<!-- Weather Content -->
+@if($hasData)
+<div id="weather-content-iowa" class="collapsible-content" style="display: none;">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div id="weather-container-iowa" class="text-center">
+                <div class="d-flex justify-content-center align-items-center mb-3">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <p class="text-muted">Loading weather data...</p>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
 </div>
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
@@ -1164,6 +1201,95 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+    
+@if($hasData)
+<div style="margin: 30px 0 26px;">
+    
+    <!-- Right Header - Additional Data -->
+    <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png);">
+        <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
+        <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
+    </div>
+</div>
+@endif
+@if($hasData)
+<div id="rightsidehere_iowa" style="display: block;">
+    <div class="professional-weather-card">
+        <div class="weather-card-header">
+            <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
+                <i class="fas fa-hospital-user me-2"></i> Injuries - Iowa
+            </h5>
+        </div>
+        <div class="text-center">
+            <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
+        </div>
+    </div>
+    <div class="professional-weather-card">
+        <div class="weather-card-header">
+            <div class="text-center">
+                <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                    <div class="margin-line">
+                        <div class="margin-rating">
+                            <span class="rating-number">1</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        
+                        <img src="img/nfllogo/IOW.png" alt="Team Logo" class="team-logo">
+                        
+                        <div class="margin-title">
+                            Hawkeyes by 16
+                        </div>
+                        
+                        <div class="result-badge result-">
+                            <img src="/img/adds/null.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="margin-synopsis">
+                <p>A solid stunning all around win for Minnesota taking down the visting Cornhuskers of Nebraska at home 24-6 last Saturday.&nbsp;&nbsp;The Gophers dug deep the last two weeks defeating Top 25 ranked Purdue and Nebbie to earn BB Ws.&nbsp;&nbsp;The luster wears thin knowing the Sky High boys visting from up north are 2-8 $ATS in the series playing off BB Su Wins facing Iowa.&nbsp;&nbsp;They have also dug some deep holes coming off an Avenging DD Su Win burying themselves in all 8 tries ( going 0-8 $ATS ).&nbsp;&nbsp;&nbsp;We know fools Gold when we see it and this team is already 0-2 $ATS Away this seaon and 1-6 $ATS L7 in the series - add to the mix 1-8 in the Q3 portion of their seasons facing foes off BB Su wins reveals more struggles for Minnesota on the road in Iowa City on Saturday.</p>
+                <button class="btn btn-outline-primary btn-sm continue-reading-btn" onclick="showSynopsisModal(9, 'Hawkeyes by 16', 'synopsisModal', 'synopsisContent')" data-synopsis="&lt;p&gt;A solid stunning all around win for Minnesota taking down the visting Cornhuskers of Nebraska at home 24-6 last Saturday.&amp;nbsp;&amp;nbsp;The Gophers dug deep the last two weeks defeating Top 25 ranked Purdue and Nebbie to earn BB Ws.&amp;nbsp;&amp;nbsp;The luster wears thin knowing the Sky High boys visting from up north are 2-8 $ATS in the series playing off BB Su Wins facing Iowa.&amp;nbsp;&amp;nbsp;They have also dug some deep holes coming off an Avenging DD Su Win burying themselves in all 8 tries ( going 0-8 $ATS ).&amp;nbsp;&amp;nbsp;&amp;nbsp;We know fools Gold when we see it and this team is already 0-2 $ATS Away this seaon and 1-6 $ATS L7 in the series - add to the mix 1-8 in the Q3 portion of their seasons facing foes off BB Su wins reveals more struggles for Minnesota on the road in Iowa City on Saturday.&lt;/p&gt;
+
+&lt;p&gt;Eagle Eyes escaped the fury of the visting Nittany Liions last Saturday noting Interim HC Terry Smith comments after the game - &amp;ldquo;I think we gave everything we had,&amp;rdquo; Smith said. &amp;ldquo;There was no one that didn&amp;rsquo;t give great effort. We just have to execute.&amp;rdquo; Iowa HC tipping his hat with &amp;ldquo;That&amp;#39;s a talented team,&amp;rdquo; Ferentz said. &amp;ldquo;They came in ready to go.&amp;rdquo;&amp;nbsp;&amp;nbsp;Kudos to Iowa for not folding down the stretch, which fuels their momentum heading into Saturdays showdown.&amp;nbsp;&amp;nbsp;We note Iowa is 2-10 in 2nd of BB Home games vs Big10 foes both of those 2 wins came in the role of foes off an Under result last game ( like Minnesota ).&amp;nbsp;&amp;nbsp;Iowa is a tasy treat and ripens coming off an $ATS Loss and Su Win posting a 10-1 mark in the q3 portion of their seasons.&amp;nbsp;&amp;nbsp;Hawkeyes are 3-1 $ATS at home in Games 7-9 the past 3 years and we watch them grow into a playoff contender with a Big Win at home vs an overrated Minnesota phony Golden Gophers.&lt;/p&gt;" data-rating="1" data-team-logo="img/nfllogo/IOW.png" data-result="" data-image-display="null.png" style="
+                    margin-top: 8px;
+                    font-size: 0.8rem;
+                    padding: 4px 12px;
+                    border-radius: 20px;
+                    font-weight: 500;
+                    transition: all 0.2s ease;
+                    border: 1px solid #007bff;
+                    background: transparent;
+                    color: #007bff;
+                " onmouseover="this.style.background='#007bff'; this.style.color='white'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 8px rgba(0,123,255,0.3)';" onmouseout="this.style.background='transparent'; this.style.color='#007bff'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                    <i class="fas fa-arrow-right me-1"></i>Continue Reading
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+</div>
+
+
+<!-- Synopsis Modal -->
+<div class="modal fade" id="synopsisModal" tabindex="-1" aria-labelledby="synopsisModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="synopsisModalLabel">Full Synopsis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="synopsisContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -1204,5 +1330,152 @@ function toggleColumnsIowa(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsIowa('g1'); });
+
+// Iowa-specific weather and content toggle functions
+function toggleWeatherContentIowa() {
+    const weatherContent = document.getElementById('weather-content-iowa');
+    const weatherHeader = document.querySelector('[onclick="toggleWeatherContentIowa()"]');
+    
+    if (weatherContent.style.display === 'none') {
+        weatherContent.style.display = 'block';
+        weatherHeader.classList.remove('collapsed');
+        weatherHeader.classList.add('expanded');
+    } else {
+        weatherContent.style.display = 'none';
+        weatherHeader.classList.remove('expanded');
+        weatherHeader.classList.add('collapsed');
+    }
+}
+
+function toggleRightSideContentIowa() {
+    const rightSideContent = document.getElementById('rightsidehere_iowa');
+    const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentIowa()"]');
+    
+    if (rightSideContent.style.display === 'none') {
+        rightSideContent.style.display = 'block';
+        rightSideHeader.classList.remove('collapsed');
+        rightSideHeader.classList.add('expanded');
+    } else {
+        rightSideContent.style.display = 'none';
+        rightSideHeader.classList.remove('expanded');
+        rightSideHeader.classList.add('collapsed');
+    }
+}
+
+// Synopsis modal function
+function showSynopsisModal(id, title, modalId, contentId) {
+    const button = event.target.closest('button');
+    const synopsis = button.getAttribute('data-synopsis');
+    const rating = button.getAttribute('data-rating');
+    const teamLogo = button.getAttribute('data-team-logo');
+    const result = button.getAttribute('data-result');
+    const imageDisplay = button.getAttribute('data-image-display');
+    
+    const modal = document.getElementById(modalId);
+    const content = document.getElementById(contentId);
+    const modalTitle = document.getElementById(modalId.replace('Modal', 'ModalLabel'));
+    
+    modalTitle.textContent = title;
+    
+    content.innerHTML = `
+        <div class="synopsis-full-content">
+            <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-warning me-2">${id}</span>
+                <i class="fas fa-star text-warning me-2"></i>
+                <img src="${teamLogo}" alt="Team Logo" style="width: 20px; height: 20px; margin-right: 8px;">
+                <h6 class="mb-0">${title}</h6>
+            </div>
+            <div class="synopsis-text">
+                ${synopsis}
+            </div>
+            ${imageDisplay ? `<div class="mt-3"><img src="${imageDisplay}" alt="Analysis Image" class="img-fluid rounded"></div>` : ''}
+        </div>
+    `;
+    
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+}
+
+// Weather loading function
+function loadTeamWeather(teamId, teamName, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    // Simulate weather data loading
+    setTimeout(() => {
+        container.innerHTML = `
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="professional-weather-card">
+                        <div class="card-header d-flex align-items-center">
+                            <i class="fas fa-cloud-sun me-2" style="color: #17a2b8;"></i>
+                            <h5 class="mb-0">${teamName} Forecast</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="weather-info">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-cloud me-2"></i>
+                                    <span class="temperature">72°F</span>
+                                </div>
+                                <p class="weather-desc mb-2">Partly Cloudy</p>
+                                <div class="weather-details">
+                                    <div class="weather-detail-item">
+                                        <span class="label">RAIN CHANCE</span>
+                                        <span class="value">0%</span>
+                                    </div>
+                                    <div class="weather-detail-item">
+                                        <span class="label">WIND SPEED</span>
+                                        <span class="value">5 mph</span>
+                                    </div>
+                                </div>
+                                <div class="location-info mt-2">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    <span>Iowa City, IA</span>
+                                </div>
+                                <p class="weather-note mt-2">Partly cloudy, with a low around 51. East wind around 5 mph.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="professional-weather-card">
+                        <div class="card-header d-flex align-items-center">
+                            <i class="fas fa-moon me-2" style="color: #6c757d;"></i>
+                            <h5 class="mb-0">Opponent Forecast</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="weather-info">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-moon me-2"></i>
+                                    <span class="temperature">55°F</span>
+                                </div>
+                                <p class="weather-desc mb-2">Clear</p>
+                                <div class="weather-details">
+                                    <div class="weather-detail-item">
+                                        <span class="label">RAIN CHANCE</span>
+                                        <span class="value">0%</span>
+                                    </div>
+                                    <div class="weather-detail-item">
+                                        <span class="label">WIND SPEED</span>
+                                        <span class="value">2 mph</span>
+                                    </div>
+                                </div>
+                                <div class="location-info mt-2">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    <span>Opponent City</span>
+                                </div>
+                                <p class="weather-note mt-2">Mostly clear, with a low around 37. North wind around 3 mph.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }, 1000);
+}
+
+document.addEventListener('DOMContentLoaded', function() { 
+    toggleColumnsIowa('g1');
+    loadTeamWeather(99, 'Iowa', 'weather-container-iowa');
+});
 </script>
