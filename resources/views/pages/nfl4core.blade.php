@@ -736,40 +736,45 @@ a:hover{
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">5 SERIES</h2>
                     </div>
-                        @php $currentDivision = ''; @endphp
-                        @foreach ($series5Teams as $index => $data)
-                            @if($data->division !== $currentDivision)
-                                @php $currentDivision = $data->division; @endphp
-                                <div class="nfl-container07" style="height: 70px;">
-                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                        <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
-                                    </div>
-                                    <div class="nfl-container09">
-                                        <h1 class="nfl-text025">Line</h1>
-                                    </div>
-                                    <div class="nfl-container10">
-                                        <h1 class="nfl-text025">Home</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Favs</h1>
-                                    </div>
-                                    <div class="nfl-container11">
-                                        <h1 class="nfl-text025">Away</h1>
-                                    </div>
-                                    <div class="nfl-container14">
-                                        <h1 class="nfl-text025">Dogs</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Foe</h1>
-                                    </div>
-                                    <div class="nfl-container15">
-                                        <h1 class="nfl-text025">Status</h1>
-                                    </div>
+                    @php $currentDivision = ''; @endphp
+                    @foreach ($series5Teams as $index => $data)
+                        @if($data->division !== $currentDivision)
+                            @php $currentDivision = $data->division; @endphp
+                            <div class="nfl-container07" style="height: 70px;">
+                                <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                    <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
                                 </div>
-                            @endif
-                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
-                        @endforeach
-                    @else
+                                <div class="nfl-container09">
+                                    <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Home</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Favs</h1>
+                                </div>
+                                <div class="nfl-container11">
+                                    <h1 class="nfl-text025">Away</h1>
+                                </div>
+                                <div class="nfl-container14">
+                                    <h1 class="nfl-text025">Dogs</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Foe</h1>
+                                </div>
+                                <div class="nfl-container15">
+                                    <h1 class="nfl-text025">Status</h1>
+                                </div>
+                            </div>
+                        @endif
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                    @endforeach
+                </div>
+                @else
+                    <div style="margin-bottom: 30px; width: 100%;">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">5 SERIES</h2>
+                        </div>
                         <div class="nfl-container07" style="height: 70px;">
                             <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
                                 <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">No Teams</h1>
@@ -796,8 +801,7 @@ a:hover{
                                 <h1 class="nfl-text025">Status</h1>
                             </div>
                         </div>
-                    @endif
-                </div>
+                    </div>
                 @endif
 
                 <!-- Series 4 Section -->
@@ -806,40 +810,45 @@ a:hover{
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">4 SERIES</h2>
                     </div>
-                        @php $currentDivision = ''; @endphp
-                        @foreach ($series4Teams as $index => $data)
-                            @if($data->division !== $currentDivision)
-                                @php $currentDivision = $data->division; @endphp
-                                <div class="nfl-container07" style="height: 70px;">
-                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                        <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
-                                    </div>
-                                    <div class="nfl-container09">
-                                        <h1 class="nfl-text025">Line</h1>
-                                    </div>
-                                    <div class="nfl-container10">
-                                        <h1 class="nfl-text025">Home</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Favs</h1>
-                                    </div>
-                                    <div class="nfl-container11">
-                                        <h1 class="nfl-text025">Away</h1>
-                                    </div>
-                                    <div class="nfl-container14">
-                                        <h1 class="nfl-text025">Dogs</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Foe</h1>
-                                    </div>
-                                    <div class="nfl-container15">
-                                        <h1 class="nfl-text025">Status</h1>
-                                    </div>
+                    @php $currentDivision = ''; @endphp
+                    @foreach ($series4Teams as $index => $data)
+                        @if($data->division !== $currentDivision)
+                            @php $currentDivision = $data->division; @endphp
+                            <div class="nfl-container07" style="height: 70px;">
+                                <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                    <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
                                 </div>
-                            @endif
-                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
-                        @endforeach
-                    @else
+                                <div class="nfl-container09">
+                                    <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Home</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Favs</h1>
+                                </div>
+                                <div class="nfl-container11">
+                                    <h1 class="nfl-text025">Away</h1>
+                                </div>
+                                <div class="nfl-container14">
+                                    <h1 class="nfl-text025">Dogs</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Foe</h1>
+                                </div>
+                                <div class="nfl-container15">
+                                    <h1 class="nfl-text025">Status</h1>
+                                </div>
+                            </div>
+                        @endif
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                    @endforeach
+                </div>
+                @else
+                    <div style="margin-bottom: 30px; width: 100%;">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">4 SERIES</h2>
+                        </div>
                         <div class="nfl-container07" style="height: 70px;">
                             <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
                                 <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">No Teams</h1>
@@ -866,8 +875,7 @@ a:hover{
                                 <h1 class="nfl-text025">Status</h1>
                             </div>
                         </div>
-                    @endif
-                </div>
+                    </div>
                 @endif
 
                 <!-- Sleeper Cell Section -->
@@ -876,40 +884,45 @@ a:hover{
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">SLEEPER CELL</h2>
                     </div>
-                        @php $currentDivision = ''; @endphp
-                        @foreach ($sleeperCellTeams as $index => $data)
-                            @if($data->division !== $currentDivision)
-                                @php $currentDivision = $data->division; @endphp
-                                <div class="nfl-container07" style="height: 70px;">
-                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                        <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
-                                    </div>
-                                    <div class="nfl-container09">
-                                        <h1 class="nfl-text025">Line</h1>
-                                    </div>
-                                    <div class="nfl-container10">
-                                        <h1 class="nfl-text025">Home</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Favs</h1>
-                                    </div>
-                                    <div class="nfl-container11">
-                                        <h1 class="nfl-text025">Away</h1>
-                                    </div>
-                                    <div class="nfl-container14">
-                                        <h1 class="nfl-text025">Dogs</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Foe</h1>
-                                    </div>
-                                    <div class="nfl-container15">
-                                        <h1 class="nfl-text025">Status</h1>
-                                    </div>
+                    @php $currentDivision = ''; @endphp
+                    @foreach ($sleeperCellTeams as $index => $data)
+                        @if($data->division !== $currentDivision)
+                            @php $currentDivision = $data->division; @endphp
+                            <div class="nfl-container07" style="height: 70px;">
+                                <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                    <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
                                 </div>
-                            @endif
-                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
-                        @endforeach
-                    @else
+                                <div class="nfl-container09">
+                                    <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Home</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Favs</h1>
+                                </div>
+                                <div class="nfl-container11">
+                                    <h1 class="nfl-text025">Away</h1>
+                                </div>
+                                <div class="nfl-container14">
+                                    <h1 class="nfl-text025">Dogs</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Foe</h1>
+                                </div>
+                                <div class="nfl-container15">
+                                    <h1 class="nfl-text025">Status</h1>
+                                </div>
+                            </div>
+                        @endif
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                    @endforeach
+                </div>
+                @else
+                    <div style="margin-bottom: 30px; width: 100%;">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">SLEEPER CELL</h2>
+                        </div>
                         <div class="nfl-container07" style="height: 70px;">
                             <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
                                 <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">No Teams</h1>
@@ -936,8 +949,7 @@ a:hover{
                                 <h1 class="nfl-text025">Status</h1>
                             </div>
                         </div>
-                    @endif
-                </div>
+                    </div>
                 @endif
             </div>
             
