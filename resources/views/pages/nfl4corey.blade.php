@@ -472,10 +472,8 @@ a:hover{
             <div class="sports-data-division-wrapper" id="overtime" style="width: 100%;">
                 <div class="sports-data-header">
                     <div class="col-sm-4 sports-flex-start">
-                        <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                            <span style="color: #ff6600; font-weight: bold; font-size: 16px;">Y'Day</span>
-                            <span style="color: #333; font-weight: bold; font-size: 14px;">Week 1</span>
-                        </div>
+                        <span style="cursor:pointer; color: #FF6600;" onclick="window.location.href='{{url('nfl4core')}}';">Today</span>
+                        <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
                     </div>
                     <div class="col-sm-4 sports-flex-center">
                         <h2>NFL 4 Core</h2>
