@@ -1476,6 +1476,6 @@ function loadTeamWeather(teamId, teamName, containerId) {
 
 document.addEventListener('DOMContentLoaded', function() { 
     toggleColumnsIowa('g1');
-    loadTeamWeather(99, 'Iowa', 'weather-container-iowa');
+    loadTeamWeather(58, 'Iowa', 'weather-container-iowa');
 });
 </script>
