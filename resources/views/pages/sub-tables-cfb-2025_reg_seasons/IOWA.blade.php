@@ -1213,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 @endif
 @if($hasData)
-<div id="rightsidehere_iowa" style="display: block;">
+<div id="rightsidehere_iowa" style="display: none;">
     <div class="professional-weather-card">
         <div class="weather-card-header">
             <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
