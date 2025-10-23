@@ -519,7 +519,7 @@ $teamStats[$teamName] = $baseQuery
 
 
 
-    // Prepare data for the viewsss
+    // Prepare data for the views
     // dd($records);
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
