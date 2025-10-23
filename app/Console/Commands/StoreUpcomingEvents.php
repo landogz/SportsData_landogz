@@ -1,10 +1,17 @@
 <?php
 
 namespace App\Console\Commands;
-
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use App\Libraries\RequestResponse;
+use App\Models\Odds;
+use App\Models\Scores;
+use App\Models\Teams;
+use App\Models\UpcomingEvent;
+
+
+
 
 class StoreUpcomingEvents extends Command
 {
@@ -107,7 +114,7 @@ class StoreUpcomingEvents extends Command
                     'line' => $record->game_line,
                     'ou' => $record->over_under_result,
                     'role' => $record->RH . $record->DF . $record->WLP,
-                    'game_date' => $record->event_datetime_input,
+                    'game_date' => Carbon::parse($record->event_datetime_input)->format('Y-m-d H:i:s'),
                     'league' => $record->league_id,
                     
                 ]
