@@ -209,7 +209,6 @@
                                                                             <option value="">Select Series</option>
                                                                             <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
                                                                             <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
-                                                                            <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
                                                                         </select>
                                                                     </td>
                                                                     <td>
@@ -343,7 +342,6 @@
                                                                                 <option value="">Select Series</option>
                                                                                 <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
                                                                                 <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
-                                                                                <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
                                                                             </select>
                                                                         </td>
                                                                         <td>
