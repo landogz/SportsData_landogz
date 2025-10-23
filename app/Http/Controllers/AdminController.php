@@ -358,7 +358,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
      $allTeamsWithNfl4 = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'today') // Additional condition on 'game yday/today'
      ->get();
 
@@ -377,7 +377,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
      $allTeamsWithNfl4_yesterday = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'yesterday') // Additional condition on 'game yday/today'
      ->get();
 
@@ -424,6 +424,7 @@ public function nfl4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'series' => null,
                 'status' => null,
                 'dup_line' => null,
                 'Active' => 'no',
@@ -565,6 +566,16 @@ public function nfl4update(Request $request)
                 ->where('game', 'today')
                 ->update(['status' => $value]);
 
+        } elseif ($validated['column'] === 'series') {
+            // Convert empty string to null for series field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the series field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['series' => $value]);
+
         } else {
             // For other columns, use the original logic
             DB::table('nfl4s')
@@ -602,6 +613,8 @@ public function fetchSettings_nfl4(Request $request) {
             <tr>
                 <th>Middle Text</th>
                 <th>Date</th>
+                <th>Win</th>
+                <th>Loss</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -611,6 +624,8 @@ public function fetchSettings_nfl4(Request $request) {
             $output .= '<tr>
                 <td>' . $employee->line . '</td>
                 <td>' . $employee->home . '</td>
+                <td>' . $employee->away . '</td>
+                <td>' . $employee->day . '</td>
                 <td>
                     <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
                 </td>
@@ -642,7 +657,9 @@ public function updateSettings_nfl4(Request $request) {
     // Prepare the data to be updated
     $empData = [
         'line' => $request->middletext_today,
-        'home' => $request->date_today
+        'home' => $request->date_today,
+        'away' => $request->win_today,
+        'day' => $request->loss_today
     ];
 
     // Update the record in the database

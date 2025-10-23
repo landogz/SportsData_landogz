@@ -42,6 +42,9 @@
     -moz-transform: scale(1.5); /* For Firefox */
     margin: 5px; /* Optional: Add some spacing around the checkbox */
 }
+.cke_notifications_area {
+    display: none !important;
+}
   </style>
 
   <div class="pagetitle">
@@ -91,6 +94,9 @@
                                           <button type="button" class="btn btn-primary rounded-pill set_yesterday">
                                               <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
                                           </button>
+                                          <button type="button" class="btn btn-info rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#injuriesModal" style="display: none;">
+                                              <i class="fas fa-user-injured me-2"></i>Manage Additional Information
+                                          </button>
                                       </div>
                                   </div>
 
@@ -127,7 +133,7 @@
                                                         @foreach ($teamsByDivision as $division => $teams)
                                                             <!-- Division Header -->
                                                             <tr class="division-header">
-                                                                <td colspan="10" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                <td colspan="11" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                     {{ $division }}
                                                                 </td>
                                                             </tr>
@@ -142,6 +148,7 @@
                                                                 <th>Away</th>
                                                                 <th>Dogs</th>
                                                                 <th>Foe</th>
+                                                                <th>Series</th>
                                                                 <th>Status</th>
                                                                 <th>Actions</th>
                                                             </tr>
@@ -196,6 +203,14 @@
                                                                                 @endif
                                                                             </div>
                                                                         </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select class="form-select series-select" data-id="{{ $team->nfl4s_id }}" data-column="series">
+                                                                            <option value="">Select Series</option>
+                                                                            <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                                            <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                                            <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
+                                                                        </select>
                                                                     </td>
                                                                     <td>
                                                                         <select class="form-select status-select" data-id="{{ $team->nfl4s_id }}" data-column="status">
@@ -283,7 +298,7 @@
                                                             @foreach ($teamsByDivision_yesterday as $division => $teams)
                                                                 <!-- Division Header -->
                                                                 <tr class="division-header">
-                                                                    <td colspan="11" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                    <td colspan="12" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                         {{ $division }}
                                                                     </td>
                                                                 </tr>
@@ -298,6 +313,7 @@
                                                                     <th>Day</th>
                                                                     <th>Away</th>
                                                                     <th>Dogs</th>
+                                                                    <th>Series</th>
                                                                     <th>Status</th>
                                                                     <th>Actions</th>
                                                                 </tr>
@@ -322,6 +338,14 @@
                                                                         <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="dogs">{{ $team->dogs }}</td>
+                                                                        <td>
+                                                                            <select class="form-select series-select" data-id="{{ $team->nfl4s_id }}" data-column="series">
+                                                                                <option value="">Select Series</option>
+                                                                                <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                                                <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                                                <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
+                                                                            </select>
+                                                                        </td>
                                                                         <td>
                                                                             <select class="form-select status-select" data-id="{{ $team->nfl4s_id }}" data-column="status">
                                                                                 <option value="">Select Here</option>
@@ -424,6 +448,18 @@ data-bs-backdrop="static" aria-hidden="true">
                             <input type="text" name="date_today" id="date_today" class="form-control" placeholder="">
                       </div>
                   </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Win</label>
+                      <input type="text" name="win_today" id="win_today" class="form-control" placeholder="">
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Loss</label>
+                      <input type="text" name="loss_today" id="loss_today" class="form-control" placeholder="">
+                      </div>
+                  </div>
                 </div>
 
 
@@ -434,6 +470,323 @@ data-bs-backdrop="static" aria-hidden="true">
       </div>
     </form>
   </div>
+  </div>
+</div>
+
+    {{-- Injuries Modal --}}
+<div class="modal fade" id="injuriesModal" tabindex="-1" aria-labelledby="injuriesModalLabel"
+data-bs-backdrop="static" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered" style="max-width: 75%; width: 75%;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="injuriesModalLabel">Manage Additional Information</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Tab Navigation -->
+      <ul class="nav nav-tabs" id="injuriesTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="injuries-tab" data-bs-toggle="tab" data-bs-target="#injuries" type="button" role="tab" aria-controls="injuries" aria-selected="true">
+            <i class="fas fa-user-injured me-2"></i>Injuries
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="margins-tab" data-bs-toggle="tab" data-bs-target="#margins" type="button" role="tab" aria-controls="margins" aria-selected="false">
+            <i class="fas fa-chart-line me-2"></i>Margins
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="injuriesTabContent">
+        <!-- Injuries Tab -->
+        <div class="tab-pane fade show active" id="injuries" role="tabpanel" aria-labelledby="injuries-tab">
+          <!-- Add New Injury Form -->
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="mb-0">Add New Injury</h6>
+            </div>
+            <div class="card-body">
+              <form id="addInjuryForm">
+                @csrf
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="injury_active">Active</label>
+                      <select class="form-select" id="injury_active" name="Active" required>
+                        <option value="">Select Status</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="injury_team">Team</label>
+                      <div class="d-flex align-items-center">
+                        <select class="form-select me-2" id="injury_team" name="team_id" required style="flex: 1;">
+                          <option value="">Select Team</option>
+                          @foreach ($teamsWithNfl4 as $team)
+                            <option value="{{ $team->team_id }}" data-logo="{{ asset($team->logo) }}">{{ $team->team_name }}</option>
+                          @endforeach
+                        </select>
+                        <div id="team_logo_display" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 4px; background-color: #f8f9fa;">
+                          <i class="fas fa-image text-muted"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="injury_first_name">First Name</label>
+                      <input type="text" class="form-control" id="injury_first_name" name="first_name" required>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="injury_last_name">Last Name</label>
+                      <input type="text" class="form-control" id="injury_last_name" name="last_name" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="injury_position">Position</label>
+                      <select class="form-select" id="injury_position" name="position" required>
+                        <option value="">Select Position</option>
+                        <option value="QB">QB</option>
+                        <option value="RB">RB</option>
+                        <option value="WR">WR</option>
+                        <option value="OL">OL</option>
+                        <option value="C">C</option>
+                        <option value="DL">DL</option>
+                        <option value="LB">LB</option>
+                        <option value="DB">DB</option>
+                        <option value="CB">CB</option>
+                        <option value="P">P</option>
+                        <option value="PK">PK</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="injury_status">Status</label>
+                      <select class="form-select" id="injury_status" name="status" required>
+                        <option value="">Select Status</option>
+                        <option value="Doubtful">Doubtful</option>
+                        <option value="Game Time">Game Time</option>
+                        <option value="Out">Out</option>
+                        <option value="Probable">Probable</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Questions">Questions</option>
+                        <option value="Unknown">Unknown</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <button type="submit" class="btn btn-success">
+                    <i class="fas fa-plus me-2"></i>Add Injury
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Injuries List -->
+          <div class="card">
+            <div class="card-header">
+              <h6 class="mb-0">Current Injuries</h6>
+            </div>
+            <div class="card-body">
+              <div id="injuriesList">
+                <div class="text-center">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Margins Tab -->
+        <div class="tab-pane fade" id="margins" role="tabpanel" aria-labelledby="margins-tab">
+          <!-- Add New Margin Form -->
+          <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h6 class="mb-0">Add New Margin</h6>
+              <button type="button" class="btn btn-outline-primary btn-sm" onclick="resetMarginForm()">
+                <i class="fas fa-plus me-1"></i>New Margin
+              </button>
+            </div>
+            <div class="card-body">
+              <form id="addMarginForm">
+                @csrf
+                <!-- Double Top Matchup Checkbox at the top -->
+                <div class="row" style="padding-top: 20px;">
+                  <div class="col-md-12">
+                    <div class="form-group mb-3">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="margin_duplicate" name="duplicate" value="1">
+                        <label class="form-check-label" for="margin_duplicate">
+                          <strong>Yes, this is a Double Top Matchup</strong>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-3">
+                    <div class="form-group mb-3">
+                      <label for="margin_team">Team</label>
+                      <div class="d-flex align-items-center">
+                        <select class="form-select me-2" id="margin_team" name="team_id" required style="flex: 1;">
+                          <option value="">Select Team</option>
+                          @foreach ($teamsWithNfl4 as $team)
+                            <option value="{{ $team->team_id }}" data-logo="{{ asset($team->logo) }}">{{ $team->team_name }}</option>
+                          @endforeach
+                        </select>
+                        <div id="margin_team_logo_display" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 4px; background-color: #f8f9fa;">
+                          <i class="fas fa-image text-muted"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group mb-3">
+                      <label for="margin_rot1">Rot #</label>
+                      <input type="text" class="form-control" id="margin_rot1" name="rot1" placeholder="Enter rotation number">
+                    </div>
+                  </div>
+                  <div class="col-md-3" id="opposite_team_section" style="display: none;">
+                    <div class="form-group mb-3">
+                      <label for="margin_opposite_team">Opposite Team</label>
+                      <div class="d-flex align-items-center">
+                        <select class="form-select me-2" id="margin_opposite_team" name="opposite_team_id" style="flex: 1;">
+                          <option value="">Select Opposite Team</option>
+                          @foreach ($teamsWithNfl4 as $team)
+                            <option value="{{ $team->team_id }}" data-logo="{{ asset($team->logo) }}">{{ $team->team_name }}</option>
+                          @endforeach
+                        </select>
+                        <div id="margin_opposite_team_logo_display" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 4px; background-color: #f8f9fa;">
+                          <i class="fas fa-image text-muted"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group mb-3">
+                      <label for="margin_rot2">Rot #</label>
+                      <input type="text" class="form-control" id="margin_rot2" name="rot2" placeholder="Enter rotation number">
+                    </div>
+                  </div>
+                  <div class="col-md-3">                    
+                    <div class="form-group mb-3">
+                        <label for="margin_result">Result</label>
+                        <select class="form-select" id="margin_result" name="result">
+                          <option value="">Select Here</option>
+                          <option value="Win">Win</option>
+                          <option value="Loss">Loss</option>
+                          <option value="Rain">Rain</option>
+                          <option value="Rain1">Rain1</option>
+                          <option value="Push">Push</option>
+                          <option value="Ghost">Ghost</option>
+                        </select>
+                      </div>
+                    <div class="form-group mb-3">
+                      <label for="margin_logo_displayed">Logo Displayed</label>
+                      <div class="d-flex align-items-center">
+                        <select class="form-select me-2" id="margin_logo_displayed" name="logo" required style="flex: 1;">
+                          <option value="">Select Team</option>
+                          @foreach ($teamsWithNfl4 as $team)
+                            <option value="{{ $team->team_id }}" data-logo="{{ asset($team->logo) }}">{{ $team->team_name }}</option>
+                          @endforeach
+                        </select>
+                        <div id="margin_logo_displayed_logo_display" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; border-radius: 4px; background-color: #f8f9fa;">
+                          <i class="fas fa-image text-muted"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group mb-3">
+                      <label for="margin_rating">Rating</label>
+                      <select class="form-select" id="margin_rating" name="rating" required>
+                        <option value="">Select Rating</option>
+                        <option value="1">1 Star</option>
+                        <option value="2">2 Stars</option>
+                        <option value="Pass">Pass</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group mb-3">
+                      <label for="margin_text1">Title Team</label>
+                      <input type="text" class="form-control" id="margin_text1" name="text1">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group mb-3">
+                      <label for="margin_text2">Synopsis Team</label>
+                      <textarea class="form-control" id="margin_text2" name="text2" rows="5"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="row" id="opposite_team_text_section" style="display: none;">
+                  <div class="col-md-12">
+                    <div class="form-group mb-3">
+                      <label for="margin_text3">Title Opposite Team</label>
+                      <input type="text" class="form-control" id="margin_text3" name="text3">
+                    </div>
+                  </div>
+                </div>
+                <div class="row" id="opposite_team_synopsis_section" style="display: none;">
+                  <div class="col-md-12">
+                    <div class="form-group mb-3">
+                      <label for="margin_text4">Synopsis Opposite Team</label>
+                      <textarea class="form-control" id="margin_text4" name="text4" rows="5"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <button type="submit" class="btn btn-success">
+                    <i class="fas fa-plus me-2"></i>Add Margin
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Margins List -->
+          <div class="card">
+            <div class="card-header">
+              <h6 class="mb-0">Current Margins</h6>
+            </div>
+            <div class="card-body">
+              <div id="marginsList">
+                <div class="text-center">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
 </div>
 </div>
 
@@ -442,6 +795,8 @@ data-bs-backdrop="static" aria-hidden="true">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- Toastr JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<!-- CKEditor 4.19.1 -->
+<script src="https://cdn.ckeditor.com/4.19.1/standard/ckeditor.js"></script>
 
 
   <script>
@@ -780,6 +1135,8 @@ function fetchSettings_yesterday() {
           success: function(response) {
             $("#middletext_today").val(response.line);
             $("#date_today").val(response.home);
+            $("#win_today").val(response.away);
+            $("#loss_today").val(response.day);
             $("#header_id").val(response.id);
             hide_load()
           }
@@ -893,6 +1250,36 @@ function hide_load(){
         });
     });
 
+    // Listen for changes in the Series dropdown
+    $('.series-select').on('change', function () {
+        var row = $(this).closest('tr');
+        var id = $(this).data('id');
+        var selectedSeries = $(this).val();
+
+        var data = {
+            id: id,
+            column: 'series',
+            value: selectedSeries,
+            _token: '{{ csrf_token() }}'
+        };
+
+        $.ajax({
+            url: '{{ route("nfl4.nfl4update") }}',
+            method: 'POST',
+            data: data,
+            success: function (response) {
+                if (response.success) {
+                    toastr.success('Series updated successfully.', 'Success', { positionClass: 'toast-top-right', timeOut: 5000 });
+                } else {
+                    toastr.error('Failed to update series.', 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error('There was an error updating the series.', 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+            }
+        });
+    });
+
     // Listen for changes in the Status dropdown
     $('.status-select').on('change', function () {
         var row = $(this).closest('tr');
@@ -922,6 +1309,504 @@ function hide_load(){
             }
         });
     });
+
+    // NFL Injuries Modal Functionality
+    $(document).ready(function() {
+        // Load injuries when modal is shown
+        $('#injuriesModal').on('shown.bs.modal', function() {
+            loadInjuries();
+        });
+
+        // Handle duplicate checkbox change
+        $('#margin_duplicate').on('change', function() {
+            if ($(this).is(':checked')) {
+                $('#opposite_team_section').show();
+                $('#opposite_team_text_section').show();
+                $('#opposite_team_synopsis_section').show();
+                $('#margin_opposite_team').prop('required', true);
+            } else {
+                $('#opposite_team_section').hide();
+                $('#opposite_team_text_section').hide();
+                $('#opposite_team_synopsis_section').hide();
+                $('#margin_opposite_team').prop('required', false);
+            }
+        });
+
+        // Initialize CKEditor and load margins when margins tab is shown
+        $('#margins-tab').on('click', function() {
+            if (typeof CKEDITOR !== 'undefined' && !CKEDITOR.instances.margin_text2) {
+                CKEDITOR.replace('margin_text2');
+            }
+            loadMargins();
+        });
+
+        // Handle team logo display for margins
+        $('#margin_team').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var logoUrl = selectedOption.data('logo');
+            var logoDisplay = $('#margin_team_logo_display');
+            
+            if (logoUrl && logoUrl !== '') {
+                logoDisplay.html('<img src="' + logoUrl + '" alt="Team Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+            } else {
+                logoDisplay.html('<i class="fas fa-image text-muted"></i>');
+            }
+        });
+
+        // Handle logo displayed dropdown change
+        $('#margin_logo_displayed').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var logoUrl = selectedOption.data('logo');
+            var logoDisplay = $('#margin_logo_displayed_logo_display');
+            
+            if (logoUrl && logoUrl !== '') {
+                logoDisplay.html('<img src="' + logoUrl + '" alt="Team Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+            } else {
+                logoDisplay.html('<i class="fas fa-image text-muted"></i>');
+            }
+        });
+
+        // Handle opposite team logo display
+        $('#margin_opposite_team').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var logoUrl = selectedOption.data('logo');
+            var logoDisplay = $('#margin_opposite_team_logo_display');
+            
+            if (logoUrl && logoUrl !== '') {
+                logoDisplay.html('<img src="' + logoUrl + '" alt="Opposite Team Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+            } else {
+                logoDisplay.html('<i class="fas fa-image text-muted"></i>');
+            }
+        });
+
+        // Reset modal when Injuries button is clicked
+        $('button[data-bs-target="#injuriesModal"]').on('click', function() {
+            resetInjuriesModal();
+        });
+
+        // Handle team logo display when team is selected
+        $('#injury_team').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var logoUrl = selectedOption.data('logo');
+            var logoDisplay = $('#team_logo_display');
+            
+            if (logoUrl && logoUrl !== '') {
+                logoDisplay.html('<img src="' + logoUrl + '" alt="Team Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+            } else {
+                logoDisplay.html('<i class="fas fa-image text-muted"></i>');
+            }
+        });
+
+        // Margins form submission handler
+        $('#addMarginForm').off('submit').on('submit', function(e) {
+            e.preventDefault();
+            
+            var formData = $(this).serialize();
+            var marginId = $('#margin_id').val();
+            var url, method;
+            
+            // Determine if this is an edit or add operation
+            if (marginId && marginId !== '') {
+                // Update existing margin
+                url = '{{ route("margins.update", ":id") }}'.replace(':id', marginId);
+                method = 'PUT';
+            } else {
+                // Add new margin
+                url = '{{ route("margins.store") }}';
+                method = 'POST';
+            }
+            
+            // Get CKEditor content if it exists
+            if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text2) {
+                formData += '&text2=' + encodeURIComponent(CKEDITOR.instances.margin_text2.getData());
+            }
+            
+            $.ajax({
+                url: url,
+                method: method,
+                data: formData,
+                success: function(response) {
+                    if (response.success) {
+                        var message = marginId ? 'Margin updated successfully!' : 'Margin added successfully!';
+                        Swal.fire({
+                            title: 'Success!',
+                            text: message,
+                            icon: 'success',
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                        
+                        // Reset form and UI
+                        $('#addMarginForm')[0].reset();
+                        if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text2) {
+                            CKEDITOR.instances.margin_text2.setData('');
+                        }
+                        $('#margin_id').remove();
+                        $('#addMarginForm').find('.card-header h6').text('Add New Margin');
+                        $('#addMarginForm').find('button[type="submit"]').html('<i class="fas fa-plus me-2"></i>Add Margin');
+                        loadMargins();
+                    } else {
+                        Swal.fire({
+                            title: 'Error!',
+                            text: response.message || 'Failed to save margin.',
+                            icon: 'error'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMessage = 'An error occurred while saving the margin.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    Swal.fire({
+                        title: 'Error!',
+                        text: errorMessage,
+                        icon: 'error'
+                    });
+                }
+            });
+        });
+
+        // Consolidated form submission handler for both add and edit
+        $('#addInjuryForm').off('submit').on('submit', function(e) {
+            e.preventDefault();
+            
+            var formData = $(this).serialize();
+            var injuryId = $('#injury_id').val();
+            var url, method;
+            
+            // Determine if this is an edit or add operation
+            if (injuryId && injuryId !== '') {
+                // Update existing injury
+                url = '{{ route("injuries.update", ":id") }}'.replace(':id', injuryId);
+                method = 'PUT';
+            } else {
+                // Add new injury
+                url = '{{ route("injuries.store") }}';
+                method = 'POST';
+            }
+            
+            $.ajax({
+                url: url,
+                method: method,
+                data: formData,
+                success: function(response) {
+                    if (response.success) {
+                        var message = injuryId ? 'Injury updated successfully!' : 'Injury added successfully!';
+                        Swal.fire({
+                            title: 'Success!',
+                            text: message,
+                            icon: 'success',
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                        
+                        // Reset form and UI
+                        $('#addInjuryForm')[0].reset();
+                        $('#injury_id').remove();
+                        $('#addInjuryForm').find('.card-header h6').text('Add New Injury');
+                        $('#addInjuryForm').find('button[type="submit"]').html('<i class="fas fa-plus me-2"></i>Add Injury');
+                        loadInjuries();
+                    } else {
+                        Swal.fire({
+                            title: 'Error!',
+                            text: response.message || 'Failed to save injury.',
+                            icon: 'error'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMessage = 'An error occurred while saving the injury.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    Swal.fire({
+                        title: 'Error!',
+                        text: errorMessage,
+                        icon: 'error'
+                    });
+                }
+            });
+        });
+    });
+
+    // Function to reset the injuries modal
+    function resetInjuriesModal() {
+        // Reset injuries form
+        $('#addInjuryForm')[0].reset();
+        $('#injury_id').remove();
+        $('#addInjuryForm').find('.card-header h6').text('Add New Injury');
+        $('#addInjuryForm').find('button[type="submit"]').html('<i class="fas fa-plus me-2"></i>Add Injury');
+        $('#team_logo_display').html('<i class="fas fa-image text-muted"></i>');
+        
+        // Reset margins form
+        $('#addMarginForm')[0].reset();
+        $('#margin_id').remove();
+        $('#addMarginForm').find('.card-header h6').text('Add New Margin');
+        $('#addMarginForm').find('button[type="submit"]').html('<i class="fas fa-plus me-2"></i>Add Margin');
+        $('#margin_team_logo_display').html('<i class="fas fa-image text-muted"></i>');
+        
+        // Reset CKEditor if it exists
+        if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text2) {
+            CKEDITOR.instances.margin_text2.setData('');
+        }
+    }
+
+    // Function to load injuries list
+    function loadInjuries() {
+        $.ajax({
+            url: '{{ route("injuries.index") }}',
+            method: 'GET',
+            success: function(response) {
+                $('#injuriesList').html(response);
+            },
+            error: function() {
+                $('#injuriesList').html('<div class="alert alert-danger">Failed to load injuries.</div>');
+            }
+        });
+    }
+
+    // Function to delete injury
+    function deleteInjury(injuryId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '{{ route("injuries.destroy", ":id") }}'.replace(':id', injuryId),
+                    method: 'DELETE',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            Swal.fire({
+                                title: 'Deleted!',
+                                text: 'Injury has been deleted.',
+                                icon: 'success',
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+                            loadInjuries();
+                        } else {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: response.message || 'Failed to delete injury.',
+                                icon: 'error'
+                            });
+                        }
+                    },
+                    error: function() {
+                        Swal.fire({
+                            title: 'Error!',
+                            text: 'An error occurred while deleting the injury.',
+                            icon: 'error'
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    // Function to toggle margin details
+    function toggleDetails(marginId) {
+        const detailsRow = document.getElementById('details-' + marginId);
+        const icon = document.getElementById('icon-' + marginId);
+        
+        if (detailsRow.style.display === 'none') {
+            detailsRow.style.display = 'table-row';
+            icon.className = 'fas fa-minus';
+        } else {
+            detailsRow.style.display = 'none';
+            icon.className = 'fas fa-plus';
+        }
+    }
+
+    // Function to reset margin form
+    function resetMarginForm() {
+        // Reset form fields
+        $('#addMarginForm')[0].reset();
+        
+        // Clear hidden margin ID if it exists
+        $('#margin_id').remove();
+        
+        // Reset form title and button
+        $('#addMarginForm').find('.card-header h6').text('Add New Margin');
+        $('#addMarginForm').find('button[type="submit"]').html('<i class="fas fa-plus me-2"></i>Add Margin');
+        
+        // Reset checkbox state and hide conditional sections
+        $('#margin_duplicate').prop('checked', false);
+        $('#opposite_team_section').hide();
+        $('#opposite_team_text_section').hide();
+        $('#opposite_team_synopsis_section').hide();
+        $('#margin_opposite_team').prop('required', false);
+        
+        // Clear team logo displays
+        $('#margin_team_logo_display').html('<i class="fas fa-image text-muted"></i>');
+        $('#margin_opposite_team_logo_display').html('<i class="fas fa-image text-muted"></i>');
+        $('#margin_logo_displayed_logo_display').html('<i class="fas fa-image text-muted"></i>');
+        
+        // Reset CKEditor if it exists
+        if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text2) {
+            CKEDITOR.instances.margin_text2.setData('');
+        }
+        if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text4) {
+            CKEDITOR.instances.margin_text4.setData('');
+        }
+    }
+
+    // Function to load margins list
+    function loadMargins() {
+        $.ajax({
+            url: '{{ route("margins.index") }}',
+            method: 'GET',
+            success: function(response) {
+                $('#marginsList').html(response);
+            },
+            error: function() {
+                $('#marginsList').html('<div class="alert alert-danger">Failed to load margins.</div>');
+            }
+        });
+    }
+
+    // Function to delete margin
+    function deleteMargin(marginId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '{{ route("margins.destroy", ":id") }}'.replace(':id', marginId),
+                    method: 'DELETE',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            Swal.fire({
+                                title: 'Deleted!',
+                                text: 'Margin has been deleted.',
+                                icon: 'success',
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+                            loadMargins();
+                        } else {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: response.message || 'Failed to delete margin.',
+                                icon: 'error'
+                            });
+                        }
+                    },
+                    error: function() {
+                        Swal.fire({
+                            title: 'Error!',
+                            text: 'An error occurred while deleting the margin.',
+                            icon: 'error'
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    // Function to edit margin
+    function editMargin(marginId) {
+        $.ajax({
+            url: '{{ route("margins.show", ":id") }}'.replace(':id', marginId),
+            method: 'GET',
+            success: function(response) {
+                if (response.success) {
+                    $('#margin_team').val(response.margin.team_id);
+                    $('#margin_opposite_team').val(response.margin.opposite_team_id);
+                    $('#margin_text1').val(response.margin.text1);
+                    $('#margin_result').val(response.margin.result);
+                    $('#margin_rating').val(response.margin.rating);
+                    
+                    // Set CKEditor content if it exists
+                    if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text2) {
+                        CKEDITOR.instances.margin_text2.setData(response.margin.text2 || '');
+                    } else {
+                        $('#margin_text2').val(response.margin.text2);
+                    }
+                    
+                    // Add hidden field for margin ID
+                    if ($('#margin_id').length === 0) {
+                        $('#addMarginForm').append('<input type="hidden" id="margin_id" name="margin_id">');
+                    }
+                    $('#margin_id').val(marginId);
+                    
+                    // Change form title and button
+                    $('#addMarginForm').find('.card-header h6').text('Edit Margin');
+                    $('#addMarginForm').find('button[type="submit"]').html('<i class="fas fa-save me-2"></i>Update Margin');
+                    
+                    // Trigger team logo display for the selected team
+                    $('#margin_team').trigger('change');
+                    $('#margin_opposite_team').trigger('change');
+                    $('#margin_logo_displayed').trigger('change');
+                }
+            },
+            error: function() {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Failed to load margin data.',
+                    icon: 'error'
+                });
+            }
+        });
+    }
+
+    // Function to edit injury
+    function editInjury(injuryId) {
+        // Get injury data and populate form
+        $.ajax({
+            url: '{{ route("injuries.show", ":id") }}'.replace(':id', injuryId),
+            method: 'GET',
+            success: function(response) {
+                if (response.success) {
+                    $('#injury_active').val(response.injury.Active);
+                    $('#injury_team').val(response.injury.team_id);
+                    $('#injury_first_name').val(response.injury.first_name);
+                    $('#injury_last_name').val(response.injury.last_name);
+                    $('#injury_position').val(response.injury.position);
+                    $('#injury_status').val(response.injury.status);
+                    
+                    // Add hidden field for injury ID
+                    if ($('#injury_id').length === 0) {
+                        $('#addInjuryForm').append('<input type="hidden" id="injury_id" name="injury_id">');
+                    }
+                    $('#injury_id').val(injuryId);
+                    
+                    // Change form title and button
+                    $('#addInjuryForm').find('.card-header h6').text('Edit Injury');
+                    $('#addInjuryForm').find('button[type="submit"]').html('<i class="fas fa-save me-2"></i>Update Injury');
+                    
+                    // Trigger team logo display for the selected team
+                    $('#injury_team').trigger('change');
+                }
+            },
+            error: function() {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Failed to load injury data.',
+                    icon: 'error'
+                });
+            }
+        });
+    }
 
 </script>
 
