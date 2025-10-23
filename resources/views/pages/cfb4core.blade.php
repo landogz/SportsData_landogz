@@ -783,12 +783,11 @@ a:hover{
                 @endphp
 
                 <!-- Series 5 Section -->
+                @if($series5Teams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">5 SERIES</h2>
                     </div>
-                    
-                    @if($series5Teams->count() > 0)
                         @php $currentConference = ''; @endphp
                         @foreach ($series5Teams as $index => $data)
                             @if($data->conference !== $currentConference)
@@ -855,14 +854,14 @@ a:hover{
                         </div>
                     @endif
                 </div>
+                @endif
 
                 <!-- Series 4 Section -->
+                @if($series4Teams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">4 SERIES</h2>
                     </div>
-                    
-                    @if($series4Teams->count() > 0)
                         @php $currentConference = ''; @endphp
                         @foreach ($series4Teams as $index => $data)
                             @if($data->conference !== $currentConference)
@@ -929,14 +928,14 @@ a:hover{
                         </div>
                     @endif
                 </div>
+                @endif
 
                 <!-- Teams Ranked 25-30 Section -->
+                @if($sleeperCellTeams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">SLEEPER CELL</h2>
                     </div>
-                    
-                    @if($sleeperCellTeams->count() > 0)
                         @php $currentConference = ''; @endphp
                         @foreach ($sleeperCellTeams as $index => $data)
                             @if($data->conference !== $currentConference)
@@ -1003,6 +1002,7 @@ a:hover{
                         </div>
                     @endif
                 </div>
+                @endif
             </div>
             
             <div class="" style="text-align: center; width: 100%; margin-top:50px;">
