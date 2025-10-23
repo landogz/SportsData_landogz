@@ -497,13 +497,17 @@ a:hover{
          display: none !important;
      }
  }
- .sports-flex-start {
-    display: flex
+.sports-flex-start {
+   display: flex
 ;
-    align-content: center;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: start;
+   align-content: center;
+   flex-direction: column;
+   justify-content: space-between;
+   align-items: start;
+}
+
+.nfl-filter-buttons {
+    z-index: 10;
 }
 </style>
 
@@ -990,12 +994,16 @@ $(document).ready(function () {
             console.log('Switching to series view');
             $('.nfl-container06').first().fadeOut(300, function() {
                 $('#series-view').fadeIn(300);
+                // Add margin-top when switching to series view
+                $('#series-view').css('margin-top', '-62px');
             });
             $(this).text("View All");
         } else {
             console.log('Switching to conference view');
             $('#series-view').fadeOut(300, function() {
                 $('.nfl-container06').first().fadeIn(300);
+                // Remove margin-top when switching back to conference view
+                $('#series-view').css('margin-top', '0px');
             });
             $(this).text("View Active");
         }
