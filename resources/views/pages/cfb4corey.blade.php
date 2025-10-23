@@ -775,10 +775,11 @@ a:hover{
                 @endphp
 
                 <!-- Series 5 Section -->
-                @if($series5Teams->count() > 0)
-                    <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SERIES 5</h2>
-                        
+                <div style="margin-bottom: 30px; width: 100%;">
+                    <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">5 SERIES</h2>
+                    
+                    @if($series5Teams->count() > 0)
+                        @php $currentConference = ''; @endphp
                         @foreach ($series5Teams as $index => $data)
                             @if($data->conference !== $currentConference)
                                 @php $currentConference = $data->conference; @endphp
@@ -814,13 +815,41 @@ a:hover{
                             <!-- Team row -->
                             @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
                         @endforeach
-                    </div>
-                @endif
+                    @else
+                        <!-- Show table headers even when no teams -->
+                        <div class="nfl-container07" style="height: 70px; display: flex;">
+                            <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">Teams Ranked 1-4</h1>
+                            </div>
+                            <div class="nfl-container09">
+                                <h1 class="nfl-text025">Line</h1>
+                            </div>
+                            <div class="nfl-container10">
+                                <h1 class="nfl-text025">Home</h1>
+                            </div>
+                            <div class="nfl-container12">
+                                <h1 class="nfl-text025">Favs</h1>
+                            </div>
+                            <div class="nfl-container11">
+                                <h1 class="nfl-text025">Away</h1>
+                            </div>
+                            <div class="nfl-container14">
+                                <h1 class="nfl-text025">Dogs</h1>
+                            </div>
+                            <div class="nfl-container12">
+                                <h1 class="nfl-text025">Foe</h1>
+                            </div>
+                            <div class="nfl-container15">
+                                <h1 class="nfl-text025">Status</h1>
+                            </div>
+                        </div>
+                    @endif
+                </div>
 
                 <!-- Series 4 Section -->
                 @if($series4Teams->count() > 0)
                     <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SERIES 4</h2>
+                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">4 SERIES</h2>
                         
                         @foreach ($series4Teams as $index => $data)
                             @if($data->conference !== $currentConference)
@@ -863,7 +892,7 @@ a:hover{
                 <!-- Sleeper Cell Section -->
                 @if($sleeperCellTeams->count() > 0)
                     <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SLEEPER CELL</h2>
+                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">TEAMS RANKED 25-30</h2>
                         
                         @foreach ($sleeperCellTeams as $index => $data)
                             @if($data->conference !== $currentConference)
