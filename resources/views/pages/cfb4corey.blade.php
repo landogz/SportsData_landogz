@@ -509,6 +509,23 @@ a:hover{
 .nfl-filter-buttons {
     z-index: 10;
 }
+
+.double-border {
+    border: 2px solid #333;
+    position: relative;
+}
+
+.double-border::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 1px solid #666;
+    border-radius: inherit;
+    pointer-events: none;
+}
 </style>
 
 <div>
@@ -780,7 +797,9 @@ a:hover{
 
                 <!-- Series 5 Section -->
                 <div style="margin-bottom: 30px; width: 100%;">
-                    <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">5 SERIES</h2>
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">5 SERIES</h2>
+                    </div>
                     
                     @if($series5Teams->count() > 0)
                         @php $currentConference = ''; @endphp
@@ -853,7 +872,9 @@ a:hover{
                 <!-- Series 4 Section -->
                 @if($series4Teams->count() > 0)
                     <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">4 SERIES</h2>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">4 SERIES</h2>
+                        </div>
                         
                         @foreach ($series4Teams as $index => $data)
                             @if($data->conference !== $currentConference)
@@ -896,7 +917,9 @@ a:hover{
                 <!-- Sleeper Cell Section -->
                 @if($sleeperCellTeams->count() > 0)
                     <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">TEAMS RANKED 25-30</h2>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">TEAMS RANKED 25-30</h2>
+                        </div>
                         
                         @foreach ($sleeperCellTeams as $index => $data)
                             @if($data->conference !== $currentConference)
