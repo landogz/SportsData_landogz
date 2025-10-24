@@ -722,10 +722,11 @@ document.addEventListener('DOMContentLoaded', function() {
     $hasInjuries = isset($injuriesData['IOWA']) && $injuriesData['IOWA'] && isset($injuriesData['IOWA']['injured_players']) && count($injuriesData['IOWA']['injured_players']) > 0;
     $hasMargins = isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0;
     $hasData = $hasInjuries || $hasMargins;
+    $isLoggedIn = auth()->check();
 @endphp
 
-<!-- Always visible headers -->
-@if($hasData)
+<!-- Headers - Only show if logged in and has data -->
+@if($isLoggedIn && $hasData)
 <div style="margin: 20px 0;">
     <!-- Left Header - Weather -->
     <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
@@ -735,7 +736,8 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 @endif
 
-<!-- Weather Content -->
+<!-- Weather Content - Only show if logged in -->
+@if($isLoggedIn)
 <div id="weather-content-iowa" class="collapsible-content" style="display: none;">
     <div class="row justify-content-center">
         <div class="col-md-12">
@@ -750,6 +752,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </div>
+@endif
 
 </div>
 
@@ -1200,7 +1203,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
     
-@if($hasData)
+@if($isLoggedIn && $hasData)
 <div style="margin: 30px 0 26px;">
     
     <!-- Right Header - Additional Data -->
@@ -1210,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 @endif
-@if($hasData)
+@if($isLoggedIn && $hasData)
 <div id="rightsidehere_iowa" style="display: none;">
     <div class="professional-weather-card">
         <div class="weather-card-header">
