@@ -1257,6 +1257,12 @@ function toggleColumnsFlorida1(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsFlorida1('g1');
+    // Only call toggleColumnsFlorida1 if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('florida1-g1-data');
+    if (g1Data) {
+        toggleColumnsFlorida1('g1');
+    }
+    @endauth
 });
 </script>

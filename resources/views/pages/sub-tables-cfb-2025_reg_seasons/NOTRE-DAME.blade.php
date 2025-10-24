@@ -1243,6 +1243,12 @@ function toggleColumnsNotreDame(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsNotreDame('g1');
+    // Only call toggleColumnsNotreDame if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('notredame-g1-data');
+    if (g1Data) {
+        toggleColumnsNotreDame('g1');
+    }
+    @endauth
 });
 </script>

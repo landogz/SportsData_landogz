@@ -1208,7 +1208,13 @@ function toggleColumnsmemphis(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsmemphis('g1');
+    // Only call toggleColumnsmemphis if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('memphis-g1-data');
+    if (g1Data) {
+        toggleColumnsmemphis('g1');
+    }
+    @endauth
 });
 </script>
 

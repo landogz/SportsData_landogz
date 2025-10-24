@@ -1290,6 +1290,12 @@ function toggleColumnsTexasAM(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsTexasAM('g1');
+    // Only call toggleColumnsTexasAM if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('texasam-g1-data');
+    if (g1Data) {
+        toggleColumnsTexasAM('g1');
+    }
+    @endauth
 });
 </script>

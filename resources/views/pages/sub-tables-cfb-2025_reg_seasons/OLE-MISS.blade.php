@@ -1192,7 +1192,13 @@ function toggleColumnsolemiss(selectedColumn) {
 
 // Initialize with G2 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsolemiss('g1');
+    // Only call toggleColumnsolemiss if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('olemiss-g1-data');
+    if (g1Data) {
+        toggleColumnsolemiss('g1');
+    }
+    @endauth
 });
 
 // RVNG Overlay functionality

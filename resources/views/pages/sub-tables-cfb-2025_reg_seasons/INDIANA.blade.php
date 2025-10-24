@@ -1254,7 +1254,13 @@ function toggleColumnsindiana(selectedColumn) {
 
 // Initialize with G2 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsindiana('g1');
+    // Only call toggleColumnsindiana if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('indiana-g1-data');
+    if (g1Data) {
+        toggleColumnsindiana('g1');
+    }
+    @endauth
 });
 
 // RVNG Overlay functionality

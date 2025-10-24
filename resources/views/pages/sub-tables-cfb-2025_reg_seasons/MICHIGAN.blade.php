@@ -1263,5 +1263,13 @@ function toggleColumnsMichigan(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsMichigan('g1'); });
+document.addEventListener('DOMContentLoaded', function() { 
+    // Only call toggleColumnsMichigan if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('michigan-g1-data');
+    if (g1Data) {
+        toggleColumnsMichigan('g1');
+    }
+    @endauth
+});
 </script>

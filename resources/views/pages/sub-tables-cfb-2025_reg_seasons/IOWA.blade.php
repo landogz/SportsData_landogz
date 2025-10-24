@@ -736,7 +736,6 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 
 <!-- Weather Content -->
-@if($hasData)
 <div id="weather-content-iowa" class="collapsible-content" style="display: none;">
     <div class="row justify-content-center">
         <div class="col-md-12">
@@ -751,7 +750,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </div>
-@endif
 
 </div>
 
@@ -1227,46 +1225,100 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="professional-weather-card">
         <div class="weather-card-header">
             <div class="text-center">
-                <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
-                    <div class="margin-line">
-                        <div class="margin-rating">
-                            <span class="rating-number">1</span>
-                            <div class="stars">
-                                <i class="fas fa-star"></i>
+                @if(isset($margins) && $margins && count($margins) > 0)
+                    <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                        @foreach($margins as $margin)
+                            <div class="margin-line">
+                                <div class="margin-rating">
+                                    @if($margin['rating'] == 'Pass')
+                                        <span class="pass-badge">PASS</span>
+                                    @else
+                                        <span class="rating-number">{{ $margin['rating'] }}</span>
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    @endif
+                                </div>
+                                
+                                <img src="img/nfllogo/IOW.png" alt="Team Logo" class="team-logo">
+                                
+                                <div class="margin-title">
+                                    {{ $margin['text1'] }}
+                                </div>
+                                
+                                <div class="result-badge result-{{ strtolower($margin['result']) }}">
+                                    <img src="/img/adds/{{ $margin['image_display'] }}" alt="{{ $margin['result'] }}">
+                                </div>
                             </div>
-                        </div>
-                        
-                        <img src="img/nfllogo/IOW.png" alt="Team Logo" class="team-logo">
-                        
-                        <div class="margin-title">
-                            Hawkeyes by 16
-                        </div>
-                        
-                        <div class="result-badge result-">
-                            <img src="/img/adds/null.png" alt="">
-                        </div>
+                        @endforeach
                     </div>
-                </div>
+                @else
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">No margin data available.</p>
+                @endif
             </div>
 
-            <div class="margin-synopsis">
-                <p>A solid stunning all around win for Minnesota taking down the visting Cornhuskers of Nebraska at home 24-6 last Saturday.&nbsp;&nbsp;The Gophers dug deep the last two weeks defeating Top 25 ranked Purdue and Nebbie to earn BB Ws.&nbsp;&nbsp;The luster wears thin knowing the Sky High boys visting from up north are 2-8 $ATS in the series playing off BB Su Wins facing Iowa.&nbsp;&nbsp;They have also dug some deep holes coming off an Avenging DD Su Win burying themselves in all 8 tries ( going 0-8 $ATS ).&nbsp;&nbsp;&nbsp;We know fools Gold when we see it and this team is already 0-2 $ATS Away this seaon and 1-6 $ATS L7 in the series - add to the mix 1-8 in the Q3 portion of their seasons facing foes off BB Su wins reveals more struggles for Minnesota on the road in Iowa City on Saturday.</p>
-                <button class="btn btn-outline-primary btn-sm continue-reading-btn" onclick="showSynopsisModal(9, 'Hawkeyes by 16', 'synopsisModal', 'synopsisContent')" data-synopsis="&lt;p&gt;A solid stunning all around win for Minnesota taking down the visting Cornhuskers of Nebraska at home 24-6 last Saturday.&amp;nbsp;&amp;nbsp;The Gophers dug deep the last two weeks defeating Top 25 ranked Purdue and Nebbie to earn BB Ws.&amp;nbsp;&amp;nbsp;The luster wears thin knowing the Sky High boys visting from up north are 2-8 $ATS in the series playing off BB Su Wins facing Iowa.&amp;nbsp;&amp;nbsp;They have also dug some deep holes coming off an Avenging DD Su Win burying themselves in all 8 tries ( going 0-8 $ATS ).&amp;nbsp;&amp;nbsp;&amp;nbsp;We know fools Gold when we see it and this team is already 0-2 $ATS Away this seaon and 1-6 $ATS L7 in the series - add to the mix 1-8 in the Q3 portion of their seasons facing foes off BB Su wins reveals more struggles for Minnesota on the road in Iowa City on Saturday.&lt;/p&gt;
-
-&lt;p&gt;Eagle Eyes escaped the fury of the visting Nittany Liions last Saturday noting Interim HC Terry Smith comments after the game - &amp;ldquo;I think we gave everything we had,&amp;rdquo; Smith said. &amp;ldquo;There was no one that didn&amp;rsquo;t give great effort. We just have to execute.&amp;rdquo; Iowa HC tipping his hat with &amp;ldquo;That&amp;#39;s a talented team,&amp;rdquo; Ferentz said. &amp;ldquo;They came in ready to go.&amp;rdquo;&amp;nbsp;&amp;nbsp;Kudos to Iowa for not folding down the stretch, which fuels their momentum heading into Saturdays showdown.&amp;nbsp;&amp;nbsp;We note Iowa is 2-10 in 2nd of BB Home games vs Big10 foes both of those 2 wins came in the role of foes off an Under result last game ( like Minnesota ).&amp;nbsp;&amp;nbsp;Iowa is a tasy treat and ripens coming off an $ATS Loss and Su Win posting a 10-1 mark in the q3 portion of their seasons.&amp;nbsp;&amp;nbsp;Hawkeyes are 3-1 $ATS at home in Games 7-9 the past 3 years and we watch them grow into a playoff contender with a Big Win at home vs an overrated Minnesota phony Golden Gophers.&lt;/p&gt;" data-rating="1" data-team-logo="img/nfllogo/IOW.png" data-result="" data-image-display="null.png" style="
-                    margin-top: 8px;
-                    font-size: 0.8rem;
-                    padding: 4px 12px;
-                    border-radius: 20px;
-                    font-weight: 500;
-                    transition: all 0.2s ease;
-                    border: 1px solid #007bff;
-                    background: transparent;
-                    color: #007bff;
-                " onmouseover="this.style.background='#007bff'; this.style.color='white'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 8px rgba(0,123,255,0.3)';" onmouseout="this.style.background='transparent'; this.style.color='#007bff'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                    <i class="fas fa-arrow-right me-1"></i>Continue Reading
-                </button>
-            </div>
+            @if(isset($margins) && $margins && count($margins) > 0)
+                @foreach($margins as $margin)
+                    <div class="margin-synopsis">
+                        @php
+                            $synopsis = $margin['synopsis'];
+                            $firstParagraph = '';
+                            $remainingContent = '';
+                            
+                            // Check if content has HTML tags
+                            if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $synopsis, $matches)) {
+                                // Extract first <p> tag
+                                $firstParagraph = '<p>' . $matches[1] . '</p>';
+                                $remainingContent = str_replace($matches[0], '', $synopsis);
+                            } else {
+                                // Handle plain text - split by sentences and take first 2 sentences
+                                $cleanText = strip_tags($synopsis);
+                                $sentences = preg_split('/(?<=[.!?])\s+/', $cleanText);
+                                
+                                if (count($sentences) > 2) {
+                                    $firstSentences = array_slice($sentences, 0, 2);
+                                    $firstParagraph = '<p>' . implode(' ', $firstSentences) . '</p>';
+                                    $remainingSentences = array_slice($sentences, 2);
+                                    $remainingContent = implode(' ', $remainingSentences);
+                                } else {
+                                    // If 2 or fewer sentences, show all and no continue reading button
+                                    $firstParagraph = '<p>' . $cleanText . '</p>';
+                                    $remainingContent = '';
+                                }
+                            }
+                            
+                            // Fallback: if firstParagraph is still empty, show first 200 characters
+                            if (empty(trim(strip_tags($firstParagraph)))) {
+                                $cleanText = strip_tags($synopsis);
+                                if (strlen($cleanText) > 200) {
+                                    $firstParagraph = '<p>' . substr($cleanText, 0, 200) . '...</p>';
+                                    $remainingContent = substr($cleanText, 200);
+                                } else {
+                                    $firstParagraph = '<p>' . $cleanText . '</p>';
+                                    $remainingContent = '';
+                                }
+                            }
+                        @endphp
+                        
+                        {!! $firstParagraph !!}
+                        
+                        @if(!empty(trim($remainingContent)))
+                            <button class="btn btn-outline-primary btn-sm continue-reading-btn" 
+                                onclick="showSynopsisModal({{ $margin['id'] }}, '{{ $margin['text1'] }}', 'synopsisModal', 'synopsisContent')" 
+                                data-synopsis="{{ htmlspecialchars($synopsis) }}" 
+                                data-rating="{{ $margin['rating'] }}" 
+                                data-team-logo="img/nfllogo/IOW.png" 
+                                data-result="{{ $margin['result'] }}" 
+                                data-image-display="{{ $margin['image_display'] }}" 
+                                style="margin-top: 8px; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; font-weight: 500; transition: all 0.2s ease; border: 1px solid #007bff; background: transparent; color: #007bff;" 
+                                onmouseover="this.style.background='#007bff'; this.style.color='white'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 8px rgba(0,123,255,0.3)';" 
+                                onmouseout="this.style.background='transparent'; this.style.color='#007bff'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                                <i class="fas fa-arrow-right me-1"></i>Continue Reading
+                            </button>
+                        @endif
+                    </div>
+                @endforeach
+            @endif
         </div>
     </div>
 </div>
@@ -1293,42 +1345,180 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <script>
-function toggleColumnsIowa(selectedColumn) {
+
+document.addEventListener('DOMContentLoaded', function() { 
+    // Only call toggleColumnsIowa if user is logged in and elements exist
+    @auth
     const g1Data = document.getElementById('iowa-g1-data');
-    const g1Data2 = document.getElementById('iowa-g1-data-2');
-    const g1Data3 = document.getElementById('iowa-g1-data-3');
-    const g2Data = document.getElementById('iowa-g2-data');
-    const g2Data2 = document.getElementById('iowa-g2-data-2');
-    const g2Data3 = document.getElementById('iowa-g2-data-3');
-
-
-    // Tendencies data
-    const tendenciesG1Data = document.getElementById('iowa-tendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('iowa-tendencies-g2-data');
-    
-    if (selectedColumn === 'g1') {
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
-
-        // Show G1 tendencies, hide G2 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
-    } else if (selectedColumn === 'g2') {
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
-
-        // Show G2 tendencies, hide G1 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
+    if (g1Data) {
+        toggleColumnsIowa('g1');
     }
+    @endauth
+    
+    // Debug: Check if loadTeamWeather function exists
+    if (typeof loadTeamWeather === 'function') {
+        console.log('loadTeamWeather function found, calling it...');
+        loadTeamWeather(58, 'Iowa', 'weather-container-iowa');
+    } else {
+        console.error('loadTeamWeather function not found!');
+        // Fallback: Show error message in weather container
+        const container = document.getElementById('weather-container-iowa');
+        if (container) {
+            container.innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Weather function not available. Please refresh the page.
+                </div>
+            `;
+        }
+    }
+});
+
+// Function to match heights of weather and game insights containers
+function matchContainerHeights() {
+    const rightSideContainer = document.getElementById('rightsidehere_iowa');
+    const weatherContent = document.getElementById('weather-content-iowa');
+    const weatherCard = document.querySelector('#weather-container-iowa .professional-weather-card');
+    
+    console.log('matchContainerHeights called');
+    console.log('rightSideContainer:', rightSideContainer);
+    console.log('weatherContent:', weatherContent);
+    console.log('weatherCard:', weatherCard);
+    
+    if (rightSideContainer && weatherContent && weatherCard) {
+        // Check if both containers are visible
+        const rightSideVisible = rightSideContainer.style.display !== 'none' && rightSideContainer.offsetHeight > 0;
+        const weatherVisible = weatherContent.style.display !== 'none' && weatherContent.offsetHeight > 0;
+        
+        console.log('rightSideVisible:', rightSideVisible);
+        console.log('weatherVisible:', weatherVisible);
+        
+        if (rightSideVisible && weatherVisible) {
+            // Get the height of the right side container
+            const rightSideHeight = rightSideContainer.offsetHeight;
+            
+            console.log('Right side height:', rightSideHeight + 'px');
+            console.log('Weather card before:', weatherCard.offsetHeight + 'px');
+            
+            // Apply the same height to the weather card with professional flexbox layout
+            weatherCard.style.height = rightSideHeight + 'px';
+            weatherCard.style.minHeight = rightSideHeight + 'px';
+            weatherCard.style.display = 'flex';
+            weatherCard.style.flexDirection = 'column';
+            weatherCard.style.justifyContent = 'space-between';
+            weatherCard.style.overflowY = 'auto';
+            weatherCard.style.padding = '16px';
+            
+            // Professional styling for better spacing
+            const weatherHeader = weatherCard.querySelector('.weather-card-header');
+            const weatherMainInfo = weatherCard.querySelector('.weather-header-section');
+            const weatherStats = weatherCard.querySelector('.weather-stats-grid');
+            const weatherLocation = weatherCard.querySelector('.weather-location');
+            const weatherDescription = weatherCard.querySelector('.weather-description');
+            
+            if (weatherHeader) {
+                weatherHeader.style.marginBottom = '12px';
+                weatherHeader.style.paddingBottom = '8px';
+                weatherHeader.style.borderBottom = '1px solid #e9ecef';
+            }
+            
+            if (weatherMainInfo) {
+                weatherMainInfo.style.marginBottom = '16px';
+            }
+            
+            if (weatherStats) {
+                weatherStats.style.marginBottom = '16px';
+            }
+            
+            if (weatherLocation) {
+                weatherLocation.style.marginBottom = '12px';
+                weatherLocation.style.padding = '8px 12px';
+                weatherLocation.style.backgroundColor = '#f8f9fa';
+                weatherLocation.style.borderRadius = '6px';
+                weatherLocation.style.fontSize = '0.9rem';
+            }
+            
+            if (weatherDescription) {
+                weatherDescription.style.marginBottom = '0';
+                weatherDescription.style.fontSize = '0.85rem';
+                weatherDescription.style.lineHeight = '1.4';
+                weatherDescription.style.color = '#6c757d';
+            }
+            
+            console.log('Weather card after:', weatherCard.offsetHeight + 'px');
+            console.log('Matched heights - Right side:', rightSideHeight + 'px', 'Weather card set to:', rightSideHeight + 'px');
+        } else {
+            // Reset weather card height if either is hidden
+            weatherCard.style.height = 'auto';
+            weatherCard.style.minHeight = 'auto';
+            weatherCard.style.display = 'block';
+            weatherCard.style.flexDirection = 'initial';
+            weatherCard.style.justifyContent = 'initial';
+            weatherCard.style.overflowY = 'visible';
+            weatherCard.style.padding = '12px';
+            
+            // Reset all professional styling
+            const weatherHeader = weatherCard.querySelector('.weather-card-header');
+            const weatherMainInfo = weatherCard.querySelector('.weather-header-section');
+            const weatherStats = weatherCard.querySelector('.weather-stats-grid');
+            const weatherLocation = weatherCard.querySelector('.weather-location');
+            const weatherDescription = weatherCard.querySelector('.weather-description');
+            
+            if (weatherHeader) {
+                weatherHeader.style.marginBottom = '';
+                weatherHeader.style.paddingBottom = '';
+                weatherHeader.style.borderBottom = '';
+            }
+            
+            if (weatherMainInfo) {
+                weatherMainInfo.style.marginBottom = '';
+            }
+            
+            if (weatherStats) {
+                weatherStats.style.marginBottom = '';
+            }
+            
+            if (weatherLocation) {
+                weatherLocation.style.marginBottom = '';
+                weatherLocation.style.padding = '';
+                weatherLocation.style.backgroundColor = '';
+                weatherLocation.style.borderRadius = '';
+                weatherLocation.style.fontSize = '';
+            }
+            
+            if (weatherDescription) {
+                weatherDescription.style.marginBottom = '';
+                weatherDescription.style.fontSize = '';
+                weatherDescription.style.lineHeight = '';
+                weatherDescription.style.color = '';
+            }
+            
+            console.log('Reset weather card to auto height');
+        }
+    } else {
+        console.log('Missing elements - rightSideContainer:', !!rightSideContainer, 'weatherContent:', !!weatherContent, 'weatherCard:', !!weatherCard);
+    }
+}
+
+// Call the height matching function after content loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait a bit for content to load, then match heights
+    setTimeout(function() {
+        matchContainerHeights();
+    }, 1000);
+    
+    // Also match heights when window resizes
+    window.addEventListener('resize', function() {
+        setTimeout(function() {
+            matchContainerHeights();
+        }, 100);
+    });
+});
+
+// Manual function to trigger height matching (for testing)
+function forceMatchHeights() {
+    console.log('Force matching heights...');
+    matchContainerHeights();
 }
 
 // Iowa-specific weather and content toggle functions
@@ -1340,10 +1530,53 @@ function toggleWeatherContentIowa() {
         weatherContent.style.display = 'block';
         weatherHeader.classList.remove('collapsed');
         weatherHeader.classList.add('expanded');
+        
+        // Match heights after showing weather content
+        setTimeout(function() {
+            matchContainerHeights();
+        }, 100);
     } else {
         weatherContent.style.display = 'none';
         weatherHeader.classList.remove('expanded');
         weatherHeader.classList.add('collapsed');
+        
+        // Reset weather card height when hiding
+        const weatherCard = document.querySelector('#weather-container-iowa .professional-weather-card');
+        if (weatherCard) {
+            weatherCard.style.height = 'auto';
+            weatherCard.style.minHeight = 'auto';
+            weatherCard.style.display = 'block';
+            weatherCard.style.flexDirection = 'initial';
+            weatherCard.style.justifyContent = 'initial';
+            weatherCard.style.overflowY = 'visible';
+            weatherCard.style.padding = '12px';
+            
+            // Reset professional styling
+            const weatherHeader = weatherCard.querySelector('.weather-card-header');
+            const weatherLocation = weatherCard.querySelector('.weather-location');
+            const weatherDescription = weatherCard.querySelector('.weather-description');
+            
+            if (weatherHeader) {
+                weatherHeader.style.marginBottom = '';
+                weatherHeader.style.paddingBottom = '';
+                weatherHeader.style.borderBottom = '';
+            }
+            
+            if (weatherLocation) {
+                weatherLocation.style.marginBottom = '';
+                weatherLocation.style.padding = '';
+                weatherLocation.style.backgroundColor = '';
+                weatherLocation.style.borderRadius = '';
+                weatherLocation.style.fontSize = '';
+            }
+            
+            if (weatherDescription) {
+                weatherDescription.style.marginBottom = '';
+                weatherDescription.style.fontSize = '';
+                weatherDescription.style.lineHeight = '';
+                weatherDescription.style.color = '';
+            }
+        }
     }
 }
 
@@ -1355,10 +1588,53 @@ function toggleRightSideContentIowa() {
         rightSideContent.style.display = 'block';
         rightSideHeader.classList.remove('collapsed');
         rightSideHeader.classList.add('expanded');
+        
+        // Match heights after showing content
+        setTimeout(function() {
+            matchContainerHeights();
+        }, 100);
     } else {
         rightSideContent.style.display = 'none';
         rightSideHeader.classList.remove('expanded');
         rightSideHeader.classList.add('collapsed');
+        
+        // Reset weather card height when hiding content
+        const weatherCard = document.querySelector('#weather-container-iowa .professional-weather-card');
+        if (weatherCard) {
+            weatherCard.style.height = 'auto';
+            weatherCard.style.minHeight = 'auto';
+            weatherCard.style.display = 'block';
+            weatherCard.style.flexDirection = 'initial';
+            weatherCard.style.justifyContent = 'initial';
+            weatherCard.style.overflowY = 'visible';
+            weatherCard.style.padding = '12px';
+            
+            // Reset professional styling
+            const weatherHeader = weatherCard.querySelector('.weather-card-header');
+            const weatherLocation = weatherCard.querySelector('.weather-location');
+            const weatherDescription = weatherCard.querySelector('.weather-description');
+            
+            if (weatherHeader) {
+                weatherHeader.style.marginBottom = '';
+                weatherHeader.style.paddingBottom = '';
+                weatherHeader.style.borderBottom = '';
+            }
+            
+            if (weatherLocation) {
+                weatherLocation.style.marginBottom = '';
+                weatherLocation.style.padding = '';
+                weatherLocation.style.backgroundColor = '';
+                weatherLocation.style.borderRadius = '';
+                weatherLocation.style.fontSize = '';
+            }
+            
+            if (weatherDescription) {
+                weatherDescription.style.marginBottom = '';
+                weatherDescription.style.fontSize = '';
+                weatherDescription.style.lineHeight = '';
+                weatherDescription.style.color = '';
+            }
+        }
     }
 }
 
@@ -1396,86 +1672,41 @@ function showSynopsisModal(id, title, modalId, contentId) {
     bsModal.show();
 }
 
-// Weather loading function
-function loadTeamWeather(teamId, teamName, containerId) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    
-    // Simulate weather data loading
-    setTimeout(() => {
-        container.innerHTML = `
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="professional-weather-card">
-                        <div class="card-header d-flex align-items-center">
-                            <i class="fas fa-cloud-sun me-2" style="color: #17a2b8;"></i>
-                            <h5 class="mb-0">${teamName} Forecast</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="weather-info">
-                                <div class="d-flex align-items-center mb-2">
-                                    <i class="fas fa-cloud me-2"></i>
-                                    <span class="temperature">72°F</span>
-                                </div>
-                                <p class="weather-desc mb-2">Partly Cloudy</p>
-                                <div class="weather-details">
-                                    <div class="weather-detail-item">
-                                        <span class="label">RAIN CHANCE</span>
-                                        <span class="value">0%</span>
-                                    </div>
-                                    <div class="weather-detail-item">
-                                        <span class="label">WIND SPEED</span>
-                                        <span class="value">5 mph</span>
-                                    </div>
-                                </div>
-                                <div class="location-info mt-2">
-                                    <i class="fas fa-map-marker-alt me-1"></i>
-                                    <span>Iowa City, IA</span>
-                                </div>
-                                <p class="weather-note mt-2">Partly cloudy, with a low around 51. East wind around 5 mph.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="professional-weather-card">
-                        <div class="card-header d-flex align-items-center">
-                            <i class="fas fa-moon me-2" style="color: #6c757d;"></i>
-                            <h5 class="mb-0">Opponent Forecast</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="weather-info">
-                                <div class="d-flex align-items-center mb-2">
-                                    <i class="fas fa-moon me-2"></i>
-                                    <span class="temperature">55°F</span>
-                                </div>
-                                <p class="weather-desc mb-2">Clear</p>
-                                <div class="weather-details">
-                                    <div class="weather-detail-item">
-                                        <span class="label">RAIN CHANCE</span>
-                                        <span class="value">0%</span>
-                                    </div>
-                                    <div class="weather-detail-item">
-                                        <span class="label">WIND SPEED</span>
-                                        <span class="value">2 mph</span>
-                                    </div>
-                                </div>
-                                <div class="location-info mt-2">
-                                    <i class="fas fa-map-marker-alt me-1"></i>
-                                    <span>Opponent City</span>
-                                </div>
-                                <p class="weather-note mt-2">Mostly clear, with a low around 37. North wind around 3 mph.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-    }, 1000);
-}
+function toggleColumnsIowa(selectedColumn) {
+    const g1Data = document.getElementById('iowa-g1-data');
+    const g1Data2 = document.getElementById('iowa-g1-data-2');
+    const g1Data3 = document.getElementById('iowa-g1-data-3');
+    const g2Data = document.getElementById('iowa-g2-data');
+    const g2Data2 = document.getElementById('iowa-g2-data-2');
+    const g2Data3 = document.getElementById('iowa-g2-data-3');
 
-document.addEventListener('DOMContentLoaded', function() { 
-    toggleColumnsIowa('g1');
-    loadTeamWeather(58, 'Iowa', 'weather-container-iowa');
-});
+
+    // Tendencies data
+    const tendenciesG1Data = document.getElementById('iowa-tendencies-g1-data');
+    const tendenciesG2Data = document.getElementById('iowa-tendencies-g2-data');
+    
+    if (selectedColumn === 'g1') {
+        g1Data.style.display = 'flex';
+        g1Data2.style.display = 'flex';
+        g1Data3.style.display = 'flex';
+        g2Data.style.display = 'none';
+        g2Data2.style.display = 'none';
+        g2Data3.style.display = 'none';
+
+        // Show G1 tendencies, hide G2 tendencies
+        tendenciesG1Data.style.display = 'block';
+        tendenciesG2Data.style.display = 'none';
+    } else if (selectedColumn === 'g2') {
+        g2Data.style.display = 'flex';
+        g2Data2.style.display = 'flex';
+        g2Data3.style.display = 'flex';
+        g1Data.style.display = 'none';
+        g1Data2.style.display = 'none';
+        g1Data3.style.display = 'none';
+
+        // Show G2 tendencies, hide G1 tendencies
+        tendenciesG2Data.style.display = 'block';
+        tendenciesG1Data.style.display = 'none';
+    }
+}
 </script>

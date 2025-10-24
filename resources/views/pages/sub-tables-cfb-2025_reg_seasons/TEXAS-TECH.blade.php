@@ -1220,7 +1220,13 @@ function toggleColumnstexastech(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnstexastech('g1');
+    // Only call toggleColumnstexastech if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('texastech-g1-data');
+    if (g1Data) {
+        toggleColumnstexastech('g1');
+    }
+    @endauth
 });
 </script>
 

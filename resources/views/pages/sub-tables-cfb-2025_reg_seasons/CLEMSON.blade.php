@@ -1248,5 +1248,13 @@ function toggleColumnsClemson(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsClemson('g1'); });
+document.addEventListener('DOMContentLoaded', function() { 
+    // Only call toggleColumnsClemson if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('clemson-g1-data');
+    if (g1Data) {
+        toggleColumnsClemson('g1');
+    }
+    @endauth
+});
 </script>
