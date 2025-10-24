@@ -1263,10 +1263,30 @@ if (!empty($periods)) {
                 if((int)$game_period->period_id == 230):
                     
                     if($odd->rot == $odd->away_rot):
-                        $odd['current_score'] = $game_period->away_score;
+                      $q1 = $game_period->away_score;
                         $odd['isHt'] =  1;
                     else:
-                        $odd['current_score'] = $game_period->home_score;
+                         $q1 = $game_period->home_score;
+                    endif;
+                    $odd['isHt'] =  1;
+                
+                 elseif((int)$game_period->period_id == 231):
+                    
+                    if($odd->rot == $odd->away_rot):
+                      $q2 = $game_period->away_score;
+                        $odd['isHt'] =  1;
+                    else:
+                         $q2 = $game_period->home_score;
+                    endif;
+                    $odd['isHt'] =  1;
+
+                      elseif((int)$game_period->period_id == 232):
+                    
+                    if($odd->rot == $odd->away_rot):
+                      $q3 = $game_period->away_score;
+                        $odd['isHt'] =  1;
+                    else:
+                         $q3 = $game_period->home_score;
                     endif;
                     $odd['isHt'] =  1;
                 endif;

@@ -47,16 +47,16 @@ class StoreUpcomingEvents extends Command
                 DB::raw("
                     CASE 
                         WHEN (scores.home_score + scores.away_score) = 0 THEN ''
-                        WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'W'
-                        WHEN odds_data.side = 'AWAY' AND scores.away_score > scores.home_score THEN 'W'
-                        ELSE 'L'
+                        WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                        WHEN odds_data.side = 'AWAY' AND scores.away_score > scores.home_score THEN 'L'
+                        ELSE 'W'
                     END AS straight_up_result
                 "),
                 DB::raw("
                     CASE 
                         WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
-                        WHEN odds_data.side = 'HOME' THEN CONCAT(scores.home_score, '-', scores.away_score)
-                        WHEN odds_data.side = 'AWAY' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                        WHEN odds_data.side = 'HOME' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                        WHEN odds_data.side = 'AWAY' THEN CONCAT(scores.home_score, '-', scores.away_score)
                         ELSE ''
                     END AS points_summary
                 "),
@@ -73,21 +73,21 @@ class StoreUpcomingEvents extends Command
                         ELSE ''
                     END AS over_under_result
                 "),
-                DB::raw("CASE WHEN odds_data.side = 'HOME' THEN 'H' ELSE 'R' END AS RH"),
+                DB::raw("CASE WHEN odds_data.side = 'HOME' THEN 'R' ELSE 'H' END AS RH"),
                 DB::raw("
                     CASE 
-                        WHEN odds_data.game > 0 THEN 'D'
-                        WHEN odds_data.game < 0 THEN 'F'
+                        WHEN odds_data.game > 0 THEN 'F'
+                        WHEN odds_data.game < 0 THEN 'D'
                         ELSE ''
                     END AS DF
                 "),
                 DB::raw("
                     CASE 
                         WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
-                        WHEN odds_data.side = 'HOME' AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'W'
-                        WHEN odds_data.side = 'AWAY' AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'W'
+                        WHEN odds_data.side = 'HOME' AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
+                        WHEN odds_data.side = 'AWAY' AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
                         WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
-                        ELSE 'L'
+                        ELSE 'W'
                     END AS WLP
                 "),
                 'odds_data.team_id',
