@@ -163,7 +163,7 @@ return view('pages.list-manual-games', ['games' => $paginatedGames]);
 
 
 
-    return view('pages.add-manual-game', compact('teams', 'teamIds'));
+    return view('pages.add-manual-games', compact('teams', 'teamIds'));
 
 }
     public function store(Request $request)

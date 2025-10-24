@@ -129,7 +129,7 @@ class WeatherForecast extends Controller
        $rainChance =  $periods[0]['probabilityOfPrecipitation']['value']?? null;
        $windSpeed = $periods[0]['windSpeed']?? null;
        $windDirection = $periods[0]['windDirection']?? null;
-       $time = $periods[0]['startTime'] ?? 'FTIME';
+       $time = $eventDate;
        $icon = '';
          switch (true) {
             case str_contains($shortForecast, 'Patchy Fog then Partly Sunny'):
