@@ -1204,7 +1204,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     
 @if($isLoggedIn && $hasData)
-<div style="margin: 30px 0 26px;">
+<div style="margin: 20px 0 26px;">
     
     <!-- Right Header - Additional Data -->
     <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png);">
@@ -1232,7 +1232,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     <span class="badge bg-danger ms-2">{{ $player['position'] ?? 'Unknown' }}</span>
                                 </div>
                                 <div class="text-end">
-                                    <small class="text-muted">{{ $player['status'] ?? 'Unknown Status' }}</small>
+                                    <small class="text-dark" style="font-weight: 500;">{{ $player['status'] ?? 'Unknown Status' }}</small>
                                 </div>
                             </div>
                         </div>
