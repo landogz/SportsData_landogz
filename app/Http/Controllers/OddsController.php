@@ -291,7 +291,7 @@ class OddsController extends Controller
                         // END MLB
                         //NHL 
                         if (($ats_away_score + $nhlats) > ($ats_home_score + $nhlats)) {
-                            $greater_scoreNHL = 'AWAY';
+                            $greater_score2NHL = 'AWAY';
                         } elseif (($ats_home_score + $nhlats) > ($ats_away_score + $nhlats)) {
                             $greater_score2NHL = 'HOME';
                         } else {
@@ -390,32 +390,15 @@ class OddsController extends Controller
 
                             endif;
                             //NHL
-                        elseif((int)$odd->league_id === 7 || ((int)$odd->league_id === 7)):
+                        elseif((int)$odd->league_id === 7):
                             $total_score = ((int)$away_score + (int)$home_score);
-                            if((int)$odd->game < 0):
+                            if($odd->side == $greater_score2NHL):
                               
-                                $row_score = 0;
-                                $other_score = 0;
-                                // dd("dddd");
-                                if($odd->side == 'AWAY'):
-                                    $row_score = $away_score;
-                                    $other_score = $home_score;
-                                else:
-                                    $row_score = $home_score;
-                                    $other_score = $away_score;
-                                endif;
-                                $other_diff_score = $other_score;
-                                $diff_score = ((int)$row_score - 1.5);
-                                if($diff_score > $other_score):
+                          
                                     $odd['game_result']= 'win';
-                                    if($odd->ot == true):
-                                        $odd['ats'] =  'OT '.'W' ;
-                                    else:
-                                    $odd['ats'] = substr($odd->team_name, 0, 3).' W';
-                                    endif;
-                               
-                     
-                                endif;
+                         
+                                    $odd['ats'] = substr($odd->team_name, 0, 3);
+                                 
                             else:
                               
 

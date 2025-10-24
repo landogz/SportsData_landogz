@@ -352,12 +352,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 </td>
                 @endauth
                 @auth
-                <td>
-                    <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">{{ $stat->over_under_result }}</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
-                    </div>
+                <td style="text-align: center; vertical-align: middle;">
+                <span>{{ $stat->over_under_result}}</span>
                 </td>
+              
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
