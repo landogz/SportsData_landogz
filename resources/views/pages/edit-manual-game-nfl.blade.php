@@ -2,7 +2,7 @@
 @section('content')
 <div class="container">
     <h4>Edit Game ({{ $game[0]->team_name }} VS {{ $game[1]->team_name }})</h4>
-<a href="{{ route('games.index') }}" class="btn btn-secondary mb-3">
+<a href="{{ route('nflgames.index') }}" class="btn btn-secondary mb-3">
     ← Back to Games
 </a>
     <form action="{{ url('/nflupcoming-event/' . $game[0]->event_id . '/update-pair') }}" method="POST">
