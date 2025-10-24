@@ -727,7 +727,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Headers - Only show if logged in and has data -->
 @if($isLoggedIn && $hasData)
-<div style="margin: 20px 0;">
+<div style="margin: 20px 0; position: relative;">
     <!-- Left Header - Weather -->
     <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
         <h2 style="padding-top: 0px; font-size: 19px;">Weather</h2>
@@ -738,7 +738,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Weather Content - Only show if logged in -->
 @if($isLoggedIn)
-<div id="weather-content-iowa" class="collapsible-content" style="display: none;">
+<div id="weather-content-iowa" class="collapsible-content" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); max-height: 80vh; overflow-y: auto; ">
     <div class="row justify-content-center">
         <div class="col-md-12">
             <div id="weather-container-iowa" class="text-center">
@@ -1204,7 +1204,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     
 @if($isLoggedIn && $hasData)
-<div style="margin: 18px 0 26px;">
+<div style="margin: 18px 0 26px; position: relative;">
     
     <!-- Right Header - Additional Data -->
     <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png);">
@@ -1214,7 +1214,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 @endif
 @if($isLoggedIn && $hasData)
-<div id="rightsidehere_iowa" style="display: none;">
+<div id="rightsidehere_iowa" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); max-height: 80vh; overflow-y: auto;">
     <div class="professional-weather-card">
         <div class="weather-card-header">
             <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
@@ -1229,7 +1229,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <strong class="text-dark">{{ $player['name'] ?? 'Unknown Player' }}</strong>
-                                    <span class="badge bg-danger ms-2">{{ $player['position'] ?? 'Unknown' }}</span>
+                                    <span class="badge bg-danger ms-2 text-white">{{ $player['position'] ?? 'Unknown' }}</span>
                                 </div>
                                 <div class="text-end">
                                     <small class="text-dark" style="font-weight: 500;">{{ $player['status'] ?? 'Unknown Status' }}</small>
@@ -1397,131 +1397,105 @@ document.addEventListener('DOMContentLoaded', function() {
             `;
         }
     }
+    
+    // Hide containers on first load
+    const weatherContent = document.getElementById('weather-content-iowa');
+    const rightSideContent = document.getElementById('rightsidehere_iowa');
+    
+    if (weatherContent) {
+        weatherContent.style.display = 'none';
+        weatherContent.style.visibility = 'hidden';
+    }
+    if (rightSideContent) {
+        rightSideContent.style.display = 'none';
+        rightSideContent.style.visibility = 'hidden';
+    }
+    
+    // Make containers float (but keep them hidden)
+    makeContainersFloat();
+    
+    // Ensure they stay hidden after floating setup
+    setTimeout(function() {
+        if (weatherContent) {
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+        if (rightSideContent) {
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
+        }
+    }, 100);
+    
+    // Recalculate positions on window resize
+    window.addEventListener('resize', function() {
+        makeContainersFloat();
+    });
+    
+    // Update positions on scroll to make containers follow headers
+    window.addEventListener('scroll', function() {
+        const weatherContent = document.getElementById('weather-content-iowa');
+        const rightSideContent = document.getElementById('rightsidehere_iowa');
+        
+        // Only update if containers are visible
+        if (weatherContent && weatherContent.style.display === 'block') {
+            const weatherHeader = document.querySelector('[onclick="toggleWeatherContentIowa()"]');
+            if (weatherHeader) {
+                const headerRect = weatherHeader.getBoundingClientRect();
+                weatherContent.style.top = (headerRect.bottom + 10) + 'px';
+                weatherContent.style.left = headerRect.left + 'px';
+            }
+        }
+        
+        if (rightSideContent && rightSideContent.style.display === 'block') {
+            const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentIowa()"]');
+            if (rightSideHeader) {
+                const headerRect = rightSideHeader.getBoundingClientRect();
+                rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
+                rightSideContent.style.left = headerRect.left + 'px';
+            }
+        }
+    });
 });
 
-// Function to match heights of weather and game insights containers
+// Function to match heights of floating containers
 function matchContainerHeights() {
     const rightSideContainer = document.getElementById('rightsidehere_iowa');
     const weatherContent = document.getElementById('weather-content-iowa');
-    const weatherCard = document.querySelector('#weather-container-iowa .professional-weather-card');
+    const weatherCard = document.querySelector('#weather-content-iowa .professional-weather-card');
     
-    console.log('matchContainerHeights called');
-    console.log('rightSideContainer:', rightSideContainer);
-    console.log('weatherContent:', weatherContent);
-    console.log('weatherCard:', weatherCard);
-    
-    if (rightSideContainer && weatherContent && weatherCard) {
-        // Check if both containers are visible
+    if (rightSideContainer && weatherContent) {
         const rightSideVisible = rightSideContainer.style.display !== 'none' && rightSideContainer.offsetHeight > 0;
         const weatherVisible = weatherContent.style.display !== 'none' && weatherContent.offsetHeight > 0;
         
-        console.log('rightSideVisible:', rightSideVisible);
-        console.log('weatherVisible:', weatherVisible);
-        
         if (rightSideVisible && weatherVisible) {
-            // Get the height of the right side container
+            // Get the height of the taller container
             const rightSideHeight = rightSideContainer.offsetHeight;
+            const weatherHeight = weatherContent.offsetHeight;
+            const maxHeight = Math.max(rightSideHeight, weatherHeight);
             
-            console.log('Right side height:', rightSideHeight + 'px');
-            console.log('Weather card before:', weatherCard.offsetHeight + 'px');
+            // Apply the same height to both containers
+            rightSideContainer.style.height = maxHeight + 'px';
+            rightSideContainer.style.minHeight = maxHeight + 'px';
+            weatherContent.style.height = maxHeight + 'px';
+            weatherContent.style.minHeight = maxHeight + 'px';
             
-            // Apply the same height to the weather card with professional flexbox layout
-            weatherCard.style.height = rightSideHeight + 'px';
-            weatherCard.style.minHeight = rightSideHeight + 'px';
-            weatherCard.style.display = 'flex';
-            weatherCard.style.flexDirection = 'column';
-            weatherCard.style.justifyContent = 'space-between';
-            weatherCard.style.overflowY = 'auto';
-            weatherCard.style.padding = '16px';
-            
-            // Professional styling for better spacing
-            const weatherHeader = weatherCard.querySelector('.weather-card-header');
-            const weatherMainInfo = weatherCard.querySelector('.weather-header-section');
-            const weatherStats = weatherCard.querySelector('.weather-stats-grid');
-            const weatherLocation = weatherCard.querySelector('.weather-location');
-            const weatherDescription = weatherCard.querySelector('.weather-description');
-            
-            if (weatherHeader) {
-                weatherHeader.style.marginBottom = '12px';
-                weatherHeader.style.paddingBottom = '8px';
-                weatherHeader.style.borderBottom = '1px solid #e9ecef';
+            // Also match the weather card height to the game insights container
+            if (weatherCard) {
+                weatherCard.style.height = rightSideHeight + 'px';
+                weatherCard.style.minHeight = rightSideHeight + 'px';
             }
-            
-            if (weatherMainInfo) {
-                weatherMainInfo.style.marginBottom = '16px';
-            }
-            
-            if (weatherStats) {
-                weatherStats.style.marginBottom = '16px';
-            }
-            
-            if (weatherLocation) {
-                weatherLocation.style.marginBottom = '12px';
-                weatherLocation.style.padding = '8px 12px';
-                weatherLocation.style.backgroundColor = '#f8f9fa';
-                weatherLocation.style.borderRadius = '6px';
-                weatherLocation.style.fontSize = '0.9rem';
-            }
-            
-            if (weatherDescription) {
-                weatherDescription.style.marginBottom = '0';
-                weatherDescription.style.fontSize = '0.85rem';
-                weatherDescription.style.lineHeight = '1.4';
-                weatherDescription.style.color = '#6c757d';
-            }
-            
-            console.log('Weather card after:', weatherCard.offsetHeight + 'px');
-            console.log('Matched heights - Right side:', rightSideHeight + 'px', 'Weather card set to:', rightSideHeight + 'px');
         } else {
-            // Reset weather card height if either is hidden
-            weatherCard.style.height = 'auto';
-            weatherCard.style.minHeight = 'auto';
-            weatherCard.style.display = 'block';
-            weatherCard.style.flexDirection = 'initial';
-            weatherCard.style.justifyContent = 'initial';
-            weatherCard.style.overflowY = 'visible';
-            weatherCard.style.padding = '12px';
+            // Reset heights when not both visible
+            rightSideContainer.style.height = 'auto';
+            rightSideContainer.style.minHeight = 'auto';
+            weatherContent.style.height = 'auto';
+            weatherContent.style.minHeight = 'auto';
             
-            // Reset all professional styling
-            const weatherHeader = weatherCard.querySelector('.weather-card-header');
-            const weatherMainInfo = weatherCard.querySelector('.weather-header-section');
-            const weatherStats = weatherCard.querySelector('.weather-stats-grid');
-            const weatherLocation = weatherCard.querySelector('.weather-location');
-            const weatherDescription = weatherCard.querySelector('.weather-description');
-            
-            if (weatherHeader) {
-                weatherHeader.style.marginBottom = '';
-                weatherHeader.style.paddingBottom = '';
-                weatherHeader.style.borderBottom = '';
+            if (weatherCard) {
+                weatherCard.style.height = 'auto';
+                weatherCard.style.minHeight = 'auto';
             }
-            
-            if (weatherMainInfo) {
-                weatherMainInfo.style.marginBottom = '';
-            }
-            
-            if (weatherStats) {
-                weatherStats.style.marginBottom = '';
-            }
-            
-            if (weatherLocation) {
-                weatherLocation.style.marginBottom = '';
-                weatherLocation.style.padding = '';
-                weatherLocation.style.backgroundColor = '';
-                weatherLocation.style.borderRadius = '';
-                weatherLocation.style.fontSize = '';
-            }
-            
-            if (weatherDescription) {
-                weatherDescription.style.marginBottom = '';
-                weatherDescription.style.fontSize = '';
-                weatherDescription.style.lineHeight = '';
-                weatherDescription.style.color = '';
-            }
-            
-            console.log('Reset weather card to auto height');
         }
-    } else {
-        console.log('Missing elements - rightSideContainer:', !!rightSideContainer, 'weatherContent:', !!weatherContent, 'weatherCard:', !!weatherCard);
     }
 }
 
@@ -1551,10 +1525,14 @@ function toggleWeatherContentIowa() {
     const weatherContent = document.getElementById('weather-content-iowa');
     const weatherHeader = document.querySelector('[onclick="toggleWeatherContentIowa()"]');
     
-    if (weatherContent.style.display === 'none') {
+    if (weatherContent.style.display === 'none' || weatherContent.style.display === '' || weatherContent.style.visibility === 'hidden') {
         weatherContent.style.display = 'block';
+        weatherContent.style.visibility = 'visible';
         weatherHeader.classList.remove('collapsed');
         weatherHeader.classList.add('expanded');
+        
+        // Make only weather container float
+        makeSingleContainerFloat('weather-content-iowa');
         
         // Match heights after showing weather content
         setTimeout(function() {
@@ -1562,46 +1540,14 @@ function toggleWeatherContentIowa() {
         }, 100);
     } else {
         weatherContent.style.display = 'none';
+        weatherContent.style.visibility = 'hidden';
         weatherHeader.classList.remove('expanded');
         weatherHeader.classList.add('collapsed');
         
-        // Reset weather card height when hiding
-        const weatherCard = document.querySelector('#weather-container-iowa .professional-weather-card');
-        if (weatherCard) {
-            weatherCard.style.height = 'auto';
-            weatherCard.style.minHeight = 'auto';
-            weatherCard.style.display = 'block';
-            weatherCard.style.flexDirection = 'initial';
-            weatherCard.style.justifyContent = 'initial';
-            weatherCard.style.overflowY = 'visible';
-            weatherCard.style.padding = '12px';
-            
-            // Reset professional styling
-            const weatherHeader = weatherCard.querySelector('.weather-card-header');
-            const weatherLocation = weatherCard.querySelector('.weather-location');
-            const weatherDescription = weatherCard.querySelector('.weather-description');
-            
-            if (weatherHeader) {
-                weatherHeader.style.marginBottom = '';
-                weatherHeader.style.paddingBottom = '';
-                weatherHeader.style.borderBottom = '';
-            }
-            
-            if (weatherLocation) {
-                weatherLocation.style.marginBottom = '';
-                weatherLocation.style.padding = '';
-                weatherLocation.style.backgroundColor = '';
-                weatherLocation.style.borderRadius = '';
-                weatherLocation.style.fontSize = '';
-            }
-            
-            if (weatherDescription) {
-                weatherDescription.style.marginBottom = '';
-                weatherDescription.style.fontSize = '';
-                weatherDescription.style.lineHeight = '';
-                weatherDescription.style.color = '';
-            }
-        }
+        // Reset heights when hiding
+        setTimeout(function() {
+            matchContainerHeights();
+        }, 100);
     }
 }
 
@@ -1609,10 +1555,14 @@ function toggleRightSideContentIowa() {
     const rightSideContent = document.getElementById('rightsidehere_iowa');
     const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentIowa()"]');
     
-    if (rightSideContent.style.display === 'none') {
+    if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '' || rightSideContent.style.visibility === 'hidden') {
         rightSideContent.style.display = 'block';
+        rightSideContent.style.visibility = 'visible';
         rightSideHeader.classList.remove('collapsed');
         rightSideHeader.classList.add('expanded');
+        
+        // Make only game insights container float
+        makeSingleContainerFloat('rightsidehere_iowa');
         
         // Match heights after showing content
         setTimeout(function() {
@@ -1620,45 +1570,111 @@ function toggleRightSideContentIowa() {
         }, 100);
     } else {
         rightSideContent.style.display = 'none';
+        rightSideContent.style.visibility = 'hidden';
         rightSideHeader.classList.remove('expanded');
         rightSideHeader.classList.add('collapsed');
         
-        // Reset weather card height when hiding content
-        const weatherCard = document.querySelector('#weather-container-iowa .professional-weather-card');
-        if (weatherCard) {
-            weatherCard.style.height = 'auto';
-            weatherCard.style.minHeight = 'auto';
-            weatherCard.style.display = 'block';
-            weatherCard.style.flexDirection = 'initial';
-            weatherCard.style.justifyContent = 'initial';
-            weatherCard.style.overflowY = 'visible';
-            weatherCard.style.padding = '12px';
+        // Reset heights when hiding
+        setTimeout(function() {
+            matchContainerHeights();
+        }, 100);
+    }
+}
+
+// Function to make a single container float below its header
+function makeSingleContainerFloat(containerId) {
+    const container = document.getElementById(containerId);
+    
+    if (container) {
+        let header;
+        if (containerId === 'weather-content-iowa') {
+            header = document.querySelector('[onclick="toggleWeatherContentIowa()"]');
+        } else if (containerId === 'rightsidehere_iowa') {
+            header = document.querySelector('[onclick="toggleRightSideContentIowa()"]');
+        }
+        
+        if (header) {
+            const headerRect = header.getBoundingClientRect();
+            container.style.position = 'fixed';
+            container.style.top = (headerRect.bottom + 10) + 'px';
+            container.style.left = headerRect.left + 'px';
+            container.style.width = headerRect.width + 'px';
+            container.style.zIndex = '1000';
+            container.style.background = 'white';
+            container.style.borderRadius = '8px';
+            container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            container.style.maxHeight = '80vh';
+            container.style.display = 'block';
+            container.style.visibility = 'visible';
             
-            // Reset professional styling
-            const weatherHeader = weatherCard.querySelector('.weather-card-header');
-            const weatherLocation = weatherCard.querySelector('.weather-location');
-            const weatherDescription = weatherCard.querySelector('.weather-description');
-            
-            if (weatherHeader) {
-                weatherHeader.style.marginBottom = '';
-                weatherHeader.style.paddingBottom = '';
-                weatherHeader.style.borderBottom = '';
+            // Remove scrollbars for weather container
+            if (containerId === 'weather-content-iowa') {
+                container.style.overflowY = 'hidden';
+                container.style.overflowX = 'hidden';
+            } else {
+                container.style.overflowY = 'auto';
             }
             
-            if (weatherLocation) {
-                weatherLocation.style.marginBottom = '';
-                weatherLocation.style.padding = '';
-                weatherLocation.style.backgroundColor = '';
-                weatherLocation.style.borderRadius = '';
-                weatherLocation.style.fontSize = '';
+            // Set height on professional-weather-card to match game insights container
+            if (containerId === 'weather-content-iowa') {
+                const gameInsightsContainer = document.getElementById('rightsidehere_iowa');
+                const weatherCard = container.querySelector('.professional-weather-card');
+                
+                if (weatherCard && gameInsightsContainer && gameInsightsContainer.style.display !== 'none') {
+                    // Match the height of the game insights container
+                    const gameInsightsHeight = gameInsightsContainer.offsetHeight;
+                    weatherCard.style.height = gameInsightsHeight + 'px';
+                    weatherCard.style.minHeight = gameInsightsHeight + 'px';
+                } else if (weatherCard) {
+                    // Default height if game insights is not visible
+                    weatherCard.style.height = '400px';
+                    weatherCard.style.minHeight = '400px';
+                }
             }
-            
-            if (weatherDescription) {
-                weatherDescription.style.marginBottom = '';
-                weatherDescription.style.fontSize = '';
-                weatherDescription.style.lineHeight = '';
-                weatherDescription.style.color = '';
-            }
+        }
+    }
+}
+
+// Function to make containers float below headers (for initial setup)
+function makeContainersFloat() {
+    const weatherContent = document.getElementById('weather-content-iowa');
+    const rightSideContent = document.getElementById('rightsidehere_iowa');
+    
+    if (weatherContent) {
+        const weatherHeader = document.querySelector('[onclick="toggleWeatherContentIowa()"]');
+        if (weatherHeader) {
+            const headerRect = weatherHeader.getBoundingClientRect();
+            weatherContent.style.position = 'fixed';
+            weatherContent.style.top = (headerRect.bottom + 10) + 'px';
+            weatherContent.style.left = headerRect.left + 'px';
+            weatherContent.style.width = headerRect.width + 'px';
+            weatherContent.style.zIndex = '1000';
+            weatherContent.style.background = 'white';
+            weatherContent.style.borderRadius = '8px';
+            weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            weatherContent.style.maxHeight = '80vh';
+            weatherContent.style.overflowY = 'auto';
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+    }
+    
+    if (rightSideContent) {
+        const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentIowa()"]');
+        if (rightSideHeader) {
+            const headerRect = rightSideHeader.getBoundingClientRect();
+            rightSideContent.style.position = 'fixed';
+            rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
+            rightSideContent.style.left = headerRect.left + 'px';
+            rightSideContent.style.width = headerRect.width + 'px';
+            rightSideContent.style.zIndex = '1000';
+            rightSideContent.style.background = 'white';
+            rightSideContent.style.borderRadius = '8px';
+            rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            rightSideContent.style.maxHeight = '80vh';
+            rightSideContent.style.overflowY = 'auto';
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
         }
     }
 }
