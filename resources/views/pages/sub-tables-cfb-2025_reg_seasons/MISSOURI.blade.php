@@ -1228,5 +1228,13 @@ function toggleColumnsMissouri(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsMissouri('g1'); });
+document.addEventListener('DOMContentLoaded', function() { 
+    // Only call toggleColumnsMissouri if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('missouri-g1-data');
+    if (g1Data) {
+        toggleColumnsMissouri('g1');
+    }
+    @endauth
+});
 </script>

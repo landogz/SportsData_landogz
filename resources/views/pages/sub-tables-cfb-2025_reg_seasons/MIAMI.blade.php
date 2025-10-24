@@ -1318,8 +1318,4 @@ function toggleColumnsMiami(selectedColumn) {
 }
 
 
-// Initialize with G1 active by default
-document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsMiami('g3');
-});
 </script>

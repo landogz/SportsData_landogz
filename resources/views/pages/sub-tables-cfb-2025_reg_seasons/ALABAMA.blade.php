@@ -1306,6 +1306,12 @@ function toggleColumnsAlabama(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsAlabama('g1');
+    // Only call toggleColumnsAlabama if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('alabama-g1-data');
+    if (g1Data) {
+        toggleColumnsAlabama('g1');
+    }
+    @endauth
 });
 </script>

@@ -1250,5 +1250,13 @@ function toggleColumnsAuburn(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
         }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsAuburn('g1'); });
+document.addEventListener('DOMContentLoaded', function() { 
+    // Only call toggleColumnsAuburn if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('auburn-g1-data');
+    if (g1Data) {
+        toggleColumnsAuburn('g1');
+    }
+    @endauth
+});
 </script>

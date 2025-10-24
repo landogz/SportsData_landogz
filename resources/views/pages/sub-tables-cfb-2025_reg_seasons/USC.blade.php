@@ -1264,7 +1264,13 @@ function toggleColumnsUsc(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsUsc('g1');
+    // Only call toggleColumnsUsc if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('usc-g1-data');
+    if (g1Data) {
+        toggleColumnsUsc('g1');
+    }
+    @endauth
 });
 </script>
 

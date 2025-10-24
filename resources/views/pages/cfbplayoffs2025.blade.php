@@ -555,6 +555,456 @@
     }
 </style>
 
+
+
+<style>
+/* Single Line Margins Design */
+.margins-list {
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+.margin-synopsis{
+    font-size: 15px;
+}
+
+.margin-line {
+    background: #ffffff;
+    border: 1px solid #e8e9ea;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.margin-line:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+
+.margin-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.rating-number {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stars {
+    display: flex;
+    gap: 1px;
+}
+
+.stars i {
+    color: #ffc107;
+    font-size: 0.9rem;
+}
+
+.pass-badge {
+    background: #6c757d;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.team-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.team-logo-fallback {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 4px rgba(30,64,175,0.3);
+    flex-shrink: 0;
+}
+
+.margin-title {
+    flex: 1;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.result-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+}
+
+
+.no-margins {
+    padding: 24px;
+    text-align: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    border: 2px dashed #dee2e6;
+}
+
+.no-margins i {
+    font-size: 2rem;
+    color: #6c757d;
+    margin-bottom: 12px;
+}
+
+.no-margins p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #6c757d;
+    margin: 0;
+}
+
+
+    /* Clean Weather Card Styles */
+    .professional-weather-card {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 5px;
+        margin: 5px 0;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .weather-card-header {
+        border-bottom: 1px solid #f0f0f0;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+    
+    .weather-header-section {
+        text-align: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .weather-main-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+    
+    .weather-main-icon {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+    }
+    
+    .weather-temperature {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 5px;
+    }
+    
+    .weather-condition {
+        font-size: 1.1rem;
+        color: #666;
+        text-transform: capitalize;
+    }
+    
+    .weather-stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .weather-stat-item {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 10px;
+        text-align: center;
+    }
+    
+    .stat-icon {
+        margin-bottom: 8px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+        color: #6c757d;
+    }
+    
+    .stat-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 3px;
+    }
+    
+    .stat-label {
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .weather-location {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+        color: #666;
+    }
+    
+    .weather-location i {
+        margin-right: 5px;
+        color: #dc3545;
+    }
+    
+    .weather-description {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 10px;
+    }
+    
+    .weather-description p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: #555;
+        text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+        .weather-main-info {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .weather-temperature {
+            font-size: 2rem;
+        }
+        
+        .weather-stats-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+    }
+
+    /* Modal Margin Header Styles */
+.modal-margin-header {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e3e6ea;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-margin-header::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgba(0,123,255,0.1) 0%, rgba(40,167,69,0.1) 100%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.modal-margin-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+}
+
+.modal-rating-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+}
+
+.modal-rating-number {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #dee2e6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.modal-rating-stars {
+    display: flex;
+    gap: 2px;
+}
+
+.modal-rating-stars .fas {
+    color: #ffc107;
+    font-size: 1.2rem;
+}
+
+.modal-pass-badge {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modal-team-logo-container {
+    width: 100px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.modal-team-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-title-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.modal-title {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.modal-result-badge {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-result-icon {
+    width: 50px;
+    height: 50px;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .modal-margin-header {
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+    
+    .modal-rating-section {
+        min-width: 60px;
+    }
+    
+    .modal-rating-number {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    
+    .modal-team-logo-container {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .modal-result-badge {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .modal-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-margin-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .modal-rating-section {
+        order: 1;
+    }
+    
+    .modal-team-logo-container {
+        order: 2;
+    }
+    
+    .modal-title-section {
+        order: 3;
+    }
+    
+    .modal-result-badge {
+        order: 4;
+    }
+}
+
+
+</style>
+
+
+
 <!-- breadcrumb begin -->
 <div class="breadcrumb-bettix expert-page">
     <div class="container">
@@ -604,65 +1054,53 @@
     <!-- <div class="column-span-every-division">
         @include('pages.sub-title-division.one-every-division')
     </div> -->
-   <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2025_reg_seasons.one-every-division-cfb')
-        </div>
-        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS',['data' => $weatherData['TEXAS']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.PENN-ST',['data' => $weatherData['PENN-ST']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA',['data' => $weatherData['GEORGIA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OHIO-STATE',['data' => $weatherData['OHIO-STATE']])  
+    <div class="column-span-every-division">
+        @include('pages.sub-title-division-cfb-2025_reg_seasons.one-every-division-cfb')
+    </div>
+    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS', ['weather' => $weatherData['TEXAS'] ?? null, 'injuries' => $injuriesData['TEXAS'] ?? null, 'margins' => $marginsData['TEXAS'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.PENN-ST', ['weather' => $weatherData['PENN-ST'] ?? null, 'injuries' => $injuriesData['PENN-ST'] ?? null, 'margins' => $marginsData['PENN-ST'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.OHIO-STATE')
 
+    <div class="column-span-every-division">
+        @include('pages.sub-title-division-cfb-2025_reg_seasons.two-every-division-cfb')
+    </div>
 
+    @include('pages.sub-tables-cfb-2025_reg_seasons.CLEMSON')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.LSU')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.MIAMI')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.NOTRE-DAME')
 
-        <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2025_reg_seasons.two-every-division-cfb')
-        </div>
+    <div class="column-span-every-division">
+        @include('pages.sub-title-division-cfb-2025_reg_seasons.three-every-division-cfb')
+    </div> 
 
-        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.CLEMSON',['data' => $weatherData['CLEMSON']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.LSU',['data' => $weatherData['LSU']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MIAMI',['data' => $weatherData['MIAMI']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.NOTRE-DAME',['data' => $weatherData['NOTRE-DAME']])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
 
-      
+    <div class="column-span-every-division">
+        @include('pages.sub-title-division-cfb-2025_reg_seasons.four-every-division-cfb')
+    </div> 
 
+    @include('pages.sub-tables-cfb-2025_reg_seasons.SMU')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS')
 
-        <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2025_reg_seasons.three-every-division-cfb')
-        </div> 
+    <div class="column-span-every-division">
+        @include('pages.sub-title-division-cfb-2025_reg_seasons.five-every-division-cfb')
+    </div>
 
-        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA',['data' => $weatherData['ALABAMA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON',['data' => $weatherData['OREGON']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA',['data' => $weatherData['SOUTH-CAROLINA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M',['data' => $weatherData['TEXAS-A-M']])
-        
-
-          <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2025_reg_seasons.four-every-division-cfb')
-        </div> 
-
-        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.SMU',['data' => $weatherData['SMU']])        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1',['data' => $weatherData['FLORIDA1']])        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST',['data' => $weatherData['KANSAS-ST']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN',['data' => $weatherData['MICHIGAN']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU',['data' => $weatherData['BYU']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS',['data' => $weatherData['ILLINOIS']])
-
-        
-        <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2025_reg_seasons.five-every-division-cfb')
-        </div>
-
-        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA',['data' => $weatherData['IOWA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI',['data' => $weatherData['MISSOURI']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA',['data' => $weatherData['OKLAHOMA']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN',['data' => $weatherData['AUBURN']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.USC',['data' => $weatherData['USC']])
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE',['data' => $weatherData['ARIZONA-STATE']])
-
+    @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA', ['weather' => $weatherData['IOWA'] ?? null, 'injuries' => $injuriesData['IOWA'] ?? null, 'margins' => $marginsData['IOWA'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.USC')
+    @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE')
     
     <div class="column-span-every-division">
         @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
@@ -678,5 +1116,226 @@
 </div>
 
 </div>
+
+
+<script>
+   
+// Global function to load weather for any team
+// Usage: loadTeamWeather(teamId, teamName, containerId)
+function loadTeamWeather(teamId, teamName, containerId) {
+    $.ajax({
+        url: `https://sportsdata.com/api/weather/${teamId}`,
+        method: 'GET',
+        dataType: 'json',
+        success: function(data) {
+            const weatherHtml = `
+                <div class="professional-weather-card" style="padding: 12px;">
+                    <div class="weather-card-header">
+                        <h5 class="text-dark mb-3 text-center" style="font-weight: 600; font-size: 1.3rem;">
+                            <i class="fas fa-cloud-sun me-2"></i> ${data.team} Forecast
+                        </h5>
+                    </div>
+                    
+                    <div class="weather-header-section">
+                        <div class="weather-main-info">
+                            <div class="weather-icon-large">
+                                <img src="${data.weatherIcon}" alt="${data.shortForecast}" class="weather-main-icon">
+                            </div>
+                            <div class="weather-temp-section">
+                                <div class="weather-temperature">${data.temperature}</div>
+                                <div class="weather-condition">${data.shortForecast}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-stats-grid">
+                        <div class="weather-stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-cloud-rain"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">${data.chanceofrain}</div>
+                                <div class="stat-label">Rain Chance</div>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">${data.windSpeed}</div>
+                                <div class="stat-label">Wind Speed</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${data.city}, ${data.state}</span>
+                    </div>
+                    
+                    <div class="weather-description">
+                        <p>${data.detailedForecast}</p>
+                    </div>
+                </div>
+            `;
+            
+            $(`#${containerId}`).html(weatherHtml);
+        },
+        error: function(xhr, status, error) {
+            console.error('Error loading weather data:', error);
+            $(`#${containerId}`).html(`
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Unable to load weather data for ${teamName}
+                </div>
+            `);
+        }
+    });
+}
+
+
+
+// Global function to handle mobile layout for any team
+// Usage: handleMobileLayout(weatherContainerId, rightSideContainerId)
+function handleMobileLayout(weatherContainerId = 'weather-container', rightSideContainerId = 'rightsidehere_texas') {
+    const weatherContainer = document.getElementById(weatherContainerId);
+    const rightSideContainer = document.getElementById(rightSideContainerId);
+    
+    if (!weatherContainer || !rightSideContainer) return;
+    
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile) {
+        // Mobile: Move right side below weather container
+        if (!rightSideContainer.hasAttribute('data-moved')) {
+            // Store original parent for restoration
+            rightSideContainer.setAttribute('data-original-parent', rightSideContainer.parentNode.id || 'body');
+            rightSideContainer.setAttribute('data-moved', 'true');
+            
+            // Move right side content to appear after weather container
+            weatherContainer.parentNode.insertBefore(rightSideContainer, weatherContainer.nextSibling);
+            
+            // Add some spacing
+            rightSideContainer.style.marginTop = '20px';
+            
+        }
+    } else {
+        // Desktop: Move right side back to original position
+        if (rightSideContainer.hasAttribute('data-moved')) {
+            const originalParentId = rightSideContainer.getAttribute('data-original-parent');
+            if (originalParentId && originalParentId !== 'body') {
+                const originalParent = document.getElementById(originalParentId);
+                if (originalParent) {
+                    // Move back to original position
+                    originalParent.appendChild(rightSideContainer);
+                    
+                    // Remove mobile spacing
+                    rightSideContainer.style.marginTop = '0';
+                    
+                    // Clean up attributes
+                    rightSideContainer.removeAttribute('data-original-parent');
+                    rightSideContainer.removeAttribute('data-moved');
+                    
+                }
+            }
+        }
+    }
+}
+
+
+
+// Global function to handle window resize for any team
+// Usage: handleResize(weatherContainerId, rightSideContainerId)
+function handleResize(weatherContainerId = 'weather-container', rightSideContainerId = 'rightsidehere_texas') {
+    handleMobileLayout(weatherContainerId, rightSideContainerId);
+}
+
+// Global function to show synopsis modal for any team
+// Usage: showSynopsisModal(marginId, title, modalId, contentId)
+function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId = 'synopsisContent') {
+    // Try multiple selectors to find the synopsis element
+    let synopsisElement = document.querySelector(`[onclick*="showSynopsisModal(${marginId}"]`);
+    
+    if (!synopsisElement) {
+        // Try alternative selector
+        synopsisElement = document.querySelector(`[data-synopsis]`);
+    }
+    
+    const synopsis = synopsisElement ? synopsisElement.getAttribute('data-synopsis') : '';
+    
+    // Get margin data from data attributes
+    const rating = synopsisElement ? synopsisElement.getAttribute('data-rating') : '2';
+    const teamLogo = synopsisElement ? synopsisElement.getAttribute('data-team-logo') : 'img/nfllogo/TEX.png';
+    const result = synopsisElement ? synopsisElement.getAttribute('data-result') : 'Win';
+    const imageDisplay = synopsisElement ? synopsisElement.getAttribute('data-image-display') : 'money.png';
+  
+    // Set the modal title
+    // document.getElementById('synopsisModalLabel').innerHTML = `<i class="fas fa-file-text me-2"></i>${title}`;
+    
+    // Set the synopsis content (decode HTML entities and render as HTML)
+    let synopsisContent = synopsis || '<p>No synopsis content available.</p>';
+    
+    // Decode HTML entities manually
+    synopsisContent = synopsisContent
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&#39;/g, "'")
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'")
+        .replace(/&#x2F;/g, '/');
+    
+    // Generate stars based on rating
+    let starsHtml = '';
+    if (rating === 'Pass' || rating === 'PASS') {
+        starsHtml = '<span class="pass-badge" style="background: #6c757d; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">PASS</span>';
+    } else {
+        const ratingNum = parseInt(rating) || 0;
+        for (let i = 0; i < ratingNum; i++) {
+            starsHtml += '<i class="fas fa-star" style="color: #ffc107; font-size: 2.2rem;"></i>';
+        }
+    }
+
+    // Add professional mobile-optimized margin header with real database data
+    const contentWithHeading = `
+        <div class="modal-margin-header">
+            <div class="modal-margin-content">
+                <!-- Rating section -->
+                ${rating === 'Pass' || rating === 'PASS' ? 
+                        `<div class="modal-pass-badge">PASS</div>` : 
+                        `<h3 class="modal-title">${rating}</h3>`
+                    }
+                        
+                <div class="modal-result-badge">
+                    ${starsHtml}
+                </div>
+                
+                <!-- Team logo -->
+                <div class="modal-team-logo-container">
+                    <img src="${teamLogo}" alt="Team Logo" class="modal-team-logo">
+                </div>
+                
+                <!-- Title section -->
+                <div class="modal-title-section">
+                    <h3 class="modal-title">${title}</h3>
+                </div>
+                
+                <!-- Result badge -->
+                <div class="modal-result-badge">
+                    <img src="/img/adds/${imageDisplay}" alt="${result}" class="modal-result-icon">
+                </div>
+            </div>
+        </div>
+        ${synopsisContent}`;
+    
+    document.getElementById(contentId).innerHTML = contentWithHeading;
+    
+    // Show the modal using jQuery (more reliable)
+    $(`#${modalId}`).modal('show');
+}
+</script>
 
 @endsection

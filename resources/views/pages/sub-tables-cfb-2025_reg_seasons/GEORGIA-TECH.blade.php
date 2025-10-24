@@ -1245,7 +1245,13 @@ function toggleColumnsgeorgiatech(selectedColumn) {
 
 // Initialize with G2 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsgeorgiatech('g1');
+    // Only call toggleColumnsgeorgiatech if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('georgiatech-g1-data');
+    if (g1Data) {
+        toggleColumnsgeorgiatech('g1');
+    }
+    @endauth
 });
 </script>
 

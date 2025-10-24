@@ -775,6 +775,44 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+     <!-- Always visible headers -->
+     @php
+         $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
+         $hasMargins = isset($margins) && $margins && count($margins) > 0;
+         $hasData = $hasInjuries || $hasMargins;
+     @endphp
+     
+     @if($hasData)
+     <div style="margin: 20px 0;">
+        <!-- Left Header - Weather -->
+        <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentPennSt()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+            <h2 style="padding-top: 0px; font-size: 19px;">Weather</h2>
+            <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
+        </div>
+    </div>
+    @endif
+    
+    <!-- Weather Content -->
+    @if($hasData)
+    <div id="weather-content-pennst" class="collapsible-content" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div id="weather-container-pennst" class="text-center">
+                    <div class="d-flex justify-content-center align-items-center mb-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <p class="text-muted">Loading weather data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+
+
+
 </div>
 
 <!--### red-brown TABLE SOLID COLOR-->
@@ -1196,9 +1234,311 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+   
+   <!-- Always visible headers -->
+   @if($hasData)
+   <div style="margin: 30px 0 26px;">
+        
+        <!-- Right Header - Additional Data -->
+        <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentPennSt()" style="padding: 20px 0px;background-image: url(/img/division.png);">
+            <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
+            <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
+        </div>
+    </div>
+    @endif
+    
+    
+    <!-- Right Side Content -->
+    @if($hasData)
+    <div id="rightsidehere_pennst" style="display: none;">
+        <div class="professional-weather-card">
+            <div class="weather-card-header">
+                <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
+                    <i class="fas fa-hospital-user me-2"></i> Injuries - Penn State
+                </h5>
+            </div>
+            <div class="text-center">
+                @if(isset($injuries) && $injuries && count($injuries['injured_players']) > 0)
+
+                <div class="injuries-list" style="max-height: {{ count($injuries['injured_players']) > 3 ? '120px' : 'auto' }}; overflow-y: {{ count($injuries['injured_players']) > 3 ? 'auto' : 'visible' }};">
+                        @foreach($injuries['injured_players'] as $player)
+                            <div class="injury-item mb-2" style="padding: 1px 12px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #dc3545;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span style="font-weight: 600; color: #333;">{{ $player['name'] }}</span>
+                                        <span style="color: #666; margin-left: 8px;">{{ $player['position'] }}</span>
+                                    </div>
+                                    <div>
+                                        @php
+                                            $statusClass = 'text-muted';
+                                            if($player['status'] == 'Out') $statusClass = 'text-danger';
+                                            elseif($player['status'] == 'Doubtful') $statusClass = 'text-warning';
+                                            elseif($player['status'] == 'Questionable') $statusClass = 'text-info';
+                                            elseif($player['status'] == 'Probable') $statusClass = 'text-success';
+                                        @endphp
+                                        <span class="{{ $statusClass }}" style="font-size: 0.9rem; font-weight: 500;">
+                                            {{ $player['status'] }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
+                @endif
+            </div>
+        </div>
+        <div class="professional-weather-card">
+            <div class="weather-card-header">
+                <div class="text-center">
+                    @if(isset($margins) && $margins && count($margins) > 0)
+                        <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                            @foreach($margins as $margin)
+                                <div class="margin-line">
+                                    <div class="margin-rating">
+                                        @if($margin['rating'] == 'Pass')
+                                            <span class="pass-badge">PASS</span>
+                                        @else
+                                            <span class="rating-number">{{ $margin['rating'] }}</span>
+                                            <div class="stars">
+                                                @for($i = 1; $i <= $margin['rating']; $i++)
+                                                    <i class="fas fa-star"></i>
+                                                @endfor
+                                            </div>
+                                        @endif
+                                    </div>
+                                    
+                                    @if($margin['team_logo'] && $margin['team_logo'] != '')
+                                        <img src="{{ $margin['team_logo'] }}" alt="Team Logo" class="team-logo">
+                                    @else
+                                        <div class="team-logo-fallback">PSU</div>
+                                    @endif
+                                    
+                                    <div class="margin-title">
+                                        {{ $margin['title'] }}
+                                    </div>
+                                    
+                                    <div class="result-badge result-{{ strtolower($margin['result']) }}">
+                                        <img src="/img/adds/{{ $margin['image_display'] }}" alt="{{ $margin['result'] }}">
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="text-muted mb-0" style="font-size: 0.9rem;">No margin data available.</p>
+                    @endif
+                </div>
+
+                @if(isset($margins) && $margins && count($margins) > 0)
+                    @foreach($margins as $margin)
+                        <div class="margin-synopsis">
+                            @php
+                                $synopsis = $margin['synopsis'];
+                                $firstParagraph = '';
+                                $remainingContent = '';
+                                
+                                // Check if content has HTML tags
+                                if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $synopsis, $matches)) {
+                                    // Extract first <p> tag
+                                    $firstParagraph = '<p>' . $matches[1] . '</p>';
+                                    $remainingContent = str_replace($matches[0], '', $synopsis);
+                                } else {
+                                    // Handle plain text - split by sentences and take first 2 sentences
+                                    $cleanText = strip_tags($synopsis);
+                                    $sentences = preg_split('/(?<=[.!?])\s+/', $cleanText);
+                                    
+                                    if (count($sentences) > 2) {
+                                        $firstSentences = array_slice($sentences, 0, 2);
+                                        $firstParagraph = '<p>' . implode(' ', $firstSentences) . '</p>';
+                                        $remainingSentences = array_slice($sentences, 2);
+                                        $remainingContent = implode(' ', $remainingSentences);
+                                    } else {
+                                        // If 2 or fewer sentences, show all and no continue reading button
+                                        $firstParagraph = '<p>' . $cleanText . '</p>';
+                                        $remainingContent = '';
+                                    }
+                                }
+                                
+                                // Fallback: if firstParagraph is still empty, show first 200 characters
+                                if (empty(trim(strip_tags($firstParagraph)))) {
+                                    $cleanText = strip_tags($synopsis);
+                                    if (strlen($cleanText) > 200) {
+                                        $firstParagraph = '<p>' . substr($cleanText, 0, 200) . '...</p>';
+                                        $remainingContent = substr($cleanText, 200);
+                                    } else {
+                                        $firstParagraph = '<p>' . $cleanText . '</p>';
+                                        $remainingContent = '';
+                                    }
+                                }
+                            @endphp
+                            
+                                    {!! $firstParagraph !!}
+                                    @if(trim($remainingContent) != '')
+                                        <button class="btn btn-outline-primary btn-sm continue-reading-btn" 
+                                                onclick="showSynopsisModal({{ $margin['id'] }}, '{{ $margin['title'] }}', 'synopsisModal', 'synopsisContent')" 
+                                                data-synopsis="{{ htmlspecialchars($margin['synopsis'], ENT_QUOTES, 'UTF-8') }}"
+                                                data-rating="{{ $margin['rating'] }}"
+                                                data-team-logo="{{ $margin['team_logo'] }}"
+                                                data-result="{{ $margin['result'] }}"
+                                                data-image-display="{{ $margin['image_display'] }}"
+                                                style="
+                                                    margin-top: 8px;
+                                                    font-size: 0.8rem;
+                                                    padding: 4px 12px;
+                                                    border-radius: 20px;
+                                                    font-weight: 500;
+                                                    transition: all 0.2s ease;
+                                                    border: 1px solid #007bff;
+                                                    background: transparent;
+                                                    color: #007bff;
+                                                "
+                                                onmouseover="this.style.background='#007bff'; this.style.color='white'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 8px rgba(0,123,255,0.3)';"
+                                                onmouseout="this.style.background='transparent'; this.style.color='#007bff'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                                            <i class="fas fa-arrow-right me-1"></i>Continue Reading
+                                        </button>
+                                    @endif
+                        </div>
+                    @endforeach
+                @endif
+            </div>
+           
+        </div>
+    </div>
+    @endif
+</div>
+
+<!-- Synopsis Modal -->
+<div class="modal fade" id="synopsisModal" tabindex="-1" aria-labelledby="synopsisModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="synopsisModalLabel">&nbsp;
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="$('#synopsisModal').modal('hide')"></button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <div class="synopsis-content">
+                    <div id="synopsisContent" style="line-height: 1.6; font-size: 1rem; color: #333;"></div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="$('#synopsisModal').modal('hide')">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
+// Initialize with G1 active by default
+document.addEventListener('DOMContentLoaded', function() {
+    
+    loadTeamWeather(39, 'Penn State','weather-container-pennst');
+    
+    // Only call toggleColumnsPennSt if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('pennst-g1-data');
+    if (g1Data) {
+        toggleColumnsPennSt('g1');
+    }
+    @endauth
+   
+});
+
+// Function to toggle weather content independently
+function toggleWeatherContentPennSt() {
+    const weatherContent = document.getElementById('weather-content-pennst');
+    const weatherHeader = document.querySelector('[onclick="toggleWeatherContentPennSt()"]');
+    
+    if (weatherContent) {
+        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
+            weatherContent.style.display = 'block';
+            // Update header class to show expanded state
+            if (weatherHeader) {
+                weatherHeader.classList.remove('collapsed');
+                weatherHeader.classList.add('expanded');
+            }
+        } else {
+            weatherContent.style.display = 'none';
+            // Update header class to show collapsed state
+            if (weatherHeader) {
+                weatherHeader.classList.remove('expanded');
+                weatherHeader.classList.add('collapsed');
+            }
+        }
+    }
+}
+
+// Function to toggle right side content independently
+function toggleRightSideContentPennSt() {
+    const rightSideContent = document.getElementById('rightsidehere_pennst');
+    const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentPennSt()"]');
+    
+    if (rightSideContent) {
+        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
+            rightSideContent.style.display = 'block';
+            // Update header class to show expanded state
+            if (rightSideHeader) {
+                rightSideHeader.classList.remove('collapsed');
+                rightSideHeader.classList.add('expanded');
+            }
+        } else {
+            rightSideContent.style.display = 'none';
+            // Update header class to show collapsed state
+            if (rightSideHeader) {
+                rightSideHeader.classList.remove('expanded');
+                rightSideHeader.classList.add('collapsed');
+            }
+        }
+    }
+}
+
+// Add event listeners (Global - works for any team)
+window.addEventListener('resize', function() {
+    handleResize('weather-container-pennst', 'rightsidehere_pennst');
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Initial call
+    handleMobileLayout('weather-container-pennst', 'rightsidehere_pennst');
+    
+    // Call again after a short delay to ensure content is loaded
+    setTimeout(function() {
+        handleMobileLayout('weather-container-pennst', 'rightsidehere_pennst');
+    }, 500);
+});
+
+// Initialize the new toggle functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Both headers are always visible, content toggles on click
+    console.log('Penn State page loaded with dual header functionality');
+});
+
+// Function to show synopsis modal
+function showSynopsisModal(id, title, modalId, contentId) {
+    const modal = document.getElementById(modalId);
+    const modalLabel = document.getElementById(modalId + 'Label');
+    const content = document.getElementById(contentId);
+    
+    if (modal && modalLabel && content) {
+        // Set modal title
+        modalLabel.textContent = title;
+        
+        // Get the synopsis content from the button's data attribute
+        const button = event.target;
+        const synopsis = button.getAttribute('data-synopsis');
+        
+        if (synopsis) {
+            content.innerHTML = synopsis;
+        }
+        
+        // Show the modal
+        const bootstrapModal = new bootstrap.Modal(modal);
+        bootstrapModal.show();
+    }
+}
+
 function toggleColumnsPennSt(selectedColumn) {
     const g1Data = document.getElementById('penn-st-g1-data');
     const g1Data2 = document.getElementById('penn-st-g1-data-2');
@@ -1238,8 +1578,4 @@ function toggleColumnsPennSt(selectedColumn) {
     }
 }
 
-// Initialize with G1 active by default
-document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsPennSt('g1');
-});
 </script>

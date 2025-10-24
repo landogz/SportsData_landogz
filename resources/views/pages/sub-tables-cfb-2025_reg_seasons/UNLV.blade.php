@@ -1205,7 +1205,13 @@ function toggleColumnsunlv(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsunlv('g1');
+    // Only call toggleColumnsunlv if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('unlv-g1-data');
+    if (g1Data) {
+        toggleColumnsunlv('g1');
+    }
+    @endauth
 });
 </script>
 

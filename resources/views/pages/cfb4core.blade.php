@@ -6,7 +6,7 @@
 
 <style>
     .nfl-text044,.nfl-text048,.nfl-text045,.nfl-text052,.nfl-text053{
-        font-size: 21px !important;
+        font-size: 20px !important;
     }
    body{
      font-family: 'Times New Roman', sans-serif;
@@ -87,7 +87,7 @@ a:hover{
     gap: 0px;
 }
 .nfl-container18 {
-    height: 30px;
+    height: 35px;
     margin-top: 10px;
     margin-bottom: 10px;
 }
@@ -478,13 +478,35 @@ a:hover{
          display: none !important;
      }
  }
- .sports-flex-start {
-    display: flex;
-    align-content: center;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: start;
+.sports-flex-start {
+   display: flex;
+   align-content: center;
+   flex-direction: column;
+   justify-content: space-between;
+   align-items: start;
 }
+
+.nfl-filter-buttons {
+    z-index: 10;
+}
+
+.double-border {
+    border: 2px solid #333;
+    position: relative;
+}
+
+.double-border::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 1px solid #666;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
 </style>
 
 <div>
@@ -762,131 +784,137 @@ a:hover{
 
                 <!-- Series 5 Section -->
                 @if($series5Teams->count() > 0)
-                    <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SERIES 5</h2>
-                        
-                        @foreach ($series5Teams as $index => $data)
-                            @if($data->conference !== $currentConference)
-                                @php $currentConference = $data->conference; @endphp
-                                <!-- Display conference header -->
-                                <div class="nfl-container07" style="height: 70px; display: flex;">
-                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                        <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
-                                    </div>
-                                    <div class="nfl-container09">
-                                        <h1 class="nfl-text025">Line</h1>
-                                    </div>
-                                    <div class="nfl-container10">
-                                        <h1 class="nfl-text025">Home</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Favs</h1>
-                                    </div>
-                                    <div class="nfl-container11">
-                                        <h1 class="nfl-text025">Away</h1>
-                                    </div>
-                                    <div class="nfl-container14">
-                                        <h1 class="nfl-text025">Dogs</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Foe</h1>
-                                    </div>
-                                    <div class="nfl-container15">
-                                        <h1 class="nfl-text025">Status</h1>
-                                    </div>
-                                </div>
-                            @endif
-             
-                            <!-- Team row -->
-                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
-                        @endforeach
+                <div style="margin-bottom: 30px; width: 100%;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">5 SERIES</h2>
                     </div>
+                    @php $currentConference = ''; @endphp
+                    @foreach ($series5Teams as $index => $data)
+                        @if($data->conference !== $currentConference)
+                            @php $currentConference = $data->conference; @endphp
+                            <!-- Display conference header -->
+                            <div class="nfl-container07" style="height: 70px; display: flex;">
+                                <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                </div>
+                                <div class="nfl-container09">
+                                    <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Home</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Favs</h1>
+                                </div>
+                                <div class="nfl-container11">
+                                    <h1 class="nfl-text025">Away</h1>
+                                </div>
+                                <div class="nfl-container14">
+                                    <h1 class="nfl-text025">Dogs</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Foe</h1>
+                                </div>
+                                <div class="nfl-container15">
+                                    <h1 class="nfl-text025">Status</h1>
+                                </div>
+                            </div>
+                        @endif
+         
+                        <!-- Team row -->
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                    @endforeach
+                </div>
                 @endif
 
                 <!-- Series 4 Section -->
                 @if($series4Teams->count() > 0)
-                    <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">SERIES 4</h2>
-                        
-                        @foreach ($series4Teams as $index => $data)
-                            @if($data->conference !== $currentConference)
-                                @php $currentConference = $data->conference; @endphp
-                                <!-- Display conference header -->
-                                <div class="nfl-container07" style="height: 70px; display: flex;">
-                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                        <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
-                                    </div>
-                                    <div class="nfl-container09">
-                                        <h1 class="nfl-text025">Line</h1>
-                                    </div>
-                                    <div class="nfl-container10">
-                                        <h1 class="nfl-text025">Home</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Favs</h1>
-                                    </div>
-                                    <div class="nfl-container11">
-                                        <h1 class="nfl-text025">Away</h1>
-                                    </div>
-                                    <div class="nfl-container14">
-                                        <h1 class="nfl-text025">Dogs</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Foe</h1>
-                                    </div>
-                                    <div class="nfl-container15">
-                                        <h1 class="nfl-text025">Status</h1>
-                                    </div>
-                                </div>
-                            @endif
-             
-                            <!-- Team row -->
-                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
-                        @endforeach
+                <div style="margin-bottom: 30px; width: 100%;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">4 SERIES</h2>
                     </div>
+                    @php $currentConference = ''; @endphp
+                    @foreach ($series4Teams as $index => $data)
+                        @if($data->conference !== $currentConference)
+                            @php $currentConference = $data->conference; @endphp
+                            <!-- Display conference header -->
+                            <div class="nfl-container07" style="height: 70px; display: flex;">
+                                <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                </div>
+                                <div class="nfl-container09">
+                                    <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Home</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Favs</h1>
+                                </div>
+                                <div class="nfl-container11">
+                                    <h1 class="nfl-text025">Away</h1>
+                                </div>
+                                <div class="nfl-container14">
+                                    <h1 class="nfl-text025">Dogs</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Foe</h1>
+                                </div>
+                                <div class="nfl-container15">
+                                    <h1 class="nfl-text025">Status</h1>
+                                </div>
+                            </div>
+                        @endif
+         
+                        <!-- Team row -->
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                    @endforeach
+                </div>
                 @endif
 
-                <!-- Sleeper Cell Section -->
+                <!-- Teams Ranked 25-30 Section -->
                 @if($sleeperCellTeams->count() > 0)
-                    <div style="margin-bottom: 30px; width: 100%;">
-                        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center;">TEAMS RANKED 25-30</h2>
-                        
-                        @foreach ($sleeperCellTeams as $index => $data)
-                            @if($data->conference !== $currentConference)
-                                @php $currentConference = $data->conference; @endphp
-                                <!-- Display conference header -->
-                                <div class="nfl-container07" style="height: 70px; display: flex;">
-                                    <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                        <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
-                                    </div>
-                                    <div class="nfl-container09">
-                                        <h1 class="nfl-text025">Line</h1>
-                                    </div>
-                                    <div class="nfl-container10">
-                                        <h1 class="nfl-text025">Home</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Favs</h1>
-                                    </div>
-                                    <div class="nfl-container11">
-                                        <h1 class="nfl-text025">Away</h1>
-                                    </div>
-                                    <div class="nfl-container14">
-                                        <h1 class="nfl-text025">Dogs</h1>
-                                    </div>
-                                    <div class="nfl-container12">
-                                        <h1 class="nfl-text025">Foe</h1>
-                                    </div>
-                                    <div class="nfl-container15">
-                                        <h1 class="nfl-text025">Status</h1>
-                                    </div>
-                                </div>
-                            @endif
-             
-                            <!-- Team row -->
-                            @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
-                        @endforeach
+                <div style="margin-bottom: 30px; width: 100%;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">SLEEPER CELL</h2>
                     </div>
+                    @php $currentConference = ''; @endphp
+                    @foreach ($sleeperCellTeams as $index => $data)
+                        @if($data->conference !== $currentConference)
+                            @php $currentConference = $data->conference; @endphp
+                            <!-- Display conference header -->
+                            <div class="nfl-container07" style="height: 70px; display: flex;">
+                                <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                </div>
+                                <div class="nfl-container09">
+                                    <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Home</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Favs</h1>
+                                </div>
+                                <div class="nfl-container11">
+                                    <h1 class="nfl-text025">Away</h1>
+                                </div>
+                                <div class="nfl-container14">
+                                    <h1 class="nfl-text025">Dogs</h1>
+                                </div>
+                                <div class="nfl-container12">
+                                    <h1 class="nfl-text025">Foe</h1>
+                                </div>
+                                <div class="nfl-container15">
+                                    <h1 class="nfl-text025">Status</h1>
+                                </div>
+                            </div>
+                        @endif
+         
+                        <!-- Team row -->
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                    @endforeach
+                </div>
                 @endif
             </div>
             
@@ -948,6 +976,8 @@ $(document).ready(function () {
             console.log('Switching to series view');
             $('#conference-view').fadeOut(300, function() {
                 $('#series-view').fadeIn(300);
+                // Add margin-top when switching to series view
+                $('#series-view').css('margin-top', '-62px');
             });
             $(this).text("View All");
         } else {
@@ -955,6 +985,8 @@ $(document).ready(function () {
             console.log('Switching to conference view');
             $('#series-view').fadeOut(300, function() {
                 $('#conference-view').fadeIn(300);
+                // Remove margin-top when switching back to conference view
+                $('#series-view').css('margin-top', '0px');
             });
             $(this).text("View Active");
         }

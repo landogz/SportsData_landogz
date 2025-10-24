@@ -1248,6 +1248,12 @@ function toggleColumnsOhioState(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsOhioState('g1');
+    // Only call toggleColumnsOhioState if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('ohiostate-g1-data');
+    if (g1Data) {
+        toggleColumnsOhioState('g1');
+    }
+    @endauth
 });
 </script>

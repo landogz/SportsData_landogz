@@ -804,23 +804,35 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
-    <!-- Collapsible header positioned below Texas data -->
-    <div class="table-contents-wrapper" id="texas-additional-data-wrapper" style="margin: 20px 0;display:none;">
-        <div class="sports-data-header table-contents-header collapsed" onclick="toggleCollapse('texas-additional-data-wrapper')" style="padding: 20px 0px;background-image: url(/img/division.png);">
-            <h2 style="padding-top: 0px; font-size: 19px;">Weather and Game Insights</h2>
+     <!-- Always visible headers -->
+     @php
+         $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
+         $hasMargins = isset($margins) && $margins && count($margins) > 0;
+         $hasData = $hasInjuries || $hasMargins;
+     @endphp
+     
+     @if($hasData)
+     <div style="margin: 20px 0;">
+         <!-- Left Header - Weather -->
+         <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentTexas()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+             <h2 style="padding-top: 0px; font-size: 19px;">Weather</h2>
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
-         <div class="collapsible-content collapsed">
+         
+     </div>
+     @endif
+     
+     <!-- Weather Content -->
+     <div id="weather-content-texas" class="collapsible-content" style="display: none;">
              <div class="row justify-content-center">
                  <div class="col-md-12">
-                     <div id="weather-container" class="text-center">
+                 <div id="weather-container-texas" class="text-center">
                          <div class="d-flex justify-content-center align-items-center mb-3">
                              <div class="spinner-border text-primary" role="status">
                                  <span class="visually-hidden">Loading...</span>
                              </div>
                          </div>
                          <p class="text-muted">Loading weather data...</p>
-                     </div>
                  </div>
              </div>
          </div>
@@ -1268,7 +1280,18 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
    
-   
+    <!-- Always visible headers -->
+    @if($hasData)
+    <div style="margin: 30px 0 26px;">
+         
+         <!-- Right Header - Additional Data -->
+         <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentTexas()" style="padding: 20px 0px;background-image: url(/img/division.png);">
+             <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
+             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
+         </div>
+     </div>
+     @endif
+    @if($hasData)
     <div id="rightsidehere_texas" style="display: none;">
         <div class="professional-weather-card">
             <div class="weather-card-header">
@@ -1403,6 +1426,7 @@ document.addEventListener('DOMContentLoaded', function() {
            
         </div>
 </div>
+    @endif
     
 </div>
 
@@ -1435,13 +1459,68 @@ document.addEventListener('DOMContentLoaded', function() {
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
     
-    loadTeamWeather(49, 'Texas','weather-container');
+    loadTeamWeather(49, 'Texas','weather-container-texas');
+    
+    // Only call toggleColumnsTexas if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('texas-g1-data');
+    if (g1Data) {
     toggleColumnsTexas('g1');
+    }
+    @endauth
    
 });
 
 
-// Function to toggle right side cards visibility
+// Function to toggle weather content independently
+function toggleWeatherContentTexas() {
+    const weatherContent = document.getElementById('weather-content-texas');
+    const weatherHeader = document.querySelector('[onclick="toggleWeatherContentTexas()"]');
+    
+    if (weatherContent) {
+        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
+            weatherContent.style.display = 'block';
+            // Update header class to show expanded state
+            if (weatherHeader) {
+                weatherHeader.classList.remove('collapsed');
+                weatherHeader.classList.add('expanded');
+            }
+        } else {
+            weatherContent.style.display = 'none';
+            // Update header class to show collapsed state
+            if (weatherHeader) {
+                weatherHeader.classList.remove('expanded');
+                weatherHeader.classList.add('collapsed');
+            }
+        }
+    }
+}
+
+// Function to toggle right side content independently
+function toggleRightSideContentTexas() {
+    const rightSideContent = document.getElementById('rightsidehere_texas');
+    const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentTexas()"]');
+    
+    if (rightSideContent) {
+        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
+            rightSideContent.style.display = 'block';
+            // Update header class to show expanded state
+            if (rightSideHeader) {
+                rightSideHeader.classList.remove('collapsed');
+                rightSideHeader.classList.add('expanded');
+            }
+        } else {
+            rightSideContent.style.display = 'none';
+            // Update header class to show collapsed state
+            if (rightSideHeader) {
+                rightSideHeader.classList.remove('expanded');
+                rightSideHeader.classList.add('collapsed');
+            }
+        }
+    }
+}
+
+// Function to toggle right side cards visibility (legacy function)
 function toggleRightSideCards(show) {
     const rightSideCards = document.getElementById('rightsidehere_texas');
     if (rightSideCards) {
@@ -1452,40 +1531,19 @@ function toggleRightSideCards(show) {
 
 // Add event listeners (Global - works for any team)
 window.addEventListener('resize', function() {
-    handleResize('weather-container', 'rightsidehere_texas');
+    handleResize('weather-container-texas', 'rightsidehere_texas');
 });
 document.addEventListener('DOMContentLoaded', function() {
     // Initial call
-    handleMobileLayout('weather-container', 'rightsidehere_texas');
+    handleMobileLayout('weather-container-texas', 'rightsidehere_texas');
     
     // Call again after a short delay to ensure content is loaded
     setTimeout(function() {
-        handleMobileLayout('weather-container', 'rightsidehere_texas');
+        handleMobileLayout('weather-container-texas', 'rightsidehere_texas');
     }, 500);
 });
 
-// Add event listener to the existing toggleCollapse functionality
-document.addEventListener('DOMContentLoaded', function() {
-    // Listen for clicks on the Additional Team Data header
-    const header = document.querySelector('[onclick="toggleCollapse(\'texas-additional-data-wrapper\')"]');
-    if (header) {
-        header.addEventListener('click', function() {
-            // Small delay to let the original toggleCollapse function run first
-            setTimeout(function() {
-                const content = document.querySelector('#texas-additional-data-wrapper .collapsible-content');
-                if (content && content.classList.contains('collapsed')) {
-                    // Section is collapsed, hide right side cards
-                    toggleRightSideCards(false);
-                } else {
-                    // Section is expanded, show right side cards
-                    toggleRightSideCards(true);
-                    // Handle mobile layout after content is shown
-                    setTimeout(handleMobileLayout, 100);
-                }
-            }, 50);
-        });
-    }
-});
+
 
 
 

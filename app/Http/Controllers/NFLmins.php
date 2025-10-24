@@ -156,13 +156,60 @@ class NFLmins extends Controller
             $combinedData = $allCombinedData;
         }
 
+        // Create series-based grouping for active teams only, ordered by division
+        $activeTeams = $allCombinedData->where('Active', 'yes');
+        
+        // Get teams for each series and sort by their original division order
+        $series5Teams = $activeTeams->where('series', 'Series 5')->sortBy(function($team) {
+            // Sort by division order (NFC East, NFC North, etc.)
+            $divisionOrder = [
+                'NFC East' => 1,
+                'NFC North' => 2,
+                'NFC South' => 3,
+                'NFC West' => 4,
+                'AFC East' => 5,
+                'AFC North' => 6,
+                'AFC South' => 7,
+                'AFC West' => 8
+            ];
+            return $divisionOrder[$team->division] ?? 999;
+        });
+
+        $series4Teams = $activeTeams->where('series', 'Series 4')->sortBy(function($team) {
+            $divisionOrder = [
+                'NFC East' => 1,
+                'NFC North' => 2,
+                'NFC South' => 3,
+                'NFC West' => 4,
+                'AFC East' => 5,
+                'AFC North' => 6,
+                'AFC South' => 7,
+                'AFC West' => 8
+            ];
+            return $divisionOrder[$team->division] ?? 999;
+        });
+
+        $sleeperCellTeams = $activeTeams->where('series', 'Sleeper Cell')->sortBy(function($team) {
+            $divisionOrder = [
+                'NFC East' => 1,
+                'NFC North' => 2,
+                'NFC South' => 3,
+                'NFC West' => 4,
+                'AFC East' => 5,
+                'AFC North' => 6,
+                'AFC South' => 7,
+                'AFC West' => 8
+            ];
+            return $divisionOrder[$team->division] ?? 999;
+        });
+
         // Get zero team data for header
         $zeroTeamData = DB::table('nfl4s')
             ->where('team_id', 0)
             ->where('game', 'today')
             ->get();
 
-        return view('pages.nfl4core', compact('combinedData', 'zeroTeamData'));
+        return view('pages.nfl4core', compact('combinedData', 'zeroTeamData', 'series5Teams', 'series4Teams', 'sleeperCellTeams'));
     }
 
     public function nfl4corey(){
@@ -246,6 +293,53 @@ class NFLmins extends Controller
             $combinedData = $allCombinedData;
         }
 
+        // Create series-based grouping for active teams only, ordered by division
+        $activeTeams = $allCombinedData->where('Active', 'yes');
+        
+        // Get teams for each series and sort by their original division order
+        $series5Teams = $activeTeams->where('series', 'Series 5')->sortBy(function($team) {
+            // Sort by division order (NFC East, NFC North, etc.)
+            $divisionOrder = [
+                'NFC East' => 1,
+                'NFC North' => 2,
+                'NFC South' => 3,
+                'NFC West' => 4,
+                'AFC East' => 5,
+                'AFC North' => 6,
+                'AFC South' => 7,
+                'AFC West' => 8
+            ];
+            return $divisionOrder[$team->division] ?? 999;
+        });
+
+        $series4Teams = $activeTeams->where('series', 'Series 4')->sortBy(function($team) {
+            $divisionOrder = [
+                'NFC East' => 1,
+                'NFC North' => 2,
+                'NFC South' => 3,
+                'NFC West' => 4,
+                'AFC East' => 5,
+                'AFC North' => 6,
+                'AFC South' => 7,
+                'AFC West' => 8
+            ];
+            return $divisionOrder[$team->division] ?? 999;
+        });
+
+        $sleeperCellTeams = $activeTeams->where('series', 'Sleeper Cell')->sortBy(function($team) {
+            $divisionOrder = [
+                'NFC East' => 1,
+                'NFC North' => 2,
+                'NFC South' => 3,
+                'NFC West' => 4,
+                'AFC East' => 5,
+                'AFC North' => 6,
+                'AFC South' => 7,
+                'AFC West' => 8
+            ];
+            return $divisionOrder[$team->division] ?? 999;
+        });
+
         // Get zero team data for header
         $zeroTeamData = DB::table('nfl4s')
             ->where('team_id', 0)
@@ -258,6 +352,6 @@ class NFLmins extends Controller
             ->where('game', 'yesterday')
             ->get();
 
-        return view('pages.nfl4corey', compact('combinedData', 'zeroTeamData', 'total'));
+        return view('pages.nfl4corey', compact('combinedData', 'zeroTeamData', 'total', 'series5Teams', 'series4Teams', 'sleeperCellTeams'));
     }
 }

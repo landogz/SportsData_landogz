@@ -1321,6 +1321,12 @@ function toggleColumnsOregon(selectedColumn) {
 
 // Initialize with G1 active by default
 document.addEventListener('DOMContentLoaded', function() {
-    toggleColumnsOregon('g1');
+    // Only call toggleColumnsOregon if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('oregon-g1-data');
+    if (g1Data) {
+        toggleColumnsOregon('g1');
+    }
+    @endauth
 });
 </script>

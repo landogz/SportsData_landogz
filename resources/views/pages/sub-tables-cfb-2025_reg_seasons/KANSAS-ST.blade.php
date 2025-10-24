@@ -1302,5 +1302,13 @@ function toggleColumnsKansasSt(selectedColumn) {
         tendenciesG1Data.style.display = 'none';
     }
 }
-document.addEventListener('DOMContentLoaded', function() { toggleColumnsKansasSt('g1'); });
+document.addEventListener('DOMContentLoaded', function() { 
+    // Only call toggleColumnsKansasSt if user is logged in and elements exist
+    @auth
+    const g1Data = document.getElementById('kansasst-g1-data');
+    if (g1Data) {
+        toggleColumnsKansasSt('g1');
+    }
+    @endauth
+});
 </script>
