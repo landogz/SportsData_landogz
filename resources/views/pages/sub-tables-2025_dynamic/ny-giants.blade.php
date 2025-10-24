@@ -572,10 +572,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">10/19</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>32 - 33</td>
                 <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;7</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -591,7 +591,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 @auth
                 <td>
                     <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">40</span>
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">40 OVR</span>
                         <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
                     </div>
                 </td>
@@ -658,22 +658,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         @endforelse
 
-            <tr>
-                <td class="first-column">@ Denver</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">10/19</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Philadelphia •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
+   
             
 
             <tr>

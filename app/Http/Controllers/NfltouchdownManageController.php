@@ -67,11 +67,6 @@ public function update(Request $request, $event_id)
                 'rvng'      => $data['rvng'] ?? null,
             ]);
 
-        if ($updated === 0) {
-            \Log::info("⚠️ No update for record ID {$data['id']}");
-        } else {
-            \Log::info("✅ Updated record ID {$data['id']}");
-        }
     }
 
     return redirect()->back()->with('success', 'Game pair updated successfully!');

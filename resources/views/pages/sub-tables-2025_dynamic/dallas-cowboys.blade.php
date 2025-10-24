@@ -462,10 +462,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
                 <td class="categories-border-right">10/19</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;2</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>44-22</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;-1'</td>
+                <td class="categories-border-right">HFW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -481,7 +481,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 @auth
                 <td>
                     <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">55</span>
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">55 OVR</span>
                         <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
                     </div>
                 </td>
@@ -551,32 +551,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
             
 
-            <tr>
-                <td class="first-column">WASHINGTON •</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
-                <td class="categories-border-right">10/19</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
+          
             
 
-            <tr>
-                <td class="first-column">@ Denver</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y7</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">ARIZONA M</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y3</td>
-                <td class="categories-border-right">11/3</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
+          
 
             <tr>
                 <td class="first-column">OPEN DATE</td>
