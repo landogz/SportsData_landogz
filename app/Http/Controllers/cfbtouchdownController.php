@@ -127,7 +127,7 @@ class cfbtouchdownController extends Controller
                     $image_display = 'ghost.png';
                     break;
                 default:
-                    $image_display = 'null.png';
+                    $image_display = 'noimage.png';
                     break;
             }
             
