@@ -2,10 +2,10 @@
 @section('content')
 <div class="container">
 <h4>ADD NEW EVENT</h4>
-<a href="{{ route('games.index') }}" class="btn btn-secondary mb-3">
+<a href="{{ route('cbfgames.index') }}" class="btn btn-secondary mb-3">
     ← Back to Games
 </a>
-    <form action="{{ route('games.store') }}" method="POST">
+    <form action="{{ route('cbfgames.store') }}" method="POST">
         @csrf
        {{-- Editable shared Game Date --}}
         <div class="card mb-3 p-3">
