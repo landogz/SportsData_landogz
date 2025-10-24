@@ -175,7 +175,6 @@ class cfbtouchdownController extends Controller
     : 'Week 00';
 
 
-
     return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','weatherData','injuriesData','marginsData'));
    
         // return view('pages.cfbplayoffs');
@@ -228,6 +227,39 @@ class cfbtouchdownController extends Controller
     return view('pages.cfbplayoffs2023', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
         // return view('pages.cfbplayoffs2023');
+    }
+
+    public function iowa() {
+        // Load margins data for Iowa
+        $margins = DB::table('margins')
+            ->where('team', 'IOWA')
+            ->get()
+            ->map(function($margin) {
+                return [
+                    'id' => $margin->id,
+                    'text1' => $margin->text1,
+                    'text2' => $margin->text2,
+                    'synopsis' => $margin->text2, // Use text2 as synopsis
+                    'rating' => $margin->rating ?? '1',
+                    'result' => $margin->result ?? '',
+                    'image_display' => $margin->image_display ?? 'null.png'
+                ];
+            })
+            ->toArray();
+
+        // Load injuries data for Iowa
+        $injuries = DB::table('injuries')
+            ->where('team', 'IOWA')
+            ->first();
+
+        $injuriesData = null;
+        if ($injuries) {
+            $injuriesData = [
+                'injured_players' => json_decode($injuries->injured_players ?? '[]', true)
+            ];
+        }
+
+        return view('pages.sub-tables-cfb-2025_reg_seasons.IOWA', compact('margins', 'injuries'));
     }
 
 }

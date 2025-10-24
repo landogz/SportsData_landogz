@@ -600,8 +600,11 @@ data-bs-backdrop="static" aria-hidden="true">
 
           <!-- Injuries List -->
           <div class="card">
-            <div class="card-header">
+            <div class="card-header d-flex justify-content-between align-items-center">
               <h6 class="mb-0">Current Injuries</h6>
+              <button type="button" class="btn btn-outline-warning btn-sm" onclick="resetInjuriesActiveStatus()">
+                <i class="fas fa-undo me-1"></i>Reset All Active
+              </button>
             </div>
             <div class="card-body">
               <div id="injuriesList">
@@ -1577,6 +1580,56 @@ function hide_load(){
         }
     }
 
+    // Function to reset all injuries active status
+    function resetInjuriesActiveStatus() {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'Are you sure you want to uncheck all Active status for injuries?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, reset all!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Uncheck all injury active checkboxes
+                $('.injury-active-checkbox').prop('checked', false);
+                
+                // Update all injuries to inactive status
+                $('.injury-active-checkbox').each(function() {
+                    var injuryId = $(this).data('id');
+                    var isChecked = $(this).is(':checked');
+                    
+                    $.ajax({
+                        url: '{{ route("injuries.update", ":id") }}'.replace(':id', injuryId),
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            _method: 'PUT',
+                            Active: isChecked ? 'yes' : 'no'
+                        },
+                        success: function(response) {
+                            console.log('Injury active status updated');
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error updating injury active status:', error);
+                        }
+                    });
+                });
+                
+                // Show success message
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'All injuries have been set to inactive status',
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            }
+        });
+    }
+
     // Function to load injuries list
     function loadInjuries() {
         $.ajax({
@@ -1584,6 +1637,30 @@ function hide_load(){
             method: 'GET',
             success: function(response) {
                 $('#injuriesList').html(response);
+                
+                // Add event handler for injury active checkboxes
+                $('.injury-active-checkbox').on('change', function() {
+                    var injuryId = $(this).data('id');
+                    var isChecked = $(this).is(':checked');
+                    
+                    $.ajax({
+                        url: '{{ route("injuries.update", ":id") }}'.replace(':id', injuryId),
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            _method: 'PUT',
+                            Active: isChecked ? 'yes' : 'no'
+                        },
+                        success: function(response) {
+                            toastr.success('Injury active status updated');
+                        },
+                        error: function(xhr, status, error) {
+                            toastr.error('Error updating injury active status');
+                            // Revert checkbox state on error
+                            $(this).prop('checked', !isChecked);
+                        }
+                    });
+                });
             },
             error: function() {
                 $('#injuriesList').html('<div class="alert alert-danger">Failed to load injuries.</div>');
