@@ -5,7 +5,7 @@
         <h2 class="fw-bold mb-0 text-primary">
             <i class="bi bi-calendar2-event"></i> CBF Upcoming Games
         </h2>
-        <a href="{{ route('nfl.create') }}" class="btn btn-dark shadow-sm px-4">
+        <a href="{{ route('cbf.create') }}" class="btn btn-dark shadow-sm px-4">
             <i class="bi bi-plus-circle"></i> Add New Game
         </a>
         
