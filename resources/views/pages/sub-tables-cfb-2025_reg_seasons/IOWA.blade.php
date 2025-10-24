@@ -719,8 +719,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
    
 @php
-    $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
-    $hasMargins = isset($margins) && $margins && count($margins) > 0;
+    $hasInjuries = isset($injuriesData['IOWA']) && $injuriesData['IOWA'] && isset($injuriesData['IOWA']['injured_players']) && count($injuriesData['IOWA']['injured_players']) > 0;
+    $hasMargins = isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0;
     $hasData = $hasInjuries || $hasMargins;
 @endphp
 
@@ -1219,15 +1219,33 @@ document.addEventListener('DOMContentLoaded', function() {
             </h5>
         </div>
         <div class="text-center">
-            <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
+            @if(isset($injuriesData['IOWA']) && $injuriesData['IOWA'] && isset($injuriesData['IOWA']['injured_players']) && count($injuriesData['IOWA']['injured_players']) > 0)
+                <div class="injuries-list">
+                    @foreach($injuriesData['IOWA']['injured_players'] as $player)
+                        <div class="injury-item mb-2 p-2" style="background-color: #f8f9fa; border-radius: 6px; border-left: 3px solid #dc3545;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="text-dark">{{ $player['name'] ?? 'Unknown Player' }}</strong>
+                                    <span class="badge bg-danger ms-2">{{ $player['position'] ?? 'Unknown' }}</span>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted">{{ $player['status'] ?? 'Unknown Status' }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
+            @endif
         </div>
     </div>
     <div class="professional-weather-card">
         <div class="weather-card-header">
             <div class="text-center">
-                @if(isset($margins) && $margins && count($margins) > 0)
+                @if(isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0)
                     <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
-                        @foreach($margins as $margin)
+                        @foreach($marginsData['IOWA'] as $margin)
                             <div class="margin-line">
                                 <div class="margin-rating">
                                     @if($margin['rating'] == 'Pass')
@@ -1240,10 +1258,14 @@ document.addEventListener('DOMContentLoaded', function() {
                                     @endif
                                 </div>
                                 
-                                <img src="img/nfllogo/IOW.png" alt="Team Logo" class="team-logo">
+                                @if($margin['team_logo'] && $margin['team_logo'] != '')
+                                        <img src="{{ $margin['team_logo'] }}" alt="Team Logo" class="team-logo">
+                                    @else
+                                        <div class="team-logo-fallback">TX</div>
+                                    @endif
                                 
                                 <div class="margin-title">
-                                    {{ $margin['text1'] }}
+                                    {{ $margin['title'] }}
                                 </div>
                                 
                                 <div class="result-badge result-{{ strtolower($margin['result']) }}">
@@ -1257,8 +1279,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 @endif
             </div>
 
-            @if(isset($margins) && $margins && count($margins) > 0)
-                @foreach($margins as $margin)
+            @if(isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0)
+                @foreach($marginsData['IOWA'] as $margin)
                     <div class="margin-synopsis">
                         @php
                             $synopsis = $margin['synopsis'];
@@ -1304,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         @if(!empty(trim($remainingContent)))
                             <button class="btn btn-outline-primary btn-sm continue-reading-btn" 
-                                onclick="showSynopsisModal({{ $margin['id'] }}, '{{ $margin['text1'] }}', 'synopsisModal', 'synopsisContent')" 
+                                onclick="showSynopsisModal({{ $margin['id'] }}, '{{ $margin['title'] }}', 'synopsisModal', 'synopsisContent')" 
                                 data-synopsis="{{ htmlspecialchars($synopsis) }}" 
                                 data-rating="{{ $margin['rating'] }}" 
                                 data-team-logo="img/nfllogo/IOW.png" 
