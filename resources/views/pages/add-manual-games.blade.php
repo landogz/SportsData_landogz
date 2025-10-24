@@ -1,68 +1,125 @@
 @extends('layouts.default')
 @section('content')
-<div class="container mx-auto p-6">
-    <div class="bg-white shadow-md rounded-lg p-6">
-        <h2 class="text-xl font-bold mb-4">Add New Game</h2>
-
-        @if(session('success'))
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                {{ session('success') }}
+<div class="container">
+<h4>ADD NEW EVENT</h4>
+<a href="{{ route('games.index') }}" class="btn btn-secondary mb-3">
+    ← Back to Games
+</a>
+    <form action="{{ route('games.store') }}" method="POST">
+        @csrf
+       {{-- Editable shared Game Date --}}
+        <div class="card mb-3 p-3">
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Game Date</label>
+                    <input 
+                        type="datetime-local"
+                        name="game_date"
+                        class="form-control"
+                        required>
+                </div>
             </div>
-        @endif
+        </div>
+     
+            <div class="card mb-3 p-3">
+           
 
-        <form method="POST" action="{{ route('games.store') }}">
-            @csrf
-
-            <div class="mb-4">
-                <label class="block font-semibold mb-1">TOP TEAMS</label>
-                <select name="main_team" id="main_team" class="w-full border rounded p-2" required>
-                    <option value="">-- Select Team --</option>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Top Team</label>
+                  <select name="team1_id" class="form-control">
+                        <option value="">-- Select Team --</option>
                     @foreach($teamIds as $name => $id)
                         <option value="{{ $id }}" data-name="{{ $name }}">
                             {{ $name }} (ID: {{ $id }})
                         </option>
                     @endforeach
-                </select>
-            </div>
+      
+                    </select>
 
-            <div class="mb-4">
-                <label class="block font-semibold mb-1">VS TEAM</label>
-                <select name="team_id" id="team_id" class="w-full border rounded p-2" required>
-                    <option value="">-- Select Team --</option>
-                    @foreach($teams as $team)
+
+                    </div>
+                    <div class="col-md-2">
+                        <label>SU</label>
+                        <input type="text" name="team1_su" class="form-control" >
+                    </div>
+                    <div class="col-md-2">
+                        <label>PF/PA</label>
+                        <input type="text" name="team1_pfpa" class="form-control" >
+                    </div>
+                    <div class="col-md-2">
+                        <label>Role</label>
+                        <input type="text" name="team1_role" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label>Line</label>
+                        <input type="text" name="team1_line" class="form-control">
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-2">
+                        <label>OU</label>
+                        <input type="text" name="team1_ou" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label>RVNG</label>
+                        <input type="text" name="team1_rvng" class="form-control">
+                    </div>
+                </div>
+            </div>
+         
+     
+            <div class="card mb-3 p-3">
+           
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>VS TEAM NAME</label>
+                  <select name="team2_id" class="form-control">
+                        <option value="">-- Select Team --</option>
+                     @foreach($teams as $team)
                         <option value="{{ $team->team_id }}" data-name="{{ $team->team_name }}">
                             {{ $team->team_name }} (ID: {{ $team->team_id }})
                         </option>
                     @endforeach
-                </select>
-            </div>
-            <div class="mb-4">
-                <label class="block font-semibold mb-1">Game Date</label>
-                <input type="datetime-local" name="game_date" class="w-full border rounded p-2" required>
+      
+                    </select>
+
+
+                    </div>
+                    <div class="col-md-2">
+                        <label>SU</label>
+                        <input type="text" name="team2_su" class="form-control" >
+                    </div>
+                    <div class="col-md-2">
+                        <label>PF/PA</label>
+                        <input type="text" name="team2_pfpa" class="form-control" >
+                    </div>
+                    <div class="col-md-2">
+                        <label>Role</label>
+                        <input type="text" name="team2_role" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label>Line</label>
+                        <input type="text" name="team2_line" class="form-control">
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-2">
+                        <label>OU</label>
+                        <input type="text" name="team2_ou" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label>RVNG</label>
+                        <input type="text" name="team2_rvng" class="form-control">
+                    </div>
+                </div>
             </div>
 
-            <div>
-                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
-                    Save Game
-                </button>
-            </div>
-        </form>
-    </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
 </div>
-@endsection
 
-@section('scripts')
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    let teamSelect = document.getElementById("team_id");
-    let teamNameInput = document.getElementById("team_name");
-
-    teamSelect.addEventListener("change", function () {
-        let selectedOption = teamSelect.options[teamSelect.selectedIndex];
-        let teamName = selectedOption.getAttribute("data-name"); // ✅ reads data-name
-        teamNameInput.value = teamName ?? "";
-    });
-});
-
-</script>
 @endsection
