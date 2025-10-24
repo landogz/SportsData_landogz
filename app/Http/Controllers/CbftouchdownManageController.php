@@ -30,7 +30,7 @@ class CbftouchdownManageController extends Controller
   
 
     if (!$game) {
-        return redirect()->route('games.index')->with('error', 'Game not found.');
+        return redirect()->route('cbfgames.index')->with('error', 'Game not found.');
     }
 
     // load teams list for dropdown if needed
