@@ -125,7 +125,7 @@ class OddsController extends Controller
                 endif;
             endif;
             
-           $nhlats = (float)$odd->nhlats < 0 ? (float)$odd->nhlats : 0; 
+        //    $nhlats = (float)$odd->nhlats < 0 ? (float)$odd->nhlats : 0; 
             $trimmedovun = substr($odd['ov_un'], 1);
             $ovun = (float) $trimmedovun;
             $game = $odds[0]['game'];
@@ -264,7 +264,7 @@ class OddsController extends Controller
                             $atsMLBaway = 0.00;
                         }
                         $ats = $odd->game > 0 ? 0 : $odd->game;
-                        $nhlats = $odd->game > 0 ? 0 : -1.5;
+                        $nhlats = $odd->game > 0 ? 0 : 1.5;
                         $away_score = (int)$odd->away_score;
                         $home_score = (int)$odd->home_score;
                         $ats_away_score = $away_score;
@@ -290,13 +290,29 @@ class OddsController extends Controller
                         }
                         // END MLB
                         //NHL 
-                        if (($ats_away_score + $nhlats) > ($ats_home_score + $nhlats)) {
-                            $greater_score2NHL = 'AWAY';
-                        } elseif (($ats_home_score + $nhlats) > ($ats_away_score + $nhlats)) {
-                            $greater_score2NHL = 'HOME';
-                        } else {
-                            $greater_score2NHL = 'DRAW';
-                        }
+                        if ($odd->side === 'HOME' && ($odd->game<0)) {
+    // Home team gives or receives the spread
+    $home_adjusted = $odd->home_score - $nhlats;
+    $away_adjusted = $odd->away_score;
+} else if($odd->side === 'AWAY' && ($odd->game<0)) {
+    // Away team gives or receives the spread
+    $away_adjusted = $odd->away_score - $nhlats;
+    $home_adjusted = $odd->home_score;
+}
+else
+{
+      $away_adjusted = $odd->away_score ;
+      $home_adjusted = $odd->home_score;
+}
+
+// Determine which side wins after ATS adjustment
+if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
+    $greater_score2NHL = 'AWAY';
+} elseif ($odd->away_score_nhlats < $odd->home_score_nhlats) {
+    $greater_score2NHL = 'HOME';
+} else {
+    $greater_score2NHL = 'DRAW';
+}
                         //END NHL
 
 
@@ -397,22 +413,22 @@ class OddsController extends Controller
                           
                                     $odd['game_result']= 'win';
                          
-                                    $odd['ats'] = substr($odd->team_name, 0, 3);
+                                    $odd['ats'] = substr($odd->team_name, 0, 3).' W';
                                  
                             else:
-                              
+                           
 
                                 if($total_score == 0):
                                     $odd['ats'] = '';
                                 else:
                                     if($total_score == $ovun):
-                                        $odd['ats'] = 'Push '.$ovun ;
+                                        $odd['ats'] = 'Push '.$ovun  ;
                                         $odd['ovun_result'] = 'push';
                                     elseif($total_score > $ovun):
-                                        $odd['ats'] = 'Ovr '.$ovun;
+                                        $odd['ats'] = 'Ovr '.$ovun ;
                                         $odd['ovun_result'] = 'over';
                                     else:
-                                        $odd['ats'] = 'Und '.$ovun;
+                                        $odd['ats'] = 'Und '.$ovun ;
                                         $odd['ovun_result'] = 'under';
                                     endif; 
                                 endif;
@@ -591,85 +607,102 @@ class OddsController extends Controller
      * @param $sport_id integer
      * @return data array
     */
-    public function getCompleteOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true)
-    {
-        $odds = Odds::selectRaw("odds.*,
-                            IF(flagged.is_flagged IS NOT NULL, 1, 0) AS is_flagged,
-                            open_odds.game as open_game,
-                            open_odds.ov_un as open_ov_un,
-                            odds.first_half_game as nhlats,
-                            scores.away_rot,
-                            scores.home_rot,
-                            scores.period AS 'game_period',
-                            scores.away_score,
-                            scores.home_score,
-                            scores.away_score_ext,
-                            scores.home_score_ext,
-                            scores.description,
-                            scores.time,
-                            scores.period as score_period,
-                            scores.period_id as score_period_id,
-                            scores.period_summary,
-                            scores.event_id as score_event_id,
-                            sports_book.sportsbook_id,
-                            sports_book.name,
-                            sports_book.abbreviation_one,
-                            sports_book.abbreviation_two,
-                            leagues.league_abbreviation,
-                            leagues.logo_one,
-                            teams.logo,
-                            teams.team_abbreviation,
-                            last_hour.last_hour_value")
-                            ->leftJoinSub(
-                                DB::table('odds')
-                                ->select('event_id', DB::raw('1 as is_flagged')) // <= Fix here
-                                    ->whereRaw("game REGEXP '^-?[0-9]+(\\.[0-9]+)?$' AND ABS(CAST(game AS DECIMAL(10,2))) > 200")
-                                    ->groupBy('event_id'),
-                                'flagged',
-                                'flagged.event_id',
-                                '=',
-                                'odds.event_id'
-                            )
-                        ->leftJoin('open_odds', function($join){
-                            $join->on('open_odds.event_id', '=', 'odds.event_id');
-                            $join->on('open_odds.rot', '=', 'odds.rot');
-                        })
-                        ->leftJoin('last_hour', function($join){
-                            $join->on('last_hour.event_id', '=', 'odds.event_id');
-                            $join->on('last_hour.rot', '=', 'odds.rot');
-                        })
-                        ->leftJoin('scores','scores.event_id', 'odds.event_id')
-                        ->leftJoin('teams', 'teams.team_id', 'odds.team_id')
-                        ->leftJoin('sports_book', 'sports_book.sportsbook_id', 'odds.sportsbook')
-                        ->join('leagues', 'leagues.league_id', 'odds.league_id');
+public function getCompleteOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true)
+{
+    $odds = Odds::selectRaw("
+        odds.*,
+        IF(flagged.is_flagged IS NOT NULL, 1, 0) AS is_flagged,
+        open_odds.game AS open_game,
+        open_odds.ov_un AS open_ov_un,
+        odds.first_half_game AS nhlats,
+        scores.away_rot,
+        scores.home_rot,
+        scores.period AS game_period,
+        scores.away_score,
+        scores.home_score,
+        scores.away_score_ext,
+        scores.home_score_ext,
+        scores.description,
+        scores.time,
+        scores.period AS score_period,
+        scores.period_id AS score_period_id,
+        scores.period_summary,
+        scores.event_id AS score_event_id,
+        sports_book.sportsbook_id,
+        sports_book.name,
+        sports_book.abbreviation_one,
+        sports_book.abbreviation_two,
+        leagues.league_abbreviation,
+        leagues.logo_one,
+        teams.logo,
+        teams.team_abbreviation,
+        last_hour.last_hour_value,
 
-        if(!is_null($league_id)):
-            $odds->where('odds.league_id', $league_id);
-        endif;
-        if(!is_null($sport_id) && $sport_id != 0):
-            $odds->where('odds.sport_id', $sport_id);
-        endif;
-        if(!is_null($sportsbook_id)):
-            $odds->where('odds.sportsbook', $sportsbook_id);
-        endif;
+        CASE
+            WHEN odds.game < 0 AND odds.side = 'AWAY' THEN (scores.away_score - 1.5)
+            WHEN odds.game < 0 AND odds.side = 'HOME' THEN (scores.away_score)
+            ELSE scores.away_score
+        END AS away_score_nhlats,
 
-        if($default):
-            $odds->where('odds.sport_id', function($q)
-            {
-                $q->from('leagues')
-                    ->selectRaw('sport_id')
-                    ->where('default', 1);
-            });
-        endif;
-        
-        $odds->where('leagues.active', 1);
-        $odds->groupBy('odds.sportsbook', 'odds.rot');
-        $odds->orderBy('odds.sportsbook', 'asc');
-        $odds->orderBy('odds.league_id', 'asc');
-        $odds->orderBy('odds.rot', 'asc');
-        $odds->orderBy('odds.event_datetime_input', 'asc');
-        return $odds->get();
+        CASE
+            WHEN odds.game < 0 AND odds.side = 'HOME' THEN (scores.home_score - 1.5)
+            WHEN odds.game < 0 AND odds.side = 'AWAY' THEN (scores.home_score)
+            ELSE scores.home_score
+        END AS home_score_nhlats
+    ")
+    ->leftJoinSub(
+        DB::table('odds')
+            ->select('event_id', DB::raw('1 AS is_flagged'))
+            ->whereRaw("game REGEXP '^-?[0-9]+(\\.[0-9]+)?$' AND ABS(CAST(game AS DECIMAL(10,2))) > 200")
+            ->groupBy('event_id'),
+        'flagged',
+        'flagged.event_id',
+        '=',
+        'odds.event_id'
+    )
+    ->leftJoin('open_odds', function($join) {
+        $join->on('open_odds.event_id', '=', 'odds.event_id');
+        $join->on('open_odds.rot', '=', 'odds.rot');
+    })
+    ->leftJoin('last_hour', function($join) {
+        $join->on('last_hour.event_id', '=', 'odds.event_id');
+        $join->on('last_hour.rot', '=', 'odds.rot');
+    })
+    ->leftJoin('scores', 'scores.event_id', '=', 'odds.event_id')
+    ->leftJoin('teams', 'teams.team_id', '=', 'odds.team_id')
+    ->leftJoin('sports_book', 'sports_book.sportsbook_id', '=', 'odds.sportsbook')
+    ->join('leagues', 'leagues.league_id', '=', 'odds.league_id');
+
+    if (!is_null($league_id)) {
+        $odds->where('odds.league_id', $league_id);
     }
+
+    if (!is_null($sport_id) && $sport_id != 0) {
+        $odds->where('odds.sport_id', $sport_id);
+    }
+
+    if (!is_null($sportsbook_id)) {
+        $odds->where('odds.sportsbook', $sportsbook_id);
+    }
+
+    if ($default) {
+        $odds->where('odds.sport_id', function ($q) {
+            $q->from('leagues')
+              ->selectRaw('sport_id')
+              ->where('default', 1);
+        });
+    }
+
+    $odds->where('leagues.active', 1);
+    $odds->groupBy('odds.sportsbook', 'odds.rot');
+    $odds->orderBy('odds.sportsbook', 'asc');
+    $odds->orderBy('odds.league_id', 'asc');
+    $odds->orderBy('odds.rot', 'asc');
+    $odds->orderBy('odds.event_datetime_input', 'asc');
+
+    return $odds->get();
+}
+
 
     /**
      * Function Get Odds 
