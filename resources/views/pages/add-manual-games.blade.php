@@ -39,6 +39,13 @@
 
 
                     </div>
+                      <div class="col-md-2">
+                    <label>SIDE</label>
+                    <select name="team1_side" id="team1_side" class="form-control">
+                        <option value="HOME">HOME</option>
+                        <option value="AWAY">AWAY</option>
+                    </select>
+                    </div>
                     <div class="col-md-2">
                         <label>SU</label>
                         <input type="text" name="team1_su" class="form-control" >
@@ -51,13 +58,14 @@
                         <label>Role</label>
                         <input type="text" name="team1_role" class="form-control">
                     </div>
-                    <div class="col-md-2">
-                        <label>Line</label>
-                        <input type="text" name="team1_line" class="form-control">
-                    </div>
+                
                 </div>
 
                 <div class="row mt-2">
+                        <div class="col-md-2">
+                        <label>Line</label>
+                        <input type="text" name="team1_line" class="form-control">
+                    </div>
                     <div class="col-md-2">
                         <label>OU</label>
                         <input type="text" name="team1_ou" class="form-control">
@@ -96,6 +104,13 @@
 
 
                     </div>
+                        <div class="col-md-2">
+                    <label>SIDE</label>
+                    <select name="team1_side" id="team1_side" class="form-control">
+                        <option value="HOME">HOME</option>
+                        <option value="AWAY">AWAY</option>
+                    </select>
+                    </div>
                     <div class="col-md-2">
                         <label>SU</label>
                         <input type="text" name="team2_su" class="form-control" >
@@ -108,13 +123,14 @@
                         <label>Role</label>
                         <input type="text" name="team2_role" class="form-control">
                     </div>
-                    <div class="col-md-2">
-                        <label>Line</label>
-                        <input type="text" name="team2_line" class="form-control">
-                    </div>
+                   
                 </div>
 
                 <div class="row mt-2">
+                     <div class="col-md-2">
+                        <label>Line</label>
+                        <input type="text" name="team2_line" class="form-control">
+                    </div>
                     <div class="col-md-2">
                         <label>OU</label>
                         <input type="text" name="team2_ou" class="form-control">
@@ -137,5 +153,21 @@
         <button type="submit" class="btn btn-primary">Save Changes</button>
     </form>
 </div>
-
 @endsection
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const team1Side = document.getElementById('team1_side');
+    const team2Side = document.getElementById('team2_side');
+
+    // Prevent running if elements are missing
+    if (!team1Side || !team2Side) return;
+
+    team1Side.addEventListener('change', function() {
+        team2Side.value = (team1Side.value === 'HOME') ? 'AWAY' : 'HOME';
+    });
+
+    team2Side.addEventListener('change', function() {
+        team1Side.value = (team2Side.value === 'HOME') ? 'AWAY' : 'HOME';
+    });
+});
+</script>
