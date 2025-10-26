@@ -398,6 +398,7 @@ $baseQuery = DB::query()
             END AS WLP
         "),
         'odds_data.team_id',
+        DB::raw("'' as rvng"),
         'odds_data.created_at'
     ]);
 
@@ -432,6 +433,7 @@ $query2 = DB::table('upcoming_events as ue1')
         DB::raw("'' as DF"),
         DB::raw("ue2.role as WLP"),
         'ue2.team_id',
+        'ue2.rvng',
         'ue2.game_date as created_at'
     ]);
 
@@ -459,6 +461,7 @@ $upcomingOdds = DB::table('odds as odds1')
         DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
         DB::raw("'' AS WLP"),
         'odds2.team_id',
+         DB::raw("'' AS rvng"),
         DB::raw('odds2.event_datetime_input AS created_at')
     ])
     ->orderBy('odds2.event_datetime_input', 'asc')
@@ -493,6 +496,7 @@ $upcomingEvents = DB::table('upcoming_events as ue1')
         DB::raw("'' AS DF"),
         DB::raw('ue2.role AS WLP'),
         'ue2.team_id',
+        'ue2.rvng',
         DB::raw('ue2.game_date AS created_at')
     ])
     ->orderBy('ue2.game_date', 'asc')
