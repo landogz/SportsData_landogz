@@ -66,6 +66,14 @@
                         <label>RVNG</label>
                         <input type="text" name="team1_rvng" class="form-control">
                     </div>
+                     <div class="col-md-3">
+                        <label>ATS SERIES</label>
+                        <input type="text" name="team1_ats_series" class="form-control">
+                    </div>
+                      <div class="col-md-3">
+                        <label>GAME NO MRT</label>
+                        <input type="text" name="team1_mrt" class="form-control">
+                    </div>
                 </div>
             </div>
          
@@ -114,6 +122,14 @@
                     <div class="col-md-2">
                         <label>RVNG</label>
                         <input type="text" name="team2_rvng" class="form-control">
+                    </div>
+                          <div class="col-md-3">
+                        <label>ATS SERIES</label>
+                        <input type="text" name="team2_ats_series" class="form-control">
+                    </div>
+                      <div class="col-md-3">
+                        <label>GAME NO MRT</label>
+                        <input type="text" name="team2_mrt" class="form-control">
                     </div>
                 </div>
             </div>

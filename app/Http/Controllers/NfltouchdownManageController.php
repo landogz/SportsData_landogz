@@ -65,6 +65,8 @@ public function update(Request $request, $event_id)
                 'ou'        => $data['ou'] ?? null,
                 'game_date' => $request->game_date, // ✅ shared editable date
                 'rvng'      => $data['rvng'] ?? null,
+                'ats_series'      => $data['ats_series'] ?? null,
+                'game_no_mrt'      => $data['mrt'] ?? null,
             ]);
 
     }
@@ -196,7 +198,10 @@ return view('pages.list-manual-games-nfl', ['games' => $paginatedGames]);
             'role'       =>$request->team1_role,
             'ou'         =>$request->team1_ou,
             'rvng'       =>$request->team1_rvng,
+            'ats_series' =>$request->team1_ats_series,
+            'game_no_mrt' =>$request->team1_mrt,
             'league'     =>1,
+            'is_manual'  =>1,
         ],
         [
             'event_id'   => $eventId,
@@ -209,7 +214,10 @@ return view('pages.list-manual-games-nfl', ['games' => $paginatedGames]);
             'role'       =>$request->team2_role,
             'ou'         =>$request->team2_ou,
             'rvng'       =>$request->team2_rvng,
+            'ats_series' =>$request->team2_ats_series,
+            'game_no_mrt' =>$request->team2_mrt,
             'league'     =>1,
+            'is_manual'  =>1,
 
         ],
     ];
@@ -362,8 +370,15 @@ $query1 = DB::table('odds as odds1')
         'odds2.id',
         'odds2.event_id',
         'odds2.team_id',
-        'teams1.team_name',
-        'odds2.event_datetime_input'
+              DB::raw("
+            CASE 
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
+                ELSE teams1.team_name
+            END AS team_name
+                    "),
+        'odds2.event_datetime_input',
+                  DB::raw("'' AS ats_series"),
+        DB::raw("'' AS game_no_mrt")
     ]);
 
 // ✅ Second query (upcoming_events)
@@ -390,7 +405,9 @@ $query2 = DB::table('upcoming_events as ue1')
         DB::raw('NULL as event_id'),
         'ue2.team_id',
         'ue2.team_name',
-        DB::raw('ue2.game_date as event_datetime_input')
+        DB::raw('ue2.game_date as event_datetime_input'),
+        'ue2.ats_series',
+        'ue2.game_no_mrt'
     ]);
 
 // ✅ Combine both (upcoming games)
@@ -400,24 +417,25 @@ $games[$teamName] = DB::query()
     ->get();
 
 
-    // ✅ Now also fetch team score stats for same team
-    $subQuery = DB::table('odds as main_odds')
-        ->leftJoin('odds as related_odds', 'main_odds.event_id', '=', 'related_odds.event_id')
-        ->where('main_odds.team_id', $teamId)
-        ->select('related_odds.*');
+$subQuery = DB::table('odds as main_odds')
+    ->leftJoin('odds as related_odds', 'main_odds.event_id', '=', 'related_odds.event_id')
+    ->where('main_odds.team_id', $teamId)
+    ->select('related_odds.*');
 
+// --- BASE QUERY: completed games (with scores) ---
+// --- BASE QUERY: Completed games with scores ---
 $baseQuery = DB::query()
     ->fromSub($subQuery, 'odds_data')
     ->join('scores as scores', 'odds_data.event_id', '=', 'scores.event_id')
     ->leftJoin('teams as teams', 'odds_data.team_id', '=', 'teams.team_id')
     ->where('odds_data.team_id', '!=', $teamId)
     ->select([
-              DB::raw("
+        DB::raw("
             CASE 
                 WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
                 ELSE teams.team_name
             END AS team_name
-                    "),
+        "),
         DB::raw("
             CASE 
                 WHEN (scores.home_score + scores.away_score) = 0 THEN ''
@@ -436,12 +454,12 @@ $baseQuery = DB::query()
                 ELSE 'N/A'
             END AS points_summary
         "),
-DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
+        DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
         DB::raw("
             CASE
                 WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
                 WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
-                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Und\")
+                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' OVR\")
                 WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
                     THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' OVR\")
                 WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
@@ -449,15 +467,10 @@ DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
                 ELSE ''
             END AS over_under_result
         "),
-      DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
-
-        // D/F
+        DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
         DB::raw("CASE WHEN odds_data.game > 0 THEN 'F' WHEN odds_data.game < 0 THEN 'D' ELSE NULL END AS DF"),
-
-        // W/L/P/T result vs spread
         DB::raw("
             CASE 
-              
                 WHEN odds_data.side = 'HOME' 
                     AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
                 WHEN odds_data.side = 'AWAY' 
@@ -471,7 +484,7 @@ DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
     ]);
 
 
-// --- SECOND QUERY: Upcoming events (no odds/scores) ---
+// --- SECOND QUERY: Past/upcoming events from upcoming_events table ---
 $query2 = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
     ->where('ue1.team_id', $teamId)
@@ -482,7 +495,8 @@ $query2 = DB::table('upcoming_events as ue1')
             ->from('odds as o1')
             ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
             ->whereRaw('
-                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date) AND
+                ue1.is_manual = 0 AND ue2.is_manual = 0
                 AND (
                     (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
                     OR
@@ -498,16 +512,82 @@ $query2 = DB::table('upcoming_events as ue1')
         DB::raw("ue2.ou as over_under_result"),
         DB::raw("'' as RH"),
         DB::raw("'' as DF"),
-        DB::raw("ue2.role  as WLP"),
+        DB::raw("ue2.role as WLP"),
         'ue2.team_id',
-        'ue2.game_date'
+        'ue2.game_date as created_at'
     ]);
 
 
-// --- UNION ---
+// --- UPCOMING UNION (NEW REPLACEMENT FOR OLD QUERY 3) ---
+// --- FIXED UPCOMING UNION ---
+$upcomingOdds = DB::table('odds as odds1')
+    ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
+    ->leftJoin('teams as teams1', 'odds2.team_id', '=', 'teams1.team_id')
+    ->where('odds1.team_id', $teamId)
+    ->where('odds2.team_id', '!=', $teamId)
+    ->where('odds2.event_datetime_input', '>=', Carbon::now())
+    ->select([
+        DB::raw("
+            CASE 
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
+                ELSE teams1.team_name
+            END AS team_name
+        "),
+        DB::raw("'' AS straight_up_result"),
+        DB::raw("'' AS points_summary"),
+        DB::raw("CONCAT(TRUNCATE((odds2.game * -1), 0), \"'\") AS game_line"),
+        DB::raw("'' AS over_under_result"),
+        DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
+        DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
+        DB::raw("'' AS WLP"),
+        'odds2.team_id',
+        DB::raw('odds2.event_datetime_input AS created_at')
+    ]);
+
+$upcomingEvents = DB::table('upcoming_events as ue1')
+    ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.team_id', $teamId)
+    ->where('ue2.team_id', '!=', $teamId)
+    ->where('ue2.game_date', '>=', Carbon::now())
+    ->whereNotExists(function ($sub) use ($teamId) {
+        $sub->select(DB::raw(1))
+            ->from('odds as o1')
+            ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
+            ->whereRaw('
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+                AND (
+                    (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
+                    OR
+                    (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
+                )
+            ');
+    })
+    ->select([
+        DB::raw('ue2.team_name AS team_name'),
+        DB::raw("'' AS straight_up_result"),
+        DB::raw("'' AS points_summary"),
+        DB::raw('ue2.line AS game_line'),
+        DB::raw("'' AS over_under_result"),
+        DB::raw("'' AS RH"),
+        DB::raw("'' AS DF"),
+        DB::raw('ue2.role AS WLP'),
+        'ue2.team_id',
+        DB::raw('ue2.game_date AS created_at')
+    ])
+    ->orderBy('ue2.game_date', 'asc')
+    ->limit(1);
+
+$upcomingUnion = DB::query()
+    ->fromSub($upcomingOdds->unionAll($upcomingEvents), 'combined_upcoming')
+    ->orderBy('created_at', 'asc');
+
+
+
+// --- FINAL UNION: Base + Query2 + Upcoming Union ---
 $teamStats[$teamName] = $baseQuery
-    ->union($query2) // or ->unionAll($query2) if you want duplicates
-    ->orderBy('created_at', 'desc')
+    ->union($query2)
+    ->union($upcomingUnion)
+    ->orderBy('created_at', 'ASC')
     ->get();
 }
 

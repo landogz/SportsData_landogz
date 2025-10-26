@@ -330,116 +330,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <tbody>
             
-            <tr>
-                <td class="first-column">LONG ISLAND</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z0</td>
-                <td class="categories-border-right">08/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-            </tr>
-          
-
-            
-        <tr>
-                <td class="first-column">LONG ISLAND</td>
-                <td class="categories-border-right">08/30</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">S FLORIDA</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Z0</td>
-                <td class="categories-border-right">09/06</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ LSU •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Miami Fla</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">09/20</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;"></td>
-                <td class="categories-border-right">09/27</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">TEXAS •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">10/04</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Texas AM •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">Miss State •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
-                <td class="categories-border-right">10/18</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;"></td>
-                <td class="categories-border-right">10/25</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">GEORGIA •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y4</td>
-                <td class="categories-border-right">11/01</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Kentucky •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">11/08</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-7 L8</td>
-            </tr>
-     <tr>
-                <td class="first-column">@ Ole Miss •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N3</td>
-                <td class="categories-border-right">11/15</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
-     <tr>
-                <td class="first-column">TENNESSEE •</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 L4</td>
-            </tr>
-     <tr>
-                <td class="first-column">FLORIDA ST</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+        
             <!-- START AUTOMATION -->
                @foreach ($teamStats as $stat)
               <tr>
@@ -491,8 +382,8 @@ document.addEventListener('DOMContentLoaded', function() {
         <tr>
                 <td class="first-column">{{ $game->team_name }} •</td>
                 <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">{{ $game->game_no_mrt }}</td>
+                <td colspan="3" style="color: black !important;">{{ $game->ats_series }}</td>
                 <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
             </tr>
                    @empty

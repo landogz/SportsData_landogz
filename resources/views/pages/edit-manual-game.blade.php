@@ -67,6 +67,14 @@
                         <label>RVNG</label>
                         <input type="text" name="event[{{ $index }}][rvng]" class="form-control" value="{{ $team->rvng }}">
                     </div>
+                         <div class="col-md-3">
+                        <label>ATS SERIES</label>
+                        <input type="text" name="event[{{ $index }}][ats_series]" class="form-control" value="{{ $team->ats_series }}">
+                    </div>
+                        <div class="col-md-3">
+                        <label>ATS SERIES</label>
+                        <input type="text" name="event[{{ $index }}][mrt]" class="form-control" value="{{ $team->game_no_mrt }}">
+                    </div>
                 </div>
             </div>
            

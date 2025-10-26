@@ -12,9 +12,11 @@ class Kernel extends ConsoleKernel
      *
      * @var array
      */
-    protected $commands = [
-        Commands\StoreOddsDetails::class,
-    ];
+ protected $commands = [
+    Commands\StoreOddsDetails::class,
+    Commands\ClearOldRecords::class,
+    Commands\StoreUpcomingEvents::class,
+];
     //dsfsdfs
     /**
      * Define the application's command schedule.
