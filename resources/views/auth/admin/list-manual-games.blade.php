@@ -166,7 +166,7 @@
 <div class="container-fluid">
     <!-- Professional Header -->
     <div class="page-header">
-        <div class="container">
+        <div class="p-2">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{{ route('cbfgames.index') }}">Home</a></li>

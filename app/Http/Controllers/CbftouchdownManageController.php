@@ -44,35 +44,54 @@ class CbftouchdownManageController extends Controller
 }
 public function update(Request $request, $event_id)
 {
-    // dd($request->event); // ← Uncomment this to inspect incoming data if needed
+    try {
+        // dd($request->event); // ← Uncomment this to inspect incoming data if needed
 
-    // ✅ Fetch all team names once
-    $teamNames = DB::table('teams')
-        ->where('league_id', 2)
-        ->pluck('team_name', 'team_id');
+        // ✅ Fetch all team names once
+        $teamNames = DB::table('teams')
+            ->where('league_id', 2)
+            ->pluck('team_name', 'team_id');
 
-    foreach ($request->event as $data) {
-        // ✅ Update the record
-        $updated = DB::table('upcoming_events')
-            ->where('id', $data['id']) // change 'id' to 'event_id' if that's your real column
-            ->update([
-                'team_id'   => $data['team_id'] ?? null,
-                'team_name' => $teamNames[$data['team_id']] ?? null,
-                'su'        => $data['su'] ?? null,
-                'pf_pa'     => $data['pf_pa'] ?? null,
-                'line'      => $data['line'] ?? null,
-                'role'      => $data['role'] ?? null,
-                'ou'        => $data['ou'] ?? null,
-                'game_date' => $request->game_date, // ✅ shared editable date
-                'rvng'      => $data['rvng'] ?? null,
-                'ats_series'      => $data['ats_series'] ?? null,
-                'game_no_mrt'      => $data['mrt'] ?? null,
+        $updatedCount = 0;
+        foreach ($request->event as $data) {
+            // ✅ Update the record
+            $updated = DB::table('upcoming_events')
+                ->where('id', $data['id']) // change 'id' to 'event_id' if that's your real column
+                ->update([
+                    'team_id'   => $data['team_id'] ?? null,
+                    'team_name' => $teamNames[$data['team_id']] ?? null,
+                    'su'        => $data['su'] ?? null,
+                    'pf_pa'     => $data['pf_pa'] ?? null,
+                    'line'      => $data['line'] ?? null,
+                    'role'      => $data['role'] ?? null,
+                    'ou'        => $data['ou'] ?? null,
+                    'game_date' => $request->game_date, // ✅ shared editable date
+                    'rvng'      => $data['rvng'] ?? null,
+                    'ats_series'      => $data['ats_series'] ?? null,
+                    'game_no_mrt'      => $data['mrt'] ?? null,
+                ]);
+            $updatedCount += $updated;
+        }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Game updated successfully!',
+                'updated_count' => $updatedCount
             ]);
+        }
 
-  
+        return redirect()->back()->with('success', 'Game pair updated successfully!');
+    } catch (\Exception $e) {
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error updating game: ' . $e->getMessage()
+            ], 500);
+        }
+        
+        return redirect()->back()->with('error', 'Error updating game: ' . $e->getMessage());
     }
-
-    return redirect()->back()->with('success', 'Game pair updated successfully!');
 }
 // public function update(Request $request, $id)
 // {
@@ -220,56 +239,76 @@ public function datatable(Request $request)
 
 }
     public function store(Request $request)
-{
-    $request->validate([
-        'team1_id' => 'required|integer',
-        'team1_id'   => 'required|integer|different:team2_id', // prevent same team
-        'game_date' => 'required|date',
-    ]);
+    {
+        try {
+            $request->validate([
+                'team1_id' => 'required|integer',
+                'team2_id' => 'required|integer|different:team1_id', // prevent same team
+                'game_date' => 'required|date',
+            ]);
 
-    $eventId = rand(100000000, 999999999); // 9-digit random ID
-   $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
-    $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
-    $records = [
-        [
-            'event_id'   => $eventId,
-            'team_id'    => $request->team1_id,
-            'team_name'  => $mainTeam->team_name,
-            'game_date'  => $request->game_date,
-            'su'         =>$request->team1_su,
-            'pf_pa'      =>$request->team1_pfpa,
-            'line'       =>$request->team1_line,
-            'role'       =>$request->team1_role,
-            'ou'         =>$request->team1_ou,
-            'rvng'       =>$request->team1_rvng,
-            'ats_series' =>$request->team1_ats_series,
-            'game_no_mrt' =>$request->team1_mrt,
-            'league'     =>2,
-            'is_manual'  =>1,
-        ],
-        [
-            'event_id'   => $eventId,
-            'team_id'    => $request->team2_id,
-            'team_name'  => $vsTeam->team_name,
-            'game_date'  => $request->game_date,
-             'su'         =>$request->team2_su,
-            'pf_pa'      =>$request->team2_pfpa,
-            'line'       =>$request->team2_line,
-            'role'       =>$request->team2_role,
-            'ou'         =>$request->team2_ou,
-            'rvng'       =>$request->team2_rvng,
-            'ats_series' =>$request->team2_ats_series,
-            'game_no_mrt' =>$request->team2_mrt,
-            'league'     =>2,
-            'is_manual'  =>1,
+            $eventId = rand(100000000, 999999999); // 9-digit random ID
+            $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
+            $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
+            $records = [
+                [
+                    'event_id'   => $eventId,
+                    'team_id'    => $request->team1_id,
+                    'team_name'  => $mainTeam->team_name,
+                    'game_date'  => $request->game_date,
+                    'su'         =>$request->team1_su,
+                    'pf_pa'      =>$request->team1_pfpa,
+                    'line'       =>$request->team1_line,
+                    'role'       =>$request->team1_role,
+                    'ou'         =>$request->team1_ou,
+                    'rvng'       =>$request->team1_rvng,
+                    'ats_series' =>$request->team1_ats_series,
+                    'game_no_mrt' =>$request->team1_mrt,
+                    'league'     =>2,
+                    'is_manual'  =>1,
+                ],
+                [
+                    'event_id'   => $eventId,
+                    'team_id'    => $request->team2_id,
+                    'team_name'  => $vsTeam->team_name,
+                    'game_date'  => $request->game_date,
+                    'su'         =>$request->team2_su,
+                    'pf_pa'      =>$request->team2_pfpa,
+                    'line'       =>$request->team2_line,
+                    'role'       =>$request->team2_role,
+                    'ou'         =>$request->team2_ou,
+                    'rvng'       =>$request->team2_rvng,
+                    'ats_series' =>$request->team2_ats_series,
+                    'game_no_mrt' =>$request->team2_mrt,
+                    'league'     =>2,
+                    'is_manual'  =>1,
 
-        ],
-    ];
+                ],
+            ];
 
-    DB::table('upcoming_events')->insert($records);
+            DB::table('upcoming_events')->insert($records);
 
-    return redirect()->back()->with('success', 'Game successfully added!');
-}
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Game successfully created!',
+                    'event_id' => $eventId,
+                    'game_name' => $mainTeam->team_name . ' vs ' . $vsTeam->team_name
+                ]);
+            }
+
+            return redirect()->back()->with('success', 'Game successfully added!');
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error creating game: ' . $e->getMessage()
+                ], 500);
+            }
+            
+            return redirect()->back()->with('error', 'Error creating game: ' . $e->getMessage());
+        }
+    }
     public function cbfFetch()
     {
         // Show list of CBF touchdowns

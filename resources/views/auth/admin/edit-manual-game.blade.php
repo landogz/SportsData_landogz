@@ -215,6 +215,46 @@
     .form-control:focus + .input-group-text {
         border-color: #007bff;
     }
+    
+    /* Select2 Custom Styling */
+    .select2-container--default .select2-selection--single {
+        height: 38px;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 24px;
+        padding-left: 0;
+        color: #495057;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 36px;
+        right: 8px;
+    }
+    
+    .select2-container--default.select2-container--focus .select2-selection--single {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .select2-dropdown {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: #007bff;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__rendered{
+        margin-top: -14px;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__clear{
+        margin-top: -14px;
+    }
 </style>
 
 <div class="container-fluid">
@@ -241,7 +281,7 @@
             Back to Games
         </a>
 
-        <form action="{{ url('/cbfupcoming-event/' . $game[0]->event_id . '/update-pair') }}" method="POST">
+        <form action="{{ url('/cbfupcoming-event/' . $game[0]->event_id . '/update-pair') }}" method="POST" id="editGameForm">
             @csrf
             
             <!-- Main Card -->
@@ -296,7 +336,7 @@
                             <div class="row">
                                 <div class="col-md-2">
                                     <label class="form-label required-field">Texas</label>
-                                    <select name="event[{{ $index }}][team_id]" class="form-control" required>
+                                    <select name="event[{{ $index }}][team_id]" class="form-control select2" required>
                                         <option value="">-- Select Team --</option>
                                         @foreach ($teams as $t)
                                             <option value="{{ $t->team_id }}" {{ $team->team_id == $t->team_id ? 'selected' : '' }}>
@@ -346,7 +386,7 @@
 
             <!-- Submit Button -->
             <div class="text-center mt-4">
-                <button type="submit" class="btn-save">
+                <button type="submit" class="btn-save" id="submitBtn">
                     <i class="bi bi-check-circle"></i>
                     Save Changes
                 </button>
@@ -354,6 +394,121 @@
         </form>
     </div>
 </div>
+
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load jQuery first, then Select2
+    if (typeof $ === 'undefined') {
+        const jqueryScript = document.createElement('script');
+        jqueryScript.src = 'https://code.jquery.com/jquery-3.7.1.min.js';
+        jqueryScript.onload = function() {
+            // Load Select2 after jQuery
+            const select2Script = document.createElement('script');
+            select2Script.src = 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js';
+            select2Script.onload = function() {
+                // Initialize Select2
+                $('.select2').select2({
+                    placeholder: '-- Select Team --',
+                    allowClear: true,
+                    width: '100%'
+                });
+            };
+            document.head.appendChild(select2Script);
+        };
+        document.head.appendChild(jqueryScript);
+    } else {
+        // jQuery is already loaded, load Select2
+        const select2Script = document.createElement('script');
+        select2Script.src = 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js';
+        select2Script.onload = function() {
+            // Initialize Select2
+            $('.select2').select2({
+                placeholder: '-- Select Team --',
+                allowClear: true,
+                width: '100%'
+            });
+        };
+        document.head.appendChild(select2Script);
+    }
+    
+    const form = document.getElementById('editGameForm');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Show loading state
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Updating Game...';
+        submitBtn.disabled = true;
+        
+        // Get form data
+        const formData = new FormData(form);
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show success toast
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Game Updated Successfully!',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                });
+                
+                submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Save Changes';
+                submitBtn.disabled = false;
+            } else {
+                // Show error toast
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'error',
+                    title: data.message || 'Error updating game',
+                    showConfirmButton: false,
+                    timer: 4000,
+                    timerProgressBar: true
+                });
+                
+                submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Save Changes';
+                submitBtn.disabled = false;
+            }
+        })
+        .catch(error => {
+            // Show error toast
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'error',
+                title: 'An unexpected error occurred',
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true
+            });
+            
+            submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Save Changes';
+            submitBtn.disabled = false;
+        });
+    });
+});
+</script>
 
 @endsection
 

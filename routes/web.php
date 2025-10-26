@@ -464,12 +464,12 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 });
 	//cbf touchdown manage. 
-Route::get('/cbfgames/add', [CbftouchdownManageController::class, 'create'])->name('cbf.create');
-Route::post('/cbfStore', [CbftouchdownManageController::class, 'store'])->name('cbfgames.store');
-Route::get('/cbfgames', [CbftouchdownManageController::class, 'index'])->name('cbfgames.index'); // list games
-Route::get('/cbfgames/datatable', [CbftouchdownManageController::class, 'datatable'])->name('cbfgames.datatable');
-Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit');
-Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageController::class, 'update'])->name('cbfgames.update');
+Route::get('/cbfgames/add', [CbftouchdownManageController::class, 'create'])->name('cbf.create')->middleware('auth');;
+Route::post('/cbfStore', [CbftouchdownManageController::class, 'store'])->name('cbfgames.store')->middleware('auth');;
+Route::get('/cbfgames', [CbftouchdownManageController::class, 'index'])->name('cbfgames.index')->middleware('auth');;
+Route::get('/cbfgames/datatable', [CbftouchdownManageController::class, 'datatable'])->name('cbfgames.datatable')->middleware('auth');;
+Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit')->middleware('auth');;
+Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageController::class, 'update'])->name('cbfgames.update')->middleware('auth');;
 // Route::post('/games/{id}/update', [CbftouchdownManageController::class, 'update'])->name('games.update');
 
 

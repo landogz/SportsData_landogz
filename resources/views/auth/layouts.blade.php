@@ -217,6 +217,12 @@
               <span>CFB 4 Core</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbfgames.index') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CFB Upcoming Games</span>
+            </a>
+          </li>
         </ul>
       </li>
 
@@ -355,6 +361,8 @@
   <script src="{{ asset('rolan/assets/vendor/simple-datatables/simple-datatables.js') }}"></script>
   <!-- jQuery (required for DataTables) -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- DataTables JS -->
   <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
