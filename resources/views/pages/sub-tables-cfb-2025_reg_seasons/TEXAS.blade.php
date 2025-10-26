@@ -572,40 +572,45 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column" style="text-align: center !important;">N1</td>
             </tr>
   
-            <tr>
-                <td class="first-column">@ Kentucky •</td>
-                <td class="categories-border-right">10/18</td>
+        
+
+            
+            <!-- START AUTOMATION -->
+            @foreach ($teamStats as $stat)
+              <tr>
+                <td class="first-column">{{  $stat->team_name }} •</td>
+                <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
                 @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;&nbsp;-12</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+                <td>{{ $stat->points_summary }}</td>
+                <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
+                <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 12px;">🔒</span>
+                    <span style="font-size: 14px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 12px;">🔒</span>
+                    <span style="font-size: 14px;">🔒</span>
                 </td>
                 <td style="text-align: center;">&nbsp;&nbsp;-12</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 12px;">🔒</span>
+                    <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 @auth
-                <td>
-                    <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">42'</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
-                    </div>
+                <td style="text-align: center; vertical-align: middle;">
+                <span>{{ $stat->over_under_result}}</span>
                 </td>
+              
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 12px;">🔒</span>
+                    <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
+                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng }}</td>
             </tr>
+            @endforeach
+
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
@@ -614,8 +619,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 <td style="color: white !important;"></td>
             </tr>
+
+             <!-- START AUTOMATION -->
+    @forelse($games as $game)
+        <tr>
+                <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
+                    <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
+                <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>
+                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng }}</td>
+            </tr>
+                   @empty
+        
+        @endforelse
+   <!-- END AUTOMATION -->
   
-     <tr>
+     <!-- <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
@@ -663,7 +682,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="2" style="color: black !important;">6-2 L8H</td>
                 <td colspan="3" style="color: black !important;">5-0 SUATS Game Twelve</td>
                 <td  class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N2</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>
