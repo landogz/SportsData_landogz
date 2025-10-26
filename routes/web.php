@@ -470,6 +470,7 @@ Route::get('/cbfgames', [CbftouchdownManageController::class, 'index'])->name('c
 Route::get('/cbfgames/datatable', [CbftouchdownManageController::class, 'datatable'])->name('cbfgames.datatable')->middleware('auth');;
 Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit')->middleware('auth');;
 Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageController::class, 'update'])->name('cbfgames.update')->middleware('auth');;
+Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::class, 'destroy'])->name('cbfgames.destroy')->middleware('auth');;
 // Route::post('/games/{id}/update', [CbftouchdownManageController::class, 'update'])->name('games.update');
 
 
@@ -483,6 +484,7 @@ Route::get('/nflgames', [NfltouchdownManageController::class, 'index'])->name('n
 Route::get('/nflgames/datatable', [NfltouchdownManageController::class, 'datatable'])->name('nflgames.datatable');
 Route::get('/nflgames/{id}/edit', [NfltouchdownManageController::class, 'edit'])->name('nflgames.edit');
 Route::post('/nflupcoming-event/{event_id}/update-pair', [NfltouchdownManageController::class, 'update'])->name('nflgames.update');
+Route::delete('/nflgames/{event_id}/delete', [NfltouchdownManageController::class, 'destroy'])->name('nflgames.destroy');
 
 
 Route::get('/fetchNflTouchdownGames', [NfltouchdownManageController::class, 'index2025_reg_dynamic'])->name('index2025_reg_dynamic');

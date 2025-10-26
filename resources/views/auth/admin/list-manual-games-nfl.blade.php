@@ -124,6 +124,9 @@ function initializeNFLDataTable() {
                             <a href="/nflgames/${row.event_id}/edit" class="btn btn-sm btn-primary" title="Edit Game">
                                 <i class="bi bi-pencil"></i>
                             </a>
+                            <button type="button" class="btn btn-sm btn-danger" onclick="deleteNFLGame(${row.event_id}, '${row.event_name}')" title="Delete Game">
+                                <i class="bi bi-trash"></i>
+                            </button>
                         </div>
                     `;
                 }
@@ -157,6 +160,74 @@ document.addEventListener('DOMContentLoaded', function() {
 function viewGameDetails(eventId) {
     // You can implement a modal or redirect to a details page
     window.location.href = `/nflgames/${eventId}/edit`;
+}
+
+// Delete NFL Game Function
+function deleteNFLGame(eventId, eventName) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: `You are about to delete the game "${eventName}". This action cannot be undone!`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#dc3545',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Show loading
+            Swal.fire({
+                title: 'Deleting...',
+                text: 'Please wait while we delete the game.',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Make AJAX request to delete
+            fetch(`/nflgames/${eventId}/delete`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    Swal.fire({
+                        title: 'Deleted!',
+                        text: data.message || 'Game has been deleted successfully.',
+                        icon: 'success',
+                        confirmButtonColor: '#007bff'
+                    }).then(() => {
+                        // Reload the DataTable
+                        $('#nflGamesTable').DataTable().ajax.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: data.message || 'An error occurred while deleting the game.',
+                        icon: 'error',
+                        confirmButtonColor: '#dc3545'
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'An unexpected error occurred while deleting the game.',
+                    icon: 'error',
+                    confirmButtonColor: '#dc3545'
+                });
+            });
+        }
+    });
 }
 </script>
 @endsection

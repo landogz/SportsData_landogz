@@ -626,4 +626,48 @@ $teamStats[$teamName] = $baseQuery
         // return view('pages.cfbplayoffs');
         // return view('pages.cfb-dynamic-playoff');
     }
+
+    /**
+     * Delete a game by event_id
+     */
+    public function destroy(Request $request, $event_id)
+    {
+        try {
+            // Delete all records with the given event_id
+            $deletedCount = DB::table('upcoming_events')
+                ->where('event_id', $event_id)
+                ->where('league', 2) // Only CFB games
+                ->delete();
+
+            if ($deletedCount > 0) {
+                if ($request->ajax()) {
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Game deleted successfully!',
+                        'deleted_count' => $deletedCount
+                    ]);
+                }
+
+                return redirect()->back()->with('success', 'Game deleted successfully!');
+            } else {
+                if ($request->ajax()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Game not found or already deleted.'
+                    ], 404);
+                }
+
+                return redirect()->back()->with('error', 'Game not found or already deleted.');
+            }
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error deleting game: ' . $e->getMessage()
+                ], 500);
+            }
+            
+            return redirect()->back()->with('error', 'Error deleting game: ' . $e->getMessage());
+        }
+    }
 }
