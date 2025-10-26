@@ -19,6 +19,9 @@
   <link href="{{ asset('rolan/assets/vendor/quill/quill.bubble.css') }}" rel="stylesheet">
   <link href="{{ asset('rolan/assets/vendor/remixicon/remixicon.css') }}" rel="stylesheet">
   <link href="{{ asset('rolan/assets/vendor/simple-datatables/style.css') }}" rel="stylesheet">
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
   <link href="{{ asset('rolan/assets/css/style.css') }}" rel="stylesheet">
@@ -34,7 +37,7 @@
 
     <div class="d-flex align-items-center justify-content-between">
       <a href="index.html" class="logo d-flex align-items-center">
-        <img src="assets/img/logo.png" alt="">
+        <img src="{{ asset('rolan/assets/img/logo.png') }}" alt="">
         <span class="d-none d-lg-block">SPORTSDATA</span>
       </a>
       <i class="bi bi-list toggle-sidebar-btn"></i>
@@ -214,6 +217,12 @@
               <span>CFB 4 Core</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbfgames.index') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CFB Upcoming Games</span>
+            </a>
+          </li>
         </ul>
       </li>
 
@@ -350,6 +359,15 @@
   <script src="{{ asset('rolan/assets/vendor/echarts/echarts.min.js') }}"></script>
   <script src="{{ asset('rolan/assets/vendor/quill/quill.min.js') }}"></script>
   <script src="{{ asset('rolan/assets/vendor/simple-datatables/simple-datatables.js') }}"></script>
+  <!-- jQuery (required for DataTables) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- DataTables JS -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
   <script src="{{ asset('rolan/assets/vendor/tinymce/tinymce.min.js') }}"></script>
   <script src="{{ asset('rolan/assets/vendor/php-email-form/validate.js') }}"></script>
 

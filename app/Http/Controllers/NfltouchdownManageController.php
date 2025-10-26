@@ -127,6 +127,57 @@ $paginatedGames = new LengthAwarePaginator(
 
 return view('pages.list-manual-games-nfl', ['games' => $paginatedGames]);
 }
+
+public function datatable(Request $request)
+{
+    $query = DB::table('upcoming_events')
+        ->where('league', 1)
+        ->orderBy('game_date', 'desc');
+
+    // Handle search
+    if ($request->has('search') && !empty($request->search['value'])) {
+        $searchValue = $request->search['value'];
+        $query->where(function($q) use ($searchValue) {
+            $q->where('event_id', 'like', "%{$searchValue}%")
+              ->orWhere('team_name', 'like', "%{$searchValue}%")
+              ->orWhere('game_date', 'like', "%{$searchValue}%");
+        });
+    }
+
+    // Get total count before pagination
+    $totalRecords = $query->count();
+
+    // Handle pagination
+    $start = $request->start ?? 0;
+    $length = $request->length ?? 10;
+    
+    $games = $query->skip($start)->take($length)->get()
+        ->groupBy('event_id')
+        ->map(function ($group) {
+            $teamNames = $group->pluck('team_name')->filter()->toArray();
+            $eventName = count($teamNames) >= 2
+                ? "{$teamNames[0]} vs {$teamNames[1]}"
+                : (count($teamNames) == 1 ? $teamNames[0] : 'Unknown Teams');
+
+            return [
+                'id' => $group->first()->id,
+                'event_id' => $group->first()->event_id,
+                'event_name' => $eventName,
+                'game_date' => $group->first()->game_date,
+                'teams' => implode(' vs ', $teamNames),
+                'status' => 'active',
+                'actions' => '' // This will be rendered by the frontend
+            ];
+        })
+        ->values();
+
+    return response()->json([
+        'draw' => intval($request->draw),
+        'recordsTotal' => $totalRecords,
+        'recordsFiltered' => $totalRecords,
+        'data' => $games
+    ]);
+}
     public function create()
 {
     // You can also fetch teams from DB if you want a dropdown instead of manual entry
@@ -623,5 +674,48 @@ $teamStats[$teamName] = $baseQuery
         // return view('pages.cfbplayoffs2023');
     }
 
+    /**
+     * Delete a game by event_id
+     */
+    public function destroy(Request $request, $event_id)
+    {
+        try {
+            // Delete all records with the given event_id
+            $deletedCount = DB::table('upcoming_events')
+                ->where('event_id', $event_id)
+                ->where('league', 1) // Only NFL games
+                ->delete();
+
+            if ($deletedCount > 0) {
+                if ($request->ajax()) {
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Game deleted successfully!',
+                        'deleted_count' => $deletedCount
+                    ]);
+                }
+
+                return redirect()->back()->with('success', 'Game deleted successfully!');
+            } else {
+                if ($request->ajax()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Game not found or already deleted.'
+                    ], 404);
+                }
+
+                return redirect()->back()->with('error', 'Game not found or already deleted.');
+            }
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error deleting game: ' . $e->getMessage()
+                ], 500);
+            }
+            
+            return redirect()->back()->with('error', 'Error deleting game: ' . $e->getMessage());
+        }
+    }
 
 }
