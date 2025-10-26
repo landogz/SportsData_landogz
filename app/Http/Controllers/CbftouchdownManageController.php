@@ -40,7 +40,7 @@ class CbftouchdownManageController extends Controller
     ->orderBy('team_name')
     ->get();
 
-    return view('pages.edit-manual-game', compact('game', 'teams'));
+    return view('auth.admin.edit-manual-game', compact('game', 'teams'));
 }
 public function update(Request $request, $event_id)
 {
@@ -126,7 +126,58 @@ $paginatedGames = new LengthAwarePaginator(
     ]
 );
 
-return view('pages.list-manual-games', ['games' => $paginatedGames]);
+return view('auth.admin.list-manual-games', ['games' => $paginatedGames]);
+}
+
+public function datatable(Request $request)
+{
+    $query = DB::table('upcoming_events')
+        ->where('league', 2)
+        ->orderBy('game_date', 'desc');
+
+    // Handle search
+    if ($request->has('search') && !empty($request->search['value'])) {
+        $searchValue = $request->search['value'];
+        $query->where(function($q) use ($searchValue) {
+            $q->where('event_id', 'like', "%{$searchValue}%")
+              ->orWhere('team_name', 'like', "%{$searchValue}%")
+              ->orWhere('game_date', 'like', "%{$searchValue}%");
+        });
+    }
+
+    // Get total count before pagination
+    $totalRecords = $query->count();
+
+    // Handle pagination
+    $start = $request->start ?? 0;
+    $length = $request->length ?? 10;
+    
+    $games = $query->skip($start)->take($length)->get()
+        ->groupBy('event_id')
+        ->map(function ($group) {
+            $teamNames = $group->pluck('team_name')->filter()->toArray();
+            $eventName = count($teamNames) >= 2
+                ? "{$teamNames[0]} vs {$teamNames[1]}"
+                : (count($teamNames) == 1 ? $teamNames[0] : 'Unknown Teams');
+
+            return [
+                'id' => $group->first()->id,
+                'event_id' => $group->first()->event_id,
+                'event_name' => $eventName,
+                'game_date' => $group->first()->game_date,
+                'teams' => implode(' vs ', $teamNames),
+                'status' => 'active',
+                'actions' => '' // This will be rendered by the frontend
+            ];
+        })
+        ->values();
+
+    return response()->json([
+        'draw' => intval($request->draw),
+        'recordsTotal' => $totalRecords,
+        'recordsFiltered' => $totalRecords,
+        'data' => $games
+    ]);
 }
     public function create()
 {
@@ -165,7 +216,7 @@ return view('pages.list-manual-games', ['games' => $paginatedGames]);
 
 
 
-    return view('pages.add-manual-games', compact('teams', 'teamIds'));
+    return view('auth.admin.add-manual-games', compact('teams', 'teamIds'));
 
 }
     public function store(Request $request)

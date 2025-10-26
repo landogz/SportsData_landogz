@@ -467,6 +467,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 Route::get('/cbfgames/add', [CbftouchdownManageController::class, 'create'])->name('cbf.create');
 Route::post('/cbfStore', [CbftouchdownManageController::class, 'store'])->name('cbfgames.store');
 Route::get('/cbfgames', [CbftouchdownManageController::class, 'index'])->name('cbfgames.index'); // list games
+Route::get('/cbfgames/datatable', [CbftouchdownManageController::class, 'datatable'])->name('cbfgames.datatable');
 Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit');
 Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageController::class, 'update'])->name('cbfgames.update');
 // Route::post('/games/{id}/update', [CbftouchdownManageController::class, 'update'])->name('games.update');
@@ -479,6 +480,7 @@ Route::get('/fetchCbfTouchdownGames', [CbftouchdownManageController::class, 'cbf
 Route::get('/nflgames/add', [NfltouchdownManageController::class, 'create'])->name('nfl.create');
 Route::post('/nflStore', [NfltouchdownManageController::class, 'store'])->name('nflgames.store');
 Route::get('/nflgames', [NfltouchdownManageController::class, 'index'])->name('nflgames.index'); // list games
+Route::get('/nflgames/datatable', [NfltouchdownManageController::class, 'datatable'])->name('nflgames.datatable');
 Route::get('/nflgames/{id}/edit', [NfltouchdownManageController::class, 'edit'])->name('nflgames.edit');
 Route::post('/nflupcoming-event/{event_id}/update-pair', [NfltouchdownManageController::class, 'update'])->name('nflgames.update');
 
