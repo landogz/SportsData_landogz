@@ -455,18 +455,27 @@ $baseQuery = DB::query()
             END AS points_summary
         "),
         DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
-        DB::raw("
-            CASE
-                WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
-                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
-                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' OVR\")
-                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
-                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' OVR\")
-                WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
-                    THEN CONCAT(SUBSTRING(odds_data.ov_un, 2), \"' Tie\")
-                ELSE ''
-            END AS over_under_result
-        "),
+DB::raw("
+    CASE
+        WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
+        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
+            THEN CONCAT(
+                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
+                \"' OVR\"
+            )
+        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
+            THEN CONCAT(
+                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
+                \"' UND\"
+            )
+        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
+            THEN CONCAT(
+                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
+                \"' Tie\"
+            )
+        ELSE ''
+    END AS over_under_result
+"),
         DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
         DB::raw("CASE WHEN odds_data.game > 0 THEN 'F' WHEN odds_data.game < 0 THEN 'D' ELSE NULL END AS DF"),
         DB::raw("
@@ -542,7 +551,10 @@ $upcomingOdds = DB::table('odds as odds1')
         DB::raw("'' AS WLP"),
         'odds2.team_id',
         DB::raw('odds2.event_datetime_input AS created_at')
-    ]);
+    ])
+    ->orderBy('odds2.event_datetime_input', 'asc')
+    ->limit(1); // ✅ Fetch only one odds record
+
 
 $upcomingEvents = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
@@ -575,7 +587,8 @@ $upcomingEvents = DB::table('upcoming_events as ue1')
         DB::raw('ue2.game_date AS created_at')
     ])
     ->orderBy('ue2.game_date', 'asc')
-    ->limit(1);
+    ->limit(1); // ✅ Fetch only one upcoming event
+
 
 $upcomingUnion = DB::query()
     ->fromSub($upcomingOdds->unionAll($upcomingEvents), 'combined_upcoming')
