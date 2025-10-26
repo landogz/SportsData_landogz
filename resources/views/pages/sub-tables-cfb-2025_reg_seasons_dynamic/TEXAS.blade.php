@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
     <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
 
-@elseif(!Auth::check() && $stat->team_id == 13510)
+@elseif(!Auth::check() && (int)$stat->team_id === 13510)
   
     <td class="categories-border-right locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
