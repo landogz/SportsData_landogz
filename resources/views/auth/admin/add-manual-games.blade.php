@@ -340,7 +340,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-2">
-                                <label class="form-label required-field">Texas</label>
+                                <label class="form-label required-field">Team Name</label>
                                 <select name="team1_id" class="form-control select2" required>
                                     <option value="">-- Select Team --</option>
                                     @foreach($teamIds as $name => $id)
@@ -400,7 +400,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-2">
-                                <label class="form-label required-field">Texas</label>
+                                <label class="form-label required-field">Team Name</label>
                                 <select name="team2_id" class="form-control select2" required>
                                     <option value="">-- Select Team --</option>
                                     @foreach($teams as $team)
