@@ -611,18 +611,18 @@ document.addEventListener('DOMContentLoaded', function() {
                     <td class="categories-border-right locked-table-cell" 
                         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
                         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                        <span style="font-size: 14px;">🔒</span>
+                        <span style="font-size: 12px;">🔒</span>
                     </td>
                     <td class="locked-table-cell" 
                         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
                         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                        <span style="font-size: 14px;">🔒</span>
+                        <span style="font-size: 12px;">🔒</span>
                     </td>
                     <td style="text-align: center;">&nbsp;&nbsp;-12</td>
                     <td class="categories-border-right locked-table-cell" 
                         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
                         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                        <span style="font-size: 14px;">🔒</span>
+                        <span style="font-size: 12px;">🔒</span>
                     </td>
                 @endif
                 <!-- END MODIFIED FOR IDLE -->
