@@ -40,7 +40,7 @@ class NfltouchdownManageController extends Controller
     ->orderBy('team_name')
     ->get();
 
-    return view('pages.edit-manual-game-nfl', compact('game', 'teams'));
+    return view('auth.admin.edit-manual-game-nfl', compact('game', 'teams'));
 }
 public function update(Request $request, $event_id)
 {
@@ -125,7 +125,7 @@ $paginatedGames = new LengthAwarePaginator(
     ]
 );
 
-return view('pages.list-manual-games-nfl', ['games' => $paginatedGames]);
+return view('auth.admin.list-manual-games-nfl', ['games' => $paginatedGames]);
 }
 
 public function datatable(Request $request)
@@ -223,7 +223,7 @@ public function datatable(Request $request)
 
 
 
-    return view('pages.add-manual-game-nfl', compact('teams', 'teamIds'));
+    return view('auth.admin.add-manual-game-nfl', compact('teams', 'teamIds'));
 
 }
     public function store(Request $request)

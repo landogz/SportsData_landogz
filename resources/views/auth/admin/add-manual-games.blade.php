@@ -218,42 +218,54 @@
     
     /* Select2 Custom Styling */
     .select2-container--default .select2-selection--single {
-        height: 38px;
-        border: 2px solid #e9ecef;
-        border-radius: 10px;
-        padding: 0.75rem 1rem;
+        height: 38px !important;
+        border: 2px solid #e9ecef !important;
+        border-radius: 10px !important;
+        padding: 0 !important;
+        line-height: 38px !important;
     }
     
     .select2-container--default .select2-selection--single .select2-selection__rendered {
-        line-height: 24px;
-        padding-left: 0;
-        color: #495057;
+        line-height: 34px !important;
+        padding-left: 12px !important;
+        padding-right: 20px !important;
+        color: #495057 !important;
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
     }
     
     .select2-container--default .select2-selection--single .select2-selection__arrow {
-        height: 36px;
-        right: 8px;
+        height: 34px !important;
+        right: 8px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
     }
     
     .select2-container--default.select2-container--focus .select2-selection--single {
-        border-color: #007bff;
-        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        border-color: #007bff !important;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
     }
     
     .select2-dropdown {
-        border: 2px solid #e9ecef;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border: 2px solid #e9ecef !important;
+        border-radius: 10px !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
     }
     
     .select2-container--default .select2-results__option--highlighted[aria-selected] {
-        background-color: #007bff;
+        background-color: #007bff !important;
     }
-    .select2-container--default .select2-selection--single .select2-selection__rendered{
-        margin-top: -14px;
-    }
-    .select2-container--default .select2-selection--single .select2-selection__clear{
-        margin-top: -14px;
+    
+    .select2-container--default .select2-selection--single .select2-selection__clear {
+        height: 34px !important;
+        line-height: 34px !important;
+        right: 20px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 10 !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
     }
 </style>
 
@@ -339,6 +351,13 @@
                                 </select>
                             </div>
                             <div class="col-md-1">
+                                <label class="form-label">SIDE</label>
+                                <select name="team1_side" id="team1_side" class="form-control">
+                                    <option value="HOME">HOME</option>
+                                    <option value="AWAY">AWAY</option>
+                                </select>
+                            </div>
+                            <div class="col-md-1">
                                 <label class="form-label">SU</label>
                                 <input type="text" name="team1_su" class="form-control" placeholder="W/L">
                             </div>
@@ -362,7 +381,7 @@
                                 <label class="form-label">RVNG</label>
                                 <input type="text" name="team1_rvng" class="form-control" placeholder="Rating">
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-1">
                                 <label class="form-label">ATS SERIES</label>
                                 <input type="text" name="team1_ats_series" class="form-control" placeholder="ATS Series">
                             </div>
@@ -392,6 +411,13 @@
                                 </select>
                             </div>
                             <div class="col-md-1">
+                                <label class="form-label">SIDE</label>
+                                <select name="team2_side" id="team2_side" class="form-control">
+                                    <option value="HOME">HOME</option>
+                                    <option value="AWAY">AWAY</option>
+                                </select>
+                            </div>
+                            <div class="col-md-1">
                                 <label class="form-label">SU</label>
                                 <input type="text" name="team2_su" class="form-control" placeholder="W/L">
                             </div>
@@ -415,7 +441,7 @@
                                 <label class="form-label">RVNG</label>
                                 <input type="text" name="team2_rvng" class="form-control" placeholder="Rating">
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-1">
                                 <label class="form-label">ATS SERIES</label>
                                 <input type="text" name="team2_ats_series" class="form-control" placeholder="ATS Series">
                             </div>
@@ -458,7 +484,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('.select2').select2({
                     placeholder: '-- Select Team --',
                     allowClear: true,
-                    width: '100%'
+                    width: '100%',
+                    minimumResultsForSearch: Infinity
                 });
             };
             document.head.appendChild(select2Script);
@@ -473,7 +500,8 @@ document.addEventListener('DOMContentLoaded', function() {
             $('.select2').select2({
                 placeholder: '-- Select Team --',
                 allowClear: true,
-                width: '100%'
+                width: '100%',
+                minimumResultsForSearch: Infinity
             });
         };
         document.head.appendChild(select2Script);
@@ -520,6 +548,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Reset form
                 form.reset();
+                
+                // Clear Select2 dropdowns
+                $('.select2').val(null).trigger('change');
+                
                 submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Create Game';
                 submitBtn.disabled = false;
             } else {
@@ -553,6 +585,23 @@ document.addEventListener('DOMContentLoaded', function() {
             submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Create Game';
             submitBtn.disabled = false;
         });
+    });
+});
+
+// SIDE field interaction
+document.addEventListener('DOMContentLoaded', function() {
+    const team1Side = document.getElementById('team1_side');
+    const team2Side = document.getElementById('team2_side');
+
+    // Prevent running if elements are missing
+    if (!team1Side || !team2Side) return;
+
+    team1Side.addEventListener('change', function() {
+        team2Side.value = (team1Side.value === 'HOME') ? 'AWAY' : 'HOME';
+    });
+
+    team2Side.addEventListener('change', function() {
+        team1Side.value = (team2Side.value === 'HOME') ? 'AWAY' : 'HOME';
     });
 });
 </script>

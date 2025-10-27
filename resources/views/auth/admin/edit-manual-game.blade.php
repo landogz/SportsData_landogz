@@ -218,42 +218,54 @@
     
     /* Select2 Custom Styling */
     .select2-container--default .select2-selection--single {
-        height: 38px;
-        border: 2px solid #e9ecef;
-        border-radius: 10px;
-        padding: 0.75rem 1rem;
+        height: 38px !important;
+        border: 2px solid #e9ecef !important;
+        border-radius: 10px !important;
+        padding: 0 !important;
+        line-height: 38px !important;
     }
     
     .select2-container--default .select2-selection--single .select2-selection__rendered {
-        line-height: 24px;
-        padding-left: 0;
-        color: #495057;
+        line-height: 34px !important;
+        padding-left: 12px !important;
+        padding-right: 20px !important;
+        color: #495057 !important;
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
     }
     
     .select2-container--default .select2-selection--single .select2-selection__arrow {
-        height: 36px;
-        right: 8px;
+        height: 34px !important;
+        right: 8px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
     }
     
     .select2-container--default.select2-container--focus .select2-selection--single {
-        border-color: #007bff;
-        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        border-color: #007bff !important;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
     }
     
     .select2-dropdown {
-        border: 2px solid #e9ecef;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border: 2px solid #e9ecef !important;
+        border-radius: 10px !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
     }
     
     .select2-container--default .select2-results__option--highlighted[aria-selected] {
-        background-color: #007bff;
+        background-color: #007bff !important;
     }
-    .select2-container--default .select2-selection--single .select2-selection__rendered{
-        margin-top: -14px;
-    }
-    .select2-container--default .select2-selection--single .select2-selection__clear{
-        margin-top: -14px;
+    
+    .select2-container--default .select2-selection--single .select2-selection__clear {
+        height: 34px !important;
+        line-height: 34px !important;
+        right: 20px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 10 !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
     }
 </style>
 
@@ -346,6 +358,13 @@
                                     </select>
                                 </div>
                                 <div class="col-md-1">
+                                    <label class="form-label">SIDE</label>
+                                    <select name="event[{{ $index }}][side]" class="form-control team-side">
+                                        <option value="HOME">HOME</option>
+                                        <option value="AWAY">AWAY</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-1">
                                     <label class="form-label">SU</label>
                                     <input type="text" name="event[{{ $index }}][su]" class="form-control" value="{{ $team->su }}" placeholder="W/L">
                                 </div>
@@ -369,7 +388,7 @@
                                     <label class="form-label">RVNG</label>
                                     <input type="text" name="event[{{ $index }}][rvng]" class="form-control" value="{{ $team->rvng }}" placeholder="Rating">
                                 </div>
-                                <div class="col-md-2">
+                                <div class="col-md-1">
                                     <label class="form-label">ATS SERIES</label>
                                     <input type="text" name="event[{{ $index }}][ats_series]" class="form-control" value="{{ $team->ats_series }}" placeholder="ATS Series">
                                 </div>
@@ -413,7 +432,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('.select2').select2({
                     placeholder: '-- Select Team --',
                     allowClear: true,
-                    width: '100%'
+                    width: '100%',
+                    minimumResultsForSearch: Infinity
                 });
             };
             document.head.appendChild(select2Script);
@@ -428,7 +448,8 @@ document.addEventListener('DOMContentLoaded', function() {
             $('.select2').select2({
                 placeholder: '-- Select Team --',
                 allowClear: true,
-                width: '100%'
+                width: '100%',
+                minimumResultsForSearch: Infinity
             });
         };
         document.head.appendChild(select2Script);
@@ -506,6 +527,24 @@ document.addEventListener('DOMContentLoaded', function() {
             submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Save Changes';
             submitBtn.disabled = false;
         });
+    });
+    
+    // SIDE field interaction
+    document.addEventListener('DOMContentLoaded', function() {
+        const teamSideSelects = document.querySelectorAll('.team-side');
+        
+        if (teamSideSelects.length >= 2) {
+            const team0Side = teamSideSelects[0];
+            const team1Side = teamSideSelects[1];
+            
+            team0Side.addEventListener('change', function() {
+                team1Side.value = (team0Side.value === 'HOME') ? 'AWAY' : 'HOME';
+            });
+            
+            team1Side.addEventListener('change', function() {
+                team0Side.value = (team1Side.value === 'HOME') ? 'AWAY' : 'HOME';
+            });
+        }
     });
 });
 </script>
