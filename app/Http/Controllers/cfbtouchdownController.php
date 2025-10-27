@@ -179,6 +179,7 @@ foreach ($teamIds as $teamName => $teamId) {
     // // $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
     // $weatherData[$teamName] = $response->json();
 
+
 // ✅ First query (odds)
 $query1 = DB::table('odds as odds1')
     ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
@@ -374,12 +375,9 @@ $upcomingOdds = DB::table('odds as odds1')
         DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
         DB::raw("'' AS WLP"),
         'odds2.team_id',
-         DB::raw("'' AS rvng"),
+        DB::raw("'' AS rvng"),
         DB::raw('odds2.event_datetime_input AS created_at')
-    ])
-    ->orderBy('odds2.event_datetime_input', 'asc')
-    ->limit(1); // ✅ Fetch only one odds record
-
+    ]);
 
 $upcomingEvents = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
@@ -411,15 +409,15 @@ $upcomingEvents = DB::table('upcoming_events as ue1')
         'ue2.team_id',
         'ue2.rvng',
         DB::raw('ue2.game_date AS created_at')
-    ])
-    ->orderBy('ue2.game_date', 'asc')
-    ->limit(1); // ✅ Fetch only one upcoming event
-
+    ]);
 
 $upcomingUnion = DB::query()
-    ->fromSub($upcomingOdds->unionAll($upcomingEvents), 'combined_upcoming')
-    ->orderBy('created_at', 'asc');
-
+    ->fromSub(
+        $upcomingOdds->unionAll($upcomingEvents),
+        'combined_upcoming'
+    )
+    ->orderBy('created_at', 'asc')
+    ->limit(1); // ✅ limit only applied after union
 
 
 
@@ -430,10 +428,9 @@ $teamStats[$teamName] = $baseQuery
     ->orderBy('created_at', 'ASC')
     ->get();
 
-
 }
 
-// dd($games);
+//  dd($games);
 
     // Prepare data for the view
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
