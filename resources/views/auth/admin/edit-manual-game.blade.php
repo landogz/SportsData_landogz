@@ -432,8 +432,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('.select2').select2({
                     placeholder: '-- Select Team --',
                     allowClear: true,
-                    width: '100%',
-                    minimumResultsForSearch: Infinity
+                    width: '100%'
                 });
             };
             document.head.appendChild(select2Script);
@@ -448,8 +447,7 @@ document.addEventListener('DOMContentLoaded', function() {
             $('.select2').select2({
                 placeholder: '-- Select Team --',
                 allowClear: true,
-                width: '100%',
-                minimumResultsForSearch: Infinity
+                width: '100%'
             });
         };
         document.head.appendChild(select2Script);
