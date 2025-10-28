@@ -952,7 +952,7 @@
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
                 @auth
-                <h6>10-5</h6>
+                <h6>10-6</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -962,7 +962,7 @@
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
                 @auth
-                <h6>6-2</h6>
+                <h6>6-3</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -1099,7 +1099,7 @@
                     <h6>Home</h6>
                     @auth
                     @auth
-                    <h6>5-3</h6>
+                    <h6>5-4</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1114,7 +1114,7 @@
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>H Fav</h6>
                     @auth
-                    <h6>1-1</h6>
+                    <h6>1-2</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1140,7 +1140,7 @@
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>H vRvg</h6>
                     @auth
-                    <h6>0-0</h6>
+                    <h6>0-1</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1210,7 +1210,7 @@
                     <h6>Off Win</h6>
                     @auth
                     @auth
-                    <h6>4-2</h6>
+                    <h6>4-3</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1241,7 +1241,7 @@
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>vs Conf</h6>
                     @auth
-                    <h6>7-4</h6>
+                    <h6>7-5</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>

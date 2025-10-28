@@ -1043,7 +1043,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
                 @auth
-                <h6>5-8</h6>
+                <h6>6-8</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -1053,7 +1053,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
                 @auth
-                <h6>5-7</h6>
+                <h6>6-7</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>

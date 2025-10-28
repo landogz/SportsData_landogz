@@ -875,7 +875,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
         <h6 class="fourteen-px">WILDCATS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 3-2 • FAVS: 6-2 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 4-2 • FAVS: 6-2 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats" style="padding: 10px 0px !important;">

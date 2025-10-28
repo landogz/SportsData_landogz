@@ -818,7 +818,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
         <h6 class="fourteen-px">HAWKEYES Q3 • ATS RESULTS Games 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 2-3 • FAVS: 3-3 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-3 • FAVS: 4-4 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa" style="padding: 10px 0px !important;">
@@ -963,7 +963,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
                 @auth
-                <h6>8-5</h6>
+                <h6>8-6</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -974,7 +974,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6>H Fav</h6>
                 @auth
                     @auth
-                    <h6>7-4</h6>
+                    <h6>7-5</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1012,7 +1012,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
                 @auth
-                <h6>10-6</h6>
+                <h6>8-4</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -1067,7 +1067,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 @auth
-                <h6>8-3</h6>
+                <h6>8-4</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -1116,7 +1116,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Home</h6>
                     @auth
-                    <h6>10-13</h6>
+                    <h6>10-14</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1127,7 +1127,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>H Favs</h6>
                     @auth
                     @auth
-                <h6>9-11</h6>
+                <h6>9-12</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -1220,7 +1220,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Off Win</h6>
                     @auth
-                    <h6>16-14</h6>
+                    <h6>16-15</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1240,7 +1240,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>vs Conf</h6>
                     @auth
-                    <h6>13-9</h6>
+                    <h6>13-10</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>

@@ -1174,7 +1174,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>Away</h6>
                     @auth
                     @auth
-                    <h6>4-7</h6>
+                    <h6>4-8</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1199,7 +1199,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6>A Dog</h6>
                     @auth
-                    <h6>4-6</h6>
+                    <h6>4-7</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1222,7 +1222,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
                     <h6>Off Win</h6>
                     @auth
-                    <h6>3-9</h6>
+                    <h6>3-10</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1265,7 +1265,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>Non Conf </h6>
                     @auth
                     @auth
-                    <h6>4-4</h6>
+                    <h6>4-5</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>

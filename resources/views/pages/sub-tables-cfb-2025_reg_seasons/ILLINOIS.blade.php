@@ -856,7 +856,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-ill">
         <h6 class="fourteen-px"> ILLINI Q3 • ATS RESULTS Games 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-1 • FAVS: 2-0 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-2 • FAVS: 2-0 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-ill" style="padding: 10px 0px !important;">

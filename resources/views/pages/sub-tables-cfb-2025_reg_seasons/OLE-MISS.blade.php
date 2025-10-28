@@ -792,7 +792,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">REBELS Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 2-2 • FAVS: 3-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 3-3 • FAVS: 3-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper" style="    padding: 10px 0px !important;">
@@ -953,7 +953,7 @@
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
                 @auth
-                <h6>4-7</h6>
+                <h6>4-8</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -979,7 +979,7 @@
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
                 @auth
-                <h6>0-2</h6>
+                <h6>0-3</h6>
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
@@ -1106,7 +1106,7 @@
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Away</h6>
                     @auth
-                    <h6>2-4</h6>
+                    <h6>2-5</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1126,7 +1126,7 @@
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Dog</h6>
                     @auth
-                    <h6>2-4</h6>
+                    <h6>2-5</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1150,7 +1150,7 @@
                     <h6>Off Win</h6>
                     @auth
                     @auth
-                    <h6>3-4</h6>
+                    <h6>3-5</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
@@ -1182,7 +1182,7 @@
                     <h6>vs Conf</h6>
                     @auth
                     @auth
-                    <h6>4-5</h6>
+                    <h6>4-6</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                         <span style="font-size: 12px;">🔒</span>
