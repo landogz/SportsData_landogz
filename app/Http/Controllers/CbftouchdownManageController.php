@@ -231,14 +231,14 @@ public function datatable(Request $request)
         'AUBURN'     => 113,
         'USC'        => 104,
         'ARIZONA-STATE' => 99,
-        'Ole Miss' => 4580,
-        'Indiana' => 60,
-        'Texas Tech' => 384,
-        'UNLV' =>550,
-        'MEMPHIS'  => 331,
-        'Georgia Tech' => 37,
-
-
+        'OLE-MISS'     => 114,
+        'INDIANA'     => 60,
+        'TEXAS-TECH'     => 53,
+        'UNLV'     => 123,
+        'MEMPHIS'     => 77,
+        'GEORGIA-TECH'     => 37,
+        
+        
     ];
 
 
@@ -354,12 +354,12 @@ public function datatable(Request $request)
         'AUBURN'     => 113,
         'USC'        => 104,
         'ARIZONA-STATE' => 99,
-        'Ole Miss' => 4580,
-        'Indiana' => 60,
-        'Texas Tech' => 384,
-        'UNLV' =>550,
-        'MEMPHIS'  => 331,
-        'Georgia Tech' => 37,
+        'OLE-MISS'     => 114,
+        'INDIANA'     => 60,
+        'TEXAS-TECH'     => 53,
+        'UNLV'     => 123,
+        'MEMPHIS'     => 77,
+        'GEORGIA-TECH'     => 37,
 
     ];
 

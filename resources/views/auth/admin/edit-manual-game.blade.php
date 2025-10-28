@@ -347,7 +347,7 @@
                             
                             <div class="row">
                                 <div class="col-md-2">
-                                    <label class="form-label required-field">Texas</label>
+                                    <label class="form-label required-field">Team Name</label>
                                     <select name="event[{{ $index }}][team_id]" class="form-control select2" required>
                                         <option value="">-- Select Team --</option>
                                         @foreach ($teams as $t)
@@ -433,8 +433,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('.select2').select2({
                     placeholder: '-- Select Team --',
                     allowClear: true,
-                    width: '100%',
-                    minimumResultsForSearch: Infinity
+                    width: '100%'
                 });
             };
             document.head.appendChild(select2Script);
@@ -449,8 +448,7 @@ document.addEventListener('DOMContentLoaded', function() {
             $('.select2').select2({
                 placeholder: '-- Select Team --',
                 allowClear: true,
-                width: '100%',
-                minimumResultsForSearch: Infinity
+                width: '100%'
             });
         };
         document.head.appendChild(select2Script);

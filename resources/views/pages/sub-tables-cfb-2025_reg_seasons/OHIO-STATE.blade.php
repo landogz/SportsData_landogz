@@ -559,7 +559,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
                     <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
                     <td>{{ $stat->points_summary }}</td>
-                    <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
+                    <td style="text-align: center; white-space: pre;">{{ ($stat->game_line < 0) ? '  ' : '   ' }}{{ $stat->game_line }}</td>
                     <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
 
                 @elseif(!Auth::check() && (int)$stat->team_id === 13510)
@@ -586,18 +586,18 @@ document.addEventListener('DOMContentLoaded', function() {
                     <td class="categories-border-right locked-table-cell" 
                         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
                         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                        <span style="font-size: 14px;">🔒</span>
+                        <span style="font-size: 12px;">🔒</span>
                     </td>
                     <td class="locked-table-cell" 
                         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
                         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                        <span style="font-size: 14px;">🔒</span>
+                        <span style="font-size: 12px;">🔒</span>
                     </td>
                     <td style="text-align: center;">&nbsp;&nbsp;-12</td>
                     <td class="categories-border-right locked-table-cell" 
                         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
                         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                        <span style="font-size: 14px;">🔒</span>
+                        <span style="font-size: 12px;">🔒</span>
                     </td>
                 @endif
                 <!-- END MODIFIED FOR IDLE -->

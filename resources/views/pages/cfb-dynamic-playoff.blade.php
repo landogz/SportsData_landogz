@@ -668,6 +668,23 @@
             @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
         </div> -->
 
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
+        </div>
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.OLE-MISS', ['data' => $weatherData['OLE-MISS'],
+       'games'   => $games['OLE-MISS'],'teamStats' => $teamStats['OLE-MISS']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.INDIANA', ['data' => $weatherData['INDIANA'],
+       'games'   => $games['INDIANA'],'teamStats' => $teamStats['INDIANA']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.TEXAS-TECH', ['data' => $weatherData['TEXAS-TECH'],
+       'games'   => $games['TEXAS-TECH'],'teamStats' => $teamStats['TEXAS-TECH']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.UNLV', ['data' => $weatherData['UNLV'],
+       'games'   => $games['UNLV'],'teamStats' => $teamStats['UNLV']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.MEMPHIS', ['data' => $weatherData['MEMPHIS'],
+       'games'   => $games['MEMPHIS'],'teamStats' => $teamStats['MEMPHIS']])
+        @include('pages.sub-tables-cfb-2025_reg_seasons_dynamic.GEORGIA-TECH', ['data' => $weatherData['GEORGIA-TECH'],
+       'games'   => $games['GEORGIA-TECH'],'teamStats' => $teamStats['GEORGIA-TECH']])
+
+
 
     </div>
 </div>

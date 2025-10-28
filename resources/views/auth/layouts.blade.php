@@ -177,6 +177,12 @@
               <span>NFL 4 Core</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nflgames.index') }}">
+              <i class="bi bi-calendar-event"></i>
+              <span>NFL Upcoming Games</span>
+            </a>
+          </li>
         </ul>
       </li>
 
