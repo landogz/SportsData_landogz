@@ -96,23 +96,7 @@ class AuthLoginRegisterController extends Controller
     
         return view('auth.login');
     }
-    public function logintest()
-    {
-        return view('contents.auth.login');
-    }
-
-    public function dashboard_v2()
-    {
-        if(Auth::check())
-        {
-        return view('contents.pages.dashboard');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+ 
 
     // public function nba4()
     // {

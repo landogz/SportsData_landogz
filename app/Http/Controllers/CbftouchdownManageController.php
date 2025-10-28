@@ -351,6 +351,12 @@ public function datatable(Request $request)
         'AUBURN'     => 113,
         'USC'        => 104,
         'ARIZONA-STATE' => 99,
+        'OLE MISS'     => 4580,
+        'INDIANA'     => 60,
+        'TEXAS-TECH'     => 53,
+        'UNLV'     => 123,
+        'MEMPHIS'     => 77,
+        'GEORGIA-TECH'     => 37,
 
     ];
 
