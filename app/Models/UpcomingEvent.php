@@ -31,5 +31,8 @@ class UpcomingEvent extends Model
         'ou',
         'rvng',
         'league',
+        'side',
+        'ats_series',
+        'game_no_mrt',
     ];
 }

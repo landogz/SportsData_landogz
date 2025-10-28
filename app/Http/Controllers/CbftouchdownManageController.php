@@ -65,6 +65,7 @@ public function update(Request $request, $event_id)
                     'line'      => $data['line'] ?? null,
                     'role'      => $data['role'] ?? null,
                     'ou'        => $data['ou'] ?? null,
+                    'side'        => $data['side'] ?? null,
                     'game_date' => $request->game_date, // ✅ shared editable date
                     'rvng'      => $data['rvng'] ?? null,
                     'ats_series'      => $data['ats_series'] ?? null,
@@ -269,6 +270,7 @@ public function datatable(Request $request)
                     'role'       =>$request->team1_role,
                     'ou'         =>$request->team1_ou,
                     'rvng'       =>$request->team1_rvng,
+                    'side'       =>$request->team1_side,
                     'ats_series' =>$request->team1_ats_series,
                     'game_no_mrt' =>$request->team1_mrt,
                     'league'     =>2,
@@ -285,6 +287,7 @@ public function datatable(Request $request)
                     'role'       =>$request->team2_role,
                     'ou'         =>$request->team2_ou,
                     'rvng'       =>$request->team2_rvng,
+                    'side'       =>$request->team2_side,
                     'ats_series' =>$request->team2_ats_series,
                     'game_no_mrt' =>$request->team2_mrt,
                     'league'     =>2,
@@ -488,9 +491,50 @@ $baseQuery = DB::query()
         ELSE ''
     END AS over_under_result
 "),
-        DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
-        DB::raw("CASE WHEN odds_data.game > 0 THEN 'F' WHEN odds_data.game < 0 THEN 'D' ELSE NULL END AS DF"),
-        DB::raw("
+DB::raw("'' AS RH"),
+DB::raw("'' AS DF"),
+DB::raw("
+    CASE
+        WHEN (
+            CONCAT(
+                CASE 
+                    WHEN odds_data.side = 'AWAY' THEN 'H' 
+                    ELSE 'R' 
+                END,
+                CASE 
+                    WHEN odds_data.game > 0 THEN 'F' 
+                    WHEN odds_data.game < 0 THEN 'D' 
+                    ELSE '' 
+                END,
+                CASE 
+                    WHEN odds_data.side = 'HOME' 
+                        AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
+                    WHEN odds_data.side = 'AWAY' 
+                        AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
+                    WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                    ELSE 'W'
+                END
+            ) = 'RDW'
+            AND (
+                CASE 
+                    WHEN (scores.home_score + scores.away_score) = 0 THEN ''
+                    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
+                    ELSE 'W'
+                END
+            ) = 'W'
+        )
+        THEN 'ADW'
+        ELSE CONCAT(
+            CASE 
+                WHEN odds_data.side = 'AWAY' THEN 'H' 
+                ELSE 'R' 
+            END,
+            CASE 
+                WHEN odds_data.game > 0 THEN 'F' 
+                WHEN odds_data.game < 0 THEN 'D' 
+                ELSE '' 
+            END,
             CASE 
                 WHEN odds_data.side = 'HOME' 
                     AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
@@ -498,8 +542,11 @@ $baseQuery = DB::query()
                     AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
                 WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
                 ELSE 'W'
-            END AS WLP
-        "),
+            END
+        )
+    END AS WLP
+"),
+
         'odds_data.team_id',
         DB::raw("'' as rvng"),
         'odds_data.created_at'
@@ -507,6 +554,7 @@ $baseQuery = DB::query()
 
 
 // --- SECOND QUERY: Past/upcoming events from upcoming_events table ---
+           // AND ue1.is_manual = 0 AND ue2.is_manual = 0
 $query2 = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
     ->where('ue1.team_id', $teamId)
@@ -517,8 +565,8 @@ $query2 = DB::table('upcoming_events as ue1')
             ->from('odds as o1')
             ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
             ->whereRaw('
-                DATE(o1.event_datetime_input) = DATE(ue2.game_date) AND
-                ue1.is_manual = 0 AND ue2.is_manual = 0
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+     
                 AND (
                     (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
                     OR

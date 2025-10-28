@@ -360,6 +360,7 @@
                                 <div class="col-md-1">
                                     <label class="form-label">SIDE</label>
                                     <select name="event[{{ $index }}][side]" class="form-control team-side">
+                                         <option value="{{ $team->side }}" {{ $team->side  }}>
                                         <option value="HOME">HOME</option>
                                         <option value="AWAY">AWAY</option>
                                     </select>

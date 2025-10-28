@@ -305,9 +305,50 @@ $baseQuery = DB::query()
         ELSE ''
     END AS over_under_result
 "),
-        DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
-        DB::raw("CASE WHEN odds_data.game > 0 THEN 'F' WHEN odds_data.game < 0 THEN 'D' ELSE NULL END AS DF"),
-        DB::raw("
+ DB::raw("'' AS RH"),
+DB::raw("'' AS DF"),
+DB::raw("
+    CASE
+        WHEN (
+            CONCAT(
+                CASE 
+                    WHEN odds_data.side = 'AWAY' THEN 'H' 
+                    ELSE 'R' 
+                END,
+                CASE 
+                    WHEN odds_data.game > 0 THEN 'F' 
+                    WHEN odds_data.game < 0 THEN 'D' 
+                    ELSE '' 
+                END,
+                CASE 
+                    WHEN odds_data.side = 'HOME' 
+                        AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
+                    WHEN odds_data.side = 'AWAY' 
+                        AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
+                    WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                    ELSE 'W'
+                END
+            ) = 'RDW'
+            AND (
+                CASE 
+                    WHEN (scores.home_score + scores.away_score) = 0 THEN ''
+                    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
+                    ELSE 'W'
+                END
+            ) = 'W'
+        )
+        THEN 'ADW'
+        ELSE CONCAT(
+            CASE 
+                WHEN odds_data.side = 'AWAY' THEN 'H' 
+                ELSE 'R' 
+            END,
+            CASE 
+                WHEN odds_data.game > 0 THEN 'F' 
+                WHEN odds_data.game < 0 THEN 'D' 
+                ELSE '' 
+            END,
             CASE 
                 WHEN odds_data.side = 'HOME' 
                     AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
@@ -315,8 +356,10 @@ $baseQuery = DB::query()
                     AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
                 WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
                 ELSE 'W'
-            END AS WLP
-        "),
+            END
+        )
+    END AS WLP
+"),
         'odds_data.team_id',
         DB::raw("'' as rvng"),
         'odds_data.created_at'
