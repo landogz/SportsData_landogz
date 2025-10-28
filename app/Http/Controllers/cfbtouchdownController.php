@@ -66,7 +66,7 @@ class cfbtouchdownController extends Controller
         'AUBURN'     => 113,
         'USC'        => 104,
         'ARIZONA-STATE' => 99,
-        'OLE-MISS'     => 144,
+        'OLE-MISS'     => 114,
         'INDIANA'     => 60,
         'TEXAS-TECH'     => 53,
         'UNLV'     => 123,
