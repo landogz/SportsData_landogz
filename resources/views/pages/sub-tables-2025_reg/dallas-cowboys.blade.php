@@ -762,7 +762,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
                 @auth
-                <h6>21-17</h6>
+                <h6>22-17</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -770,7 +770,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
                 @auth
-                <h6>17-12</h6>
+                <h6>18-12</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -786,7 +786,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
                 @auth
-                <h6>17-11</h6>
+                <h6>18-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -832,7 +832,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 @auth
-                <h6>14-11</h6>
+                <h6>15-11</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth

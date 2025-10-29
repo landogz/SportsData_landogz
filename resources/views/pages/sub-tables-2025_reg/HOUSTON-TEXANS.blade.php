@@ -806,37 +806,37 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between">
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>Home</h6>@auth<h6>16-19</h6>@else<h6>🔒</h6>@endauth
+                <h6>Home</h6>@auth<h6>18-19</h6>@else<h6>🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H Fav</h6>@auth<h6>4-8</h6>@else<h6>🔒</h6>@endauth
+                <h6>H Fav</h6>@auth<h6>6-8</h6>@else<h6>🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>@auth<h6>12-11</h6>@else<h6>🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H Conf</h6>@auth<h6>13-13</h6>@else<h6 >🔒</h6>@endauth
+                <h6>H Conf</h6>@auth<h6>14-13</h6>@else<h6 >🔒</h6>@endauth
             </div>
         </div>
          <div class="vr-custom-for-table"></div>
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>Away</h6>@auth<h6>19-18</h6>@else<h6 >🔒</h6>@endauth
+                <h6>Away</h6>@auth<h6>19-20</h6>@else<h6 >🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>@auth<h6>4-5</h6>@else<h6 >🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>A Dog</h6>@auth<h6>15-13</h6>@else<h6 >🔒</h6>@endauth
+                <h6>A Dog</h6>@auth<h6>15-15</h6>@else<h6 >🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>A Conf</h6>@auth<h6>14-13</h6>@else<h6 >🔒</h6>@endauth
+                <h6>A Conf</h6>@auth<h6>15-12</h6>@else<h6 >🔒</h6>@endauth
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H off Away</h6>@auth<h6>12-16</h6>@else<h6 >🔒</h6>@endauth
+                <h6>H off Away</h6>@auth<h6>14-16</h6>@else<h6 >🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>@auth<h6>4-3</h6>@else<h6 >🔒</h6>@endauth
@@ -845,7 +845,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6>A off Home</h6>@auth<h6>16-14</h6>@else<h6 >🔒</h6>@endauth
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>2nd BB Away</h6>@auth<h6>3-4</h6>@else<h6 >🔒</h6>@endauth
+                <h6>2nd BB Away</h6>@auth<h6>3-6</h6>@else<h6 >🔒</h6>@endauth
             </div>
         </div>
     </div>
