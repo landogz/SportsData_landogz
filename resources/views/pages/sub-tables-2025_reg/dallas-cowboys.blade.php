@@ -468,7 +468,7 @@ document.addEventListener('DOMContentLoaded', function() {
         @auth
             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
             <td>{{ str_replace('-', ' - ', $stat->points_summary) }}</td>
-            <td style="text-align: right; white-space: pre; padding: 0px !important;">
+            <td style="padding: 0px !important;">
             {!! ($stat->game_line < 0) ? '&nbsp;&nbsp;' . $stat->game_line : '&nbsp;&nbsp;&nbsp;' . $stat->game_line !!}
             </td>
             <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
