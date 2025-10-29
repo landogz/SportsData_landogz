@@ -797,7 +797,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
                 @auth
-                <h6>23-15</h6>
+                <h6>23-16</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -805,7 +805,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
                 @auth
-                <h6>13-5</h6>
+                <h6>12-6</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -856,7 +856,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
                 @auth
-                <h6>11-6</h6>
+                <h6>12-6</h6>
                 @else
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
@@ -873,7 +873,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
                     @auth
-                    <h6>9-2</h6>
+                    <h6>10-2</h6>
                     @else
                     <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -943,7 +943,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
                     @auth
-                    <h6>16-9</h6>
+                    <h6>16-10</h6>
                     @else
                     <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
