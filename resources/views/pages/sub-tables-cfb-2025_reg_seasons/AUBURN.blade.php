@@ -1318,7 +1318,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
    <!-- Always visible headers -->
    @if($hasData)
-   <div style="margin: 18px 0 26px;">
+   <div style="margin: 22px 0 26px;">
         
         <!-- Right Header - Additional Data -->
         <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentAuburn()" style="padding: 20px 0px;background-image: url(/img/division.png);">
