@@ -83,6 +83,10 @@ class cfbtouchdownController extends Controller
 
 
     foreach ($teamIds as $team => $id) {
+
+        if($id == 114){
+            $id = 4580;
+        }
         // Weather data
         $weatherData[$team] = "";
         
@@ -112,6 +116,7 @@ class cfbtouchdownController extends Controller
                       ->orWhere('opposite_team_id', $id);
             })
             ->where('sport', 'CFB')
+            ->where('Active', 1)
             ->get();
         
         $marginsData[$team] = $margins->map(function($margin) use ($id) {
@@ -479,7 +484,7 @@ $teamStats[$teamName] = $baseQuery
 
 }
 
-//  dd($games);
+//  dd($marginsData);
 
     // Prepare data for the view
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
