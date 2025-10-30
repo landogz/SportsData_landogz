@@ -550,3 +550,4 @@ Route::post('/margins', [App\Http\Controllers\MarginsController::class, 'store']
 Route::get('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'show'])->name('margins.show')->middleware('auth');
 Route::put('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'update'])->name('margins.update')->middleware('auth');
 Route::delete('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'destroy'])->name('margins.destroy')->middleware('auth');
+Route::post('/margins/{id}/active', [App\Http\Controllers\MarginsController::class, 'setActive'])->name('margins.setActive')->middleware('auth');
