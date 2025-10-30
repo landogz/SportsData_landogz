@@ -1262,7 +1262,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     
 @if($isLoggedIn && $hasData)
-<div style="margin: 18px 0 26px; position: relative;">
+<div style="margin: 3px 0 26px; position: relative;">
     
     <!-- Right Header - Additional Data -->
     <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png);">
