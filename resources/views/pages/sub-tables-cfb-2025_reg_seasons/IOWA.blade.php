@@ -1272,7 +1272,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 @endif
 @if($isLoggedIn && $hasData)
-<div id="rightsidehere_iowa" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); max-height: 80vh; overflow-y: auto;">
+<div id="rightsidehere_iowa" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); max-height: 80vh; overflow-y: hidden;">
     <div class="professional-weather-card">
         <div class="weather-card-header">
             <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
@@ -1305,7 +1305,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="weather-card-header">
             <div class="text-center">
                 @if(isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0)
-                    <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                    <div class="margins-list" style="max-height: 150px; overflow-y: hidden;">
                         @foreach($marginsData['IOWA'] as $margin)
                             <div class="margin-line">
                                 <div class="margin-rating">

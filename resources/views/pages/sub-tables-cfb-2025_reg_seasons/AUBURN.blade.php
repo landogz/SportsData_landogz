@@ -1341,7 +1341,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="text-center">
                 @if(isset($injuries) && $injuries && count($injuries['injured_players']) > 0)
 
-                <div class="injuries-list" style="max-height: {{ count($injuries['injured_players']) > 3 ? '120px' : 'auto' }}; overflow-y: {{ count($injuries['injured_players']) > 3 ? 'auto' : 'visible' }};">
+                <div class="injuries-list" style="max-height: {{ count($injuries['injured_players']) > 3 ? '120px' : 'auto' }}; overflow-y: hidden;">
                         @foreach($injuries['injured_players'] as $player)
                             <div class="injury-item mb-2" style="padding: 1px 12px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #dc3545;">
                                 <div class="d-flex justify-content-between align-items-center">
@@ -1374,7 +1374,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="weather-card-header">
                 <div class="text-center">
                     @if(isset($margins) && $margins && count($margins) > 0)
-                        <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                        <div class="margins-list" style="max-height: 150px; overflow-y: hidden;">
                             @foreach($margins as $margin)
                                 <div class="margin-line">
                                     <div class="margin-rating">
@@ -1453,7 +1453,6 @@ document.addEventListener('DOMContentLoaded', function() {
                                     }
                                 }
                             @endphp
-                            
                                     {!! $firstParagraph !!}
                                     @if(trim($remainingContent) != '')
                                         <button class="btn btn-outline-primary btn-sm continue-reading-btn" 
@@ -1681,7 +1680,7 @@ function makeSingleContainerFloatAuburn(containerId) {
                     weatherCard.style.minHeight = '400px';
                 }
             } else {
-                container.style.overflowY = 'auto';
+                container.style.overflowY = 'hidden';
             }
         }
     }
