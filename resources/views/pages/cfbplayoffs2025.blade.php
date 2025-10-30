@@ -1184,7 +1184,7 @@ function loadTeamWeather(teamId, teamName, containerId) {
             $(`#${containerId}`).html(weatherHtml);
         },
         error: function(xhr, status, error) {
-            console.error('Error loading weather data:', error);
+            // console.error('Error loading weather data:', error);
             $(`#${containerId}`).html(`
                 <div class="alert alert-warning">
                     <i class="fas fa-exclamation-triangle me-2"></i>

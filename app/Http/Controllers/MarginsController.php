@@ -35,6 +35,7 @@ class MarginsController extends Controller
                         <th class="text-center" style="min-width: 120px;">Logo Displayed</th>
                         <th class="text-center" style="min-width: 80px;">Result</th>
                         <th class="text-center" style="min-width: 80px;">Rating</th>
+                        <th class="text-center" style="min-width: 80px;">Active</th>
                         <th class="text-center" style="min-width: 100px;">Double Top</th>
                         <th class="text-center" style="min-width: 100px;">Actions</th>
                     </tr>
@@ -136,6 +137,7 @@ class MarginsController extends Controller
                 <td class="text-center">' . $logoDisplayedTeam . '</td>
                 <td class="text-center">' . $resultImage . '</td>
                 <td class="text-center">' . $ratingDisplay . '</td>
+                <td class="text-center"><input type="checkbox" class="form-check-input margin-active-toggle" data-id="' . $margin->id . '" ' . (((isset($margin->active) ? $margin->active : (isset($margin->Active) ? $margin->Active : 0)) == 1) ? 'checked' : '') . '></td>
                 <td class="text-center">' . ($margin->duplicate == 1 ? '<span class="badge bg-success"><i class="fas fa-check"></i> Yes</span>' : '<span class="badge bg-secondary"><i class="fas fa-times"></i> No</span>') . '</td>
                 <td class="text-center">
                     <div class="btn-group" role="group">
@@ -205,7 +207,8 @@ class MarginsController extends Controller
                 'logo' => 'nullable|integer',
                 'duplicate' => 'nullable|integer|in:0,1',
                 'result' => 'nullable|string|in:Win,Loss,Rain,Rain1,Push,Ghost',
-                'rating' => 'required|string|in:1,2,Pass'
+                'rating' => 'required|string|in:1,2,Pass',
+                'active' => 'nullable|integer|in:0,1'
             ]);
 
             $margin = DB::table('margins')->insert([
@@ -221,6 +224,7 @@ class MarginsController extends Controller
                 'duplicate' => $validated['duplicate'] ?? 0,
                 'result' => $validated['result'],
                 'rating' => $validated['rating'],
+                'Active' => $validated['active'] ?? 0,
                 'sport' => (str_contains(request()->url(), 'nfl4') || str_contains(request()->header('referer'), 'nfl4')) ? 'NFL' : 'CFB',
                 'created_at' => now(),
                 'updated_at' => now()
@@ -277,7 +281,8 @@ class MarginsController extends Controller
                 'logo' => 'required|integer',
                 'duplicate' => 'nullable|integer|in:0,1',
                 'result' => 'nullable|string|in:Win,Loss,Rain,Rain1,Push,Ghost',
-                'rating' => 'required|string|in:1,2,Pass'
+                'rating' => 'required|string|in:1,2,Pass',
+                'active' => 'nullable|integer|in:0,1'
             ]);
 
             $updated = DB::table('margins')
@@ -295,6 +300,7 @@ class MarginsController extends Controller
                     'duplicate' => $validated['duplicate'] ?? 0,
                     'result' => $validated['result'],
                     'rating' => $validated['rating'],
+                    'Active' => $validated['active'] ?? 0,
                     'updated_at' => now()
                 ]);
 
@@ -337,6 +343,32 @@ class MarginsController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to delete margin: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function setActive(Request $request, $id)
+    {
+        try {
+            $request->validate([
+                'active' => 'required|integer|in:0,1'
+            ]);
+
+            $updated = DB::table('margins')
+                ->where('id', $id)
+                ->update([
+                    'Active' => $request->input('active'),
+                    'updated_at' => now()
+                ]);
+
+            return response()->json([
+                'success' => (bool)$updated,
+                'message' => $updated ? 'Active updated' : 'No changes made'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to set active: ' . $e->getMessage()
             ], 500);
         }
     }
