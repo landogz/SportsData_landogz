@@ -1000,6 +1000,12 @@
     }
 }
 
+.margin-synopsis p{
+                                    height: 194px;
+                                    overflow: hidden;margin-top: 20px;
+                                    padding: 5px;
+                                    text-align: justify;
+                                }
 
 </style>
 
@@ -1129,7 +1135,7 @@ function loadTeamWeather(teamId, teamName, containerId) {
         dataType: 'json',
         success: function(data) {
             const weatherHtml = `
-                <div class="professional-weather-card" style="padding: 12px;">
+                <div class="professional-weather-card" style="padding: 12px;display: flex;flex-flow: column;justify-content: space-between;">
                     <div class="weather-card-header">
                         <h5 class="text-dark mb-3 text-center" style="font-weight: 600; font-size: 1.3rem;">
                             <i class="fas fa-cloud-sun me-2"></i> ${data.team} Forecast
