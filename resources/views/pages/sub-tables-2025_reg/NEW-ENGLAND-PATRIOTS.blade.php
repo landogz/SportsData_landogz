@@ -563,42 +563,53 @@ document.addEventListener('DOMContentLoaded', function() {
     @endauth
 </tr>
 
-            <tr>
-                <td class="first-column">@ Tennessee</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">10/19</td>
-                @auth
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
-                <td class="categories-border-right"></td>
-                @else
+      
+            
+            <!-- START AUTOMATION -->
+     @foreach ($teamStats as $stat)
+        <tr>
+            <td class="first-column">{{  $stat->team_name }}</td>
+            <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng }}</td>
+                <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
+        @auth
+            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+            <td>{{ str_replace('-', ' - ', $stat->points_summary) }}</td>
+            <td style="padding: 0px !important;">
+            {!! ($stat->game_line < 0) ? '&nbsp;&nbsp;' . $stat->game_line : '&nbsp;&nbsp;&nbsp;' . $stat->game_line !!}
+            </td>
+             <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
+             <td>
+                    <div style="display: flex; align-items: baseline;">
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">{{ explode(' ', $stat->over_under_result ?? '')[0] ?? '' }}</span>
+                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;">
+                            {{ 
+                                $text = explode(' ', $stat->over_under_result ?? '')[1] ?? '',
+                                ($text) ? (strtolower($text) === 'ovr' ? 'OVR' : (strtolower($text) === 'und' ? 'Und' : $text)) : ''
+                            }}
+                        </span>
+                    </div>
+            </td>
+               @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;-7</td>
+                <td  style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                @endauth
-                @auth
-                <td>
-                    <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">42</span>
-                        <span style="flex-grow: 1; text-align: left; padding-left: 5px;"></span>
-                    </div>
-                </td>
-                @else
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+               
+             <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                @endauth
-            </tr>
-            
-          
+                   @endauth   
+        
+        </tr>
+
+@endforeach
+             <!-- END AUTOMATION -->
 
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
@@ -610,7 +621,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>   
 
 
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@ Tennessee</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">10/19</td>
@@ -626,7 +637,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
-            
+             -->
 
             <tr>
                 <td class="first-column">ATLANTA</td>

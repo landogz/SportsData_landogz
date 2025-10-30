@@ -94,150 +94,54 @@ class nfltouchdownController extends Controller
         ->limit(1)
         ->first(); 
 
-       $teamIds = [
-        'TEXAS'      => 49,
-        'PENN-ST'    => 57,
-        'GEORGIA'    => 107,
-        'OHIO-STATE' => 56,
-        'CLEMSON'    => 35,
-        'LSU'        => 117,
-        'MIAMI'      => 65,
-        'NOTRE-DAME' => 137,
-        'ALABAMA'    => 116,
-        'OREGON'     => 97,
-        'SOUTH-CAROLINA' => 111,
-        'TEXAS-A-M'  => 50,
-        'SMU'        => 133,
-        'FLORIDA1'   => 108,
-        'KANSAS-ST'  => 43,
-        'MICHIGAN'   => 59,
-        'BYU'        => 121,
-        'ILLINOIS'   => 64,
-        'IOWA'       => 58,
-        'MISSOURI'   => 45,
-        'OKLAHOMA'   => 48,
-        'AUBURN'     => 113,
-        'USC'        => 104,
-        'ARIZONA-STATE' => 99,
-        'OLE-MISS'     => 114,
-        'INDIANA'     => 60,
-        'TEXAS-TECH'     => 53,
-        'UNLV'     => 123,
-        'MEMPHIS'     => 77,
-        'GEORGIA-TECH'     => 37,
-
-    ];
-
-    $weatherData = [];
-    $injuriesData = [];
-    $marginsData = [];
-    $games = []; 
-    $teamStats = []; 
-
-
-    foreach ($teamIds as $team => $id) {
-        // Weather data
-        $weatherData[$team] = "";
-        
-        // Fetch real injuries data from database
-        $injuries = DB::table('injuries')
-            ->where('team_id', $id)
-            ->where('Active', 'yes')
-            ->where('sport', 'CFB')
-            ->get();
-        
-        $injuriesData[$team] = [
-            'injured_players' => $injuries->map(function($injury) {
-                return [
-                    'name' => $injury->first_name . ' ' . $injury->last_name,
-                    'position' => $injury->position,
-                    'status' => $injury->status,
-                    'id' => $injury->id
-                ];
-            })->toArray(),
-            'total_injured' => $injuries->count()
-        ];
-        
-        // Fetch margins data from database
-        $margins = DB::table('margins')
-            ->where(function($query) use ($id) {
-                $query->where('team_id', $id)
-                      ->orWhere('opposite_team_id', $id);
-            })
-            ->where('sport', 'CFB')
-            ->get();
-        
-        $marginsData[$team] = $margins->map(function($margin) use ($id) {
-            // Determine image display based on result
-            $image_display = 'null.png';
-            switch ($margin->result) {
-                case 'Win':
-                    $image_display = 'money.png';
-                    break;
-                case 'Loss':
-                    $image_display = 'trash.png';
-                    break;
-                case 'Rain':
-                    $image_display = 'rain.png';
-                    break;
-                case 'Rain1':
-                    $image_display = 'rain1.png';
-                    break;
-                case 'Push':
-                    $image_display = 'push.png';
-                    break;
-                case 'Ghost':
-                    $image_display = 'ghost.png';
-                    break;
-                default:
-                    $image_display = 'noimage.png';
-                    break;
-            }
-            
-            // Get team logo based on team_id
-            $teamLogo = '';
-            if ($margin->team_id) {
-                // Fetch team logo from teams table or use a mapping
-                $team = DB::table('teams')->where('team_id', $margin->logo)->first();
-                if ($team && isset($team->logo)) {
-                    $teamLogo = $team->logo;
-                } 
-            }
-            
-            return [
-                'id' => $margin->id,
-                'duplicate' => $margin->duplicate,
-                'rot1' => $margin->rot1,
-                'rot2' => $margin->rot2,
-                'team_id' => $margin->team_id,
-                'opposite_team_id' => $margin->opposite_team_id,
-                'text1' => $margin->text1,
-                'text2' => $margin->text2,
-                'text3' => $margin->text3,
-                'text4' => $margin->text4,
-                'logo' => $margin->logo,
-                'team_logo' => $teamLogo,
-                'result' => $margin->result,
-                'rating' => $margin->rating,
-                'sport' => $margin->sport,
-                'created_at' => $margin->created_at,
-                'updated_at' => $margin->updated_at,    
-                'title' => $margin->team_id == $id ? $margin->text1 : $margin->text3,
-                'synopsis' => $margin->team_id == $id ? $margin->text2 : $margin->text4,
-                'image_display' => $image_display
-            ];
-        })->toArray();
-    }
-
-
+        $teamIds = [
+            'dallas-cowboys'        => 3,
+            'ny-giants'             => 4,
+            'PHILADELPHIA-EAGLES'   => 2,
+            'WASHINGTON-COMMANDERS' => 1,
+            'CHICAGO-BEARS'         => 5,
+            'DETROIT-LIONS'         => 7,
+            'GREEN-BAY-PACKERS'     => 6,
+            'MINNESOTA-VIKINGS'     => 8,
+            'ATLANTA-FALCONS'       => 11,
+            'CAROLINA-PANTHERS'     => 10,
+            'NEW-ORLEANS-SAINTS'    => 9,
+            'TAMPA-BAY-BUCANEERS'   => 12,
+            'ARIZONA-CARDINALS'     => 16,
+            'LA-RAMS'               => 14,
+            'SAN-FRANCISCO-49ERS'   => 13,
+            'SEATTLE-SEAHAWKS'      => 15,
+            'BUFFALO-BILLS'         => 20,
+            'MIAMI-DOLPHINS'        => 17,
+            'NEW-ENGLAND-PATRIOTS'  => 18,
+            'NEW-YORK-JETS'         => 19,
+            'BALTIMORE-RAVENS'      => 22,
+            'CINCINNATI-BENGALS'    => 24,
+            'CLEVELAND-BROWNS'      => 21,
+            'PITTSBURGH-STEELERS'   => 23,
+            'HOUSTON-TEXANS'        => 26,
+            'INDIANAPOLIS-COLTS'    => 25,
+            'JACKSONVILLE-JAGUARS'  => 28,
+            'TENNESSEE-TITANS'      => 27,
+            'DENVER-BRONCOS'        => 32,
+            'KANSAS-CITY-CHIEFS'    => 30,
+            'LAS-VEGAS-RAIDERS'     => 31,
+            'LOS-ANGELES-CHARGERS'  => 29,
     
+        ];
+
+   
+$weatherData = [];
+$games = []; 
+$teamStats = []; 
+
 foreach ($teamIds as $teamName => $teamId) {
 
-    // // ✅ Weather API
+   // ✅ Weather API
     // $response = Http::get("https://sportsdata.com/api/weather/{$teamId}");
-    // // $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
+    // $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
     // $weatherData[$teamName] = $response->json();
-
+    $weatherData[$teamName] = "";
 
 // ✅ First query (odds)
 $query1 = DB::table('odds as odds1')
@@ -319,14 +223,12 @@ $baseQuery = DB::query()
             END AS team_name
         "),
         DB::raw("
-          CASE 
-    WHEN (scores.home_score + scores.away_score) = 0 THEN ''
-    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
-    WHEN odds_data.side = 'HOME' AND scores.home_score < scores.away_score THEN 'W'
-    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
-    WHEN odds_data.side = 'AWAY' AND scores.home_score > scores.away_score THEN 'W'
-    ELSE 'W'
-END AS straight_up_result
+            CASE 
+                WHEN (scores.home_score + scores.away_score) = 0 THEN ''
+                WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
+                ELSE 'W'
+            END AS straight_up_result
         "),
         DB::raw("
             CASE 
@@ -360,50 +262,9 @@ END AS straight_up_result
         ELSE ''
     END AS over_under_result
 "),
- DB::raw("'' AS RH"),
-DB::raw("'' AS DF"),
-DB::raw("
-    CASE
-        WHEN (
-            CONCAT(
-                CASE 
-                    WHEN odds_data.side = 'AWAY' THEN 'H' 
-                    ELSE 'R' 
-                END,
-                CASE 
-                    WHEN odds_data.game > 0 THEN 'F' 
-                    WHEN odds_data.game < 0 THEN 'D' 
-                    ELSE '' 
-                END,
-                CASE 
-                    WHEN odds_data.side = 'HOME' 
-                        AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
-                    WHEN odds_data.side = 'AWAY' 
-                        AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
-                    WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
-                    ELSE 'W'
-                END
-            ) = 'RDW'
-            AND (
-                CASE 
-                    WHEN (scores.home_score + scores.away_score) = 0 THEN ''
-                    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
-                    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
-                    ELSE 'W'
-                END
-            ) = 'W'
-        )
-        THEN 'ADW'
-        ELSE CONCAT(
-            CASE 
-                WHEN odds_data.side = 'AWAY' THEN 'H' 
-                ELSE 'R' 
-            END,
-            CASE 
-                WHEN odds_data.game > 0 THEN 'F' 
-                WHEN odds_data.game < 0 THEN 'D' 
-                ELSE '' 
-            END,
+        DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
+        DB::raw("CASE WHEN odds_data.game > 0 THEN 'F' WHEN odds_data.game < 0 THEN 'D' ELSE NULL END AS DF"),
+        DB::raw("
             CASE 
                 WHEN odds_data.side = 'HOME' 
                     AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
@@ -411,10 +272,8 @@ DB::raw("
                     AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
                 WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
                 ELSE 'W'
-            END
-        )
-    END AS WLP
-"),
+            END AS WLP
+        "),
         'odds_data.team_id',
         DB::raw("'' as rvng"),
         'odds_data.created_at'
@@ -521,7 +380,7 @@ $upcomingUnion = DB::query()
         'combined_upcoming'
     )
     ->orderBy('created_at', 'asc')
-    ->limit(1); // ✅ limit only applied after union
+    ->limit(1);
 
 
 
@@ -531,12 +390,10 @@ $teamStats[$teamName] = $baseQuery
     ->union($upcomingUnion)
     ->orderBy('created_at', 'ASC')
     ->get();
-
 }
 
-//  dd($games);
 
-    // Prepare data for the view
+    // Prepare data for the views
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
@@ -544,8 +401,9 @@ $teamStats[$teamName] = $baseQuery
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
     : 'Week 00';
 
-
-    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','weatherData','injuriesData','marginsData','games','teamStats'));
+    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+   
+    // return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
         // return view('pages.cfbplayoffs2023');
     }

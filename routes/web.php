@@ -180,10 +180,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
-    Route::get('/logintest', 'logintest')->name('logintest');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
-    Route::get('/dashboard_v2', 'dashboard_v2')->name('dashboard_v2');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
@@ -544,16 +542,6 @@ Route::post('/injuries', [App\Http\Controllers\InjuriesController::class, 'store
 Route::get('/injuries/{id}', [App\Http\Controllers\InjuriesController::class, 'show'])->name('injuries.show')->middleware('auth');
 Route::put('/injuries/{id}', [App\Http\Controllers\InjuriesController::class, 'update'])->name('injuries.update')->middleware('auth');
 Route::delete('/injuries/{id}', [App\Http\Controllers\InjuriesController::class, 'destroy'])->name('injuries.destroy')->middleware('auth');
-
-// Test route for debugging
-Route::get('/injuries-test', function() {
-    try {
-        $injuries = DB::table('injuries')->get();
-        return response()->json(['count' => $injuries->count(), 'data' => $injuries]);
-    } catch (\Exception $e) {
-        return response()->json(['error' => $e->getMessage()]);
-    }
-})->middleware('auth');
 
 
 // Margins Routes

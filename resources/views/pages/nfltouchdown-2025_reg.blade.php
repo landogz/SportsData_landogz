@@ -576,18 +576,23 @@
             @include('pages.sub-title-division-2025_reg.one-every-division')
         </div>
 
+    
         <!--BLUE TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.dallas-cowboys',['data' => $weatherData['dallas-cowboys']] )
+        @include('pages.sub-tables-2025_reg.dallas-cowboys',['data' => $weatherData['dallas-cowboys'],
+       'games'   => $games['dallas-cowboys'],'teamStats' => $teamStats['dallas-cowboys']] )
 
         <!--RED BLUE TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.ny-giants',['data' => $weatherData['ny-giants']] )
+        @include('pages.sub-tables-2025_reg.ny-giants',['data' => $weatherData['ny-giants'],
+       'games'   => $games['ny-giants'],'teamStats' => $teamStats['ny-giants']] )
 
         
         <!--GREEN GREEN TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.PHILADELPHIA-EAGLES',['data' => $weatherData['PHILADELPHIA-EAGLES']])
+        @include('pages.sub-tables-2025_reg.PHILADELPHIA-EAGLES',['data' => $weatherData['PHILADELPHIA-EAGLES'],
+       'games'   => $games['PHILADELPHIA-EAGLES'],'teamStats' => $teamStats['PHILADELPHIA-EAGLES']])
 
         <!--RED YELLOW TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.WASHINGTON-COMMANDERS',['data' => $weatherData['WASHINGTON-COMMANDERS']])
+        @include('pages.sub-tables-2025_reg.WASHINGTON-COMMANDERS',['data' => $weatherData['WASHINGTON-COMMANDERS'],
+       'games'   => $games['WASHINGTON-COMMANDERS'],'teamStats' => $teamStats['WASHINGTON-COMMANDERS']])
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -596,16 +601,20 @@
 
         
         <!--orange-violet TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.CHICAGO-BEARS',['data' => $weatherData['CHICAGO-BEARS']])
+        @include('pages.sub-tables-2025_reg.CHICAGO-BEARS',['data' => $weatherData['CHICAGO-BEARS'],
+       'games'   => $games['CHICAGO-BEARS'],'teamStats' => $teamStats['CHICAGO-BEARS']])
                    
         <!--sky-blue TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.DETROIT-LIONS',['data' => $weatherData['DETROIT-LIONS']])
+        @include('pages.sub-tables-2025_reg.DETROIT-LIONS',['data' => $weatherData['DETROIT-LIONS'],
+       'games'   => $games['DETROIT-LIONS'],'teamStats' => $teamStats['DETROIT-LIONS']])
 
         <!--green-yellow TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.GREEN-BAY-PACKERS',['data' => $weatherData['GREEN-BAY-PACKERS']])
+        @include('pages.sub-tables-2025_reg.GREEN-BAY-PACKERS',['data' => $weatherData['GREEN-BAY-PACKERS'],
+       'games'   => $games['GREEN-BAY-PACKERS'],'teamStats' => $teamStats['GREEN-BAY-PACKERS']])
 
         <!--purple-yellow TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.MINNESOTA-VIKINGS',['data' => $weatherData['MINNESOTA-VIKINGS']])
+        @include('pages.sub-tables-2025_reg.MINNESOTA-VIKINGS',['data' => $weatherData['MINNESOTA-VIKINGS'],
+       'games'   => $games['MINNESOTA-VIKINGS'],'teamStats' => $teamStats['MINNESOTA-VIKINGS']])
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -613,16 +622,20 @@
          </div>
 
         <!--red-black TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.ATLANTA-FALCONS',['data' => $weatherData['ATLANTA-FALCONS']])
+        @include('pages.sub-tables-2025_reg.ATLANTA-FALCONS',['data' => $weatherData['ATLANTA-FALCONS'],
+       'games'   => $games['ATLANTA-FALCONS'],'teamStats' => $teamStats['ATLANTA-FALCONS']])
         
         <!--sky-blue-black TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.CAROLINA-PANTHERS',['data' => $weatherData['CAROLINA-PANTHERS']])
+        @include('pages.sub-tables-2025_reg.CAROLINA-PANTHERS',['data' => $weatherData['CAROLINA-PANTHERS'],
+       'games'   => $games['CAROLINA-PANTHERS'],'teamStats' => $teamStats['CAROLINA-PANTHERS']])
 
         <!--gold-black TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.NEW-ORLEANS-SAINTS',['data' => $weatherData['NEW-ORLEANS-SAINTS']])
+        @include('pages.sub-tables-2025_reg.NEW-ORLEANS-SAINTS',['data' => $weatherData['NEW-ORLEANS-SAINTS'],
+       'games'   => $games['NEW-ORLEANS-SAINTS'],'teamStats' => $teamStats['NEW-ORLEANS-SAINTS']])
 
         <!--red-brown TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.TAMPA-BAY-BUCANEERS',['data' => $weatherData['TAMPA-BAY-BUCANEERS']])
+        @include('pages.sub-tables-2025_reg.TAMPA-BAY-BUCANEERS',['data' => $weatherData['TAMPA-BAY-BUCANEERS'],
+       'games'   => $games['TAMPA-BAY-BUCANEERS'],'teamStats' => $teamStats['TAMPA-BAY-BUCANEERS']])
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -630,16 +643,20 @@
          </div>
 
         <!--light-gold-red TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.ARIZONA-CARDINALS',['data' => $weatherData['ARIZONA-CARDINALS']])
+        @include('pages.sub-tables-2025_reg.ARIZONA-CARDINALS',['data' => $weatherData['ARIZONA-CARDINALS'],
+       'games'   => $games['ARIZONA-CARDINALS'],'teamStats' => $teamStats['ARIZONA-CARDINALS']])
 
         <!--light-blue-yellow TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.LA-RAMS',['data' => $weatherData['LA-RAMS']])
+        @include('pages.sub-tables-2025_reg.LA-RAMS',['data' => $weatherData['LA-RAMS'],
+       'games'   => $games['LA-RAMS'],'teamStats' => $teamStats['LA-RAMS']])
 
         <!--dark-red-light-brown TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.SAN-FRANCISCO-49ERS',['data' => $weatherData['SAN-FRANCISCO-49ERS']])
+        @include('pages.sub-tables-2025_reg.SAN-FRANCISCO-49ERS',['data' => $weatherData['SAN-FRANCISCO-49ERS'],
+       'games'   => $games['SAN-FRANCISCO-49ERS'],'teamStats' => $teamStats['SAN-FRANCISCO-49ERS']])
 
         <!--light-green-dark-blue TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.SEATTLE-SEAHAWKS',['data' => $weatherData['SEATTLE-SEAHAWKS']])
+        @include('pages.sub-tables-2025_reg.SEATTLE-SEAHAWKS',['data' => $weatherData['SEATTLE-SEAHAWKS'],
+       'games'   => $games['SEATTLE-SEAHAWKS'],'teamStats' => $teamStats['SEATTLE-SEAHAWKS']])
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -647,16 +664,20 @@
          </div>
 
         <!--light-red-light-blue TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.BUFFALO-BILLS',['data' => $weatherData['BUFFALO-BILLS']])
+        @include('pages.sub-tables-2025_reg.BUFFALO-BILLS',['data' => $weatherData['BUFFALO-BILLS'],
+       'games'   => $games['BUFFALO-BILLS'],'teamStats' => $teamStats['BUFFALO-BILLS']])
 
         <!--light-blue-orange-blue-green TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.MIAMI-DOLPHINS',['data' => $weatherData['MIAMI-DOLPHINS']])
+        @include('pages.sub-tables-2025_reg.MIAMI-DOLPHINS',['data' => $weatherData['MIAMI-DOLPHINS'],
+       'games'   => $games['MIAMI-DOLPHINS'],'teamStats' => $teamStats['MIAMI-DOLPHINS']])
 
         <!--dark-blue-light-red TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.NEW-ENGLAND-PATRIOTS',['data' => $weatherData['NEW-ENGLAND-PATRIOTS']])
+        @include('pages.sub-tables-2025_reg.NEW-ENGLAND-PATRIOTS',['data' => $weatherData['NEW-ENGLAND-PATRIOTS'],
+       'games'   => $games['NEW-ENGLAND-PATRIOTS'],'teamStats' => $teamStats['NEW-ENGLAND-PATRIOTS']])
 
         <!--medium-green TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.NEW-YORK-JETS',['data' => $weatherData['NEW-YORK-JETS']])
+        @include('pages.sub-tables-2025_reg.NEW-YORK-JETS',['data' => $weatherData['NEW-YORK-JETS'],
+       'games'   => $games['NEW-YORK-JETS'],'teamStats' => $teamStats['NEW-YORK-JETS']])
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -664,16 +685,20 @@
          </div>
 
         <!--light-brown-light-purple TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.BALTIMORE-RAVENS',['data' => $weatherData['BALTIMORE-RAVENS']])
+        @include('pages.sub-tables-2025_reg.BALTIMORE-RAVENS',['data' => $weatherData['BALTIMORE-RAVENS'],
+       'games'   => $games['BALTIMORE-RAVENS'],'teamStats' => $teamStats['BALTIMORE-RAVENS']])
 
         <!--light-orange-with-dark-color TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.CINCINNATI-BENGALS',['data' => $weatherData['CINCINNATI-BENGALS']])
+        @include('pages.sub-tables-2025_reg.CINCINNATI-BENGALS',['data' => $weatherData['CINCINNATI-BENGALS'],
+       'games'   => $games['CINCINNATI-BENGALS'],'teamStats' => $teamStats['CINCINNATI-BENGALS']])
 
         <!--pure-orange-with-dark-color TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.CLEVELAND-BROWNS',['data' => $weatherData['CLEVELAND-BROWNS']])
+        @include('pages.sub-tables-2025_reg.CLEVELAND-BROWNS',['data' => $weatherData['CLEVELAND-BROWNS'],
+       'games'   => $games['CLEVELAND-BROWNS'],'teamStats' => $teamStats['CLEVELAND-BROWNS']])
 
         <!--pure-yellow-with-black-color TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.PITTSBURGH-STEELERS',['data' => $weatherData['PITTSBURGH-STEELERS']])
+        @include('pages.sub-tables-2025_reg.PITTSBURGH-STEELERS',['data' => $weatherData['PITTSBURGH-STEELERS'],
+       'games'   => $games['PITTSBURGH-STEELERS'],'teamStats' => $teamStats['PITTSBURGH-STEELERS']])
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -681,16 +706,20 @@
          </div>
 
         <!--pure-dark-purple-with-crimson-red TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.HOUSTON-TEXANS',['data' => $weatherData['HOUSTON-TEXANS']])
+        @include('pages.sub-tables-2025_reg.HOUSTON-TEXANS',['data' => $weatherData['HOUSTON-TEXANS'],
+       'games'   => $games['HOUSTON-TEXANS'],'teamStats' => $teamStats['HOUSTON-TEXANS']])
 
         <!--pure-slight-blue-with-slight-grey TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.INDIANAPOLIS-COLTS',['data' => $weatherData['INDIANAPOLIS-COLTS']])
+        @include('pages.sub-tables-2025_reg.INDIANAPOLIS-COLTS',['data' => $weatherData['INDIANAPOLIS-COLTS'],
+       'games'   => $games['INDIANAPOLIS-COLTS'],'teamStats' => $teamStats['INDIANAPOLIS-COLTS']])
 
         <!--golden-with-blue-green-black TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.JACKSONVILLE-JAGUARS',['data' => $weatherData['JACKSONVILLE-JAGUARS']])
+        @include('pages.sub-tables-2025_reg.JACKSONVILLE-JAGUARS',['data' => $weatherData['JACKSONVILLE-JAGUARS'],
+       'games'   => $games['JACKSONVILLE-JAGUARS'],'teamStats' => $teamStats['JACKSONVILLE-JAGUARS']])
 
         <!--crimson-dark-bluey TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.TENNESSEE-TITANS',['data' => $weatherData['TENNESSEE-TITANS']])
+        @include('pages.sub-tables-2025_reg.TENNESSEE-TITANS',['data' => $weatherData['TENNESSEE-TITANS'],
+       'games'   => $games['TENNESSEE-TITANS'],'teamStats' => $teamStats['TENNESSEE-TITANS']])
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -698,17 +727,22 @@
          </div>
 
         <!--crimson-orange-with-darky-blue TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.DENVER-BRONCOS',['data' => $weatherData['DENVER-BRONCOS']])
+        @include('pages.sub-tables-2025_reg.DENVER-BRONCOS',['data' => $weatherData['DENVER-BRONCOS'],
+       'games'   => $games['DENVER-BRONCOS'],'teamStats' => $teamStats['DENVER-BRONCOS']])
 
         <!--crimson-yellow-crimson-red TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.KANSAS-CITY-CHIEFS',['data' => $weatherData['KANSAS-CITY-CHIEFS']])
+        @include('pages.sub-tables-2025_reg.KANSAS-CITY-CHIEFS',['data' => $weatherData['KANSAS-CITY-CHIEFS'],
+       'games'   => $games['KANSAS-CITY-CHIEFS'],'teamStats' => $teamStats['KANSAS-CITY-CHIEFS']])
 
         <!--blue-light-gray-with-darker TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.LAS-VEGAS-RAIDERS',['data' => $weatherData['LAS-VEGAS-RAIDERS']])
+        @include('pages.sub-tables-2025_reg.LAS-VEGAS-RAIDERS',['data' => $weatherData['LAS-VEGAS-RAIDERS'],
+       'games'   => $games['LAS-VEGAS-RAIDERS'],'teamStats' => $teamStats['LAS-VEGAS-RAIDERS']])
 
         <!--yellow-orange-with-blueish TABLE COLOR-->
-        @include('pages.sub-tables-2025_reg.LOS-ANGELES-CHARGERS',['data' => $weatherData['LOS-ANGELES-CHARGERS']])
+        @include('pages.sub-tables-2025_reg.LOS-ANGELES-CHARGERS',['data' => $weatherData['LOS-ANGELES-CHARGERS'],
+       'games'   => $games['LOS-ANGELES-CHARGERS'],'teamStats' => $teamStats['LOS-ANGELES-CHARGERS']])
 
+        
         
         
     </div>
