@@ -1367,7 +1367,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             <span class="pass-badge">PASS</span>
                                         @else
                                             <span class="rating-number">{{ $margin['rating'] }}</span>
-                                            <div class="stars">
+                                            <div class="stars" @if($margin['rating'] == 2) style="flex-direction: column;" @endif>
                                                 @for($i = 1; $i <= $margin['rating']; $i++)
                                                     <i class="fas fa-star"></i>
                                                 @endfor
