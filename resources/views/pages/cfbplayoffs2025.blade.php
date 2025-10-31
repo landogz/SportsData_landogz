@@ -1296,10 +1296,11 @@ function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId
     
     // Generate stars based on rating
     let starsHtml = '';
+    let ratingNum = 0;
     if (rating === 'Pass' || rating === 'PASS') {
-        starsHtml = '<span class="pass-badge" style="background: #6c757d; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">PASS</span>';
+        // starsHtml = '<span class="pass-badge" style="background: #6c757d; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">PASS</span>';
     } else {
-        const ratingNum = parseInt(rating) || 0;
+        ratingNum = parseInt(rating) || 0;
         for (let i = 0; i < ratingNum; i++) {
             starsHtml += '<i class="fas fa-star" style="color: #ffc107; font-size: 2.2rem;"></i>';
         }
@@ -1315,7 +1316,7 @@ function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId
                         `<h3 class="modal-title">${rating}</h3>`
                     }
                         
-                <div class="modal-result-badge">
+                <div class="modal-result-badge" ${ratingNum === 2 ? 'style="flex-direction: column;"' : ''}>
                     ${starsHtml}
                 </div>
                 
