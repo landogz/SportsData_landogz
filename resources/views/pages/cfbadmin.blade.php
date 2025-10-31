@@ -888,10 +888,18 @@ $(document).on('click', '.set_yesterday', function(e) {
       fetchSettings();
  
       function safeInitDT(selector, options) {
-        if ($.fn.DataTable.isDataTable(selector)) {
-          $(selector).DataTable().clear().destroy();
+        var $table = typeof selector === 'string' ? $(selector) : selector;
+        // Only initialize if table exists
+        if ($table.length === 0 || !$table.is('table')) {
+          return false;
         }
-        $(selector).DataTable(options || {});
+        // Destroy existing DataTable if it exists (can pass jQuery object directly)
+        if ($.fn.DataTable.isDataTable($table)) {
+          $table.DataTable().clear().destroy();
+        }
+        // Initialize DataTable
+        $table.DataTable(options || {});
+        return true;
       }
  
       function fetchAllEmployees() {
@@ -902,10 +910,16 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_good").html(response);
-            safeInitDT('#list_fetchAll', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            // Wait a bit to ensure DOM is updated, then check if table exists
+            setTimeout(function() {
+              var $table = $("#show_all_employees_good").find('table#list_fetchAll');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -914,10 +928,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_bad").html(response);
-            safeInitDT('#list_fetchAll_bad', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_employees_bad").find('table#list_fetchAll_bad');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -926,10 +945,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_ugly").html(response);
-            safeInitDT('#list_fetchAll_ugly', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_employees_ugly").find('table#list_fetchAll_ugly');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -939,10 +963,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_tvgood").html(response);
-            safeInitDT('#list_fetchAll', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_tvgood").find('table#list_fetchAll');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -953,10 +982,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_tvbad").html(response);
-            safeInitDT('#list_fetchAll', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_tvbad").find('table#list_fetchAll');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -966,10 +1000,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_misc").html(response);
-            safeInitDT('#list_fetchAll_misc', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_employees_misc").find('table#list_fetchAll_misc');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -980,10 +1019,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_good_yday").html(response);
-            safeInitDT('#list_fetchAll_yday', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_employees_good_yday").find('table#list_fetchAll_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -992,10 +1036,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_bad_yday").html(response);
-            safeInitDT('#list_fetchAll_bad_yday', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_employees_bad_yday").find('table#list_fetchAll_bad_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1004,10 +1053,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_ugly_yday").html(response);
-            safeInitDT('#list_fetchAll_ugly_yday', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_employees_ugly_yday").find('table#list_fetchAll_ugly_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1017,10 +1071,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_tvgood_yday").html(response);
-            safeInitDT('#list_fetchAll_yday', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_tvgood_yday").find('table#list_fetchAll_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1029,10 +1088,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_tvbad_yday").html(response);
-            safeInitDT('#list_fetchAll_yday', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_tvbad_yday").find('table#list_fetchAll_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1041,10 +1105,15 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_employees_misc_yday").html(response);
-            safeInitDT('#list_fetchAll_misc_yday', {
-              order: [[0, 'asc']],
-              pageLength: 100,
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_employees_misc_yday").find('table#list_fetchAll_misc_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100,
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1057,8 +1126,12 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_settings").html(response);
-            safeInitDT('#settings');
-
+            setTimeout(function() {
+              var $table = $("#show_settings").find('table#settings');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table);
+              }
+            }, 100);
           }
         });
 
@@ -1067,8 +1140,12 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_settings_yday").html(response);
-            safeInitDT('#settings_yday');
-
+            setTimeout(function() {
+              var $table = $("#show_settings_yday").find('table#settings_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table);
+              }
+            }, 100);
           }
         });
       }
