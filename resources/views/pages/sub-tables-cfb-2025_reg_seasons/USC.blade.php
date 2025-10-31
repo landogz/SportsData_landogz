@@ -790,13 +790,18 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t" >
         <h6 class="fourteen-px">TROJANS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        @auth
         <h6 class="fourteen-px">HOME: 1-2 • AWAY: 1-5 • FAVS: 1-6 • DOGS: 1-1</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t" style="    padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/usc.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
+        @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 5px;">
@@ -855,7 +860,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
             </div>
             
-            @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>2025 RESULTS</h6>
@@ -918,40 +922,33 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
             </div>
-            @else
-            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
-                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 16px;">🔒</span>
-                        <span>Login Required</span>
-                    </h6>
-                </div>
-
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div style="flex: 1;">
-                        
-                        <!-- Data Rows for G1 -->
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">and data</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            @endauth
         </div>
+        @else
+        <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">🔒</span>
+                    <span>Login Required</span>
+                </h6>
+            </div>
+
+            <!-- Data Rows -->
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+            </div>
+            
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+            </div>
+            
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">and data</h6>
+            </div>
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+            </div>
+        </div>
+        @endauth
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t">

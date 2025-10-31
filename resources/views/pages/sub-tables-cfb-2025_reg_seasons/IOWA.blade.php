@@ -818,7 +818,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
         <h6 class="fourteen-px">HAWKEYES Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        @auth
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-3 • FAVS: 4-4 • DOGS: 2-1</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa" style="padding: 10px 0px !important;">
