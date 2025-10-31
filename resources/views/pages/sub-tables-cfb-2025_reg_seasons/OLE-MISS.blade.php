@@ -242,6 +242,12 @@
     .team_rank{
         font-size:12px !important;
     }
+    
+    @media (max-width: 768px) {
+        #gameinsights-container-olemiss {
+            margin: 60px 0 26px !important;
+        }
+    }
 </style>
 
 <!--sky-blue TABLE OUTLINE COLOR-->
@@ -1278,7 +1284,7 @@
     
    <!-- Always visible headers -->
    @if($hasData)
-   <div style="margin: 11px 0 26px;">
+   <div id="gameinsights-container-olemiss" style="margin: 11px 0 26px;">
         
         <!-- Right Header - Additional Data -->
         <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentOleMiss()" style="padding: 20px 0px;background-image: url(/img/division.png);">
@@ -1647,46 +1653,46 @@ function makeSingleContainerFloatOM(containerId) {
 
 // Function to make containers float below headers (for initial setup)
 function makeContainersFloatOM() {
-    const weatherContent = document.getElementById('weather-content-olemiss');
-    const rightSideContent = document.getElementById('rightsidehere_olemiss');
+    // const weatherContent = document.getElementById('weather-content-olemiss');
+    // const rightSideContent = document.getElementById('rightsidehere_olemiss');
     
-    if (weatherContent) {
-        const weatherHeader = document.querySelector('[onclick="toggleWeatherContentOleMiss()"]');
-        if (weatherHeader) {
-            const headerRect = weatherHeader.getBoundingClientRect();
-            weatherContent.style.position = 'fixed';
-            weatherContent.style.top = (headerRect.bottom + 10) + 'px';
-            weatherContent.style.left = headerRect.left + 'px';
-            weatherContent.style.width = headerRect.width + 'px';
-            weatherContent.style.zIndex = '1000';
-            weatherContent.style.background = 'white';
-            weatherContent.style.borderRadius = '8px';
-            weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-            weatherContent.style.maxHeight = '80vh';
-            weatherContent.style.overflowY = 'auto';
-            weatherContent.style.display = 'none';
-            weatherContent.style.visibility = 'hidden';
-        }
-    }
+    // if (weatherContent) {
+    //     const weatherHeader = document.querySelector('[onclick="toggleWeatherContentOleMiss()"]');
+    //     if (weatherHeader) {
+    //         const headerRect = weatherHeader.getBoundingClientRect();
+    //         weatherContent.style.position = 'fixed';
+    //         weatherContent.style.top = (headerRect.bottom + 10) + 'px';
+    //         weatherContent.style.left = headerRect.left + 'px';
+    //         weatherContent.style.width = headerRect.width + 'px';
+    //         weatherContent.style.zIndex = '1000';
+    //         weatherContent.style.background = 'white';
+    //         weatherContent.style.borderRadius = '8px';
+    //         weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+    //         weatherContent.style.maxHeight = '80vh';
+    //         weatherContent.style.overflowY = 'auto';
+    //         weatherContent.style.display = 'none';
+    //         weatherContent.style.visibility = 'hidden';
+    //     }
+    // }
     
-    if (rightSideContent) {
-        const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentOleMiss()"]');
-        if (rightSideHeader) {
-            const headerRect = rightSideHeader.getBoundingClientRect();
-            rightSideContent.style.position = 'fixed';
-            rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
-            rightSideContent.style.left = headerRect.left + 'px';
-            rightSideContent.style.width = headerRect.width + 'px';
-            rightSideContent.style.zIndex = '1000';
-            rightSideContent.style.background = 'white';
-            rightSideContent.style.borderRadius = '8px';
-            rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-            rightSideContent.style.maxHeight = '80vh';
-            rightSideContent.style.overflowY = 'auto';
-            rightSideContent.style.display = 'none';
-            rightSideContent.style.visibility = 'hidden';
-        }
-    }
+    // if (rightSideContent) {
+    //     const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentOleMiss()"]');
+    //     if (rightSideHeader) {
+    //         const headerRect = rightSideHeader.getBoundingClientRect();
+    //         rightSideContent.style.position = 'fixed';
+    //         rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
+    //         rightSideContent.style.left = headerRect.left + 'px';
+    //         rightSideContent.style.width = headerRect.width + 'px';
+    //         rightSideContent.style.zIndex = '1000';
+    //         rightSideContent.style.background = 'white';
+    //         rightSideContent.style.borderRadius = '8px';
+    //         rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+    //         rightSideContent.style.maxHeight = '80vh';
+    //         rightSideContent.style.overflowY = 'auto';
+    //         rightSideContent.style.display = 'none';
+    //         rightSideContent.style.visibility = 'hidden';
+    //     }
+    // }
 }
 
 
@@ -1748,15 +1754,15 @@ function toggleRightSideContentOleMiss() {
 
 // Add event listeners (Global - works for any team)
 window.addEventListener('resize', function() {
-    handleResize('weather-container-olemiss', 'rightsidehere_olemiss');
+    // handleResize('weather-container-olemiss', 'rightsidehere_olemiss');
 });
 document.addEventListener('DOMContentLoaded', function() {
     // Initial call
-    handleMobileLayout('weather-container-olemiss', 'rightsidehere_olemiss');
+    // handleMobileLayout('weather-container-olemiss', 'rightsidehere_olemiss');
     
     // Call again after a short delay to ensure content is loaded
     setTimeout(function() {
-        handleMobileLayout('weather-container-olemiss', 'rightsidehere_olemiss');
+        // handleMobileLayout('weather-container-olemiss', 'rightsidehere_olemiss');
     }, 500);
 });
 

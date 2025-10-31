@@ -304,6 +304,15 @@ document.addEventListener('DOMContentLoaded', function() {
     .purple-yellow-auburn-solid-table-auburn .fourteen-px{
         font-size: 13px !important;
     }
+    @media (max-width: 768px) {
+        #gameinsights-container-auburn {
+            margin: 60px 0 26px !important;
+        }
+        #weather-container-auburn-head {
+            margin-top: 20px; !important;
+        }
+    }
+  
 </style>
 
 <!--purple-yellow-auburn TABLE OUTLINE COLOR-->
@@ -867,7 +876,7 @@ document.addEventListener('DOMContentLoaded', function() {
      @endphp
      
     @if($hasData)
-    <div style="margin: 20px 0;">
+    <div id="weather-container-auburn-head" style="margin: 20px 0;">
        <!-- Left Header - Weather -->
        <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentAuburn()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
             <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
@@ -1322,7 +1331,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
    <!-- Always visible headers -->
    @if($hasData)
-   <div style="margin: 25px 0 26px;">
+   <div id="gameinsights-container-auburn" style="margin: 25px 0 26px;">
         
         <!-- Right Header - Additional Data -->
         <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentAuburn()" style="padding: 20px 0px;background-image: url(/img/division.png);">
@@ -1793,15 +1802,15 @@ function toggleRightSideContentAuburn() {
 
 // Add event listeners (Global - works for any team)
 window.addEventListener('resize', function() {
-    handleResize('weather-container-auburn', 'rightsidehere_auburn');
+    // handleResize('weather-container-auburn', 'rightsidehere_auburn');
 });
 document.addEventListener('DOMContentLoaded', function() {
     // Initial call
-    handleMobileLayout('weather-container-auburn', 'rightsidehere_auburn');
+    // handleMobileLayout('weather-container-auburn', 'rightsidehere_auburn');
     
     // Call again after a short delay to ensure content is loaded
     setTimeout(function() {
-        handleMobileLayout('weather-container-auburn', 'rightsidehere_auburn');
+        // handleMobileLayout('weather-container-auburn', 'rightsidehere_auburn');
     }, 500);
 });
 

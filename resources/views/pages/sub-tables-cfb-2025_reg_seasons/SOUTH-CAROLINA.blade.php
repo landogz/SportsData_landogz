@@ -297,6 +297,11 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
+    @media (max-width: 768px) {
+        #gameinsights-container-scarolina {
+            margin: 60px 0 26px !important;
+        }
+    }
 </style>
 
 <!--purple-yellow-scarolina TABLE OUTLINE COLOR-->
@@ -1377,7 +1382,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
    <!-- Always visible headers -->
    @if($hasData)
-   <div style="margin: 26px 0 26px;">
+   <div id="gameinsights-container-scarolina" style="margin: 26px 0 26px;">
         
         <!-- Right Header - Additional Data -->
         <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentSouthCarolina()" style="padding: 20px 0px;background-image: url(/img/division.png);">
@@ -1844,15 +1849,15 @@ function toggleRightSideContentSouthCarolina() {
 
 // Add event listeners (Global - works for any team)
 window.addEventListener('resize', function() {
-    handleResize('weather-container-scarolina', 'rightsidehere_scarolina');
+    // handleResize('weather-container-scarolina', 'rightsidehere_scarolina');
 });
 document.addEventListener('DOMContentLoaded', function() {
     // Initial call
-    handleMobileLayout('weather-container-scarolina', 'rightsidehere_scarolina');
+    // handleMobileLayout('weather-container-scarolina', 'rightsidehere_scarolina');
     
     // Call again after a short delay to ensure content is loaded
     setTimeout(function() {
-        handleMobileLayout('weather-container-scarolina', 'rightsidehere_scarolina');
+        // handleMobileLayout('weather-container-scarolina', 'rightsidehere_scarolina');
     }, 500);
 });
 
