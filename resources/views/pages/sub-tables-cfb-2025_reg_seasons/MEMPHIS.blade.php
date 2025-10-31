@@ -918,6 +918,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
             </div>
+           
         </div>
         @else
         <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -945,7 +946,6 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         @endauth
-        </div>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-memphis">

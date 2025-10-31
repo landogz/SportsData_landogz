@@ -941,7 +941,6 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         @endauth
-        </div>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-unlv">
