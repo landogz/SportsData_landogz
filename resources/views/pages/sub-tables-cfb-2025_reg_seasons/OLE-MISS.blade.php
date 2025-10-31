@@ -943,6 +943,32 @@
 
             </div>
         </div>
+        @else
+        <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">🔒</span>
+                    <span>Login Required</span>
+                </h6>
+            </div>
+
+            <!-- Data Rows -->
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+            </div>
+            
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+            </div>
+            
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">and data</h6>
+            </div>
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+            </div>
+        </div>
+        @endauth
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -1009,13 +1035,7 @@
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
                 @auth
-                    @auth
                     <h6>4-5</h6>
-                    @else
-                    <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                        <span style="font-size: 12px;">🔒</span>
-                    </h6>
-                    @endauth
                 @else
                 <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 12px;">🔒</span>
