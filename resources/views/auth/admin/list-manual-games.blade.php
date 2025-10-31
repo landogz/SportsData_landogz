@@ -3,7 +3,7 @@
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold mb-0 text-primary">
-            <i class="bi bi-calendar2-event"></i> NFL Upcoming Games
+            <i class="bi bi-calendar2-event"></i> CBF RVNG EDIT
         </h2>
         
     </div>
