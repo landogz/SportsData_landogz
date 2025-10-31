@@ -452,11 +452,19 @@ $baseQuery = DB::query()
             END AS team_name
         "),
         DB::raw("
-               CASE 
-    WHEN (scores.home_score + scores.away_score) = 0 OR scores.description != 'FINAL' THEN ''
-    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'W'
-    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'W'
-    ELSE 'L'
+CASE 
+    WHEN (COALESCE(ABS(scores.home_score), 0) + COALESCE(ABS(scores.away_score), 0)) = 0 
+         OR scores.period != 'FINAL' THEN ''
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' 
+         AND ABS(scores.home_score) > ABS(scores.away_score) THEN 'W'
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' 
+         AND ABS(scores.home_score) < ABS(scores.away_score) THEN 'L'
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' 
+         AND ABS(scores.home_score) > ABS(scores.away_score) THEN 'L'
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' 
+         AND ABS(scores.home_score) < ABS(scores.away_score) THEN 'W'
+    WHEN ABS(scores.home_score) = ABS(scores.away_score) THEN 'T'
+    ELSE '0'
 END AS straight_up_result
         "),
         DB::raw("
