@@ -109,7 +109,7 @@ public function update(Request $request, $event_id)
 
 //     return redirect()->route('games.index')->with('success', 'Game updated successfully!');
 // }
-    public function index(Request $request)
+public function index(Request $request)
 {
 $games = DB::table('upcoming_events')
     ->where('league', 2)
@@ -148,7 +148,51 @@ $paginatedGames = new LengthAwarePaginator(
 
 return view('auth.admin.list-manual-games', ['games' => $paginatedGames]);
 }
+public function index2(Request $request)
+{
+   $games = DB::table('odds as o')
+    ->leftJoin('teams as t', 'o.team_id', '=', 't.Team_id')
+    ->where('o.league_id', 2)
+    ->select([
+        'o.event_id',
+        DB::raw('MIN(o.event_datetime_input) AS event_datetime_input'),
+        DB::raw("
+            GROUP_CONCAT(
+                DISTINCT 
+                CASE 
+                    WHEN o.side = 'HOME' THEN CONCAT('@ ', t.team_name)
+                    ELSE t.team_name
+                END
+                ORDER BY o.side ASC SEPARATOR ' vs '
+            ) AS event_name
+        "),
+        DB::raw('MAX(o.rvng) AS rvng') // ✅ now from odds
+    ])
+    ->groupBy('o.event_id')
+    ->paginate(10);
 
+return view('auth.admin.list-manual-games', compact('games'));
+}
+public function updateRvng(Request $request)
+{
+    $request->validate([
+        'event_id' => 'required|integer',
+        'rvng' => 'nullable|string|max:255',
+    ]);
+
+    // Update all odds records with this event_id
+    \DB::table('odds')
+        ->where('event_id', $request->event_id)
+        ->update([
+            'rvng' => $request->rvng,
+            'updated_at' => now(),
+        ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'RVNG updated successfully for this event.',
+    ]);
+}
 public function datatable(Request $request)
 {
     $query = DB::table('upcoming_events')

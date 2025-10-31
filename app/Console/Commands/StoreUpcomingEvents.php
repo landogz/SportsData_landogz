@@ -47,9 +47,9 @@ class StoreUpcomingEvents extends Command
                 DB::raw("
                     CASE 
                         WHEN (scores.home_score + scores.away_score) = 0 THEN ''
-                        WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
-                        WHEN odds_data.side = 'AWAY' AND scores.away_score > scores.home_score THEN 'L'
-                        ELSE 'W'
+                        WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'W'
+                        WHEN odds_data.side = 'AWAY' AND scores.away_score > scores.home_score THEN 'W'
+                        ELSE 'L'
                     END AS straight_up_result
                 "),
                 DB::raw("

@@ -164,7 +164,7 @@ $query1 = DB::table('odds as odds1')
         'odds2.event_datetime_input',
                   DB::raw("'' AS ats_series"),
         DB::raw("'' AS game_no_mrt"),
-        DB::raw("'' AS rvng")
+        'odds2.rvng'
     ]);
 
 // ✅ Second query (upcoming_events)
@@ -286,7 +286,7 @@ END AS straight_up_result
             END AS WLP
         "),
         'odds_data.team_id',
-        DB::raw("'' as rvng"),
+         'odds_data.rvng',
         'odds_data.created_at'
     ]);
 
@@ -349,7 +349,7 @@ $upcomingOdds = DB::table('odds as odds1')
         DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
         DB::raw("'' AS WLP"),
         'odds2.team_id',
-        DB::raw("'' AS rvng"),
+         'odds2.rvng',
         DB::raw('odds2.event_datetime_input AS created_at')
     ]);
 
