@@ -476,19 +476,19 @@ Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::clas
 
 Route::get('/fetchCbfTouchdownGames', [CbftouchdownManageController::class, 'cbfFetch'])->name('CbfFetch');
 
-	//nfl touchdown manage. 
+	//nfl touchdown manage. ss
 
-Route::get('/nflgames/add', [NfltouchdownManageController::class, 'create'])->name('nfl.create');
-Route::post('/nflStore', [NfltouchdownManageController::class, 'store'])->name('nflgames.store');
-Route::get('/nflgames', [NfltouchdownManageController::class, 'index'])->name('nflgames.index'); // list games
-Route::get('/nflcurrentgames', [NfltouchdownManageController::class, 'index2'])->name('nflcurrentgames.index2');
+Route::get('/nflgames/add', [NfltouchdownManageController::class, 'create'])->name('nfl.create')->middleware('auth');
+Route::post('/nflStore', [NfltouchdownManageController::class, 'store'])->name('nflgames.store')->middleware('auth');
+Route::get('/nflgames', [NfltouchdownManageController::class, 'index'])->name('nflgames.index')->middleware('auth'); // list games
+Route::get('/nflcurrentgames', [NfltouchdownManageController::class, 'index2'])->name('nflcurrentgames.index2')->middleware('auth');
 // Route::post('/update-rvng', [NFLController::class, 'updateRvng'])->name('update.rvng');
-Route::post('/update-rvng', [NfltouchdownManageController::class, 'updateRvng'])->name('update.rvng');
-Route::post('/nflgames/update-rvng', [NfltouchdownManageController::class, 'updateRvng'])->name('nflgames.updateRvng'); // list games
-Route::get('/nflgames/datatable', [NfltouchdownManageController::class, 'datatable'])->name('nflgames.datatable');
-Route::get('/nflgames/{id}/edit', [NfltouchdownManageController::class, 'edit'])->name('nflgames.edit');
-Route::post('/nflupcoming-event/{event_id}/update-pair', [NfltouchdownManageController::class, 'update'])->name('nflgames.update');
-Route::delete('/nflgames/{event_id}/delete', [NfltouchdownManageController::class, 'destroy'])->name('nflgames.destroy');
+Route::post('/update-rvng', [NfltouchdownManageController::class, 'updateRvng'])->name('update.rvng')->middleware('auth');
+Route::post('/nflgames/update-rvng', [NfltouchdownManageController::class, 'updateRvng'])->name('nflgames.updateRvng')->middleware('auth'); // list games
+Route::get('/nflgames/datatable', [NfltouchdownManageController::class, 'datatable'])->name('nflgames.datatable')->middleware('auth');
+Route::get('/nflgames/{id}/edit', [NfltouchdownManageController::class, 'edit'])->name('nflgames.edit')->middleware('auth');
+Route::post('/nflupcoming-event/{event_id}/update-pair', [NfltouchdownManageController::class, 'update'])->name('nflgames.update')->middleware('auth');
+Route::delete('/nflgames/{event_id}/delete', [NfltouchdownManageController::class, 'destroy'])->name('nflgames.destroy')->middleware('auth');
 
 
 Route::get('/fetchNflTouchdownGames', [NfltouchdownManageController::class, 'index2025_reg_dynamic'])->name('index2025_reg_dynamic');
