@@ -171,7 +171,7 @@ public function index2(Request $request)
     ->groupBy('o.event_id')
     ->paginate(10);
 
-return view('auth.admin.list-manual-games', compact('games'));
+return view('auth.admin.list-manual-games_rvng', compact('games'));
 }
 public function updateRvng(Request $request)
 {
