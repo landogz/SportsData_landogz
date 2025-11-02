@@ -476,7 +476,7 @@ Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::clas
 
 Route::get('/fetchCbfTouchdownGames', [CbftouchdownManageController::class, 'cbfFetch'])->name('CbfFetch');
 
-	//nfl touchdown manage. 
+	//nfl touchdown manage. ss
 
 Route::get('/nflgames/add', [NfltouchdownManageController::class, 'create'])->name('nfl.create')->middleware('auth');
 Route::post('/nflStore', [NfltouchdownManageController::class, 'store'])->name('nflgames.store')->middleware('auth');
