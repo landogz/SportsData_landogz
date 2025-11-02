@@ -182,7 +182,7 @@ return view('auth.admin.list-manual-games-nfl', ['games' => $paginatedGames]);
     ->groupBy('o.event_id')
     ->paginate(10);
 
-return view('auth.admin.list-manual-games-nfl', compact('games'));
+return view('auth.admin.list-manual-games-nfl_rvng', compact('games'));
     }
 public function updateRvng(Request $request)
 {
