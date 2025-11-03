@@ -570,6 +570,7 @@ data-bs-backdrop="static" aria-hidden="true">
                         <option value="CB">CB</option>
                         <option value="P">P</option>
                         <option value="PK">PK</option>
+                        <option value="TE">TE</option>
                       </select>
                     </div>
                   </div>
