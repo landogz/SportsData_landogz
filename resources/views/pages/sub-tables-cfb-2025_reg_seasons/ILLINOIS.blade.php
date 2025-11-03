@@ -1375,7 +1375,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     
    <!-- Always visible headers -->
-   <div id="gameinsights-container-illinois" style="margin: 28px 0 26px;">
+   <div id="gameinsights-container-illinois" style="margin: 29px 0 26px;">
         
         <!-- Right Header - Additional Data -->
         <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($margins) && $margins && count($margins) > 0) ? 'toggleRightSideContentIllinois()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
