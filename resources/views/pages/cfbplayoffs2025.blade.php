@@ -1006,7 +1006,9 @@
                                     padding: 5px;
                                     text-align: justify;
                                 }
-
+       .text-warning {
+    color:purple !important;
+}
 </style>
 
 

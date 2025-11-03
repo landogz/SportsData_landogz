@@ -45,6 +45,9 @@
 .cke_notifications_area {
     display: none !important;
 }
+.bg-warning {
+    background-color: purple !important;
+}
   </style>
 
   <div class="pagetitle">
