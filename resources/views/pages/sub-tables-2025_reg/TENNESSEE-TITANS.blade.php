@@ -631,13 +631,13 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
              -->
 
-            <tr>
+            <!-- <tr>
                 <td class="first-column">LA CHARGERS</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
                 <td class="categories-border-right">11/2</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
+            </tr> -->
             
 
             <tr>
