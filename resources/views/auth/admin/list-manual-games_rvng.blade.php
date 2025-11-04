@@ -1,85 +1,43 @@
 @extends('layouts.default')
 @section('content')
 <style>
-/* Make both RVNG inputs exactly the same width */
-.rvng-input {
-    width: 100px !important;
-    text-align: center;
-}
-
-/* Optional: make them visually consistent with Save button height */
-.rvng-input, 
-.save-rvng {
-    height: 32px !important;
-    line-height: 32px;
-    padding: 0 8px;
-}
-
-/* Optional: keep column width balanced */
-th:nth-child(5),
-th:nth-child(6),
-td:nth-child(5),
-td:nth-child(6) {
-    width: 130px;
-}
-/* 🟢 Make both inputs uniform and centered */
-.rvng-input {
-    width: 180px;         /* increased width */
-    min-width: 140px;     /* ensures minimum size stays consistent */
-    text-align: center;
-    display: inline-block;
-    transition: all 0.2s ease-in-out;
-}
-
-/* 🟢 Make sure the Save button matches input height */
-.save-rvng {
-    height: 32px;
-    padding: 0 12px;
-}
-
-/* 🟢 Keep table clean and aligned */
+/* Adjust table spacing and alignment */
 .table td, .table th {
-    vertical-align: middle !important;
+    vertical-align: middle;
+    padding: 10px 12px;
 }
 
-/* 🟡 Adjust widths for medium screens (like tablets) */
-@media (max-width: 992px) {
-    .rvng-input {
-        width: 80px;
-        font-size: 0.85rem;
-    }
-    .save-rvng {
-        padding: 0 8px;
-        font-size: 0.85rem;
-    }
+/* Make Home/Away RVNG columns aligned and equal */
+.rvng-input {
+    width: 150px;
+    text-align: center;
+    margin-right: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 0.9rem;
+    display: inline-block;
 }
 
-/* 🔵 Adjust for small screens (like phones) */
-@media (max-width: 576px) {
-    table {
-        font-size: 0.8rem;
-    }
+/* Make both RVNG columns consistent width */
+.table th:nth-child(5),
+.table th:nth-child(6),
+.table td:nth-child(5),
+.table td:nth-child(6) {
+    width: 160px;
+}
 
-    .rvng-input {
-        width: 100%;
-        min-width: unset;
-        margin-bottom: 4px;
-    }
+/* Add space between Away RVNG and Action button */
+.save-rvng {
+    margin-left: 5px;
+}
 
-    .save-rvng {
-        width: 100%;
-        margin-top: 4px;
-    }
-
-    /* Stack Home and Away RVNG vertically on narrow screens */
-    td:nth-child(5),
-    td:nth-child(6) {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+/* Optional: make columns more readable */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f8f9fa;
 }
 </style>
+
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold mb-0 text-primary">
