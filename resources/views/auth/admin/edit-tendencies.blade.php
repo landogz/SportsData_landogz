@@ -352,7 +352,7 @@
                                     </div>
                                     <div class="col-md-9">
                                         <label class="form-label">Description</label>
-                                        <input type="text" class="form-control tendency-description" name="g1[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description">
+                                        <input type="text" class="form-control tendency-description" name="g1[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description" maxlength="25">
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label">Result</label>
@@ -388,7 +388,7 @@
                                     </div>
                                     <div class="col-md-9">
                                         <label class="form-label">Description</label>
-                                        <input type="text" class="form-control tendency-description" name="g2[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description">
+                                        <input type="text" class="form-control tendency-description" name="g2[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description" maxlength="25">
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label">Result</label>
@@ -424,7 +424,7 @@
                                     </div>
                                     <div class="col-md-9">
                                         <label class="form-label">Description</label>
-                                        <input type="text" class="form-control tendency-description" name="g3[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description">
+                                        <input type="text" class="form-control tendency-description" name="g3[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description" maxlength="25">
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label">Result</label>
