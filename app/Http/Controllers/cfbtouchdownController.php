@@ -176,7 +176,8 @@ class cfbtouchdownController extends Controller
                 'updated_at' => $margin->updated_at,    
                 'title' => $margin->team_id == $id ? $margin->text1 : $margin->text3,
                 'synopsis' => $margin->team_id == $id ? $margin->text2 : $margin->text4,
-                'image_display' => $image_display
+                'image_display' => $image_display,
+                'Active' => $margin->Active
             ];
         })->toArray();
     }

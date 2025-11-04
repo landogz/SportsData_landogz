@@ -26,6 +26,346 @@
   <!-- Template Main CSS File -->
   <link href="{{ asset('rolan/assets/css/style.css') }}" rel="stylesheet">
 
+  <!-- Professional Sidebar Styles -->
+  <style>
+    /* Professional Sidebar Styling */
+    #sidebar {
+        background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.08);
+        border-right: 1px solid #e9ecef;
+    }
+
+    .sidebar-nav {
+        padding: 1rem 0;
+    }
+
+    .sidebar-nav .nav-item {
+        margin-bottom: 0.25rem;
+    }
+
+    .sidebar-nav .nav-link {
+        padding: 0.85rem 1.5rem;
+        color: #495057;
+        font-weight: 500;
+        border-radius: 0;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        position: relative;
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar-nav .nav-link i {
+        font-size: 1.1rem;
+        margin-right: 0.75rem;
+        width: 20px;
+        text-align: center;
+        color: #6c757d;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar-nav .nav-link span {
+        flex: 1;
+        font-size: 0.95rem;
+    }
+
+    .sidebar-nav .nav-link:hover {
+        background: linear-gradient(90deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0.05) 100%);
+        color: #007bff;
+        border-left-color: #007bff;
+        padding-left: 1.75rem;
+    }
+
+    .sidebar-nav .nav-link:hover i {
+        color: #007bff;
+        transform: scale(1.1);
+    }
+
+    .sidebar-nav .nav-link.active {
+        background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        border-left-color: #0056b3;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    .sidebar-nav .nav-link.active i {
+        color: white;
+    }
+
+    /* Collapsible Menu Items */
+    .sidebar-nav .nav-item[data-bs-toggle="collapse"] .nav-link {
+        position: relative;
+    }
+
+    .sidebar-nav .nav-item[data-bs-toggle="collapse"] .nav-link .bi-chevron-down {
+        transition: transform 0.3s ease;
+        margin-left: auto;
+        font-size: 0.8rem;
+    }
+
+    .sidebar-nav .nav-item[data-bs-toggle="collapse"] .nav-link[aria-expanded="true"] .bi-chevron-down {
+        transform: rotate(180deg);
+    }
+
+    .sidebar-nav .nav-item[data-bs-toggle="collapse"] .nav-link[aria-expanded="true"],
+    .sidebar-nav .nav-item[data-bs-toggle="collapse"] .nav-link:not(.collapsed) {
+        background: linear-gradient(90deg, rgba(0, 123, 255, 0.15) 0%, rgba(0, 123, 255, 0.08) 100%);
+        color: #007bff;
+        border-left-color: #007bff;
+    }
+
+    /* Submenu Items */
+    .nav-content {
+        background: rgba(248, 249, 250, 0.5);
+        padding-left: 0.5rem;
+    }
+
+    .nav-content .nav-link {
+        padding: 0.7rem 1.5rem 0.7rem 3rem;
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: #6c757d;
+        border-left: 2px solid transparent;
+    }
+
+    .nav-content .nav-link i {
+        font-size: 0.95rem;
+        margin-right: 0.6rem;
+    }
+
+    .nav-content .nav-link:hover {
+        background: linear-gradient(90deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0.05) 100%);
+        color: #007bff;
+        border-left-color: #007bff;
+        padding-left: 3.25rem;
+    }
+
+    .nav-content .nav-link.active {
+        background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+        color: white !important;
+        border-left-color: #0056b3;
+        font-weight: 600;
+        box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+    }
+
+    .nav-content .nav-link.active i {
+        color: white !important;
+    }
+
+    /* Smooth Collapse Animation */
+    .nav-content.collapse {
+        transition: height 0.35s ease;
+    }
+
+    .nav-content.collapsing {
+        transition: height 0.35s ease;
+    }
+
+    /* Logo Section */
+    .logo {
+        padding: 1rem 1.5rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .logo span {
+        font-weight: 700;
+        font-size: 1.2rem;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Header Enhancement - Professional Design */
+    .header {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border-bottom: 2px solid #e9ecef;
+        padding: 0.75rem 0;
+        height: auto;
+        min-height: 60px;
+    }
+
+    .header .logo {
+        padding: 0;
+        margin: 0;
+        border-bottom: none;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .header .logo:hover {
+        transform: scale(1.02);
+    }
+
+    .header .logo img {
+        height: 45px;
+        width: auto;
+        margin-right: 0.75rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .header .logo:hover img {
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    }
+
+    .header .logo span {
+        font-size: 1.4rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        transition: all 0.3s ease;
+    }
+
+    .header .logo:hover span {
+        background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .toggle-sidebar-btn {
+        font-size: 1.5rem;
+        color: #495057;
+        transition: all 0.3s ease;
+        padding: 0.5rem;
+        border-radius: 8px;
+    }
+
+    .toggle-sidebar-btn:hover {
+        background: rgba(0, 123, 255, 0.1);
+        color: #007bff;
+        transform: scale(1.1);
+    }
+
+    .header-nav .nav-profile {
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        border: 2px solid transparent;
+    }
+
+    .header-nav .nav-profile:hover {
+        background: linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0.05) 100%);
+        border-color: rgba(0, 123, 255, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+    }
+
+    .header-nav .nav-profile img {
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .header-nav .nav-profile:hover img {
+        border-color: #007bff;
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+    }
+
+    .header-nav .nav-profile span {
+        font-weight: 600;
+        color: #495057;
+        transition: color 0.3s ease;
+    }
+
+    .header-nav .nav-profile:hover span {
+        color: #007bff;
+    }
+
+    /* Dropdown Menu Styling */
+    .header-nav .dropdown-menu {
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        border: 1px solid #e9ecef;
+        padding: 0.5rem 0;
+        margin-top: 0.5rem;
+    }
+
+    .header-nav .dropdown-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 1rem;
+        border-radius: 12px 12px 0 0;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .header-nav .dropdown-header img {
+        border: 3px solid #007bff;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+    }
+
+    .header-nav .dropdown-header h6 {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-top: 0.5rem;
+    }
+
+    .header-nav .dropdown-header .badge {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+    }
+
+    .header-nav .dropdown-item {
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+        color: #495057;
+        font-weight: 500;
+    }
+
+    .header-nav .dropdown-item i {
+        margin-right: 0.75rem;
+        color: #6c757d;
+        transition: color 0.3s ease;
+    }
+
+    .header-nav .dropdown-item:hover {
+        background: linear-gradient(90deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0.05) 100%);
+        color: #007bff;
+        padding-left: 2rem;
+    }
+
+    .header-nav .dropdown-item:hover i {
+        color: #007bff;
+    }
+
+    .header-nav .dropdown-divider {
+        margin: 0.5rem 0;
+        border-color: #e9ecef;
+    }
+
+    /* Active Page Indicator */
+    .sidebar-nav .nav-link[href="{{ request()->url() }}"],
+    .sidebar-nav .nav-link[href="{{ request()->fullUrl() }}"] {
+        background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        border-left-color: #0056b3;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    .sidebar-nav .nav-link[href="{{ request()->url() }}"] i,
+    .sidebar-nav .nav-link[href="{{ request()->fullUrl() }}"] i {
+        color: white;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .sidebar-nav .nav-link {
+            padding: 0.75rem 1rem;
+        }
+
+        .nav-content .nav-link {
+            padding: 0.6rem 1rem 0.6rem 2rem;
+        }
+    }
+  </style>
+
 </head>
 
 
@@ -36,9 +376,9 @@
   <header id="header" class="header fixed-top d-flex align-items-center">
 
     <div class="d-flex align-items-center justify-content-between">
-      <a href="index.html" class="logo d-flex align-items-center">
-        <img src="{{ asset('rolan/assets/img/logo.png') }}" alt="">
-        <span class="d-none d-lg-block">SPORTSDATA</span>
+      <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center">
+        <img src="{{ asset('img/newsletter-img.png') }}" alt="SportsData Logo" style="height: 45px; width: auto; margin-right: 0.75rem; border-radius: 8px;">
+        <span class="d-none d-lg-block" style="font-size: 1.4rem; font-weight: 700; background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">SPORTSDATA</span>
       </a>
       <i class="bi bi-list toggle-sidebar-btn"></i>
     </div><!-- End Logo -->
@@ -379,6 +719,103 @@
 
   <!-- Template Main JS File -->
   <script src="{{ asset('rolan/assets/js/main.js') }}"></script>
+
+  <!-- Sidebar Active State Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get current URL
+        const currentUrl = window.location.href;
+        const currentPath = window.location.pathname;
+
+        // Find all nav links (both main and submenu items)
+        const navLinks = document.querySelectorAll('.sidebar-nav .nav-link');
+        
+        navLinks.forEach(function(link) {
+            const href = link.getAttribute('href');
+            
+            if (href && href !== '#' && !href.startsWith('#')) {
+                // Normalize paths for comparison
+                const linkPath = href.split('?')[0]; // Remove query strings
+                
+                // Check if the link matches the current URL or path
+                if (currentUrl.includes(linkPath) || currentPath === linkPath || 
+                    (currentPath.startsWith(linkPath) && linkPath !== '/')) {
+                    
+                    // Add active class
+                    link.classList.add('active');
+                    
+                    // Expand parent collapse if it's a submenu item
+                    const parentCollapse = link.closest('.nav-content');
+                    if (parentCollapse) {
+                        const parentId = parentCollapse.id;
+                        const parentToggle = document.querySelector(`[data-bs-target="#${parentId}"]`);
+                        
+                        if (parentToggle && parentCollapse.classList.contains('collapse')) {
+                            // Use Bootstrap 5 collapse API
+                            const bsCollapse = new bootstrap.Collapse(parentCollapse, {
+                                toggle: false
+                            });
+                            bsCollapse.show();
+                            
+                            // Update parent toggle attributes
+                            parentToggle.setAttribute('aria-expanded', 'true');
+                            parentToggle.classList.remove('collapsed');
+                            parentCollapse.classList.add('show');
+                        }
+                    }
+                }
+            }
+        });
+
+        // Also check route names for more accurate matching
+        // Check if any route in the current path matches menu items
+        const routePatterns = [
+            '/cfb4', '/cfbsettings', '/cfbsousettings', '/cbfgames',
+            '/nfl4', '/nflsettings', '/nflsousettings', '/nflgames',
+            '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
+            '/nba4', '/mlbsettings', '/blogs'
+        ];
+
+        routePatterns.forEach(function(pattern) {
+            if (currentPath.includes(pattern)) {
+                // Find all collapses and check if any contain this pattern
+                const allCollapses = document.querySelectorAll('.nav-content');
+                allCollapses.forEach(function(collapse) {
+                    const linksInCollapse = collapse.querySelectorAll('.nav-link');
+                    let shouldExpand = false;
+                    
+                    linksInCollapse.forEach(function(link) {
+                        const href = link.getAttribute('href');
+                        if (href && href.includes(pattern)) {
+                            shouldExpand = true;
+                        }
+                    });
+                    
+                    if (shouldExpand) {
+                        const parentId = collapse.id;
+                        const parentToggle = document.querySelector(`[data-bs-target="#${parentId}"]`);
+                        
+                        if (parentToggle && collapse.classList.contains('collapse')) {
+                            // Expand the dropdown
+                            const bsCollapse = new bootstrap.Collapse(collapse, {
+                                toggle: false
+                            });
+                            bsCollapse.show();
+                            
+                            // Update parent toggle button
+                            parentToggle.setAttribute('aria-expanded', 'true');
+                            parentToggle.classList.remove('collapsed');
+                            collapse.classList.add('show');
+                            
+                            // Add active styling to parent toggle
+                            parentToggle.classList.add('active');
+                        }
+                    }
+                });
+            }
+        });
+    });
+  </script>
 
 </body>
 </html>

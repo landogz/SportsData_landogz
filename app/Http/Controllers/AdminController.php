@@ -358,7 +358,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
      $allTeamsWithNfl4 = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.Gtendy', 'nfl4s.GData', 'nfl4s.foe', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'today') // Additional condition on 'game yday/today'
      ->get();
 
@@ -377,7 +377,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
      $allTeamsWithNfl4_yesterday = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.Gtendy', 'nfl4s.GData', 'nfl4s.foe', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'yesterday') // Additional condition on 'game yday/today'
      ->get();
 
@@ -576,6 +576,16 @@ public function nfl4update(Request $request)
                 ->where('game', 'today')
                 ->update(['series' => $value]);
 
+        } elseif ($validated['column'] === 'Gtendy') {
+            // Convert empty string to null for Gtendy field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the Gtendy field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['Gtendy' => $value]);
+
         } else {
             // For other columns, use the original logic
             DB::table('nfl4s')
@@ -608,7 +618,7 @@ public function fetchSettings_nfl4(Request $request) {
     // Generate the HTML output
     $output = '';
     if ($employees->count() > 0) {
-        $output .= '<table class="table table-hover" id="settings">
+        $output .= '<table class="table table-hover" id="settings_wrapper">
         <thead> 
             <tr>
                 <th>Middle Text</th>
@@ -702,7 +712,7 @@ public function cfb4(){
      // Perform the INNER JOIN between cfb4s and teams based on team_id and id
      $allTeamsWithCfb4 = DB::table('cfb4s')
      ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
-     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.Gtendy', 'cfb4s.GData', 'cfb4s.foe', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('cfb4s.game', 'today') // Additional condition on 'game yday/today'
      ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
      ->get();
@@ -722,7 +732,7 @@ public function cfb4(){
      // Perform the INNER JOIN between cfb4s and teams based on team_id and id for yesterday
      $allTeamsWithCfb4_yesterday = DB::table('cfb4s')
      ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
-     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.Gtendy', 'cfb4s.GData', 'cfb4s.foe', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('cfb4s.game', 'yesterday') // Additional condition on 'game yday/today'
      ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
      ->get();
@@ -929,6 +939,37 @@ public function cfb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['series' => $value]);
 
+        } elseif ($validated['column'] === 'Gtendy') {
+            // Convert empty string to null for Gtendy field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the Gtendy field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['Gtendy' => $value]);
+
+        } elseif ($validated['column'] === 'GData') {
+            // Handle GData JSON column
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Validate JSON if value is provided
+            if ($value !== null) {
+                json_decode($value);
+                if (json_last_error() !== JSON_ERROR_NONE) {
+                    return response()->json([
+                        'success' => false, 
+                        'message' => 'Invalid JSON format for GData'
+                    ]);
+                }
+            }
+            
+            // Update the GData field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['GData' => $value]);
+
         } else {
             // For other columns, use the original logic
             DB::table('cfb4s')
@@ -945,6 +986,238 @@ public function cfb4update(Request $request)
             'success' => false, 
             'message' => 'Error updating: ' . $e->getMessage()
         ]);
+    }
+}
+
+public function editTendencies($id)
+{
+    // Get the team data with GData
+    $team = DB::table('cfb4s')
+        ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
+        ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Gtendy', 'cfb4s.GData', 'teams.team_name')
+        ->where('cfb4s.id', $id)
+        ->where('cfb4s.game', 'today')
+        ->first();
+    
+    if (!$team) {
+        abort(404, 'Team not found');
+    }
+    
+    // Parse GData JSON
+    $gdata = [];
+    if ($team->GData) {
+        $decoded = json_decode($team->GData, true);
+        if ($decoded && is_array($decoded)) {
+            $gdata = $decoded;
+        }
+    }
+    
+    // Ensure all arrays exist
+    if (!isset($gdata['g1']) || !is_array($gdata['g1'])) $gdata['g1'] = [];
+    if (!isset($gdata['g2']) || !is_array($gdata['g2'])) $gdata['g2'] = [];
+    if (!isset($gdata['g3']) || !is_array($gdata['g3'])) $gdata['g3'] = [];
+    
+    // Ensure each array has at least 3 items
+    while (count($gdata['g1']) < 3) {
+        $gdata['g1'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g2']) < 3) {
+        $gdata['g2'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g3']) < 3) {
+        $gdata['g3'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    
+    return view('auth.admin.edit-tendencies', compact('team', 'gdata'));
+}
+
+public function saveTendencies(Request $request, $id)
+{
+    try {
+        // Get raw data from request
+        $g1 = $request->input('g1', []);
+        $g2 = $request->input('g2', []);
+        $g3 = $request->input('g3', []);
+        $gtendy = $request->input('gtendy');
+        
+        // Build GData structure - ensure all items are included even if empty
+        $gdata = [
+            'g1' => [],
+            'g2' => [],
+            'g3' => []
+        ];
+        
+        // Process each group
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            $groupData = $request->input($group, []);
+            if (is_array($groupData)) {
+                foreach ($groupData as $item) {
+                    if (is_array($item)) {
+                        $gdata[$group][] = [
+                            'sequence' => $item['sequence'] ?? '',
+                            'description' => $item['description'] ?? '',
+                            'image_url' => $item['image_url'] ?? '',
+                            'active' => isset($item['active']) && ($item['active'] == '1' || $item['active'] == 1 || $item['active'] === true) ? true : false
+                        ];
+                    }
+                }
+            }
+        }
+        
+        // Ensure at least 3 items in each array (pad with empty if needed)
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            while (count($gdata[$group]) < 3) {
+                $gdata[$group][] = [
+                    'sequence' => '',
+                    'description' => '',
+                    'image_url' => '',
+                    'active' => false
+                ];
+            }
+        }
+        
+        // Convert to JSON (compact format)
+        $gdataJson = json_encode($gdata);
+        
+        // Update database
+        $updateData = ['GData' => $gdataJson];
+        if ($gtendy && in_array($gtendy, ['G1', 'G2', 'G3'])) {
+            $updateData['Gtendy'] = $gtendy;
+        }
+        
+        DB::table('cfb4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Tendencies saved successfully',
+            'data' => $gdata // Return saved data for debugging
+        ]);
+        
+    } catch (\Exception $e) {
+    return response()->json([
+        'success' => false,
+        'message' => 'Error saving tendencies: ' . $e->getMessage(),
+        'trace' => $e->getTraceAsString()
+    ]);
+    }
+}
+
+public function editNfl4Tendencies($id)
+{
+    // Get the team data with GData
+    $team = DB::table('nfl4s')
+        ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
+        ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Gtendy', 'nfl4s.GData', 'teams.team_name')
+        ->where('nfl4s.id', $id)
+        ->where('nfl4s.game', 'today')
+        ->first();
+    
+    if (!$team) {
+        abort(404, 'Team not found');
+    }
+    
+    // Parse GData JSON
+    $gdata = [];
+    if ($team->GData) {
+        $decoded = json_decode($team->GData, true);
+        if ($decoded && is_array($decoded)) {
+            $gdata = $decoded;
+        }
+    }
+    
+    // Ensure all arrays exist
+    if (!isset($gdata['g1']) || !is_array($gdata['g1'])) $gdata['g1'] = [];
+    if (!isset($gdata['g2']) || !is_array($gdata['g2'])) $gdata['g2'] = [];
+    if (!isset($gdata['g3']) || !is_array($gdata['g3'])) $gdata['g3'] = [];
+    
+    // Ensure each array has at least 4 items (for NFL4)
+    while (count($gdata['g1']) < 4) {
+        $gdata['g1'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g2']) < 4) {
+        $gdata['g2'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g3']) < 4) {
+        $gdata['g3'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    
+    return view('auth.admin.edit-tendencies-nfl4', compact('team', 'gdata'));
+}
+
+public function saveNfl4Tendencies(Request $request, $id)
+{
+    try {
+        // Get raw data from request
+        $g1 = $request->input('g1', []);
+        $g2 = $request->input('g2', []);
+        $g3 = $request->input('g3', []);
+        $gtendy = $request->input('gtendy');
+        
+        // Build GData structure - ensure all items are included even if empty
+        $gdata = [
+            'g1' => [],
+            'g2' => [],
+            'g3' => []
+        ];
+        
+        // Process each group
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            $groupData = $request->input($group, []);
+            if (is_array($groupData)) {
+                foreach ($groupData as $item) {
+                    if (is_array($item)) {
+                        $gdata[$group][] = [
+                            'sequence' => $item['sequence'] ?? '',
+                            'description' => $item['description'] ?? '',
+                            'image_url' => $item['image_url'] ?? '',
+                            'active' => isset($item['active']) && ($item['active'] == '1' || $item['active'] == 1 || $item['active'] === true) ? true : false
+                        ];
+                    }
+                }
+            }
+        }
+        
+        // Ensure at least 4 items in each array (pad with empty if needed) - for NFL4
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            while (count($gdata[$group]) < 4) {
+                $gdata[$group][] = [
+                    'sequence' => '',
+                    'description' => '',
+                    'image_url' => '',
+                    'active' => false
+                ];
+            }
+        }
+        
+        // Convert to JSON (compact format)
+        $gdataJson = json_encode($gdata);
+        
+        // Update database
+        $updateData = ['GData' => $gdataJson];
+        if ($gtendy && in_array($gtendy, ['G1', 'G2', 'G3'])) {
+            $updateData['Gtendy'] = $gtendy;
+        }
+        
+        DB::table('nfl4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Tendencies saved successfully',
+            'data' => $gdata // Return saved data for debugging
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving tendencies: ' . $e->getMessage(),
+            'trace' => $e->getTraceAsString()
+        ], 500);
     }
 }
 
