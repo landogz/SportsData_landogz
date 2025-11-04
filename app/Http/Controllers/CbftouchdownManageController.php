@@ -148,41 +148,56 @@ $paginatedGames = new LengthAwarePaginator(
 
 return view('auth.admin.list-manual-games', ['games' => $paginatedGames]);
 }
-public function index2(Request $request)
+public function index2()
 {
-   $games = DB::table('odds as o')
-    ->leftJoin('teams as t', 'o.team_id', '=', 't.Team_id')
-    ->where('o.league_id', 2)
-    ->select([
-        'o.event_id',
-        DB::raw('MIN(o.event_datetime_input) AS event_datetime_input'),
-        DB::raw("
-            GROUP_CONCAT(
-                DISTINCT 
-                CASE 
-                    WHEN o.side = 'HOME' THEN CONCAT('@ ', t.team_name)
-                    ELSE t.team_name
-                END
-                ORDER BY o.side ASC SEPARATOR ' vs '
-            ) AS event_name
-        "),
-        DB::raw('MAX(o.rvng) AS rvng') // ✅ now from odds
-    ])
-    ->groupBy('o.event_id')
-    ->paginate(10);
+    $games = DB::table('odds as o')
+        ->leftJoin('teams as t', 'o.team_id', '=', 't.Team_id')
+        ->where('o.league_id', 2)
+        ->select([
+            'o.event_id',
+            DB::raw('MIN(o.event_datetime_input) AS event_datetime_input'),
 
-return view('auth.admin.list-manual-games_rvng', compact('games'));
+            // 🏈 Combine teams into event name
+            DB::raw("
+                GROUP_CONCAT(
+                    DISTINCT 
+                    CASE 
+                        WHEN o.side = 'HOME' THEN CONCAT('@ ', t.team_name)
+                        ELSE t.team_name
+                    END
+                    ORDER BY o.side ASC SEPARATOR ' vs '
+                ) AS event_name
+            "),
+
+            // 🏠 Home RVNG
+            DB::raw("
+                MAX(CASE WHEN o.side = 'HOME' THEN o.rvng END) AS home_rvng
+            "),
+
+            // 🏃‍♂️ Away RVNG
+            DB::raw("
+                MAX(CASE WHEN o.side = 'AWAY' THEN o.rvng END) AS away_rvng
+            ")
+        ])
+        ->groupBy('o.event_id')
+        ->orderBy('event_datetime_input', 'desc')
+        ->paginate(10);
+
+    return view('auth.admin.list-manual-games-nfl_rvng', compact('games'));
 }
+
 public function updateRvng(Request $request)
 {
     $request->validate([
         'event_id' => 'required|integer',
+        'side' => 'required|in:HOME,AWAY',
         'rvng' => 'nullable|string|max:255',
     ]);
 
-    // Update all odds records with this event_id
+    // Update only the matching event + side
     \DB::table('odds')
         ->where('event_id', $request->event_id)
+        ->where('side', $request->side)
         ->update([
             'rvng' => $request->rvng,
             'updated_at' => now(),
@@ -190,7 +205,7 @@ public function updateRvng(Request $request)
 
     return response()->json([
         'success' => true,
-        'message' => 'RVNG updated successfully for this event.',
+        'message' => "RVNG updated successfully for {$request->side} team.",
     ]);
 }
 public function datatable(Request $request)
