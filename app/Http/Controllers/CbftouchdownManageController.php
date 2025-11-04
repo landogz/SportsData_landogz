@@ -183,7 +183,7 @@ public function index2()
         ->orderBy('event_datetime_input', 'desc')
         ->paginate(10);
 
-    return view('auth.admin.list-manual-games-nfl_rvng', compact('games'));
+    return view('auth.admin.list-manual-games_rvng', compact('games'));
 }
 
 public function updateRvng(Request $request)
@@ -208,6 +208,7 @@ public function updateRvng(Request $request)
         'message' => "RVNG updated successfully for {$request->side} team.",
     ]);
 }
+
 public function datatable(Request $request)
 {
     $query = DB::table('upcoming_events')
