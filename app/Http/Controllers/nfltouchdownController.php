@@ -287,7 +287,7 @@ END AS straight_up_result
         "),
         'odds_data.team_id',
          'odds_data.rvng',
-        'odds_data.created_at'
+        'odds_data.event_datetime_input as created_at'
     ]);
 
 
