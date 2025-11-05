@@ -79,7 +79,8 @@ class cfbtouchdownController extends Controller
     $injuriesData = [];
     $marginsData = [];
     $games = []; 
-    $teamStats = []; 
+    $teamStats = [];
+    $tendenciesData = []; 
 
 
     foreach ($teamIds as $team => $id) {
@@ -180,6 +181,24 @@ class cfbtouchdownController extends Controller
                 'Active' => $margin->Active
             ];
         })->toArray();
+        
+        // Fetch tendencies data from cfb4s table
+        $cfb4Data = DB::table('cfb4s')
+            ->where('team_id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if ($cfb4Data && $cfb4Data->Gdata) {
+            $tendenciesData[$team] = [
+                'data' => json_decode($cfb4Data->Gdata, true),
+                'gtendy' => $cfb4Data->Gtendy ?? 'G1'
+            ];
+        } else {
+            $tendenciesData[$team] = [
+                'data' => null,
+                'gtendy' => 'G1'
+            ];
+        }
     }
 
 
@@ -504,7 +523,7 @@ $teamStats[$teamName] = $baseQuery
     : 'Week 00';
 
 
-    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','weatherData','injuriesData','marginsData','games','teamStats'));
+    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','weatherData','injuriesData','marginsData','games','teamStats','tendenciesData'));
    
         // return view('pages.cfbplayoffs');
     }
