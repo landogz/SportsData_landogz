@@ -225,9 +225,14 @@
     <div class="">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div></div>
-            <a href="{{ route('nfl.create') }}" class="btn-add">
-                <i class="bi bi-plus-circle me-2"></i> Add New Game
-            </a>
+            <div class="d-flex gap-2">
+                <a href="{{ route('nflcurrentgames.index2') }}" class="btn-add" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);">
+                    <i class="bi bi-calendar2-event me-2"></i> Current Games
+                </a>
+                <a href="{{ route('nfl.create') }}" class="btn-add">
+                    <i class="bi bi-plus-circle me-2"></i> Add New Game
+                </a>
+            </div>
         </div>
 
         <div class="main-card">

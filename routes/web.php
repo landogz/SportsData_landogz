@@ -213,6 +213,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/fetchSettings_nfl4', [AdminController::class, 'fetchSettings_nfl4'])->name('fetchSettings_nfl4')->middleware('auth');	
 	Route::get('/editSettings_nfl4', [AdminController::class, 'editSettings_nfl4'])->name('editSettings_nfl4')->middleware('auth');
 	Route::post('/updateSettings_nfl4', [AdminController::class, 'updateSettings_nfl4'])->name('updateSettings_nfl4')->middleware('auth');
+	Route::get('/nfl4/{id}/edit-tendencies', [AdminController::class, 'editNfl4Tendencies'])->name('nfl4.editTendencies')->middleware('auth');
+	Route::post('/nfl4/{id}/save-tendencies', [AdminController::class, 'saveNfl4Tendencies'])->name('nfl4.saveTendencies')->middleware('auth');
 
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
@@ -537,6 +539,8 @@ Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']
 Route::get('/cfb4', [AdminController::class, 'cfb4'])->name('cfb4')->middleware('auth');
 Route::post('/cfb4/cfb4update', 'AdminController@cfb4update')->name('cfb4.cfb4update')->middleware('auth');
 Route::post('/cfb4/cfb4clear', 'AdminController@cfb4clear')->name('cfb4.cfb4clear')->middleware('auth');
+Route::get('/cfb4/{id}/edit-tendencies', [AdminController::class, 'editTendencies'])->name('cfb4.editTendencies')->middleware('auth');
+Route::post('/cfb4/{id}/save-tendencies', [AdminController::class, 'saveTendencies'])->name('cfb4.saveTendencies')->middleware('auth');
 Route::post('/cfb4/setyesterday_cfb4', 'AdminController@setyesterday_cfb4')->name('cfb4.setyesterday_cfb4')->middleware('auth');
 Route::get('/fetchSettings_cfb4', [AdminController::class, 'fetchSettings_cfb4'])->name('fetchSettings_cfb4')->middleware('auth');
 Route::get('/editSettings_cfb4', [AdminController::class, 'editSettings_cfb4'])->name('editSettings_cfb4')->middleware('auth');

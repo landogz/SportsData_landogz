@@ -430,7 +430,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td class="first-column" style="text-align: center !important;"></td>
+                <td class="first-column" style="text-align: center !important;">Z</td>
             </tr>
              
      <tr>

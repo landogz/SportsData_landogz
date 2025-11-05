@@ -4,54 +4,216 @@
 
   <link href="https://cdn.datatables.net/2.0.4/css/dataTables.dataTables.css" rel="stylesheet">
   <link href="https://cdn.datatables.net/responsive/3.0.2/css/responsive.dataTables.css" rel="stylesheet">
-  <div class="pagetitle">
-      <h1>CFB2Mins</h1>
-      <nav>
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="#">Home</a></li>
-          <li class="breadcrumb-item active">CFB2Mins Settings</li>
-        </ol>
-      </nav>
+
+<!-- Professional Styles -->
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-weight: 700;
+        font-size: 2.2rem;
+        margin: 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: ">";
+        color: rgba(255,255,255,0.7);
+    }
+    
+    .breadcrumb-item a {
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .breadcrumb-item a:hover {
+        color: white;
+        text-decoration: underline;
+        opacity: 1;
+    }
+    
+    .breadcrumb-item.active {
+        color: white;
+    }
+    
+    .main-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        border: none;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+    
+    .section-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-bottom: 3px solid #007bff;
+        padding: 1.5rem 2rem;
+        margin: 0;
+    }
+    
+    .section-title {
+        font-weight: 700;
+        color: #2c3e50;
+        font-size: 1.3rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+    
+    .section-title i {
+        margin-right: 0.75rem;
+        color: #007bff;
+        font-size: 1.4rem;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 0.25rem 1rem;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .btn {
+        border-radius: 10px;
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 123, 255, 0.4);
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+    
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
+    }
+    
+    .btn-warning {
+        background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+        border: none;
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+    }
+    
+    .btn-warning:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
+    }
+    
+    .nav-pills .nav-link {
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .nav-pills .nav-link.active {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+    .fade:not(.show) {
+    opacity: 0;
+    display: none !important;
+}
+</style>
+
+<div class="container-fluid">
+    <!-- Professional Header -->
+    <div class="page-header">
+        <div class="p-2">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">CFB2Mins Settings</li>
+                </ol>
+            </nav>
+            <h1>CFB2Mins</h1>
+        </div>
     </div>
 
 
-    <section class="section">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="card">
-            <div class="card-body">
-              <h5 class="card-title">GAME</h5>
-
-              <!-- Pills Tabs -->
-              <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">TODAY</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false"  tabindex="-1">YESTERDAY</button>
-                </li>
-              </ul>
+    <div class="">
+        <!-- Main Card -->
+        <div class="main-card">
+            <!-- Game Section Header -->
+            <div class="section-header">
+                <h5 class="section-title">
+                    <i class="bi bi-calendar-event"></i>
+                    GAME
+                </h5>
+            </div>
+            
+            <div class="card-body p-3">
+                <!-- Pills Tabs -->
+                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">TODAY</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link " id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false"  tabindex="-1">YESTERDAY</button>
+                  </li>
+                </ul>
               <div class="tab-content pt-2" id="myTabContent">
                 <div class="tab-pane fade  active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
                     <section class="section">
                         <div class="row">
                           <div class="col-lg-12">
 
-                            <div class="card">
-                              <div class="card-body">
-                                <div class="card-body d-flex justify-content-between align-items-center">
-                                    <h5 class="card-title">TODAY'S TAB SETTINGS</h5>
-
-                                    <!-- Buttons aligned to the right -->
-                                    <div>
-                                        <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
-                                            <i class="bi-plus-circle me-2"></i>Add New CFB2Mins
-                                        </button>
-                                        <button type="button" class="btn btn-primary rounded-pill set_yesterday">
-                                            <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
-                                        </button>
-                                    </div>
-                                </div>
+                      <!-- Today's Settings Section -->
+                      <div class="main-card">
+                          <div class="section-header d-flex justify-content-between align-items-center">
+                              <h5 class="section-title">
+                                  <i class="bi bi-calendar-day"></i>
+                                  TODAY'S TAB SETTINGS
+                              </h5>
+                              <!-- Buttons aligned to the right -->
+                              <div>
+                                  <button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                                      <i class="bi-plus-circle me-2"></i>Add New CFB2Mins
+                                  </button>
+                                  <button type="button" class="btn btn-primary set_yesterday">
+                                      <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
+                                  </button>
+                              </div>
+                          </div>
+                          
+                          <div class="card-body p-3">
 
 
 
@@ -67,10 +229,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The Good</h5>
-
+                      <!-- The Good Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-check-circle"></i>
+                                  The Good
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_good">
                                   <div style="text-align:center;">
@@ -83,9 +251,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The Bad</h5>
+                      <!-- The Bad Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-x-circle"></i>
+                                  The Bad
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_bad">
                                   <div style="text-align:center;">
@@ -98,9 +273,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The Ugly</h5>
+                      <!-- The Ugly Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-exclamation-triangle"></i>
+                                  The Ugly
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_ugly">
                                   <div style="text-align:center;">
@@ -113,9 +295,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The TV Good</h5>
+                      <!-- The TV Good Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-tv"></i>
+                                  The TV Good
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_tvgood">
                                   <div style="text-align:center;">
@@ -128,9 +317,16 @@
                               </div>
                             </div>
                             
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The TV Bad</h5>
+                      <!-- The TV Bad Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-tv"></i>
+                                  The TV Bad
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_tvbad">
                                   <div style="text-align:center;">
@@ -143,9 +339,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">Misc</h5>
+                      <!-- Misc Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-list-ul"></i>
+                                  Misc
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_misc">
                                   <div style="text-align:center;">
@@ -167,9 +370,16 @@
                         <div class="row">
                           <div class="col-lg-12">
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">YESTERDAY'S TAB SETTINGS</h5>
+                      <!-- Yesterday's Settings Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-calendar-day"></i>
+                                  YESTERDAY'S TAB SETTINGS
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
 
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_settings_yday">
@@ -183,10 +393,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The Good</h5>
-
+                      <!-- The Good Yday Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-check-circle"></i>
+                                  The Good
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_good_yday">
                                   <div style="text-align:center;">
@@ -199,9 +415,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The Bad</h5>
+                      <!-- The Bad Yday Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-x-circle"></i>
+                                  The Bad
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_bad_yday">
                                   <div style="text-align:center;">
@@ -214,9 +437,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The Ugly</h5>
+                      <!-- The Ugly Yday Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-exclamation-triangle"></i>
+                                  The Ugly
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_ugly_yday">
                                   <div style="text-align:center;">
@@ -229,9 +459,16 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The TV Good</h5>
+                      <!-- The TV Good Yday Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-tv"></i>
+                                  The TV Good
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_tvgood_yday">
                                   <div style="text-align:center;">
@@ -244,9 +481,16 @@
                               </div>
                             </div>
                             
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">The TV Bad</h5>
+                      <!-- The TV Bad Yday Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-tv"></i>
+                                  The TV Bad
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_tvbad_yday">
                                   <div style="text-align:center;">
@@ -259,17 +503,21 @@
                               </div>
                             </div>
 
-                            <div class="card">
-                              <div class="card-body">
-                              <div class="card-body d-flex justify-content-between align-items-center">
-                              <h5 class="card-title">Misc</h5>
-                                <div>
-                                        <button type="button" class="btn btn-primary rounded-pill set_ghost">
-                                            <i class="bi-bookmark-plus-fill me-2"></i>Set All to Ghost
-                                        </button>
-                                    </div>
-                                </div>
-                                
+                      <!-- Misc Yday Section -->
+                      <div class="main-card">
+                          <div class="section-header d-flex justify-content-between align-items-center">
+                              <h5 class="section-title">
+                                  <i class="bi bi-list-ul"></i>
+                                  Misc
+                              </h5>
+                              <div>
+                                  <button type="button" class="btn btn-primary set_ghost">
+                                      <i class="bi-bookmark-plus-fill me-2"></i>Set All to Ghost
+                                  </button>
+                              </div>
+                          </div>
+                          
+                          <div class="card-body p-3">
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_misc_yday">
                                   <div style="text-align:center;">
@@ -288,16 +536,10 @@
                     </section>
                 </div>
               </div>
-
             </div>
-          </div>
-
         </div>
-
-        
-
-      </div>
-    </section>
+    </div>
+</div>
 
 
 
@@ -1126,12 +1368,7 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_settings").html(response);
-            setTimeout(function() {
-              var $table = $("#show_settings").find('table#settings');
-              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
-                safeInitDT($table);
-              }
-            }, 100);
+            // Table is now a simple table, no DataTable initialization
           }
         });
 
@@ -1140,12 +1377,7 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_settings_yday").html(response);
-            setTimeout(function() {
-              var $table = $("#show_settings_yday").find('table#settings_yday');
-              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
-                safeInitDT($table);
-              }
-            }, 100);
+            // Table is now a simple table, no DataTable initialization
           }
         });
       }

@@ -9,66 +9,220 @@
 
 <link href="https://cdn.datatables.net/2.0.4/css/dataTables.dataTables.css" rel="stylesheet">
 <link href="https://cdn.datatables.net/responsive/3.0.2/css/responsive.dataTables.css" rel="stylesheet">
-  <style>
+
+<!-- Professional Styles -->
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-weight: 700;
+        font-size: 2.2rem;
+        margin: 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: ">";
+        color: rgba(255,255,255,0.7);
+    }
+    
+    .breadcrumb-item a {
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .breadcrumb-item a:hover {
+        color: white;
+        text-decoration: underline;
+        opacity: 1;
+    }
+    
+    .breadcrumb-item.active {
+        color: white;
+    }
+    
+    .main-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        border: none;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+    
+    .section-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-bottom: 3px solid #007bff;
+        padding: 1.5rem 2rem;
+        margin: 0;
+    }
+    
+    .section-title {
+        font-weight: 700;
+        color: #2c3e50;
+        font-size: 1.3rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+    
+    .section-title i {
+        margin-right: 0.75rem;
+        color: #007bff;
+        font-size: 1.4rem;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 0.25rem 1rem;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .btn {
+        border-radius: 10px;
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 123, 255, 0.4);
+    }
+    
+    .btn-warning {
+        background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+        border: none;
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+    }
+    
+    .btn-warning:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
+    }
+    
+    .btn-info {
+        background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+        border: none;
+        box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+        color: white;
+    }
+    
+    .btn-info:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(111, 66, 193, 0.4);
+        color: white;
+        background: linear-gradient(135deg, #5a32a3 0%, #4a2a8a 100%);
+    }
+    
     /* Change the background color of the row when hovered */
-.table tbody tr:hover {
-    background-color: #f1f1f1; /* Light gray background */
-    cursor: pointer; /* Change cursor to indicate clickable item */
-}
-/* Apply borders between table columns */
-.table th, .table td {
-    border-right: 1px solid #ddd; /* Add border between columns */
-}
+    .table tbody tr:hover {
+        background-color: #f1f1f1; /* Light gray background */
+        cursor: pointer; /* Change cursor to indicate clickable item */
+    }
+    /* Apply borders between table columns */
+    .table th, .table td {
+        border-right: 1px solid #ddd; /* Add border between columns */ */
+        align-content: center !important;
+    }
 
-/* Remove the right border on the last column */
-.table th:last-child, .table td:last-child {
-    border-right: none;
-}
+    /* Remove the right border on the last column */
+    .table th:last-child, .table td:last-child {
+        border-right: none;
+    }
 
-/* Apply a border between rows */
-.table tbody tr {
-    border-bottom: 1px solid #ddd; /* Add border between rows */
-}
+    /* Apply a border between rows */
+    .table tbody tr {
+        border-bottom: 1px solid #ddd; /* Add border between rows */
+    }
 
-/* Add hover effect */
-.table tbody tr:hover {
-    background-color: #f1f1f1;
-    cursor: pointer;
-}
+    .active-checkbox {
+        transform: scale(1.5); /* Adjust the scale to make it bigger */
+        -webkit-transform: scale(1.5); /* For Safari */
+        -moz-transform: scale(1.5); /* For Firefox */
+        margin: 5px; /* Optional: Add some spacing around the checkbox */
+    }
+    .cke_notifications_area {
+        display: none !important;
+    }
+    .bg-warning {
+        background-color: purple !important;
+    }
+    
+    .nav-pills .nav-link {
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .nav-pills .nav-link.active {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+    
+    .conference-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+</style>
 
-.active-checkbox {
-    transform: scale(1.5); /* Adjust the scale to make it bigger */
-    -webkit-transform: scale(1.5); /* For Safari */
-    -moz-transform: scale(1.5); /* For Firefox */
-    margin: 5px; /* Optional: Add some spacing around the checkbox */
-}
-.cke_notifications_area {
-    display: none !important;
-}
-.bg-warning {
-    background-color: purple !important;
-}
-  </style>
-
-  <div class="pagetitle">
-      <h1>CFB 4 Point Play</h1>
-      <nav>
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="#">Home</a></li>
-          <li class="breadcrumb-item active">CFB 4 Point Play Settings</li>
-        </ol>
-      </nav>
+<div class="container-fluid">
+    <!-- Professional Header -->
+    <div class="page-header">
+        <div class="p-2">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">CFB 4 Point Play Settings</li>
+                </ol>
+            </nav>
+            <h1>CFB 4 Point Play</h1>
+        </div>
     </div>
 
-
-    <section class="section">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="card">
-
-            <div class="card-body">
-                <h5 class="card-title">GAME</h5>
-  
+    <div class="">
+        <!-- Main Card -->
+        <div class="main-card">
+            <!-- Game Section Header -->
+            <div class="section-header">
+                <h5 class="section-title">
+                    <i class="bi bi-calendar-event"></i>
+                    GAME
+                </h5>
+            </div>
+            
+            <div class="card-body p-3">
                 <!-- Pills Tabs -->
                 <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
                   <li class="nav-item" role="presentation">
@@ -80,28 +234,28 @@
                 </ul>
                 <div class="tab-content pt-2" id="myTabContent">
                   <div class="tab-pane fade  active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
-                      <section class="section">
-                          <div class="row">
-                            <div class="col-lg-12">
-  
-                              <div class="card">
-                                <div class="card-body">
-                                  <div class="card-body d-flex justify-content-between align-items-center">
-                                      <h5 class="card-title">TODAY'S TAB SETTINGS</h5>
-  
-                                      <!-- Buttons aligned to the right -->
-                                      <div>
-                                          <button type="button" class="btn btn-warning rounded-pill me-2 btn-clear-all">
-                                            <i class="fas fa-trash-alt me-2"></i>Clear All Today's Data
-                                          </button>
-                                          <button type="button" class="btn btn-primary rounded-pill set_yesterday">
-                                              <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
-                                          </button>
-                                          <button type="button" class="btn btn-info rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#injuriesModal">
-                                              <i class="fas fa-user-injured me-2"></i>Manage Additional Information
-                                          </button>
-                                      </div>
-                                  </div>
+                      <!-- Today's Settings Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-calendar-day"></i>
+                                  TODAY'S TAB SETTINGS
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
+                              <!-- Buttons -->
+                              <div class="d-flex justify-content-end gap-2 mb-3">
+                                  <button type="button" class="btn btn-warning btn-clear-all">
+                                    <i class="fas fa-trash-alt me-2"></i>Clear All Today's Data
+                                  </button>
+                                  <button type="button" class="btn btn-primary set_yesterday">
+                                      <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
+                                  </button>
+                                  <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#injuriesModal">
+                                      <i class="fas fa-user-injured me-2"></i>Manage Additional Information
+                                  </button>
+                              </div>
 
                                   <div id="show_settings">
                                     <div style="text-align:center;">
@@ -122,151 +276,147 @@
                                     </div>
                                   </div> --}}
 
-                                <section class="section">
-                                    <div class="row">
-                                    <div class="col-lg-12">
+                              <div class="table-responsive">
+                                  <table class="table table-bordered text-center">
+                                      <tbody id="tableBody">
+                                          @php
+                                              // Group teams by conference
+                                              $teamsByConference = $teamsWithCfb4->groupBy('conference');
+                                          @endphp
+                                  
+                                          @foreach ($teamsByConference as $conference => $teams)
+                                              <!-- Conference Header -->
+                                              <tr class="conference-header  bg-dark text-white" >
+                                                  <td colspan="13" style="text-align: center;">
+                                                      {{ $conference }}
+                                                  </td>
+                                              </tr>
 
-                                                <table class="table table-bordered text-center">
-                                                    <tbody id="tableBody">
-                                                        @php
-                                                            // Group teams by conference
-                                                            $teamsByConference = $teamsWithCfb4->groupBy('conference');
-                                                        @endphp
-                                                
-                                                        @foreach ($teamsByConference as $conference => $teams)
-                                                            <!-- Conference Header -->
-                                                            <tr class="conference-header">
-                                                                <td colspan="11" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
-                                                                    {{ $conference }}
-                                                                </td>
-                                                            </tr>
-
-                                                            <tr>
-                                                                <th  width="20">Active</th>
-                                                                <th>Team Name</th>
-                                                                <th>Logo</th>
-                                                                <th>Line</th>
-                                                                <th>Home</th>
-                                                                <th>Favs</th>
-                                                                <th>Away</th>
-                                                                <th>Dogs</th>
-                                                                <th>Foe</th>
-                                                                <th>Series</th>
-                                                                <th>Status</th>
-                                                                <th>Actions</th>
-                                                            </tr>
-                                                
-                                                            <!-- Team Rows -->
-                                                            @foreach ($teams as $team)
-                                                                <tr data-id="{{ $team->cfb4s_id }}">
-                                                                    <td>
-                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->cfb4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
-                                                                    </td>
-                                                                    <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
-                                                                    <td contenteditable="false" class="editable" data-column="logo">
-                                                                        @if($team->logo)
-                                                                        <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: 50px; height: 50px;">
-                                                                        @else
-                                                                            No logo available
-                                                                        @endif
-                                                                    </td>
-                                                                    <td contenteditable="true" class="editable" data-column="line">{{ $team->line }}</td>
-                                                                    <td contenteditable="true" class="editable" data-column="home">{{ $team->home }}</td>
-                                                                    <td contenteditable="true" class="editable" data-column="favs">{{ $team->favs }}</td>
-                                                                    <td contenteditable="true" class="editable" data-column="away">{{ $team->away }}</td>
-                                                                    <td contenteditable="true" class="editable" data-column="dogs">{{ $team->dogs }}</td>
-                                                                    <td>
-                                                                        <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
-                                                                            <select class="form-select foe-select" data-id="{{ $team->cfb4s_id }}" data-column="foe" style="flex: 1;">
-                                                                                <option value="">Select Opponent</option>
-                                                                                @foreach ($allCfbTeams as $opponent)
-                                                                                    @if($opponent->team_id != $team->team_id)
-                                                                                        @php
-                                                                                            // Get the team nickname from teams_name table
-                                                                                            $opponentNickname = DB::table('teams_name')
-                                                                                                ->where('team_id', $opponent->team_id)
-                                                                                                ->value('team_nickname');
-                                                                                        @endphp
-                                                                                        <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
-                                                                                            {{ $opponent->team_name }} ({{ $opponentNickname }})
-                                                                                        </option>
-                                                                                    @endif
-                                                                                @endforeach
-                                                                            </select>
-                                                                            <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
-                                                                                @if($team->foe)
-                                                                                    @php
-                                                                                        $foeTeam = DB::table('teams')
-                                                                                            ->where('team_id', $team->foe)
-                                                                                            ->first();
-                                                                                    @endphp
-                                                                                    @if($foeTeam)
-                                                                                        <img src="{{ asset($foeTeam->logo) }}" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
-                                                                                    @endif
-                                                                                @endif
-                                                                            </div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <select class="form-select series-select" data-id="{{ $team->cfb4s_id }}" data-column="series">
-                                                                            <option value="">Select Series</option>
-                                                                            <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
-                                                                            <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
-                                                                            <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
-                                                                        </select>
-                                                                    </td>
-                                                                    <td>
-                                                                        <select class="form-select status-select" data-id="{{ $team->cfb4s_id }}" data-column="status">
-                                                                            <option value="">Select Here</option>
-                                                                            <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
-                                                                            <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
-                                                                            <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
-                                                                            <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
-                                                                            <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
-                                                                            <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
-                                                                        </select>
-                                                                    </td>
-                                                                    <td width="200">
-                                                                        <!-- Save Button with Icon -->
-                                                                        {{-- <button class="btn btn-success btn-save">
-                                                                            <i class="fas fa-save"></i> Save
-                                                                        </button> --}}
-                                                                        &nbsp;
-                                                                        <!-- Clear Button with Icon -->
-                                                                        <button class="btn btn-warning btn-clear">
-                                                                            <i class="fas fa-trash-alt"></i> Clear
-                                                                        </button>
-                                                                    </td>
-                                                                    
-                                                                </tr>
-                                                            @endforeach
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-
-
-                                    </div>
-                                    </div>
-                                </section>
-
-                                  <!-- End Table with stripped rows -->
-                                </div>
+                                              <tr>
+                                                  <th  width="20">Active</th>
+                                                  <th>Team Name</th>
+                                                  <th>Logo</th>
+                                                  <th>Line</th>
+                                                  <th>Home</th>
+                                                  <th>Favs</th>
+                                                  <th>Away</th>
+                                                  <th>Dogs</th>
+                                                  <th>G Default</th>
+                                                  <th>Foe</th>
+                                                  <th>Series</th>
+                                                  <th>Status</th>
+                                                  <th>Actions</th>
+                                              </tr>
+                                  
+                                              <!-- Team Rows -->
+                                              @foreach ($teams as $team)
+                                                  <tr data-id="{{ $team->cfb4s_id }}" style="align-content: center !important;">
+                                                      <td>
+                                                          <input type="checkbox" class="active-checkbox" data-id="{{ $team->cfb4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                      </td>
+                                                      <td contenteditable="false" class="editable" data-column="name" style="align-content: center !important;">{{ $team->team_name }}</td>
+                                                      <td contenteditable="false" class="editable" data-column="logo">
+                                                          @if($team->logo)
+                                                          <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: 50px; height: 50px;">
+                                                          @else
+                                                              No logo available
+                                                          @endif
+                                                      </td>
+                                                      <td contenteditable="true" class="editable" data-column="line" style="align-content: center !important;">{{ $team->line }}</td>
+                                                      <td contenteditable="true" class="editable" data-column="home" style="align-content: center !important;">{{ $team->home }}</td>
+                                                      <td contenteditable="true" class="editable" data-column="favs" style="align-content: center !important;">{{ $team->favs }}</td>
+                                                      <td contenteditable="true" class="editable" data-column="away" style="align-content: center !important;">{{ $team->away }}</td>
+                                                      <td contenteditable="true" class="editable" data-column="dogs" style="align-content: center !important;">{{ $team->dogs }}</td>
+                                                      <td style="align-content: center !important;">
+                                                          <select class="form-select gtendy-select" data-id="{{ $team->cfb4s_id }}" data-column="Gtendy">
+                                                              <option value="">Select G Default</option>
+                                                              <option value="G1" {{ (isset($team->Gtendy) && $team->Gtendy == 'G1') ? 'selected' : '' }}>G1</option>
+                                                              <option value="G2" {{ (isset($team->Gtendy) && $team->Gtendy == 'G2') ? 'selected' : '' }}>G2</option>
+                                                              <option value="G3" {{ (isset($team->Gtendy) && $team->Gtendy == 'G3') ? 'selected' : '' }}>G3</option>
+                                                          </select>
+                                                      </td>
+                                                      <td width="350" style="align-content: center !important;">
+                                                          <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                              <select class="form-select foe-select" data-id="{{ $team->cfb4s_id }}" data-column="foe" style="flex: 1;">
+                                                                  <option value="">Select Opponent</option>
+                                                                  @foreach ($allCfbTeams as $opponent)
+                                                                      @if($opponent->team_id != $team->team_id)
+                                                                          @php
+                                                                              // Get the team nickname from teams_name table
+                                                                              $opponentNickname = DB::table('teams_name')
+                                                                                  ->where('team_id', $opponent->team_id)
+                                                                                  ->value('team_nickname');
+                                                                          @endphp
+                                                                          <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
+                                                                              {{ $opponent->team_name }} ({{ $opponentNickname }})
+                                                                          </option>
+                                                                      @endif
+                                                                  @endforeach
+                                                              </select>
+                                                              <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                  @if($team->foe)
+                                                                      @php
+                                                                          $foeTeam = DB::table('teams')
+                                                                              ->where('team_id', $team->foe)
+                                                                              ->first();
+                                                                      @endphp
+                                                                      @if($foeTeam)
+                                                                          <img src="{{ asset($foeTeam->logo) }}" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                      @endif
+                                                                  @endif
+                                                              </div>
+                                                          </div>
+                                                      </td>
+                                                      <td style="align-content: center !important;">
+                                                          <select class="form-select series-select" data-id="{{ $team->cfb4s_id }}" data-column="series">
+                                                              <option value="">Select Series</option>
+                                                              <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                              <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                              <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
+                                                          </select>
+                                                      </td>
+                                                      <td style="align-content: center !important;">
+                                                          <select class="form-select status-select" data-id="{{ $team->cfb4s_id }}" data-column="status">
+                                                              <option value="">Select Here</option>
+                                                              <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                              <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                              <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                              <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                              <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                              <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                          </select>
+                                                      </td>
+                                                      <td width="250" style="align-content: center !important;">
+                                                          <!-- Edit Tendency Button -->
+                                                          <a href="{{ route('cfb4.editTendencies', $team->cfb4s_id) }}" class="btn btn-info btn-sm">
+                                                              <i class="fas fa-edit"></i> Tendency
+                                                          </a>
+                                                          <!-- Clear Button with Icon -->
+                                                          <button class="btn btn-warning btn-sm btn-clear">
+                                                              <i class="fas fa-trash-alt"></i> Clear
+                                                          </button>
+                                                      </td>
+                                                      
+                                                  </tr>
+                                              @endforeach
+                                          @endforeach
+                                      </tbody>
+                                  </table>
                               </div>
-  
-                            </div>
                           </div>
-                      </section>
+                      </div>
                   </div>
                   <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="profile-tab">
-                    <section class="section">
-                          <div class="row">
-                            <div class="col-lg-12">
-  
-                                <div class="card">
-                                    <div class="card-body">
-                                      <div class="card-body d-flex justify-content-between align-items-center">
-                                          <h5 class="card-title">YESTERDAY'S TAB SETTINGS</h5>
-                                      </div>
+                      <!-- Yesterday's Settings Section -->
+                      <div class="main-card">
+                          <div class="section-header">
+                              <h5 class="section-title">
+                                  <i class="bi bi-calendar-check"></i>
+                                  YESTERDAY'S TAB SETTINGS
+                              </h5>
+                          </div>
+                          
+                          <div class="card-body p-3">
       
                                     {{--   
       
@@ -287,134 +437,126 @@
                                         </div>
                                       </div>
     
-                                    <section class="section">
-                                        <div class="row">
-                                        <div class="col-lg-12">
-    
-                                                    <table class="table table-bordered text-center">
-                                                        <tbody id="tableBody">
-                                                            @php
-                                                                // Group teams by conference for yesterday
-                                                                $teamsByConference_yesterday = $teamsWithCfb4_yesterday->groupBy('conference');
-                                                            @endphp
-                                                    
-                                                            @foreach ($teamsByConference_yesterday as $conference => $teams)
-                                                                <!-- Conference Header -->
-                                                                <tr class="conference-header">
-                                                                    <td colspan="12" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
-                                                                        {{ $conference }}
-                                                                    </td>
-                                                                </tr>
+                              <div class="table-responsive">
+                                  <table class="table table-bordered text-center">
+                                      <tbody id="tableBody">
+                                          @php
+                                              // Group teams by conference for yesterday
+                                              $teamsByConference_yesterday = $teamsWithCfb4_yesterday->groupBy('conference');
+                                          @endphp
+                                  
+                                          @foreach ($teamsByConference_yesterday as $conference => $teams)
+                                              <!-- Conference Header -->
+                                              <tr class="conference-header">
+                                                  <td colspan="13" style="text-align: center;">
+                                                      {{ $conference }}
+                                                  </td>
+                                              </tr>
      
-                                                                <tr>
-                                                                    <th  width="20">Active</th>
-                                                                    <th>Team Name</th>
-                                                                    <th>Logo</th>
-                                                                    <th>Line</th>
-                                                                    <th>Home</th>
-                                                                    <th>Favs</th>
-                                                                    <th>Day</th>
-                                                                    <th>Away</th>
-                                                                    <th>Dogs</th>
-                                                                    <th>Series</th>
-                                                                    <th>Status</th>
-                                                                    <th>Actions</th>
-                                                                </tr>
-                                                     
-                                                                <!-- Team Rows -->
-                                                                @foreach ($teams as $team)
-                                                                    <tr data-id="{{ $team->cfb4s_id }}">
-                                                                        <td>
-                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->cfb4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
-                                                                        </td>
-                                                                        <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="logo">
-                                                                            @if($team->logo)                                                                               
-                                                                            <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: 50px; height: 50px;">
-                                                                            @else
-                                                                                No logo available
-                                                                            @endif
-                                                                        </td>
-                                                                        <td contenteditable="false" class="editable" data-column="line">{{ $team->line }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="home">{{ $team->home }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="favs">{{ $team->favs }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="dogs">{{ $team->dogs }}</td>
-                                                                        <td>
-                                                                            <select class="form-select series-select" data-id="{{ $team->cfb4s_id }}" data-column="series">
-                                                                                <option value="">Select Series</option>
-                                                                                <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
-                                                                                <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
-                                                                                <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
-                                                                            </select>
-                                                                        </td>
-                                                                        <td>
-                                                                            <select class="form-select status-select" data-id="{{ $team->cfb4s_id }}" data-column="status">
-                                                                                <option value="">Select Here</option>
-                                                                                <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
-                                                                                <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
-                                                                                <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
-                                                                                <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
-                                                                                <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
-                                                                                <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
-                                                                            </select>
-                                                                        </td>
-                                                                        <td width="200">
-                                                                            <!-- Save Button with Icon -->
-                                                                            {{-- <button class="btn btn-success btn-save">
-                                                                                <i class="fas fa-save"></i> Save
-                                                                            </button> --}}
-                                                                            &nbsp;
-                                                                            <!-- Clear Button with Icon -->
-                                                                            {{-- <button class="btn btn-warning btn-clear">
-                                                                                <i class="fas fa-trash-alt"></i> Clear
-                                                                            </button> --}}
-                                                                        </td>
-                                                                        
-                                                                    </tr>
-                                                                @endforeach
-                                                            @endforeach
+                                              <tr>
+                                                  <th  width="20">Active</th>
+                                                  <th>Team Name</th>
+                                                  <th>Logo</th>
+                                                  <th>Line</th>
+                                                  <th>Home</th>
+                                                  <th>Favs</th>
+                                                  <th>Day</th>
+                                                  <th>Away</th>
+                                                  <th>Dogs</th>
+                                                  <th>G Default</th>
+                                                  <th>Series</th>
+                                                  <th>Status</th>
+                                                  <th>Actions</th>
+                                              </tr>
+                                   
+                                              <!-- Team Rows -->
+                                              @foreach ($teams as $team)
+                                                  <tr data-id="{{ $team->cfb4s_id }}">
+                                                      <td>
+                                                          <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->cfb4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                      </td>
+                                                      <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
+                                                      <td contenteditable="false" class="editable" data-column="logo">
+                                                          @if($team->logo)                                                                               
+                                                          <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: 50px; height: 50px;">
+                                                          @else
+                                                              No logo available
+                                                          @endif
+                                                      </td>
+                                                      <td contenteditable="false" class="editable" data-column="line">{{ $team->line }}</td>
+                                                      <td contenteditable="false" class="editable" data-column="home">{{ $team->home }}</td>
+                                                      <td contenteditable="false" class="editable" data-column="favs">{{ $team->favs }}</td>
+                                                      <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
+                                                      <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td>
+                                                      <td contenteditable="false" class="editable" data-column="dogs">{{ $team->dogs }}</td>
+                                                      <td>
+                                                          <select class="form-select gtendy-select" data-id="{{ $team->cfb4s_id }}" data-column="Gtendy" disabled>
+                                                              <option value="">Select G Default</option>
+                                                              <option value="G1" {{ (isset($team->Gtendy) && $team->Gtendy == 'G1') ? 'selected' : '' }}>G1</option>
+                                                              <option value="G2" {{ (isset($team->Gtendy) && $team->Gtendy == 'G2') ? 'selected' : '' }}>G2</option>
+                                                              <option value="G3" {{ (isset($team->Gtendy) && $team->Gtendy == 'G3') ? 'selected' : '' }}>G3</option>
+                                                          </select>
+                                                      </td>
+                                                      <td>
+                                                          <select class="form-select series-select" data-id="{{ $team->cfb4s_id }}" data-column="series">
+                                                              <option value="">Select Series</option>
+                                                              <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                              <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                              <option value="Sleeper Cell" {{ $team->series == 'Sleeper Cell' ? 'selected' : '' }}>Sleeper Cell</option>
+                                                          </select>
+                                                      </td>
+                                                      <td>
+                                                          <select class="form-select status-select" data-id="{{ $team->cfb4s_id }}" data-column="status">
+                                                              <option value="">Select Here</option>
+                                                              <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                              <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                              <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                              <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                              <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                              <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                          </select>
+                                                      </td>
+                                                      <td width="200">
+                                                          <!-- Save Button with Icon -->
+                                                          {{-- <button class="btn btn-success btn-save">
+                                                              <i class="fas fa-save"></i> Save
+                                                          </button> --}}
+                                                          &nbsp;
+                                                          <!-- Clear Button with Icon -->
+                                                          {{-- <button class="btn btn-warning btn-clear">
+                                                              <i class="fas fa-trash-alt"></i> Clear
+                                                          </button> --}}
+                                                      </td>
+                                                      
+                                                  </tr>
+                                              @endforeach
+                                          @endforeach
 
-                                                            @foreach ($total as $total)
-                                                                <!-- Manually Input Total Row -->
-                                                                <tr data-id="-1">
-                                                                    <td colspan="2" style="font-weight: bold;">Total</td>
-                                                                    <td contenteditable="true" data-column="dup_line">{{ $total->dup_line ?? 0 }}</td> <!-- Total for 'line' -->
-                                                                    <td contenteditable="true" data-column="line">{{ $total->line ?? 0 }}</td> <!-- Total for 'line' -->
-                                                                    <td contenteditable="true" data-column="home">{{ $total->home ?? 0 }}</td> <!-- Total for 'home' -->
-                                                                    <td contenteditable="true" data-column="favs">{{ $total->favs ?? 0 }}</td> <!-- Total for 'favs' -->
-                                                                    <td contenteditable="true" data-column="day">{{ $total->day ?? 0 }}</td> <!-- Total for 'day' -->
-                                                                    <td contenteditable="true" data-column="away">{{ $total->away ?? 0 }}</td> <!-- Total for 'away' -->
-                                                                    <td contenteditable="true" data-column="dogs">{{ $total->dogs ?? 0 }}</td> <!-- Total for 'dogs' -->
-                                                                    <td></td>
-                                                                </tr>
-                                                                @endforeach
-                                                        </tbody>
-                                                    </table>
-    
-    
-                                        </div>
-                                        </div>
-                                    </section>
-    
-                                      <!-- End Table with stripped rows -->
-                                    </div>
-                                  </div>
-  
-                            </div>
+                                          @foreach ($total as $total)
+                                              <!-- Manually Input Total Row -->
+                                              <tr data-id="-1">
+                                                  <td colspan="2" style="font-weight: bold;">Total</td>
+                                                  <td contenteditable="true" data-column="dup_line">{{ $total->dup_line ?? 0 }}</td> <!-- Total for 'line' -->
+                                                  <td contenteditable="true" data-column="line">{{ $total->line ?? 0 }}</td> <!-- Total for 'line' -->
+                                                  <td contenteditable="true" data-column="home">{{ $total->home ?? 0 }}</td> <!-- Total for 'home' -->
+                                                  <td contenteditable="true" data-column="favs">{{ $total->favs ?? 0 }}</td> <!-- Total for 'favs' -->
+                                                  <td contenteditable="true" data-column="day">{{ $total->day ?? 0 }}</td> <!-- Total for 'day' -->
+                                                  <td contenteditable="true" data-column="away">{{ $total->away ?? 0 }}</td> <!-- Total for 'away' -->
+                                                  <td contenteditable="true" data-column="dogs">{{ $total->dogs ?? 0 }}</td> <!-- Total for 'dogs' -->
+                                                  <td></td> <!-- G Default column for totals -->
+                                              </tr>
+                                          @endforeach
+                                      </tbody>
+                                  </table>
+                              </div>
                           </div>
-                      </section>
+                      </div>
                   </div>
                 </div>
-  
-              </div>
-          </div>
-
+            </div>
         </div>
-
-      </div>
-    </section>
+    </div>
+</div>
 
 
     {{-- edit header modal --}}
@@ -1118,10 +1260,10 @@ function fetchSettings(gameDate) {
         success: function(response) {
             if (gameDate === 'today') {
                 $("#show_settings").html(response);
-                $("#settings").DataTable();  // Initialize DataTable after inserting content
+                // Table is now a simple table, no DataTable initialization
             } else {
                 $("#show_settings_yesterday").html(response);
-                $("#settings_yesterday").DataTable();  // Ensure the DataTable ID matches
+                // Table is now a simple table, no DataTable initialization
             }
         }
     });
@@ -1295,6 +1437,54 @@ function hide_load(){
             },
             error: function (xhr, status, error) {
                 toastr.error('There was an error updating the series.', 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        });
+    });
+
+    // Listen for changes in the G Default dropdown
+    $('.gtendy-select').on('change', function () {
+        var row = $(this).closest('tr');
+        var id = $(this).data('id');
+        var selectedGtendy = $(this).val();
+
+        // Prepare data for saving
+        var data = {
+            id: id,
+            column: 'Gtendy',
+            value: selectedGtendy,
+            _token: '{{ csrf_token() }}'
+        };
+
+        // Send AJAX request to save the data
+        $.ajax({
+            url: '{{ route("cfb4.cfb4update") }}',
+            method: 'POST',
+            data: data,
+            success: function (response) {
+                if (response.success) {
+                    if (selectedGtendy) {
+                        toastr.success('G Default updated successfully.', 'Success', {
+                            positionClass: 'toast-top-right',
+                            timeOut: 5000
+                        });
+                    } else {
+                        toastr.success('G Default cleared successfully.', 'Success', {
+                            positionClass: 'toast-top-right',
+                            timeOut: 5000
+                        });
+                    }
+                } else {
+                    toastr.error('Failed to update G Default.', 'Error', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error('There was an error updating the G Default.', 'Error', {
                     positionClass: 'toast-top-right',
                     timeOut: 5000
                 });
@@ -2007,7 +2197,5 @@ function hide_load(){
     }
 
 
-</script>
-
-    
+    </script>
 @endsection 
