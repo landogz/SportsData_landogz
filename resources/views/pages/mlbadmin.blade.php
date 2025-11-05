@@ -762,6 +762,22 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <script>
+    // Safe DataTable initialization function
+    function safeInitDT(selector, options) {
+      var $table = typeof selector === 'string' ? $(selector) : selector;
+      // Only initialize if table exists
+      if ($table.length === 0 || !$table.is('table')) {
+        return false;
+      }
+      // Destroy existing DataTable if it exists
+      if ($.fn.DataTable.isDataTable($table)) {
+        $table.DataTable().clear().destroy();
+      }
+      // Initialize DataTable
+      $table.DataTable(options || {});
+      return true;
+    }
+
     $(function() {
  
       // add new employee ajax request
@@ -1083,10 +1099,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb").html(response);
-            $("#list_fetchAll").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb").find('table#list_fetchAll');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1095,10 +1116,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_bad").html(response);
-            $("#list_fetchAll").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb_bad").find('table#list_fetchAll');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1107,10 +1133,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_ugly").html(response);
-            $("#list_fetchAll").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb_ugly").find('table#list_fetchAll');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1119,10 +1150,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_misc").html(response);
-            $("#list_fetchAll_misc").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb_misc").find('table#list_fetchAll_misc');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1132,10 +1168,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_yday").html(response);
-            $("#list_fetchAll_yday").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb_yday").find('table#list_fetchAll_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1144,10 +1185,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_yday_bad").html(response);
-            $("#list_fetchAll_yday").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb_yday_bad").find('table#list_fetchAll_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1156,10 +1202,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_yday_ugly").html(response);
-            $("#list_fetchAll_yday").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb_yday_ugly").find('table#list_fetchAll_yday');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1168,10 +1219,15 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_yday_misc").html(response);
-            $("#list_fetchAll_yday_misc").DataTable({
-              order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+            setTimeout(function() {
+              var $table = $("#show_all_mlb_yday_misc").find('table#list_fetchAll_yday_misc');
+              if ($table.length > 0 && $table.find('tbody tr').length > 0) {
+                safeInitDT($table, {
+                  order: [[0, 'asc']],
+                  pageLength: 100
+                });
+              }
+            }, 100);
           }
         });
 
@@ -1184,8 +1240,7 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_settings").html(response);
-             $("#settings").DataTable();
-
+            // Settings tables are simple tables, not DataTables
           }
         });
 
@@ -1194,8 +1249,7 @@ $(document).on('click', '.set_ghost', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_settings_yday").html(response);
-             $("#settings_yday").DataTable();
-
+            // Settings tables are simple tables, not DataTables
           }
         });
       }
