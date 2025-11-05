@@ -422,7 +422,7 @@ $highestCount++;
                                 </span>
                             </div>
                         </div>
-                    </div>
+              
                     @empty
                     @endforelse
                 </div>
