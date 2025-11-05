@@ -426,8 +426,8 @@
                         <div class="col-md-1">
                             <label class="form-label">SIDE</label>
                             <select name="team2_side" id="team2_side" class="form-control">
-                                <option value="HOME">HOME</option>
                                 <option value="AWAY">AWAY</option>
+                                <option value="HOME">HOME</option>
                             </select>
                         </div>
                         <div class="col-md-1">

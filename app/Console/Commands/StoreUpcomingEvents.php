@@ -39,9 +39,9 @@ class StoreUpcomingEvents extends Command
             ->leftJoin('teams', 'odds_data.team_id', '=', 'teams.team_id')
             ->select([
                 DB::raw("
-                    CASE 
+                     CASE 
                         WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
-                        ELSE teams.team_name
+                        ELSE CONCAT(UPPER(teams.team_name), '•')
                     END AS team_name
                 "),
                 DB::raw("
@@ -132,6 +132,7 @@ DB::raw("
                 'odds_data.event_id',
                 'odds_data.event_datetime_input',
                 'odds_data.league_id',
+                'odds_data.rvng',
             ])
             ->whereIn('odds_data.league_id', [1, 2]) // only leagues 1 and 2
        
@@ -154,11 +155,12 @@ DB::raw("
                     'role' => $record->RH . $record->DF . $record->WLP,
                     'game_date' => Carbon::parse($record->event_datetime_input)->format('Y-m-d H:i:s'),
                     'league' => $record->league_id,
+                    'rvng' => $record->rvng,
                     
                 ]
             );
         }
 
-        $this->info('✅ Upcoming events table updated successfully.');//jjkhkjhksss
+        $this->info('✅ Upcoming events table updated successfully.');
     }
 }

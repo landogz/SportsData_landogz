@@ -318,11 +318,21 @@ public function datatable(Request $request)
             $eventId = rand(100000000, 999999999); // 9-digit random ID
             $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
             $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
+                 if ($request->team1_side === 'HOME') {
+                    $team1_name = '@ ' . $mainTeam->team_name;
+                } else {
+                    $team1_name = strtoupper($mainTeam->team_name) . '•';
+                }
+                if ($request->team2_side === 'HOME') {
+                    $team2_name = '@ ' . $vsTeam->team_name;
+                } else {
+                    $team2_name = strtoupper($vsTeam->team_name) . '•';
+                }
             $records = [
                 [
                     'event_id'   => $eventId,
                     'team_id'    => $request->team1_id,
-                    'team_name'  => $mainTeam->team_name,
+                    'team_name'  => $team1_name,
                     'game_date'  => $request->game_date,
                     'su'         =>$request->team1_su,
                     'pf_pa'      =>$request->team1_pfpa,
@@ -339,7 +349,7 @@ public function datatable(Request $request)
                 [
                     'event_id'   => $eventId,
                     'team_id'    => $request->team2_id,
-                    'team_name'  => $vsTeam->team_name,
+                    'team_name'  => $team2_name,
                     'game_date'  => $request->game_date,
                     'su'         =>$request->team2_su,
                     'pf_pa'      =>$request->team2_pfpa,

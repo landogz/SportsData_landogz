@@ -346,12 +346,21 @@ public function datatable(Request $request)
         if (!$mainTeam || !$vsTeam) {
             throw new \Exception('One or both teams not found');
         }
-        
+           if ($request->team1_side === 'HOME') {
+                    $team1_name = '@ ' . $mainTeam->team_name;
+                } else {
+                    $team1_name = strtoupper($mainTeam->team_name) . '•';
+                }
+                if ($request->team2_side === 'HOME') {
+                    $team2_name = '@ ' . $vsTeam->team_name;
+                } else {
+                    $team2_name = strtoupper($vsTeam->team_name) . '•';
+                }
         $records = [
             [
                 'event_id'   => $eventId,
                 'team_id'    => $request->team1_id,
-                'team_name'  => $mainTeam->team_name,
+                'team_name'  => $team1_name,
                 'game_date'  => $request->game_date,
                 'su'         =>$request->team1_su,
                 'pf_pa'      =>$request->team1_pfpa,
@@ -363,11 +372,12 @@ public function datatable(Request $request)
                 'game_no_mrt' =>$request->team1_mrt,
                 'league'     =>1,
                 'is_manual'  =>1,
+                'side'  => $request->team1_side,
             ],
             [
                 'event_id'   => $eventId,
                 'team_id'    => $request->team2_id,
-                'team_name'  => $vsTeam->team_name,
+                'team_name'  => $team2_name,
                 'game_date'  => $request->game_date,
                  'su'         =>$request->team2_su,
                 'pf_pa'      =>$request->team2_pfpa,
@@ -379,6 +389,7 @@ public function datatable(Request $request)
                 'game_no_mrt' =>$request->team2_mrt,
                 'league'     =>1,
                 'is_manual'  =>1,
+                'side'  => $request->team2_side,
 
             ],
         ];
