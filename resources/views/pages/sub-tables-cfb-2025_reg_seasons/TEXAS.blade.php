@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function() {
     height: 20px;
     margin: 2px
 }
-    
+
 </style>
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
 <div class="dark-red-light-brown-table">
@@ -963,9 +963,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <tr>
                             <td width="100%">
                             <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 id="texas-g1-description-1" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
-                                <h6 id="texas-g2-description-1" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
-                                <h6 id="texas-g3-description-1" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                                <h6 id="texas-g1-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
+                                <h6 id="texas-g2-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
+                                <h6 id="texas-g3-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
                             </div>
                             </td>
                             <td>
@@ -985,9 +985,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <tr>
                             <td width="100%">
                             <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 id="texas-g1-description-2" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
-                                <h6 id="texas-g2-description-2" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
-                                <h6 id="texas-g3-description-2" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                                <h6 id="texas-g1-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
+                                <h6 id="texas-g2-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
+                                <h6 id="texas-g3-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
                             </div>
                             </td>
                             <td>
@@ -1007,9 +1007,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <tr>
                             <td width="100%">
                             <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 id="texas-g1-description-3" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
-                                <h6 id="texas-g2-description-3" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
-                                <h6 id="texas-g3-description-3" style="margin-top: 0px;{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? ' font-size: 13px; color: orange;' : '' }}">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                                <h6 id="texas-g1-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
+                                <h6 id="texas-g2-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
+                                <h6 id="texas-g3-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
                             </div>
                             </td>
                             <td>

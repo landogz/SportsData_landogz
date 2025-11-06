@@ -1009,6 +1009,31 @@
        .text-warning {
     color:purple !important;
 }
+
+
+    /* Active tendency description styling with brackets */
+    .tendency-description-active {
+        font-size: 13px;
+        position: relative;
+    }
+
+    .tendency-description-active::before {
+        content: "【 ";
+        font-size: 13px;
+        color: #ff6000;
+        font-weight: 600;
+        margin-bottom: -3px;
+    }
+
+    .tendency-description-active::after {
+        content: " 】";
+        font-size: 13px;
+        color: #ff6000;
+        font-weight: 600;
+        margin-bottom: -3px;
+        margin-right: 5px;
+    }
+    
 </style>
 
 
@@ -1103,22 +1128,22 @@
         @include('pages.sub-title-division-cfb-2025_reg_seasons.five-every-division-cfb')
     </div>
 
-    @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA', ['weather' => $weatherData['IOWA'] ?? null, 'injuries' => $injuriesData['IOWA'] ?? null, 'margins' => $marginsData['IOWA'] ?? null, 'games' => $games['IOWA'] ?? null, 'teamStats' => $teamStats['IOWA'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI', ['weather' => $weatherData['MISSOURI'] ?? null, 'injuries' => $injuriesData['MISSOURI'] ?? null, 'margins' => $marginsData['MISSOURI'] ?? null, 'games' => $games['MISSOURI'] ?? null, 'teamStats' => $teamStats['MISSOURI'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA', ['weather' => $weatherData['OKLAHOMA'] ?? null, 'injuries' => $injuriesData['OKLAHOMA'] ?? null, 'margins' => $marginsData['OKLAHOMA'] ?? null, 'games' => $games['OKLAHOMA'] ?? null, 'teamStats' => $teamStats['OKLAHOMA'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN', ['weather' => $weatherData['AUBURN'] ?? null, 'injuries' => $injuriesData['AUBURN'] ?? null, 'margins' => $marginsData['AUBURN'] ?? null, 'games' => $games['AUBURN'] ?? null, 'teamStats' => $teamStats['AUBURN'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.USC', ['weather' => $weatherData['USC'] ?? null, 'injuries' => $injuriesData['USC'] ?? null, 'margins' => $marginsData['USC'] ?? null, 'games' => $games['USC'] ?? null, 'teamStats' => $teamStats['USC'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE', ['weather' => $weatherData['ARIZONA-STATE'] ?? null, 'injuries' => $injuriesData['ARIZONA-STATE'] ?? null, 'margins' => $marginsData['ARIZONA-STATE'] ?? null, 'games' => $games['ARIZONA-STATE'] ?? null, 'teamStats' => $teamStats['ARIZONA-STATE'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA', ['weather' => $weatherData['IOWA'] ?? null, 'injuries' => $injuriesData['IOWA'] ?? null, 'margins' => $marginsData['IOWA'] ?? null, 'games' => $games['IOWA'] ?? null, 'teamStats' => $teamStats['IOWA'] ?? null, 'tendencies' => $tendenciesData['IOWA'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI', ['weather' => $weatherData['MISSOURI'] ?? null, 'injuries' => $injuriesData['MISSOURI'] ?? null, 'margins' => $marginsData['MISSOURI'] ?? null, 'games' => $games['MISSOURI'] ?? null, 'teamStats' => $teamStats['MISSOURI'] ?? null, 'tendencies' => $tendenciesData['MISSOURI'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA', ['weather' => $weatherData['OKLAHOMA'] ?? null, 'injuries' => $injuriesData['OKLAHOMA'] ?? null, 'margins' => $marginsData['OKLAHOMA'] ?? null, 'games' => $games['OKLAHOMA'] ?? null, 'teamStats' => $teamStats['OKLAHOMA'] ?? null, 'tendencies' => $tendenciesData['OKLAHOMA'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN', ['weather' => $weatherData['AUBURN'] ?? null, 'injuries' => $injuriesData['AUBURN'] ?? null, 'margins' => $marginsData['AUBURN'] ?? null, 'games' => $games['AUBURN'] ?? null, 'teamStats' => $teamStats['AUBURN'] ?? null, 'tendencies' => $tendenciesData['AUBURN'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.USC', ['weather' => $weatherData['USC'] ?? null, 'injuries' => $injuriesData['USC'] ?? null, 'margins' => $marginsData['USC'] ?? null, 'games' => $games['USC'] ?? null, 'teamStats' => $teamStats['USC'] ?? null, 'tendencies' => $tendenciesData['USC'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE', ['weather' => $weatherData['ARIZONA-STATE'] ?? null, 'injuries' => $injuriesData['ARIZONA-STATE'] ?? null, 'margins' => $marginsData['ARIZONA-STATE'] ?? null, 'games' => $games['ARIZONA-STATE'] ?? null, 'teamStats' => $teamStats['ARIZONA-STATE'] ?? null, 'tendencies' => $tendenciesData['ARIZONA-STATE'] ?? null])
     
     <div class="column-span-every-division">
         @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
     </div>
-    @include('pages.sub-tables-cfb-2025_reg_seasons.OLE-MISS', ['weather' => $weatherData['OLE-MISS'] ?? null, 'injuries' => $injuriesData['OLE-MISS'] ?? null, 'margins' => $marginsData['OLE-MISS'] ?? null, 'games' => $games['OLE-MISS'] ?? null, 'teamStats' => $teamStats['OLE-MISS'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.INDIANA', ['weather' => $weatherData['INDIANA'] ?? null, 'injuries' => $injuriesData['INDIANA'] ?? null, 'margins' => $marginsData['INDIANA'] ?? null, 'games' => $games['INDIANA'] ?? null, 'teamStats' => $teamStats['INDIANA'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-TECH', ['weather' => $weatherData['TEXAS-TECH'] ?? null, 'injuries' => $injuriesData['TEXAS-TECH'] ?? null, 'margins' => $marginsData['TEXAS-TECH'] ?? null, 'games' => $games['TEXAS-TECH'] ?? null, 'teamStats' => $teamStats['TEXAS-TECH'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.UNLV', ['weather' => $weatherData['UNLV'] ?? null, 'injuries' => $injuriesData['UNLV'] ?? null, 'margins' => $marginsData['UNLV'] ?? null, 'games' => $games['UNLV'] ?? null, 'teamStats' => $teamStats['UNLV'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.MEMPHIS', ['weather' => $weatherData['MEMPHIS'] ?? null, 'injuries' => $injuriesData['MEMPHIS'] ?? null, 'margins' => $marginsData['MEMPHIS'] ?? null, 'games' => $games['MEMPHIS'] ?? null, 'teamStats' => $teamStats['MEMPHIS'] ?? null])
-    @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA-TECH', ['weather' => $weatherData['GEORGIA-TECH'] ?? null, 'injuries' => $injuriesData['GEORGIA-TECH'] ?? null, 'margins' => $marginsData['GEORGIA-TECH'] ?? null, 'games' => $games['GEORGIA-TECH'] ?? null, 'teamStats' => $teamStats['GEORGIA-TECH'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.OLE-MISS', ['weather' => $weatherData['OLE-MISS'] ?? null, 'injuries' => $injuriesData['OLE-MISS'] ?? null, 'margins' => $marginsData['OLE-MISS'] ?? null, 'games' => $games['OLE-MISS'] ?? null, 'teamStats' => $teamStats['OLE-MISS'] ?? null, 'tendencies' => $tendenciesData['OLE-MISS'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.INDIANA', ['weather' => $weatherData['INDIANA'] ?? null, 'injuries' => $injuriesData['INDIANA'] ?? null, 'margins' => $marginsData['INDIANA'] ?? null, 'games' => $games['INDIANA'] ?? null, 'teamStats' => $teamStats['INDIANA'] ?? null, 'tendencies' => $tendenciesData['INDIANA'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-TECH', ['weather' => $weatherData['TEXAS-TECH'] ?? null, 'injuries' => $injuriesData['TEXAS-TECH'] ?? null, 'margins' => $marginsData['TEXAS-TECH'] ?? null, 'games' => $games['TEXAS-TECH'] ?? null, 'teamStats' => $teamStats['TEXAS-TECH'] ?? null, 'tendencies' => $tendenciesData['TEXAS-TECH'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.UNLV', ['weather' => $weatherData['UNLV'] ?? null, 'injuries' => $injuriesData['UNLV'] ?? null, 'margins' => $marginsData['UNLV'] ?? null, 'games' => $games['UNLV'] ?? null, 'teamStats' => $teamStats['UNLV'] ?? null, 'tendencies' => $tendenciesData['UNLV'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.MEMPHIS', ['weather' => $weatherData['MEMPHIS'] ?? null, 'injuries' => $injuriesData['MEMPHIS'] ?? null, 'margins' => $marginsData['MEMPHIS'] ?? null, 'games' => $games['MEMPHIS'] ?? null, 'teamStats' => $teamStats['MEMPHIS'] ?? null, 'tendencies' => $tendenciesData['MEMPHIS'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA-TECH', ['weather' => $weatherData['GEORGIA-TECH'] ?? null, 'injuries' => $injuriesData['GEORGIA-TECH'] ?? null, 'margins' => $marginsData['GEORGIA-TECH'] ?? null, 'games' => $games['GEORGIA-TECH'] ?? null, 'teamStats' => $teamStats['GEORGIA-TECH'] ?? null, 'tendencies' => $tendenciesData['GEORGIA-TECH'] ?? null])
 
     
 </div>
@@ -1345,6 +1370,31 @@ function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId
     // Show the modal using jQuery (more reliable)
     $(`#${modalId}`).modal('show');
 }
+</script>
+
+<script>
+// Auto-apply tendency-description-active class to all teams (client-side)
+// Adds brackets and removes old inline orange styles without editing each team file
+$(function() {
+    try {
+        var $descriptions = $("h6[id$='-description-1'], h6[id$='-description-2'], h6[id$='-description-3']");
+        $descriptions.each(function() {
+            var $el = $(this);
+            var styleAttr = $el.attr('style') || '';
+            if (/color:\s*orange/i.test(styleAttr)) {
+                $el.addClass('tendency-description-active');
+                // Remove inline color and font-size so only brackets are orange
+                styleAttr = styleAttr
+                    .replace(/font-size:\s*13px;?/gi, '')
+                    .replace(/color:\s*orange;?/gi, '')
+                    .trim();
+                $el.attr('style', styleAttr);
+            }
+        });
+    } catch (e) {
+        // no-op
+    }
+});
 </script>
 
 @endsection
