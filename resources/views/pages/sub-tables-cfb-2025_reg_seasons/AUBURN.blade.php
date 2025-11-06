@@ -924,106 +924,118 @@ document.addEventListener('DOMContentLoaded', function() {
         <div>
             <img src="{{ asset('img/CFB_Helmets/auburn.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
+        @php
+            // Normalize tendencies data structure
+            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : $tendencies;
+            $defaultGtendy = isset($tendencies['gtendy']) ? strtolower($tendencies['gtendy']) : 'g1';
+        @endphp
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>TIGERS Q3 TENDENCIES</h6>
-                </div>
+            <div style="flex: 1;">
 
-                <!-- G1 Tendencies Data -->
-                <div id="auburn-tendencies-g1-data">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">14-4 vs Foes Ø Loss ( 6-1 Dogs )
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">7-1 both 500+ vs Foe off Loss
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">8-1 500+ vs F off 1-Score Loss
-                            </h6>
-                        </div>
-                </div>
-
-                <!-- G2 Tendencies Data -->
-                <div id="auburn-tendencies-g2-data" style="display: none;">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                </div>
-
-            </div>
-            
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
-                </div>
-
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div id="auburn-g1-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex auburn-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsAuburn('g1')">
+            <table cellspacing="0" cellpadding="6">
+                <thead>
+                    <tr>
+                        <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsAuburn('g3')">
+                            <h6>TIGERS Q3 TENDENCIES</h6>
+                            </div>
+                        </th>
+                        <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 0px;">
+                            <h6>2025 RESULTS</h6>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th>
+                            <div class="tendecies-score-data-flex auburn-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsAuburn('g1')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
-                        </div>
-                   
-                        
-                        <!-- Data Rows for G1 -->
-                        <div id="auburn-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="auburn-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="auburn-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="auburn-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex auburn-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsAuburn('g2')">
+                            </div>
+                        </th>
+                        <th>
+                            <div class="tendecies-score-data-flex auburn-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsAuburn('g2')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
-                        </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
-                        <div id="auburn-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6>&nbsp;</h6>
-                        </div>
-                        
-                        <div id="auburn-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                            <h6>&nbsp;</h6>
-                        </div>
-                        
-                        <div id="auburn-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6>&nbsp;</h6>
-                        </div>
-                        
-                    </div>
-                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody >
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="auburn-g1-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
+                                <h6 id="auburn-g2-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
+                                <h6 id="auburn-g3-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="auburn-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['image_url']) && !empty($tendenciesData['g1'][0]['image_url'])) ? $tendenciesData['g1'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            <div id="auburn-g3-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['image_url']) && !empty($tendenciesData['g3'][0]['image_url'])) ? $tendenciesData['g3'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="auburn-g2-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['image_url']) && !empty($tendenciesData['g2'][0]['image_url'])) ? $tendenciesData['g2'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="auburn-g1-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
+                                <h6 id="auburn-g2-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
+                                <h6 id="auburn-g3-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="auburn-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['image_url']) && !empty($tendenciesData['g1'][1]['image_url'])) ? $tendenciesData['g1'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="auburn-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['image_url']) && !empty($tendenciesData['g3'][1]['image_url'])) ? $tendenciesData['g3'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="auburn-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['image_url']) && !empty($tendenciesData['g2'][1]['image_url'])) ? $tendenciesData['g2'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="auburn-g1-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
+                                <h6 id="auburn-g2-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
+                                <h6 id="auburn-g3-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="auburn-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['image_url']) && !empty($tendenciesData['g1'][2]['image_url'])) ? $tendenciesData['g1'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="auburn-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['image_url']) && !empty($tendenciesData['g3'][2]['image_url'])) ? $tendenciesData['g3'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>                                
+                                <div id="auburn-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['image_url']) && !empty($tendenciesData['g2'][2]['image_url'])) ? $tendenciesData['g2'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                </tbody>
+
+
+                </table>
+
 
             </div>
+         
         </div>
         @else
         <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -1511,7 +1523,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title" id="synopsisModalLabel">&nbsp;
                 </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="$('#synopsisModal').modal('hide')"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="$(this).closest('.modal').modal('hide')" style="opacity: 1; background: none; border: none; color: white; font-size: 1.8rem; font-weight: bold; line-height: 1; padding: 0.5rem 0.75rem; cursor: pointer;">&times;</button>
             </div>
             <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
                 <div class="synopsis-content">
@@ -1519,7 +1531,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="modal-footer bg-light">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="$('#synopsisModal').modal('hide')">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="$(this).closest('.modal').modal('hide')">
                     Close
                 </button>
             </div>
@@ -1846,48 +1858,27 @@ function showSynopsisModal(id, title, modalId, contentId) {
 
 
 function toggleColumnsAuburn(selectedColumn) {
-    const g1Data = document.getElementById('auburn-g1-data');
-    const g1Data2 = document.getElementById('auburn-g1-data-2');
-    const g1Data3 = document.getElementById('auburn-g1-data-3');
-    const g2Data = document.getElementById('auburn-g2-data');
-    const g2Data2 = document.getElementById('auburn-g2-data-2');
-    const g2Data3 = document.getElementById('auburn-g2-data-3');
-
-    // Tendencies data
-    const tendenciesG1Data = document.getElementById('auburn-tendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('auburn-tendencies-g2-data');
+    const groups = ['g1', 'g2', 'g3'];
+    const selected = selectedColumn;
     
-    if (selectedColumn === 'g1') {
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
-
-        // Show G1 tendencies, hide G2 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
-    } else if (selectedColumn === 'g2') {
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
-
-        // Show G2 tendencies, hide G1 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
+    groups.forEach(group => {
+        const isActive = group === selected;
+        // Toggle data elements (flex/none)
+        for (let i = 1; i <= 3; i++) {
+            const dataEl = document.getElementById(`auburn-${group}-data${i > 1 ? '-' + i : ''}`);
+            if (dataEl) dataEl.style.display = isActive ? 'flex' : 'none';
         }
+        // Toggle description elements (block/none)
+        for (let i = 1; i <= 3; i++) {
+            const descEl = document.getElementById(`auburn-${group}-description-${i}`);
+            if (descEl) descEl.style.display = isActive ? 'block' : 'none';
+        }
+    });
 }
 document.addEventListener('DOMContentLoaded', function() { 
     // Only call toggleColumnsAuburn if user is logged in and elements exist
     @auth
-    const g1Data = document.getElementById('auburn-g1-data');
-    if (g1Data) {
-        toggleColumnsAuburn('g1');
-    }
+    toggleColumnsAuburn('{{ $defaultGtendy }}');
     @endauth
 });
 </script>

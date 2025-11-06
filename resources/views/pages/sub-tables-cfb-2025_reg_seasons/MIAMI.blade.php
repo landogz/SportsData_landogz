@@ -827,133 +827,118 @@ document.addEventListener('DOMContentLoaded', function() {
         <div>
             <img src="{{ asset('img/CFB_Helmets/miamifla.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
+        @php
+            // Normalize tendencies data structure
+            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : $tendencies;
+            $defaultGtendy = isset($tendencies['gtendy']) ? strtolower($tendencies['gtendy']) : 'g1';
+        @endphp
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; cursor: pointer;" onclick="toggleColumnsMiami('g3')">
-                    <h6>HURRICANES Q2 TENDENCIES</h6>
-                </div>
+            <div style="flex: 1;">
 
-                <!-- G1 Tendencies Data -->
-                <div id="miami-tendencies-g1-data">
-                     <!-- Data Rows for G1 -->
-
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">4-12 Home Games</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">0-7 vs Foes off BB Su Wins</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">2-7 off Su$ Win</h6>
-                        </div>
-
-
-                </div>
-
-                <!-- G2 Tendencies Data -->
-                <div id="miami-tendencies-g2-data" style="display: none;">
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">8-1 A vs F off Fav Loss</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">6-0 Away allwed 10 < pts</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">5-0 Away 1st ACC Gm</h6>
-                        </div>
-                </div>
-
-                 <!-- G2 Tendencies Data -->
-                 <div id="miami-tendencies-g3-data" style="display: none;">
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">0-7 Rested Home Games
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">1-9 Home off $AFW Results
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">1-7 500+ vs Rested Foes
-                            </h6>
-                        </div>
-                </div>
-
-
-            </div>
-            
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
-                </div>
-
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div id="miami-g1-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex miami-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsMiami('g1')">
+            <table cellspacing="0" cellpadding="6">
+                <thead>
+                    <tr>
+                        <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsMiami('g3')">
+                            <h6>HURRICANES Q2 TENDENCIES</h6>
+                            </div>
+                        </th>
+                        <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 0px;">
+                            <h6>2025 RESULTS</h6>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th>
+                            <div class="tendecies-score-data-flex miami-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsMiami('g1')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
-                        </div>
-                   
-                        
-                        <!-- Data Rows for G1 -->
-                        <div id="miami-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="miami-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                        <h6>&nbsp;</h6>
-                        </div>
-                        
-                        <div id="miami-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="miami-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex miami-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsMiami('g2')">
+                            </div>
+                        </th>
+                        <th>
+                            <div class="tendecies-score-data-flex miami-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsMiami('g2')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
-                        </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
-                        <div id="miami-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="miami-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="miami-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody >
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="miami-g1-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
+                                <h6 id="miami-g2-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
+                                <h6 id="miami-g3-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="miami-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['image_url']) && !empty($tendenciesData['g1'][0]['image_url'])) ? $tendenciesData['g1'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            <div id="miami-g3-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['image_url']) && !empty($tendenciesData['g3'][0]['image_url'])) ? $tendenciesData['g3'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="miami-g2-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['image_url']) && !empty($tendenciesData['g2'][0]['image_url'])) ? $tendenciesData['g2'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="miami-g1-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
+                                <h6 id="miami-g2-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
+                                <h6 id="miami-g3-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="miami-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['image_url']) && !empty($tendenciesData['g1'][1]['image_url'])) ? $tendenciesData['g1'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="miami-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['image_url']) && !empty($tendenciesData['g3'][1]['image_url'])) ? $tendenciesData['g3'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="miami-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['image_url']) && !empty($tendenciesData['g2'][1]['image_url'])) ? $tendenciesData['g2'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="miami-g1-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
+                                <h6 id="miami-g2-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
+                                <h6 id="miami-g3-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="miami-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['image_url']) && !empty($tendenciesData['g1'][2]['image_url'])) ? $tendenciesData['g1'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="miami-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['image_url']) && !empty($tendenciesData['g3'][2]['image_url'])) ? $tendenciesData['g3'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>                                
+                                <div id="miami-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['image_url']) && !empty($tendenciesData['g2'][2]['image_url'])) ? $tendenciesData['g2'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                </tbody>
 
 
-                </div>
+                </table>
+
 
             </div>
+         
         </div>
         @else
         <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -1325,60 +1310,29 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 function toggleColumnsMiami(selectedColumn) {
-    const g1Data = document.getElementById('miami-g1-data');
-    const g1Data2 = document.getElementById('miami-g1-data-2');
-    const g1Data3 = document.getElementById('miami-g1-data-3');
-    const g2Data = document.getElementById('miami-g2-data');
-    const g2Data2 = document.getElementById('miami-g2-data-2');
-    const g2Data3 = document.getElementById('miami-g2-data-3');
+    const groups = ['g1', 'g2', 'g3'];
+    const selected = selectedColumn;
     
-    // Tendencies data
-    const tendenciesG1Data = document.getElementById('miami-tendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('miami-tendencies-g2-data');
-    const tendenciesG3Data = document.getElementById('miami-tendencies-g3-data');
-    
-
-    if (selectedColumn === 'g1') {
-        // Show G1 data, hide G2 data
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
-
-        // Show G1 tendencies, hide G2 and G3 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
-        tendenciesG3Data.style.display = 'none';
-        } else if (selectedColumn === 'g2') {
-        // Show G2 data, hide G1 data
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
-
-        // Show G2 tendencies, hide G1 and G3 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
-        tendenciesG3Data.style.display = 'none';
-    } else if (selectedColumn === 'g3') {
-        // Show G3 data, hide G1 and G2 data
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
-
-        // Show G3 tendencies, hide G1 and G2 tendencies
-        tendenciesG3Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
-        tendenciesG2Data.style.display = 'none';
-    }
+    groups.forEach(group => {
+        const isActive = group === selected;
+        // Toggle data elements (flex/none)
+        for (let i = 1; i <= 3; i++) {
+            const dataEl = document.getElementById(`miami-${group}-data${i > 1 ? '-' + i : ''}`);
+            if (dataEl) dataEl.style.display = isActive ? 'flex' : 'none';
+        }
+        // Toggle description elements (block/none)
+        for (let i = 1; i <= 3; i++) {
+            const descEl = document.getElementById(`miami-${group}-description-${i}`);
+            if (descEl) descEl.style.display = isActive ? 'block' : 'none';
+        }
+    });
 }
 
+// Initialize with default group from database
+document.addEventListener('DOMContentLoaded', function() {
+    @auth
+    toggleColumnsMiami('{{ $defaultGtendy }}');
+    @endauth
+});
 
 </script>

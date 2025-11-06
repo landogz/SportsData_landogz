@@ -785,130 +785,118 @@ document.addEventListener('DOMContentLoaded', function() {
         <div>
             <img src="{{ asset('img/CFB_Helmets/arizonast.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
+        @php
+            // Normalize tendencies data structure
+            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : $tendencies;
+            $defaultGtendy = isset($tendencies['gtendy']) ? strtolower($tendencies['gtendy']) : 'g1';
+        @endphp
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>SUN DEVILS Q3 TENDENCIES</h6>
-                </div>
+            <div style="flex: 1;">
 
-                
-                <!-- G1 Tendencies Data -->
-                <div id="arizona-state-tendencies-g1-data">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <!-- <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">28-8 vs BIG12 off Home Gm</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">14-3 Away ( 8-2 Foe off Win )</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">2-6 Away vs Foe off FCS Game</h6>
-                        </div> -->
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">11-2 ( Ou ) aft scor'd 21- pts
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">10-2 Ou Dogs w Revenge
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">11-2 Ou Ø DD Loss & allwd 28+
-                            </h6>
-                        </div>
-                </div>
-
-                <!-- G2 Tendencies Data -->
-                <div id="arizona-state-tendencies-g2-data" style="display: none;">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                    <h6 style="height:21px;"></h6>
-                        </div>
-                </div>
-
-            </div>
-            
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
-                </div>
-
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div id="arizona-state-g1-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex arizona-state-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsArizonaState('g1')">
+            <table cellspacing="0" cellpadding="6">
+                <thead>
+                    <tr>
+                        <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsArizonaState('g3')">
+                            <h6>SUN DEVILS Q3 TENDENCIES</h6>
+                            </div>
+                        </th>
+                        <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 0px;">
+                            <h6>2025 RESULTS</h6>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th>
+                            <div class="tendecies-score-data-flex arizona-state-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsArizonaState('g1')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
-                        </div>
-                   
-                        
-                        <!-- Data Rows for G1 -->
-                        <!-- <div id="arizona-state-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="arizona-state-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="arizona-state-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div> -->
-                        <div id="arizona-state-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="arizona-state-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="arizona-state-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                    </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="arizona-state-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex arizona-state-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsArizonaState('g2')">
+                            </div>
+                        </th>
+                        <th>
+                            <div class="tendecies-score-data-flex arizona-state-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsArizonaState('g2')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
-                        </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
-                        <div id="arizona-state-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="arizona-state-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="arizona-state-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                    </div>
-                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody >
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="arizona-state-g1-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
+                                <h6 id="arizona-state-g2-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
+                                <h6 id="arizona-state-g3-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="arizona-state-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['image_url']) && !empty($tendenciesData['g1'][0]['image_url'])) ? $tendenciesData['g1'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            <div id="arizona-state-g3-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['image_url']) && !empty($tendenciesData['g3'][0]['image_url'])) ? $tendenciesData['g3'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="arizona-state-g2-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['image_url']) && !empty($tendenciesData['g2'][0]['image_url'])) ? $tendenciesData['g2'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="arizona-state-g1-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
+                                <h6 id="arizona-state-g2-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
+                                <h6 id="arizona-state-g3-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="arizona-state-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['image_url']) && !empty($tendenciesData['g1'][1]['image_url'])) ? $tendenciesData['g1'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="arizona-state-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['image_url']) && !empty($tendenciesData['g3'][1]['image_url'])) ? $tendenciesData['g3'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="arizona-state-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['image_url']) && !empty($tendenciesData['g2'][1]['image_url'])) ? $tendenciesData['g2'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="arizona-state-g1-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
+                                <h6 id="arizona-state-g2-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
+                                <h6 id="arizona-state-g3-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="arizona-state-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['image_url']) && !empty($tendenciesData['g1'][2]['image_url'])) ? $tendenciesData['g1'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="arizona-state-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['image_url']) && !empty($tendenciesData['g3'][2]['image_url'])) ? $tendenciesData['g3'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>                                
+                                <div id="arizona-state-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['image_url']) && !empty($tendenciesData['g2'][2]['image_url'])) ? $tendenciesData['g2'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                </tbody>
+
+
+                </table>
+
 
             </div>
+         
         </div>
         @else
         <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -923,11 +911,11 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                 <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
             </div>
-            
+
             <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                 <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
             </div>
-            
+
             <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                 <h6 style="color: #6c757d; margin: 0;">and data</h6>
             </div>
@@ -1232,48 +1220,27 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 function toggleColumnsArizonaState(selectedColumn) {
-    const g1Data = document.getElementById('arizona-state-g1-data');
-    const g1Data2 = document.getElementById('arizona-state-g1-data-2');
-    const g1Data3 = document.getElementById('arizona-state-g1-data-3');
-    const g2Data = document.getElementById('arizona-state-g2-data');
-    const g2Data2 = document.getElementById('arizona-state-g2-data-2');
-    const g2Data3 = document.getElementById('arizona-state-g2-data-3');
-
-    // Tendencies data
-    const tendenciesG1Data = document.getElementById('arizona-state-tendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('arizona-state-tendencies-g2-data');
+    const groups = ['g1', 'g2', 'g3'];
+    const selected = selectedColumn;
     
-    if (selectedColumn === 'g1') {
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
-
-        // Show G1 tendencies, hide G2 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
-    } else if (selectedColumn === 'g2') {
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
-
-        // Show G2 tendencies, hide G1 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
-    }
+    groups.forEach(group => {
+        const isActive = group === selected;
+        // Toggle data elements (flex/none)
+        for (let i = 1; i <= 3; i++) {
+            const dataEl = document.getElementById(`arizona-state-${group}-data${i > 1 ? '-' + i : ''}`);
+            if (dataEl) dataEl.style.display = isActive ? 'flex' : 'none';
+        }
+        // Toggle description elements (block/none)
+        for (let i = 1; i <= 3; i++) {
+            const descEl = document.getElementById(`arizona-state-${group}-description-${i}`);
+            if (descEl) descEl.style.display = isActive ? 'block' : 'none';
+        }
+    });
 }
 document.addEventListener('DOMContentLoaded', function() { 
     // Only call toggleColumnsArizonaState if user is logged in and elements exist
     @auth
-    const g1Data = document.getElementById('arizonastate-g1-data');
-    if (g1Data) {
-        toggleColumnsArizonaState('g1');
-    }
+    toggleColumnsArizonaState('{{ $defaultGtendy }}');
     @endauth
 });
 </script>

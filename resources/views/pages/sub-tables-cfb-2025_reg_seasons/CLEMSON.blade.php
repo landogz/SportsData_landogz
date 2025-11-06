@@ -852,145 +852,145 @@ document.addEventListener('DOMContentLoaded', function() {
         <div>
             <img src="{{ asset('img/CFB_Helmets/clemson.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
+        @php
+            // Normalize tendencies data structure
+            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : $tendencies;
+            $defaultGtendy = isset($tendencies['gtendy']) ? strtolower($tendencies['gtendy']) : 'g1';
+        @endphp
+        @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>TIGERS Q3 TENDENCIES</h6>
-                </div>
+            <div style="flex: 1;">
 
-                <!-- OLD DATA COMMENTED OUT
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>4-1 off Su Loss</h6>
-                </div>
+            <table cellspacing="0" cellpadding="6">
+                <thead>
+                    <tr>
+                        <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsClemson('g3')">
+                            <h6>TIGERS Q3 TENDENCIES</h6>
+                            </div>
+                        </th>
+                        <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 0px;">
+                            <h6>2025 RESULTS</h6>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th>
+                            <div class="tendecies-score-data-flex clemson-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsClemson('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                            </div>
+                        </th>
+                        <th>
+                            <div class="tendecies-score-data-flex clemson-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsClemson('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody >
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="clemson-g1-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
+                                <h6 id="clemson-g2-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
+                                <h6 id="clemson-g3-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="clemson-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['image_url']) && !empty($tendenciesData['g1'][0]['image_url'])) ? $tendenciesData['g1'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            <div id="clemson-g3-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['image_url']) && !empty($tendenciesData['g3'][0]['image_url'])) ? $tendenciesData['g3'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="clemson-g2-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['image_url']) && !empty($tendenciesData['g2'][0]['image_url'])) ? $tendenciesData['g2'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="clemson-g1-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
+                                <h6 id="clemson-g2-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
+                                <h6 id="clemson-g3-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="clemson-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['image_url']) && !empty($tendenciesData['g1'][1]['image_url'])) ? $tendenciesData['g1'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="clemson-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['image_url']) && !empty($tendenciesData['g3'][1]['image_url'])) ? $tendenciesData['g3'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="clemson-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['image_url']) && !empty($tendenciesData['g2'][1]['image_url'])) ? $tendenciesData['g2'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="clemson-g1-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
+                                <h6 id="clemson-g2-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
+                                <h6 id="clemson-g3-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="clemson-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['image_url']) && !empty($tendenciesData['g1'][2]['image_url'])) ? $tendenciesData['g1'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="clemson-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['image_url']) && !empty($tendenciesData['g3'][2]['image_url'])) ? $tendenciesData['g3'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>                                
+                                <div id="clemson-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['image_url']) && !empty($tendenciesData['g2'][2]['image_url'])) ? $tendenciesData['g2'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                </tbody>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>3-9 vs New Foe ( Ø rvg L3Y)</h6>
-                </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>1-6 vs SEC</h6>
-                </div>
-                -->
-                
-                <!-- G1 Tendencies Data -->
-                <div id="clemson-tendencies-g1-data">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">8-0 aft 35+ pts & Under Result</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">5-17 Ø SuW vs F Ø $Fav Win</h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">10-2 Ou vs Foe scor'd 30+ pts</h6>
-                        </div>
+                </table>
 
 
-                </div>
+            </div>
+         
+        </div>
+        @else
+        <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">🔒</span>
+                    <span>Login Required</span>
+                </h6>
+            </div>
 
-                <!-- G2 Tendencies Data -->
-                <div id="clemson-tendencies-g2-data" style="display: none;">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;"></h6>
-                        </div>
-                </div>
+            <!-- Data Rows -->
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
             </div>
             
-            @auth
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
-                </div>
-
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div id="clemson-g1-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex clemson-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 0px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsClemson('g1')">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
-                        </div>
-                   
-                        
-                        <!-- Data Rows for G1 -->
-                        <div id="clemson-g1-data" class="tendecies-score-data-flex" style="justify-content: center;    margin-top: 7px;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="clemson-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;margin: 2px 0px;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="clemson-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;margin: 2px 0px;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                    </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="clemson-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex clemson-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsClemson('g2')">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
-                        </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
-                        <div id="clemson-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="clemson-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="clemson-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                    </div>
-                </div>
-
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
             </div>
-            @else
-            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
-                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 16px;">🔒</span>
-                        <span>Login Required</span>
-                    </h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
-                </div>
+            
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">and data</h6>
             </div>
-            @endauth
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+            </div>
         </div>
+        @endauth
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
@@ -1274,48 +1274,28 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 function toggleColumnsClemson(selectedColumn) {
-    const g1Data = document.getElementById('clemson-g1-data');
-    const g1Data2 = document.getElementById('clemson-g1-data-2');
-    const g1Data3 = document.getElementById('clemson-g1-data-3');
-    const g2Data = document.getElementById('clemson-g2-data');
-    const g2Data2 = document.getElementById('clemson-g2-data-2');
-    const g2Data3 = document.getElementById('clemson-g2-data-3');
+    const groups = ['g1', 'g2', 'g3'];
+    const selected = selectedColumn;
     
-    // Tendencies data
-    const tendenciesG1Data = document.getElementById('clemson-tendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('clemson-tendencies-g2-data');
-    
-    if (selectedColumn === 'g1') {
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
-        
-        // Show G1 tendencies, hide G2 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
-    } else if (selectedColumn === 'g2') {
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
-        
-        // Show G2 tendencies, hide G1 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
-    }
+    groups.forEach(group => {
+        const isActive = group === selected;
+        // Toggle data elements (flex/none)
+        for (let i = 1; i <= 3; i++) {
+            const dataEl = document.getElementById(`clemson-${group}-data${i > 1 ? '-' + i : ''}`);
+            if (dataEl) dataEl.style.display = isActive ? 'flex' : 'none';
+        }
+        // Toggle description elements (block/none)
+        for (let i = 1; i <= 3; i++) {
+            const descEl = document.getElementById(`clemson-${group}-description-${i}`);
+            if (descEl) descEl.style.display = isActive ? 'block' : 'none';
+        }
+    });
 }
-document.addEventListener('DOMContentLoaded', function() { 
-    // Only call toggleColumnsClemson if user is logged in and elements exist
+
+// Initialize with default group from database
+document.addEventListener('DOMContentLoaded', function() {
     @auth
-    const g1Data = document.getElementById('clemson-g1-data');
-    if (g1Data) {
-        toggleColumnsClemson('g1');
-    }
+    toggleColumnsClemson('{{ $defaultGtendy }}');
     @endauth
 });
 </script>

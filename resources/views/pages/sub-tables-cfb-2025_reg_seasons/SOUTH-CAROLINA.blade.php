@@ -865,44 +865,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
-   
-     <!-- Always visible headers -->
-     @php
-         $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
-         $hasMargins = isset($margins) && $margins && count($margins) > 0;
-         $hasData = $hasInjuries || $hasMargins;
-     @endphp
-     
-     @if($hasData)
-     <div style="margin: 20px 0;">
-        <!-- Left Header - Weather -->
-        <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentSouthCarolina()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
-            <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
-            <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
-        </div>
-    </div>
-    @endif
-    
-    <!-- Weather Content -->
-    @if($hasData)
-    <div id="weather-content-scarolina" class="collapsible-content" style="display: none;">
-        <div class="row justify-content-center">
-            <div class="col-md-12">
-                <div id="weather-container-scarolina" class="text-center">
-                    <div class="d-flex justify-content-center align-items-center mb-3">
-                        <div class="spinner-border text-primary" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                    <p class="text-muted">Loading weather data...</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    @endif
-
-
-
 
 </div>
 
@@ -921,106 +883,118 @@ document.addEventListener('DOMContentLoaded', function() {
         <div>
             <img src="{{ asset('img/CFB_Helmets/scarolina.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
+        @php
+            // Normalize tendencies data structure
+            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : $tendencies;
+            $defaultGtendy = isset($tendencies['gtendy']) ? strtolower($tendencies['gtendy']) : 'g1';
+        @endphp
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>GAMECOCKS Q3 TENDENCIES</h6>
-                </div>
+            <div style="flex: 1;">
 
-                <!-- G1 Tendencies Data -->
-                <div id="south-tendencies-g1-data">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">8-1 both off Aw vs Revenge
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">1-8 both off DD Losses
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">8-0 vs 500+ aft scor'd < 14 pts
-                            </h6>
-                        </div>
-
-                </div>
-
-                <!-- G2 Tendencies Data -->
-                <div id="south-tendencies-g2-data" style="display: none;">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                </div>
-            </div>
-            
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
-                </div>
-
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div id="south-carolina-g1-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex south-carolina-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsSouthCarolina('g1')">
+            <table cellspacing="0" cellpadding="6">
+                <thead>
+                    <tr>
+                        <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsSouthCarolina('g3')">
+                            <h6>GAMECOCKS Q3 TENDENCIES</h6>
+                            </div>
+                        </th>
+                        <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 0px;">
+                            <h6>2025 RESULTS</h6>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th>
+                            <div class="tendecies-score-data-flex south-carolina-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsSouthCarolina('g1')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
-                        </div>
-                   
-                        
-                        <!-- Data Rows for G1 -->
-                        <div id="south-carolina-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="south-carolina-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center; ">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="south-carolina-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="south-carolina-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex south-carolina-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsSouthCarolina('g2')">
+                            </div>
+                        </th>
+                        <th>
+                            <div class="tendecies-score-data-flex south-carolina-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsSouthCarolina('g2')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
-                        </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
-                        <div id="south-carolina-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="south-carolina-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="south-carolina-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                    </div>
-                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody >
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="south-carolina-g1-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
+                                <h6 id="south-carolina-g2-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
+                                <h6 id="south-carolina-g3-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="south-carolina-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['image_url']) && !empty($tendenciesData['g1'][0]['image_url'])) ? $tendenciesData['g1'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            <div id="south-carolina-g3-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['image_url']) && !empty($tendenciesData['g3'][0]['image_url'])) ? $tendenciesData['g3'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right" ></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="south-carolina-g2-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['image_url']) && !empty($tendenciesData['g2'][0]['image_url'])) ? $tendenciesData['g2'][0]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="south-carolina-g1-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
+                                <h6 id="south-carolina-g2-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
+                                <h6 id="south-carolina-g3-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="south-carolina-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['image_url']) && !empty($tendenciesData['g1'][1]['image_url'])) ? $tendenciesData['g1'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="south-carolina-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['image_url']) && !empty($tendenciesData['g3'][1]['image_url'])) ? $tendenciesData['g3'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>
+                                <div id="south-carolina-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['image_url']) && !empty($tendenciesData['g2'][1]['image_url'])) ? $tendenciesData['g2'][1]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="100%">
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 id="south-carolina-g1-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
+                                <h6 id="south-carolina-g2-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
+                                <h6 id="south-carolina-g3-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                            </div>
+                            </td>
+                            <td>
+                            <div id="south-carolina-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['image_url']) && !empty($tendenciesData['g1'][2]['image_url'])) ? $tendenciesData['g1'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            <div id="south-carolina-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['image_url']) && !empty($tendenciesData['g3'][2]['image_url'])) ? $tendenciesData['g3'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                            </div>
+                            </td>
+                            <td>                                
+                                <div id="south-carolina-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                                    <h6 style="margin-top: 0px;"><img alt="image" src="img/adds/{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['image_url']) && !empty($tendenciesData['g2'][2]['image_url'])) ? $tendenciesData['g2'][2]['image_url'] : 'noimage.png' }}" class="nba-image1 image-right"></h6>
+                                </div>
+                            </td>
+                        </tr>
+                </tbody>
+
+
+                </table>
+
 
             </div>
+         
         </div>
         @else
         <div class="locked-content" style="cursor: pointer; width: 100%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -1379,563 +1353,36 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
 
-    
-   <!-- Always visible headers -->
-   @if($hasData)
-   <div id="gameinsights-container-scarolina" style="margin: 26px 0 26px;">
-        
-        <!-- Right Header - Additional Data -->
-        <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentSouthCarolina()" style="padding: 20px 0px;background-image: url(/img/division.png);">
-            <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
-            <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
-        </div>
-    </div>
-    @endif
-    
-    
-    <!-- Right Side Content -->
-    @if($hasData)
-    <div id="rightsidehere_scarolina" style="display: none;">
-        <div class="professional-weather-card">
-            <div class="weather-card-header">
-                <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
-                    <i class="fas fa-hospital-user me-2"></i> Injuries - South Carolina
-                </h5>
-            </div>
-            <div class="text-center">
-                @if(isset($injuries) && $injuries && count($injuries['injured_players']) > 0)
-
-                <div class="injuries-list" style="max-height: {{ count($injuries['injured_players']) > 3 ? '120px' : 'auto' }}; overflow-y: hidden;">
-                        @foreach($injuries['injured_players'] as $player)
-                            <div class="injury-item mb-2" style="padding: 1px 12px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #dc3545;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <span style="font-weight: 600; color: #333;">{{ $player['name'] }}</span>
-                                        <span style="color: #666; margin-left: 8px;">{{ $player['position'] }}</span>
-                                    </div>
-                                    <div>
-                                        @php
-                                            $statusClass = 'text-muted';
-                                            if($player['status'] == 'Out') $statusClass = 'text-danger';
-                                            elseif($player['status'] == 'Doubtful') $statusClass = 'text-warning';
-                                            elseif($player['status'] == 'Questionable') $statusClass = 'text-info';
-                                            elseif($player['status'] == 'Probable') $statusClass = 'text-success';
-                                        @endphp
-                                        <span class="{{ $statusClass }}" style="font-size: 0.9rem; font-weight: 500;">
-                                            {{ $player['status'] }}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
-                @endif
-            </div>
-        </div>
-        <div class="professional-weather-card">
-            <div class="weather-card-header">
-                <div class="text-center">
-                    @if(isset($margins) && $margins && count($margins) > 0)
-                        <div class="margins-list" style="max-height: 150px; overflow-y: hidden;">
-                            @foreach($margins as $margin)
-                                <div class="margin-line">
-                                    <div class="margin-rating">
-                                        @if($margin['rating'] == 'Pass')
-                                            <span class="pass-badge">PASS</span>
-                                        @else
-                                            <span class="rating-number">{{ $margin['rating'] }}</span>
-                                            <div class="stars" @if($margin['rating'] == 2) style="flex-direction: column;" @endif>
-                                                @for($i = 1; $i <= $margin['rating']; $i++)
-                                                    <i class="fas fa-star"></i>
-                                                @endfor
-                                            </div>
-                                        @endif
-                                    </div>
-                                    
-                                    @if($margin['team_logo'] && $margin['team_logo'] != '')
-                                        <img src="{{ $margin['team_logo'] }}" alt="Team Logo" class="team-logo">
-                                    @else
-                                        <div class="team-logo-fallback">SC</div>
-                                    @endif
-                                    
-                                    <div class="margin-title">
-                                        {{ $margin['title'] }}
-                                    </div>
-                                    
-                                    <div class="result-badge result-{{ strtolower($margin['result']) }}">
-                                        <img src="/img/adds/{{ $margin['image_display'] }}" alt="{{ $margin['result'] }}">
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    @else
-                        <p class="text-muted mb-0" style="font-size: 0.9rem;">No margin data available.</p>
-                    @endif
-                </div>
-
-                @if(isset($margins) && $margins && count($margins) > 0)
-                    @foreach($margins as $margin)
-                        <div class="margin-synopsis">
-                            @php
-                                $synopsis = $margin['synopsis'];
-                                $firstParagraph = '';
-                                $remainingContent = '';
-                                
-                                // Check if content has HTML tags
-                                if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $synopsis, $matches)) {
-                                    // Extract first <p> tag
-                                    $firstParagraph = '<p>' . $matches[1] . '</p>';
-                                    $remainingContent = str_replace($matches[0], '', $synopsis);
-                                } else {
-                                    // Handle plain text - split by sentences and take first 2 sentences
-                                    $cleanText = strip_tags($synopsis);
-                                    $sentences = preg_split('/(?<=[.!?])\s+/', $cleanText);
-                                    
-                                    if (count($sentences) > 2) {
-                                        $firstSentences = array_slice($sentences, 0, 2);
-                                        $firstParagraph = '<p>' . implode(' ', $firstSentences) . '</p>';
-                                        $remainingSentences = array_slice($sentences, 2);
-                                        $remainingContent = implode(' ', $remainingSentences);
-                                    } else {
-                                        // If 2 or fewer sentences, show all and no continue reading button
-                                        $firstParagraph = '<p>' . $cleanText . '</p>';
-                                        $remainingContent = '';
-                                    }
-                                }
-                                
-                                // Fallback: if firstParagraph is still empty, show first 200 characters
-                                if (empty(trim(strip_tags($firstParagraph)))) {
-                                    $cleanText = strip_tags($synopsis);
-                                    if (strlen($cleanText) > 200) {
-                                        $firstParagraph = '<p>' . substr($cleanText, 0, 200) . '...</p>';
-                                        $remainingContent = substr($cleanText, 200);
-                                    } else {
-                                        $firstParagraph = '<p>' . $cleanText . '</p>';
-                                        $remainingContent = '';
-                                    }
-                                }
-                            @endphp
-                            
-                                    {!! $firstParagraph !!}
-                                    @if(trim($remainingContent) != '')
-                                        <button class="btn btn-outline-primary btn-sm continue-reading-btn" 
-                                                onclick="showSynopsisModal({{ $margin['id'] }}, '{{ $margin['title'] }}', 'synopsisModal', 'synopsisContent')" 
-                                                data-synopsis="{{ htmlspecialchars($margin['synopsis'], ENT_QUOTES, 'UTF-8') }}"
-                                                data-rating="{{ $margin['rating'] }}"
-                                                data-team-logo="{{ $margin['team_logo'] }}"
-                                                data-result="{{ $margin['result'] }}"
-                                                data-image-display="{{ $margin['image_display'] }}"
-                                                style="
-                                                    margin-top: 8px;
-                                                    font-size: 0.8rem;
-                                                    padding: 4px 12px;
-                                                    border-radius: 20px;
-                                                    font-weight: 500;
-                                                    transition: all 0.2s ease;
-                                                    border: 1px solid #007bff;
-                                                    background: transparent;
-                                                    color: #007bff;
-                                                "
-                                                onmouseover="this.style.background='#007bff'; this.style.color='white'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 8px rgba(0,123,255,0.3)';"
-                                                onmouseout="this.style.background='transparent'; this.style.color='#007bff'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                                            <i class="fas fa-arrow-right me-1"></i>Continue Reading
-                                        </button>
-                                    @endif
-                        </div>
-                    @endforeach
-                @endif
-            </div>
-           
-        </div>
-    </div>
-    @endif
 </div>
 
-<!-- Synopsis Modal -->
-<div class="modal fade" id="synopsisModal" tabindex="-1" aria-labelledby="synopsisModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title" id="synopsisModalLabel">&nbsp;
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="$('#synopsisModal').modal('hide')"></button>
-            </div>
-            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
-                <div class="synopsis-content">
-                    <div id="synopsisContent" style="line-height: 1.6; font-size: 1rem; color: #333;"></div>
-                </div>
-            </div>
-            <div class="modal-footer bg-light">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="$('#synopsisModal').modal('hide')">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
 
 
 <script>
-    // Initialize with G1 active by default
-document.addEventListener('DOMContentLoaded', function() {
-    
-    loadTeamWeather(111, 'South Carolina','weather-container-scarolina');
-    
-    // Only call toggleColumnsSouthCarolina if user is logged in and elements exist
-    @auth
-    const g1Data = document.getElementById('southcarolina-g1-data');
-    if (g1Data) {
-        toggleColumnsSouthCarolina('g1');
-    }
-    @endauth
-   
-});
-
-// Hide and float containers on load, and handle resize/scroll (mirrors IOWA implementation)
-document.addEventListener('DOMContentLoaded', function() {
-    // Hide containers on first load
-    const weatherContent = document.getElementById('weather-content-scarolina');
-    const rightSideContent = document.getElementById('rightsidehere_scarolina');
-    
-    if (weatherContent) {
-        weatherContent.style.display = 'none';
-        weatherContent.style.visibility = 'hidden';
-    }
-    if (rightSideContent) {
-        rightSideContent.style.display = 'none';
-        rightSideContent.style.visibility = 'hidden';
-    }
-    
-    // Make containers float (but keep them hidden)
-    makeContainersFloatSC();
-    
-    // Ensure they stay hidden after floating setup
-    setTimeout(function() {
-        if (weatherContent) {
-            weatherContent.style.display = 'none';
-            weatherContent.style.visibility = 'hidden';
-        }
-        if (rightSideContent) {
-            rightSideContent.style.display = 'none';
-            rightSideContent.style.visibility = 'hidden';
-        }
-    }, 100);
-    
-    // Recalculate positions on window resize
-    window.addEventListener('resize', function() {
-        makeContainersFloatSC();
-    });
-    
-    // Update positions on scroll to make containers follow headers
-    window.addEventListener('scroll', function() {
-        const weatherEl = document.getElementById('weather-content-scarolina');
-        const rightEl = document.getElementById('rightsidehere_scarolina');
-        
-        // Only update if containers are visible
-        if (weatherEl && weatherEl.style.display === 'block') {
-            const weatherHeader = document.querySelector('[onclick="toggleWeatherContentSouthCarolina()"]');
-            if (weatherHeader) {
-                const headerRect = weatherHeader.getBoundingClientRect();
-                weatherEl.style.top = (headerRect.bottom + 10) + 'px';
-                weatherEl.style.left = headerRect.left + 'px';
-            }
-        }
-        
-        if (rightEl && rightEl.style.display === 'block') {
-            const rightHeader = document.querySelector('[onclick="toggleRightSideContentSouthCarolina()"]');
-            if (rightHeader) {
-                const headerRect = rightHeader.getBoundingClientRect();
-                rightEl.style.top = (headerRect.bottom + 10) + 'px';
-                rightEl.style.left = headerRect.left + 'px';
-            }
-        }
-    });
-});
-
-// Function to match heights of floating containers
-function matchContainerHeightsSC() {
-    const rightSideContainer = document.getElementById('rightsidehere_scarolina');
-    const weatherContent = document.getElementById('weather-content-scarolina');
-    const weatherCard = document.querySelector('#weather-content-scarolina .professional-weather-card');
-    
-    if (rightSideContainer && weatherContent) {
-        const rightSideVisible = rightSideContainer.style.display !== 'none' && rightSideContainer.offsetHeight > 0;
-        const weatherVisible = weatherContent.style.display !== 'none' && weatherContent.offsetHeight > 0;
-        
-        if (rightSideVisible && weatherVisible) {
-            const rightSideHeight = rightSideContainer.offsetHeight;
-            const weatherHeight = weatherContent.offsetHeight;
-            const maxHeight = Math.max(rightSideHeight, weatherHeight);
-            
-            rightSideContainer.style.height = maxHeight + 'px';
-            rightSideContainer.style.minHeight = maxHeight + 'px';
-            weatherContent.style.height = maxHeight + 'px';
-            weatherContent.style.minHeight = maxHeight + 'px';
-            
-            if (weatherCard) {
-                weatherCard.style.height = rightSideHeight + 'px';
-                weatherCard.style.minHeight = rightSideHeight + 'px';
-            }
-        } else {
-            rightSideContainer.style.height = 'auto';
-            rightSideContainer.style.minHeight = 'auto';
-            weatherContent.style.height = 'auto';
-            weatherContent.style.minHeight = 'auto';
-            
-            if (weatherCard) {
-                weatherCard.style.height = 'auto';
-                weatherCard.style.minHeight = 'auto';
-            }
-        }
-    }
-}
-
-// Call the height matching function after content loads
-document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(function() { matchContainerHeightsSC(); }, 1000);
-    window.addEventListener('resize', function() {
-        setTimeout(function() { matchContainerHeightsSC(); }, 100);
-    });
-});
-
-// Function to make a single container float below its header
-function makeSingleContainerFloatSC(containerId) {
-    const container = document.getElementById(containerId);
-    
-    if (container) {
-        let header;
-        if (containerId === 'weather-content-scarolina') {
-            header = document.querySelector('[onclick="toggleWeatherContentSouthCarolina()"]');
-        } else if (containerId === 'rightsidehere_scarolina') {
-            header = document.querySelector('[onclick="toggleRightSideContentSouthCarolina()"]');
-        }
-        
-        if (header) {
-            const headerRect = header.getBoundingClientRect();
-            container.style.position = 'fixed';
-            container.style.top = (headerRect.bottom + 10) + 'px';
-            container.style.left = headerRect.left + 'px';
-            container.style.width = headerRect.width + 'px';
-            container.style.zIndex = '1000';
-            container.style.background = 'white';
-            container.style.borderRadius = '8px';
-            container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-            container.style.maxHeight = '80vh';
-            container.style.display = 'block';
-            container.style.visibility = 'visible';
-            
-            if (containerId === 'weather-content-scarolina') {
-                container.style.overflowY = 'hidden';
-                container.style.overflowX = 'hidden';
-                const gameInsightsContainer = document.getElementById('rightsidehere_scarolina');
-                const weatherCard = container.querySelector('.professional-weather-card');
-                if (weatherCard && gameInsightsContainer && gameInsightsContainer.style.display !== 'none') {
-                    const gameInsightsHeight = gameInsightsContainer.offsetHeight;
-                    weatherCard.style.height = gameInsightsHeight + 'px';
-                    weatherCard.style.minHeight = gameInsightsHeight + 'px';
-                } else if (weatherCard) {
-                    weatherCard.style.height = '400px';
-                    weatherCard.style.minHeight = '400px';
-                }
-            } else {
-                container.style.overflowY = 'hidden';
-            }
-        }
-    }
-}
-
-// Function to make containers float below headers (for initial setup)
-function makeContainersFloatSC() {
-    const weatherContent = document.getElementById('weather-content-scarolina');
-    const rightSideContent = document.getElementById('rightsidehere_scarolina');
-    
-    if (weatherContent) {
-        const weatherHeader = document.querySelector('[onclick="toggleWeatherContentSouthCarolina()"]');
-        if (weatherHeader) {
-            const headerRect = weatherHeader.getBoundingClientRect();
-            weatherContent.style.position = 'fixed';
-            weatherContent.style.top = (headerRect.bottom + 10) + 'px';
-            weatherContent.style.left = headerRect.left + 'px';
-            weatherContent.style.width = headerRect.width + 'px';
-            weatherContent.style.zIndex = '1000';
-            weatherContent.style.background = 'white';
-            weatherContent.style.borderRadius = '8px';
-            weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-            weatherContent.style.maxHeight = '80vh';
-            weatherContent.style.overflowY = 'auto';
-            weatherContent.style.display = 'none';
-            weatherContent.style.visibility = 'hidden';
-        }
-    }
-    
-    if (rightSideContent) {
-        const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentSouthCarolina()"]');
-        if (rightSideHeader) {
-            const headerRect = rightSideHeader.getBoundingClientRect();
-            rightSideContent.style.position = 'fixed';
-            rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
-            rightSideContent.style.left = headerRect.left + 'px';
-            rightSideContent.style.width = headerRect.width + 'px';
-            rightSideContent.style.zIndex = '1000';
-            rightSideContent.style.background = 'white';
-            rightSideContent.style.borderRadius = '8px';
-            rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-            rightSideContent.style.maxHeight = '80vh';
-            rightSideContent.style.overflowY = 'auto';
-            rightSideContent.style.display = 'none';
-            rightSideContent.style.visibility = 'hidden';
-        }
-    }
-}
-
-
-// Function to toggle weather content independently
-function toggleWeatherContentSouthCarolina() {
-    const weatherContent = document.getElementById('weather-content-scarolina');
-    const weatherHeader = document.querySelector('[onclick="toggleWeatherContentSouthCarolina()"]');
-    
-    if (weatherContent) {
-        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
-            weatherContent.style.display = 'block';
-            // Update header class to show expanded state
-            if (weatherHeader) {
-                weatherHeader.classList.remove('collapsed');
-                weatherHeader.classList.add('expanded');
-            }
-            // Float under header and sync heights (match Iowa behavior)
-            makeSingleContainerFloatSC('weather-content-scarolina');
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
-        } else {
-            weatherContent.style.display = 'none';
-            // Update header class to show collapsed state
-            if (weatherHeader) {
-                weatherHeader.classList.remove('expanded');
-                weatherHeader.classList.add('collapsed');
-            }
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
-        }
-    }
-}
-
-// Function to toggle right side content independently
-function toggleRightSideContentSouthCarolina() {
-    const rightSideContent = document.getElementById('rightsidehere_scarolina');
-    const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentSouthCarolina()"]');
-    
-    if (rightSideContent) {
-        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
-            rightSideContent.style.display = 'block';
-            // Update header class to show expanded state
-            if (rightSideHeader) {
-                rightSideHeader.classList.remove('collapsed');
-                rightSideHeader.classList.add('expanded');
-            }
-            // Float under header and sync heights
-            makeSingleContainerFloatSC('rightsidehere_scarolina');
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
-        } else {
-            rightSideContent.style.display = 'none';
-            // Update header class to show collapsed state
-            if (rightSideHeader) {
-                rightSideHeader.classList.remove('expanded');
-                rightSideHeader.classList.add('collapsed');
-            }
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
-        }
-    }
-}
-
-// Add event listeners (Global - works for any team)
-window.addEventListener('resize', function() {
-    // handleResize('weather-container-scarolina', 'rightsidehere_scarolina');
-});
-document.addEventListener('DOMContentLoaded', function() {
-    // Initial call
-    // handleMobileLayout('weather-container-scarolina', 'rightsidehere_scarolina');
-    
-    // Call again after a short delay to ensure content is loaded
-    setTimeout(function() {
-        // handleMobileLayout('weather-container-scarolina', 'rightsidehere_scarolina');
-    }, 500);
-});
-
-// Initialize the new toggle functionality
-document.addEventListener('DOMContentLoaded', function() {
-    // Both headers are always visible, content toggles on click
-    console.log('South Carolina page loaded with dual header functionality');
-});
-
-// Function to show synopsis modal
-function showSynopsisModal(id, title, modalId, contentId) {
-    const modal = document.getElementById(modalId);
-    const modalLabel = document.getElementById(modalId + 'Label');
-    const content = document.getElementById(contentId);
-    
-    if (modal && modalLabel && content) {
-        // Set modal title
-        modalLabel.textContent = title;
-        
-        // Get the synopsis content from the button's data attribute
-        const button = event.target;
-        const synopsis = button.getAttribute('data-synopsis');
-        
-        if (synopsis) {
-            content.innerHTML = synopsis;
-        }
-        
-        // Show the modal
-        const bootstrapModal = new bootstrap.Modal(modal);
-        bootstrapModal.show();
-    }
-}
 
 
 function toggleColumnsSouthCarolina(selectedColumn) {
-    const g1Data = document.getElementById('south-carolina-g1-data');
-    const g1Data2 = document.getElementById('south-carolina-g1-data-2');
-    const g1Data3 = document.getElementById('south-carolina-g1-data-3');
-    const g2Data = document.getElementById('south-carolina-g2-data');
-    const g2Data2 = document.getElementById('south-carolina-g2-data-2');
-    const g2Data3 = document.getElementById('south-carolina-g2-data-3');
-
+    const groups = ['g1', 'g2', 'g3'];
+    const selected = selectedColumn;
     
-    // Tendencies data
-    const tendenciesG1Data = document.getElementById('south-tendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('south-tendencies-g2-data');
-    
-    if (selectedColumn === 'g1') {
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
-
-        // Show G1 tendencies, hide G2 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
-    } else if (selectedColumn === 'g2') {
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
-
-        // Show G2 tendencies, hide G1 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
-    }
+    groups.forEach(group => {
+        const isActive = group === selected;
+        // Toggle data elements (flex/none)
+        for (let i = 1; i <= 3; i++) {
+            const dataEl = document.getElementById(`south-carolina-${group}-data${i > 1 ? '-' + i : ''}`);
+            if (dataEl) dataEl.style.display = isActive ? 'flex' : 'none';
+        }
+        // Toggle description elements (block/none)
+        for (let i = 1; i <= 3; i++) {
+            const descEl = document.getElementById(`south-carolina-${group}-description-${i}`);
+            if (descEl) descEl.style.display = isActive ? 'block' : 'none';
+        }
+    });
 }
-document.addEventListener('DOMContentLoaded', function() { 
-    // Only call toggleColumnsSouthCarolina if user is logged in and elements exist
+
+// Initialize with default group from database
+document.addEventListener('DOMContentLoaded', function() {
     @auth
-    const g1Data = document.getElementById('southcarolina-g1-data');
-    if (g1Data) {
-        toggleColumnsSouthCarolina('g1');
-    }
+    toggleColumnsSouthCarolina('{{ $defaultGtendy }}');
     @endauth
 });
 </script>

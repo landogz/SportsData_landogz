@@ -467,7 +467,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 Route::get('/cbfgames/add', [CbftouchdownManageController::class, 'create'])->name('cbf.create')->middleware('auth');
 Route::post('/cbfStore', [CbftouchdownManageController::class, 'store'])->name('cbfgames.store')->middleware('auth');
 Route::get('/cbfgames', [CbftouchdownManageController::class, 'index'])->name('cbfgames.index')->middleware('auth');
-Route::get('/cbfcurrentgames', [CbftouchdownManageController::class, 'index2'])->name('cbfcurrentgames.index2');
+Route::get('/cbfcurrentgames', [CbftouchdownManageController::class, 'index2'])->name('cbfcurrentgames.index2')->middleware('auth');
 Route::post('/update-rvng', [CbftouchdownManageController::class, 'updateRvng'])->name('update.rvng'); //added by IAN
 Route::get('/cbfgames/datatable', [CbftouchdownManageController::class, 'datatable'])->name('cbfgames.datatable')->middleware('auth');
 Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit')->middleware('auth');

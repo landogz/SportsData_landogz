@@ -388,16 +388,16 @@
       <ul class="d-flex align-items-center">
           <li class="nav-item dropdown pe-3">
               <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-                  <img src="{{ auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle" width="35" height="35">
-                  <span class="d-none d-md-block dropdown-toggle ps-2">Hello, {{ auth()->user()->name }}</span>
+                  <img src="{{ auth()->check() && auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle" width="35" height="35">
+                  <span class="d-none d-md-block dropdown-toggle ps-2">Hello, {{ auth()->check() ? auth()->user()->name : 'Guest' }}</span>
               </a>
   
               <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
                   <li class="dropdown-header text-center">
-                      <img src="{{ auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle mb-2" width="60" height="60">
-                      <h6 class="mb-0">{{ auth()->user()->name }}</h6>
-                      <span class="badge bg-primary">{{ auth()->user()->privilege == 'User' ? 'User' : 'Administrator' }}</span>
-                      <p class="text-muted small mt-1">Member since {{ auth()->user()->created_at->format('F Y') }}</p>
+                      <img src="{{ auth()->check() && auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle mb-2" width="60" height="60">
+                      <h6 class="mb-0">{{ auth()->check() ? auth()->user()->name : 'Guest' }}</h6>
+                      <span class="badge bg-primary">{{ auth()->check() && auth()->user()->privilege == 'User' ? 'User' : 'Administrator' }}</span>
+                      <p class="text-muted small mt-1">Member since {{ auth()->check() && auth()->user()->created_at ? auth()->user()->created_at->format('F Y') : 'N/A' }}</p>
                   </li>
                   <li>
                       <hr class="dropdown-divider">
@@ -437,7 +437,7 @@
           <span>NBA2MinsSou</span>
         </a>
       </li> -->
-      @if(auth()->user()->privilege != 'User')
+      @if(auth()->check() && auth()->user()->privilege != 'User')
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-nba" data-bs-toggle="collapse" href="#" aria-expanded="false">
           <i class="bi bi-layout-text-window-reverse"></i><span>NBA</span><i class="bi bi-chevron-down ms-auto"></i>
