@@ -45,35 +45,49 @@ class CbftouchdownManageController extends Controller
 public function update(Request $request, $event_id)
 {
     try {
-        // dd($request->event); // ← Uncomment this to inspect incoming data if needed
-
         // ✅ Fetch all team names once
         $teamNames = DB::table('teams')
             ->where('league_id', 2)
             ->pluck('team_name', 'team_id');
 
         $updatedCount = 0;
+
         foreach ($request->event as $data) {
-            // ✅ Update the record
+            // 🧩 Get team name safely
+            $mainTeamName = $teamNames[$data['team_id']] ?? null;
+
+            if ($mainTeamName) {
+                if (isset($data['side']) && $data['side'] === 'AWAY') {
+                    $teamName = '@' . $mainTeamName;
+                } else {
+                    $teamName = strtoupper($mainTeamName) . '•';
+                }
+            } else {
+                $teamName = null;
+            }
+
+            // ✅ Update record
             $updated = DB::table('upcoming_events')
-                ->where('id', $data['id']) // change 'id' to 'event_id' if that's your real column
+                ->where('id', $data['id'])
                 ->update([
                     'team_id'   => $data['team_id'] ?? null,
-                    'team_name' => $teamNames[$data['team_id']] ?? null,
+                    'team_name' => $teamName,
                     'su'        => $data['su'] ?? null,
                     'pf_pa'     => $data['pf_pa'] ?? null,
                     'line'      => $data['line'] ?? null,
                     'role'      => $data['role'] ?? null,
                     'ou'        => $data['ou'] ?? null,
-                    'side'        => $data['side'] ?? null,
-                    'game_date' => $request->game_date, // ✅ shared editable date
+                    'side'      => $data['side'] ?? null,
+                    'game_date' => $request->game_date,
                     'rvng'      => $data['rvng'] ?? null,
-                    'ats_series'      => $data['ats_series'] ?? null,
-                    'game_no_mrt'      => $data['mrt'] ?? null,
+                    'ats_series' => $data['ats_series'] ?? null,
+                    'game_no_mrt' => $data['mrt'] ?? null,
                 ]);
+
             $updatedCount += $updated;
         }
 
+        // ✅ Response handling
         if ($request->ajax()) {
             return response()->json([
                 'success' => true,
@@ -90,10 +104,11 @@ public function update(Request $request, $event_id)
                 'message' => 'Error updating game: ' . $e->getMessage()
             ], 500);
         }
-        
+
         return redirect()->back()->with('error', 'Error updating game: ' . $e->getMessage());
     }
 }
+
 // public function update(Request $request, $id)
 // {
 //     $request->validate([
@@ -318,12 +333,12 @@ public function datatable(Request $request)
             $eventId = rand(100000000, 999999999); // 9-digit random ID
             $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
             $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
-                 if ($request->team1_side === 'HOME') {
+                 if ($request->team1_side === 'AWAY') {
                     $team1_name = '@ ' . $mainTeam->team_name;
                 } else {
                     $team1_name = strtoupper($mainTeam->team_name) . '•';
                 }
-                if ($request->team2_side === 'HOME') {
+                if ($request->team2_side === 'AWAY') {
                     $team2_name = '@ ' . $vsTeam->team_name;
                 } else {
                     $team2_name = strtoupper($vsTeam->team_name) . '•';

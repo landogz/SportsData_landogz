@@ -552,7 +552,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <!-- START AUTOMATION -->
             @foreach ($teamStats as $stat)
               <tr>
-                <td class="first-column">{{  $stat->team_name }} •</td>
+                <td class="first-column">{{  $stat->team_name }} </td>
                 <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
            <!--  MODIFIED FOR IDLE -->
                 @if(Auth::check())
@@ -639,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function() {
        <!-- START AUTOMATION -->
     @forelse($games as $game)
         <tr>
-                <td class="first-column">{{ $game->team_name }} •</td>
+                <td class="first-column">{{ $game->team_name }} </td>
                 <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                     <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>

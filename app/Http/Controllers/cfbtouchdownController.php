@@ -224,8 +224,8 @@ $query1 = DB::table('odds as odds1')
         'odds2.team_id',
               DB::raw("
             CASE 
-                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
-                ELSE teams1.team_name
+                WHEN odds2.side = 'AWAY' THEN CONCAT('@ ', teams1.team_name)
+                ELSE CONCAT(UPPER(teams1.team_name), '•')
             END AS team_name
                     "),
         'odds2.event_datetime_input',
@@ -286,8 +286,8 @@ $baseQuery = DB::query()
     ->select([
         DB::raw("
             CASE 
-                WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
-                ELSE teams.team_name
+                WHEN odds_data.side = 'AWAY' THEN CONCAT('@ ', teams.team_name)
+                ELSE CONCAT(UPPER(teams.team_name), '•')
             END AS team_name
         "),
         DB::raw("
@@ -445,8 +445,8 @@ $upcomingOdds = DB::table('odds as odds1')
     ->select([
         DB::raw("
             CASE 
-                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
-                ELSE teams1.team_name
+                WHEN odds2.side = 'AWAY' THEN CONCAT('@ ', teams1.team_name)
+                ELSE CONCAT(UPPER(teams1.team_name), '•')
             END AS team_name
         "),
         DB::raw("'' AS straight_up_result"),

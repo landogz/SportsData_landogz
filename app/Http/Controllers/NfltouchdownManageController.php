@@ -45,65 +45,68 @@ class NfltouchdownManageController extends Controller
 public function update(Request $request, $event_id)
 {
     try {
-        // Validate the request
-        $request->validate([
-            'game_date' => 'required|date',
-            'event' => 'required|array',
-            'event.*.team_id' => 'required|integer',
-        ]);
-
         // ✅ Fetch all team names once
         $teamNames = DB::table('teams')
             ->where('league_id', 1)
             ->pluck('team_name', 'team_id');
 
+        $updatedCount = 0;
+
         foreach ($request->event as $data) {
-            // ✅ Update the record
+            // 🧩 Get team name safely
+            $mainTeamName = $teamNames[$data['team_id']] ?? null;
+
+            if ($mainTeamName) {
+                if (isset($data['side']) && $data['side'] === 'AWAY') {
+                    $teamName = '@' . $mainTeamName;
+                } else {
+                    $teamName = strtoupper($mainTeamName) . '•';
+                }
+            } else {
+                $teamName = null;
+            }
+
+            // ✅ Update record
             $updated = DB::table('upcoming_events')
-                ->where('id', $data['id']) // change 'id' to 'event_id' if that's your real column
+                ->where('id', $data['id'])
                 ->update([
                     'team_id'   => $data['team_id'] ?? null,
-                    'team_name' => $teamNames[$data['team_id']] ?? null,
+                    'team_name' => $teamName,
                     'su'        => $data['su'] ?? null,
                     'pf_pa'     => $data['pf_pa'] ?? null,
                     'line'      => $data['line'] ?? null,
                     'role'      => $data['role'] ?? null,
                     'ou'        => $data['ou'] ?? null,
-                    'game_date' => $request->game_date, // ✅ shared editable date
+                    'side'      => $data['side'] ?? null,
+                    'game_date' => $request->game_date,
                     'rvng'      => $data['rvng'] ?? null,
-                    'ats_series'      => $data['ats_series'] ?? null,
-                    'game_no_mrt'      => $data['mrt'] ?? null,
+                    'ats_series' => $data['ats_series'] ?? null,
+                    'game_no_mrt' => $data['mrt'] ?? null,
                 ]);
+
+            $updatedCount += $updated;
         }
-    } catch (\Illuminate\Validation\ValidationException $e) {
-        if (request()->ajax()) {
+
+        // ✅ Response handling
+        if ($request->ajax()) {
             return response()->json([
-                'success' => false,
-                'message' => 'Validation failed',
-                'errors' => $e->errors()
-            ], 422);
+                'success' => true,
+                'message' => 'Game updated successfully!',
+                'updated_count' => $updatedCount
+            ]);
         }
-        throw $e;
+
+        return redirect()->back()->with('success', 'Game pair updated successfully!');
     } catch (\Exception $e) {
-        if (request()->ajax()) {
+        if ($request->ajax()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Error updating game: ' . $e->getMessage()
             ], 500);
         }
-        
+
         return redirect()->back()->with('error', 'Error updating game: ' . $e->getMessage());
     }
-
-    // Return JSON response for AJAX requests
-    if (request()->ajax()) {
-        return response()->json([
-            'success' => true,
-            'message' => 'Game pair updated successfully!'
-        ]);
-    }
-
-    return redirect()->back()->with('success', 'Game pair updated successfully!');
 }
 // public function update(Request $request, $id)
 // {
@@ -346,12 +349,12 @@ public function datatable(Request $request)
         if (!$mainTeam || !$vsTeam) {
             throw new \Exception('One or both teams not found');
         }
-           if ($request->team1_side === 'HOME') {
+           if ($request->team1_side === 'AWAY') {
                     $team1_name = '@ ' . $mainTeam->team_name;
                 } else {
                     $team1_name = strtoupper($mainTeam->team_name) . '•';
                 }
-                if ($request->team2_side === 'HOME') {
+                if ($request->team2_side === 'AWAY') {
                     $team2_name = '@ ' . $vsTeam->team_name;
                 } else {
                     $team2_name = strtoupper($vsTeam->team_name) . '•';
