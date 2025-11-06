@@ -40,7 +40,7 @@ class StoreUpcomingEvents extends Command
             ->select([
                 DB::raw("
                      CASE 
-                        WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
+                        WHEN odds_data.side = 'AWAY' THEN CONCAT('@ ', teams.team_name)
                         ELSE CONCAT(UPPER(teams.team_name), '•')
                     END AS team_name
                 "),
