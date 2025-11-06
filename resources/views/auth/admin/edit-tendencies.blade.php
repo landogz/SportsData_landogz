@@ -362,6 +362,7 @@
                                                 <option value="money.png" {{ ($item['image_url'] ?? '') == 'money.png' ? 'selected' : '' }}>Win</option>
                                                 <option value="trash.png" {{ ($item['image_url'] ?? '') == 'trash.png' ? 'selected' : '' }}>Loss</option>
                                                 <option value="push.png" {{ ($item['image_url'] ?? '') == 'push.png' ? 'selected' : '' }}>TIE</option>
+                                                <option value="checkactive.png" {{ ($item['image_url'] ?? '') == 'checkactive.png' ? 'selected' : '' }}>Active Check</option>
                                                 <option value="noimage.png" {{ ($item['image_url'] ?? '') == 'noimage.png' ? 'selected' : '' }}>Blank</option>
                                             </select>
                                             <img id="g1-preview-{{ $index }}" src="{{ ($item['image_url'] ?? '') ? '/img/adds/' . $item['image_url'] : '' }}" alt="Preview" style="width: 40px; height: 40px; object-fit: contain; display: {{ ($item['image_url'] ?? '') ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
@@ -398,6 +399,7 @@
                                                 <option value="money.png" {{ ($item['image_url'] ?? '') == 'money.png' ? 'selected' : '' }}>Win</option>
                                                 <option value="trash.png" {{ ($item['image_url'] ?? '') == 'trash.png' ? 'selected' : '' }}>Loss</option>
                                                 <option value="push.png" {{ ($item['image_url'] ?? '') == 'push.png' ? 'selected' : '' }}>TIE</option>
+                                                <option value="checkactive.png" {{ ($item['image_url'] ?? '') == 'checkactive.png' ? 'selected' : '' }}>Active Check</option>
                                                 <option value="noimage.png" {{ ($item['image_url'] ?? '') == 'noimage.png' ? 'selected' : '' }}>Blank</option>
                                             </select>
                                             <img id="g2-preview-{{ $index }}" src="{{ ($item['image_url'] ?? '') ? '/img/adds/' . $item['image_url'] : '' }}" alt="Preview" style="width: 40px; height: 40px; object-fit: contain; display: {{ ($item['image_url'] ?? '') ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
@@ -434,6 +436,7 @@
                                                 <option value="money.png" {{ ($item['image_url'] ?? '') == 'money.png' ? 'selected' : '' }}>Win</option>
                                                 <option value="trash.png" {{ ($item['image_url'] ?? '') == 'trash.png' ? 'selected' : '' }}>Loss</option>
                                                 <option value="push.png" {{ ($item['image_url'] ?? '') == 'push.png' ? 'selected' : '' }}>TIE</option>
+                                                <option value="checkactive.png" {{ ($item['image_url'] ?? '') == 'checkactive.png' ? 'selected' : '' }}>Active Check</option>
                                                 <option value="noimage.png" {{ ($item['image_url'] ?? '') == 'noimage.png' ? 'selected' : '' }}>Blank</option>
                                             </select>
                                             <img id="g3-preview-{{ $index }}" src="{{ ($item['image_url'] ?? '') ? '/img/adds/' . $item['image_url'] : '' }}" alt="Preview" style="width: 40px; height: 40px; object-fit: contain; display: {{ ($item['image_url'] ?? '') ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">

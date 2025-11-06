@@ -119,7 +119,7 @@
     .dataTables_wrapper .dataTables_paginate .paginate_button {
         border-radius: 8px;
         margin: 0 2px;
-        padding: 0.5rem 0.75rem;
+        /* padding: 0.5rem 0.75rem; */
         border: 1px solid #dee2e6;
         background: white;
         color: #495057;

@@ -192,7 +192,7 @@
     .dataTables_wrapper .dataTables_paginate .paginate_button {
         border-radius: 6px;
         margin: 0 2px;
-        padding: 0.5rem 0.75rem;
+        /* padding: 0.5rem 0.75rem; */
     }
     
     .dataTables_wrapper .dataTables_paginate .paginate_button.current {
@@ -206,6 +206,15 @@
         border: none;
         color: white;
     }
+    .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    color: white !important;
+    border-color: #007bff !important;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+.pagination .page-link{
+    border-radius: 8px;
+}
 </style>
 
 <div class="container-fluid">
