@@ -941,11 +941,47 @@ document.addEventListener('DOMContentLoaded', function() {
                 </thead>
                 <tbody >
                         <tr>
-                            <td width="100%">
-                            <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 id="illinois-g1-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
-                                <h6 id="illinois-g2-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
-                                <h6 id="illinois-g3-description-1" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                            <td width="100%" style="position: relative; padding: 4px 0;">
+                            <div class="tendency-bracket-wrapper">
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g1'][0]['active']) && $tendenciesData['g1'][0]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g1" data-row="1">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g1-description-1" style="margin-top: 0px;">{{ $tendenciesData['g1'][0]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g1" data-row="1">
+                                    <h6 id="illinois-g1-description-1" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][0]['description'])) ? $tendenciesData['g1'][0]['description'] : '' }}</h6>
+                                </div>
+                                @endif
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g2'][0]['active']) && $tendenciesData['g2'][0]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g2" data-row="1">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g2-description-1" style="margin-top: 0px;">{{ $tendenciesData['g2'][0]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g2" data-row="1">
+                                    <h6 id="illinois-g2-description-1" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][0]['description'])) ? $tendenciesData['g2'][0]['description'] : '' }}</h6>
+                                </div>
+                                @endif
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g3'][0]['active']) && $tendenciesData['g3'][0]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g3" data-row="1">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g3-description-1" style="margin-top: 0px;">{{ $tendenciesData['g3'][0]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g3" data-row="1">
+                                    <h6 id="illinois-g3-description-1" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][0]['description'])) ? $tendenciesData['g3'][0]['description'] : '' }}</h6>
+                                </div>
+                                @endif
                             </div>
                             </td>
                             <td>
@@ -963,11 +999,47 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
                         <tr>
-                            <td width="100%">
-                            <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 id="illinois-g1-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
-                                <h6 id="illinois-g2-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
-                                <h6 id="illinois-g3-description-2" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                            <td width="100%" style="position: relative; padding: 4px 0;">
+                            <div class="tendency-bracket-wrapper">
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g1'][1]['active']) && $tendenciesData['g1'][1]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g1" data-row="2">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g1-description-2" style="margin-top: 0px;">{{ $tendenciesData['g1'][1]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g1" data-row="2">
+                                    <h6 id="illinois-g1-description-2" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][1]['description'])) ? $tendenciesData['g1'][1]['description'] : '' }}</h6>
+                                </div>
+                                @endif
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g2'][1]['active']) && $tendenciesData['g2'][1]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g2" data-row="2">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g2-description-2" style="margin-top: 0px;">{{ $tendenciesData['g2'][1]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g2" data-row="2">
+                                    <h6 id="illinois-g2-description-2" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][1]['description'])) ? $tendenciesData['g2'][1]['description'] : '' }}</h6>
+                                </div>
+                                @endif
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g3'][1]['active']) && $tendenciesData['g3'][1]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g3" data-row="2">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g3-description-2" style="margin-top: 0px;">{{ $tendenciesData['g3'][1]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g3" data-row="2">
+                                    <h6 id="illinois-g3-description-2" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][1]['description'])) ? $tendenciesData['g3'][1]['description'] : '' }}</h6>
+                                </div>
+                                @endif
                             </div>
                             </td>
                             <td>
@@ -985,11 +1057,47 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
                         <tr>
-                            <td width="100%">
-                            <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 id="illinois-g1-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
-                                <h6 id="illinois-g2-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
-                                <h6 id="illinois-g3-description-3" class="{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true) ? 'tendency-description-active' : '' }}" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                            <td width="100%" style="position: relative; padding: 4px 0;">
+                            <div class="tendency-bracket-wrapper">
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g1'][2]['active']) && $tendenciesData['g1'][2]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g1" data-row="3">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g1-description-3" style="margin-top: 0px;">{{ $tendenciesData['g1'][2]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g1" data-row="3">
+                                    <h6 id="illinois-g1-description-3" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g1'][2]['description'])) ? $tendenciesData['g1'][2]['description'] : '' }}</h6>
+                                </div>
+                                @endif
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g2'][2]['active']) && $tendenciesData['g2'][2]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g2" data-row="3">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g2-description-3" style="margin-top: 0px;">{{ $tendenciesData['g2'][2]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g2" data-row="3">
+                                    <h6 id="illinois-g2-description-3" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g2'][2]['description'])) ? $tendenciesData['g2'][2]['description'] : '' }}</h6>
+                                </div>
+                                @endif
+                                @if(!empty($tendenciesData) && isset($tendenciesData['g3'][2]['active']) && $tendenciesData['g3'][2]['active'] == true)
+                                <div class="tendency-bracket-line" data-group="g3" data-row="3">
+                                    <span class="tendency-bracket-left">【</span>
+                                    <div class="tendency-bracket-content">
+                                        <h6 id="illinois-g3-description-3" style="margin-top: 0px;">{{ $tendenciesData['g3'][2]['description'] ?? '' }}</h6>
+                                    </div>
+                                    <span class="tendency-bracket-right">】</span>
+                                </div>
+                                @else
+                                <div class="tendency-text-no-bracket" data-group="g3" data-row="3">
+                                    <h6 id="illinois-g3-description-3" style="margin-top: 0px;">{{ (!empty($tendenciesData) && isset($tendenciesData['g3'][2]['description'])) ? $tendenciesData['g3'][2]['description'] : '' }}</h6>
+                                </div>
+                                @endif
                             </div>
                             </td>
                             <td>
@@ -1912,7 +2020,30 @@ function toggleColumnsIllinois(selectedColumn) {
         // Toggle description elements (block/none)
         for (let i = 1; i <= 3; i++) {
             const descEl = document.getElementById(`illinois-${group}-description-${i}`);
-            if (descEl) descEl.style.display = isActive ? 'block' : 'none';
+            if (descEl) {
+                descEl.style.display = isActive ? 'block' : 'none';
+            }
+        }
+        // Toggle bracket lines - show only for active group (scoped to ILLINOIS section only)
+        const illinoisDesc = document.getElementById('illinois-g1-description-1');
+        let illinoisContainer = illinoisDesc;
+        while (illinoisContainer && (!illinoisContainer.className || !illinoisContainer.className.includes('tendencies') || !illinoisContainer.className.includes('wrapper'))) {
+            illinoisContainer = illinoisContainer.parentElement;
+        }
+        if (illinoisContainer) {
+            const bracketLines = illinoisContainer.querySelectorAll(`.tendency-bracket-line[data-group="${group}"]`);
+            bracketLines.forEach(bracketLine => {
+                if (isActive) {
+                    bracketLine.classList.add('active');
+                } else {
+                    bracketLine.classList.remove('active');
+                }
+            });
+            // Toggle text without brackets - show only for active group (scoped to ILLINOIS section only)
+            const textNoBrackets = illinoisContainer.querySelectorAll(`.tendency-text-no-bracket[data-group="${group}"]`);
+            textNoBrackets.forEach(textEl => {
+                textEl.style.display = isActive ? 'block' : 'none';
+            });
         }
     });
 }

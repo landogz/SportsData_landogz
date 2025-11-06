@@ -1011,28 +1011,67 @@
 }
 
 
-    /* Active tendency description styling with brackets */
-    .tendency-description-active {
-        font-size: 13px;
+  
+    /* Bracket styling for tendency descriptions */
+    .tendency-bracket-wrapper {
         position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 0;
+        width: 100%;
     }
 
-    .tendency-description-active::before {
-        content: "【 ";
-        font-size: 13px;
-        color: #ff6000;
-        font-weight: 600;
-        margin-bottom: -3px;
+    .tendency-bracket-line {
+        position: relative;
+        display: none;
+        align-items: center;
+        min-height: 20px;
+        width: 100%;
     }
 
-    .tendency-description-active::after {
-        content: " 】";
-        font-size: 13px;
-        color: #ff6000;
-        font-weight: 600;
-        margin-bottom: -3px;
-        margin-right: 5px;
+    .tendency-bracket-line.active {
+        display: flex;
     }
+
+    .tendency-bracket-left {
+        position: absolute;
+        left: 0;
+        color: #ff6000;
+        font-size: 13px;
+        font-weight: bold;
+        line-height: 1;
+        z-index: 1;
+    }
+
+    .tendency-bracket-right {
+        position: absolute;
+        right: 0;
+        color: #ff6000;
+        font-size: 13px;
+        font-weight: bold;
+        line-height: 1;
+        z-index: 1;
+    }
+
+    .tendency-bracket-content {
+        flex: 1;
+        text-align: center;
+        width: 100%;
+    }
+
+    .tendency-bracket-content h6 {
+        margin: 0;
+    }
+
+    .tendency-text-no-bracket {
+        text-align: center;
+        margin: 0;
+    }
+    .tendency-bracket-content h6, .tendency-text-no-bracket h6{
+        font-weight: 800 !important;
+    }
+
     
 </style>
 
