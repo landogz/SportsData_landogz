@@ -203,6 +203,13 @@ document.addEventListener('DOMContentLoaded', function() {
         font-weight: 700;
     }
 
+    /* Mobile styles for description elements */
+    @media (max-width: 768px) {
+        [class*="-solid-table"] h6[id*="-description-"] {
+            font-size: 8px !important;
+        }
+    }
+
     .tendencies-dark-red-light-brown-wrapper {
         display: flex;
         gap: 10px;

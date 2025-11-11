@@ -209,6 +209,13 @@ padding: 0px 5px !important;
     font-weight: 700;
 }
 
+/* Mobile styles for description elements */
+@media (max-width: 768px) {
+    [class*="-solid-table"] h6[id*="-description-"] {
+        font-size: 8px !important;
+    }
+}
+
 .tendencies-blue-wrapper {
     display: flex;
     gap: 10px;

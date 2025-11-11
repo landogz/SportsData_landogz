@@ -28,6 +28,13 @@
 .dark-red-light-brown-table-arizona-st.loaded .rvng-overlay {
     opacity: 1;
 }
+
+/* Mobile styles for description elements */
+@media (max-width: 768px) {
+    [id*="-description-"] {
+        font-size: 8px !important;
+    }
+}
 </style>
 
 <script>
@@ -143,6 +150,13 @@ document.addEventListener('DOMContentLoaded', function() {
         text-align: center;
         font-size: 10px;
         font-weight: 700;
+    }
+
+    /* Mobile styles for description elements */
+    @media (max-width: 768px) {
+        [class*="-solid-table"] h6[id*="-description-"] {
+            font-size: 8px !important;
+        }
     }
 
     .tendencies-dark-red-light-brown-wrapper-arizona-st {

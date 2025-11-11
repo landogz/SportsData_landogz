@@ -28,6 +28,13 @@
 .dark-red-light-brown-table-georgiatech.loaded .rvng-overlay {
     opacity: 1;
 }
+
+/* Mobile styles for description elements */
+@media (max-width: 768px) {
+    [id*="-description-"] {
+        font-size: 8px !important;
+    }
+}
 </style>
 
 <script>
