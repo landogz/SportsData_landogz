@@ -8914,6 +8914,74 @@ public function setYesterday(Request $request) {
 }
 
 
+public function homeSettings()
+{
+    // Get the home settings record (assuming ID = 1)
+    $homeSettings = DB::table('home_settings')
+        ->where('ID', 1)
+        ->first();
+
+    // Get all teams with league and sport information
+    $allTeams = DB::table('teams')
+        ->leftJoin('leagues', function($join) {
+            $join->on('teams.league_id', '=', 'leagues.league_id')
+                 ->on('teams.sport_id', '=', 'leagues.sport_id');
+        })
+        ->select(
+            'teams.team_id', 
+            'teams.team_name',
+            'teams.team_fullname', 
+            'teams.logo',
+            'leagues.league_abbreviation',
+            'leagues.sport_name'
+        )
+        ->orderBy('teams.team_fullname')
+        ->get();
+
+    return view('auth.admin.home-settings', compact('homeSettings', 'allTeams'));
+}
+
+public function updateHomeSettings(Request $request)
+{
+    try {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'team_id' => 'nullable|integer',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $updateData = [
+            'Title' => $request->title,
+            'Description' => $request->description,
+            'Team_ID' => $request->team_id ?? 0,
+            'updated_at' => now(),
+        ];
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '_' . $image->getClientOriginalName();
+            $imagePath = $image->storeAs('home_settings', $imageName, 'public');
+            $updateData['Image'] = $imagePath;
+        }
+
+        // Update the home settings record
+        DB::table('home_settings')
+            ->where('ID', 1)
+            ->update($updateData);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Home settings updated successfully!'
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error updating home settings: ' . $e->getMessage()
+        ], 500);
+    }
+}
 
 
 
