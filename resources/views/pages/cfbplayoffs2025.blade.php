@@ -1072,6 +1072,12 @@
         font-weight: 800 !important;
     }
 
+    @media only screen and (max-width: 767px) {
+    .bulk-various-color-table-wrapper table {
+        width: 100% !important;
+        margin-inline: auto;
+    }
+}
     
 </style>
 
