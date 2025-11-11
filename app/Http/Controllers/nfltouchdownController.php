@@ -157,7 +157,7 @@ $query1 = DB::table('odds as odds1')
         'odds2.team_id',
               DB::raw("
             CASE 
-                WHEN odds2.side = 'AWAY' THEN CONCAT('@ ', teams1.team_name)
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
                 ELSE CONCAT(UPPER(teams1.team_name), '•')
             END AS team_name
                     "),
@@ -219,7 +219,7 @@ $baseQuery = DB::query()
     ->select([
         DB::raw("
             CASE 
-                WHEN odds_data.side = 'AWAY' THEN CONCAT('@ ', teams.team_name)
+                WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
                 ELSE CONCAT(UPPER(teams.team_name), '•')
             END AS team_name
         "),
@@ -337,7 +337,7 @@ $upcomingOdds = DB::table('odds as odds1')
     ->select([
         DB::raw("
             CASE 
-                WHEN odds2.side = 'AWAY' THEN CONCAT('@ ', teams1.team_name)
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
                 ELSE CONCAT(UPPER(teams1.team_name), '•')
             END AS team_name
         "),
@@ -345,8 +345,8 @@ $upcomingOdds = DB::table('odds as odds1')
         DB::raw("'' AS points_summary"),
         DB::raw("CONCAT(TRUNCATE((odds2.game * -1), 0), \"'\") AS game_line"),
         DB::raw("'' AS over_under_result"),
-        DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'R' ELSE 'H' END AS RH"),
-        DB::raw("CASE WHEN odds2.game > 0 THEN 'D' WHEN odds2.game < 0 THEN 'F' ELSE NULL END AS DF"),
+        DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
+        DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
         DB::raw("'' AS WLP"),
         'odds2.team_id',
          'odds2.rvng',
