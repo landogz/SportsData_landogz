@@ -1188,7 +1188,11 @@
 	        <div class="row no-gutters">
 	            <div class="col-xl-8 col-lg-8">
 	                <div class="part-img">
-	                    <img src="{{ asset('img/about2.jpg') }}" alt="">
+					@if($homeSettings->Image && $homeSettings->Image != '0')
+	                            <img src="{{ asset('storage/' . $homeSettings->Image) }}" alt="Background">
+							@else
+							<img src="{{ asset('img/about2.jpg') }}" alt="Background">
+	                    @endif
 	                </div>
 					<!-- <div class="text-right">
 						<a href="{{url('odds')}}" class="about-btn">Predict Now</a>
@@ -1202,12 +1206,25 @@
 								Your Winning Experience Starts Here With Real-Time Game Day Odds Covering The Major Sports Events Daily.  Lets Make Winning A Habit!!
 							</p>
 	                    </div>
+						<div style="background: white; border: 2px solid #000; border-radius: 15px; padding: 15px;margin: 25px; text-align: center; margin-top: 20px;">
+	                                    <h3 style="color: #FF4500; font-weight: bold; font-size: 1.5rem; margin-bottom: 10px;">{{ $homeSettings->Title ?? '' }}</h3>
+										@if($teamData->league_abbreviation && $teamData->sport_name)
+	                                        <h4 style="color: #000; font-weight: bold; font-size: 1.3rem; margin-bottom: 15px;">{{ $homeSettings->Description ?? '' }}</h4>
+	                                    @endif
+	                                    <h5 style="color: #0066CC; font-weight: bold; font-size: 1.2rem; margin: 0;">{{ strtoupper($teamData->team_fullname ?? $teamData->team_name) }}</h5>
+	                                    @if($teamData->logo)
+	                                        <div style="margin-top: 15px;">
+	                                            <img src="{{ asset($teamData->logo) }}" alt="{{ $teamData->team_name }}" style="max-width: 120px; max-height: 120px; object-fit: contain;">
+	                                        </div>
+	                                    @endif
+	                                    	                                </div>
 	                    <!-- <a href="{{url('odds')}}" class="about-btn">Predict Now</a> -->
 	                </div>
 	            </div>
 	        </div>
 	    </div>
 	</div>
+	
 	
 	<!-- download app begin -->
 	<div class="download-app">
