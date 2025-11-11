@@ -535,6 +535,10 @@ Route::get('/refresh-csrf', function () {
 
 Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']);
 
+// Home Settings Routes
+Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
+Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
+
 // CFB 4-Core Routes
 Route::get('/cfb4', [AdminController::class, 'cfb4'])->name('cfb4')->middleware('auth');
 Route::post('/cfb4/cfb4update', 'AdminController@cfb4update')->name('cfb4.cfb4update')->middleware('auth');
