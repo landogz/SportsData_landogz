@@ -1,0 +1,360 @@
+@extends('auth.layouts')
+
+@section('content')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+
+<!-- Professional Styles -->
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .page-header h1 {
+        font-weight: 700;
+        font-size: 2.2rem;
+        margin: 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: ">";
+        color: rgba(255,255,255,0.7);
+    }
+    
+    .breadcrumb-item a {
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .breadcrumb-item a:hover {
+        color: white;
+        text-decoration: underline;
+        opacity: 1;
+    }
+    
+    .breadcrumb-item.active {
+        color: white;
+    }
+    
+    .main-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        border: none;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+    
+    .section-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-bottom: 3px solid #007bff;
+        padding: 1.5rem 2rem;
+        margin: 0;
+    }
+    
+    .section-title {
+        font-weight: 700;
+        color: #2c3e50;
+        font-size: 1.3rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+    
+    .section-title i {
+        margin-right: 0.75rem;
+        color: #007bff;
+        font-size: 1.4rem;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+    }
+    
+    .image-preview {
+        max-width: 300px;
+        max-height: 300px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-top: 1rem;
+    }
+    
+    .team-logo-preview {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        border-radius: 5px;
+        border: 2px solid #e9ecef;
+    }
+</style>
+
+<div class="container-fluid">
+    <!-- Professional Header -->
+    <div class="page-header">
+        <div class="p-2">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">Home Settings</li>
+                </ol>
+            </nav>
+            <h1>Home Settings</h1>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <div class="section-header">
+            <h5 class="section-title">
+                <i class="bi bi-gear"></i>
+                Edit Home Settings
+            </h5>
+        </div>
+        
+        <div class="card-body p-4">
+            <form id="homeSettingsForm" enctype="multipart/form-data">
+                @csrf
+                
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="title" name="title" 
+                               value="{{ $homeSettings->Title ?? '' }}" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="5" required>{{ $homeSettings->Description ?? '' }}</textarea>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="team_id" class="form-label">Team</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <select class="form-select select2" id="team_id" name="team_id" style="width: 100%; flex: 1;">
+                                <option value="0">-- Select Team --</option>
+                                @foreach($allTeams as $team)
+                                    @php
+                                        $leagueAbbr = $team->league_abbreviation ?? '';
+                                        $sportName = $team->sport_name ?? '';
+                                        $displayText = $team->team_fullname ?? $team->team_name;
+                                        if ($leagueAbbr && $sportName) {
+                                            $displayText .= ' - ' . $leagueAbbr . ' (' . $sportName . ')';
+                                        } elseif ($leagueAbbr) {
+                                            $displayText .= ' - ' . $leagueAbbr;
+                                        } elseif ($sportName) {
+                                            $displayText .= ' (' . $sportName . ')';
+                                        }
+                                    @endphp
+                                    <option value="{{ $team->team_id }}" 
+                                            data-logo="{{ asset($team->logo) }}"
+                                            {{ ($homeSettings->Team_ID ?? 0) == $team->team_id ? 'selected' : '' }}>
+                                        {{ $displayText }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <div id="team_logo_preview" style="display: none; flex-shrink: 0;">
+                                <img src="" alt="Team Logo" class="team-logo-preview" id="team_logo_img">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label for="image" class="form-label">Image</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        @if(isset($homeSettings->Image) && $homeSettings->Image != '0' && $homeSettings->Image != '')
+                            <div class="mt-2">
+                                <p class="text-muted mb-1">Current Image:</p>
+                                <img src="{{ asset('storage/' . $homeSettings->Image) }}" alt="Current Image" class="image-preview">
+                            </div>
+                        @endif
+                        <div id="image_preview" class="mt-2" style="display: none;">
+                            <p class="text-muted mb-1">New Image Preview:</p>
+                            <img src="" alt="Image Preview" class="image-preview" id="image_preview_img">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>Save Settings
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load jQuery first, then Select2
+    if (typeof $ === 'undefined') {
+        const jqueryScript = document.createElement('script');
+        jqueryScript.src = 'https://code.jquery.com/jquery-3.7.1.min.js';
+        jqueryScript.onload = function() {
+            // Load Select2 after jQuery
+            const select2Script = document.createElement('script');
+            select2Script.src = 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js';
+            select2Script.onload = function() {
+                initializeSelect2();
+                initializePage();
+            };
+            document.head.appendChild(select2Script);
+        };
+        document.head.appendChild(jqueryScript);
+    } else {
+        // jQuery is already loaded, load Select2
+        const select2Script = document.createElement('script');
+        select2Script.src = 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js';
+        select2Script.onload = function() {
+            initializeSelect2();
+            initializePage();
+        };
+        document.head.appendChild(select2Script);
+    }
+    
+    function initializeSelect2() {
+        // Initialize Select2
+        $('.select2').select2({
+            placeholder: '-- Select Team --',
+            allowClear: true,
+            width: '100%'
+        });
+        
+        // Show team logo when team is selected
+        $('#team_id').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var logoUrl = selectedOption.data('logo');
+            var teamId = $(this).val();
+            
+            if (teamId && teamId != '0' && logoUrl) {
+                $('#team_logo_img').attr('src', logoUrl);
+                $('#team_logo_preview').show();
+            } else {
+                $('#team_logo_preview').hide();
+            }
+        });
+        
+        // Trigger change on page load if team is already selected
+        if ($('#team_id').val() && $('#team_id').val() != '0') {
+            $('#team_id').trigger('change');
+        }
+    }
+    
+    function initializePage() {
+        // Image preview
+        $('#image').on('change', function(e) {
+            var file = e.target.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#image_preview_img').attr('src', e.target.result);
+                    $('#image_preview').show();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                $('#image_preview').hide();
+            }
+        });
+        
+        // Form submission
+        $('#homeSettingsForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            var formData = new FormData(this);
+            
+            $.ajax({
+                url: '{{ route("home.settings.update") }}',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success!',
+                            text: response.message,
+                            timer: 2000,
+                            showConfirmButton: false
+                        }).then(function() {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error!',
+                            text: response.message || 'Failed to update home settings.'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMessage = 'An error occurred while updating home settings.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error!',
+                        text: errorMessage
+                    });
+                }
+            });
+        });
+    }
+});
+</script>
+
+@endsection
+

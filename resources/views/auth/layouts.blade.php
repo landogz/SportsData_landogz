@@ -484,6 +484,12 @@
         </a>
       </li>
       
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('home.settings') }}">
+          <i class="bi bi-house-door"></i>
+          <span>Home Settings</span>
+        </a>
+      </li>
 
       <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('mlbsettings') }}">

@@ -645,7 +645,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr> -->
-            
+<!--             
 
             <tr>
                 <td class="first-column">LA RAMS •</td>
@@ -654,7 +654,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
                 <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
-            
+             -->
 
             <tr>
                 <td class="first-column">@ Arizona •</td>

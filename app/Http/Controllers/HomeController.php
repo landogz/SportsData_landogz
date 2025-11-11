@@ -267,6 +267,32 @@ if ($fourcoreprofit > 0) {
     }
 
 //  dd($dateString);
-        return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCounts','sdxlossCounts','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominsport','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+        
+        // Get home settings data
+        $homeSettings = DB::table('home_settings')
+            ->where('ID', 1)
+            ->first();
+        
+        // Get team data if Team_ID is set
+        $teamData = null;
+        if ($homeSettings && $homeSettings->Team_ID && $homeSettings->Team_ID != 0) {
+            $teamData = DB::table('teams')
+                ->leftJoin('leagues', function($join) {
+                    $join->on('teams.league_id', '=', 'leagues.league_id')
+                         ->on('teams.sport_id', '=', 'leagues.sport_id');
+                })
+                ->select(
+                    'teams.team_id',
+                    'teams.team_name',
+                    'teams.team_fullname',
+                    'teams.logo',
+                    'leagues.league_abbreviation',
+                    'leagues.sport_name'
+                )
+                ->where('teams.team_id', $homeSettings->Team_ID)
+                ->first();
+        }
+        
+        return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCounts','sdxlossCounts','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominsport','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','homeSettings','teamData'));
     }
 }
