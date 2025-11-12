@@ -445,7 +445,7 @@ $upcomingOdds = DB::table('odds as odds1')
     ->select([
         DB::raw("
             CASE 
-                WHEN odds2.side = 'AWAY' THEN CONCAT('@ ', teams1.team_name)
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
                 ELSE CONCAT(UPPER(teams1.team_name), '•')
             END AS team_name
         "),
