@@ -403,7 +403,8 @@ DB::raw("
 "),
         'odds_data.team_id',
         'odds_data.rvng',
-        'odds_data.created_at'
+        DB::raw("odds_data.event_datetime_input AS created_at"),
+        
     ]);
 
 
@@ -467,7 +468,7 @@ $upcomingOdds = DB::table('odds as odds1')
                 ELSE CONCAT(TRUNCATE(CAST(SUBSTRING(odds2.ov_un, 2) AS DECIMAL(10,2)), 0), \"'\")
                 END AS over_under_result
                 "),
-        DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'R' ELSE 'H' END AS RH"),
+        DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
         DB::raw("CASE WHEN odds2.game > 0 THEN 'D' WHEN odds2.game < 0 THEN 'F' ELSE NULL END AS DF"),
         DB::raw("'' AS WLP"),
         'odds2.team_id',

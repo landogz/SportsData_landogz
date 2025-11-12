@@ -287,7 +287,7 @@ END AS straight_up_result
         "),
         'odds_data.team_id',
          'odds_data.rvng',
-        'odds_data.created_at'
+         DB::raw("odds_data.event_datetime_input AS created_at"),
     ]);
 
 
