@@ -80,8 +80,8 @@ DB::raw("
         WHEN (
             CONCAT(
                 CASE 
-                    WHEN odds_data.side = 'HOME' THEN 'R' 
-                    ELSE 'H' 
+                    WHEN odds_data.side = 'AWAY' THEN 'H' 
+                    ELSE 'R' 
                 END,
                 CASE 
                     WHEN odds_data.game > 0 THEN 'F' 
@@ -90,40 +90,40 @@ DB::raw("
                 END,
                 CASE 
                     WHEN odds_data.side = 'HOME' 
-                        AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'W'
+                        AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
                     WHEN odds_data.side = 'AWAY' 
-                        AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'W'
+                        AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
                     WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
-                    ELSE 'L'
+                    ELSE 'W'
                 END
-            ) = 'ADW'
+            ) = 'RDW'
             AND (
                 CASE 
                     WHEN (scores.home_score + scores.away_score) = 0 THEN ''
-                    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'W'
-                    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'W'
-                    ELSE 'L'
+                    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
+                    ELSE 'W'
                 END
-            ) = 'L'
+            ) = 'W'
         )
-        THEN 'HFL'
+        THEN 'ADW'
         ELSE CONCAT(
             CASE 
-                WHEN odds_data.side = 'AWAY' THEN 'R' 
-                ELSE 'H' 
+                WHEN odds_data.side = 'AWAY' THEN 'H' 
+                ELSE 'R' 
             END,
             CASE 
-                WHEN odds_data.game > 0 THEN 'D' 
-                WHEN odds_data.game < 0 THEN 'F' 
+                WHEN odds_data.game > 0 THEN 'F' 
+                WHEN odds_data.game < 0 THEN 'D' 
                 ELSE '' 
             END,
             CASE 
                 WHEN odds_data.side = 'HOME' 
-                    AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'W'
+                    AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
                 WHEN odds_data.side = 'AWAY' 
-                    AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'W'
+                    AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
                 WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
-                ELSE 'L'
+                ELSE 'W'
             END
         )
     END AS WLP
