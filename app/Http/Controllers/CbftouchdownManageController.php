@@ -57,7 +57,7 @@ public function update(Request $request, $event_id)
             $mainTeamName = $teamNames[$data['team_id']] ?? null;
 
             if ($mainTeamName) {
-                if (isset($data['side']) && $data['side'] === 'AWAY') {
+                if (isset($data['side']) && $data['side'] === 'HOME') {
                     $teamName = '@' . $mainTeamName;
                 } else {
                     $teamName = strtoupper($mainTeamName) . '•';
