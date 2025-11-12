@@ -545,6 +545,8 @@ Route::post('/cfb4/cfb4update', 'AdminController@cfb4update')->name('cfb4.cfb4up
 Route::post('/cfb4/cfb4clear', 'AdminController@cfb4clear')->name('cfb4.cfb4clear')->middleware('auth');
 Route::get('/cfb4/{id}/edit-tendencies', [AdminController::class, 'editTendencies'])->name('cfb4.editTendencies')->middleware('auth');
 Route::post('/cfb4/{id}/save-tendencies', [AdminController::class, 'saveTendencies'])->name('cfb4.saveTendencies')->middleware('auth');
+Route::get('/cfb4/{id}/get-boxes', [AdminController::class, 'getBoxes'])->name('cfb4.getBoxes')->middleware('auth');
+Route::post('/cfb4/{id}/save-boxes', [AdminController::class, 'saveBoxes'])->name('cfb4.saveBoxes')->middleware('auth');
 Route::post('/cfb4/setyesterday_cfb4', 'AdminController@setyesterday_cfb4')->name('cfb4.setyesterday_cfb4')->middleware('auth');
 Route::get('/fetchSettings_cfb4', [AdminController::class, 'fetchSettings_cfb4'])->name('fetchSettings_cfb4')->middleware('auth');
 Route::get('/editSettings_cfb4', [AdminController::class, 'editSettings_cfb4'])->name('editSettings_cfb4')->middleware('auth');

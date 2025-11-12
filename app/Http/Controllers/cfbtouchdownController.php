@@ -80,7 +80,8 @@ class cfbtouchdownController extends Controller
     $marginsData = [];
     $games = []; 
     $teamStats = [];
-    $tendenciesData = []; 
+    $tendenciesData = [];
+    $boxesData = []; 
 
 
     foreach ($teamIds as $team => $id) {
@@ -198,6 +199,13 @@ class cfbtouchdownController extends Controller
                 'data' => null,
                 'gtendy' => 'G1'
             ];
+        }
+        
+        // Fetch BoxesData from cfb4s table
+        if ($cfb4Data && $cfb4Data->BoxesData) {
+            $boxesData[$team] = json_decode($cfb4Data->BoxesData, true);
+        } else {
+            $boxesData[$team] = null;
         }
     }
 
@@ -323,7 +331,7 @@ END AS straight_up_result
         WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
             THEN CONCAT(
                 TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
-                \"' UND\"
+                \"' Und\"
             )
         WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
             THEN CONCAT(
@@ -530,7 +538,7 @@ $teamStats[$teamName] = $baseQuery
     : 'Week 00';
 
 
-    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','weatherData','injuriesData','marginsData','games','teamStats','tendenciesData'));
+    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','weatherData','injuriesData','marginsData','games','teamStats','tendenciesData','boxesData'));
    
         // return view('pages.cfbplayoffs');
     }
