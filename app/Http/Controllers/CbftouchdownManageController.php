@@ -335,7 +335,8 @@ public function datatable(Request $request)
             $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
                  if ($request->team1_side === 'AWAY') {
                     $team1_name = '@ ' . $mainTeam->team_name;
-                } else {
+                }  
+                 else {
                     $team1_name = strtoupper($mainTeam->team_name) . '•';
                 }
                 if ($request->team2_side === 'AWAY') {
