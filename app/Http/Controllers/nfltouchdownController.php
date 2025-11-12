@@ -344,7 +344,13 @@ $upcomingOdds = DB::table('odds as odds1')
         DB::raw("'' AS straight_up_result"),
         DB::raw("'' AS points_summary"),
         DB::raw("CONCAT(TRUNCATE((odds2.game * -1), 0), \"'\") AS game_line"),
-        DB::raw("'' AS over_under_result"),
+            DB::raw("
+                CASE
+                WHEN LOCATE('.', SUBSTRING(odds2.ov_un, 2)) = 0
+                THEN TRUNCATE(CAST(SUBSTRING(odds2.ov_un, 2) AS DECIMAL(10,2)), 0)
+                ELSE CONCAT(TRUNCATE(CAST(SUBSTRING(odds2.ov_un, 2) AS DECIMAL(10,2)), 0), \"'\")
+                END AS over_under_result
+                "),
         DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
         DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
         DB::raw("'' AS WLP"),
