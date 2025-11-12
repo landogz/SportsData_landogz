@@ -1105,6 +1105,105 @@ public function saveTendencies(Request $request, $id)
     }
 }
 
+public function getBoxes($id)
+{
+    try {
+        // Get the team data with BoxesData
+        $team = DB::table('cfb4s')
+            ->select('id', 'team_id', 'BoxesData')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$team) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Team not found'
+            ], 404);
+        }
+        
+        // Parse BoxesData JSON
+        $boxesData = [];
+        if ($team->BoxesData) {
+            $decoded = json_decode($team->BoxesData, true);
+            if ($decoded && is_array($decoded)) {
+                $boxesData = $decoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveBoxes(Request $request, $id)
+{
+    try {
+        $boxesData = $request->input('boxes_data', []);
+        
+        if (empty($boxesData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Convert to JSON
+        $boxesDataJson = json_encode($boxesData);
+        
+        // Find the record first to verify it exists
+        $record = DB::table('cfb4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Record not found for ID: ' . $id
+            ], 404);
+        }
+        
+        // Update the BoxesData column
+        $updated = DB::table('cfb4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update(['BoxesData' => $boxesDataJson]);
+        
+        if ($updated === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update database. BoxesData column may not exist. Please run migration.'
+            ], 500);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Boxes data saved successfully',
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving boxes data: ' . $e->getMessage(), [
+            'id' => $id,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
 public function editNfl4Tendencies($id)
 {
     // Get the team data with GData

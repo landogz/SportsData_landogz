@@ -391,6 +391,10 @@
                                                           <a href="{{ route('cfb4.editTendencies', $team->cfb4s_id) }}" class="btn btn-info btn-sm">
                                                               <i class="fas fa-edit"></i> Tendency
                                                           </a>
+                                                          <!-- Boxes Button -->
+                                                          <!-- <button class="btn btn-success btn-sm btn-boxes" data-id="{{ $team->cfb4s_id }}" data-team-name="{{ $team->team_name }}">
+                                                              <i class="fas fa-box"></i> Boxes
+                                                          </button> -->
                                                           <!-- Clear Button with Icon -->
                                                           <button class="btn btn-warning btn-sm btn-clear">
                                                               <i class="fas fa-trash-alt"></i> Clear
@@ -2196,6 +2200,579 @@ function hide_load(){
         });
     }
 
+    // Boxes Modal Handler
+    $(document).on('click', '.btn-boxes', function() {
+        const teamId = $(this).data('id');
+        const teamName = $(this).data('team-name');
+        
+        // Set team info in modal
+        $('#boxesModalLabel').text('Edit ATS Results');
+        $('#boxes_team_name_badge').text(teamName || 'Team');
+        $('#boxes_team_id').val(teamId);
+        
+        // Load existing data
+        $.ajax({
+            url: '{{ route("cfb4.getBoxes", ":id") }}'.replace(':id', teamId),
+            method: 'GET',
+            success: function(response) {
+                if (response.success && response.data) {
+                    const data = response.data;
+                    
+                    // SEC FOES section
+                    if (data.sec_foes) {
+                        $('#sec_home').val(data.sec_foes.home || '');
+                        $('#sec_h_fav').val(data.sec_foes.h_fav || '');
+                        $('#sec_h_dog').val(data.sec_foes.h_dog || '');
+                        $('#sec_h_vrvg').val(data.sec_foes.h_vrvg || '');
+                        $('#sec_away').val(data.sec_foes.away || '');
+                        $('#sec_a_fav').val(data.sec_foes.a_fav || '');
+                        $('#sec_a_dog').val(data.sec_foes.a_dog || '');
+                        $('#sec_awrvg').val(data.sec_foes.awrvg || '');
+                        $('#sec_hm_off_away').val(data.sec_foes.hm_off_away || '');
+                        $('#sec_2nd_bb_home').val(data.sec_foes.second_bb_home || '');
+                        $('#sec_aw_off_home').val(data.sec_foes.aw_off_home || '');
+                        $('#sec_2nd_bb_away').val(data.sec_foes.second_bb_away || '');
+                    }
+                    
+                    // CFB PLAYOFF section
+                    if (data.cfb_playoff) {
+                        $('#playoff_home').val(data.cfb_playoff.home || '');
+                        $('#playoff_h_fav').val(data.cfb_playoff.h_fav || '');
+                        $('#playoff_h_dog').val(data.cfb_playoff.h_dog || '');
+                        $('#playoff_h_vrvg').val(data.cfb_playoff.h_vrvg || '');
+                        $('#playoff_away').val(data.cfb_playoff.away || '');
+                        $('#playoff_a_fav').val(data.cfb_playoff.a_fav || '');
+                        $('#playoff_a_dog').val(data.cfb_playoff.a_dog || '');
+                        $('#playoff_awrvg').val(data.cfb_playoff.awrvg || '');
+                        $('#playoff_off_win').val(data.cfb_playoff.off_win || '');
+                        $('#playoff_off_loss').val(data.cfb_playoff.off_loss || '');
+                        $('#playoff_vs_conf').val(data.cfb_playoff.vs_conf || '');
+                        $('#playoff_non_conf').val(data.cfb_playoff.non_conf || '');
+                    }
+                    
+                    // ALL FOES section
+                    if (data.all_foes) {
+                        $('#all_home').val(data.all_foes.home || '');
+                        $('#all_h_fav').val(data.all_foes.h_fav || '');
+                        $('#all_h_dog').val(data.all_foes.h_dog || '');
+                        $('#all_h_vrvg').val(data.all_foes.h_vrvg || '');
+                        $('#all_away').val(data.all_foes.away || '');
+                        $('#all_a_fav').val(data.all_foes.a_fav || '');
+                        $('#all_a_dog').val(data.all_foes.a_dog || '');
+                        $('#all_awrvg').val(data.all_foes.awrvg || '');
+                        $('#all_off_win').val(data.all_foes.off_win || '');
+                        $('#all_off_loss').val(data.all_foes.off_loss || '');
+                        $('#all_foe_off_win').val(data.all_foes.foe_off_win || '');
+                        $('#all_foe_off_loss').val(data.all_foes.foe_off_loss || '');
+                    }
+                    
+                    // Q4 section
+                    if (data.q4) {
+                        $('#q4_title').val(data.q4.title || 'Q4 • ATS RESULTS Games 10-12 • 2022');
+                        $('#q4_title_display').text(data.q4.title || 'Q4 • ATS RESULTS Games 10-12 • 2022');
+                        $('#q4_home').val(data.q4.home || '');
+                        $('#q4_away').val(data.q4.away || '');
+                        $('#q4_favs').val(data.q4.favs || '');
+                        $('#q4_dogs').val(data.q4.dogs || '');
+                    } else {
+                        // Set default if no data
+                        $('#q4_title').val('Q4 • ATS RESULTS Games 10-12 • 2022');
+                        $('#q4_title_display').text('Q4 • ATS RESULTS Games 10-12 • 2022');
+                    }
+                }
+            },
+            error: function() {
+                // If no data exists, just show empty form with defaults
+                $('#q4_title').val('Q4 • ATS RESULTS Games 10-12 • 2022');
+                $('#q4_title_display').text('Q4 • ATS RESULTS Games 10-12 • 2022');
+            }
+        });
+        
+        // Update Q4 title display when input changes (set up once)
+        $('#q4_title').off('input').on('input', function() {
+            $('#q4_title_display').text($(this).val() || 'Q4 • ATS RESULTS Games 10-12 • 2022');
+        });
+        
+        // Show modal - Use Bootstrap 5 method
+        const modalElement = document.getElementById('boxesModal');
+        const modal = new bootstrap.Modal(modalElement);
+        modal.show();
+    });
+    
+    // Save boxes data
+    $(document).on('click', '#saveBoxesBtn', function() {
+        const teamId = $('#boxes_team_id').val();
+        
+        if (!teamId) {
+            Swal.fire({
+                title: 'Error!',
+                text: 'Team ID is missing. Please try again.',
+                icon: 'error'
+            });
+            return;
+        }
+        
+        const formData = {
+            sec_foes: {
+                home: $('#sec_home').val(),
+                h_fav: $('#sec_h_fav').val(),
+                h_dog: $('#sec_h_dog').val(),
+                h_vrvg: $('#sec_h_vrvg').val(),
+                away: $('#sec_away').val(),
+                a_fav: $('#sec_a_fav').val(),
+                a_dog: $('#sec_a_dog').val(),
+                awrvg: $('#sec_awrvg').val(),
+                hm_off_away: $('#sec_hm_off_away').val(),
+                second_bb_home: $('#sec_2nd_bb_home').val(),
+                aw_off_home: $('#sec_aw_off_home').val(),
+                second_bb_away: $('#sec_2nd_bb_away').val()
+            },
+            cfb_playoff: {
+                home: $('#playoff_home').val(),
+                h_fav: $('#playoff_h_fav').val(),
+                h_dog: $('#playoff_h_dog').val(),
+                h_vrvg: $('#playoff_h_vrvg').val(),
+                away: $('#playoff_away').val(),
+                a_fav: $('#playoff_a_fav').val(),
+                a_dog: $('#playoff_a_dog').val(),
+                awrvg: $('#playoff_awrvg').val(),
+                off_win: $('#playoff_off_win').val(),
+                off_loss: $('#playoff_off_loss').val(),
+                vs_conf: $('#playoff_vs_conf').val(),
+                non_conf: $('#playoff_non_conf').val()
+            },
+            all_foes: {
+                home: $('#all_home').val(),
+                h_fav: $('#all_h_fav').val(),
+                h_dog: $('#all_h_dog').val(),
+                h_vrvg: $('#all_h_vrvg').val(),
+                away: $('#all_away').val(),
+                a_fav: $('#all_a_fav').val(),
+                a_dog: $('#all_a_dog').val(),
+                awrvg: $('#all_awrvg').val(),
+                off_win: $('#all_off_win').val(),
+                off_loss: $('#all_off_loss').val(),
+                foe_off_win: $('#all_foe_off_win').val(),
+                foe_off_loss: $('#all_foe_off_loss').val()
+            },
+            q4: {
+                title: $('#q4_title').val(),
+                home: $('#q4_home').val(),
+                away: $('#q4_away').val(),
+                favs: $('#q4_favs').val(),
+                dogs: $('#q4_dogs').val()
+            }
+        };
+        
+        // Show loading
+        const saveBtn = $(this);
+        const originalText = saveBtn.html();
+        saveBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Saving...');
+        
+        $.ajax({
+            url: '{{ route("cfb4.saveBoxes", ":id") }}'.replace(':id', teamId),
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                boxes_data: formData
+            },
+            success: function(response) {
+                saveBtn.prop('disabled', false).html(originalText);
+                
+                if (response.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'ATS Results saved successfully!',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    
+                    // Modal stays open - user can continue editing or close manually
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message || 'Failed to save data.',
+                        icon: 'error'
+                    });
+                }
+            },
+            error: function(xhr) {
+                saveBtn.prop('disabled', false).html(originalText);
+                
+                let errorMessage = 'Failed to save ATS Results.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                } else if (xhr.responseText) {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        errorMessage = response.message || errorMessage;
+                    } catch(e) {
+                        errorMessage = xhr.responseText.substring(0, 200);
+                    }
+                }
+                
+                Swal.fire({
+                    title: 'Error!',
+                    text: errorMessage,
+                    icon: 'error'
+                });
+                
+                console.error('Save error:', xhr);
+            }
+        });
+    });
 
     </script>
+
+<!-- Boxes Modal -->
+<div class="modal fade" id="boxesModal" tabindex="-1" aria-labelledby="boxesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-chart-line me-2 fs-5"></i>
+                    <h5 class="modal-title mb-0 fw-bold" id="boxesModalLabel">Edit ATS Results</h5>
+                    <span class="badge bg-light text-dark ms-3" id="boxes_team_name_badge"></span>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body bg-light" style="max-height: 75vh; overflow-y: auto;">
+                <input type="hidden" id="boxes_team_id" value="">
+                
+                <style>
+                    .ats-section-card {
+                        border: none;
+                        border-radius: 12px;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                        transition: transform 0.2s, box-shadow 0.2s;
+                        margin-bottom: 1.5rem;
+                        overflow: hidden;
+                    }
+                    .ats-section-card:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+                    }
+                    .ats-section-header {
+                        padding: 1rem 1.25rem;
+                        font-weight: 600;
+                        font-size: 0.95rem;
+                        letter-spacing: 0.5px;
+                        border-bottom: 2px solid rgba(255,255,255,0.2);
+                    }
+                    .ats-section-body {
+                        padding: 1.5rem;
+                        background: white;
+                    }
+                    .ats-subsection-title {
+                        font-size: 0.85rem;
+                        font-weight: 600;
+                        color: #495057;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: 1rem;
+                        padding-bottom: 0.5rem;
+                        border-bottom: 2px solid #e9ecef;
+                    }
+                    .ats-form-group {
+                        margin-bottom: 1rem;
+                    }
+                    .ats-form-label {
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                        color: #6c757d;
+                        margin-bottom: 0.4rem;
+                        text-transform: uppercase;
+                        letter-spacing: 0.3px;
+                    }
+                    .ats-form-input {
+                        border: 2px solid #e9ecef;
+                        border-radius: 6px;
+                        padding: 0.5rem 0.75rem;
+                        font-size: 0.9rem;
+                        transition: all 0.2s;
+                        font-weight: 500;
+                    }
+                    .ats-form-input:focus {
+                        border-color: #667eea;
+                        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+                        outline: none;
+                    }
+                    .ats-divider {
+                        height: 1px;
+                        background: linear-gradient(to right, transparent, #dee2e6, transparent);
+                        margin: 1.5rem 0;
+                    }
+                    .ats-stats-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                        gap: 1rem;
+                        margin-top: 1rem;
+                    }
+                </style>
+                
+                <!-- SEC FOES Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        ATS RESULTS VS SEC FOES SINCE 2022
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-home me-2 text-primary"></i>Home Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Home</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_home" placeholder="e.g., 7-6" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_h_fav" placeholder="e.g., 7-6" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_h_dog" placeholder="e.g., 0-0" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H vRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_h_vrvg" placeholder="e.g., 4-3" pattern="[\d-]+">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-plane me-2 text-info"></i>Away Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Away</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_away" placeholder="e.g., 6-9" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_a_fav" placeholder="e.g., 6-9" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_a_dog" placeholder="e.g., 0-0" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">AwRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="sec_awrvg" placeholder="e.g., 3-3" pattern="[\d-]+">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ats-divider"></div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Hm off Away</label>
+                                <input type="text" class="form-control ats-form-input" id="sec_hm_off_away" placeholder="e.g., 11-7" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">2nd BB Home</label>
+                                <input type="text" class="form-control ats-form-input" id="sec_2nd_bb_home" placeholder="e.g., 4-3" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Aw off Home</label>
+                                <input type="text" class="form-control ats-form-input" id="sec_aw_off_home" placeholder="e.g., 7-9" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">2nd BB Away</label>
+                                <input type="text" class="form-control ats-form-input" id="sec_2nd_bb_away" placeholder="e.g., 3-6" pattern="[\d-]+">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CFB PLAYOFF Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-trophy me-2"></i>
+                        vs CFB PLAYOFF TEAMS 2014
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-home me-2 text-primary"></i>Home Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Home</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_home" placeholder="e.g., 1-3" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_h_fav" placeholder="e.g., 0-2" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_h_dog" placeholder="e.g., 1-1" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H vRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_h_vrvg" placeholder="e.g., 0-1" pattern="[\d-]+">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-plane me-2 text-info"></i>Away Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Away</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_away" placeholder="e.g., 11-9" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_a_fav" placeholder="e.g., 4-6" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_a_dog" placeholder="e.g., 7-3" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">AwRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="playoff_awrvg" placeholder="e.g., 7-6" pattern="[\d-]+">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ats-divider"></div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Off Win</label>
+                                <input type="text" class="form-control ats-form-input" id="playoff_off_win" placeholder="e.g., 8-10" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Off Loss</label>
+                                <input type="text" class="form-control ats-form-input" id="playoff_off_loss" placeholder="e.g., 4-1" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">vs Conf</label>
+                                <input type="text" class="form-control ats-form-input" id="playoff_vs_conf" placeholder="e.g., 8-8" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Non Conf</label>
+                                <input type="text" class="form-control ats-form-input" id="playoff_non_conf" placeholder="e.g., 4-4" pattern="[\d-]+">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ALL FOES Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-globe me-2"></i>
+                        ATS RESULTS vs ALL FOES SINCE 2022
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-home me-2 text-primary"></i>Home Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Home</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_home" placeholder="e.g., 15-10" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_h_fav" placeholder="e.g., 14-10" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_h_dog" placeholder="e.g., 1-0" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H vRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_h_vrvg" placeholder="e.g., 4-3" pattern="[\d-]+">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-plane me-2 text-info"></i>Away Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Away</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_away" placeholder="e.g., 8-10" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_a_fav" placeholder="e.g., 7-10" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_a_dog" placeholder="e.g., 1-1" pattern="[\d-]+">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">AwRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_awrvg" placeholder="e.g., 4-4" pattern="[\d-]+">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ats-divider"></div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Off Win</label>
+                                <input type="text" class="form-control ats-form-input" id="all_off_win" placeholder="e.g., 17-20" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Off Loss</label>
+                                <input type="text" class="form-control ats-form-input" id="all_off_loss" placeholder="e.g., 6-3" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Foe off Win</label>
+                                <input type="text" class="form-control ats-form-input" id="all_foe_off_win" placeholder="e.g., 16-13" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Foe off Loss</label>
+                                <input type="text" class="form-control ats-form-input" id="all_foe_off_loss" placeholder="e.g., 7-10" pattern="[\d-]+">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q4 Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="q4_title_display">Q4 • ATS RESULTS Games 10-12 • 2022</span>
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="ats-form-group mb-3">
+                            <label class="ats-form-label">Section Title</label>
+                            <input type="text" class="form-control ats-form-input" id="q4_title" placeholder="e.g., Q4 • ATS RESULTS Games 10-12 • 2022" value="Q4 • ATS RESULTS Games 10-12 • 2022">
+                            <small class="text-muted">This text will appear as the section header</small>
+                        </div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">HOME</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_home" placeholder="e.g., 2-2" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">AWAY</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_away" placeholder="e.g., 3-2" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">FAVS</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_favs" placeholder="e.g., 5-4" pattern="[\d-]+">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">DOGS</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_dogs" placeholder="e.g., 0-0" pattern="[\d-]+">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-white border-top border-2">
+                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-primary px-4" id="saveBoxesBtn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection 
