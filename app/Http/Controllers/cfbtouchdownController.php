@@ -233,8 +233,21 @@ $query1 = DB::table('odds as odds1')
               DB::raw("
             CASE 
                 WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
-                ELSE CONCAT(UPPER(teams1.team_name), ' •')
-            END AS team_name
+                ELSE CONCAT(
+                UPPER(teams1.team_name),
+            CASE 
+                    WHEN teams1.team_information = (
+                    SELECT t2.team_information
+                    FROM odds AS od2
+                    JOIN teams AS t2 ON t2.team_id = od2.team_id
+                    WHERE od2.event_id = odds2.event_id
+                      AND od2.team_id != odds2.team_id
+                    LIMIT 1
+                ) THEN ' •'
+                ELSE ''
+            END
+        )
+    END AS team_name
                     "),
         'odds2.event_datetime_input',
                   DB::raw("'' AS ats_series"),
@@ -266,6 +279,7 @@ $query2 = DB::table('upcoming_events as ue1')
         DB::raw('NULL as event_id'),
         'ue2.team_id',
         'ue2.team_name',
+        //  DB::raw("CONCAT(ue2.team_name, ' --> ') as team_name"),
         DB::raw('ue2.game_date as event_datetime_input'),
         'ue2.ats_series',
         'ue2.game_no_mrt',
@@ -292,12 +306,25 @@ $baseQuery = DB::query()
     ->leftJoin('teams as teams', 'odds_data.team_id', '=', 'teams.team_id')
     ->where('odds_data.team_id', '!=', $teamId)
     ->select([
-        DB::raw("
+      DB::raw("
+    CASE 
+        WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
+        ELSE CONCAT(
+            UPPER(teams.team_name),
             CASE 
-                WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
-                ELSE CONCAT(UPPER(teams.team_name), ' •')
-            END AS team_name
-        "),
+                WHEN teams.team_information = (
+                    SELECT t2.team_information
+                    FROM odds AS od2
+                    JOIN teams AS t2 ON t2.team_id = od2.team_id
+                    WHERE od2.event_id = odds_data.event_id
+                      AND od2.team_id != odds_data.team_id
+                    LIMIT 1
+                ) THEN ' •'
+                ELSE ''
+            END
+        )
+    END AS team_name
+"),
         DB::raw("
 CASE 
     WHEN (COALESCE(ABS(scores.home_score), 0) + COALESCE(ABS(scores.away_score), 0)) = 0 
@@ -453,10 +480,23 @@ $upcomingOdds = DB::table('odds as odds1')
     ->where('odds2.event_datetime_input', '>=', Carbon::now())
     ->select([
         DB::raw("
-            CASE 
+                 CASE 
                 WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
-                ELSE CONCAT(UPPER(teams1.team_name), ' •')
-            END AS team_name
+                ELSE CONCAT(
+                UPPER(teams1.team_name),
+            CASE 
+                WHEN teams1.team_information = (
+                    SELECT t2.team_information
+                    FROM odds AS od2
+                    JOIN teams AS t2 ON t2.team_id = od2.team_id
+                    WHERE od2.event_id = odds2.event_id
+                      AND od2.team_id != odds2.team_id
+                    LIMIT 1
+                ) THEN ' •'
+                ELSE ''
+            END
+        )
+    END AS team_name
         "),
         DB::raw("'' AS straight_up_result"),
         DB::raw("'' AS points_summary"),

@@ -29,7 +29,7 @@ if($startOfWeek == null){
     $startOfWeek = $currentDate->copy();
 }
 if($endOfWeek == null){
-    $endOfWeek = $startOfWeek->copy()->next(Carbon::TUESDAY); 
+    $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); 
 }
 
 @endphp
