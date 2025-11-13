@@ -232,7 +232,17 @@ $query1 = DB::table('odds as odds1')
         'odds2.team_id',
               DB::raw("
             CASE 
-                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name,  CASE 
+                    WHEN teams1.team_information = (
+                    SELECT t2.team_information
+                    FROM odds AS od2
+                    JOIN teams AS t2 ON t2.team_id = od2.team_id
+                    WHERE od2.event_id = odds2.event_id
+                      AND od2.team_id != odds2.team_id
+                    LIMIT 1
+                ) THEN ' •'
+                ELSE ''
+            END)
                 ELSE CONCAT(
                 UPPER(teams1.team_name),
             CASE 

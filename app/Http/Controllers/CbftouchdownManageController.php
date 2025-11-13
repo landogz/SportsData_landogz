@@ -79,6 +79,9 @@ public function update(Request $request, $event_id)
             if ($mainTeamName) {
                 if (isset($data['side']) && $data['side'] === 'HOME') {
                     $teamName = '@' . $mainTeamName;
+                      if ($sameConference) {
+                        $teamName .= ' •';
+                    }
                 } else {
                    $teamName = strtoupper($mainTeamName);
                     if ($sameConference) {
@@ -366,7 +369,15 @@ public function datatable(Request $request)
                 $sameConference = 0;
             }
                  if ($request->team1_side === 'HOME') {
-                    $team1_name = '@ ' . $mainTeam->team_name;
+                     if( $sameConference == 1)
+                     {
+                        $team1_name = '@ ' . $mainTeam->team_name . '•';
+                     }
+                     else
+                    {
+                        $team1_name = '@ ' . $mainTeam->team_name;
+                    }
+                    
                 }  
                  else {
                     if( $sameConference == 1){
@@ -378,7 +389,15 @@ public function datatable(Request $request)
                     }
                 }
                 if ($request->team2_side === 'HOME') {
-                    $team2_name = '@ ' . $vsTeam->team_name;
+                    if( $sameConference == 1)
+                    {
+                        $team2_name = '@ ' . $vsTeam->team_name .  '•';
+                    }
+                    else
+                    {
+                         $team2_name = '@ ' . $vsTeam->team_name;
+                    }
+                    
                 } else {
                     if( $sameConference == 1){
                     $team2_name = strtoupper($vsTeam->team_name) . '•';
