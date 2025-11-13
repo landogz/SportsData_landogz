@@ -45,12 +45,32 @@ class NfltouchdownManageController extends Controller
 public function update(Request $request, $event_id)
 {
     try {
-        // ✅ Fetch all team names once
+         // ✅ Fetch all team names once
         $teamNames = DB::table('teams')
             ->where('league_id', 1)
             ->pluck('team_name', 'team_id');
-
+         $checkInfo = DB::table('teams')
+            ->where('league_id', 1)
+            ->pluck('team_information', 'team_id');
         $updatedCount = 0;
+      $events = collect($request->event)->groupBy('event_id');
+
+        foreach ($events as $eventId => $teams) {
+            if ($teams->count() !== 2) {
+                // Skip if there aren’t exactly two teams
+                continue;
+            }
+
+            // Get both teams in the event
+            $teamA = $teams[0];
+            $teamB = $teams[1];
+
+            // Get their conference info
+            $teamAInfo = $checkInfo[$teamA['team_id']] ?? null;
+            $teamBInfo = $checkInfo[$teamB['team_id']] ?? null;
+
+            // ✅ Check if both belong to the same conference
+            $sameConference = ($teamAInfo && $teamAInfo === $teamBInfo);
 
         foreach ($request->event as $data) {
             // 🧩 Get team name safely
@@ -60,7 +80,10 @@ public function update(Request $request, $event_id)
                 if (isset($data['side']) && $data['side'] === 'HOME') {
                     $teamName = '@' . $mainTeamName;
                 } else {
-                    $teamName = strtoupper($mainTeamName) . '•';
+                   $teamName = strtoupper($mainTeamName) ;
+                    if ($sameConference) {
+                        $teamName .= ' •';
+                    }
                 }
             } else {
                 $teamName = null;
@@ -86,6 +109,7 @@ public function update(Request $request, $event_id)
 
             $updatedCount += $updated;
         }
+    }
 
         // ✅ Response handling
         if ($request->ajax()) {
@@ -343,21 +367,39 @@ public function datatable(Request $request)
 
     try {
         $eventId = rand(100000000, 999999999); // 9-digit random ID
-        $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
-        $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
-        
-        if (!$mainTeam || !$vsTeam) {
-            throw new \Exception('One or both teams not found');
-        }
-           if ($request->team1_side === 'AWAY') {
+            $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
+            $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
+            if($vsTeam->team_information ===  $mainTeam->team_information)
+            {
+                 $sameConference = 1;
+            }
+            else
+            {
+                $sameConference = 0;
+            }
+                 if ($request->team1_side === 'HOME') {
                     $team1_name = '@ ' . $mainTeam->team_name;
-                } else {
-                    $team1_name = strtoupper($mainTeam->team_name) . '•';
+                }  
+                 else {
+                    if( $sameConference == 1){
+                     $team1_name = strtoupper($mainTeam->team_name) . '•';
+                    }
+                    else
+                    {
+                     $team1_name = strtoupper($mainTeam->team_name);
+                    }
                 }
-                if ($request->team2_side === 'AWAY') {
+                if ($request->team2_side === 'HOME') {
                     $team2_name = '@ ' . $vsTeam->team_name;
                 } else {
+                    if( $sameConference == 1){
                     $team2_name = strtoupper($vsTeam->team_name) . '•';
+                    }
+                    else
+                    {
+                    $team2_name = strtoupper($vsTeam->team_name);
+                    }
+                    
                 }
         $records = [
             [
