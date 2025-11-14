@@ -859,7 +859,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
    
    
-     @if(env('ENABLE_HEADERS', 1) != 0)
+     @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
      <!-- Always visible headers -->
      
      <div style="margin: 20px 0;">
@@ -1500,7 +1500,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     
-   @if(env('ENABLE_HEADERS', 1) != 0)
+   @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
    <!-- Always visible headers -->
    <div id="gameinsights-container-illinois" style="margin: 29px 0 26px;">
         

@@ -836,7 +836,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
    
      
-     @if(env('ENABLE_HEADERS', 1) != 0)
+     @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
      <!-- Always visible headers -->
      <div style="margin: 20px 0;">
          <!-- Left Header - Weather -->
@@ -1408,7 +1408,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     
     
-    @if(env('ENABLE_HEADERS', 1) != 0)
+    @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
     <!-- Always visible headers -->
     <div style="margin: 30px 0 26px;">
          

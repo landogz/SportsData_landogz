@@ -882,7 +882,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
    
    
-     @if(env('ENABLE_HEADERS', 1) != 0)
+     @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
      <!-- Always visible headers -->
     <div id="weather-container-auburn-head" style="margin: 20px 0;">
        <!-- Left Header - Weather -->
@@ -1455,7 +1455,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     
     
-   @if(env('ENABLE_HEADERS', 1) != 0)
+   @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
    <!-- Always visible headers -->
    <div id="gameinsights-container-auburn" style="margin: 25px 0 26px;">
         

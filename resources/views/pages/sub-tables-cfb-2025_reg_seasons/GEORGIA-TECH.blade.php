@@ -799,7 +799,7 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
    
      
-     @if(env('ENABLE_HEADERS', 1) != 0)
+     @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
      <!-- Always visible headers -->
      <div style="margin: 20px 0;">
          <!-- Left Header - Weather -->
@@ -859,7 +859,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <thead>
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
-                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsgeorgiatech('g3')">
+                            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsGeorgiaTech('g3')">
                             <h6>BEES Q4 TENDENCIES</h6>
                             </div>
                         </th>
@@ -872,12 +872,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr>
                         <th></th>
                         <th>
-                            <div class="tendecies-score-data-flex georgiatech-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsgeorgiatech('g1')">
+                            <div class="tendecies-score-data-flex georgiatech-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsGeorgiaTech('g1')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
                             </div>
                         </th>
                         <th>
-                            <div class="tendecies-score-data-flex georgiatech-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsgeorgiatech('g2')">
+                            <div class="tendecies-score-data-flex georgiatech-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsGeorgiaTech('g2')">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
                             </div>
                         </th>
@@ -1399,7 +1399,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     
-    @if(env('ENABLE_HEADERS', 1) != 0)
+    @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
     <!-- Always visible headers -->
     <div style="margin: 30px 0 26px;">
          
@@ -1860,7 +1860,7 @@ function showSynopsisModal(id, title, modalId, contentId) {
 }
 
 
-function toggleColumnsgeorgiatech(selectedColumn) {
+function toggleColumnsGeorgiaTech(selectedColumn) {
     const groups = ['g1', 'g2', 'g3'];
     const selected = selectedColumn;
     
@@ -1904,9 +1904,9 @@ function toggleColumnsgeorgiatech(selectedColumn) {
 
 // Initialize with default Gtendy
 document.addEventListener('DOMContentLoaded', function() {
-    // Only call toggleColumnsgeorgiatech if user is logged in and elements exist
+    // Only call toggleColumnsGeorgiaTech if user is logged in and elements exist
     @auth
-    toggleColumnsgeorgiatech('{{ $defaultGtendy }}');
+    toggleColumnsGeorgiaTech('{{ $defaultGtendy }}');
     @endauth
 });
 </script>
