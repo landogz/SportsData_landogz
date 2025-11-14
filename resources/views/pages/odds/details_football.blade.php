@@ -5,32 +5,53 @@ $current_sport_id = 0;
 $loopCounter = 0;
 $leagueCounters = [];
 $numbers = [1,2];
-// Define a custom comparison function for sorting by rot number
-function sortByRot($a, $b) {
-// Extract the rot numbers from the objects
-$rotA = $a[0]->rot;
-$rotB = $b[0]->rot;
-// Compare the rot numbers and return the result
-return $rotA - $rotB;
-}
-// Sort the odds array using the sortByRot function
-usort($odds, 'sortByRot');
-$dataFound = false;
 
+// Sort by rot number
+function sortByRot($a, $b) {
+    return $a[0]->rot - $b[0]->rot;
+}
+
+usort($odds, 'sortByRot');
+
+$dataFound = false;
 
 use Carbon\Carbon;
 
-// Current date
-$currentDate =  Carbon::now('America/New_York');
+$nyNow = Carbon::now('America/New_York');
 
-if($startOfWeek == null){
-    $startOfWeek = $currentDate->copy();
+//
+// ---------------------------------------------
+// START OF WEEK = Most recent Tuesday, 3:00 AM
+// ---------------------------------------------
+//
+if ($startOfWeek == null) {
+
+    // Get the most recent Tuesday at 3am (including today)
+    $startOfWeek = $nyNow->copy()
+        ->previousOrSame(Carbon::TUESDAY)
+        ->setTime(3, 0, 0);
+
+    // If it's Tuesday but before 3 AM → go to last Tuesday
+    if ($nyNow->isTuesday() && $nyNow->lt($startOfWeek)) {
+        $startOfWeek->subWeek();
+    }
 }
-if($endOfWeek == null){
-    $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); 
+
+//
+// ----------------------------------------
+// END OF WEEK = Next Monday, 11:59 PM
+// ----------------------------------------
+//
+if ($endOfWeek == null) {
+    $endOfWeek = $startOfWeek->copy()
+        ->next(Carbon::MONDAY)
+        ->setTime(23, 59, 0);
 }
 
 @endphp
+
+
+
 @foreach ($numbers as $number)
 @forelse ($odds as $odd)
 @if ($odd[0]->sportsbook_id == 158)

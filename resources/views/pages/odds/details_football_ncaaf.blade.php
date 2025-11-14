@@ -22,17 +22,32 @@
 use Carbon\Carbon;
 
 // Current date
-$currentDate = Carbon::now();
+if ($startOfWeek == null) {
 
-
-if($startOfWeek == null){
+    // Clone current date
     $startOfWeek = $currentDate->copy();
-}
-if($endOfWeek == null){
-    $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); 
+
+    // Move back to Tuesday if today is not Tuesday
+    if ($startOfWeek->dayOfWeek !== Carbon::TUESDAY) {
+        $startOfWeek->previous(Carbon::TUESDAY);
+    }
+
+    // Set time to 3 AM
+    $startOfWeek->setTime(3, 0, 0);
+
+    // If it's Tuesday *but after 3 AM*, keep today as start of week
+    // If it's Tuesday *but before 3 AM*, we need last week's Tuesday
+    if ($currentDate->dayOfWeek === Carbon::TUESDAY && $currentDate->lt($startOfWeek)) {
+        $startOfWeek->subWeek();
+    }
 }
 
-@endphp
+// End of week = next Monday at 11:59 PM
+if ($endOfWeek == null) {
+    $endOfWeek = $startOfWeek->copy()
+        ->next(Carbon::MONDAY)
+        ->setTime(23, 59, 0);
+}
 @forelse ($odds as $odd)
 @if ($odd[0]->sportsbook_id == 158)
 <!-- @if ($odd[0]->league_id != $current_league)
