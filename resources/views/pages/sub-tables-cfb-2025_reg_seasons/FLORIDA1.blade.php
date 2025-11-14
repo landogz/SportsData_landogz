@@ -827,6 +827,37 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+   
+     
+     @if(env('ENABLE_HEADERS', 1) != 0)
+     <!-- Always visible headers -->
+     <div style="margin: 20px 0;">
+         <!-- Left Header - Weather -->
+         <div class="sports-data-header table-contents-header collapsed" onclick="{{ ((isset($margins) && $margins && count($margins) > 0) || (isset($injuries) && $injuries && count($injuries['injured_players']) > 0)) ? 'toggleWeatherContentFlorida1()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+             <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
+            <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
+        </div>
+         
+     </div>
+     @endif
+     
+     <!-- Weather Content -->
+     <div id="weather-content-florida1" class="collapsible-content" style="display: none;">
+             <div class="row justify-content-center">
+                 <div class="col-md-12">
+                 <div id="weather-container-florida1" class="text-center">
+                         <div class="d-flex justify-content-center align-items-center mb-3">
+                             <div class="spinner-border text-primary" role="status">
+                                 <span class="visually-hidden">Loading...</span>
+                             </div>
+                         </div>
+                         <p class="text-muted">Loading weather data...</p>
+                 </div>
+             </div>
+         </div>
+    </div>
+
 </div>
 
 <!--### purple-yellow-floridagators TABLE SOLID COLOR-->
@@ -1390,9 +1421,468 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+
+    @if(env('ENABLE_HEADERS', 1) != 0)
+    <!-- Always visible headers -->
+    <div style="margin: 30px 0 26px;">
+         
+         <!-- Right Header - Additional Data -->
+         <div class="sports-data-header table-contents-header collapsed" onclick="{{ ((isset($margins) && $margins && count($margins) > 0) || (isset($injuries) && $injuries && count($injuries['injured_players']) > 0)) ? 'toggleRightSideContentFlorida1()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
+             <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
+             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
+         </div>
+     </div>
+     @endif
+    <div id="rightsidehere_florida1" style="display: none;">
+        <div class="professional-weather-card">
+            <div class="weather-card-header">
+                <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
+                    <i class="fas fa-hospital-user me-2"></i> Injuries - Florida
+                </h5>
+            </div>
+            <div class="text-center">
+                @if(isset($injuries) && $injuries && count($injuries['injured_players']) > 0)
+
+                <div class="injuries-list" style="max-height: {{ count($injuries['injured_players']) > 3 ? '120px' : 'auto' }}; overflow-y: {{ count($injuries['injured_players']) > 3 ? 'auto' : 'visible' }};">
+                        @foreach($injuries['injured_players'] as $player)
+                            <div class="injury-item mb-2" style="padding: 1px 12px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #dc3545;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span style="font-weight: 600; color: #333;">{{ $player['name'] }}</span>
+                                        <span style="color: #666; margin-left: 8px;">{{ $player['position'] }}</span>
+                                    </div>
+                                    <div>
+                                        @php
+                                            $statusClass = 'text-muted';
+                                            if($player['status'] == 'Out') $statusClass = 'text-danger';
+                                            elseif($player['status'] == 'Doubtful') $statusClass = 'text-warning';
+                                            elseif($player['status'] == 'Questionable') $statusClass = 'text-info';
+                                            elseif($player['status'] == 'Probable') $statusClass = 'text-success';
+                                        @endphp
+                                        <span class="{{ $statusClass }}" style="font-size: 0.9rem; font-weight: 500;">
+                                            {{ $player['status'] }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <!-- <div class="mt-2 pt-2" style="border-top: 1px solid #e0e0e0;">
+                        <div class="text-center">
+                            <small class="text-muted" style="font-size: 0.8rem;">
+                                Total: {{ $injuries['total_injured'] }} injured players
+                            </small>
+                        </div>
+                    </div> -->
+                @else
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
+                @endif
+            </div>
+        </div>
+        <div class="professional-weather-card">
+            <div class="weather-card-header">
+                <div class="text-center">
+                    @if(isset($margins) && $margins && count($margins) > 0)
+                        <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                            @foreach($margins as $margin)
+                                <div class="margin-line">
+                                    <div class="margin-rating">
+                                        @if($margin['rating'] == 'Pass')
+                                            <span class="pass-badge">PASS</span>
+                                        @else
+                                            <span class="rating-number">{{ $margin['rating'] }}</span>
+                                            <div class="stars" @if($margin['rating'] == 2) style="flex-direction: column;" @endif>
+                                                @for($i = 1; $i <= $margin['rating']; $i++)
+                                                    <i class="fas fa-star"></i>
+                                                @endfor
+                                            </div>
+                                        @endif
+                                    </div>
+                                    
+                                    @if($margin['team_logo'] && $margin['team_logo'] != '')
+                                        <img src="{{ $margin['team_logo'] }}" alt="Team Logo" class="team-logo">
+                                    @else
+                                        <div class="team-logo-fallback">FL</div>
+                                    @endif
+                                    
+                                    <div class="margin-title">
+                                        {{ $margin['title'] }}
+                                    </div>
+                                    
+                                    <div class="result-badge result-{{ strtolower($margin['result']) }}">
+                                        <img src="/img/adds/{{ $margin['image_display'] }}" alt="{{ $margin['result'] }}">
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="text-muted mb-0" style="font-size: 0.9rem;">No margin data available.</p>
+                    @endif
+                </div>
+
+                @if(isset($margins) && $margins && count($margins) > 0)
+                    @foreach($margins as $margin)
+                        <div class="margin-synopsis">
+                            @php
+                                $synopsis = $margin['synopsis'];
+                                $firstParagraph = '';
+                                $remainingContent = '';
+                                
+                                // Extract first <p> tag
+                                if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $synopsis, $matches)) {
+                                    $firstParagraph = '<p>' . $matches[1] . '</p>';
+                                    $remainingContent = str_replace($matches[0], '', $synopsis);
+                                }
+                            @endphp
+                            
+                                    {!! $firstParagraph !!}
+                                    @if(trim($remainingContent) != '')
+                                        <button class="btn btn-outline-primary btn-sm continue-reading-btn" 
+                                                onclick="showSynopsisModal({{ $margin['id'] }}, '{{ $margin['title'] }}', 'synopsisModal', 'synopsisContent')" 
+                                                data-synopsis="{{ htmlspecialchars($margin['synopsis'], ENT_QUOTES, 'UTF-8') }}"
+                                                data-rating="{{ $margin['rating'] }}"
+                                                data-team-logo="{{ $margin['team_logo'] }}"
+                                                data-result="{{ $margin['result'] }}"
+                                                data-image-display="{{ $margin['image_display'] }}"
+                                                style="
+                                                    margin-top: 8px;
+                                                    font-size: 0.8rem;
+                                                    padding: 4px 12px;
+                                                    border-radius: 20px;
+                                                    font-weight: 500;
+                                                    transition: all 0.2s ease;
+                                                    border: 1px solid #007bff;
+                                                    background: transparent;
+                                                    color: #007bff;
+                                                "
+                                                onmouseover="this.style.background='#007bff'; this.style.color='white'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 8px rgba(0,123,255,0.3)';"
+                                                onmouseout="this.style.background='transparent'; this.style.color='#007bff'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                                            <i class="fas fa-arrow-right me-1"></i>Continue Reading
+                                        </button>
+                                    @endif
+                        </div>
+                    @endforeach
+                @endif
+            </div>
+           
+        </div>
+</div>
+
 </div>
 
 <script>
+
+       // Initialize with G1 active by default
+       document.addEventListener('DOMContentLoaded', function() {
+    
+    loadTeamWeather(108, 'Florida','weather-container-florida1');
+    
+    // Only call toggleColumnsFlorida1 if user is logged in and elements exist
+    @auth
+    toggleColumnsFlorida1('{{ $defaultGtendy }}');
+    @endauth
+   
+});
+
+// Hide and float containers on load, and handle resize/scroll (mirrors IOWA implementation)
+document.addEventListener('DOMContentLoaded', function() {
+    // Hide containers on first load
+    const weatherContent = document.getElementById('weather-content-florida1');
+    const rightSideContent = document.getElementById('rightsidehere_florida1');
+    
+    if (weatherContent) {
+        weatherContent.style.display = 'none';
+        weatherContent.style.visibility = 'hidden';
+    }
+    if (rightSideContent) {
+        rightSideContent.style.display = 'none';
+        rightSideContent.style.visibility = 'hidden';
+    }
+    
+    // Make containers float (but keep them hidden)
+    makeContainersFloatFL();
+    
+    // Ensure they stay hidden after floating setup
+    setTimeout(function() {
+        if (weatherContent) {
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+        if (rightSideContent) {
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
+        }
+    }, 100);
+    
+    // Recalculate positions on window resize
+    window.addEventListener('resize', function() {
+        makeContainersFloatFL();
+    });
+    
+    // Update positions on scroll to make containers follow headers
+    window.addEventListener('scroll', function() {
+        const weatherEl = document.getElementById('weather-content-florida1');
+        const rightEl = document.getElementById('rightsidehere_florida1');
+        
+        // Only update if containers are visible
+        if (weatherEl && weatherEl.style.display === 'block') {
+            const weatherHeader = document.querySelector('[onclick="toggleWeatherContentFlorida1()"]');
+            if (weatherHeader) {
+                const headerRect = weatherHeader.getBoundingClientRect();
+                weatherEl.style.top = (headerRect.bottom + 10) + 'px';
+                weatherEl.style.left = headerRect.left + 'px';
+            }
+        }
+        
+        if (rightEl && rightEl.style.display === 'block') {
+            const rightHeader = document.querySelector('[onclick="toggleRightSideContentFlorida1()"]');
+            if (rightHeader) {
+                const headerRect = rightHeader.getBoundingClientRect();
+                rightEl.style.top = (headerRect.bottom + 10) + 'px';
+                rightEl.style.left = headerRect.left + 'px';
+            }
+        }
+    });
+});
+
+// Function to match heights of floating containers
+function matchContainerHeightsFL() {
+    const rightSideContainer = document.getElementById('rightsidehere_florida1');
+    const weatherContent = document.getElementById('weather-content-florida1');
+    const weatherCard = document.querySelector('#weather-content-florida1 .professional-weather-card');
+    
+    if (rightSideContainer && weatherContent) {
+        const rightSideVisible = rightSideContainer.style.display !== 'none' && rightSideContainer.offsetHeight > 0;
+        const weatherVisible = weatherContent.style.display !== 'none' && weatherContent.offsetHeight > 0;
+        
+        if (rightSideVisible && weatherVisible) {
+            const rightSideHeight = rightSideContainer.offsetHeight;
+            const weatherHeight = weatherContent.offsetHeight;
+            const maxHeight = Math.max(rightSideHeight, weatherHeight);
+            
+            rightSideContainer.style.height = maxHeight + 'px';
+            rightSideContainer.style.minHeight = maxHeight + 'px';
+            weatherContent.style.height = maxHeight + 'px';
+            weatherContent.style.minHeight = maxHeight + 'px';
+            
+            if (weatherCard) {
+                weatherCard.style.height = rightSideHeight + 'px';
+                weatherCard.style.minHeight = rightSideHeight + 'px';
+            }
+        } else {
+            rightSideContainer.style.height = 'auto';
+            rightSideContainer.style.minHeight = 'auto';
+            weatherContent.style.height = 'auto';
+            weatherContent.style.minHeight = 'auto';
+            
+            if (weatherCard) {
+                weatherCard.style.height = 'auto';
+                weatherCard.style.minHeight = 'auto';
+            }
+        }
+    }
+}
+
+// Call the height matching function after content loads
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() { matchContainerHeightsFL(); }, 1000);
+    window.addEventListener('resize', function() {
+        setTimeout(function() { matchContainerHeightsFL(); }, 100);
+    });
+});
+
+// Function to make a single container float below its header
+function makeSingleContainerFloatFL(containerId) {
+    const container = document.getElementById(containerId);
+    
+    if (container) {
+        let header;
+        if (containerId === 'weather-content-florida1') {
+            header = document.querySelector('[onclick="toggleWeatherContentFlorida1()"]');
+        } else if (containerId === 'rightsidehere_florida1') {
+            header = document.querySelector('[onclick="toggleRightSideContentFlorida1()"]');
+        }
+        
+        if (header) {
+            const headerRect = header.getBoundingClientRect();
+            container.style.position = 'fixed';
+            container.style.top = (headerRect.bottom + 10) + 'px';
+            container.style.left = headerRect.left + 'px';
+            container.style.width = headerRect.width + 'px';
+            container.style.zIndex = '1000';
+            container.style.background = 'white';
+            container.style.borderRadius = '8px';
+            container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            container.style.maxHeight = '80vh';
+            container.style.display = 'block';
+            container.style.visibility = 'visible';
+            
+            if (containerId === 'weather-content-florida1') {
+                container.style.overflowY = 'hidden';
+                container.style.overflowX = 'hidden';
+                const gameInsightsContainer = document.getElementById('rightsidehere_florida1');
+                const weatherCard = container.querySelector('.professional-weather-card');
+                if (weatherCard && gameInsightsContainer && gameInsightsContainer.style.display !== 'none') {
+                    const gameInsightsHeight = gameInsightsContainer.offsetHeight;
+                    weatherCard.style.height = gameInsightsHeight + 'px';
+                    weatherCard.style.minHeight = gameInsightsHeight + 'px';
+                } else if (weatherCard) {
+                    weatherCard.style.height = '400px';
+                    weatherCard.style.minHeight = '400px';
+                }
+            } else {
+                container.style.overflowY = 'hidden';
+            }
+        }
+    }
+}
+
+// Function to make containers float below headers (for initial setup)
+function makeContainersFloatFL() {
+    const weatherContent = document.getElementById('weather-content-florida1');
+    const rightSideContent = document.getElementById('rightsidehere_florida1');
+    
+    if (weatherContent) {
+        const weatherHeader = document.querySelector('[onclick="toggleWeatherContentFlorida1()"]');
+        if (weatherHeader) {
+            const headerRect = weatherHeader.getBoundingClientRect();
+            weatherContent.style.position = 'fixed';
+            weatherContent.style.top = (headerRect.bottom + 10) + 'px';
+            weatherContent.style.left = headerRect.left + 'px';
+            weatherContent.style.width = headerRect.width + 'px';
+            weatherContent.style.zIndex = '1000';
+            weatherContent.style.background = 'white';
+            weatherContent.style.borderRadius = '8px';
+            weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            weatherContent.style.maxHeight = '80vh';
+            weatherContent.style.overflowY = 'auto';
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+    }
+    
+    if (rightSideContent) {
+        const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentFlorida1()"]');
+        if (rightSideHeader) {
+            const headerRect = rightSideHeader.getBoundingClientRect();
+            rightSideContent.style.position = 'fixed';
+            rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
+            rightSideContent.style.left = headerRect.left + 'px';
+            rightSideContent.style.width = headerRect.width + 'px';
+            rightSideContent.style.zIndex = '1000';
+            rightSideContent.style.background = 'white';
+            rightSideContent.style.borderRadius = '8px';
+            rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            rightSideContent.style.maxHeight = '80vh';
+            rightSideContent.style.overflowY = 'auto';
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
+        }
+    }
+}
+
+
+// Function to toggle weather content independently
+function toggleWeatherContentFlorida1() {
+    const weatherContent = document.getElementById('weather-content-florida1');
+    const weatherHeader = document.querySelector('[onclick="toggleWeatherContentFlorida1()"]');
+    
+    if (weatherContent) {
+        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
+            weatherContent.style.display = 'block';
+            // Update header class to show expanded state
+            if (weatherHeader) {
+                weatherHeader.classList.remove('collapsed');
+                weatherHeader.classList.add('expanded');
+            }
+            // Float under header and sync heights (match Iowa behavior)
+            makeSingleContainerFloatFL('weather-content-florida1');
+            setTimeout(function(){ matchContainerHeightsFL(); }, 100);
+        } else {
+            weatherContent.style.display = 'none';
+            // Update header class to show collapsed state
+            if (weatherHeader) {
+                weatherHeader.classList.remove('expanded');
+                weatherHeader.classList.add('collapsed');
+            }
+            setTimeout(function(){ matchContainerHeightsFL(); }, 100);
+        }
+    }
+}
+
+// Function to toggle right side content independently
+function toggleRightSideContentFlorida1() {
+    const rightSideContent = document.getElementById('rightsidehere_florida1');
+    const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentFlorida1()"]');
+    
+    if (rightSideContent) {
+        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
+            rightSideContent.style.display = 'block';
+            // Update header class to show expanded state
+            if (rightSideHeader) {
+                rightSideHeader.classList.remove('collapsed');
+                rightSideHeader.classList.add('expanded');
+            }
+            // Float under header and sync heights
+            makeSingleContainerFloatFL('rightsidehere_florida1');
+            setTimeout(function(){ matchContainerHeightsFL(); }, 100);
+        } else {
+            rightSideContent.style.display = 'none';
+            // Update header class to show collapsed state
+            if (rightSideHeader) {
+                rightSideHeader.classList.remove('expanded');
+                rightSideHeader.classList.add('collapsed');
+            }
+            setTimeout(function(){ matchContainerHeightsFL(); }, 100);
+        }
+    }
+}
+
+// Add event listeners (Global - works for any team)
+window.addEventListener('resize', function() {
+    handleResize('weather-container-florida1', 'rightsidehere_florida1');
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Initial call
+    handleMobileLayout('weather-container-florida1', 'rightsidehere_florida1');
+    
+    // Call again after a short delay to ensure content is loaded
+    setTimeout(function() {
+        handleMobileLayout('weather-container-florida1', 'rightsidehere_florida1');
+    }, 500);
+});
+
+// Initialize the new toggle functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Both headers are always visible, content toggles on click
+    console.log('Florida page loaded with dual header functionality');
+});
+
+// Function to show synopsis modal
+function showSynopsisModal(id, title, modalId, contentId) {
+    const modal = document.getElementById(modalId);
+    const modalLabel = document.getElementById(modalId + 'Label');
+    const content = document.getElementById(contentId);
+    
+    if (modal && modalLabel && content) {
+        // Set modal title
+        modalLabel.textContent = title;
+        
+        // Get the synopsis content from the button's data attribute
+        const button = event.target;
+        const synopsis = button.getAttribute('data-synopsis');
+        
+        if (synopsis) {
+            content.innerHTML = synopsis;
+        }
+        
+        // Show the modal
+        const bootstrapModal = new bootstrap.Modal(modal);
+        bootstrapModal.show();
+    }
+}
+
+
 function toggleColumnsFlorida1(selectedColumn) {
     const groups = ['g1', 'g2', 'g3'];
     const selected = selectedColumn;

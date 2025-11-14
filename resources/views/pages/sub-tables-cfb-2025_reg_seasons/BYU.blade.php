@@ -853,21 +853,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
     
    
+     @if(env('ENABLE_HEADERS', 1) != 0)
      <!-- Always visible headers -->
-     @php
-         $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
-         $hasMargins = isset($margins) && $margins && count($margins) > 0;
-         $hasData = $hasInjuries || $hasMargins;
-
-     @endphp
      
-     <div style="margin: 35px 0 20px 0;">
+     <div style="margin: 20px 0;">
         <!-- Left Header - Weather -->
         <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($margins) && $margins && count($margins) > 0) ? 'toggleWeatherContentByu()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
             <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
     </div>
+     @endif
     <!-- Weather Content -->
     <div id="weather-content-byu" class="collapsible-content" style="display: none;">
         <div class="row justify-content-center">
@@ -1446,15 +1442,17 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     
+   @if(env('ENABLE_HEADERS', 1) != 0)
    <!-- Always visible headers -->
-   <div id="gameinsights-container-byu" style="margin: 29px 0 26px;">
+   <div id="gameinsights-container-byu" style="margin: 30px 0 26px;">
         
         <!-- Right Header - Additional Data -->
-        <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($margins) && $margins && count($margins) > 0) ? 'toggleRightSideContentByu()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
+        <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($injuries) && $injuries && count($injuries['injured_players']) > 0) ? 'toggleRightSideContentByu()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
             <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
     </div>
+    @endif
     
     
     <!-- Right Side Content -->

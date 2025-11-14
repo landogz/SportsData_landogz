@@ -783,26 +783,18 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
 
    
-@php
-    $hasInjuries = isset($injuriesData['IOWA']) && $injuriesData['IOWA'] && isset($injuriesData['IOWA']['injured_players']) && count($injuriesData['IOWA']['injured_players']) > 0;
-    $hasMargins = isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0;
-    $hasData = $hasInjuries || $hasMargins;
-    $isLoggedIn = auth()->check();
-@endphp
-
-<!-- Headers - Only show if logged in and has data -->
-@if($isLoggedIn && $hasData)
+@if(env('ENABLE_HEADERS', 1) != 0)
+<!-- Headers -->
 <div style="margin: 20px 0; position: relative;">
     <!-- Left Header - Weather -->
-    <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
-        <h2 style="padding-top: 0px; font-size: 19px;">Weather</h2>
+    <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0) ? 'toggleWeatherContentIowa()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+        <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
         <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
     </div>
 </div>
 @endif
 
-<!-- Weather Content - Only show if logged in -->
-@if($isLoggedIn)
+<!-- Weather Content -->
 <div id="weather-content-iowa" class="collapsible-content" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); max-height: 80vh; overflow-y: auto; ">
     <div class="row justify-content-center">
         <div class="col-md-12">
@@ -817,7 +809,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </div>
-@endif
 
 </div>
 
@@ -1395,17 +1386,16 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
     
-@if($isLoggedIn && $hasData)
-<div style="margin: 5px 0 26px; position: relative;">
+@if(env('ENABLE_HEADERS', 1) != 0)
+<div style="margin: 30px 0 26px;">
     
     <!-- Right Header - Additional Data -->
-    <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentIowa()" style="padding: 20px 0px;background-image: url(/img/division.png);">
+    <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($injuriesData['IOWA']) && $injuriesData['IOWA'] && isset($injuriesData['IOWA']['injured_players']) && count($injuriesData['IOWA']['injured_players']) > 0) ? 'toggleRightSideContentIowa()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
         <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
         <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
     </div>
 </div>
 @endif
-@if($isLoggedIn && $hasData)
 <div id="rightsidehere_iowa" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); max-height: 80vh; overflow-y: hidden;">
     <div class="professional-weather-card">
         <div class="weather-card-header">
@@ -1541,7 +1531,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </div>
-@endif
 </div>
 
 

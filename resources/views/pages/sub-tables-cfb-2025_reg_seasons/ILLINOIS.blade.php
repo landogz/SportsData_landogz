@@ -859,13 +859,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
    
    
+     @if(env('ENABLE_HEADERS', 1) != 0)
      <!-- Always visible headers -->
-     @php
-         $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
-         $hasMargins = isset($margins) && $margins && count($margins) > 0;
-         $hasData = $hasInjuries || $hasMargins;
-
-     @endphp
      
      <div style="margin: 20px 0;">
         <!-- Left Header - Weather -->
@@ -874,6 +869,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
     </div>
+     @endif
     <!-- Weather Content -->
     <div id="weather-content-illinois" class="collapsible-content" style="display: none;">
         <div class="row justify-content-center">
@@ -1504,6 +1500,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     
+   @if(env('ENABLE_HEADERS', 1) != 0)
    <!-- Always visible headers -->
    <div id="gameinsights-container-illinois" style="margin: 29px 0 26px;">
         
@@ -1513,6 +1510,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
     </div>
+    @endif
     
     
     <!-- Right Side Content -->
