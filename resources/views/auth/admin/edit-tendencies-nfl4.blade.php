@@ -263,6 +263,12 @@
         margin-bottom: 0.5rem;
         font-size: 0.9rem;
     }
+    
+    /* Hide G Default Selection section */
+    .main-card > .section-header:first-of-type,
+    .main-card > .section-header:first-of-type + .card-body {
+        display: none !important;
+    }
 </style>
 
 <div class="container-fluid">

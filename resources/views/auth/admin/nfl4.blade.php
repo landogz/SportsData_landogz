@@ -202,6 +202,29 @@
     .cke_notifications_area {
         display: none !important;
     }
+    /* Hide G Default column - target the header and cells */
+    /* TODAY tab: G Default is 9th column */
+    /* Target header row (tr with th elements, excluding division headers) */
+    #pills-home table tbody tr:not(.division-header) th:nth-child(9),
+    /* Target data rows (tr with td elements) */
+    #pills-home table tbody tr:not(.division-header) td:nth-child(9),
+    /* Also target any th that comes after "Dogs" header */
+    #pills-home table tbody tr th:nth-child(9) {
+        display: none !important;
+    }
+    /* YESTERDAY tab: G Default is 10th column (has Day column) */
+    /* Target header row (tr with th elements, excluding division headers) */
+    #pills-profile table tbody tr:not(.division-header) th:nth-child(10),
+    /* Target data rows (tr with td elements) */
+    #pills-profile table tbody tr:not(.division-header) td:nth-child(10),
+    /* Also target any th that comes after "Dogs" header */
+    #pills-profile table tbody tr th:nth-child(10) {
+        display: none !important;
+    }
+    /* Also hide G Default cells that contain the select dropdown (for browser compatibility) */
+    td:has(select.gtendy-select) {
+        display: none !important;
+    }
 </style>
 
 <div class="container-fluid">
@@ -1962,6 +1985,32 @@ function hide_load(){
             }
         });
     }
+
+    // Hide G Default column on page load and after tab switches
+    function hideGDefaultColumn() {
+        // TODAY tab - hide 9th column (G Default)
+        $('#pills-home table tbody tr th:nth-child(9), #pills-home table tbody tr td:nth-child(9)').hide();
+        // YESTERDAY tab - hide 10th column (G Default)
+        $('#pills-profile table tbody tr th:nth-child(10), #pills-profile table tbody tr td:nth-child(10)').hide();
+        // Also hide any th/td containing "G Default" text
+        $('#pills-home table th, #pills-profile table th').each(function() {
+            if ($(this).text().trim() === 'G Default') {
+                $(this).hide();
+            }
+        });
+        // Hide cells with gtendy-select dropdown
+        $('td:has(select.gtendy-select)').hide();
+    }
+
+    // Run on page load
+    $(document).ready(function() {
+        hideGDefaultColumn();
+    });
+
+    // Run when tabs are switched
+    $('#pills-home-tab, #pills-profile-tab').on('shown.bs.tab', function() {
+        setTimeout(hideGDefaultColumn, 100);
+    });
 
 </script>
 
