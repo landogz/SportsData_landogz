@@ -392,9 +392,9 @@
                                                               <i class="fas fa-edit"></i> Tendency
                                                           </a>
                                                           <!-- Boxes Button -->
-                                                          <!-- <button class="btn btn-success btn-sm btn-boxes" data-id="{{ $team->cfb4s_id }}" data-team-name="{{ $team->team_name }}">
+                                                          <button class="btn btn-success btn-sm btn-boxes" data-id="{{ $team->cfb4s_id }}" data-team-name="{{ $team->team_name }}">
                                                               <i class="fas fa-box"></i> Boxes
-                                                          </button> -->
+                                                          </button>
                                                           <!-- Clear Button with Icon -->
                                                           <button class="btn btn-warning btn-sm btn-clear">
                                                               <i class="fas fa-trash-alt"></i> Clear
