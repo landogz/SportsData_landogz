@@ -1407,7 +1407,7 @@ document.addEventListener('DOMContentLoaded', function() {
          <div class="sports-data-header table-contents-header collapsed" onclick="{{ ((isset($margins) && $margins && count($margins) > 0) || (isset($injuries) && $injuries && count($injuries['injured_players']) > 0)) ? 'toggleRightSideContentGeorgiaTech()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
              <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
              <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
-         </div>
+</div>
      </div>
      @endif
     <div id="rightsidehere_georgia-tech" style="display: none;">
