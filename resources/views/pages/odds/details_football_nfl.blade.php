@@ -76,7 +76,7 @@ if ($endOfWeek == null) {
          $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
       @endphp
-      @if ($odd[0]->league_id == 1 && ($eventDate->between($startOfWeek, $endOfWeek) || $eventDate->isSameDay($today) ))
+      @if ($odd[0]->league_id == 1 && ($eventDate->between($startOfWeek, $endOfWeek) ))
       <div class="events desktop_view">           
          <section class="desktop-container">
         <div class="desktop-container01">
