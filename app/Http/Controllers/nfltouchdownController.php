@@ -135,8 +135,28 @@ class nfltouchdownController extends Controller
 $weatherData = [];
 $games = []; 
 $teamStats = []; 
+$tendenciesData = [];
 
 foreach ($teamIds as $teamName => $teamId) {
+
+      // Fetch tendencies data from cfb4s table
+      $nfl4Data = DB::table('nfl4s')
+      ->where('team_id', $teamId)
+      ->where('game', 'today')
+      ->first();
+
+    if ($nfl4Data && $nfl4Data->Gdata) {
+        $tendenciesData[$teamName] = [
+            'data' => json_decode($nfl4Data->Gdata, true),
+            'gtendy' => $nfl4Data->Gtendy ?? 'G1'
+        ];
+    } else {
+        $tendenciesData[$teamName] = [
+            'data' => null,
+            'gtendy' => 'G1'
+        ];
+    }
+    
 
    // ✅ Weather API
     // $response = Http::get("https://sportsdata.com/api/weather/{$teamId}");
@@ -418,7 +438,7 @@ $teamStats[$teamName] = $baseQuery
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
     : 'Week 00';
 
-    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData'));
    
     // return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    

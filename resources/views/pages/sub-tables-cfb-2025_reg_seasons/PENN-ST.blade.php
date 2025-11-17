@@ -845,25 +845,18 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
+     @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
      <!-- Always visible headers -->
-     @php
-         $hasInjuries = isset($injuries) && $injuries && count($injuries['injured_players']) > 0;
-         $hasMargins = isset($margins) && $margins && count($margins) > 0;
-         $hasData = $hasInjuries || $hasMargins;
-     @endphp
-     
-     @if($hasData)
      <div style="margin: 20px 0;">
         <!-- Left Header - Weather -->
-        <div class="sports-data-header table-contents-header collapsed" onclick="toggleWeatherContentPennSt()" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
-            <h2 style="padding-top: 0px; font-size: 19px;">Weather</h2>
+        <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($margins) && $margins && count($margins) > 0) ? 'toggleWeatherContentPennSt()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+            <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
     </div>
-    @endif
+     @endif
     
     <!-- Weather Content -->
-    @if($hasData)
     <div id="weather-content-pennst" class="collapsible-content" style="display: none;">
         <div class="row justify-content-center">
             <div class="col-md-12">
@@ -878,7 +871,6 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-    @endif
 
 
 
@@ -900,7 +892,7 @@ document.addEventListener('DOMContentLoaded', function() {
         $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : $tendencies;
         $defaultGtendy = isset($tendencies['gtendy']) ? strtolower($tendencies['gtendy']) : 'g1';
     @endphp
-    <div class="tendencies-red-brown-wrapper" style="padding: 10px 0px !important;">
+    <div class="tendencies-red-brown-wrapper" style="padding: 10px 0px !important; height: 210px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/pennstate.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
@@ -1422,12 +1414,12 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
    
+   @if(env('ENABLE_HEADERS', 1) != 0 || !Auth::check())
    <!-- Always visible headers -->
-   @if($hasData)
    <div style="margin: 30px 0 26px;">
         
         <!-- Right Header - Additional Data -->
-        <div class="sports-data-header table-contents-header collapsed" onclick="toggleRightSideContentPennSt()" style="padding: 20px 0px;background-image: url(/img/division.png);">
+        <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($injuries) && $injuries && count($injuries['injured_players']) > 0) ? 'toggleRightSideContentPennSt()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
             <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
@@ -1436,7 +1428,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     
     <!-- Right Side Content -->
-    @if($hasData)
     <div id="rightsidehere_pennst" style="display: none;">
         <div class="professional-weather-card">
             <div class="weather-card-header">
@@ -1592,7 +1583,6 @@ document.addEventListener('DOMContentLoaded', function() {
            
         </div>
     </div>
-    @endif
 </div>
 
 <!-- Synopsis Modal -->

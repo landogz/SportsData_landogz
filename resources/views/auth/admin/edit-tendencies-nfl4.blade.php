@@ -263,6 +263,35 @@
         margin-bottom: 0.5rem;
         font-size: 0.9rem;
     }
+    
+    /* Hide G Default Selection section */
+    .main-card > .section-header:first-of-type,
+    .main-card > .section-header:first-of-type + .card-body {
+        display: none !important;
+    }
+    
+    /* Table styling for tendencies */
+    .table-responsive table {
+        margin-bottom: 0;
+    }
+    
+    .table-responsive table thead th {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        font-weight: 600;
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #0056b3;
+    }
+    
+    .table-responsive table tbody td {
+        vertical-align: middle;
+        padding: 1rem;
+    }
+    
+    .table-responsive table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
 </style>
 
 <div class="container-fluid">
@@ -318,133 +347,120 @@
                 </h5>
             </div>
             <div class="card-body">
-                <!-- Tabs -->
-                <ul class="nav nav-tabs" id="tendenciesTabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link {{ ($team->Gtendy ?? 'G1') == 'G1' ? 'active' : '' }}" id="g1-tab" data-bs-toggle="tab" data-bs-target="#g1" type="button" role="tab">
-                            G1
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link {{ ($team->Gtendy ?? 'G1') == 'G2' ? 'active' : '' }}" id="g2-tab" data-bs-toggle="tab" data-bs-target="#g2" type="button" role="tab">
-                            G2
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link {{ ($team->Gtendy ?? 'G1') == 'G3' ? 'active' : '' }}" id="g3-tab" data-bs-toggle="tab" data-bs-target="#g3" type="button" role="tab">
-                            G3
-                        </button>
-                    </li>
-                </ul>
-
-                <div class="tab-content" id="tendenciesTabContent">
-                    <!-- G1 Tab -->
-                    <div class="tab-pane fade {{ ($team->Gtendy ?? 'G1') == 'G1' ? 'show active' : '' }}" id="g1" role="tabpanel">
-                        <div class="tendency-content mt-3" id="tendencies-g1-content">
-                            @foreach($gdata['g1'] as $index => $item)
-                            <div class="tendency-item" data-index="{{ $index }}">
-                                <div class="row">
-                                    <div class="col-md-12 mb-2">
+                <!-- Table Layout: 1 Description Column + 3 Result Columns (G1, G2, G3) -->
+                <div class="table-responsive mt-3">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Description</th>
+                                <th style="width: 20%;">G1</th>
+                                <th style="width: 20%;">G2</th>
+                                <th style="width: 20%;">G3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for($row = 0; $row < 4; $row++)
+                            <tr>
+                                <td>
+                                    <div class="mb-2">
                                         <label class="tendency-active-label">
-                                            <input type="checkbox" class="tendency-active-checkbox" name="g1[{{ $index }}][active]" {{ (isset($item['active']) && ($item['active'] == true || $item['active'] == '1' || $item['active'] === 'yes')) ? 'checked' : '' }}>
+                                            <input type="checkbox" class="tendency-active-checkbox" name="row_{{ $row }}_active" 
+                                                {{ (isset($gdata['g1'][$row]['active']) && ($gdata['g1'][$row]['active'] == true || $gdata['g1'][$row]['active'] == '1' || $gdata['g1'][$row]['active'] === 'yes')) ? 'checked' : '' }}>
                                             Active
                                         </label>
                                     </div>
-                                    <div class="col-md-9">
-                                        <label class="form-label">Description</label>
-                                        <input type="text" class="form-control tendency-description" name="g1[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description" maxlength="25">
+                                    @php
+                                        // Split description by <br> to get two parts
+                                        $description = isset($gdata['g1'][$row]['description']) ? html_entity_decode($gdata['g1'][$row]['description'], ENT_QUOTES, 'UTF-8') : '';
+                                        $descParts = explode('<br>', $description);
+                                        $desc1 = isset($descParts[0]) ? htmlspecialchars($descParts[0], ENT_QUOTES, 'UTF-8') : '';
+                                        $desc2 = isset($descParts[1]) ? htmlspecialchars($descParts[1], ENT_QUOTES, 'UTF-8') : '';
+                                    @endphp
+                                    <input type="text" class="form-control tendency-description-row mb-2" 
+                                        name="row_{{ $row }}_description_1" 
+                                        data-row="{{ $row }}"
+                                        data-desc="1"
+                                        value="{{ $desc1 }}" 
+                                        placeholder="Enter description 1" 
+                                        maxlength="20">
+                                    <input type="text" class="form-control tendency-description-row" 
+                                        name="row_{{ $row }}_description_2" 
+                                        data-row="{{ $row }}"
+                                        data-desc="2"
+                                        value="{{ $desc2 }}" 
+                                        placeholder="Enter description 2" 
+                                        maxlength="20">
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column align-items-center gap-2">
+                                        <select class="form-select tendency-image" 
+                                            name="g1[{{ $row }}][image_url]" 
+                                            data-preview="g1-preview-{{ $row }}"
+                                            data-group="g1"
+                                            data-row="{{ $row }}">
+                                            <option value="">Select Image</option>
+                                            <option value="money.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'money.png') ? 'selected' : '' }}>Win</option>
+                                            <option value="trash.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'trash.png') ? 'selected' : '' }}>Loss</option>
+                                            <option value="push.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'push.png') ? 'selected' : '' }}>TIE</option>
+                                            <option value="noimage.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'noimage.png') ? 'selected' : '' }}>Blank</option>
+                                        </select>
+                                        <img id="g1-preview-{{ $row }}" 
+                                            src="{{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url']) ? '/img/adds/' . $gdata['g1'][$row]['image_url'] : '' }}" 
+                                            alt="Preview" 
+                                            style="width: 40px; height: 40px; object-fit: contain; display: {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url']) ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
                                     </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label">Result</label>
-                                        <div class="d-flex align-items-end gap-2">
-                                            <select class="form-select tendency-image" name="g1[{{ $index }}][image_url]" data-preview="g1-preview-{{ $index }}">
-                                                <option value="">Select Image</option>
-                                                <option value="money.png" {{ ($item['image_url'] ?? '') == 'money.png' ? 'selected' : '' }}>Win</option>
-                                                <option value="trash.png" {{ ($item['image_url'] ?? '') == 'trash.png' ? 'selected' : '' }}>Loss</option>
-                                                <option value="push.png" {{ ($item['image_url'] ?? '') == 'push.png' ? 'selected' : '' }}>TIE</option>
-                                                <option value="noimage.png" {{ ($item['image_url'] ?? '') == 'noimage.png' ? 'selected' : '' }}>Blank</option>
-                                            </select>
-                                            <img id="g1-preview-{{ $index }}" src="{{ ($item['image_url'] ?? '') ? '/img/adds/' . $item['image_url'] : '' }}" alt="Preview" style="width: 40px; height: 40px; object-fit: contain; display: {{ ($item['image_url'] ?? '') ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
-                                        </div>
+                                    <input type="hidden" name="g1[{{ $row }}][active]" value="{{ (isset($gdata['g1'][$row]['active']) && ($gdata['g1'][$row]['active'] == true || $gdata['g1'][$row]['active'] == '1' || $gdata['g1'][$row]['active'] === 'yes')) ? '1' : '0' }}">
+                                    <input type="hidden" name="g1[{{ $row }}][description]" class="g1-description-{{ $row }}" value="{{ htmlspecialchars(html_entity_decode($gdata['g1'][$row]['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}">
+                                    <input type="hidden" name="g1[{{ $row }}][sequence]" value="{{ $gdata['g1'][$row]['sequence'] ?? ($row === 0 ? '1st' : ($row === 1 ? '2nd' : ($row === 2 ? '3rd' : '4th'))) }}">
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column align-items-center gap-2">
+                                        <select class="form-select tendency-image" 
+                                            name="g2[{{ $row }}][image_url]" 
+                                            data-preview="g2-preview-{{ $row }}"
+                                            data-group="g2"
+                                            data-row="{{ $row }}">
+                                            <option value="">Select Image</option>
+                                            <option value="money.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'money.png') ? 'selected' : '' }}>Win</option>
+                                            <option value="trash.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'trash.png') ? 'selected' : '' }}>Loss</option>
+                                            <option value="push.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'push.png') ? 'selected' : '' }}>TIE</option>
+                                            <option value="noimage.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'noimage.png') ? 'selected' : '' }}>Blank</option>
+                                        </select>
+                                        <img id="g2-preview-{{ $row }}" 
+                                            src="{{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url']) ? '/img/adds/' . $gdata['g2'][$row]['image_url'] : '' }}" 
+                                            alt="Preview" 
+                                            style="width: 40px; height: 40px; object-fit: contain; display: {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url']) ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
                                     </div>
-                                </div>
-                                <input type="hidden" class="tendency-sequence" name="g1[{{ $index }}][sequence]" value="{{ $item['sequence'] ?? '' }}">
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <!-- G2 Tab -->
-                    <div class="tab-pane fade {{ ($team->Gtendy ?? 'G1') == 'G2' ? 'show active' : '' }}" id="g2" role="tabpanel">
-                        <div class="tendency-content mt-3" id="tendencies-g2-content">
-                            @foreach($gdata['g2'] as $index => $item)
-                            <div class="tendency-item" data-index="{{ $index }}">
-                                <div class="row">
-                                    <div class="col-md-12 mb-2">
-                                        <label class="tendency-active-label">
-                                            <input type="checkbox" class="tendency-active-checkbox" name="g2[{{ $index }}][active]" {{ (isset($item['active']) && ($item['active'] == true || $item['active'] == '1' || $item['active'] === 'yes')) ? 'checked' : '' }}>
-                                            Active
-                                        </label>
+                                    <input type="hidden" name="g2[{{ $row }}][active]" value="{{ (isset($gdata['g2'][$row]['active']) && ($gdata['g2'][$row]['active'] == true || $gdata['g2'][$row]['active'] == '1' || $gdata['g2'][$row]['active'] === 'yes')) ? '1' : '0' }}">
+                                    <input type="hidden" name="g2[{{ $row }}][description]" class="g2-description-{{ $row }}" value="{{ htmlspecialchars(html_entity_decode($gdata['g2'][$row]['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}">
+                                    <input type="hidden" name="g2[{{ $row }}][sequence]" value="{{ $gdata['g2'][$row]['sequence'] ?? ($row === 0 ? '1st' : ($row === 1 ? '2nd' : ($row === 2 ? '3rd' : '4th'))) }}">
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column align-items-center gap-2">
+                                        <select class="form-select tendency-image" 
+                                            name="g3[{{ $row }}][image_url]" 
+                                            data-preview="g3-preview-{{ $row }}"
+                                            data-group="g3"
+                                            data-row="{{ $row }}">
+                                            <option value="">Select Image</option>
+                                            <option value="money.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'money.png') ? 'selected' : '' }}>Win</option>
+                                            <option value="trash.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'trash.png') ? 'selected' : '' }}>Loss</option>
+                                            <option value="push.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'push.png') ? 'selected' : '' }}>TIE</option>
+                                            <option value="noimage.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'noimage.png') ? 'selected' : '' }}>Blank</option>
+                                        </select>
+                                        <img id="g3-preview-{{ $row }}" 
+                                            src="{{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url']) ? '/img/adds/' . $gdata['g3'][$row]['image_url'] : '' }}" 
+                                            alt="Preview" 
+                                            style="width: 40px; height: 40px; object-fit: contain; display: {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url']) ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
                                     </div>
-                                    <div class="col-md-9">
-                                        <label class="form-label">Description</label>
-                                        <input type="text" class="form-control tendency-description" name="g2[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description" maxlength="25">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label">Result</label>
-                                        <div class="d-flex align-items-end gap-2">
-                                            <select class="form-select tendency-image" name="g2[{{ $index }}][image_url]" data-preview="g2-preview-{{ $index }}">
-                                                <option value="">Select Image</option>
-                                                <option value="money.png" {{ ($item['image_url'] ?? '') == 'money.png' ? 'selected' : '' }}>Win</option>
-                                                <option value="trash.png" {{ ($item['image_url'] ?? '') == 'trash.png' ? 'selected' : '' }}>Loss</option>
-                                                <option value="push.png" {{ ($item['image_url'] ?? '') == 'push.png' ? 'selected' : '' }}>TIE</option>
-                                                <option value="noimage.png" {{ ($item['image_url'] ?? '') == 'noimage.png' ? 'selected' : '' }}>Blank</option>
-                                            </select>
-                                            <img id="g2-preview-{{ $index }}" src="{{ ($item['image_url'] ?? '') ? '/img/adds/' . $item['image_url'] : '' }}" alt="Preview" style="width: 40px; height: 40px; object-fit: contain; display: {{ ($item['image_url'] ?? '') ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
-                                        </div>
-                                    </div>
-                                </div>
-                                <input type="hidden" class="tendency-sequence" name="g2[{{ $index }}][sequence]" value="{{ $item['sequence'] ?? '' }}">
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <!-- G3 Tab -->
-                    <div class="tab-pane fade {{ ($team->Gtendy ?? 'G1') == 'G3' ? 'show active' : '' }}" id="g3" role="tabpanel">
-                        <div class="tendency-content mt-3" id="tendencies-g3-content">
-                            @foreach($gdata['g3'] as $index => $item)
-                            <div class="tendency-item" data-index="{{ $index }}">
-                                <div class="row">
-                                    <div class="col-md-12 mb-2">
-                                        <label class="tendency-active-label">
-                                            <input type="checkbox" class="tendency-active-checkbox" name="g3[{{ $index }}][active]" {{ (isset($item['active']) && ($item['active'] == true || $item['active'] == '1' || $item['active'] === 'yes')) ? 'checked' : '' }}>
-                                            Active
-                                        </label>
-                                    </div>
-                                    <div class="col-md-9">
-                                        <label class="form-label">Description</label>
-                                        <input type="text" class="form-control tendency-description" name="g3[{{ $index }}][description]" value="{{ htmlspecialchars(html_entity_decode($item['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}" placeholder="Enter description" maxlength="25">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label">Result</label>
-                                        <div class="d-flex align-items-end gap-2">
-                                            <select class="form-select tendency-image" name="g3[{{ $index }}][image_url]" data-preview="g3-preview-{{ $index }}">
-                                                <option value="">Select Image</option>
-                                                <option value="money.png" {{ ($item['image_url'] ?? '') == 'money.png' ? 'selected' : '' }}>Win</option>
-                                                <option value="trash.png" {{ ($item['image_url'] ?? '') == 'trash.png' ? 'selected' : '' }}>Loss</option>
-                                                <option value="push.png" {{ ($item['image_url'] ?? '') == 'push.png' ? 'selected' : '' }}>TIE</option>
-                                                <option value="noimage.png" {{ ($item['image_url'] ?? '') == 'noimage.png' ? 'selected' : '' }}>Blank</option>
-                                            </select>
-                                            <img id="g3-preview-{{ $index }}" src="{{ ($item['image_url'] ?? '') ? '/img/adds/' . $item['image_url'] : '' }}" alt="Preview" style="width: 40px; height: 40px; object-fit: contain; display: {{ ($item['image_url'] ?? '') ? 'block' : 'none' }}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
-                                        </div>
-                                    </div>
-                                </div>
-                                <input type="hidden" class="tendency-sequence" name="g3[{{ $index }}][sequence]" value="{{ $item['sequence'] ?? '' }}">
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
+                                    <input type="hidden" name="g3[{{ $row }}][active]" value="{{ (isset($gdata['g3'][$row]['active']) && ($gdata['g3'][$row]['active'] == true || $gdata['g3'][$row]['active'] == '1' || $gdata['g3'][$row]['active'] === 'yes')) ? '1' : '0' }}">
+                                    <input type="hidden" name="g3[{{ $row }}][description]" class="g3-description-{{ $row }}" value="{{ htmlspecialchars(html_entity_decode($gdata['g3'][$row]['description'] ?? '', ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8') }}">
+                                    <input type="hidden" name="g3[{{ $row }}][sequence]" value="{{ $gdata['g3'][$row]['sequence'] ?? ($row === 0 ? '1st' : ($row === 1 ? '2nd' : ($row === 2 ? '3rd' : '4th'))) }}">
+                                </td>
+                            </tr>
+                            @endfor
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -468,6 +484,39 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 $(document).ready(function() {
+    // Initialize: Sync descriptions and active status on page load
+    for (var row = 0; row < 4; row++) {
+        // Get both description fields and combine with <br>
+        var desc1 = $('input[name="row_' + row + '_description_1"]').val() || '';
+        var desc2 = $('input[name="row_' + row + '_description_2"]').val() || '';
+        
+        // Combine descriptions with <br>
+        var description = '';
+        if (desc1 && desc2) {
+            description = desc1 + '<br>' + desc2;
+        } else if (desc1) {
+            description = desc1;
+        } else if (desc2) {
+            description = desc2;
+        }
+        
+        // Update hidden description fields for g1, g2, g3
+        $('.g1-description-' + row).val(description);
+        $('.g2-description-' + row).val(description);
+        $('.g3-description-' + row).val(description);
+    }
+    
+    // Initialize: Sync active checkboxes on page load
+    $('.tendency-active-checkbox').each(function() {
+        var row = $(this).closest('tr').find('.tendency-description-row').data('row');
+        var isChecked = $(this).is(':checked');
+        
+        // Update hidden active fields for g1, g2, g3
+        $('input[name="g1[' + row + '][active]"]').val(isChecked ? '1' : '0');
+        $('input[name="g2[' + row + '][active]"]').val(isChecked ? '1' : '0');
+        $('input[name="g3[' + row + '][active]"]').val(isChecked ? '1' : '0');
+    });
+    
     // Image preview handler
     $(document).on('change', '.tendency-image', function() {
         var selectedValue = $(this).val();
@@ -482,74 +531,112 @@ $(document).ready(function() {
         }
     });
     
+    // Sync description to all G columns when description field changes
+    $(document).on('input', '.tendency-description-row', function() {
+        var row = $(this).data('row');
+        
+        // Get both description fields and combine with <br>
+        var desc1 = $('input[name="row_' + row + '_description_1"]').val() || '';
+        var desc2 = $('input[name="row_' + row + '_description_2"]').val() || '';
+        
+        // Combine descriptions with <br>
+        var description = '';
+        if (desc1 && desc2) {
+            description = desc1 + '<br>' + desc2;
+        } else if (desc1) {
+            description = desc1;
+        } else if (desc2) {
+            description = desc2;
+        }
+        
+        // Update hidden description fields for g1, g2, g3
+        $('.g1-description-' + row).val(description);
+        $('.g2-description-' + row).val(description);
+        $('.g3-description-' + row).val(description);
+    });
+    
+    // Sync active checkbox to all G columns
+    $(document).on('change', '.tendency-active-checkbox', function() {
+        var row = $(this).closest('tr').find('.tendency-description-row').data('row');
+        var isChecked = $(this).is(':checked');
+        
+        // Update hidden active fields for g1, g2, g3
+        $('input[name="g1[' + row + '][active]"]').val(isChecked ? '1' : '0');
+        $('input[name="g2[' + row + '][active]"]').val(isChecked ? '1' : '0');
+        $('input[name="g3[' + row + '][active]"]').val(isChecked ? '1' : '0');
+    });
+    
     // Save Tendencies
     $('#saveTendenciesBtn').on('click', function() {
         var gtendy = $('#gtendy-select').val();
         
-        // Collect data from all tabs
+        // Collect data from table rows
         var g1Data = [];
         var g2Data = [];
         var g3Data = [];
         
-        // Collect G1 data (4 items for NFL4)
-        $('#tendencies-g1-content .tendency-item').each(function(index) {
-            var description = $(this).find('.tendency-description').val() || '';
-            var imageUrl = $(this).find('.tendency-image').val() || '';
-            var active = $(this).find('.tendency-active-checkbox').is(':checked') ? true : false;
-            // Default to noimage.png if no image selected
-            if (!imageUrl || imageUrl === '') {
-                imageUrl = 'noimage.png';
-            }
-            // Auto-set sequence: 1st, 2nd, 3rd, 4th
-            var sequence = index === 0 ? '1st' : (index === 1 ? '2nd' : (index === 2 ? '3rd' : '4th'));
+        // Collect data for 4 rows
+        for (var row = 0; row < 4; row++) {
+            // Get both description fields and combine with <br>
+            var desc1 = $('input[name="row_' + row + '_description_1"]').val() || '';
+            var desc2 = $('input[name="row_' + row + '_description_2"]').val() || '';
             
+            // Combine descriptions with <br>
+            var description = '';
+            if (desc1 && desc2) {
+                description = desc1 + '<br>' + desc2;
+            } else if (desc1) {
+                description = desc1;
+            } else if (desc2) {
+                description = desc2;
+            }
+            
+            // Get active status from checkbox
+            var active = $('input[name="row_' + row + '_active"]').is(':checked');
+            
+            // Get G1 data
+            var g1ImageUrl = $('select[name="g1[' + row + '][image_url]"]').val() || '';
+            if (!g1ImageUrl || g1ImageUrl === '') {
+                g1ImageUrl = 'noimage.png';
+            }
+            var g1Sequence = $('input[name="g1[' + row + '][sequence]"]').val() || (row === 0 ? '1st' : (row === 1 ? '2nd' : (row === 2 ? '3rd' : '4th')));
+            
+            // Get G2 data
+            var g2ImageUrl = $('select[name="g2[' + row + '][image_url]"]').val() || '';
+            if (!g2ImageUrl || g2ImageUrl === '') {
+                g2ImageUrl = 'noimage.png';
+            }
+            var g2Sequence = $('input[name="g2[' + row + '][sequence]"]').val() || (row === 0 ? '1st' : (row === 1 ? '2nd' : (row === 2 ? '3rd' : '4th')));
+            
+            // Get G3 data
+            var g3ImageUrl = $('select[name="g3[' + row + '][image_url]"]').val() || '';
+            if (!g3ImageUrl || g3ImageUrl === '') {
+                g3ImageUrl = 'noimage.png';
+            }
+            var g3Sequence = $('input[name="g3[' + row + '][sequence]"]').val() || (row === 0 ? '1st' : (row === 1 ? '2nd' : (row === 2 ? '3rd' : '4th')));
+            
+            // Push data to arrays
             g1Data.push({
-                sequence: sequence,
+                sequence: g1Sequence,
                 description: description,
-                image_url: imageUrl,
+                image_url: g1ImageUrl,
                 active: active
             });
-        });
-        
-        // Collect G2 data (4 items for NFL4)
-        $('#tendencies-g2-content .tendency-item').each(function(index) {
-            var description = $(this).find('.tendency-description').val() || '';
-            var imageUrl = $(this).find('.tendency-image').val() || '';
-            var active = $(this).find('.tendency-active-checkbox').is(':checked') ? true : false;
-            // Default to noimage.png if no image selected
-            if (!imageUrl || imageUrl === '') {
-                imageUrl = 'noimage.png';
-            }
-            // Auto-set sequence: 1st, 2nd, 3rd, 4th
-            var sequence = index === 0 ? '1st' : (index === 1 ? '2nd' : (index === 2 ? '3rd' : '4th'));
             
             g2Data.push({
-                sequence: sequence,
+                sequence: g2Sequence,
                 description: description,
-                image_url: imageUrl,
+                image_url: g2ImageUrl,
                 active: active
             });
-        });
-        
-        // Collect G3 data (4 items for NFL4)
-        $('#tendencies-g3-content .tendency-item').each(function(index) {
-            var description = $(this).find('.tendency-description').val() || '';
-            var imageUrl = $(this).find('.tendency-image').val() || '';
-            var active = $(this).find('.tendency-active-checkbox').is(':checked') ? true : false;
-            // Default to noimage.png if no image selected
-            if (!imageUrl || imageUrl === '') {
-                imageUrl = 'noimage.png';
-            }
-            // Auto-set sequence: 1st, 2nd, 3rd, 4th
-            var sequence = index === 0 ? '1st' : (index === 1 ? '2nd' : (index === 2 ? '3rd' : '4th'));
             
             g3Data.push({
-                sequence: sequence,
+                sequence: g3Sequence,
                 description: description,
-                image_url: imageUrl,
+                image_url: g3ImageUrl,
                 active: active
             });
-        });
+        }
         
         // Prepare data for AJAX - format for Laravel nested array parsing
         var formData = new FormData();

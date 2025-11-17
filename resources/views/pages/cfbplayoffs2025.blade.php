@@ -1078,7 +1078,19 @@
         margin-inline: auto;
     }
 }
+
+.table_ou {
+    height: 293px !important;
+}
+div[class*='-solid-table'] > div[class*='tendencies-']:first-child {
+    height: 210px !important;
+}
     
+@media only screen and (max-width: 600px) {
+    .table-contents-header {
+        margin-top: 0px !important;
+    }
+}
 </style>
 
 
@@ -1135,7 +1147,7 @@
     <div class="column-span-every-division">
         @include('pages.sub-title-division-cfb-2025_reg_seasons.one-every-division-cfb')
     </div>
-    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS', ['weather' => $weatherData['TEXAS'] ?? null, 'injuries' => $injuriesData['TEXAS'] ?? null, 'margins' => $marginsData['TEXAS'] ?? null, 'games' => $games['TEXAS'] ?? null, 'teamStats' => $teamStats['TEXAS'] ?? null, 'tendencies' => $tendenciesData['TEXAS'] ?? null])
+    @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS', ['weather' => $weatherData['TEXAS'] ?? null, 'injuries' => $injuriesData['TEXAS'] ?? null, 'margins' => $marginsData['TEXAS'] ?? null, 'games' => $games['TEXAS'] ?? null, 'teamStats' => $teamStats['TEXAS'] ?? null, 'tendencies' => $tendenciesData['TEXAS'] ?? null, 'boxes' => $boxesData['TEXAS'] ?? null])
     @include('pages.sub-tables-cfb-2025_reg_seasons.PENN-ST', ['weather' => $weatherData['PENN-ST'] ?? null, 'injuries' => $injuriesData['PENN-ST'] ?? null, 'margins' => $marginsData['PENN-ST'] ?? null, 'games' => $games['PENN-ST'] ?? null, 'teamStats' => $teamStats['PENN-ST'] ?? null, 'tendencies' => $tendenciesData['PENN-ST'] ?? null])
     @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA', ['weather' => $weatherData['GEORGIA'] ?? null, 'injuries' => $injuriesData['GEORGIA'] ?? null, 'margins' => $marginsData['GEORGIA'] ?? null, 'games' => $games['GEORGIA'] ?? null, 'teamStats' => $teamStats['GEORGIA'] ?? null, 'tendencies' => $tendenciesData['GEORGIA'] ?? null])
     @include('pages.sub-tables-cfb-2025_reg_seasons.OHIO-STATE', ['weather' => $weatherData['OHIO-STATE'] ?? null, 'injuries' => $injuriesData['OHIO-STATE'] ?? null, 'margins' => $marginsData['OHIO-STATE'] ?? null, 'games' => $games['OHIO-STATE'] ?? null, 'teamStats' => $teamStats['OHIO-STATE'] ?? null, 'tendencies' => $tendenciesData['OHIO-STATE'] ?? null])
@@ -1438,6 +1450,20 @@ $(function() {
         });
     } catch (e) {
         // no-op
+    }
+});
+
+// Select all divs whose class contains '-solid-table'
+const solidTables = document.querySelectorAll("div[class*='-solid-table']");
+
+solidTables.forEach(table => {
+    // Find the first child div whose class contains 'tendencies-'
+    const firstTendencies = Array.from(table.children).find(child => 
+        child.className.includes('tendencies-')
+    );
+
+    if (firstTendencies) {
+        firstTendencies.style.height = '219px';
     }
 });
 </script>
