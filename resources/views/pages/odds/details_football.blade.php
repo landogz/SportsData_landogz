@@ -66,7 +66,7 @@ $today = \Carbon\Carbon::now('America/New_York');
 // dd($odd[0]);
 @endphp
 @if ($odd[0]->league_id == $number)
-@if (($eventDate->between($startOfWeek, $endOfWeek) || $eventDate->isSameDay($today) )&& $leagueCounters[$odd[0]->league_id] < 3 )
+@if (($eventDate->between($startOfWeek, $endOfWeek))&& $leagueCounters[$odd[0]->league_id] < 3 )
 <div class="events desktop_view">
     <section class="desktop-container">
         <div class="desktop-container01">

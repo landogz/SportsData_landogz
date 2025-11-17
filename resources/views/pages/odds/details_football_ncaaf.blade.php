@@ -48,6 +48,7 @@ if ($endOfWeek == null) {
         ->next(Carbon::MONDAY)
         ->setTime(23, 59, 0);
 }
+@endphp
 @forelse ($odds as $odd)
 @if ($odd[0]->sportsbook_id == 158)
 <!-- @if ($odd[0]->league_id != $current_league)
