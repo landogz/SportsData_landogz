@@ -826,9 +826,9 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
-        <h6 class="fourteen-px">HOOSIERS Q4 • ATS RESULTS GAMES 10-12 • 2022</h6>
+        <h6 class="fourteen-px">{{ $boxes['q4']['title'] ?? 'HOOSIERS Q4 • ATS RESULTS GAMES 10-12 • 2022' }}</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 3-3 • FAVS: 1-3 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '1-3' }} • AWAY: {{ $boxes['q4']['away'] ?? '3-3' }} • FAVS: {{ $boxes['q4']['favs'] ?? '1-3' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '3-3' }}</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth

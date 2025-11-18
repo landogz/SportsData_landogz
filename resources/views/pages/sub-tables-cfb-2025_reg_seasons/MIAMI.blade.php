@@ -849,9 +849,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">HURRICANES Q2 • ATS RESULTS Games 4-6 • 2022</h6>
+        <h6 class="fourteen-px">{{ $boxes['q4']['title'] ?? 'HURRICANES Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 3-3 • FAVS: 2-3 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '1-2' }} • AWAY: {{ $boxes['q4']['away'] ?? '3-3' }} • FAVS: {{ $boxes['q4']['favs'] ?? '2-3' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '2-2' }}</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth
@@ -875,7 +875,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
                             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsMiami('g3')">
-                            <h6>HURRICANES Q2 TENDENCIES</h6>
+                            <h6>HURRICANES Q4 TENDENCIES</h6>
                             </div>
                         </th>
                         <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">

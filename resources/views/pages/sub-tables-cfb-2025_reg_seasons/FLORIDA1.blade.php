@@ -863,9 +863,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### purple-yellow-floridagators TABLE SOLID COLOR-->
 <div class="purple-yellow-floridagators-solid-table-floridagators">
     <div class="border-purple-yellow-floridagators-solid-header">
-        <h6 class="fourteen-px">GATORS Q4 • ATS RESULTS Games 10-12 • 2022</h6>
+        <h6 class="fourteen-px">{{ $boxes['q4']['title'] ?? 'GATORS Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 3-2 • FAVS: 2-1 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '3-1' }} • AWAY: {{ $boxes['q4']['away'] ?? '3-2' }} • FAVS: {{ $boxes['q4']['favs'] ?? '2-1' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '4-2' }}</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth

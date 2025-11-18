@@ -404,7 +404,7 @@
 
   .table_ou tr td:nth-child(7) {
     text-align: left !important;    
-    padding: 0px 10px !important;
+    padding: 0px 5px !important;
 }
 .vertical-line-custom {
     height: 58px !important;
