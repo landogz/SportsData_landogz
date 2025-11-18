@@ -215,6 +215,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/updateSettings_nfl4', [AdminController::class, 'updateSettings_nfl4'])->name('updateSettings_nfl4')->middleware('auth');
 	Route::get('/nfl4/{id}/edit-tendencies', [AdminController::class, 'editNfl4Tendencies'])->name('nfl4.editTendencies')->middleware('auth');
 	Route::post('/nfl4/{id}/save-tendencies', [AdminController::class, 'saveNfl4Tendencies'])->name('nfl4.saveTendencies')->middleware('auth');
+	Route::get('/nfl4/{id}/get-boxes', [AdminController::class, 'getNfl4Boxes'])->name('nfl4.getBoxes')->middleware('auth');
+	Route::post('/nfl4/{id}/save-boxes', [AdminController::class, 'saveNfl4Boxes'])->name('nfl4.saveBoxes')->middleware('auth');
 
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
