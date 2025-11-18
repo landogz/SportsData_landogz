@@ -2210,81 +2210,100 @@ function hide_load(){
         $('#boxes_team_name_badge').text(teamName || 'Team');
         $('#boxes_team_id').val(teamId);
         
+        // Clear all input fields first
+        $('#sec_home, #sec_h_fav, #sec_h_dog, #sec_h_vrvg, #sec_away, #sec_a_fav, #sec_a_dog, #sec_awrvg, #sec_hm_off_away, #sec_2nd_bb_home, #sec_aw_off_home, #sec_2nd_bb_away').val('');
+        $('#playoff_home, #playoff_h_fav, #playoff_h_dog, #playoff_h_vrvg, #playoff_away, #playoff_a_fav, #playoff_a_dog, #playoff_awrvg, #playoff_off_win, #playoff_off_loss, #playoff_vs_conf, #playoff_non_conf').val('');
+        $('#all_home, #all_h_fav, #all_h_dog, #all_h_vrvg, #all_away, #all_a_fav, #all_a_dog, #all_awrvg, #all_off_win, #all_off_loss, #all_foe_off_win, #all_foe_off_loss').val('');
+        $('#q4_title, #q4_home, #q4_away, #q4_favs, #q4_dogs').val('');
+        $('#q4_title_display').text('Q4 • ATS RESULTS Games 10-12 • 2022');
+        
+        // Set default Q4 title
+        $('#q4_title').val('Q4 • ATS RESULTS Games 10-12 • 2022');
+        
+        // Show modal first
+        const modalElement = document.getElementById('boxesModal');
+        const modal = new bootstrap.Modal(modalElement);
+        modal.show();
+        
+        // Show loading overlay
+        $('#boxesModalLoading').css('display', 'block');
+        
         // Load existing data
         $.ajax({
             url: '{{ route("cfb4.getBoxes", ":id") }}'.replace(':id', teamId),
             method: 'GET',
             success: function(response) {
+                // Hide loading overlay
+                $('#boxesModalLoading').css('display', 'none');
+                
                 if (response.success && response.data) {
                     const data = response.data;
                     
                     // SEC FOES section
                     if (data.sec_foes) {
-                        $('#sec_home').val(data.sec_foes.home || '');
-                        $('#sec_h_fav').val(data.sec_foes.h_fav || '');
-                        $('#sec_h_dog').val(data.sec_foes.h_dog || '');
-                        $('#sec_h_vrvg').val(data.sec_foes.h_vrvg || '');
-                        $('#sec_away').val(data.sec_foes.away || '');
-                        $('#sec_a_fav').val(data.sec_foes.a_fav || '');
-                        $('#sec_a_dog').val(data.sec_foes.a_dog || '');
-                        $('#sec_awrvg').val(data.sec_foes.awrvg || '');
-                        $('#sec_hm_off_away').val(data.sec_foes.hm_off_away || '');
-                        $('#sec_2nd_bb_home').val(data.sec_foes.second_bb_home || '');
-                        $('#sec_aw_off_home').val(data.sec_foes.aw_off_home || '');
-                        $('#sec_2nd_bb_away').val(data.sec_foes.second_bb_away || '');
+                        if (data.sec_foes.home != null && data.sec_foes.home !== '') $('#sec_home').val(data.sec_foes.home);
+                        if (data.sec_foes.h_fav != null && data.sec_foes.h_fav !== '') $('#sec_h_fav').val(data.sec_foes.h_fav);
+                        if (data.sec_foes.h_dog != null && data.sec_foes.h_dog !== '') $('#sec_h_dog').val(data.sec_foes.h_dog);
+                        if (data.sec_foes.h_vrvg != null && data.sec_foes.h_vrvg !== '') $('#sec_h_vrvg').val(data.sec_foes.h_vrvg);
+                        if (data.sec_foes.away != null && data.sec_foes.away !== '') $('#sec_away').val(data.sec_foes.away);
+                        if (data.sec_foes.a_fav != null && data.sec_foes.a_fav !== '') $('#sec_a_fav').val(data.sec_foes.a_fav);
+                        if (data.sec_foes.a_dog != null && data.sec_foes.a_dog !== '') $('#sec_a_dog').val(data.sec_foes.a_dog);
+                        if (data.sec_foes.awrvg != null && data.sec_foes.awrvg !== '') $('#sec_awrvg').val(data.sec_foes.awrvg);
+                        if (data.sec_foes.hm_off_away != null && data.sec_foes.hm_off_away !== '') $('#sec_hm_off_away').val(data.sec_foes.hm_off_away);
+                        if (data.sec_foes.second_bb_home != null && data.sec_foes.second_bb_home !== '') $('#sec_2nd_bb_home').val(data.sec_foes.second_bb_home);
+                        if (data.sec_foes.aw_off_home != null && data.sec_foes.aw_off_home !== '') $('#sec_aw_off_home').val(data.sec_foes.aw_off_home);
+                        if (data.sec_foes.second_bb_away != null && data.sec_foes.second_bb_away !== '') $('#sec_2nd_bb_away').val(data.sec_foes.second_bb_away);
                     }
                     
                     // CFB PLAYOFF section
                     if (data.cfb_playoff) {
-                        $('#playoff_home').val(data.cfb_playoff.home || '');
-                        $('#playoff_h_fav').val(data.cfb_playoff.h_fav || '');
-                        $('#playoff_h_dog').val(data.cfb_playoff.h_dog || '');
-                        $('#playoff_h_vrvg').val(data.cfb_playoff.h_vrvg || '');
-                        $('#playoff_away').val(data.cfb_playoff.away || '');
-                        $('#playoff_a_fav').val(data.cfb_playoff.a_fav || '');
-                        $('#playoff_a_dog').val(data.cfb_playoff.a_dog || '');
-                        $('#playoff_awrvg').val(data.cfb_playoff.awrvg || '');
-                        $('#playoff_off_win').val(data.cfb_playoff.off_win || '');
-                        $('#playoff_off_loss').val(data.cfb_playoff.off_loss || '');
-                        $('#playoff_vs_conf').val(data.cfb_playoff.vs_conf || '');
-                        $('#playoff_non_conf').val(data.cfb_playoff.non_conf || '');
+                        if (data.cfb_playoff.home != null && data.cfb_playoff.home !== '') $('#playoff_home').val(data.cfb_playoff.home);
+                        if (data.cfb_playoff.h_fav != null && data.cfb_playoff.h_fav !== '') $('#playoff_h_fav').val(data.cfb_playoff.h_fav);
+                        if (data.cfb_playoff.h_dog != null && data.cfb_playoff.h_dog !== '') $('#playoff_h_dog').val(data.cfb_playoff.h_dog);
+                        if (data.cfb_playoff.h_vrvg != null && data.cfb_playoff.h_vrvg !== '') $('#playoff_h_vrvg').val(data.cfb_playoff.h_vrvg);
+                        if (data.cfb_playoff.away != null && data.cfb_playoff.away !== '') $('#playoff_away').val(data.cfb_playoff.away);
+                        if (data.cfb_playoff.a_fav != null && data.cfb_playoff.a_fav !== '') $('#playoff_a_fav').val(data.cfb_playoff.a_fav);
+                        if (data.cfb_playoff.a_dog != null && data.cfb_playoff.a_dog !== '') $('#playoff_a_dog').val(data.cfb_playoff.a_dog);
+                        if (data.cfb_playoff.awrvg != null && data.cfb_playoff.awrvg !== '') $('#playoff_awrvg').val(data.cfb_playoff.awrvg);
+                        if (data.cfb_playoff.off_win != null && data.cfb_playoff.off_win !== '') $('#playoff_off_win').val(data.cfb_playoff.off_win);
+                        if (data.cfb_playoff.off_loss != null && data.cfb_playoff.off_loss !== '') $('#playoff_off_loss').val(data.cfb_playoff.off_loss);
+                        if (data.cfb_playoff.vs_conf != null && data.cfb_playoff.vs_conf !== '') $('#playoff_vs_conf').val(data.cfb_playoff.vs_conf);
+                        if (data.cfb_playoff.non_conf != null && data.cfb_playoff.non_conf !== '') $('#playoff_non_conf').val(data.cfb_playoff.non_conf);
                     }
                     
                     // ALL FOES section
                     if (data.all_foes) {
-                        $('#all_home').val(data.all_foes.home || '');
-                        $('#all_h_fav').val(data.all_foes.h_fav || '');
-                        $('#all_h_dog').val(data.all_foes.h_dog || '');
-                        $('#all_h_vrvg').val(data.all_foes.h_vrvg || '');
-                        $('#all_away').val(data.all_foes.away || '');
-                        $('#all_a_fav').val(data.all_foes.a_fav || '');
-                        $('#all_a_dog').val(data.all_foes.a_dog || '');
-                        $('#all_awrvg').val(data.all_foes.awrvg || '');
-                        $('#all_off_win').val(data.all_foes.off_win || '');
-                        $('#all_off_loss').val(data.all_foes.off_loss || '');
-                        $('#all_foe_off_win').val(data.all_foes.foe_off_win || '');
-                        $('#all_foe_off_loss').val(data.all_foes.foe_off_loss || '');
+                        if (data.all_foes.home != null && data.all_foes.home !== '') $('#all_home').val(data.all_foes.home);
+                        if (data.all_foes.h_fav != null && data.all_foes.h_fav !== '') $('#all_h_fav').val(data.all_foes.h_fav);
+                        if (data.all_foes.h_dog != null && data.all_foes.h_dog !== '') $('#all_h_dog').val(data.all_foes.h_dog);
+                        if (data.all_foes.h_vrvg != null && data.all_foes.h_vrvg !== '') $('#all_h_vrvg').val(data.all_foes.h_vrvg);
+                        if (data.all_foes.away != null && data.all_foes.away !== '') $('#all_away').val(data.all_foes.away);
+                        if (data.all_foes.a_fav != null && data.all_foes.a_fav !== '') $('#all_a_fav').val(data.all_foes.a_fav);
+                        if (data.all_foes.a_dog != null && data.all_foes.a_dog !== '') $('#all_a_dog').val(data.all_foes.a_dog);
+                        if (data.all_foes.awrvg != null && data.all_foes.awrvg !== '') $('#all_awrvg').val(data.all_foes.awrvg);
+                        if (data.all_foes.off_win != null && data.all_foes.off_win !== '') $('#all_off_win').val(data.all_foes.off_win);
+                        if (data.all_foes.off_loss != null && data.all_foes.off_loss !== '') $('#all_off_loss').val(data.all_foes.off_loss);
+                        if (data.all_foes.foe_off_win != null && data.all_foes.foe_off_win !== '') $('#all_foe_off_win').val(data.all_foes.foe_off_win);
+                        if (data.all_foes.foe_off_loss != null && data.all_foes.foe_off_loss !== '') $('#all_foe_off_loss').val(data.all_foes.foe_off_loss);
                     }
                     
                     // Q4 section
                     if (data.q4) {
-                        $('#q4_title').val(data.q4.title || 'Q4 • ATS RESULTS Games 10-12 • 2022');
-                        $('#q4_title_display').text(data.q4.title || 'Q4 • ATS RESULTS Games 10-12 • 2022');
-                        $('#q4_home').val(data.q4.home || '');
-                        $('#q4_away').val(data.q4.away || '');
-                        $('#q4_favs').val(data.q4.favs || '');
-                        $('#q4_dogs').val(data.q4.dogs || '');
-                    } else {
-                        // Set default if no data
-                        $('#q4_title').val('Q4 • ATS RESULTS Games 10-12 • 2022');
-                        $('#q4_title_display').text('Q4 • ATS RESULTS Games 10-12 • 2022');
+                        if (data.q4.title != null && data.q4.title !== '') {
+                            $('#q4_title').val(data.q4.title);
+                            $('#q4_title_display').text(data.q4.title);
+                        }
+                        if (data.q4.home != null && data.q4.home !== '') $('#q4_home').val(data.q4.home);
+                        if (data.q4.away != null && data.q4.away !== '') $('#q4_away').val(data.q4.away);
+                        if (data.q4.favs != null && data.q4.favs !== '') $('#q4_favs').val(data.q4.favs);
+                        if (data.q4.dogs != null && data.q4.dogs !== '') $('#q4_dogs').val(data.q4.dogs);
                     }
                 }
             },
             error: function() {
-                // If no data exists, just show empty form with defaults
-                $('#q4_title').val('Q4 • ATS RESULTS Games 10-12 • 2022');
-                $('#q4_title_display').text('Q4 • ATS RESULTS Games 10-12 • 2022');
+                // Hide loading overlay on error too
+                $('#boxesModalLoading').css('display', 'none');
+                // Fields already cleared, just keep defaults
             }
         });
         
@@ -2292,11 +2311,6 @@ function hide_load(){
         $('#q4_title').off('input').on('input', function() {
             $('#q4_title_display').text($(this).val() || 'Q4 • ATS RESULTS Games 10-12 • 2022');
         });
-        
-        // Show modal - Use Bootstrap 5 method
-        const modalElement = document.getElementById('boxesModal');
-        const modal = new bootstrap.Modal(modalElement);
-        modal.show();
     });
     
     // Save boxes data
@@ -2437,8 +2451,164 @@ function hide_load(){
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body bg-light" style="max-height: 75vh; overflow-y: auto;">
+            <div class="modal-body bg-light" style="max-height: 75vh; overflow-y: auto; position: relative;">
                 <input type="hidden" id="boxes_team_id" value="">
+                
+                <!-- Loading Overlay with Skeleton Cards -->
+                <div id="boxesModalLoading" class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(255, 255, 255, 0.95); z-index: 1050; display: none !important; padding: 1.5rem; overflow-y: auto;">
+                    <!-- Skeleton for SEC FOES Section -->
+                    <div class="card mb-3" style="border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px 12px 0 0; opacity: 0.7;"></div>
+                        <div style="padding: 1.5rem;">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <div style="height: 1px; background: #dee2e6; margin: 1.5rem 0;"></div>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skeleton for CFB PLAYOFF Section -->
+                    <div class="card mb-3" style="border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px 12px 0 0; opacity: 0.7;"></div>
+                        <div style="padding: 1.5rem;">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <div style="height: 1px; background: #dee2e6; margin: 1.5rem 0;"></div>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skeleton for ALL FOES Section -->
+                    <div class="card mb-3" style="border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="height: 50px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 12px 12px 0 0; opacity: 0.7;"></div>
+                        <div style="padding: 1.5rem;">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <div style="height: 1px; background: #dee2e6; margin: 1.5rem 0;"></div>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skeleton for Q4 Section -->
+                    <div class="card mb-3" style="border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="height: 50px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 12px 12px 0 0; opacity: 0.7;"></div>
+                        <div style="padding: 1.5rem;">
+                            <div class="skeleton-card mb-3" style="height: 20px; width: 50%; border-radius: 4px;"></div>
+                            <div class="skeleton-card mb-2" style="height: 38px; border-radius: 6px;"></div>
+                            <div class="row g-3 mt-3">
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
                 <style>
                     .ats-section-card {
@@ -2509,6 +2679,19 @@ function hide_load(){
                         gap: 1rem;
                         margin-top: 1rem;
                     }
+                    .skeleton-card {
+                        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+                        background-size: 200% 100%;
+                        animation: loading 1.5s ease-in-out infinite;
+                    }
+                    @keyframes loading {
+                        0% {
+                            background-position: 200% 0;
+                        }
+                        100% {
+                            background-position: -200% 0;
+                        }
+                    }
                 </style>
                 
                 <!-- SEC FOES Section -->
@@ -2525,19 +2708,19 @@ function hide_load(){
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">Home</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_home" placeholder="e.g., 7-6" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_home">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H Fav</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_h_fav" placeholder="e.g., 7-6" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_h_fav">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H Dog</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_h_dog" placeholder="e.g., 0-0" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_h_dog">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H vRvg</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_h_vrvg" placeholder="e.g., 4-3" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_h_vrvg">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -2546,19 +2729,19 @@ function hide_load(){
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">Away</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_away" placeholder="e.g., 6-9" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_away">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">A Fav</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_a_fav" placeholder="e.g., 6-9" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_a_fav">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">A Dog</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_a_dog" placeholder="e.g., 0-0" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_a_dog">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">AwRvg</label>
-                                    <input type="text" class="form-control ats-form-input" id="sec_awrvg" placeholder="e.g., 3-3" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="sec_awrvg">
                                 </div>
                             </div>
                         </div>
@@ -2566,19 +2749,19 @@ function hide_load(){
                         <div class="ats-stats-grid">
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Hm off Away</label>
-                                <input type="text" class="form-control ats-form-input" id="sec_hm_off_away" placeholder="e.g., 11-7" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="sec_hm_off_away">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">2nd BB Home</label>
-                                <input type="text" class="form-control ats-form-input" id="sec_2nd_bb_home" placeholder="e.g., 4-3" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="sec_2nd_bb_home">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Aw off Home</label>
-                                <input type="text" class="form-control ats-form-input" id="sec_aw_off_home" placeholder="e.g., 7-9" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="sec_aw_off_home">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">2nd BB Away</label>
-                                <input type="text" class="form-control ats-form-input" id="sec_2nd_bb_away" placeholder="e.g., 3-6" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="sec_2nd_bb_away">
                             </div>
                         </div>
                     </div>
@@ -2598,19 +2781,19 @@ function hide_load(){
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">Home</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_home" placeholder="e.g., 1-3" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_home">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H Fav</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_h_fav" placeholder="e.g., 0-2" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_h_fav">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H Dog</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_h_dog" placeholder="e.g., 1-1" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_h_dog">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H vRvg</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_h_vrvg" placeholder="e.g., 0-1" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_h_vrvg">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -2619,19 +2802,19 @@ function hide_load(){
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">Away</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_away" placeholder="e.g., 11-9" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_away">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">A Fav</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_a_fav" placeholder="e.g., 4-6" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_a_fav">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">A Dog</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_a_dog" placeholder="e.g., 7-3" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_a_dog">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">AwRvg</label>
-                                    <input type="text" class="form-control ats-form-input" id="playoff_awrvg" placeholder="e.g., 7-6" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="playoff_awrvg">
                                 </div>
                             </div>
                         </div>
@@ -2639,19 +2822,19 @@ function hide_load(){
                         <div class="ats-stats-grid">
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Off Win</label>
-                                <input type="text" class="form-control ats-form-input" id="playoff_off_win" placeholder="e.g., 8-10" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="playoff_off_win">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Off Loss</label>
-                                <input type="text" class="form-control ats-form-input" id="playoff_off_loss" placeholder="e.g., 4-1" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="playoff_off_loss">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">vs Conf</label>
-                                <input type="text" class="form-control ats-form-input" id="playoff_vs_conf" placeholder="e.g., 8-8" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="playoff_vs_conf">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Non Conf</label>
-                                <input type="text" class="form-control ats-form-input" id="playoff_non_conf" placeholder="e.g., 4-4" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="playoff_non_conf">
                             </div>
                         </div>
                     </div>
@@ -2671,19 +2854,19 @@ function hide_load(){
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">Home</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_home" placeholder="e.g., 15-10" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_home">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H Fav</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_h_fav" placeholder="e.g., 14-10" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_h_fav">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H Dog</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_h_dog" placeholder="e.g., 1-0" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_h_dog">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">H vRvg</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_h_vrvg" placeholder="e.g., 4-3" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_h_vrvg">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -2692,19 +2875,19 @@ function hide_load(){
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">Away</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_away" placeholder="e.g., 8-10" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_away">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">A Fav</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_a_fav" placeholder="e.g., 7-10" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_a_fav">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">A Dog</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_a_dog" placeholder="e.g., 1-1" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_a_dog">
                                 </div>
                                 <div class="ats-form-group">
                                     <label class="ats-form-label">AwRvg</label>
-                                    <input type="text" class="form-control ats-form-input" id="all_awrvg" placeholder="e.g., 4-4" pattern="[\d-]+">
+                                    <input type="text" class="form-control ats-form-input" id="all_awrvg">
                                 </div>
                             </div>
                         </div>
@@ -2712,19 +2895,19 @@ function hide_load(){
                         <div class="ats-stats-grid">
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Off Win</label>
-                                <input type="text" class="form-control ats-form-input" id="all_off_win" placeholder="e.g., 17-20" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="all_off_win">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Off Loss</label>
-                                <input type="text" class="form-control ats-form-input" id="all_off_loss" placeholder="e.g., 6-3" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="all_off_loss">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Foe off Win</label>
-                                <input type="text" class="form-control ats-form-input" id="all_foe_off_win" placeholder="e.g., 16-13" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="all_foe_off_win">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">Foe off Loss</label>
-                                <input type="text" class="form-control ats-form-input" id="all_foe_off_loss" placeholder="e.g., 7-10" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="all_foe_off_loss">
                             </div>
                         </div>
                     </div>
@@ -2739,25 +2922,25 @@ function hide_load(){
                     <div class="ats-section-body">
                         <div class="ats-form-group mb-3">
                             <label class="ats-form-label">Section Title</label>
-                            <input type="text" class="form-control ats-form-input" id="q4_title" placeholder="e.g., Q4 • ATS RESULTS Games 10-12 • 2022" value="Q4 • ATS RESULTS Games 10-12 • 2022">
+                            <input type="text" class="form-control ats-form-input" id="q4_title" value="Q4 • ATS RESULTS Games 10-12 • 2022">
                             <small class="text-muted">This text will appear as the section header</small>
                         </div>
                         <div class="ats-stats-grid">
                             <div class="ats-form-group">
                                 <label class="ats-form-label">HOME</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_home" placeholder="e.g., 2-2" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="q4_home">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">AWAY</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_away" placeholder="e.g., 3-2" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="q4_away">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">FAVS</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_favs" placeholder="e.g., 5-4" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="q4_favs">
                             </div>
                             <div class="ats-form-group">
                                 <label class="ats-form-label">DOGS</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_dogs" placeholder="e.g., 0-0" pattern="[\d-]+">
+                                <input type="text" class="form-control ats-form-input" id="q4_dogs">
                             </div>
                         </div>
                     </div>
