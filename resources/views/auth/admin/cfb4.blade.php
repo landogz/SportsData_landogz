@@ -2693,6 +2693,39 @@ function hide_load(){
                         }
                     }
                 </style>
+
+                      <!-- Q4 Section -->
+                      <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="q4_title_display">Q4 • ATS RESULTS Games 10-12 • 2022</span>
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="ats-form-group mb-3">
+                            <label class="ats-form-label">Section Title</label>
+                            <input type="text" class="form-control ats-form-input" id="q4_title" value="Q4 • ATS RESULTS Games 10-12 • 2022">
+                            <small class="text-muted">This text will appear as the section header</small>
+                        </div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">HOME</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_home">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">AWAY</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_away">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">FAVS</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_favs">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">DOGS</label>
+                                <input type="text" class="form-control ats-form-input" id="q4_dogs">
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
                 <!-- SEC FOES Section -->
                 <div class="card ats-section-card">
@@ -2913,38 +2946,7 @@ function hide_load(){
                     </div>
                 </div>
                 
-                <!-- Q4 Section -->
-                <div class="card ats-section-card">
-                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                        <i class="fas fa-calendar-alt me-2"></i>
-                        <span id="q4_title_display">Q4 • ATS RESULTS Games 10-12 • 2022</span>
-                    </div>
-                    <div class="ats-section-body">
-                        <div class="ats-form-group mb-3">
-                            <label class="ats-form-label">Section Title</label>
-                            <input type="text" class="form-control ats-form-input" id="q4_title" value="Q4 • ATS RESULTS Games 10-12 • 2022">
-                            <small class="text-muted">This text will appear as the section header</small>
-                        </div>
-                        <div class="ats-stats-grid">
-                            <div class="ats-form-group">
-                                <label class="ats-form-label">HOME</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_home">
-                            </div>
-                            <div class="ats-form-group">
-                                <label class="ats-form-label">AWAY</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_away">
-                            </div>
-                            <div class="ats-form-group">
-                                <label class="ats-form-label">FAVS</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_favs">
-                            </div>
-                            <div class="ats-form-group">
-                                <label class="ats-form-label">DOGS</label>
-                                <input type="text" class="form-control ats-form-input" id="q4_dogs">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          
             </div>
             <div class="modal-footer bg-white border-top border-2">
                 <button type="button" class="btn btn-light border" data-bs-dismiss="modal">
