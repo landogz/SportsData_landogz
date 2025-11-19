@@ -317,7 +317,7 @@
                                                   <th>Away</th>
                                                   <th>Dogs</th>
                                                   <th>G Default</th>
-                                                  <th>Foe</th>
+                                                  <th>Play On</th>
                                                   <th>Series</th>
                                                   <th>Status</th>
                                                   <th>Actions</th>
@@ -354,18 +354,16 @@
                                                           <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
                                                               <select class="form-select foe-select" data-id="{{ $team->nfl4s_id }}" data-column="foe" style="flex: 1;">
                                                                   <option value="">Select Opponent</option>
-                                                                  @foreach ($teamsWithNfl4 as $opponent)
-                                                                      @if($opponent->nfl4s_id != $team->nfl4s_id)
-                                                                          @php
-                                                                              // Get the team nickname from teams_name table
-                                                                              $opponentNickname = DB::table('teams_name')
-                                                                                  ->where('team_id', $opponent->team_id)
-                                                                                  ->value('team_nickname');
-                                                                          @endphp
-                                                                          <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
-                                                                              {{ $opponent->team_name }} ({{ $opponentNickname }})
-                                                                          </option>
-                                                                      @endif
+                                                                  @foreach ($allTeamsWithNfl4 as $opponent)
+                                                                      @php
+                                                                          // Get the team nickname from teams_name table
+                                                                          $opponentNickname = DB::table('teams_name')
+                                                                              ->where('team_id', $opponent->team_id)
+                                                                              ->value('team_nickname');
+                                                                      @endphp
+                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
+                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
+                                                                      </option>
                                                                   @endforeach
                                                               </select>
                                                               <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">

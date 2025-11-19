@@ -399,7 +399,7 @@ public function nfl4(){
      ->get();
 
 // dd( $teamsWithNfl4);
-  return view('auth.admin.nfl4', compact('teamsWithNfl4','total'), compact('teamsWithNfl4_yesterday'));
+  return view('auth.admin.nfl4', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
 }
 
 public function nfl4clear(Request $request)
