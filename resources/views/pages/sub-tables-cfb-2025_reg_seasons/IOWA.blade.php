@@ -787,7 +787,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Headers -->
 <div style="margin: 20px 0; position: relative;">
     <!-- Left Header - Weather -->
-    <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($marginsData['IOWA']) && $marginsData['IOWA'] && count($marginsData['IOWA']) > 0) ? 'toggleWeatherContentIowa()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+    <div class="sports-data-header table-contents-header collapsed" onclick="{{ ((isset($margins) && $margins && count($margins) > 0) || (isset($injuries) && $injuries && count($injuries['injured_players']) > 0)) ? 'toggleWeatherContentIowa()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
         <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
         <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
     </div>
