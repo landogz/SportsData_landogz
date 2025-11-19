@@ -1595,7 +1595,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Make containers float (but keep them hidden)
-    makeContainersFloat();
+    makeContainersFloatIowa();
     
     // Ensure they stay hidden after floating setup
     setTimeout(function() {
@@ -1611,7 +1611,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Recalculate positions on window resize
     window.addEventListener('resize', function() {
-        makeContainersFloat();
+        makeContainersFloatIowa();
     });
     
     // Update positions on scroll to make containers follow headers
@@ -1641,7 +1641,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Function to match heights of floating containers
-function matchContainerHeights() {
+function matchContainerHeightsIowa() {
     const rightSideContainer = document.getElementById('rightsidehere_iowa');
     const weatherContent = document.getElementById('weather-content-iowa');
     const weatherCard = document.querySelector('#weather-content-iowa .professional-weather-card');
@@ -1686,21 +1686,21 @@ function matchContainerHeights() {
 document.addEventListener('DOMContentLoaded', function() {
     // Wait a bit for content to load, then match heights
     setTimeout(function() {
-        matchContainerHeights();
+        matchContainerHeightsIowa();
     }, 1000);
     
     // Also match heights when window resizes
     window.addEventListener('resize', function() {
         setTimeout(function() {
-            matchContainerHeights();
+            matchContainerHeightsIowa();
         }, 100);
     });
 });
 
 // Manual function to trigger height matching (for testing)
-function forceMatchHeights() {
+function forceMatchHeightsIowa() {
     console.log('Force matching heights...');
-    matchContainerHeights();
+    matchContainerHeightsIowa();
 }
 
 // Iowa-specific weather and content toggle functions
@@ -1715,11 +1715,11 @@ function toggleWeatherContentIowa() {
         weatherHeader.classList.add('expanded');
         
         // Make only weather container float
-        makeSingleContainerFloat('weather-content-iowa');
+        makeSingleContainerFloatIowa('weather-content-iowa');
         
         // Match heights after showing weather content
         setTimeout(function() {
-            matchContainerHeights();
+            matchContainerHeightsIowa();
         }, 100);
     } else {
         weatherContent.style.display = 'none';
@@ -1729,7 +1729,7 @@ function toggleWeatherContentIowa() {
         
         // Reset heights when hiding
         setTimeout(function() {
-            matchContainerHeights();
+            matchContainerHeightsIowa();
         }, 100);
     }
 }
@@ -1745,11 +1745,11 @@ function toggleRightSideContentIowa() {
         rightSideHeader.classList.add('expanded');
         
         // Make only game insights container float
-        makeSingleContainerFloat('rightsidehere_iowa');
+        makeSingleContainerFloatIowa('rightsidehere_iowa');
         
         // Match heights after showing content
         setTimeout(function() {
-            matchContainerHeights();
+            matchContainerHeightsIowa();
         }, 100);
     } else {
         rightSideContent.style.display = 'none';
@@ -1759,13 +1759,13 @@ function toggleRightSideContentIowa() {
         
         // Reset heights when hiding
         setTimeout(function() {
-            matchContainerHeights();
+            matchContainerHeightsIowa();
         }, 100);
     }
 }
 
 // Function to make a single container float below its header
-function makeSingleContainerFloat(containerId) {
+function makeSingleContainerFloatIowa(containerId) {
     const container = document.getElementById(containerId);
     
     if (container) {
@@ -1819,7 +1819,7 @@ function makeSingleContainerFloat(containerId) {
 }
 
 // Function to make containers float below headers (for initial setup)
-function makeContainersFloat() {
+function makeContainersFloatIowa() {
     const weatherContent = document.getElementById('weather-content-iowa');
     const rightSideContent = document.getElementById('rightsidehere_iowa');
     

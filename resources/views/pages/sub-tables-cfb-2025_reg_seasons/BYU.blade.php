@@ -1674,7 +1674,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Make containers float (but keep them hidden)
-    makeContainersFloatSC();
+    makeContainersFloatByu();
     
     // Ensure they stay hidden after floating setup
     setTimeout(function() {
@@ -1690,7 +1690,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Recalculate positions on window resize
     window.addEventListener('resize', function() {
-        makeContainersFloatSC();
+        makeContainersFloatByu();
     });
     
     // Update positions on scroll to make containers follow headers
@@ -1720,7 +1720,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Function to match heights of floating containers
-function matchContainerHeightsSC() {
+function matchContainerHeightsByu() {
     const rightSideContainer = document.getElementById('rightsidehere_byu');
     const weatherContent = document.getElementById('weather-content-byu');
     const weatherCard = document.querySelector('#weather-content-byu .professional-weather-card');
@@ -1759,14 +1759,14 @@ function matchContainerHeightsSC() {
 
 // Call the height matching function after content loads
 document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(function() { matchContainerHeightsSC(); }, 1000);
+    setTimeout(function() { matchContainerHeightsByu(); }, 1000);
     window.addEventListener('resize', function() {
-        setTimeout(function() { matchContainerHeightsSC(); }, 100);
+        setTimeout(function() { matchContainerHeightsByu(); }, 100);
     });
 });
 
 // Function to make a single container float below its header
-function makeSingleContainerFloatSC(containerId) {
+function makeSingleContainerFloatByu(containerId) {
     const container = document.getElementById(containerId);
     
     if (container) {
@@ -1812,7 +1812,7 @@ function makeSingleContainerFloatSC(containerId) {
 }
 
 // Function to make containers float below headers (for initial setup)
-function makeContainersFloatSC() {
+function makeContainersFloatByu() {
     const weatherContent = document.getElementById('weather-content-byu');
     const rightSideContent = document.getElementById('rightsidehere_byu');
     
@@ -1870,8 +1870,8 @@ function toggleWeatherContentByu() {
                 weatherHeader.classList.add('expanded');
             }
             // Float under header and sync heights (match Iowa behavior)
-            makeSingleContainerFloatSC('weather-content-byu');
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            makeSingleContainerFloatByu('weather-content-byu');
+            setTimeout(function(){ matchContainerHeightsByu(); }, 100);
         } else {
             weatherContent.style.display = 'none';
             // Update header class to show collapsed state
@@ -1879,7 +1879,7 @@ function toggleWeatherContentByu() {
                 weatherHeader.classList.remove('expanded');
                 weatherHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            setTimeout(function(){ matchContainerHeightsByu(); }, 100);
         }
     }
 }
@@ -1898,8 +1898,8 @@ function toggleRightSideContentByu() {
                 rightSideHeader.classList.add('expanded');
             }
             // Float under header and sync heights
-            makeSingleContainerFloatSC('rightsidehere_byu');
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            makeSingleContainerFloatByu('rightsidehere_byu');
+            setTimeout(function(){ matchContainerHeightsByu(); }, 100);
         } else {
             rightSideContent.style.display = 'none';
             // Update header class to show collapsed state
@@ -1907,7 +1907,7 @@ function toggleRightSideContentByu() {
                 rightSideHeader.classList.remove('expanded');
                 rightSideHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            setTimeout(function(){ matchContainerHeightsByu(); }, 100);
         }
     }
 }

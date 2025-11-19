@@ -1728,7 +1728,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Make containers float (but keep them hidden)
-    makeContainersFloatSC();
+    makeContainersFloatIllinois();
     
     // Ensure they stay hidden after floating setup
     setTimeout(function() {
@@ -1744,7 +1744,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Recalculate positions on window resize
     window.addEventListener('resize', function() {
-        makeContainersFloatSC();
+        makeContainersFloatIllinois();
     });
     
     // Update positions on scroll to make containers follow headers
@@ -1774,7 +1774,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Function to match heights of floating containers
-function matchContainerHeightsSC() {
+function matchContainerHeightsIllinois() {
     const rightSideContainer = document.getElementById('rightsidehere_illinois');
     const weatherContent = document.getElementById('weather-content-illinois');
     const weatherCard = document.querySelector('#weather-content-illinois .professional-weather-card');
@@ -1813,14 +1813,14 @@ function matchContainerHeightsSC() {
 
 // Call the height matching function after content loads
 document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(function() { matchContainerHeightsSC(); }, 1000);
+    setTimeout(function() { matchContainerHeightsIllinois(); }, 1000);
     window.addEventListener('resize', function() {
-        setTimeout(function() { matchContainerHeightsSC(); }, 100);
+        setTimeout(function() { matchContainerHeightsIllinois(); }, 100);
     });
 });
 
 // Function to make a single container float below its header
-function makeSingleContainerFloatSC(containerId) {
+function makeSingleContainerFloatIllinois(containerId) {
     const container = document.getElementById(containerId);
     
     if (container) {
@@ -1866,7 +1866,7 @@ function makeSingleContainerFloatSC(containerId) {
 }
 
 // Function to make containers float below headers (for initial setup)
-function makeContainersFloatSC() {
+function makeContainersFloatIllinois() {
     const weatherContent = document.getElementById('weather-content-illinois');
     const rightSideContent = document.getElementById('rightsidehere_illinois');
     
@@ -1924,8 +1924,8 @@ function toggleWeatherContentIllinois() {
                 weatherHeader.classList.add('expanded');
             }
             // Float under header and sync heights (match Iowa behavior)
-            makeSingleContainerFloatSC('weather-content-illinois');
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            makeSingleContainerFloatIllinois('weather-content-illinois');
+            setTimeout(function(){ matchContainerHeightsIllinois(); }, 100);
         } else {
             weatherContent.style.display = 'none';
             // Update header class to show collapsed state
@@ -1933,7 +1933,7 @@ function toggleWeatherContentIllinois() {
                 weatherHeader.classList.remove('expanded');
                 weatherHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            setTimeout(function(){ matchContainerHeightsIllinois(); }, 100);
         }
     }
 }
@@ -1952,8 +1952,8 @@ function toggleRightSideContentIllinois() {
                 rightSideHeader.classList.add('expanded');
             }
             // Float under header and sync heights
-            makeSingleContainerFloatSC('rightsidehere_illinois');
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            makeSingleContainerFloatIllinois('rightsidehere_illinois');
+            setTimeout(function(){ matchContainerHeightsIllinois(); }, 100);
         } else {
             rightSideContent.style.display = 'none';
             // Update header class to show collapsed state
@@ -1961,7 +1961,7 @@ function toggleRightSideContentIllinois() {
                 rightSideHeader.classList.remove('expanded');
                 rightSideHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsSC(); }, 100);
+            setTimeout(function(){ matchContainerHeightsIllinois(); }, 100);
         }
     }
 }
