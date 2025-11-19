@@ -517,7 +517,7 @@ a:hover{
                             <h1 class="nfl-text025">Dogs</h1>
                         </div>
                         <div class="nfl-container12">
-                            <h1 class="nfl-text025">Foe</h1>
+                            <h1 class="nfl-text025">Play On</h1>
                         </div>
                         <div class="nfl-container15">
                             <h1 class="nfl-text025">Status</h1>
