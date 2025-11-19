@@ -901,7 +901,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### purple-yellow-scarolina TABLE SOLID COLOR-->
 <div class="purple-yellow-scarolina-solid-table-scarolina">
     <div class="border-purple-yellow-scarolina-solid-header">
-        <h6 class="fourteen-px">{{ $boxes['q4']['title'] ?? 'GAMECOCKS Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">GAMECOCKS {{ $boxes['q4']['title'] ?? 'Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '4-2' }} • AWAY: {{ $boxes['q4']['away'] ?? '2-1' }} • FAVS: {{ $boxes['q4']['favs'] ?? '3-1' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '3-2' }}</h6>
         @else
