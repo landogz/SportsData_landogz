@@ -786,8 +786,12 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### blue-light-gray-with-darker TABLE SOLID COLOR-->
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
-        <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 9-12 • 2022</h6>
-        <h6 class="fourteen-px">HOME: @auth 6-2 @else 🔒 @endauth • AWAY: @auth 3-7 @else 🔒 @endauth • FAVS: @auth 5-5 @else 🔒 @endauth • DOGS: @auth 4-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">{{ $boxes['q3']['title'] ?? 'RAIDERS Q3 • ATS RESULTS GAMES 9-12 • 2022' }}</h6>
+        @auth
+        <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '6-2' }} • AWAY: {{ $boxes['q3']['away'] ?? '3-7' }} • FAVS: {{ $boxes['q3']['favs'] ?? '5-5' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '4-4' }}</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper" style="    padding: 10px;">

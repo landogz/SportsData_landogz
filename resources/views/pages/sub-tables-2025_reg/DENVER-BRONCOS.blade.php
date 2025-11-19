@@ -792,8 +792,12 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### crimson-orange-with-darky-blue TABLE SOLID COLOR-->
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
-        <h6 class="fourteen-px">BRONCOS Q3 • ATS RESULTS GAMES 9-12 • 2022</h6>
-        <h6 class="fourteen-px">HOME: @auth 5-5 @else 🔒 @endauth • AWAY: @auth 4-4 @else 🔒 @endauth • FAVS: @auth 4-5 @else 🔒 @endauth • DOGS: @auth 5-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">{{ $boxes['q3']['title'] ?? 'BRONCOS Q3 • ATS RESULTS GAMES 9-12 • 2022' }}</h6>
+        @auth
+        <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '5-5' }} • AWAY: {{ $boxes['q3']['away'] ?? '4-4' }} • FAVS: {{ $boxes['q3']['favs'] ?? '4-5' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '5-4' }}</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper" style="    padding: 10px;">

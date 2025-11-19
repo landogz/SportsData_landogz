@@ -801,9 +801,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">49ERS Q3 • ATS RESULTS GAMES 9-12 • 2022</h6>
+        <h6 class="fourteen-px">{{ $boxes['q3']['title'] ?? '49ERS Q3 • ATS RESULTS GAMES 9-12 • 2022' }}</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 5-5 • FAVS: 4-8 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '1-6' }} • AWAY: {{ $boxes['q3']['away'] ?? '5-5' }} • FAVS: {{ $boxes['q3']['favs'] ?? '4-8' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '2-3' }}</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth

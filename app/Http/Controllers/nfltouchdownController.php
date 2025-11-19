@@ -136,10 +136,11 @@ $weatherData = [];
 $games = []; 
 $teamStats = []; 
 $tendenciesData = [];
+$boxesData = [];
 
 foreach ($teamIds as $teamName => $teamId) {
 
-      // Fetch tendencies data from cfb4s table
+      // Fetch tendencies data from nfl4s table
       $nfl4Data = DB::table('nfl4s')
       ->where('team_id', $teamId)
       ->where('game', 'today')
@@ -155,6 +156,18 @@ foreach ($teamIds as $teamName => $teamId) {
             'data' => null,
             'gtendy' => 'G1'
         ];
+    }
+
+    // Fetch boxes data from nfl4s table
+    if ($nfl4Data && $nfl4Data->BoxesData) {
+        $decoded = json_decode($nfl4Data->BoxesData, true);
+        if ($decoded && is_array($decoded)) {
+            $boxesData[$teamName] = $decoded;
+        } else {
+            $boxesData[$teamName] = [];
+        }
+    } else {
+        $boxesData[$teamName] = [];
     }
     
 
@@ -438,7 +451,7 @@ $teamStats[$teamName] = $baseQuery
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
     : 'Week 00';
 
-    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData'));
+    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData'));
    
     // return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    

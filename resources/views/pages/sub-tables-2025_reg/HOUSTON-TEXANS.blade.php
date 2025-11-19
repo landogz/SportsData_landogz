@@ -769,8 +769,12 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### pure-dark-purple-with-crimson-red TABLE SOLID COLOR-->
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6 class="fourteen-px">TEXANS Q3 • ATS RESULTS GAMES 9-12 • 2022</h6>
-        <h6 class="fourteen-px">HOME: @auth 5-3 @else 🔒 @endauth • AWAY: @auth 5-4 @else 🔒 @endauth • FAVS: @auth 3-3 @else 🔒 @endauth • DOGS: @auth 7-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">{{ $boxes['q3']['title'] ?? 'TEXANS Q3 • ATS RESULTS GAMES 9-12 • 2022' }}</h6>
+        @auth
+        <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '5-3' }} • AWAY: {{ $boxes['q3']['away'] ?? '5-4' }} • FAVS: {{ $boxes['q3']['favs'] ?? '3-3' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '7-4' }}</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper" style="    padding: 10px;">

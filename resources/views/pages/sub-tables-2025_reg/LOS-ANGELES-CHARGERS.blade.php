@@ -788,8 +788,12 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6 class="fourteen-px">CHARGERS Q3 • ATS RESULTS GAMES 9-12 • 2022</h6>
-        <h6 class="fourteen-px">HOME: @auth 3-5 @else 🔒 @endauth • AWAY: @auth 5-4 @else 🔒 @endauth • FAVS: @auth 8-6 @else 🔒 @endauth • DOGS: @auth 0-3 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px">{{ $boxes['q3']['title'] ?? 'CHARGERS Q3 • ATS RESULTS GAMES 9-12 • 2022' }}</h6>
+        @auth
+        <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '3-5' }} • AWAY: {{ $boxes['q3']['away'] ?? '5-4' }} • FAVS: {{ $boxes['q3']['favs'] ?? '8-6' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '0-3' }}</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper" style="    padding: 10px;"> 
