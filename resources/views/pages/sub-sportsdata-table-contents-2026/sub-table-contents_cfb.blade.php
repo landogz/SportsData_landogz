@@ -464,7 +464,7 @@ h4.interactive {
               </div>
               <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorelossCount }}</div>
           </div>
-          <div class="row_score" style="height: 139px;width: 40%;">
+          <div class="row_score" style="height: 139px;width: 40%;cursor: pointer;" onclick="window.location.href='/cfb4core'">
               <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Weekly Profits<br>{{ $fourcoreprofit }}</div>
           </div>
       </div>

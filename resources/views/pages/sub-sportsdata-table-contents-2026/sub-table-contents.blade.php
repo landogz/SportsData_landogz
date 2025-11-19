@@ -442,16 +442,17 @@ h4.interactive {
               <div class="col col-heading">
                   <h1> Wins </h1>
               </div>
-              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">22</div>
+              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">39</div>
           </div>
           <div class="row_score" style="height: 139px;width: 30%;">
               <div class="col col-heading">
                   <h1> Loss </h1>
               </div>
-              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">19</div>
+              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">30</div>
           </div>
-          <div class="row_score" style="height: 139px;width: 40%;">
-              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Weekly Profits<br>+110</div>
+          <div class="row_score" style="height: 139px;width: 40%;cursor: pointer;" onclick="window.location.href='/nfl4core'">
+              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Weekly Profits<br>+600
+              </div>
           </div>
       </div>
   </div>
