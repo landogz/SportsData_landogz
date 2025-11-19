@@ -769,7 +769,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### pure-dark-purple-with-crimson-red TABLE SOLID COLOR-->
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6 class="fourteen-px">{{ $boxes['q3']['title'] ?? 'TEXANS Q3 • ATS RESULTS GAMES 9-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">TEXANS {{ $boxes['q3']['title'] ?? 'Q3 • ATS RESULTS GAMES 9-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '5-3' }} • AWAY: {{ $boxes['q3']['away'] ?? '5-4' }} • FAVS: {{ $boxes['q3']['favs'] ?? '3-3' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '7-4' }}</h6>
         @else
