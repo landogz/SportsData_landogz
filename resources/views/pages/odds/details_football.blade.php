@@ -17,36 +17,51 @@ $dataFound = false;
 
 use Carbon\Carbon;
 
-$nyNow = Carbon::now('America/New_York');
+date_default_timezone_set('America/New_York');
 
-//
-// ---------------------------------------------
-// START OF WEEK = Most recent Tuesday, 3:00 AM
-// ---------------------------------------------
-//
-if ($startOfWeek === null) {
+// Get week selection from request
+$selectedWeek = request()->get('week', 'current'); // last | current | next
 
-    // Clone $nyNow to avoid modifying the original instance
-    $ref = $nyNow->copy();
+$currentDate = Carbon::now('America/New_York');
 
-    // Get most recent Tuesday 3:00 AM (including today)
-    $startOfWeek = $ref->previousOrSame(Carbon::TUESDAY)->setTime(3, 0, 0);
+// ---------------------------------------------------------
+// BASE: Most recent Tuesday @ 3AM
+// ---------------------------------------------------------
+$baseStart = $currentDate->copy()
+    ->previous(Carbon::TUESDAY)
+    ->setTime(3, 0, 0);
 
-    // If today is Tuesday but CURRENT time is BEFORE 3 AM → use last Tuesday
-    if ($nyNow->isTuesday() && $nyNow->lt($startOfWeek)) {
-        $startOfWeek = $startOfWeek->copy()->subWeek();
-    }
+// If Tuesday but before 3AM → go one week back
+if ($currentDate->isTuesday() && $currentDate->lt($baseStart)) {
+    $baseStart->subWeek();
 }
 
-// ----------------------------------------
-// END OF WEEK = Next Monday, 11:59 PM
-// ----------------------------------------
-if ($endOfWeek === null) {
+// "This Week" = Tuesday 3AM → next Tuesday 2:59:59 AM
+$thisWeekStart = $baseStart->copy();
+$thisWeekEnd   = $baseStart->copy()->addWeek()->setTime(2, 59, 59);
 
-    // Copy $startOfWeek first to avoid modifying it
-    $endOfWeek = $startOfWeek->copy()
-        ->next(Carbon::MONDAY)
-        ->setTime(23, 59, 0);
+// Last Week
+$lastWeekStart = $thisWeekStart->copy()->subWeek();
+$lastWeekEnd   = $thisWeekEnd->copy()->subWeek();
+
+// Next Week
+$nextWeekStart = $thisWeekStart->copy()->addWeek();
+$nextWeekEnd   = $thisWeekEnd->copy()->addWeek();
+
+// ---------------------------------------------------------
+// SELECT THE WEEK WINDOW BASED ON BUTTON CLICK
+// ---------------------------------------------------------
+if ($selectedWeek === 'last') {
+    $filterStart = $lastWeekStart;
+    $filterEnd   = $lastWeekEnd;
+} 
+elseif ($selectedWeek === 'next') {
+    $filterStart = $nextWeekStart;
+    $filterEnd   = $nextWeekEnd;
+} 
+else { // current week
+    $filterStart = $thisWeekStart;
+    $filterEnd   = $thisWeekEnd;
 }
 @endphp
 
@@ -61,12 +76,12 @@ $leagueCounters[$odd[0]->league_id] = 0;
 @endphp
 @endif
 @php
-$eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
-$today = \Carbon\Carbon::now('America/New_York');
+ $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+$today = Carbon::now('America/New_York');
 // dd($odd[0]);
 @endphp
 @if ($odd[0]->league_id == $number)
-@if (($eventDate->between($startOfWeek, $endOfWeek))&& $leagueCounters[$odd[0]->league_id] < 3 )
+@if ( $eventDate->between($filterStart, $filterEnd) && $leagueCounters[$odd[0]->league_id] < 3 )
 <div class="events desktop_view">
     <section class="desktop-container">
         <div class="desktop-container01">

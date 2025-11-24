@@ -4,79 +4,76 @@ $current_sport_id = 0;
 $loopCounter = 0;
 $leagueCounters = [];
 
-// Sort by rot number
+// Sort odds by ROT number
 function sortByRot($a, $b) {
     return $a[0]->rot - $b[0]->rot;
 }
-
 usort($odds, 'sortByRot');
-
 
 use Carbon\Carbon;
 
-$nyNow = Carbon::now('America/New_York');
+date_default_timezone_set('America/New_York');
 
-//
-// ---------------------------------------------
-// START OF WEEK = Most recent Tuesday, 3:00 AM
-// ---------------------------------------------
-//
-if ($startOfWeek == null) {
+// Get week selection from request
+$selectedWeek = request()->get('week', 'current'); // last | current | next
 
-    // Get this week's Tuesday at 3 AM
-    $startOfWeek = $nyNow->copy()
-        ->previousOrSame(Carbon::TUESDAY)
-        ->setTime(3, 0, 0);
+$currentDate = Carbon::now('America/New_York');
 
-    // If it's Tuesday but before 3 AM, go to last Tuesday
-    if ($nyNow->isTuesday() && $nyNow->lt($startOfWeek)) {
-        $startOfWeek->subWeek();
-    }
+// ---------------------------------------------------------
+// BASE: Most recent Tuesday @ 3AM
+// ---------------------------------------------------------
+$baseStart = $currentDate->copy()
+    ->previous(Carbon::MONDAY)
+    ->setTime(3, 0, 0);
+
+// If Tuesday but before 3AM → go one week back
+if ($currentDate->isMonday() && $currentDate->lt($baseStart)) {
+    $baseStart->subWeek();
 }
 
-//
-// ----------------------------------------
-// END OF WEEK = Next Monday, 11:59 PM
-// ----------------------------------------
-//
-if ($endOfWeek == null) {
-    $endOfWeek = $startOfWeek->copy()
-        ->next(Carbon::MONDAY)
-        ->setTime(23, 59, 0);
-}
+// "This Week" = Tuesday 3AM → next Tuesday 2:59:59 AM
+$thisWeekStart = $baseStart->copy();
+$thisWeekEnd   = $baseStart->copy()->addWeek()->setTime(2, 59, 59);
 
+// Last Week
+$lastWeekStart = $thisWeekStart->copy()->subWeek();
+$lastWeekEnd   = $thisWeekEnd->copy()->subWeek();
+
+// Next Week
+$nextWeekStart = $thisWeekStart->copy()->addWeek();
+$nextWeekEnd   = $thisWeekEnd->copy()->addWeek();
+
+// ---------------------------------------------------------
+// SELECT THE WEEK WINDOW BASED ON BUTTON CLICK
+// ---------------------------------------------------------
+if ($selectedWeek === 'last') {
+    $filterStart = $lastWeekStart;
+    $filterEnd   = $lastWeekEnd;
+} 
+elseif ($selectedWeek === 'next') {
+    $filterStart = $nextWeekStart;
+    $filterEnd   = $nextWeekEnd;
+} 
+else { // current week
+    $filterStart = $thisWeekStart;
+    $filterEnd   = $thisWeekEnd;
+}
 @endphp
-
 
 @forelse ($odds as $odd)
 @if ($odd[0]->sportsbook_id == 158)
-<!-- @if ($odd[0]->league_id != $current_league)
-         @php
-            $loopCounter = 0;
-         @endphp      
-          @if ($current_sport_id != 0)
-         <button data-sportid="{{$current_sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
-         @endif -->
-<!-- <h4 class="title text-center">
-            <div class="container">
-               <div class="column1" id="header_">
-                  <div class="part-icon text-center">
-                     <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="70">
-                  </div>
-               </div>
-            </div>
-         </h4> 
-      @endif -->
-      @if (!isset($leagueCounters[$odd[0]->league_id]))
-         @php
-            $leagueCounters[$odd[0]->league_id] = 0;
-         @endphp
-      @endif
-      @php
+
+    @if (!isset($leagueCounters[$odd[0]->league_id]))
+        @php $leagueCounters[$odd[0]->league_id] = 0; @endphp
+    @endif
+
+    @php
+        // Parse event date normally (no timezone override needed)
         $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
-        $today = Carbon::now('America/New_York');
-      @endphp
-      @if ($odd[0]->league_id == 1 && ($eventDate->between($startOfWeek, $endOfWeek) ))
+    @endphp
+
+    {{-- FILTER: Only show this league + only dates within selected week --}}
+    @if ($odd[0]->league_id == 1 && $eventDate->between($filterStart, $filterEnd))
       <div class="events desktop_view">           
          <section class="desktop-container">
         <div class="desktop-container01">
