@@ -89,10 +89,12 @@ class AuthLoginRegisterController extends Controller
      */
     public function login()
     {
-               // Log out any currently authenticated user
-    if (Auth::check()) {
-        Auth::logout();
-    }
+        // If user is already logged in, redirect to dashboard
+        if (Auth::check()) {
+            $user = Auth::user();
+            $redirectUrl = $user->privilege === 'User' ? route('home') : route('dashboard');
+            return redirect()->to($redirectUrl);
+        }
     
         return view('auth.login');
     }
@@ -129,8 +131,16 @@ class AuthLoginRegisterController extends Controller
             'password' => 'required'
         ]);
 
-        if (Auth::attempt($credentials)) {
+        // Check if remember me is checked
+        $remember = $request->has('remember') && ($request->input('remember') == 'true' || $request->input('remember') === true);
+        
+        if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
+    
+            // If remember me is checked, extend session lifetime to 30 days (43200 minutes)
+            if ($remember) {
+                config(['session.lifetime' => 43200]); // 30 days in minutes
+            }
     
             $user = Auth::user();
 
@@ -144,17 +154,36 @@ class AuthLoginRegisterController extends Controller
             // Determine redirect URL (use provided redirect or fallback)
             $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('home') : route('dashboard'));
             
+            // Prepare response with extended cookie if remember me is checked
+            $response = null;
+            if ($remember) {
+                // Create a cookie that lasts 30 days
+                $cookie = cookie(
+                    config('session.cookie'),
+                    $request->session()->getId(),
+                    43200, // 30 days in minutes
+                    config('session.path'),
+                    config('session.domain'),
+                    config('session.secure'),
+                    config('session.http_only'),
+                    false,
+                    config('session.same_site')
+                );
+            }
+            
             // Handle AJAX requests
             if ($request->ajax()) {
-                return response()->json([
+                $jsonResponse = response()->json([
                     'success' => true,
                     'message' => 'You have successfully logged in!',
                     'redirect' => $redirectUrl
                 ]);
+                return $remember ? $jsonResponse->withCookie($cookie) : $jsonResponse;
             }
             
             // Redirect with success message
-            return redirect()->to($redirectUrl)->with('success', 'You have successfully logged in!');
+            $redirectResponse = redirect()->to($redirectUrl)->with('success', 'You have successfully logged in!');
+            return $remember ? $redirectResponse->withCookie($cookie) : $redirectResponse;
         }
 
         // Handle AJAX requests for failed authentication
