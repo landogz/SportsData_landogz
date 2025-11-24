@@ -432,7 +432,7 @@ DB::raw("
                     AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
                 WHEN odds_data.side = 'AWAY' 
                     AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
-                WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                WHEN ABS((scores.home_score - scores.away_score) - odds_data.game) = 0 THEN 'P'
                 ELSE 'W'
             END
         )

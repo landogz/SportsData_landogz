@@ -24,30 +24,30 @@ $nyNow = Carbon::now('America/New_York');
 // START OF WEEK = Most recent Tuesday, 3:00 AM
 // ---------------------------------------------
 //
-if ($startOfWeek == null) {
+if ($startOfWeek === null) {
 
-    // Get the most recent Tuesday at 3am (including today)
-    $startOfWeek = $nyNow->copy()
-        ->previousOrSame(Carbon::TUESDAY)
-        ->setTime(3, 0, 0);
+    // Clone $nyNow to avoid modifying the original instance
+    $ref = $nyNow->copy();
 
-    // If it's Tuesday but before 3 AM → go to last Tuesday
+    // Get most recent Tuesday 3:00 AM (including today)
+    $startOfWeek = $ref->previousOrSame(Carbon::TUESDAY)->setTime(3, 0, 0);
+
+    // If today is Tuesday but CURRENT time is BEFORE 3 AM → use last Tuesday
     if ($nyNow->isTuesday() && $nyNow->lt($startOfWeek)) {
-        $startOfWeek->subWeek();
+        $startOfWeek = $startOfWeek->copy()->subWeek();
     }
 }
 
-//
 // ----------------------------------------
 // END OF WEEK = Next Monday, 11:59 PM
 // ----------------------------------------
-//
-if ($endOfWeek == null) {
+if ($endOfWeek === null) {
+
+    // Copy $startOfWeek first to avoid modifying it
     $endOfWeek = $startOfWeek->copy()
         ->next(Carbon::MONDAY)
         ->setTime(23, 59, 0);
 }
-
 @endphp
 
 
@@ -61,7 +61,7 @@ $leagueCounters[$odd[0]->league_id] = 0;
 @endphp
 @endif
 @php
-$eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
+$eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
 $today = \Carbon\Carbon::now('America/New_York');
 // dd($odd[0]);
 @endphp

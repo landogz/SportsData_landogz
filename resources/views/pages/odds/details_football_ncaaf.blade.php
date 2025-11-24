@@ -74,8 +74,8 @@ if ($endOfWeek == null) {
          @endphp
       @endif
       @php
-         $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
-         $today = \Carbon\Carbon::now();
+        $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+        $today = Carbon::now('America/New_York');
       @endphp
       @if ($odd[0]->league_id == 2 && ($eventDate->between($startOfWeek, $endOfWeek)|| $eventDate->isSameDay($today) ))
       <div class="events desktop_view">           

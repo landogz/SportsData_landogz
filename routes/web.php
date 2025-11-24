@@ -215,8 +215,6 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/updateSettings_nfl4', [AdminController::class, 'updateSettings_nfl4'])->name('updateSettings_nfl4')->middleware('auth');
 	Route::get('/nfl4/{id}/edit-tendencies', [AdminController::class, 'editNfl4Tendencies'])->name('nfl4.editTendencies')->middleware('auth');
 	Route::post('/nfl4/{id}/save-tendencies', [AdminController::class, 'saveNfl4Tendencies'])->name('nfl4.saveTendencies')->middleware('auth');
-	Route::get('/nfl4/{id}/get-boxes', [AdminController::class, 'getNfl4Boxes'])->name('nfl4.getBoxes')->middleware('auth');
-	Route::post('/nfl4/{id}/save-boxes', [AdminController::class, 'saveNfl4Boxes'])->name('nfl4.saveBoxes')->middleware('auth');
 
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
@@ -480,7 +478,7 @@ Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::clas
 
 Route::get('/fetchCbfTouchdownGames', [CbftouchdownManageController::class, 'cbfFetch'])->name('CbfFetch');
 
-	//nfl touchdown manage. ss
+//nfl touchdown manage. ss
 
 Route::get('/nflgames/add', [NfltouchdownManageController::class, 'create'])->name('nfl.create')->middleware('auth');
 Route::post('/nflStore', [NfltouchdownManageController::class, 'store'])->name('nflgames.store')->middleware('auth');
@@ -537,18 +535,12 @@ Route::get('/refresh-csrf', function () {
 
 Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']);
 
-// Home Settings Routes
-Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
-Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
-
 // CFB 4-Core Routes
 Route::get('/cfb4', [AdminController::class, 'cfb4'])->name('cfb4')->middleware('auth');
 Route::post('/cfb4/cfb4update', 'AdminController@cfb4update')->name('cfb4.cfb4update')->middleware('auth');
 Route::post('/cfb4/cfb4clear', 'AdminController@cfb4clear')->name('cfb4.cfb4clear')->middleware('auth');
 Route::get('/cfb4/{id}/edit-tendencies', [AdminController::class, 'editTendencies'])->name('cfb4.editTendencies')->middleware('auth');
 Route::post('/cfb4/{id}/save-tendencies', [AdminController::class, 'saveTendencies'])->name('cfb4.saveTendencies')->middleware('auth');
-Route::get('/cfb4/{id}/get-boxes', [AdminController::class, 'getBoxes'])->name('cfb4.getBoxes')->middleware('auth');
-Route::post('/cfb4/{id}/save-boxes', [AdminController::class, 'saveBoxes'])->name('cfb4.saveBoxes')->middleware('auth');
 Route::post('/cfb4/setyesterday_cfb4', 'AdminController@setyesterday_cfb4')->name('cfb4.setyesterday_cfb4')->middleware('auth');
 Route::get('/fetchSettings_cfb4', [AdminController::class, 'fetchSettings_cfb4'])->name('fetchSettings_cfb4')->middleware('auth');
 Route::get('/editSettings_cfb4', [AdminController::class, 'editSettings_cfb4'])->name('editSettings_cfb4')->middleware('auth');
