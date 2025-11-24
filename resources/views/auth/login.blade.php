@@ -215,17 +215,57 @@
 
     .form-check {
       margin: 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-check-input {
+      width: 20px !important;
+      height: 20px !important;
+      margin: 0 !important;
+      border: 2px solid #667eea !important;
+      border-radius: 4px !important;
+      cursor: pointer;
+      flex-shrink: 0;
+      background-color: #fff;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      position: relative;
     }
 
     .form-check-input:checked {
-      background-color: #667eea;
-      border-color: #667eea;
+      background-color: #667eea !important;
+      border-color: #667eea !important;
+    }
+
+    .form-check-input:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .form-check-input:focus {
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      outline: none;
     }
 
     .form-check-label {
-      font-size: 14px;
-      color: #666;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
       cursor: pointer;
+      user-select: none;
+    }
+
+    .form-check-label:hover {
+      color: #667eea;
     }
 
     .login-footer {
@@ -432,7 +472,7 @@
         const formData = {
           email: $('#email').val(),
           password: $('#password').val(),
-          remember: $('#rememberMe').is(':checked'),
+          remember: $('#rememberMe').is(':checked') ? 'true' : 'false',
           redirect: $('input[name="redirect"]').val(),
           _token: window.csrfTokenManager ? window.csrfTokenManager.getToken() : $('meta[name="csrf-token"]').attr('content')
         };
