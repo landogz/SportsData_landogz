@@ -314,7 +314,7 @@ END AS straight_up_result
                     AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
                 WHEN odds_data.side = 'AWAY' 
                     AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
-                WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                WHEN ABS((scores.home_score - scores.away_score) - odds_data.game) = 0 THEN 'P'
                 ELSE 'W'
             END AS WLP
         "),
@@ -330,6 +330,7 @@ $query2 = DB::table('upcoming_events as ue1')
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
     ->where('ue2.game_date', '<=', Carbon::now())
+    ->where('ue2.is_manual', '!=', 1)
     ->whereNotExists(function ($sub) use ($teamId) {
         $sub->select(DB::raw(1))
             ->from('odds as o1')
