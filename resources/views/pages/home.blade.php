@@ -1958,7 +1958,7 @@ function formatDateToMMDD(dateString) {
 				}else if (data.result === 'push') {
 				    resultImage = 'push.png';
 				}
-
+				console.log(data.loc4);
 			    $('#result').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
 			    });
