@@ -215,6 +215,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/updateSettings_nfl4', [AdminController::class, 'updateSettings_nfl4'])->name('updateSettings_nfl4')->middleware('auth');
 	Route::get('/nfl4/{id}/edit-tendencies', [AdminController::class, 'editNfl4Tendencies'])->name('nfl4.editTendencies')->middleware('auth');
 	Route::post('/nfl4/{id}/save-tendencies', [AdminController::class, 'saveNfl4Tendencies'])->name('nfl4.saveTendencies')->middleware('auth');
+	Route::get('/nfl4/{id}/get-boxes', [AdminController::class, 'getNfl4Boxes'])->name('nfl4.getBoxes')->middleware('auth');
+	Route::post('/nfl4/{id}/save-boxes', [AdminController::class, 'saveNfl4Boxes'])->name('nfl4.saveBoxes')->middleware('auth');
 
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
@@ -535,6 +537,11 @@ Route::get('/refresh-csrf', function () {
 
 Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']);
 
+// Home Settings Routes
+Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
+Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
+
+
 // CFB 4-Core Routes
 Route::get('/cfb4', [AdminController::class, 'cfb4'])->name('cfb4')->middleware('auth');
 Route::post('/cfb4/cfb4update', 'AdminController@cfb4update')->name('cfb4.cfb4update')->middleware('auth');
@@ -545,6 +552,9 @@ Route::post('/cfb4/setyesterday_cfb4', 'AdminController@setyesterday_cfb4')->nam
 Route::get('/fetchSettings_cfb4', [AdminController::class, 'fetchSettings_cfb4'])->name('fetchSettings_cfb4')->middleware('auth');
 Route::get('/editSettings_cfb4', [AdminController::class, 'editSettings_cfb4'])->name('editSettings_cfb4')->middleware('auth');
 Route::post('/updateSettings_cfb4', [AdminController::class, 'updateSettings_cfb4'])->name('updateSettings_cfb4')->middleware('auth');
+Route::get('/cfb4/{id}/get-boxes', [AdminController::class, 'getBoxes'])->name('cfb4.getBoxes')->middleware('auth');
+Route::post('/cfb4/{id}/save-boxes', [AdminController::class, 'saveBoxes'])->name('cfb4.saveBoxes')->middleware('auth');
+
 
 // Injuries Routes
 Route::get('/injuries', [App\Http\Controllers\InjuriesController::class, 'index'])->name('injuries.index')->middleware('auth');
