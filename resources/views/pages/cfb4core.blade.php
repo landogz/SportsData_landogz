@@ -68,14 +68,14 @@ a:hover{
 }
 .nfl-container08,.nfl-container09,.nfl-container10,.nfl-container11,.nfl-container12,.nfl-container13,.nfl-container14,.nfl-container15
  {
-    width: 12.5%;
+        width: 11.11%;
     height: 30px;
    padding-top: 25px;
    padding-bottom: 25px;
    justify-content: center;
 }
 .nfl-container19,.nfl-container20,.nfl-container21,.nfl-container22,.nfl-container23,.nfl-container24,.nfl-container25{
-   width: 12.5%;
+       width: 11.11%;
    height: 30px;
    padding-top: 25px;
    padding-bottom: 25px;
@@ -139,7 +139,7 @@ a:hover{
     .nfl-container13,
     .nfl-container14,
     .nfl-container15 {
-        width: 12.5% !important;
+        width: 11.11% !important;
         height: unset !important;
         display: flex;
     }
@@ -152,7 +152,7 @@ a:hover{
     .nfl-container24,
     .nfl-container25 {
         display: flex;
-        width: 12.5% !important;
+        width: 11.11% !important;
         padding-top: 0px !important;
         padding-bottom: 0px !important;
     }
@@ -226,7 +226,7 @@ a:hover{
     .nfl-container13,
     .nfl-container14,
     .nfl-container15 {
-        width: 12.5% !important;
+        width: 11.11% !important;
         height: unset !important;
         display: flex;
     }
@@ -239,7 +239,7 @@ a:hover{
     .nfl-container24,
     .nfl-container25 {
         display: flex;
-        width: 12.5% !important;
+        width: 11.11% !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
     }
@@ -350,6 +350,34 @@ a:hover{
     }
 }
 
+/* Hide "Teams Ranked" text on mobile, show only the number part - works for both portrait and landscape */
+@media (max-width: 1024px) {
+    .conference-name {
+        position: relative;
+        visibility: hidden;
+        height: auto;
+        min-height: 10px;
+    }
+    .conference-name::after {
+        content: attr(data-rank);
+        font-size: 8px !important;
+        display: block;
+        position: absolute;
+        top: 0;
+        color: black !important;
+        white-space: nowrap;
+        visibility: visible;
+        line-height: 1.2 !important;
+        margin-top: 6px;
+    }
+    .nfl-container08, .conference-name{
+        height: 20px !important;
+    }
+    .team-name {
+        display: none !important;
+    }
+}
+
 .nfl-filter-buttons {
     text-align: center;
     margin: 20px 0;
@@ -394,18 +422,19 @@ a:hover{
      margin-top: 10px;
  }
  
- .ytd-wins-loss .value-box {
-     background: white;
-     color: black;
-     padding: 12px;
-     border-radius: 4px;
-     font-weight: bold;
-     min-width: 30px;
-     text-align: center;
- }
+.ytd-wins-loss .value-box {
+    background: white;
+    color: black;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 27px;
+    min-width: 30px;
+    text-align: center;
+}
  
  /* Mobile responsive styles for YTD section */
- @media (max-width: 768px) {
+ @media (max-width: 1024px) {
      .ytd-wins-loss {
          padding: 0px;
          border-radius: 4px;
@@ -473,7 +502,7 @@ a:hover{
  }
  
  /* Hide "Login Required" text on mobile devices */
- @media (max-width: 768px) {
+ @media (max-width: 1024px) {
      .login-text {
          display: none !important;
      }
@@ -550,10 +579,13 @@ a:hover{
                     <!-- Display conference header -->
                     <div class="nfl-container07" style="height: 70px;">
                         <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                            <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $conference }}</h1>
+                            <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;" data-rank="{{ str_replace('Teams Ranked ', '', $conference) }}">{{ $conference }}</h1>
                         </div>
                         <div class="nfl-container09">
                             <h1 class="nfl-text025">Line</h1>
+                        </div>
+                        <div class="nfl-container10">
+                            <h1 class="nfl-text025">Foe</h1>
                         </div>
                         <div class="nfl-container10">
                             <h1 class="nfl-text025">Home</h1>
@@ -568,7 +600,7 @@ a:hover{
                             <h1 class="nfl-text025">Dogs</h1>
                         </div>
                         <div class="nfl-container12">
-                            <h1 class="nfl-text025">Foe</h1>
+                            <h1 class="nfl-text025">Play On</h1>
                         </div>
                         <div class="nfl-container15">
                             <h1 class="nfl-text025">Status</h1>
@@ -612,6 +644,39 @@ a:hover{
                                         </a>
                                     @else
                                         <h1 class="nfl-text044">{!! $data->line !!}</h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    @if(isset($data->foe_play) && $data->foe_play)
+                                        @php
+                                            // Get the foe_play team data to display logo and team_name
+                                            $foePlayTeam = DB::table('teams')
+                                                ->where('team_id', $data->foe_play)
+                                                ->first();
+                                        @endphp
+                                        @if($foePlayTeam)
+                                            <img alt="image" src="{{ $foePlayTeam->logo }}" class="nfl-image1 image-left">
+                                            <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</h1>
+                                        @else
+                                            <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left">{{ $data->foe_play }}</h1>
+                                        @endif
+                                    @else
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left"></h1>
+                                    @endif
+                                @else
+                                    @if(isset($data->foe_play) && !empty($data->foe_play) && $data->foe_play != '-' && $data->foe_play != '')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left"></h1>
                                     @endif
                                 @endauth
                             </div>
@@ -795,10 +860,13 @@ a:hover{
                             <!-- Display conference header -->
                             <div class="nfl-container07" style="height: 70px; display: flex;">
                                 <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;" data-rank="{{ str_replace('Teams Ranked ', '', $data->conference) }}">{{ $data->conference }}</h1>
                                 </div>
                                 <div class="nfl-container09">
                                     <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Foe</h1>
                                 </div>
                                 <div class="nfl-container10">
                                     <h1 class="nfl-text025">Home</h1>
@@ -813,7 +881,7 @@ a:hover{
                                     <h1 class="nfl-text025">Dogs</h1>
                                 </div>
                                 <div class="nfl-container12">
-                                    <h1 class="nfl-text025">Foe</h1>
+                                    <h1 class="nfl-text025">Play On</h1>
                                 </div>
                                 <div class="nfl-container15">
                                     <h1 class="nfl-text025">Status</h1>
@@ -840,10 +908,13 @@ a:hover{
                             <!-- Display conference header -->
                             <div class="nfl-container07" style="height: 70px; display: flex;">
                                 <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;" data-rank="{{ str_replace('Teams Ranked ', '', $data->conference) }}">{{ $data->conference }}</h1>
                                 </div>
                                 <div class="nfl-container09">
                                     <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Foe</h1>
                                 </div>
                                 <div class="nfl-container10">
                                     <h1 class="nfl-text025">Home</h1>
@@ -858,7 +929,7 @@ a:hover{
                                     <h1 class="nfl-text025">Dogs</h1>
                                 </div>
                                 <div class="nfl-container12">
-                                    <h1 class="nfl-text025">Foe</h1>
+                                    <h1 class="nfl-text025">Play On</h1>
                                 </div>
                                 <div class="nfl-container15">
                                     <h1 class="nfl-text025">Status</h1>
@@ -885,10 +956,13 @@ a:hover{
                             <!-- Display conference header -->
                             <div class="nfl-container07" style="height: 70px; display: flex;">
                                 <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
-                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->conference }}</h1>
+                                    <h1 class="nfl-text025 conference-name" style="text-align: left ;padding-left: 12px;    color: black;" data-rank="{{ str_replace('Teams Ranked ', '', $data->conference) }}">{{ $data->conference }}</h1>
                                 </div>
                                 <div class="nfl-container09">
                                     <h1 class="nfl-text025">Line</h1>
+                                </div>
+                                <div class="nfl-container10">
+                                    <h1 class="nfl-text025">Foe</h1>
                                 </div>
                                 <div class="nfl-container10">
                                     <h1 class="nfl-text025">Home</h1>
@@ -903,7 +977,7 @@ a:hover{
                                     <h1 class="nfl-text025">Dogs</h1>
                                 </div>
                                 <div class="nfl-container12">
-                                    <h1 class="nfl-text025">Foe</h1>
+                                    <h1 class="nfl-text025">Play On</h1>
                                 </div>
                                 <div class="nfl-container15">
                                     <h1 class="nfl-text025">Status</h1>

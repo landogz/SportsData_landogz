@@ -302,7 +302,7 @@
                                           @foreach ($teamsByDivision as $division => $teams)
                                               <!-- Division Header -->
                                               <tr class="division-header">
-                                                  <td colspan="12" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                  <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                       {{ $division }}
                                                   </td>
                                               </tr>
@@ -312,6 +312,7 @@
                                                   <th>Team Name</th>
                                                   <th>Logo</th>
                                                   <th>Line</th>
+                                                  <th>Foe</th>
                                                   <th>Home</th>
                                                   <th>Favs</th>
                                                   <th>Away</th>
@@ -338,6 +339,36 @@
                                                           @endif
                                                       </td>
                                                       <td contenteditable="true" class="editable" data-column="line">{{ $team->line }}</td>
+                                                      <td>
+                                                          <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                              <select class="form-select foe-play-select" data-id="{{ $team->nfl4s_id }}" data-column="foe_play" style="flex: 1;">
+                                                                  <option value="">Select Opponent</option>
+                                                                  @foreach ($allTeamsWithNfl4 as $opponent)
+                                                                      @php
+                                                                          // Get the team nickname from teams_name table
+                                                                          $opponentNickname = DB::table('teams_name')
+                                                                              ->where('team_id', $opponent->team_id)
+                                                                              ->value('team_nickname');
+                                                                      @endphp
+                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
+                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
+                                                                      </option>
+                                                                  @endforeach
+                                                              </select>
+                                                              <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                  @if(isset($team->foe_play) && $team->foe_play)
+                                                                      @php
+                                                                          $foePlayTeam = DB::table('teams')
+                                                                              ->where('team_id', $team->foe_play)
+                                                                              ->first();
+                                                                      @endphp
+                                                                      @if($foePlayTeam)
+                                                                          <img src="{{ asset($foePlayTeam->logo) }}" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                      @endif
+                                                                  @endif
+                                                              </div>
+                                                          </div>
+                                                      </td>
                                                       <td contenteditable="true" class="editable" data-column="home">{{ $team->home }}</td>
                                                       <td contenteditable="true" class="editable" data-column="favs">{{ $team->favs }}</td>
                                                       <td contenteditable="true" class="editable" data-column="away">{{ $team->away }}</td>
@@ -450,7 +481,7 @@
                                           @foreach ($teamsByDivision_yesterday as $division => $teams)
                                               <!-- Division Header -->
                                               <tr class="division-header">
-                                                  <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                  <td colspan="14" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                       {{ $division }}
                                                   </td>
                                               </tr>
@@ -460,6 +491,7 @@
                                                   <th>Team Name</th>
                                                   <th>Logo</th>
                                                   <th>Line</th>
+                                                  <th>Foe</th>
                                                   <th>Home</th>
                                                   <th>Favs</th>
                                                   <th>Day</th>
@@ -486,6 +518,36 @@
                                                           @endif
                                                       </td>
                                                       <td contenteditable="false" class="editable" data-column="line">{{ $team->line }}</td>
+                                                      <td>
+                                                          <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                              <select class="form-select foe-play-select" data-id="{{ $team->nfl4s_id }}" data-column="foe_play" disabled style="flex: 1;">
+                                                                  <option value="">Select Opponent</option>
+                                                                  @foreach ($allTeamsWithNfl4 as $opponent)
+                                                                      @php
+                                                                          // Get the team nickname from teams_name table
+                                                                          $opponentNickname = DB::table('teams_name')
+                                                                              ->where('team_id', $opponent->team_id)
+                                                                              ->value('team_nickname');
+                                                                      @endphp
+                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
+                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
+                                                                      </option>
+                                                                  @endforeach
+                                                              </select>
+                                                              <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                  @if(isset($team->foe_play) && $team->foe_play)
+                                                                      @php
+                                                                          $foePlayTeam = DB::table('teams')
+                                                                              ->where('team_id', $team->foe_play)
+                                                                              ->first();
+                                                                      @endphp
+                                                                      @if($foePlayTeam)
+                                                                          <img src="{{ asset($foePlayTeam->logo) }}" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                      @endif
+                                                                  @endif
+                                                              </div>
+                                                          </div>
+                                                      </td>
                                                       <td contenteditable="false" class="editable" data-column="home">{{ $team->home }}</td>
                                                       <td contenteditable="false" class="editable" data-column="favs">{{ $team->favs }}</td>
                                                       <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
@@ -1378,6 +1440,65 @@ function hide_load(){
             },
             error: function (xhr, status, error) {
                 toastr.error('There was an error updating the opponent.', 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        });
+    });
+
+    // Handle foe-play-select change event
+    $('.foe-play-select').on('change', function () {
+        var row = $(this).closest('tr');
+        var id = $(this).data('id');
+        var selectedFoe = $(this).val();
+        var selectedOption = $(this).find('option:selected');
+        var logoUrl = selectedOption.data('logo');
+        
+        // Update the logo display immediately
+        var logoContainer = $(this).closest('.foe-container').find('.foe-play-logo');
+        if (selectedFoe && logoUrl) {
+            logoContainer.html('<img src="' + logoUrl + '" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+        } else {
+            logoContainer.empty();
+        }
+
+        // Prepare data for saving
+        var data = {
+            id: id,
+            column: 'foe_play',
+            value: selectedFoe,
+            _token: '{{ csrf_token() }}'
+        };
+
+        // Send AJAX request to save the data
+        $.ajax({
+            url: '{{ route("nfl4.nfl4update") }}',
+            method: 'POST',
+            data: data,
+            success: function (response) {
+                if (response.success) {
+                    if (selectedFoe) {
+                        toastr.success('Foe updated successfully.', 'Success', {
+                            positionClass: 'toast-top-right',
+                            timeOut: 5000
+                        });
+                    } else {
+                        toastr.success('Foe cleared successfully.', 'Success', {
+                            positionClass: 'toast-top-right',
+                            timeOut: 5000
+                        });
+                    }
+                } else {
+                    toastr.error('Failed to update foe.', 'Error', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error updating foe:', error);
+                toastr.error('An error occurred while updating foe.', 'Error', {
                     positionClass: 'toast-top-right',
                     timeOut: 5000
                 });
