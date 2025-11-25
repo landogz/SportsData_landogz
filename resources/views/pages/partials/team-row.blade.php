@@ -6,7 +6,7 @@
     <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
         @auth
             <img alt="image" src="{{ $data->logo }}" class="nfl-image1 image-left">
-            <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->full_team_name ?? $data->team_nickname }}</h1>
+            <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left">{{ $data->full_team_name ?? $data->team_nickname }}</h1>
         @else
             <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
                 <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
@@ -33,6 +33,39 @@
                 </a>
             @else
                 <h1 class="nfl-text044">{!! $data->line !!}</h1>
+            @endif
+        @endauth
+    </div>
+    <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+        @auth
+            @if(isset($data->foe_play) && $data->foe_play)
+                @php
+                    // Get the foe_play team data to display logo and team_name
+                    $foePlayTeam = DB::table('teams')
+                        ->where('team_id', $data->foe_play)
+                        ->first();
+                @endphp
+                @if($foePlayTeam)
+                    <img alt="image" src="{{ $foePlayTeam->logo }}" class="nfl-image1 image-left">
+                    <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</h1>
+                @else
+                    <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left">{{ $data->foe_play }}</h1>
+                @endif
+            @else
+                <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left"></h1>
+            @endif
+        @else
+            @if(isset($data->foe_play) && !empty($data->foe_play) && $data->foe_play != '-' && $data->foe_play != '')
+                <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                    <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                        <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 16px;">🔒</span>
+                            <span class="login-text">Login Required</span>
+                        </h6>
+                    </div>
+                </a>
+            @else
+                <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left"></h1>
             @endif
         @endauth
     </div>
@@ -119,12 +152,12 @@
                 @endphp
                 @if($foeTeam)
                     <img alt="image" src="{{ $foeTeam->logo }}" class="nfl-image1 image-left">
-                    <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</h1>
+                    <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</h1>
                 @else
-                    <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->foe }}</h1>
+                    <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left">{{ $data->foe }}</h1>
                 @endif
             @else
-                <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left"></h1>
+                <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left"></h1>
             @endif
         @else
             @if(!empty($data->foe) && $data->foe != '-' && $data->foe != '')
@@ -137,7 +170,7 @@
                     </div>
                 </a>
             @else
-                <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left"></h1>
+                <h1 class="nfl-text044 team-name" style="padding-left: 10px !important;text-align:left"></h1>
             @endif
         @endauth
     </div>
