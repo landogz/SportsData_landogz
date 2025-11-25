@@ -6,7 +6,7 @@
 
 <style>
     .nfl-text044,.nfl-text048,.nfl-text045,.nfl-text052,.nfl-text053{
-        font-size: 20px !important;
+        font-size: 20px;
     }
    body{
      font-family: 'Times New Roman', sans-serif;
@@ -173,8 +173,13 @@ a:hover{
     }
 
     .team-name,
-    .conference-name {
+    .conference-name,
+    .division-name {
         display: block;
+    }
+    
+    .team-name {
+        font-size: 10px;
     }
 
     .sports-data-header {
@@ -212,8 +217,13 @@ a:hover{
 /* For screens with a maximum width of 768px and minimum width of 250px */
 @media (max-width: 768px) and (min-width: 250px) {
     .nfl-text044, .nfl-text048, .nfl-text045, .nfl-text052, .nfl-text053 {
-    font-size: 10px !important;
-}
+        font-size: 10px !important;
+    }
+    
+    .team-name {
+        display: none !important;
+        padding-left: 0px !important;
+    }
     .nfl-image-header {
         width: 25px;
         height: 25px;
@@ -259,6 +269,7 @@ a:hover{
 
     .team-name {
         display: none !important;
+        padding-left: 0px !important;
     }
     
     .conference-name {
@@ -267,6 +278,10 @@ a:hover{
         line-height: 1.2 !important;
         word-wrap: break-word !important;
         overflow-wrap: break-word !important;
+    }
+    
+    .division-name {
+        padding-left: 0px !important;
     }
 
     .sports-data-header span {
@@ -293,10 +308,54 @@ a:hover{
     }
 
     .sports-data-header {
-        padding: 1rem 2.2rem !important;
+        padding: 0.5rem 1.5rem !important;
+        flex-wrap: wrap;
     }
 
-    .sports-flex-start span,
+    .sports-flex-start {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-start span {
+        font-size: 7px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-start span:first-child {
+        font-size: 8px !important;
+        font-weight: bold !important;
+    }
+    
+    .sports-flex-center {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-center h2 {
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-center span {
+        font-size: 6px !important;
+        line-height: 1.2 !important;
+    }
+    
+    .sports-flex-end {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
     .sports-flex-end span {
         font-size: 8px !important;
     }
@@ -375,8 +434,9 @@ a:hover{
      text-align: center;
  }
  
- /* Mobile responsive styles for YTD section */
+ /* Consolidated mobile styles for max-width: 768px */
  @media (max-width: 768px) {
+     /* Mobile responsive styles for YTD section */
      .ytd-wins-loss {
          padding: 0px;
          border-radius: 4px;
@@ -414,37 +474,8 @@ a:hover{
          flex: 1;
          text-align: center;
      }
- }
- 
- /* Extra small mobile devices */
- @media (max-width: 480px) {
-     .ytd-wins-loss {
-         padding: 0px;
-         min-width: 60px;
-         max-width: 80px;
-     }
      
-     .ytd-wins-loss .ytd-label {
-         font-size: 5px;
-     }
-     
-     .ytd-wins-loss .wins-loss-label {
-         font-size: 4px;
-     }
-     
-     .ytd-wins-loss .value-box {
-         padding: 2px 3px;
-         font-size: 6px;
-         min-width: 12px;
-     }
-     
-     .ytd-wins-loss .values-container {
-         gap: 3px;
-     }
- }
- 
- /* Mobile styles for left side (Today/Date) */
- @media (max-width: 768px) {
+     /* Mobile styles for left side (Today/Date) */
      .sports-flex-start {
          display: flex !important;
          flex-direction: column !important;
@@ -490,12 +521,37 @@ a:hover{
          max-width: 90px !important;
          margin: 0 auto !important;
      }
- }
- 
- /* Hide "Login Required" text on mobile devices */
- @media (max-width: 768px) {
+     
+     /* Hide "Login Required" text on mobile devices */
      .login-text {
          display: none !important;
+     }
+ }
+ 
+ /* Extra small mobile devices */
+ @media (max-width: 480px) {
+     .ytd-wins-loss {
+         padding: 0px;
+         min-width: 60px;
+         max-width: 80px;
+     }
+     
+     .ytd-wins-loss .ytd-label {
+         font-size: 5px;
+     }
+     
+     .ytd-wins-loss .wins-loss-label {
+         font-size: 4px;
+     }
+     
+     .ytd-wins-loss .value-box {
+         padding: 2px 3px;
+         font-size: 6px;
+         min-width: 12px;
+     }
+     
+     .ytd-wins-loss .values-container {
+         gap: 3px;
      }
  }
 .sports-flex-start {
@@ -514,6 +570,13 @@ a:hover{
 .double-border {
     border: 2px solid #333;
     position: relative;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 4px;
+    display: inline-block;
 }
 
 .double-border::before {
@@ -526,7 +589,42 @@ a:hover{
     border: 1px solid #666;
     border-radius: inherit;
     pointer-events: none;
- }
+}
+
+/* Mobile optimization for series headers */
+@media (max-width: 1024px) {
+    .double-border {
+        font-size: 18px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .double-border {
+        font-size: 14px;
+        padding: 4px 10px;
+    }
+    
+    /* Align View All button and series headers on mobile */
+    .nfl-filter-buttons {
+        text-align: center;
+        margin-bottom: 15px;
+        padding: 0;
+    }
+    
+    /* Center align series section headers */
+    #series-view > div > div[style*="text-align: center"] {
+        text-align: center !important;
+        margin-bottom: 15px !important;
+        display: flex;
+        justify-content: center;
+    }
+    
+    /* Ensure series headers are centered */
+    #series-view > div > div[style*="text-align: center"] .double-border {
+        margin: 0 auto;
+    }
+}
 </style>
 
 <div>
@@ -800,7 +898,7 @@ a:hover{
                 @if($series5Teams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
-                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">5 SERIES</h2>
+                        <h2 class="double-border">5 SERIES</h2>
                     </div>
                     @php $currentConference = ''; @endphp
                     @foreach ($series5Teams as $index => $data)
@@ -845,7 +943,7 @@ a:hover{
                 @if($series4Teams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
-                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">4 SERIES</h2>
+                        <h2 class="double-border">4 SERIES</h2>
                     </div>
                     @php $currentConference = ''; @endphp
                     @foreach ($series4Teams as $index => $data)
@@ -890,7 +988,7 @@ a:hover{
                 @if($sleeperCellTeams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
-                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">TEAMS RANKED 25-30</h2>
+                        <h2 class="double-border">TEAMS RANKED 25-30</h2>
                     </div>
                     @php $currentConference = ''; @endphp
                     @foreach ($sleeperCellTeams as $index => $data)

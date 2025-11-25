@@ -29,6 +29,8 @@
 
         <!-- favicon -->
         <link rel="shortcut icon" href="{{ asset('img/SportsData.png') }}" type="image/x-icon">
+        <!-- normalize.css -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <!-- bootstrap -->
         <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
         <!-- fontawesome icon  -->

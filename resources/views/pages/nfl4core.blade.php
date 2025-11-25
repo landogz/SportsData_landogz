@@ -174,6 +174,10 @@ a:hover{
     .division-name {
         display: block;
     }
+    
+    .nfl-text044, .nfl-text048, .nfl-text045, .nfl-text052, .nfl-text053 {
+        font-size: 10px !important;
+    }
 
     .sports-data-header {
         padding: 2.5rem 4rem !important;
@@ -257,11 +261,12 @@ a:hover{
 
     .team-name {
         display: none !important;
+        padding-left: 0px !important;
     }
     
     .division-name {
         font-size: 8px !important;
-        padding-left: 4px !important;
+        padding-left: 0px !important;
         line-height: 1.2 !important;
         word-wrap: break-word !important;
         overflow-wrap: break-word !important;
@@ -269,7 +274,7 @@ a:hover{
 
     .sports-data-header span {
         font-size: 8px !important;
-        padding: 5px 0px !important;
+        padding: 0px 0px !important;
     }
 
     .sports-data-header h2 {
@@ -291,10 +296,54 @@ a:hover{
     }
 
     .sports-data-header {
-        padding: 1rem 2.2rem !important;
+        padding: 0.5rem 1.5rem !important;
+        flex-wrap: wrap;
     }
 
-    .sports-flex-start span,
+    .sports-flex-start {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-start span {
+        font-size: 7px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-start span:first-child {
+        font-size: 8px !important;
+        font-weight: bold !important;
+    }
+    
+    .sports-flex-center {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-center h2 {
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-center span {
+        font-size: 6px !important;
+        line-height: 1.2 !important;
+    }
+    
+    .sports-flex-end {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
     .sports-flex-end span {
         font-size: 8px !important;
     }
@@ -335,6 +384,29 @@ a:hover{
     background-color: #0056b3;
 }
 
+/* Mobile optimization for filter button */
+@media (max-width: 1024px) {
+    .nfl-filter-buttons {
+        margin: 10px 0;
+        padding: 0 10px;
+        text-align: center;
+    }
+    .nfl-filter-buttons button {
+        width: 100%;
+        max-width: 200px;
+        padding: 7px 15px;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        margin: 0 auto;
+    }
+    .nfl-filter-buttons button:active {
+        transform: scale(0.98);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+}
+
 /* Hide "Login Required" text on mobile devices */
 @media (max-width: 768px) {
     .login-text {
@@ -345,6 +417,13 @@ a:hover{
 .double-border {
     border: 2px solid #333;
     position: relative;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 4px;
+    display: inline-block;
 }
 
 .double-border::before {
@@ -359,92 +438,145 @@ a:hover{
     pointer-events: none;
 }
 
+/* Mobile optimization for series headers */
+@media (max-width: 1024px) {
+    .double-border {
+        font-size: 18px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .double-border {
+        font-size: 14px;
+        padding: 4px 10px;
+    }
+    
+    /* Align View All button and series headers on mobile */
+    .nfl-filter-buttons {
+        text-align: center;
+        margin-bottom: 15px;
+        padding: 0;
+    }
+    
+    /* Center align series section headers */
+    #series-view > div > div[style*="text-align: center"] {
+        text-align: center !important;
+        margin-bottom: 15px !important;
+        display: flex;
+        justify-content: center;
+    }
+    
+    /* Ensure series headers are centered */
+    #series-view > div > div[style*="text-align: center"] .double-border {
+        margin: 17px 0px;
+    }
+}
+
+/* 2025 YTD Wins Loss Section Styles */
 .ytd-wins-loss {
-    background: rgba(0,0,0,0.8);
-    padding: 0px;
     border-radius: 8px;
     text-align: center;
+}
+
+.ytd-wins-loss .ytd-label {
     color: white;
-}
-
-.ytd-label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
+    font-size: 20px;
     margin-bottom: 5px;
-}
-
-.wins-loss-label {
     display: block;
-    font-size: 12px;
-    margin-bottom: 10px;
 }
 
-.values-container {
+.ytd-wins-loss .wins-loss-label {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.ytd-wins-loss .values-container {
     display: flex;
     justify-content: center;
     gap: 15px;
     margin-top: 10px;
 }
 
-.value-box {
+.ytd-wins-loss .value-box {
     background: white;
     color: black;
     padding: 12px;
-    font-size: 27px;
     border-radius: 4px;
     font-weight: bold;
+    font-size: 27px;
     min-width: 30px;
     text-align: center;
 }
 
 /* Mobile responsive styles for YTD section */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .ytd-wins-loss {
-        padding: 8px;
-        margin-top: 10px;
+        padding: 12px 0px !important;
+        border-radius: 4px;
+        min-width: 150px;
+        max-width: 150px;
+        margin: 0 auto;
     }
     
-    .ytd-label {
-        font-size: 12px;
+    .ytd-wins-loss .ytd-label {
+        font-size: 6px;
+        line-height: 0px;
+        margin-bottom: 0px;
+        font-weight: bold;
     }
     
-    .wins-loss-label {
-        font-size: 10px;
+    .ytd-wins-loss .wins-loss-label {
+        font-size: 5px;
+        line-height:0px;
+        margin-bottom: 0px;
+        font-weight: normal;
     }
     
-    .value-box {
-        padding: 8px;
-        min-width: 25px;
-        font-size: 12px;
+    .ytd-wins-loss .values-container {
+        gap: 4px;
+        margin-top: 3px;
+        flex-wrap: nowrap;
     }
     
-    .values-container {
-        gap: 10px;
+    .ytd-wins-loss .value-box {
+        padding: 1px;
+        border-radius: 2px;
+        min-width: 15px;
+        font-size: 15px;
+        font-weight: bold;
+        flex: 1;
+        text-align: center;
     }
 }
 
+/* Extra small mobile devices */
 @media (max-width: 480px) {
     .ytd-wins-loss {
-        padding: 6px;
+        padding: 0px;
+        min-width: 60px;
+        max-width: 80px;
     }
     
-    .ytd-label {
-        font-size: 10px;
+    .ytd-wins-loss .ytd-label {
+        font-size: 5px;
+        padding: 8px !important;
     }
     
-    .wins-loss-label {
-        font-size: 9px;
+    .ytd-wins-loss .wins-loss-label {
+        font-size: 4px;
     }
     
-    .value-box {
-        padding: 6px;
-        min-width: 20px;
-        font-size: 10px;
+    .ytd-wins-loss .value-box {
+        padding: 2px 3px;
+        font-size: 6px;
+        min-width: 12px;
     }
     
-    .values-container {
-        gap: 8px;
+    .ytd-wins-loss .values-container {
+        gap: 3px;
     }
 }
 .sports-flex-start {
@@ -771,7 +903,7 @@ a:hover{
                 @if($series5Teams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
-                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">5 SERIES</h2>
+                        <h2 class="double-border">5 SERIES</h2>
                     </div>
                     @php $currentDivision = ''; @endphp
                     @foreach ($series5Teams as $index => $data)
@@ -816,7 +948,7 @@ a:hover{
                 @if($series4Teams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
-                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">4 SERIES</h2>
+                        <h2 class="double-border">4 SERIES</h2>
                     </div>
                     @php $currentDivision = ''; @endphp
                     @foreach ($series4Teams as $index => $data)
@@ -861,7 +993,7 @@ a:hover{
                 @if($sleeperCellTeams->count() > 0)
                 <div style="margin-bottom: 30px; width: 100%;">
                     <div style="text-align: center; margin-bottom: 20px;">
-                        <h2 class="double-border" style="font-size: 24px; font-weight: bold; text-align: center; padding: 8px 16px; background: white; border-radius: 4px; display: inline-block;">SLEEPER CELL</h2>
+                        <h2 class="double-border">SLEEPER CELL</h2>
                     </div>
                     @php $currentDivision = ''; @endphp
                     @foreach ($sleeperCellTeams as $index => $data)
