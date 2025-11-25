@@ -25,7 +25,7 @@ class ProxyController extends Controller
             // $away = $decodedData['away'];
 
             // You can return the data or perform additional actions as needed
-       
+            // dd( $response);
             return $decodedData;
         } else {
             // Handle request failure
