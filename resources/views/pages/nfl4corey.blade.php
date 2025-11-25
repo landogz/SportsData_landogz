@@ -398,6 +398,7 @@ a:hover{
     background: white;
     color: black;
     padding: 12px;
+    font-size: 27px;
     border-radius: 4px;
     font-weight: bold;
     min-width: 30px;

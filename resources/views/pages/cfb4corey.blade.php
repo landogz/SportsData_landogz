@@ -370,6 +370,7 @@ a:hover{
      padding: 12px;
      border-radius: 4px;
      font-weight: bold;
+     font-size: 27px;
      min-width: 30px;
      text-align: center;
  }
