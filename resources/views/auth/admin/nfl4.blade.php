@@ -349,9 +349,21 @@
                                                                           $opponentNickname = DB::table('teams_name')
                                                                               ->where('team_id', $opponent->team_id)
                                                                               ->value('team_nickname');
+
+                                                                          // Display-name overrides for dropdown label only
+                                                                          $opponentDisplayName = $opponent->team_name;
+                                                                          if ($opponentDisplayName === 'New Orleans') {
+                                                                              $opponentDisplayName = "N Orleans";
+                                                                          } elseif ($opponentDisplayName === 'San Francisco') {
+                                                                              $opponentDisplayName = "San Fran";
+                                                                          } elseif ($opponentDisplayName === 'Philadelphia') {
+                                                                              $opponentDisplayName = "Phil'dphia";
+                                                                          } elseif ($opponentDisplayName === 'Washington') {
+                                                                              $opponentDisplayName = "Wash'ton";
+                                                                          }
                                                                       @endphp
                                                                       <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
-                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
+                                                                          {{ $opponentDisplayName }} ({{ $opponentNickname }})
                                                                       </option>
                                                                   @endforeach
                                                               </select>
@@ -391,9 +403,21 @@
                                                                           $opponentNickname = DB::table('teams_name')
                                                                               ->where('team_id', $opponent->team_id)
                                                                               ->value('team_nickname');
+
+                                                                          // Display-name overrides for dropdown label only
+                                                                          $opponentDisplayName = $opponent->team_name;
+                                                                          if ($opponentDisplayName === 'New Orleans') {
+                                                                              $opponentDisplayName = "N Orleans";
+                                                                          } elseif ($opponentDisplayName === 'San Francisco') {
+                                                                              $opponentDisplayName = "San Fran";
+                                                                          } elseif ($opponentDisplayName === 'Philadelphia') {
+                                                                              $opponentDisplayName = "Phil'dphia";
+                                                                          } elseif ($opponentDisplayName === 'Washington') {
+                                                                              $opponentDisplayName = "Wash'ton";
+                                                                          }
                                                                       @endphp
                                                                       <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
-                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
+                                                                          {{ $opponentDisplayName }} ({{ $opponentNickname }})
                                                                       </option>
                                                                   @endforeach
                                                               </select>
