@@ -203,22 +203,22 @@
         display: none !important;
     }
     /* Hide G Default column - target the header and cells */
-    /* TODAY tab: G Default is 9th column */
+    /* TODAY tab: G Default is 10th column */
     /* Target header row (tr with th elements, excluding division headers) */
-    #pills-home table tbody tr:not(.division-header) th:nth-child(9),
+    #pills-home table tbody tr:not(.division-header) th:nth-child(10),
     /* Target data rows (tr with td elements) */
-    #pills-home table tbody tr:not(.division-header) td:nth-child(9),
+    #pills-home table tbody tr:not(.division-header) td:nth-child(10),
     /* Also target any th that comes after "Dogs" header */
-    #pills-home table tbody tr th:nth-child(9) {
+    #pills-home table tbody tr th:nth-child(10) {
         display: none !important;
     }
-    /* YESTERDAY tab: G Default is 10th column (has Day column) */
+    /* YESTERDAY tab: G Default is 11th column (has Day column) */
     /* Target header row (tr with th elements, excluding division headers) */
-    #pills-profile table tbody tr:not(.division-header) th:nth-child(10),
+    #pills-profile table tbody tr:not(.division-header) th:nth-child(11),
     /* Target data rows (tr with td elements) */
-    #pills-profile table tbody tr:not(.division-header) td:nth-child(10),
+    #pills-profile table tbody tr:not(.division-header) td:nth-child(11),
     /* Also target any th that comes after "Dogs" header */
-    #pills-profile table tbody tr th:nth-child(10) {
+    #pills-profile table tbody tr th:nth-child(11) {
         display: none !important;
     }
     /* Also hide G Default cells that contain the select dropdown (for browser compatibility) */
@@ -2135,10 +2135,10 @@ function hide_load(){
 
     // Hide G Default column on page load and after tab switches
     function hideGDefaultColumn() {
-        // TODAY tab - hide 9th column (G Default)
-        $('#pills-home table tbody tr th:nth-child(9), #pills-home table tbody tr td:nth-child(9)').hide();
-        // YESTERDAY tab - hide 10th column (G Default)
-        $('#pills-profile table tbody tr th:nth-child(10), #pills-profile table tbody tr td:nth-child(10)').hide();
+        // TODAY tab - hide 10th column (G Default)
+        $('#pills-home table tbody tr th:nth-child(10), #pills-home table tbody tr td:nth-child(10)').hide();
+        // YESTERDAY tab - hide 11th column (G Default)
+        $('#pills-profile table tbody tr th:nth-child(11), #pills-profile table tbody tr td:nth-child(11)').hide();
         // Also hide any th/td containing "G Default" text
         $('#pills-home table th, #pills-profile table th').each(function() {
             if ($(this).text().trim() === 'G Default') {
