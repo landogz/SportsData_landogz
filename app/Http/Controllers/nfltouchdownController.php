@@ -126,7 +126,7 @@ class nfltouchdownController extends Controller
             'TENNESSEE-TITANS'      => 27,
             'DENVER-BRONCOS'        => 32,
             'KANSAS-CITY-CHIEFS'    => 30,
-            'LAS-VEGAS-RAIDERS'     => 31,
+            'LAS-VEGAS-RAIDERS'     => 21835,
             'LOS-ANGELES-CHARGERS'  => 29,
     
         ];
