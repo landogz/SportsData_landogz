@@ -669,7 +669,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-
+            
+                   @forelse($games as $game)
+            <tr>
+                 <td class="first-column">{{ $game->team_name }}</td>
+                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $game->rvng }}</td>
+                <td class="categories-border-right">   
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
+                <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
+                <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>
+          
+           
+                
+            </tr>
+        @empty
+        
+        @endforelse
 
             <!-- <tr>
                 <td class="first-column">INDIANAPOLIS</td>
