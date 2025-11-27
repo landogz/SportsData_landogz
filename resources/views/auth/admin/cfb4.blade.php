@@ -329,15 +329,19 @@
                                                               <select class="form-select foe-play-select" data-id="{{ $team->cfb4s_id }}" data-column="foe_play" style="flex: 1;">
                                                                   <option value="">Select Opponent</option>
                                                                   @foreach ($allCfbTeams as $opponent)
-                                                                      @php
-                                                                          // Get the team nickname from teams_name table
-                                                                          $opponentNickname = DB::table('teams_name')
-                                                                              ->where('team_id', $opponent->team_id)
-                                                                              ->value('team_nickname');
-                                                                      @endphp
-                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
-                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
-                                                                      </option>
+                                                                      @if($opponent->team_id != $team->team_id)
+                                                                          @php
+                                                                              // Get the team nickname from teams_name table
+                                                                              $opponentNickname = DB::table('teams_name')
+                                                                                  ->where('team_id', $opponent->team_id)
+                                                                                  ->value('team_nickname');
+                                                                              // Display team name with nickname, or just team name if no nickname
+                                                                              $displayName = $opponentNickname ? $opponent->team_name . ' (' . $opponentNickname . ')' : $opponent->team_name;
+                                                                          @endphp
+                                                                          <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
+                                                                              {{ $displayName }}
+                                                                          </option>
+                                                                      @endif
                                                                   @endforeach
                                                               </select>
                                                               <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
@@ -371,17 +375,17 @@
                                                               <select class="form-select foe-select" data-id="{{ $team->cfb4s_id }}" data-column="foe" style="flex: 1;">
                                                                   <option value="">Select Opponent</option>
                                                                   @foreach ($allCfbTeams as $opponent)
-                                                                      @if($opponent->team_id != $team->team_id)
-                                                                          @php
-                                                                              // Get the team nickname from teams_name table
-                                                                              $opponentNickname = DB::table('teams_name')
-                                                                                  ->where('team_id', $opponent->team_id)
-                                                                                  ->value('team_nickname');
-                                                                          @endphp
-                                                                          <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
-                                                                              {{ $opponent->team_name }} ({{ $opponentNickname }})
-                                                                          </option>
-                                                                      @endif
+                                                                      @php
+                                                                          // Get the team nickname from teams_name table
+                                                                          $opponentNickname = DB::table('teams_name')
+                                                                              ->where('team_id', $opponent->team_id)
+                                                                              ->value('team_nickname');
+                                                                          // Display team name with nickname, or just team name if no nickname
+                                                                          $displayName = $opponentNickname ? $opponent->team_name . ' (' . $opponentNickname . ')' : $opponent->team_name;
+                                                                      @endphp
+                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
+                                                                          {{ $displayName }}
+                                                                      </option>
                                                                   @endforeach
                                                               </select>
                                                               <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
@@ -525,15 +529,19 @@
                                                               <select class="form-select foe-play-select" data-id="{{ $team->cfb4s_id }}" data-column="foe_play" disabled style="flex: 1;">
                                                                   <option value="">Select Opponent</option>
                                                                   @foreach ($allCfbTeams as $opponent)
-                                                                      @php
-                                                                          // Get the team nickname from teams_name table
-                                                                          $opponentNickname = DB::table('teams_name')
-                                                                              ->where('team_id', $opponent->team_id)
-                                                                              ->value('team_nickname');
-                                                                      @endphp
-                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
-                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
-                                                                      </option>
+                                                                      @if($opponent->team_id != $team->team_id)
+                                                                          @php
+                                                                              // Get the team nickname from teams_name table
+                                                                              $opponentNickname = DB::table('teams_name')
+                                                                                  ->where('team_id', $opponent->team_id)
+                                                                                  ->value('team_nickname');
+                                                                              // Display team name with nickname, or just team name if no nickname
+                                                                              $displayName = $opponentNickname ? $opponent->team_name . ' (' . $opponentNickname . ')' : $opponent->team_name;
+                                                                          @endphp
+                                                                          <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
+                                                                              {{ $displayName }}
+                                                                          </option>
+                                                                      @endif
                                                                   @endforeach
                                                               </select>
                                                               <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
