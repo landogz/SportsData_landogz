@@ -1075,7 +1075,10 @@
     #synopsisModal.modal.show {
         z-index: 9999 !important;
     }
-    
+
+    .modal-result-badge{
+        flex-direction: row !important;
+    }
     #synopsisModal.modal-backdrop,
     .modal-backdrop.show,
     .modal-backdrop {
@@ -1189,6 +1192,14 @@
         font-size: 0.9rem !important;
         padding: 8px 16px !important;
     }
+    
+    /* Move button to left side on mobile */
+    #button.show {
+        position: fixed !important;
+        left: 10px !important;
+        right: auto !important;
+        z-index: 1000 !important;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1220,6 +1231,14 @@
     
     #synopsisModal {
         z-index: 9999 !important;
+    }
+    
+    /* Move button to left side on mobile */
+    #button.show {
+        position: fixed !important;
+        left: 0 !important;
+        right: auto !important;
+        z-index: 1000 !important;
     }
     
     /* Modal Header */
@@ -1394,6 +1413,14 @@
     .bulk-various-color-table-wrapper table {
         width: 100% !important;
         margin-inline: auto;
+    }
+    
+    /* Move button to left side on mobile */
+    #button.show {
+        position: fixed !important;
+        left: 0 !important;
+        right: auto !important;
+        z-index: 1000 !important;
     }
 }
 
@@ -1695,8 +1722,21 @@ function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId
     
     // Get margin data from data attributes
     const rating = synopsisElement ? synopsisElement.getAttribute('data-rating') : '2';
-    const teamLogo = synopsisElement ? synopsisElement.getAttribute('data-team-logo') : 'img/nfllogo/TEX.png';
     const result = synopsisElement ? synopsisElement.getAttribute('data-result') : 'Win';
+    
+    // Get logo from data-team-logo (which contains $margin['logo'])
+    let teamLogo = synopsisElement ? synopsisElement.getAttribute('data-team-logo') : '';
+    
+    // If no logo found, use a default CFB logo
+    if (!teamLogo || teamLogo === '') {
+        teamLogo = 'img/CFB_Helmets/texas.png';
+    }
+    
+    // Ensure logo path starts with / if it's a relative path
+    if (teamLogo && !teamLogo.startsWith('http') && !teamLogo.startsWith('/')) {
+        teamLogo = '/' + teamLogo;
+    }
+    
     const imageDisplay = synopsisElement ? synopsisElement.getAttribute('data-image-display') : 'money.png';
   
     // Set the modal title
@@ -1744,7 +1784,7 @@ function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId
                 
                 <!-- Team logo -->
                 <div class="modal-team-logo-container">
-                    <img src="${teamLogo}" alt="Team Logo" class="modal-team-logo">
+                    <img src="${teamLogo.startsWith('http') || teamLogo.startsWith('/') ? teamLogo : '/' + teamLogo.replace(/^\/+/, '')}" alt="Team Logo" class="modal-team-logo" onerror="this.src='/img/CFB_Helmets/texas.png';">
                 </div>
                 
                 <!-- Title section -->
