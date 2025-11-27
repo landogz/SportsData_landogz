@@ -329,7 +329,7 @@ $query2 = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
-    ->where('ue2.game_date', '<=', Carbon::now())
+    ->where('ue2.game_date', '<=',  Carbon::today('America/New_York'))
     ->whereNotExists(function ($sub) use ($teamId) {
         $sub->select(DB::raw(1))
             ->from('odds as o1')
@@ -366,7 +366,7 @@ $upcomingOdds = DB::table('odds as odds1')
     ->leftJoin('teams as teams1', 'odds2.team_id', '=', 'teams1.team_id')
     ->where('odds1.team_id', $teamId)
     ->where('odds2.team_id', '!=', $teamId)
-    ->where('odds2.event_datetime_input', '>=', Carbon::now())
+    ->where('odds2.event_datetime_input', '>=', Carbon::today('America/New_York'))
     ->select([
         DB::raw("
             CASE 
