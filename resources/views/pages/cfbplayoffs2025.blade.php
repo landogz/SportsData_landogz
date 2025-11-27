@@ -1071,14 +1071,39 @@
 
 /* Mobile Responsive Styles */
 @media (max-width: 768px) {
+    /* Remove backdrop and set high z-index for modal on mobile */
+    #synopsisModal.modal.show {
+        z-index: 9999 !important;
+    }
+    
+    #synopsisModal.modal-backdrop,
+    .modal-backdrop.show,
+    .modal-backdrop {
+        display: none !important;
+        opacity: 0 !important;
+        background: transparent !important;
+        pointer-events: none !important;
+    }
+    
+    body.modal-open {
+        overflow: auto !important;
+        padding-right: 0 !important;
+    }
+    
     /* Modal Dialog */
     #synopsisModal .modal-dialog {
         margin: 0.5rem !important;
         max-width: calc(100% - 1rem) !important;
+        z-index: 9999 !important;
+    }
+    
+    #synopsisModal {
+        z-index: 9999 !important;
     }
     
     #synopsisModal .modal-content {
         border-radius: 8px !important;
+        z-index: 9999 !important;
     }
     
     /* Modal Header */
@@ -1167,10 +1192,34 @@
 }
 
 @media (max-width: 480px) {
+    /* Remove backdrop and set high z-index for modal on mobile */
+    #synopsisModal.modal.show {
+        z-index: 9999 !important;
+    }
+    
+    #synopsisModal.modal-backdrop,
+    .modal-backdrop.show,
+    .modal-backdrop {
+        display: none !important;
+        opacity: 0 !important;
+        background: transparent !important;
+        pointer-events: none !important;
+    }
+    
+    body.modal-open {
+        overflow: auto !important;
+        padding-right: 0 !important;
+    }
+    
     /* Modal Dialog */
     #synopsisModal .modal-dialog {
         margin: 0.25rem !important;
         max-width: calc(100% - 0.5rem) !important;
+        z-index: 9999 !important;
+    }
+    
+    #synopsisModal {
+        z-index: 9999 !important;
     }
     
     /* Modal Header */
@@ -1713,8 +1762,18 @@ function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId
     
     document.getElementById(contentId).innerHTML = contentWithHeading;
     
-    // Show the modal using jQuery (more reliable)
+    // Show the modal using jQuery without backdrop
+    $(`#${modalId}`).modal({
+        backdrop: false,
+        keyboard: true
+    });
     $(`#${modalId}`).modal('show');
+    
+    // Ensure modal has high z-index and remove any backdrop
+    $(`#${modalId}`).css('z-index', '9999');
+    $('.modal-backdrop').remove();
+    $('body').removeClass('modal-open');
+    $('body').css('padding-right', '0');
 }
 </script>
 
