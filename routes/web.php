@@ -13,6 +13,8 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CbftouchdownManageController;
 use App\Http\Controllers\NfltouchdownManageController;
 use App\Http\Controllers\PreviousScoreController;
+use App\Http\Controllers\ExpertsController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -78,7 +80,7 @@ Route::get('/finals', 'Finals_resultsController@index');
 Route::get('/allodds', 'FinalsController@index');
 
 Route::get('/experts', 'ExpertsController@index');
-
+Route::get('/testSU', 'ExpertsController@testSU');
 Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', function () {
