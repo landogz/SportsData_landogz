@@ -1516,7 +1516,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 onclick="showSynopsisModal({{ $margin['id'] }}, '{{ $margin['title'] }}', 'synopsisModal', 'synopsisContent')" 
                                 data-synopsis="{{ htmlspecialchars($synopsis) }}" 
                                 data-rating="{{ $margin['rating'] }}" 
-                                data-team-logo="img/nfllogo/IOW.png" 
+                                data-team-logo="{{ $margin['team_logo'] }}"
                                 data-result="{{ $margin['result'] }}" 
                                 data-image-display="{{ $margin['image_display'] }}" 
                                 style="margin-top: 8px; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; font-weight: 500; transition: all 0.2s ease; border: 1px solid #007bff; background: transparent; color: #007bff;" 
