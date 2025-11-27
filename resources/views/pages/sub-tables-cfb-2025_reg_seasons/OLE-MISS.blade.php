@@ -1602,7 +1602,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     loadTeamWeather(114, 'Ole Miss','weather-container-olemiss');
     
-    // Hide and float containers on load, and handle resize/scroll (mirrors IOWA implementation)
+    // Hide and float containers on load, and handle resize/scroll (mirrors TEXAS implementation)
     // Hide containers on first load
     const weatherContent = document.getElementById('weather-content-olemiss');
     const rightSideContent = document.getElementById('rightsidehere_olemiss');
@@ -1616,8 +1616,38 @@ document.addEventListener('DOMContentLoaded', function() {
         rightSideContent.style.visibility = 'hidden';
     }
     
-    // Make containers float (but keep them hidden)
-    makeContainersFloatOM();
+    // Make containers float (but keep them hidden) - desktop only
+    if (window.innerWidth > 768) {
+        makeContainersFloatOM();
+    } else {
+        // On mobile, ensure containers use static positioning and reset all floating styles
+        if (weatherContent) {
+            weatherContent.style.position = 'static';
+            weatherContent.style.top = 'auto';
+            weatherContent.style.left = 'auto';
+            weatherContent.style.width = 'auto';
+            weatherContent.style.zIndex = 'auto';
+            weatherContent.style.maxHeight = 'none';
+            weatherContent.style.overflowY = 'visible';
+            weatherContent.style.overflowX = 'visible';
+            weatherContent.style.background = 'transparent';
+            weatherContent.style.borderRadius = '0';
+            weatherContent.style.boxShadow = 'none';
+        }
+        if (rightSideContent) {
+            rightSideContent.style.position = 'static';
+            rightSideContent.style.top = 'auto';
+            rightSideContent.style.left = 'auto';
+            rightSideContent.style.width = 'auto';
+            rightSideContent.style.zIndex = 'auto';
+            rightSideContent.style.maxHeight = 'none';
+            rightSideContent.style.overflowY = 'visible';
+            rightSideContent.style.overflowX = 'visible';
+            rightSideContent.style.background = 'transparent';
+            rightSideContent.style.borderRadius = '0';
+            rightSideContent.style.boxShadow = 'none';
+        }
+    }
     
     // Ensure they stay hidden after floating setup
     setTimeout(function() {
@@ -1633,11 +1663,57 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Recalculate positions on window resize
     window.addEventListener('resize', function() {
-        makeContainersFloatOM();
+        const weatherContent = document.getElementById('weather-content-olemiss');
+        const rightSideContent = document.getElementById('rightsidehere_olemiss');
+        
+        // If switching to mobile, reset all positioning styles
+        if (window.innerWidth <= 768) {
+            if (weatherContent) {
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
+            if (rightSideContent) {
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
+        } else {
+            // If switching to desktop, apply floating
+            makeContainersFloatOM();
+            // Re-float visible containers
+            if (weatherContent && weatherContent.style.display === 'block') {
+                makeSingleContainerFloatOM('weather-content-olemiss');
+            }
+            if (rightSideContent && rightSideContent.style.display === 'block') {
+                makeSingleContainerFloatOM('rightsidehere_olemiss');
+            }
+        }
     });
     
-    // Update positions on scroll to make containers follow headers
+    // Update positions on scroll to make containers follow headers (desktop only)
     window.addEventListener('scroll', function() {
+        // Only apply floating on desktop (width > 768px)
+        if (window.innerWidth <= 768) {
+            return;
+        }
+        
         const weatherEl = document.getElementById('weather-content-olemiss');
         const rightEl = document.getElementById('rightsidehere_olemiss');
         
@@ -1656,7 +1732,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (rightHeader) {
                 const headerRect = rightHeader.getBoundingClientRect();
                 rightEl.style.top = (headerRect.bottom + 10) + 'px';
-                rightEl.style.left = headerRect.left + 'px';
+                rightEl.style.left = rightHeader.left + 'px';
             }
         }
     });
@@ -1708,8 +1784,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Function to make a single container float below its header
+// Function to make a single container float below its header (desktop only)
 function makeSingleContainerFloatOM(containerId) {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
     const container = document.getElementById(containerId);
     
     if (container) {
@@ -1748,54 +1829,59 @@ function makeSingleContainerFloatOM(containerId) {
                     weatherCard.style.minHeight = '400px';
                 }
             } else {
-                container.style.overflowY = 'hidden';
+                container.style.overflowY = 'auto';
             }
         }
     }
 }
 
-// Function to make containers float below headers (for initial setup)
+// Function to make containers float below headers (for initial setup - desktop only)
 function makeContainersFloatOM() {
-    // const weatherContent = document.getElementById('weather-content-olemiss');
-    // const rightSideContent = document.getElementById('rightsidehere_olemiss');
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
     
-    // if (weatherContent) {
-    //     const weatherHeader = document.querySelector('[onclick="toggleWeatherContentOleMiss()"]');
-    //     if (weatherHeader) {
-    //         const headerRect = weatherHeader.getBoundingClientRect();
-    //         weatherContent.style.position = 'fixed';
-    //         weatherContent.style.top = (headerRect.bottom + 10) + 'px';
-    //         weatherContent.style.left = headerRect.left + 'px';
-    //         weatherContent.style.width = headerRect.width + 'px';
-    //         weatherContent.style.zIndex = '1000';
-    //         weatherContent.style.background = 'white';
-    //         weatherContent.style.borderRadius = '8px';
-    //         weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-    //         weatherContent.style.maxHeight = '80vh';
-    //         weatherContent.style.overflowY = 'auto';
-    //         weatherContent.style.display = 'none';
-    //         weatherContent.style.visibility = 'hidden';
-    //     }
-    // }
+    const weatherContent = document.getElementById('weather-content-olemiss');
+    const rightSideContent = document.getElementById('rightsidehere_olemiss');
     
-    // if (rightSideContent) {
-    //     const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentOleMiss()"]');
-    //     if (rightSideHeader) {
-    //         const headerRect = rightSideHeader.getBoundingClientRect();
-    //         rightSideContent.style.position = 'fixed';
-    //         rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
-    //         rightSideContent.style.left = headerRect.left + 'px';
-    //         rightSideContent.style.width = headerRect.width + 'px';
-    //         rightSideContent.style.zIndex = '1000';
-    //         rightSideContent.style.background = 'white';
-    //         rightSideContent.style.borderRadius = '8px';
-    //         rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-    //         rightSideContent.style.maxHeight = '80vh';
-    //         rightSideContent.style.overflowY = 'auto';
-    //         rightSideContent.style.display = 'none';
-    //         rightSideContent.style.visibility = 'hidden';
-    //     }
-    // }
+    if (weatherContent) {
+        const weatherHeader = document.querySelector('[onclick="toggleWeatherContentOleMiss()"]');
+        if (weatherHeader) {
+            const headerRect = weatherHeader.getBoundingClientRect();
+            weatherContent.style.position = 'fixed';
+            weatherContent.style.top = (headerRect.bottom + 10) + 'px';
+            weatherContent.style.left = headerRect.left + 'px';
+            weatherContent.style.width = headerRect.width + 'px';
+            weatherContent.style.zIndex = '1000';
+            weatherContent.style.background = 'white';
+            weatherContent.style.borderRadius = '8px';
+            weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            weatherContent.style.maxHeight = '80vh';
+            weatherContent.style.overflowY = 'auto';
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+    }
+    
+    if (rightSideContent) {
+        const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentOleMiss()"]');
+        if (rightSideHeader) {
+            const headerRect = rightSideHeader.getBoundingClientRect();
+            rightSideContent.style.position = 'fixed';
+            rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
+            rightSideContent.style.left = headerRect.left + 'px';
+            rightSideContent.style.width = headerRect.width + 'px';
+            rightSideContent.style.zIndex = '1000';
+            rightSideContent.style.background = 'white';
+            rightSideContent.style.borderRadius = '8px';
+            rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            rightSideContent.style.maxHeight = '80vh';
+            rightSideContent.style.overflowY = 'auto';
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
+        }
+    }
 }
 
 
@@ -1805,24 +1891,43 @@ function toggleWeatherContentOleMiss() {
     const weatherHeader = document.querySelector('[onclick="toggleWeatherContentOleMiss()"]');
     
     if (weatherContent) {
-        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
+        if (weatherContent.style.display === 'none' || weatherContent.style.display === '' || weatherContent.style.visibility === 'hidden') {
             weatherContent.style.display = 'block';
+            weatherContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (weatherHeader) {
                 weatherHeader.classList.remove('collapsed');
                 weatherHeader.classList.add('expanded');
             }
-            // Float under header and sync heights (match Iowa behavior)
-            makeSingleContainerFloatOM('weather-content-olemiss');
-            setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatOM('weather-content-olemiss');
+                setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
         } else {
             weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (weatherHeader) {
                 weatherHeader.classList.remove('expanded');
                 weatherHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            }
         }
     }
 }
@@ -1833,24 +1938,43 @@ function toggleRightSideContentOleMiss() {
     const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentOleMiss()"]');
     
     if (rightSideContent) {
-        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
+        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '' || rightSideContent.style.visibility === 'hidden') {
             rightSideContent.style.display = 'block';
+            rightSideContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('collapsed');
                 rightSideHeader.classList.add('expanded');
             }
-            // Float under header and sync heights
-            makeSingleContainerFloatOM('rightsidehere_olemiss');
-            setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatOM('rightsidehere_olemiss');
+                setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
         } else {
             rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('expanded');
                 rightSideHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsOM(); }, 100);
+            }
         }
     }
 }

@@ -1594,8 +1594,38 @@ document.addEventListener('DOMContentLoaded', function() {
         rightSideContent.style.visibility = 'hidden';
     }
     
-    // Make containers float (but keep them hidden)
-    makeContainersFloatIowa();
+    // Make containers float (but keep them hidden) - desktop only
+    if (window.innerWidth > 768) {
+        makeContainersFloatIowa();
+    } else {
+        // On mobile, ensure containers use static positioning and reset all floating styles
+        if (weatherContent) {
+            weatherContent.style.position = 'static';
+            weatherContent.style.top = 'auto';
+            weatherContent.style.left = 'auto';
+            weatherContent.style.width = 'auto';
+            weatherContent.style.zIndex = 'auto';
+            weatherContent.style.maxHeight = 'none';
+            weatherContent.style.overflowY = 'visible';
+            weatherContent.style.overflowX = 'visible';
+            weatherContent.style.background = 'transparent';
+            weatherContent.style.borderRadius = '0';
+            weatherContent.style.boxShadow = 'none';
+        }
+        if (rightSideContent) {
+            rightSideContent.style.position = 'static';
+            rightSideContent.style.top = 'auto';
+            rightSideContent.style.left = 'auto';
+            rightSideContent.style.width = 'auto';
+            rightSideContent.style.zIndex = 'auto';
+            rightSideContent.style.maxHeight = 'none';
+            rightSideContent.style.overflowY = 'visible';
+            rightSideContent.style.overflowX = 'visible';
+            rightSideContent.style.background = 'transparent';
+            rightSideContent.style.borderRadius = '0';
+            rightSideContent.style.boxShadow = 'none';
+        }
+    }
     
     // Ensure they stay hidden after floating setup
     setTimeout(function() {
@@ -1611,11 +1641,57 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Recalculate positions on window resize
     window.addEventListener('resize', function() {
-        makeContainersFloatIowa();
+        const weatherContent = document.getElementById('weather-content-iowa');
+        const rightSideContent = document.getElementById('rightsidehere_iowa');
+        
+        // If switching to mobile, reset all positioning styles
+        if (window.innerWidth <= 768) {
+            if (weatherContent) {
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
+            if (rightSideContent) {
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
+        } else {
+            // If switching to desktop, apply floating
+            makeContainersFloatIowa();
+            // Re-float visible containers
+            if (weatherContent && weatherContent.style.display === 'block') {
+                makeSingleContainerFloatIowa('weather-content-iowa');
+            }
+            if (rightSideContent && rightSideContent.style.display === 'block') {
+                makeSingleContainerFloatIowa('rightsidehere_iowa');
+            }
+        }
     });
     
-    // Update positions on scroll to make containers follow headers
+    // Update positions on scroll to make containers follow headers (desktop only)
     window.addEventListener('scroll', function() {
+        // Only apply floating on desktop (width > 768px)
+        if (window.innerWidth <= 768) {
+            return;
+        }
+        
         const weatherContent = document.getElementById('weather-content-iowa');
         const rightSideContent = document.getElementById('rightsidehere_iowa');
         
@@ -1634,7 +1710,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (rightSideHeader) {
                 const headerRect = rightSideHeader.getBoundingClientRect();
                 rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
-                rightSideContent.style.left = headerRect.left + 'px';
+                rightSideContent.style.left = rightSideHeader.left + 'px';
             }
         }
     });
@@ -1714,23 +1790,39 @@ function toggleWeatherContentIowa() {
         weatherHeader.classList.remove('collapsed');
         weatherHeader.classList.add('expanded');
         
-        // Make only weather container float
-        makeSingleContainerFloatIowa('weather-content-iowa');
-        
-        // Match heights after showing weather content
-        setTimeout(function() {
-            matchContainerHeightsIowa();
-        }, 100);
+        // Make only weather container float (desktop only)
+        if (window.innerWidth > 768) {
+            makeSingleContainerFloatIowa('weather-content-iowa');
+            // Match heights after showing weather content
+            setTimeout(function() {
+                matchContainerHeightsIowa();
+            }, 100);
+        } else {
+            // On mobile, reset all positioning styles to ensure visibility
+            weatherContent.style.position = 'static';
+            weatherContent.style.top = 'auto';
+            weatherContent.style.left = 'auto';
+            weatherContent.style.width = 'auto';
+            weatherContent.style.zIndex = 'auto';
+            weatherContent.style.maxHeight = 'none';
+            weatherContent.style.overflowY = 'visible';
+            weatherContent.style.overflowX = 'visible';
+            weatherContent.style.background = 'transparent';
+            weatherContent.style.borderRadius = '0';
+            weatherContent.style.boxShadow = 'none';
+        }
     } else {
         weatherContent.style.display = 'none';
         weatherContent.style.visibility = 'hidden';
         weatherHeader.classList.remove('expanded');
         weatherHeader.classList.add('collapsed');
         
-        // Reset heights when hiding
-        setTimeout(function() {
-            matchContainerHeightsIowa();
-        }, 100);
+        // Reset heights when hiding (desktop only)
+        if (window.innerWidth > 768) {
+            setTimeout(function() {
+                matchContainerHeightsIowa();
+            }, 100);
+        }
     }
 }
 
@@ -1744,28 +1836,49 @@ function toggleRightSideContentIowa() {
         rightSideHeader.classList.remove('collapsed');
         rightSideHeader.classList.add('expanded');
         
-        // Make only game insights container float
-        makeSingleContainerFloatIowa('rightsidehere_iowa');
-        
-        // Match heights after showing content
-        setTimeout(function() {
-            matchContainerHeightsIowa();
-        }, 100);
+        // Make only game insights container float (desktop only)
+        if (window.innerWidth > 768) {
+            makeSingleContainerFloatIowa('rightsidehere_iowa');
+            // Match heights after showing content
+            setTimeout(function() {
+                matchContainerHeightsIowa();
+            }, 100);
+        } else {
+            // On mobile, reset all positioning styles to ensure visibility
+            rightSideContent.style.position = 'static';
+            rightSideContent.style.top = 'auto';
+            rightSideContent.style.left = 'auto';
+            rightSideContent.style.width = 'auto';
+            rightSideContent.style.zIndex = 'auto';
+            rightSideContent.style.maxHeight = 'none';
+            rightSideContent.style.overflowY = 'visible';
+            rightSideContent.style.overflowX = 'visible';
+            rightSideContent.style.background = 'transparent';
+            rightSideContent.style.borderRadius = '0';
+            rightSideContent.style.boxShadow = 'none';
+        }
     } else {
         rightSideContent.style.display = 'none';
         rightSideContent.style.visibility = 'hidden';
         rightSideHeader.classList.remove('expanded');
         rightSideHeader.classList.add('collapsed');
         
-        // Reset heights when hiding
-        setTimeout(function() {
-            matchContainerHeightsIowa();
-        }, 100);
+        // Reset heights when hiding (desktop only)
+        if (window.innerWidth > 768) {
+            setTimeout(function() {
+                matchContainerHeightsIowa();
+            }, 100);
+        }
     }
 }
 
-// Function to make a single container float below its header
+// Function to make a single container float below its header (desktop only)
 function makeSingleContainerFloatIowa(containerId) {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
     const container = document.getElementById(containerId);
     
     if (container) {
@@ -1818,8 +1931,13 @@ function makeSingleContainerFloatIowa(containerId) {
     }
 }
 
-// Function to make containers float below headers (for initial setup)
+// Function to make containers float below headers (for initial setup - desktop only)
 function makeContainersFloatIowa() {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
     const weatherContent = document.getElementById('weather-content-iowa');
     const rightSideContent = document.getElementById('rightsidehere_iowa');
     

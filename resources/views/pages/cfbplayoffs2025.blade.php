@@ -809,18 +809,143 @@
     }
     
     @media (max-width: 768px) {
+        .professional-weather-card {
+            padding: 10px !important;
+            margin: 5px 0 !important;
+        }
+        
+        .weather-card-header h5 {
+            font-size: 1.1rem !important;
+            margin-bottom: 10px !important;
+        }
+        
+        .weather-card-header h5 i {
+            font-size: 1rem !important;
+        }
+        
         .weather-main-info {
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
+        }
+        
+        .weather-main-icon {
+            width: 50px !important;
+            height: 50px !important;
         }
         
         .weather-temperature {
-            font-size: 2rem;
+            font-size: 1.5rem !important;
+            margin-bottom: 3px !important;
+        }
+        
+        .weather-condition {
+            font-size: 0.95rem !important;
         }
         
         .weather-stats-grid {
-            grid-template-columns: 1fr;
-            gap: 10px;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px !important;
+        }
+        
+        .weather-stat-item {
+            padding: 6px 4px !important;
+        }
+        
+        .stat-icon {
+            margin-bottom: 4px !important;
+        }
+        
+        .stat-icon i {
+            font-size: 0.9rem !important;
+        }
+        
+        .stat-value {
+            font-size: 0.95rem !important;
+            margin-bottom: 2px !important;
+        }
+        
+        .stat-label {
+            font-size: 0.7rem !important;
+            letter-spacing: 0.3px !important;
+        }
+        
+        .weather-location {
+            font-size: 0.85rem !important;
+            margin-bottom: 8px !important;
+        }
+        
+        .weather-description {
+            padding: 8px !important;
+        }
+        
+        .weather-description p {
+            font-size: 0.85rem !important;
+            line-height: 1.4 !important;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .professional-weather-card {
+            padding: 8px !important;
+            margin: 3px 0 !important;
+        }
+        
+        .weather-card-header h5 {
+            font-size: 1rem !important;
+            margin-bottom: 8px !important;
+        }
+        
+        .weather-main-icon {
+            width: 45px !important;
+            height: 45px !important;
+        }
+        
+        .weather-temperature {
+            font-size: 1.3rem !important;
+        }
+        
+        .weather-condition {
+            font-size: 0.9rem !important;
+        }
+        
+        .weather-stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        
+        .weather-stat-item {
+            padding: 5px 3px !important;
+        }
+        
+        .stat-icon {
+            margin-bottom: 3px !important;
+        }
+        
+        .stat-icon i {
+            font-size: 0.85rem !important;
+        }
+        
+        .stat-value {
+            font-size: 0.9rem !important;
+            margin-bottom: 1px !important;
+        }
+        
+        .stat-label {
+            font-size: 0.65rem !important;
+            letter-spacing: 0.2px !important;
+        }
+        
+        .weather-location {
+            font-size: 0.8rem !important;
+        }
+        
+        .weather-description {
+            padding: 6px !important;
+        }
+        
+        .weather-description p {
+            font-size: 0.8rem !important;
         }
     }
 
@@ -946,57 +1071,201 @@
 
 /* Mobile Responsive Styles */
 @media (max-width: 768px) {
+    /* Modal Dialog */
+    #synopsisModal .modal-dialog {
+        margin: 0.5rem !important;
+        max-width: calc(100% - 1rem) !important;
+    }
+    
+    #synopsisModal .modal-content {
+        border-radius: 8px !important;
+    }
+    
+    /* Modal Header */
+    #synopsisModal .modal-header {
+        padding: 12px 15px !important;
+    }
+    
+    #synopsisModal .modal-title {
+        font-size: 1rem !important;
+    }
+    
+    #synopsisModal .btn-close {
+        font-size: 1.5rem !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+    
+    /* Modal Body */
+    #synopsisModal .modal-body {
+        max-height: 75vh !important;
+        padding: 15px !important;
+    }
+    
+    #synopsisContent {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+    }
+    
+    /* Modal Margin Header */
     .modal-margin-header {
-        padding: 20px;
-        margin-bottom: 24px;
+        padding: 15px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    .modal-margin-content {
+        gap: 12px !important;
+        flex-wrap: wrap !important;
     }
     
     .modal-rating-section {
-        min-width: 60px;
+        min-width: 50px !important;
     }
     
     .modal-rating-number {
-        width: 35px;
-        height: 35px;
-        font-size: 1.2rem;
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 1.1rem !important;
+    }
+    
+    .modal-rating-stars .fas {
+        font-size: 1rem !important;
     }
     
     .modal-team-logo-container {
-        width: 60px;
-        height: 60px;
+        width: 50px !important;
+        height: 50px !important;
     }
     
     .modal-result-badge {
-        width: 35px;
-        height: 35px;
+        width: 32px !important;
+        height: 32px !important;
+    }
+    
+    .modal-result-icon {
+        width: 100% !important;
+        height: 100% !important;
     }
     
     .modal-title {
-        font-size: 1.1rem;
+        font-size: 1rem !important;
+    }
+    
+    .modal-title-section {
+        min-width: 150px !important;
+        flex: 1 1 100% !important;
+    }
+    
+    /* Modal Footer */
+    #synopsisModal .modal-footer {
+        padding: 10px 15px !important;
+    }
+    
+    #synopsisModal .modal-footer .btn {
+        font-size: 0.9rem !important;
+        padding: 8px 16px !important;
     }
 }
 
 @media (max-width: 480px) {
+    /* Modal Dialog */
+    #synopsisModal .modal-dialog {
+        margin: 0.25rem !important;
+        max-width: calc(100% - 0.5rem) !important;
+    }
+    
+    /* Modal Header */
+    #synopsisModal .modal-header {
+        padding: 10px 12px !important;
+    }
+    
+    #synopsisModal .modal-title {
+        font-size: 0.95rem !important;
+    }
+    
+    #synopsisModal .btn-close {
+        font-size: 1.3rem !important;
+        padding: 0.2rem 0.4rem !important;
+    }
+    
+    /* Modal Body */
+    #synopsisModal .modal-body {
+        max-height: 80vh !important;
+        padding: 12px !important;
+    }
+    
+    #synopsisContent {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+    }
+    
+    #synopsisContent p {
+        margin-bottom: 12px !important;
+    }
+    
+    /* Modal Margin Header */
+    .modal-margin-header {
+        padding: 12px !important;
+        margin-bottom: 15px !important;
+    }
+    
     .modal-margin-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 16px;
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 10px !important;
     }
     
     .modal-rating-section {
-        order: 1;
+        order: 1 !important;
+        min-width: auto !important;
+    }
+    
+    .modal-rating-number {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 1rem !important;
+    }
+    
+    .modal-rating-stars .fas {
+        font-size: 0.9rem !important;
+    }
+    
+    .modal-result-badge:first-of-type {
+        order: 2 !important;
+        width: 28px !important;
+        height: 28px !important;
     }
     
     .modal-team-logo-container {
-        order: 2;
+        order: 3 !important;
+        width: 45px !important;
+        height: 45px !important;
     }
     
     .modal-title-section {
-        order: 3;
+        order: 4 !important;
+        min-width: 100% !important;
+        margin-top: 5px !important;
     }
     
-    .modal-result-badge {
-        order: 4;
+    .modal-title-section .modal-title {
+        font-size: 0.95rem !important;
+        word-break: break-word !important;
+    }
+    
+    .modal-result-badge:last-of-type {
+        order: 5 !important;
+        width: 28px !important;
+        height: 28px !important;
+    }
+    
+    /* Modal Footer */
+    #synopsisModal .modal-footer {
+        padding: 8px 12px !important;
+    }
+    
+    #synopsisModal .modal-footer .btn {
+        font-size: 0.85rem !important;
+        padding: 6px 12px !important;
     }
 }
 
@@ -1289,6 +1558,8 @@ function loadTeamWeather(teamId, teamName, containerId) {
 
 // Global function to handle mobile layout for any team
 // Usage: handleMobileLayout(weatherContainerId, rightSideContainerId)
+// This function resets floating styles on mobile (pulls containers down) without moving DOM elements
+// On desktop, it does nothing to preserve floating functionality
 function handleMobileLayout(weatherContainerId = 'weather-container', rightSideContainerId = 'rightsidehere_texas') {
     const weatherContainer = document.getElementById(weatherContainerId);
     const rightSideContainer = document.getElementById(rightSideContainerId);
@@ -1297,40 +1568,58 @@ function handleMobileLayout(weatherContainerId = 'weather-container', rightSideC
     
     const isMobile = window.innerWidth <= 768;
     
+    // Find the parent content container that has floating styles applied
+    // weather-content-{team} is typically the parent of weather-container-{team}
+    let weatherContent = weatherContainer.closest('[id^="weather-content-"]');
+    if (!weatherContent) {
+        // Fallback: try to find by traversing up the DOM tree
+        weatherContent = weatherContainer.parentElement;
+        while (weatherContent && weatherContent !== document.body) {
+            if (weatherContent.id && weatherContent.id.includes('weather-content')) {
+                break;
+            }
+            weatherContent = weatherContent.parentElement;
+        }
+        // If still not found, use parent as fallback
+        if (!weatherContent || weatherContent === document.body) {
+            weatherContent = weatherContainer.parentElement;
+        }
+    }
+    
     if (isMobile) {
-        // Mobile: Move right side below weather container
-        if (!rightSideContainer.hasAttribute('data-moved')) {
-            // Store original parent for restoration
-            rightSideContainer.setAttribute('data-original-parent', rightSideContainer.parentNode.id || 'body');
-            rightSideContainer.setAttribute('data-moved', 'true');
-            
-            // Move right side content to appear after weather container
-            weatherContainer.parentNode.insertBefore(rightSideContainer, weatherContainer.nextSibling);
-            
-            // Add some spacing
-            rightSideContainer.style.marginTop = '20px';
-            
+        // Mobile: Reset floating styles to pull containers down (not floating)
+        // Only reset if containers are visible
+        if (weatherContent && weatherContent.style.display !== 'none') {
+            weatherContent.style.position = 'static';
+            weatherContent.style.top = 'auto';
+            weatherContent.style.left = 'auto';
+            weatherContent.style.width = 'auto';
+            weatherContent.style.zIndex = 'auto';
+            weatherContent.style.maxHeight = 'none';
+            weatherContent.style.overflowY = 'visible';
+            weatherContent.style.overflowX = 'visible';
+            weatherContent.style.background = 'transparent';
+            weatherContent.style.borderRadius = '0';
+            weatherContent.style.boxShadow = 'none';
+        }
+        
+        // Reset right side container styles
+        if (rightSideContainer && rightSideContainer.style.display !== 'none') {
+            rightSideContainer.style.position = 'static';
+            rightSideContainer.style.top = 'auto';
+            rightSideContainer.style.left = 'auto';
+            rightSideContainer.style.width = 'auto';
+            rightSideContainer.style.zIndex = 'auto';
+            rightSideContainer.style.maxHeight = 'none';
+            rightSideContainer.style.overflowY = 'visible';
+            rightSideContainer.style.overflowX = 'visible';
+            rightSideContainer.style.background = 'transparent';
+            rightSideContainer.style.borderRadius = '0';
+            rightSideContainer.style.boxShadow = 'none';
         }
     } else {
-        // Desktop: Move right side back to original position
-        if (rightSideContainer.hasAttribute('data-moved')) {
-            const originalParentId = rightSideContainer.getAttribute('data-original-parent');
-            if (originalParentId && originalParentId !== 'body') {
-                const originalParent = document.getElementById(originalParentId);
-                if (originalParent) {
-                    // Move back to original position
-                    originalParent.appendChild(rightSideContainer);
-                    
-                    // Remove mobile spacing
-                    rightSideContainer.style.marginTop = '0';
-                    
-                    // Clean up attributes
-                    rightSideContainer.removeAttribute('data-original-parent');
-                    rightSideContainer.removeAttribute('data-moved');
-                    
-                }
-            }
-        }
+        // Desktop: Do nothing - let floating styles remain intact
+        // Floating functionality will be handled by other functions (makeSingleContainerFloat, etc.)
     }
 }
 

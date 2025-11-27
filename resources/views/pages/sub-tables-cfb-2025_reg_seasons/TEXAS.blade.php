@@ -879,7 +879,7 @@ document.addEventListener('DOMContentLoaded', function() {
      <!-- Always visible headers -->
      <div style="margin: 20px 0;">
          <!-- Left Header - Weather -->
-         <div class="sports-data-header table-contents-header collapsed"  onclick="{{ (isset($margins) && $margins && count($margins) > 0) ? 'toggleRightSideContentTexas()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
+         <div class="sports-data-header table-contents-header collapsed"  onclick="{{ ((isset($margins) && $margins && count($margins) > 0) || (isset($injuries) && $injuries && count($injuries['injured_players']) > 0)) ? 'toggleWeatherContentTexas()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png); margin-bottom: 10px;">
              <h2 style="padding-top: 0px; font-size: 19px;">Game Weather</h2>
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
@@ -1450,7 +1450,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div style="margin: 30px 0 26px;">
          
          <!-- Right Header - Additional Data -->
-         <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($injuries) && $injuries && count($injuries['injured_players']) > 0) ? 'toggleRightSideContentTexas()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
+         <div class="sports-data-header table-contents-header collapsed" onclick="{{ ((isset($margins) && $margins && count($margins) > 0) || (isset($injuries) && $injuries && count($injuries['injured_players']) > 0)) ? 'toggleRightSideContentTexas()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
              <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
              <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
          </div>
@@ -1632,25 +1632,331 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
+// Hide and float containers on load, and handle resize/scroll (mirrors IOWA implementation)
+document.addEventListener('DOMContentLoaded', function() {
+    // Hide containers on first load
+    const weatherContent = document.getElementById('weather-content-texas');
+    const rightSideContent = document.getElementById('rightsidehere_texas');
+    
+    if (weatherContent) {
+        weatherContent.style.display = 'none';
+        weatherContent.style.visibility = 'hidden';
+    }
+    if (rightSideContent) {
+        rightSideContent.style.display = 'none';
+        rightSideContent.style.visibility = 'hidden';
+    }
+    
+    // Make containers float (but keep them hidden) - desktop only
+    if (window.innerWidth > 768) {
+        makeContainersFloatTexas();
+    } else {
+        // On mobile, ensure containers use static positioning and reset all floating styles
+        if (weatherContent) {
+            weatherContent.style.position = 'static';
+            weatherContent.style.top = 'auto';
+            weatherContent.style.left = 'auto';
+            weatherContent.style.width = 'auto';
+            weatherContent.style.zIndex = 'auto';
+            weatherContent.style.maxHeight = 'none';
+            weatherContent.style.overflowY = 'visible';
+            weatherContent.style.overflowX = 'visible';
+            weatherContent.style.background = 'transparent';
+            weatherContent.style.borderRadius = '0';
+            weatherContent.style.boxShadow = 'none';
+        }
+        if (rightSideContent) {
+            rightSideContent.style.position = 'static';
+            rightSideContent.style.top = 'auto';
+            rightSideContent.style.left = 'auto';
+            rightSideContent.style.width = 'auto';
+            rightSideContent.style.zIndex = 'auto';
+            rightSideContent.style.maxHeight = 'none';
+            rightSideContent.style.overflowY = 'visible';
+            rightSideContent.style.overflowX = 'visible';
+            rightSideContent.style.background = 'transparent';
+            rightSideContent.style.borderRadius = '0';
+            rightSideContent.style.boxShadow = 'none';
+        }
+    }
+    
+    // Ensure they stay hidden after floating setup
+    setTimeout(function() {
+        if (weatherContent) {
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+        if (rightSideContent) {
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
+        }
+    }, 100);
+    
+    // Recalculate positions on window resize
+    window.addEventListener('resize', function() {
+        const weatherContent = document.getElementById('weather-content-texas');
+        const rightSideContent = document.getElementById('rightsidehere_texas');
+        
+        // If switching to mobile, reset all positioning styles
+        if (window.innerWidth <= 768) {
+            if (weatherContent) {
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
+            if (rightSideContent) {
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
+        } else {
+            // If switching to desktop, apply floating
+            makeContainersFloatTexas();
+            // Re-float visible containers
+            if (weatherContent && weatherContent.style.display === 'block') {
+                makeSingleContainerFloatTexas('weather-content-texas');
+            }
+            if (rightSideContent && rightSideContent.style.display === 'block') {
+                makeSingleContainerFloatTexas('rightsidehere_texas');
+            }
+        }
+    });
+    
+    // Update positions on scroll to make containers follow headers (desktop only)
+    window.addEventListener('scroll', function() {
+        // Only apply floating on desktop (width > 768px)
+        if (window.innerWidth <= 768) {
+            return;
+        }
+        
+        const weatherEl = document.getElementById('weather-content-texas');
+        const rightEl = document.getElementById('rightsidehere_texas');
+        
+        // Only update if containers are visible
+        if (weatherEl && weatherEl.style.display === 'block') {
+            const weatherHeader = document.querySelector('[onclick="toggleWeatherContentTexas()"]');
+            if (weatherHeader) {
+                const headerRect = weatherHeader.getBoundingClientRect();
+                weatherEl.style.top = (headerRect.bottom + 10) + 'px';
+                weatherEl.style.left = headerRect.left + 'px';
+            }
+        }
+        
+        if (rightEl && rightEl.style.display === 'block') {
+            const rightHeader = document.querySelector('[onclick="toggleRightSideContentTexas()"]');
+            if (rightHeader) {
+                const headerRect = rightHeader.getBoundingClientRect();
+                rightEl.style.top = (headerRect.bottom + 10) + 'px';
+                rightEl.style.left = rightHeader.left + 'px';
+            }
+        }
+    });
+});
+
+// Function to match heights of floating containers
+function matchContainerHeightsTexas() {
+    const rightSideContainer = document.getElementById('rightsidehere_texas');
+    const weatherContent = document.getElementById('weather-content-texas');
+    const weatherCard = document.querySelector('#weather-content-texas .professional-weather-card');
+    
+    if (rightSideContainer && weatherContent) {
+        const rightSideVisible = rightSideContainer.style.display !== 'none' && rightSideContainer.offsetHeight > 0;
+        const weatherVisible = weatherContent.style.display !== 'none' && weatherContent.offsetHeight > 0;
+        
+        if (rightSideVisible && weatherVisible) {
+            const rightSideHeight = rightSideContainer.offsetHeight;
+            const weatherHeight = weatherContent.offsetHeight;
+            const maxHeight = Math.max(rightSideHeight, weatherHeight);
+            
+            rightSideContainer.style.height = maxHeight + 'px';
+            rightSideContainer.style.minHeight = maxHeight + 'px';
+            weatherContent.style.height = maxHeight + 'px';
+            weatherContent.style.minHeight = maxHeight + 'px';
+            
+            if (weatherCard) {
+                weatherCard.style.height = rightSideHeight + 'px';
+                weatherCard.style.minHeight = rightSideHeight + 'px';
+            }
+        } else {
+            rightSideContainer.style.height = 'auto';
+            rightSideContainer.style.minHeight = 'auto';
+            weatherContent.style.height = 'auto';
+            weatherContent.style.minHeight = 'auto';
+            
+            if (weatherCard) {
+                weatherCard.style.height = 'auto';
+                weatherCard.style.minHeight = 'auto';
+            }
+        }
+    }
+}
+
+// Call the height matching function after content loads
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() { matchContainerHeightsTexas(); }, 1000);
+    window.addEventListener('resize', function() {
+        setTimeout(function() { matchContainerHeightsTexas(); }, 100);
+    });
+});
+
+// Function to make a single container float below its header (desktop only)
+function makeSingleContainerFloatTexas(containerId) {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
+    const container = document.getElementById(containerId);
+    
+    if (container) {
+        let header;
+        if (containerId === 'weather-content-texas') {
+            header = document.querySelector('[onclick="toggleWeatherContentTexas()"]');
+        } else if (containerId === 'rightsidehere_texas') {
+            header = document.querySelector('[onclick="toggleRightSideContentTexas()"]');
+        }
+        
+        if (header) {
+            const headerRect = header.getBoundingClientRect();
+            container.style.position = 'fixed';
+            container.style.top = (headerRect.bottom + 10) + 'px';
+            container.style.left = headerRect.left + 'px';
+            container.style.width = headerRect.width + 'px';
+            container.style.zIndex = '1000';
+            container.style.background = 'white';
+            container.style.borderRadius = '8px';
+            container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            container.style.maxHeight = '80vh';
+            container.style.display = 'block';
+            container.style.visibility = 'visible';
+            
+            if (containerId === 'weather-content-texas') {
+                container.style.overflowY = 'hidden';
+                container.style.overflowX = 'hidden';
+                const gameInsightsContainer = document.getElementById('rightsidehere_texas');
+                const weatherCard = container.querySelector('.professional-weather-card');
+                if (weatherCard && gameInsightsContainer && gameInsightsContainer.style.display !== 'none') {
+                    const gameInsightsHeight = gameInsightsContainer.offsetHeight;
+                    weatherCard.style.height = gameInsightsHeight + 'px';
+                    weatherCard.style.minHeight = gameInsightsHeight + 'px';
+                } else if (weatherCard) {
+                    weatherCard.style.height = '400px';
+                    weatherCard.style.minHeight = '400px';
+                }
+            } else {
+                container.style.overflowY = 'auto';
+            }
+        }
+    }
+}
+
+// Function to make containers float below headers (for initial setup - desktop only)
+function makeContainersFloatTexas() {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
+    const weatherContent = document.getElementById('weather-content-texas');
+    const rightSideContent = document.getElementById('rightsidehere_texas');
+    
+    if (weatherContent) {
+        const weatherHeader = document.querySelector('[onclick="toggleWeatherContentTexas()"]');
+        if (weatherHeader) {
+            const headerRect = weatherHeader.getBoundingClientRect();
+            weatherContent.style.position = 'fixed';
+            weatherContent.style.top = (headerRect.bottom + 10) + 'px';
+            weatherContent.style.left = headerRect.left + 'px';
+            weatherContent.style.width = headerRect.width + 'px';
+            weatherContent.style.zIndex = '1000';
+            weatherContent.style.background = 'white';
+            weatherContent.style.borderRadius = '8px';
+            weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            weatherContent.style.maxHeight = '80vh';
+            weatherContent.style.overflowY = 'auto';
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+    }
+    
+    if (rightSideContent) {
+        const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentTexas()"]');
+        if (rightSideHeader) {
+            const headerRect = rightSideHeader.getBoundingClientRect();
+            rightSideContent.style.position = 'fixed';
+            rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
+            rightSideContent.style.left = headerRect.left + 'px';
+            rightSideContent.style.width = headerRect.width + 'px';
+            rightSideContent.style.zIndex = '1000';
+            rightSideContent.style.background = 'white';
+            rightSideContent.style.borderRadius = '8px';
+            rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            rightSideContent.style.maxHeight = '80vh';
+            rightSideContent.style.overflowY = 'auto';
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
+        }
+    }
+}
+
 // Function to toggle weather content independently
 function toggleWeatherContentTexas() {
     const weatherContent = document.getElementById('weather-content-texas');
     const weatherHeader = document.querySelector('[onclick="toggleWeatherContentTexas()"]');
     
     if (weatherContent) {
-        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
+        if (weatherContent.style.display === 'none' || weatherContent.style.display === '' || weatherContent.style.visibility === 'hidden') {
             weatherContent.style.display = 'block';
+            weatherContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (weatherHeader) {
                 weatherHeader.classList.remove('collapsed');
                 weatherHeader.classList.add('expanded');
             }
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatTexas('weather-content-texas');
+                setTimeout(function(){ matchContainerHeightsTexas(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
         } else {
             weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (weatherHeader) {
                 weatherHeader.classList.remove('expanded');
                 weatherHeader.classList.add('collapsed');
+            }
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsTexas(); }, 100);
             }
         }
     }
@@ -1662,19 +1968,42 @@ function toggleRightSideContentTexas() {
     const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentTexas()"]');
     
     if (rightSideContent) {
-        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
+        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '' || rightSideContent.style.visibility === 'hidden') {
             rightSideContent.style.display = 'block';
+            rightSideContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('collapsed');
                 rightSideHeader.classList.add('expanded');
             }
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatTexas('rightsidehere_texas');
+                setTimeout(function(){ matchContainerHeightsTexas(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
         } else {
             rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('expanded');
                 rightSideHeader.classList.add('collapsed');
+            }
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsTexas(); }, 100);
             }
         }
     }

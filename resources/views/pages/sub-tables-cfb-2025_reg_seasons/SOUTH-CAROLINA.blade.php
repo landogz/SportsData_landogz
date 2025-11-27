@@ -1654,7 +1654,7 @@ document.addEventListener('DOMContentLoaded', function() {
    
 });
 
-// Hide and float containers on load, and handle resize/scroll (mirrors IOWA implementation)
+// Hide and float containers on load, and handle resize/scroll (mirrors TEXAS implementation)
 document.addEventListener('DOMContentLoaded', function() {
     // Hide containers on first load
     const weatherContent = document.getElementById('weather-content-south-carolina');
@@ -1669,8 +1669,38 @@ document.addEventListener('DOMContentLoaded', function() {
         rightSideContent.style.visibility = 'hidden';
     }
     
-    // Make containers float (but keep them hidden)
-    makeContainersFloatSouthCarolina();
+    // Make containers float (but keep them hidden) - desktop only
+    if (window.innerWidth > 768) {
+        makeContainersFloatSouthCarolina();
+    } else {
+        // On mobile, ensure containers use static positioning and reset all floating styles
+        if (weatherContent) {
+            weatherContent.style.position = 'static';
+            weatherContent.style.top = 'auto';
+            weatherContent.style.left = 'auto';
+            weatherContent.style.width = 'auto';
+            weatherContent.style.zIndex = 'auto';
+            weatherContent.style.maxHeight = 'none';
+            weatherContent.style.overflowY = 'visible';
+            weatherContent.style.overflowX = 'visible';
+            weatherContent.style.background = 'transparent';
+            weatherContent.style.borderRadius = '0';
+            weatherContent.style.boxShadow = 'none';
+        }
+        if (rightSideContent) {
+            rightSideContent.style.position = 'static';
+            rightSideContent.style.top = 'auto';
+            rightSideContent.style.left = 'auto';
+            rightSideContent.style.width = 'auto';
+            rightSideContent.style.zIndex = 'auto';
+            rightSideContent.style.maxHeight = 'none';
+            rightSideContent.style.overflowY = 'visible';
+            rightSideContent.style.overflowX = 'visible';
+            rightSideContent.style.background = 'transparent';
+            rightSideContent.style.borderRadius = '0';
+            rightSideContent.style.boxShadow = 'none';
+        }
+    }
     
     // Ensure they stay hidden after floating setup
     setTimeout(function() {
@@ -1686,11 +1716,57 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Recalculate positions on window resize
     window.addEventListener('resize', function() {
-        makeContainersFloatSouthCarolina();
+        const weatherContent = document.getElementById('weather-content-south-carolina');
+        const rightSideContent = document.getElementById('rightsidehere_south-carolina');
+        
+        // If switching to mobile, reset all positioning styles
+        if (window.innerWidth <= 768) {
+            if (weatherContent) {
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
+            if (rightSideContent) {
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
+        } else {
+            // If switching to desktop, apply floating
+            makeContainersFloatSouthCarolina();
+            // Re-float visible containers
+            if (weatherContent && weatherContent.style.display === 'block') {
+                makeSingleContainerFloatSouthCarolina('weather-content-south-carolina');
+            }
+            if (rightSideContent && rightSideContent.style.display === 'block') {
+                makeSingleContainerFloatSouthCarolina('rightsidehere_south-carolina');
+            }
+        }
     });
     
-    // Update positions on scroll to make containers follow headers
+    // Update positions on scroll to make containers follow headers (desktop only)
     window.addEventListener('scroll', function() {
+        // Only apply floating on desktop (width > 768px)
+        if (window.innerWidth <= 768) {
+            return;
+        }
+        
         const weatherEl = document.getElementById('weather-content-south-carolina');
         const rightEl = document.getElementById('rightsidehere_south-carolina');
         
@@ -1709,7 +1785,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (rightHeader) {
                 const headerRect = rightHeader.getBoundingClientRect();
                 rightEl.style.top = (headerRect.bottom + 10) + 'px';
-                rightEl.style.left = headerRect.left + 'px';
+                rightEl.style.left = rightHeader.left + 'px';
             }
         }
     });
@@ -1761,8 +1837,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Function to make a single container float below its header
+// Function to make a single container float below its header (desktop only)
 function makeSingleContainerFloatSouthCarolina(containerId) {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
     const container = document.getElementById(containerId);
     
     if (container) {
@@ -1801,14 +1882,19 @@ function makeSingleContainerFloatSouthCarolina(containerId) {
                     weatherCard.style.minHeight = '400px';
                 }
             } else {
-                container.style.overflowY = 'hidden';
+                container.style.overflowY = 'auto';
             }
         }
     }
 }
 
-// Function to make containers float below headers (for initial setup)
+// Function to make containers float below headers (for initial setup - desktop only)
 function makeContainersFloatSouthCarolina() {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
     const weatherContent = document.getElementById('weather-content-south-carolina');
     const rightSideContent = document.getElementById('rightsidehere_south-carolina');
     
@@ -1858,24 +1944,43 @@ function toggleWeatherContentSouthCarolina() {
     const weatherHeader = document.querySelector('[onclick="toggleWeatherContentSouthCarolina()"]');
     
     if (weatherContent) {
-        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
+        if (weatherContent.style.display === 'none' || weatherContent.style.display === '' || weatherContent.style.visibility === 'hidden') {
             weatherContent.style.display = 'block';
+            weatherContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (weatherHeader) {
                 weatherHeader.classList.remove('collapsed');
                 weatherHeader.classList.add('expanded');
             }
-            // Float under header and sync heights (match Iowa behavior)
-            makeSingleContainerFloatSouthCarolina('weather-content-south-carolina');
-            setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatSouthCarolina('weather-content-south-carolina');
+                setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
         } else {
             weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (weatherHeader) {
                 weatherHeader.classList.remove('expanded');
                 weatherHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            }
         }
     }
 }
@@ -1886,24 +1991,43 @@ function toggleRightSideContentSouthCarolina() {
     const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentSouthCarolina()"]');
     
     if (rightSideContent) {
-        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
+        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '' || rightSideContent.style.visibility === 'hidden') {
             rightSideContent.style.display = 'block';
+            rightSideContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('collapsed');
                 rightSideHeader.classList.add('expanded');
             }
-            // Float under header and sync heights
-            makeSingleContainerFloatSouthCarolina('rightsidehere_south-carolina');
-            setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatSouthCarolina('rightsidehere_south-carolina');
+                setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
         } else {
             rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('expanded');
                 rightSideHeader.classList.add('collapsed');
             }
-            setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsSouthCarolina(); }, 100);
+            }
         }
     }
 }

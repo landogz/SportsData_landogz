@@ -1419,7 +1419,7 @@ document.addEventListener('DOMContentLoaded', function() {
    <div style="margin: 30px 0 26px;">
         
         <!-- Right Header - Additional Data -->
-        <div class="sports-data-header table-contents-header collapsed" onclick="{{ (isset($injuries) && $injuries && count($injuries['injured_players']) > 0) ? 'toggleRightSideContentPennSt()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
+        <div class="sports-data-header table-contents-header collapsed" onclick="{{ ((isset($margins) && $margins && count($margins) > 0) || (isset($injuries) && $injuries && count($injuries['injured_players']) > 0)) ? 'toggleRightSideContentPennSt()' : '' }}" style="padding: 20px 0px;background-image: url(/img/division.png);">
             <h2 style="padding-top: 0px; font-size: 19px;">Game Insights</h2>
             <div class="collapse-arrow" style="width: 25px;height: 25px;top: 51%;"></div>
         </div>
@@ -1621,25 +1621,186 @@ document.addEventListener('DOMContentLoaded', function() {
    
 });
 
+// Function to match heights of floating containers
+function matchContainerHeightsPennSt() {
+    const rightSideContainer = document.getElementById('rightsidehere_pennst');
+    const weatherContent = document.getElementById('weather-content-pennst');
+    const weatherCard = document.querySelector('#weather-content-pennst .professional-weather-card');
+    
+    if (rightSideContainer && weatherContent) {
+        const rightSideVisible = rightSideContainer.style.display !== 'none' && rightSideContainer.offsetHeight > 0;
+        const weatherVisible = weatherContent.style.display !== 'none' && weatherContent.offsetHeight > 0;
+        
+        if (rightSideVisible && weatherVisible) {
+            const rightSideHeight = rightSideContainer.offsetHeight;
+            const weatherHeight = weatherContent.offsetHeight;
+            const maxHeight = Math.max(rightSideHeight, weatherHeight);
+            
+            rightSideContainer.style.height = maxHeight + 'px';
+            rightSideContainer.style.minHeight = maxHeight + 'px';
+            weatherContent.style.height = maxHeight + 'px';
+            weatherContent.style.minHeight = maxHeight + 'px';
+            
+            if (weatherCard) {
+                weatherCard.style.height = rightSideHeight + 'px';
+                weatherCard.style.minHeight = rightSideHeight + 'px';
+            }
+        } else {
+            rightSideContainer.style.height = 'auto';
+            rightSideContainer.style.minHeight = 'auto';
+            weatherContent.style.height = 'auto';
+            weatherContent.style.minHeight = 'auto';
+            
+            if (weatherCard) {
+                weatherCard.style.height = 'auto';
+                weatherCard.style.minHeight = 'auto';
+            }
+        }
+    }
+}
+
+// Function to make a single container float below its header (desktop only)
+function makeSingleContainerFloatPennSt(containerId) {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
+    const container = document.getElementById(containerId);
+    
+    if (container) {
+        let header;
+        if (containerId === 'weather-content-pennst') {
+            header = document.querySelector('[onclick="toggleWeatherContentPennSt()"]');
+        } else if (containerId === 'rightsidehere_pennst') {
+            header = document.querySelector('[onclick="toggleRightSideContentPennSt()"]');
+        }
+        
+        if (header) {
+            const headerRect = header.getBoundingClientRect();
+            container.style.position = 'fixed';
+            container.style.top = (headerRect.bottom + 10) + 'px';
+            container.style.left = headerRect.left + 'px';
+            container.style.width = headerRect.width + 'px';
+            container.style.zIndex = '1000';
+            container.style.background = 'white';
+            container.style.borderRadius = '8px';
+            container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            container.style.maxHeight = '80vh';
+            container.style.display = 'block';
+            container.style.visibility = 'visible';
+            
+            if (containerId === 'weather-content-pennst') {
+                container.style.overflowY = 'hidden';
+                container.style.overflowX = 'hidden';
+                const gameInsightsContainer = document.getElementById('rightsidehere_pennst');
+                const weatherCard = container.querySelector('.professional-weather-card');
+                if (weatherCard && gameInsightsContainer && gameInsightsContainer.style.display !== 'none') {
+                    const gameInsightsHeight = gameInsightsContainer.offsetHeight;
+                    weatherCard.style.height = gameInsightsHeight + 'px';
+                    weatherCard.style.minHeight = gameInsightsHeight + 'px';
+                } else if (weatherCard) {
+                    weatherCard.style.height = '400px';
+                    weatherCard.style.minHeight = '400px';
+                }
+            } else {
+                container.style.overflowY = 'auto';
+            }
+        }
+    }
+}
+
+// Function to make containers float below headers (for initial setup - desktop only)
+function makeContainersFloatPennSt() {
+    // Only apply floating on desktop (width > 768px)
+    if (window.innerWidth <= 768) {
+        return;
+    }
+    
+    const weatherContent = document.getElementById('weather-content-pennst');
+    const rightSideContent = document.getElementById('rightsidehere_pennst');
+    
+    if (weatherContent) {
+        const weatherHeader = document.querySelector('[onclick="toggleWeatherContentPennSt()"]');
+        if (weatherHeader) {
+            const headerRect = weatherHeader.getBoundingClientRect();
+            weatherContent.style.position = 'fixed';
+            weatherContent.style.top = (headerRect.bottom + 10) + 'px';
+            weatherContent.style.left = headerRect.left + 'px';
+            weatherContent.style.width = headerRect.width + 'px';
+            weatherContent.style.zIndex = '1000';
+            weatherContent.style.background = 'white';
+            weatherContent.style.borderRadius = '8px';
+            weatherContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            weatherContent.style.maxHeight = '80vh';
+            weatherContent.style.overflowY = 'auto';
+            weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
+        }
+    }
+    
+    if (rightSideContent) {
+        const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentPennSt()"]');
+        if (rightSideHeader) {
+            const headerRect = rightSideHeader.getBoundingClientRect();
+            rightSideContent.style.position = 'fixed';
+            rightSideContent.style.top = (headerRect.bottom + 10) + 'px';
+            rightSideContent.style.left = headerRect.left + 'px';
+            rightSideContent.style.width = headerRect.width + 'px';
+            rightSideContent.style.zIndex = '1000';
+            rightSideContent.style.background = 'white';
+            rightSideContent.style.borderRadius = '8px';
+            rightSideContent.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            rightSideContent.style.maxHeight = '80vh';
+            rightSideContent.style.overflowY = 'auto';
+            rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
+        }
+    }
+}
+
 // Function to toggle weather content independently
 function toggleWeatherContentPennSt() {
     const weatherContent = document.getElementById('weather-content-pennst');
     const weatherHeader = document.querySelector('[onclick="toggleWeatherContentPennSt()"]');
     
     if (weatherContent) {
-        if (weatherContent.style.display === 'none' || weatherContent.style.display === '') {
+        if (weatherContent.style.display === 'none' || weatherContent.style.display === '' || weatherContent.style.visibility === 'hidden') {
             weatherContent.style.display = 'block';
+            weatherContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (weatherHeader) {
                 weatherHeader.classList.remove('collapsed');
                 weatherHeader.classList.add('expanded');
             }
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatPennSt('weather-content-pennst');
+                setTimeout(function(){ matchContainerHeightsPennSt(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                weatherContent.style.position = 'static';
+                weatherContent.style.top = 'auto';
+                weatherContent.style.left = 'auto';
+                weatherContent.style.width = 'auto';
+                weatherContent.style.zIndex = 'auto';
+                weatherContent.style.maxHeight = 'none';
+                weatherContent.style.overflowY = 'visible';
+                weatherContent.style.overflowX = 'visible';
+                weatherContent.style.background = 'transparent';
+                weatherContent.style.borderRadius = '0';
+                weatherContent.style.boxShadow = 'none';
+            }
         } else {
             weatherContent.style.display = 'none';
+            weatherContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (weatherHeader) {
                 weatherHeader.classList.remove('expanded');
                 weatherHeader.classList.add('collapsed');
+            }
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsPennSt(); }, 100);
             }
         }
     }
@@ -1651,42 +1812,110 @@ function toggleRightSideContentPennSt() {
     const rightSideHeader = document.querySelector('[onclick="toggleRightSideContentPennSt()"]');
     
     if (rightSideContent) {
-        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '') {
+        if (rightSideContent.style.display === 'none' || rightSideContent.style.display === '' || rightSideContent.style.visibility === 'hidden') {
             rightSideContent.style.display = 'block';
+            rightSideContent.style.visibility = 'visible';
             // Update header class to show expanded state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('collapsed');
                 rightSideHeader.classList.add('expanded');
             }
+            // Float under header and sync heights (desktop only)
+            if (window.innerWidth > 768) {
+                makeSingleContainerFloatPennSt('rightsidehere_pennst');
+                setTimeout(function(){ matchContainerHeightsPennSt(); }, 100);
+            } else {
+                // On mobile, reset all positioning styles to ensure visibility
+                rightSideContent.style.position = 'static';
+                rightSideContent.style.top = 'auto';
+                rightSideContent.style.left = 'auto';
+                rightSideContent.style.width = 'auto';
+                rightSideContent.style.zIndex = 'auto';
+                rightSideContent.style.maxHeight = 'none';
+                rightSideContent.style.overflowY = 'visible';
+                rightSideContent.style.overflowX = 'visible';
+                rightSideContent.style.background = 'transparent';
+                rightSideContent.style.borderRadius = '0';
+                rightSideContent.style.boxShadow = 'none';
+            }
         } else {
             rightSideContent.style.display = 'none';
+            rightSideContent.style.visibility = 'hidden';
             // Update header class to show collapsed state
             if (rightSideHeader) {
                 rightSideHeader.classList.remove('expanded');
                 rightSideHeader.classList.add('collapsed');
             }
+            if (window.innerWidth > 768) {
+                setTimeout(function(){ matchContainerHeightsPennSt(); }, 100);
+            }
         }
     }
 }
 
-// Add event listeners (Global - works for any team)
-window.addEventListener('resize', function() {
-    handleResize('weather-container-pennst', 'rightsidehere_pennst');
-});
+// Initialize floating containers on page load (desktop only)
 document.addEventListener('DOMContentLoaded', function() {
-    // Initial call
+    // Initialize floating positioning for containers
+    if (window.innerWidth > 768) {
+        makeContainersFloatPennSt();
+    }
+    
+    // Call height matching after content loads
+    setTimeout(function() { matchContainerHeightsPennSt(); }, 1000);
+    
+    // Update floating positions on scroll (desktop only)
+    window.addEventListener('scroll', function() {
+        if (window.innerWidth <= 768) return;
+        
+        const weatherEl = document.getElementById('weather-content-pennst');
+        const rightEl = document.getElementById('rightsidehere_pennst');
+        
+        // Only update if containers are visible
+        if (weatherEl && weatherEl.style.display === 'block') {
+            const weatherHeader = document.querySelector('[onclick="toggleWeatherContentPennSt()"]');
+            if (weatherHeader) {
+                const headerRect = weatherHeader.getBoundingClientRect();
+                weatherEl.style.top = (headerRect.bottom + 10) + 'px';
+                weatherEl.style.left = headerRect.left + 'px';
+            }
+        }
+        
+        if (rightEl && rightEl.style.display === 'block') {
+            const rightHeader = document.querySelector('[onclick="toggleRightSideContentPennSt()"]');
+            if (rightHeader) {
+                const headerRect = rightHeader.getBoundingClientRect();
+                rightEl.style.top = (headerRect.bottom + 10) + 'px';
+                rightEl.style.left = rightHeader.left + 'px';
+            }
+        }
+    });
+    
+    // Update floating positions on resize
+    window.addEventListener('resize', function() {
+        handleResize('weather-container-pennst', 'rightsidehere_pennst');
+        
+        // Re-initialize floating on desktop after resize
+        if (window.innerWidth > 768) {
+            const weatherContent = document.getElementById('weather-content-pennst');
+            const rightSideContent = document.getElementById('rightsidehere_pennst');
+            
+            if (weatherContent && weatherContent.style.display !== 'none') {
+                makeSingleContainerFloatPennSt('weather-content-pennst');
+            }
+            if (rightSideContent && rightSideContent.style.display !== 'none') {
+                makeSingleContainerFloatPennSt('rightsidehere_pennst');
+            }
+            setTimeout(function(){ matchContainerHeightsPennSt(); }, 100);
+        }
+    });
+    
+    // Initial call for mobile layout
     handleMobileLayout('weather-container-pennst', 'rightsidehere_pennst');
     
     // Call again after a short delay to ensure content is loaded
     setTimeout(function() {
         handleMobileLayout('weather-container-pennst', 'rightsidehere_pennst');
     }, 500);
-});
-
-// Initialize the new toggle functionality
-document.addEventListener('DOMContentLoaded', function() {
-    // Both headers are always visible, content toggles on click
-    console.log('Penn State page loaded with dual header functionality');
 });
 
 // Function to show synopsis modal
