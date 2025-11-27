@@ -402,6 +402,7 @@
                                             <option value="money.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'money.png') ? 'selected' : '' }}>Win</option>
                                             <option value="trash.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'trash.png') ? 'selected' : '' }}>Loss</option>
                                             <option value="push.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'push.png') ? 'selected' : '' }}>TIE</option>
+                                            <option value="checkactive.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'checkactive.png') ? 'selected' : '' }}>Active Check</option>
                                             <option value="noimage.png" {{ (isset($gdata['g1'][$row]['image_url']) && $gdata['g1'][$row]['image_url'] == 'noimage.png') ? 'selected' : '' }}>Blank</option>
                                         </select>
                                         <img id="g1-preview-{{ $row }}" 
@@ -424,6 +425,7 @@
                                             <option value="money.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'money.png') ? 'selected' : '' }}>Win</option>
                                             <option value="trash.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'trash.png') ? 'selected' : '' }}>Loss</option>
                                             <option value="push.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'push.png') ? 'selected' : '' }}>TIE</option>
+                                            <option value="checkactive.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'checkactive.png') ? 'selected' : '' }}>Active Check</option>
                                             <option value="noimage.png" {{ (isset($gdata['g2'][$row]['image_url']) && $gdata['g2'][$row]['image_url'] == 'noimage.png') ? 'selected' : '' }}>Blank</option>
                                         </select>
                                         <img id="g2-preview-{{ $row }}" 
@@ -446,6 +448,7 @@
                                             <option value="money.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'money.png') ? 'selected' : '' }}>Win</option>
                                             <option value="trash.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'trash.png') ? 'selected' : '' }}>Loss</option>
                                             <option value="push.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'push.png') ? 'selected' : '' }}>TIE</option>
+                                            <option value="checkactive.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'checkactive.png') ? 'selected' : '' }}>Active Check</option>
                                             <option value="noimage.png" {{ (isset($gdata['g3'][$row]['image_url']) && $gdata['g3'][$row]['image_url'] == 'noimage.png') ? 'selected' : '' }}>Blank</option>
                                         </select>
                                         <img id="g3-preview-{{ $row }}" 
