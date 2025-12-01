@@ -451,7 +451,36 @@ $teamStats[$teamName] = $baseQuery
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
     : 'Week 00';
 
-    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData'));
+    // Get header_wings data for divisions
+    // Default to regseason 2025 if not specified
+    $seasonType = request()->input('season_type', 'regseason');
+    $year = request()->input('year', '2025');
+    
+    $divisions = DB::table('header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->orderByRaw("FIELD(division_name, 'NFC East', 'NFC North', 'NFC South', 'NFC West', 'AFC East', 'AFC North', 'AFC South', 'AFC West')")
+        ->get()
+        ->keyBy('division_name');
+    
+    // Map division files to division names
+    $divisionMapping = [
+        'one' => 'NFC East',
+        'two' => 'NFC North',
+        'three' => 'NFC South',
+        'four' => 'NFC West',
+        'five' => 'AFC East',
+        'six' => 'AFC North',
+        'seven' => 'AFC South',
+        'eight' => 'AFC West'
+    ];
+    
+    $headerWingsData = [];
+    foreach ($divisionMapping as $fileKey => $divisionName) {
+        $headerWingsData[$fileKey] = $divisions->get($divisionName);
+    }
+
+    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData','headerWingsData'));
    
     // return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    

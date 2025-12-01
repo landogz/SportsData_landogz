@@ -188,6 +188,7 @@ class cfbtouchdownController extends Controller
             ->where('team_id', $id)
             ->where('game', 'today')
             ->first();
+
         
         if ($cfb4Data && $cfb4Data->Gdata) {
             $tendenciesData[$team] = [
@@ -577,7 +578,7 @@ $teamStats[$teamName] = $baseQuery
 
 }
 
-//  dd($marginsData);
+//  dd($tendenciesData);
 
     // Prepare data for the view
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
