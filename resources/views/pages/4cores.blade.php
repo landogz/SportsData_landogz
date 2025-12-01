@@ -375,7 +375,7 @@
           success: function(response) {
             $("#show_spotlight").html(response);
             $("#settings").DataTable({
-             order: [[0, 'asc']], // Order by the first column in descending order
+             order: [[0, 'desc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
           }

@@ -88,9 +88,9 @@ class nfltouchdownController extends Controller
     public function index2025_reg(){
 
         $fourcore = DB::table('alltimes')
-        // ->where('alltimes.sport', '4core NFL')
-        // ->where('alltimes.category', '4core')
-        ->where('id', '343')
+        ->where('alltimes.sport', 'LYear NFL')
+        ->where('alltimes.category', '4core')
+        // ->where('id', '343')
          ->orderBy('id', 'desc')
         ->limit(1)
         ->first(); 
