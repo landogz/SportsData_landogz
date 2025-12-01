@@ -81,8 +81,13 @@
 .equal_left_side h6{
     font-size:1rem;
 }
+@php
+    $category = $cfbHeaderWingsData['three'] ?? null;
+@endphp
+
 </style>
 
+@if($category)
 <div class="every-division-wrapper"  id="division_3">
 <div class="every-division-column-left" style="height: 100%;">
         <div class="d-flex justify-content-evenly align-items-center">
@@ -90,7 +95,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>Favs</h6>
                     @auth
-                    <h6>13-11</h6>
+                    <h6>{{ $category->favs }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -98,7 +103,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
                     @auth
-                    <h6>9-6</h6>
+                    <h6>{{ $category->h_favs }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -111,7 +116,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>DD HF</h6>
                     @auth
-                    <h6>6-3</h6>
+                    <h6>{{ $category->dd_hf }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -119,7 +124,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>H Dogs</h6>
                     @auth
-                    <h6>1-1</h6>
+                    <h6>{{ $category->h_dogs }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -135,7 +140,7 @@
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
                     @auth
-                    <h6>28-8</h6>
+                    <h6>{{ $category->su }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -143,7 +148,7 @@
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
                     @auth
-                    <h6>18-14</h6>
+                    <h6>{{ $category->ats }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -151,7 +156,7 @@
                 <div class="py-1">
                     <h6>OU</h6>
                     @auth
-                    <h6>20-16</h6>
+                    <h6>{{ $category->ou }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -175,7 +180,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs</h6>
                     @auth
-                    <h6>5-3</h6>
+                    <h6>{{ $category->dogs }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -183,7 +188,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>R Dog</h6>
                     @auth
-                    <h6>4-2</h6>
+                    <h6>{{ $category->r_dog }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -196,7 +201,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>DD RF</h6>
                     @auth
-                    <h6>1-3</h6>
+                    <h6>{{ $category->dd_rf }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -204,7 +209,7 @@
                 <div class="d-flex-col-one-inside">
                     <h6>R Favs</h6>
                     @auth
-                    <h6>5-5</h6>
+                    <h6>{{ $category->r_favs }}</h6>
                     @else
                     <h6 class="locked-table-cell" style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                     @endauth
@@ -215,3 +220,4 @@
     
 
 </div>
+@endif
