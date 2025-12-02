@@ -525,6 +525,12 @@
               <span>NFL 4 Core</span>
             </a>
           </li>
+          <!-- <li>
+            <a class="nav-link collapsed" href="{{ route('headerWings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>Header Wings</span>
+            </a>
+          </li> -->
           <li>
             <a class="nav-link collapsed" href="{{ route('nflgames.index') }}">
               <i class="bi bi-calendar-event"></i>
@@ -571,6 +577,12 @@
               <span>CFB 4 Core</span>
             </a>
           </li>
+          <!-- <li>
+            <a href="{{ route('cfbHeaderWings') }}" class="nav-link {{ request()->routeIs('cfbHeaderWings') ? 'active' : '' }}">
+              <i class="fas fa-table"></i>
+              <span>CFB Header Wings</span>
+            </a>
+          </li> -->
           <li>
             <a class="nav-link collapsed" href="{{ route('cbfgames.index') }}">
               <i class="bi bi-card-list"></i>

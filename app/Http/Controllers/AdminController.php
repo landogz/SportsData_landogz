@@ -699,6 +699,317 @@ public function updateSettings_nfl4(Request $request) {
     }
 }
 
+// Header Wings Admin Methods
+public function headerWings(Request $request){
+    // Define all NFL divisions in the correct order
+    $allDivisions = [
+        'NFC East', 'NFC North', 'NFC South', 'NFC West',
+        'AFC East', 'AFC North', 'AFC South', 'AFC West'
+    ];
+    
+    // Get filter parameters from request
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    // Get divisions data filtered by season_type and year
+    $divisions = DB::table('header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    // If no data exists for this combination, create default entries
+    if ($divisions->isEmpty()) {
+        foreach ($allDivisions as $divName) {
+            $conference = strpos($divName, 'NFC') !== false ? 'NFC' : 'AFC';
+            DB::table('header_wings')->insert([
+                'division_name' => $divName,
+                'conference' => $conference,
+                'season_type' => $seasonType,
+                'year' => $year,
+                'non_div_hf' => '0-0',
+                'non_div_rf' => '0-0',
+                'non_div_hd' => '0-0',
+                'non_div_rd' => '0-0',
+                'su' => '0-0',
+                'ats' => '0-0',
+                'ou' => '0-0',
+                'division_rank' => '',
+                'division_full_name' => $divName . ' Division',
+                'vs_divisions' => json_encode([]),
+                'created_at' => now(),
+                'updated_at' => now()
+            ]);
+        }
+        $divisions = DB::table('header_wings')
+            ->where('season_type', $seasonType)
+            ->where('year', $year)
+            ->get();
+    }
+    
+    // Order divisions according to the specified order
+    $divisionsOrdered = collect($allDivisions)->map(function($divName) use ($divisions) {
+        return $divisions->firstWhere('division_name', $divName);
+    })->filter()->values();
+    
+    // Get available season types and years for the filter dropdowns
+    $availableSeasons = DB::table('header_wings')
+        ->select('season_type')
+        ->distinct()
+        ->orderBy('season_type')
+        ->pluck('season_type');
+    
+    $availableYears = DB::table('header_wings')
+        ->select('year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->pluck('year');
+    
+    // Get all existing season_type and year combinations
+    $existingCombinations = DB::table('header_wings')
+        ->select('season_type', 'year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->orderBy('season_type')
+        ->get()
+        ->map(function($item) {
+            return [
+                'value' => $item->season_type . '_' . $item->year,
+                'label' => ucfirst($item->season_type) . ' ' . $item->year,
+                'season_type' => $item->season_type,
+                'year' => $item->year
+            ];
+        });
+    
+    // If this is an AJAX request just for combinations
+    if ($request->ajax() && $request->has('get_combinations_only')) {
+        return response()->json([
+            'status' => 200,
+            'combinations' => $existingCombinations
+        ]);
+    }
+    
+    return view('auth.admin.header-wings', [
+        'divisions' => $divisionsOrdered,
+        'allDivisions' => $allDivisions,
+        'currentSeasonType' => $seasonType,
+        'currentYear' => $year,
+        'availableSeasons' => $availableSeasons,
+        'availableYears' => $availableYears,
+        'existingCombinations' => $existingCombinations
+    ]);
+}
+
+public function headerWingsUpdate(Request $request){
+    $validated = $request->validate([
+        'id' => 'required|integer',
+        'field' => 'required|string',
+        'value' => 'nullable|string',
+    ]);
+    
+    $id = $validated['id'];
+    $field = $validated['field'];
+    $value = $validated['value'] ?? '';
+    
+    // Handle JSON fields
+    if ($field === 'vs_divisions') {
+        // Value is already JSON string, decode to validate
+        $decoded = json_decode($value, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Invalid JSON format.'
+            ]);
+        }
+    }
+    
+    $updated = DB::table('header_wings')
+        ->where('id', $id)
+        ->update([
+            $field => $value,
+            'updated_at' => now()
+        ]);
+    
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update.'
+        ]);
+    }
+}
+
+public function headerWingsGet(Request $request){
+    $id = $request->input('id');
+    
+    $division = DB::table('header_wings')
+        ->where('id', $id)
+        ->first();
+    
+    if ($division) {
+        return response()->json([
+            'status' => 200,
+            'vs_divisions' => json_decode($division->vs_divisions, true) ?? []
+        ]);
+    } else {
+        return response()->json([
+            'status' => 404,
+            'message' => 'Division not found.'
+        ]);
+    }
+}
+
+public function headerWingsGetData(Request $request){
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    // Define all NFL divisions in the correct order
+    $allDivisions = [
+        'NFC East', 'NFC North', 'NFC South', 'NFC West',
+        'AFC East', 'AFC North', 'AFC South', 'AFC West'
+    ];
+    
+    // Get divisions data filtered by season_type and year
+    $divisions = DB::table('header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    // Order divisions according to the specified order
+    $divisionsOrdered = collect($allDivisions)->map(function($divName) use ($divisions) {
+        return $divisions->firstWhere('division_name', $divName);
+    })->filter()->values();
+    
+    // Return HTML partial for AJAX
+    if ($request->ajax()) {
+        $html = view('auth.admin.header-wings-partial', [
+            'divisions' => $divisionsOrdered,
+            'allDivisions' => $allDivisions
+        ])->render();
+        
+        return response()->json([
+            'status' => 200,
+            'html' => $html
+        ]);
+    }
+    
+    return response()->json(['status' => 400, 'message' => 'Invalid request']);
+}
+
+public function headerWingsCheck(Request $request){
+    $seasonType = $request->input('season_type');
+    $year = $request->input('year');
+    
+    $exists = DB::table('header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->exists();
+    
+    return response()->json([
+        'exists' => $exists
+    ]);
+}
+
+public function headerWingsCreate(Request $request){
+    $validated = $request->validate([
+        'season_type' => 'required|string|in:regseason,playoffs',
+        'year' => 'required|string|size:4',
+    ]);
+    
+    $allDivisions = [
+        'NFC East', 'NFC North', 'NFC South', 'NFC West',
+        'AFC East', 'AFC North', 'AFC South', 'AFC West'
+    ];
+    
+    // Check if entries already exist
+    $exists = DB::table('header_wings')
+        ->where('season_type', $validated['season_type'])
+        ->where('year', $validated['year'])
+        ->exists();
+    
+    if ($exists) {
+        return response()->json([
+            'status' => 400,
+            'message' => 'Entries for this combination already exist.'
+        ]);
+    }
+    
+    // Define default vs_divisions for each division (3 divisions each)
+    $defaultVsDivisions = [
+        'NFC East' => [
+            ['division' => 'NFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'NFC North' => [
+            ['division' => 'NFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'NFC South' => [
+            ['division' => 'NFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'NFC West' => [
+            ['division' => 'NFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC East' => [
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC North' => [
+            ['division' => 'AFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC South' => [
+            ['division' => 'AFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC West' => [
+            ['division' => 'AFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ]
+    ];
+    
+    // Create entries for all divisions
+    foreach ($allDivisions as $divName) {
+        $conference = strpos($divName, 'NFC') !== false ? 'NFC' : 'AFC';
+        DB::table('header_wings')->insert([
+            'division_name' => $divName,
+            'conference' => $conference,
+            'season_type' => $validated['season_type'],
+            'year' => $validated['year'],
+            'non_div_hf' => '0-0',
+            'non_div_rf' => '0-0',
+            'non_div_hd' => '0-0',
+            'non_div_rd' => '0-0',
+            'su' => '0-0',
+            'ats' => '0-0',
+            'ou' => '0-0',
+            'division_rank' => '',
+            'division_full_name' => $divName . ' Division',
+            'vs_divisions' => json_encode($defaultVsDivisions[$divName] ?? []),
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+    }
+    
+    return response()->json([
+        'status' => 200,
+        'message' => 'Entries created successfully.'
+    ]);
+}
+
 // CFB 4-Core Admin Methods
 public function cfb4(){
      // Define CFB team groupings with team IDs as specified
@@ -764,7 +1075,8 @@ public function cfb4(){
      ->where('cfb4s.team_id', '-1') // Additional condition on 'game yday/today'
      ->get();
 
-     // Get all teams with sport_id = 1 and league_id = 2 for Foe dropdown
+     // Get ALL teams from teams table with sport_id = 1 and league_id = 2 for Play On dropdown
+     // This includes ALL teams, not just the ones in $cfbTeamGroupings
      $allCfbTeams = DB::table('teams')
          ->where('sport_id', 1)
          ->where('league_id', 2)
@@ -1128,9 +1440,9 @@ public function saveTendencies(Request $request, $id)
 public function getBoxes($id)
 {
     try {
-        // Get the team data with BoxesData
+        // Get the team data with BoxesData and RushingStats
         $team = DB::table('cfb4s')
-            ->select('id', 'team_id', 'BoxesData')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats')
             ->where('id', $id)
             ->where('game', 'today')
             ->first();
@@ -1148,6 +1460,14 @@ public function getBoxes($id)
             $decoded = json_decode($team->BoxesData, true);
             if ($decoded && is_array($decoded)) {
                 $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
             }
         }
         
@@ -1176,8 +1496,16 @@ public function saveBoxes(Request $request, $id)
             ], 400);
         }
         
+        // Extract RushingStats from boxesData
+        $rushingStats = null;
+        if (isset($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
         // Convert to JSON
         $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
         
         // Find the record first to verify it exists
         $record = DB::table('cfb4s')
@@ -1192,23 +1520,29 @@ public function saveBoxes(Request $request, $id)
             ], 404);
         }
         
-        // Update the BoxesData column
+        // Prepare update data
+        $updateData = ['BoxesData' => $boxesDataJson];
+        if ($rushingStatsJson !== null) {
+            $updateData['RushingStats'] = $rushingStatsJson;
+        }
+        
+        // Update the BoxesData and RushingStats columns
         $updated = DB::table('cfb4s')
             ->where('id', $id)
             ->where('game', 'today')
-            ->update(['BoxesData' => $boxesDataJson]);
+            ->update($updateData);
         
         if ($updated === false) {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to update database. BoxesData column may not exist. Please run migration.'
+                'message' => 'Failed to update database. BoxesData or RushingStats column may not exist. Please run migration.'
             ], 500);
         }
         
         return response()->json([
             'success' => true,
             'message' => 'Boxes data saved successfully',
-            'data' => $boxesData
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats])
         ]);
         
     } catch (\Exception $e) {
@@ -1343,9 +1677,9 @@ public function saveNfl4Tendencies(Request $request, $id)
 public function getNfl4Boxes($id)
 {
     try {
-        // Get the team data with BoxesData
+        // Get the team data with BoxesData and RushingStats
         $team = DB::table('nfl4s')
-            ->select('id', 'team_id', 'BoxesData')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats')
             ->where('id', $id)
             ->where('game', 'today')
             ->first();
@@ -1363,6 +1697,14 @@ public function getNfl4Boxes($id)
             $decoded = json_decode($team->BoxesData, true);
             if ($decoded && is_array($decoded)) {
                 $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
             }
         }
         
@@ -1391,8 +1733,16 @@ public function saveNfl4Boxes(Request $request, $id)
             ], 400);
         }
         
+        // Extract RushingStats from boxesData
+        $rushingStats = null;
+        if (isset($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
         // Convert to JSON
         $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
         
         // Find the record first to verify it exists
         $record = DB::table('nfl4s')
@@ -1407,23 +1757,29 @@ public function saveNfl4Boxes(Request $request, $id)
             ], 404);
         }
         
-        // Update the BoxesData column
+        // Prepare update data
+        $updateData = ['BoxesData' => $boxesDataJson];
+        if ($rushingStatsJson !== null) {
+            $updateData['RushingStats'] = $rushingStatsJson;
+        }
+        
+        // Update the BoxesData and RushingStats columns
         $updated = DB::table('nfl4s')
             ->where('id', $id)
             ->where('game', 'today')
-            ->update(['BoxesData' => $boxesDataJson]);
+            ->update($updateData);
         
         if ($updated === false) {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to update database. BoxesData column may not exist. Please run migration.'
+                'message' => 'Failed to update database. BoxesData or RushingStats column may not exist. Please run migration.'
             ], 500);
         }
         
         return response()->json([
             'success' => true,
             'message' => 'Boxes data saved successfully',
-            'data' => $boxesData
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats])
         ]);
         
     } catch (\Exception $e) {
@@ -9199,6 +9555,255 @@ public function updateHomeSettings(Request $request)
             'message' => 'Error updating home settings: ' . $e->getMessage()
         ], 500);
     }
+}
+
+// CFB Header Wings Management
+public function cfbHeaderWings(Request $request){
+    // Define all CFB categories in the correct order
+    $allCategories = [
+        'First Four',
+        'Knockin On The Door',
+        'Best Of the Rest',
+        'Dirty Dozen',
+        'Dirty Dozen 2',
+        'Sleeper Cell'
+    ];
+    
+    // Get filter parameters from request
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    // Get categories data filtered by season_type and year
+    $categories = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    // If no data exists for this combination, create default entries
+    if ($categories->isEmpty()) {
+        foreach ($allCategories as $catName) {
+            DB::table('cfb_header_wings')->insert([
+                'category_name' => $catName,
+                'season_type' => $seasonType,
+                'year' => $year,
+                'favs' => '0-0',
+                'h_favs' => '0-0',
+                'dd_hf' => '0-0',
+                'h_dogs' => '0-0',
+                'su' => '0-0',
+                'ats' => '0-0',
+                'ou' => '0-0',
+                'dogs' => '0-0',
+                'r_dog' => '0-0',
+                'dd_rf' => '0-0',
+                'r_favs' => '0-0',
+                'created_at' => now(),
+                'updated_at' => now()
+            ]);
+        }
+        $categories = DB::table('cfb_header_wings')
+            ->where('season_type', $seasonType)
+            ->where('year', $year)
+            ->get();
+    }
+    
+    // Order categories according to the specified order
+    $categoriesOrdered = collect($allCategories)->map(function($catName) use ($categories) {
+        return $categories->firstWhere('category_name', $catName);
+    })->filter()->values();
+    
+    // Get available season types and years for the filter dropdowns
+    $availableSeasons = DB::table('cfb_header_wings')
+        ->select('season_type')
+        ->distinct()
+        ->orderBy('season_type')
+        ->pluck('season_type');
+    
+    $availableYears = DB::table('cfb_header_wings')
+        ->select('year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->pluck('year');
+    
+    // Get all existing season_type and year combinations
+    $existingCombinations = DB::table('cfb_header_wings')
+        ->select('season_type', 'year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->orderBy('season_type')
+        ->get()
+        ->map(function($item) {
+            return [
+                'season_type' => $item->season_type,
+                'year' => $item->year,
+                'label' => ucfirst($item->season_type) . ' ' . $item->year
+            ];
+        });
+    
+    return view('auth.admin.cfb-header-wings', [
+        'categories' => $categoriesOrdered,
+        'allCategories' => $allCategories,
+        'currentSeasonType' => $seasonType,
+        'currentYear' => $year,
+        'availableSeasons' => $availableSeasons,
+        'availableYears' => $availableYears,
+        'existingCombinations' => $existingCombinations
+    ]);
+}
+
+public function cfbHeaderWingsUpdate(Request $request){
+    $validated = $request->validate([
+        'id' => 'required|integer',
+        'field' => 'required|string',
+        'value' => 'nullable|string',
+    ]);
+    
+    $id = $validated['id'];
+    $field = $validated['field'];
+    $value = $validated['value'] ?? '';
+    
+    $updated = DB::table('cfb_header_wings')
+        ->where('id', $id)
+        ->update([
+            $field => $value,
+            'updated_at' => now()
+        ]);
+    
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update.'
+        ]);
+    }
+}
+
+public function cfbHeaderWingsCheck(Request $request){
+    $seasonType = $request->input('season_type');
+    $year = $request->input('year');
+    
+    $exists = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->exists();
+    
+    return response()->json([
+        'exists' => $exists
+    ]);
+}
+
+public function cfbHeaderWingsCreate(Request $request){
+    $validated = $request->validate([
+        'season_type' => 'required|string|in:regseason,playoffs',
+        'year' => 'required|string|size:4',
+    ]);
+    
+    $allCategories = [
+        'First Four',
+        'Knockin On The Door',
+        'Best Of the Rest',
+        'Dirty Dozen',
+        'Dirty Dozen 2',
+        'Sleeper Cell'
+    ];
+    
+    // Check if combination already exists
+    $exists = DB::table('cfb_header_wings')
+        ->where('season_type', $validated['season_type'])
+        ->where('year', $validated['year'])
+        ->exists();
+    
+    if ($exists) {
+        return response()->json([
+            'status' => 400,
+            'message' => 'This combination already exists.'
+        ]);
+    }
+    
+    foreach ($allCategories as $catName) {
+        DB::table('cfb_header_wings')->insert([
+            'category_name' => $catName,
+            'season_type' => $validated['season_type'],
+            'year' => $validated['year'],
+            'favs' => '0-0',
+            'h_favs' => '0-0',
+            'dd_hf' => '0-0',
+            'h_dogs' => '0-0',
+            'su' => '0-0',
+            'ats' => '0-0',
+            'ou' => '0-0',
+            'dogs' => '0-0',
+            'r_dog' => '0-0',
+            'dd_rf' => '0-0',
+            'r_favs' => '0-0',
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+    }
+    
+    return response()->json([
+        'status' => 200,
+        'message' => 'New entries created successfully!'
+    ]);
+}
+
+public function cfbHeaderWingsGetData(Request $request) {
+    $allCategories = [
+        'First Four',
+        'Knockin On The Door',
+        'Best Of the Rest',
+        'Dirty Dozen',
+        'Dirty Dozen 2',
+        'Sleeper Cell'
+    ];
+    
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    $categories = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    $categoriesOrdered = collect($allCategories)->map(function($catName) use ($categories) {
+        return $categories->firstWhere('category_name', $catName);
+    })->filter()->values();
+    
+    // Return HTML partial for AJAX
+    if ($request->ajax()) {
+        $html = view('auth.admin.cfb-header-wings-partial', [
+            'categories' => $categoriesOrdered,
+            'allCategories' => $allCategories
+        ])->render();
+        
+        return response()->json([
+            'status' => 200,
+            'html' => $html
+        ]);
+    }
+    
+    return response()->json(['status' => 400, 'message' => 'Invalid request']);
+}
+
+public function getExistingCfbHeaderWingsCombinations() {
+    $existingCombinations = DB::table('cfb_header_wings')
+        ->select('season_type', 'year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->orderBy('season_type', 'asc')
+        ->get()
+        ->map(function($combo) {
+            return [
+                'season_type' => $combo->season_type,
+                'year' => $combo->year,
+                'label' => ucfirst($combo->season_type) . ' ' . $combo->year
+            ];
+        });
+    return response()->json($existingCombinations);
 }
 
 

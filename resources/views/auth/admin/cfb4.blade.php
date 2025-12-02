@@ -2340,6 +2340,7 @@ function hide_load(){
         $('#boxes_team_id').val(teamId);
         
         // Clear all input fields first
+        $('#rushing_home_rush, #rushing_home_oypr, #rushing_home_pass, #rushing_year_record, #rushing_away_rush, #rushing_away_dypr, #rushing_away_pass').val('');
         $('#sec_home, #sec_h_fav, #sec_h_dog, #sec_h_vrvg, #sec_away, #sec_a_fav, #sec_a_dog, #sec_awrvg, #sec_hm_off_away, #sec_2nd_bb_home, #sec_aw_off_home, #sec_2nd_bb_away').val('');
         $('#playoff_home, #playoff_h_fav, #playoff_h_dog, #playoff_h_vrvg, #playoff_away, #playoff_a_fav, #playoff_a_dog, #playoff_awrvg, #playoff_off_win, #playoff_off_loss, #playoff_vs_conf, #playoff_non_conf').val('');
         $('#all_home, #all_h_fav, #all_h_dog, #all_h_vrvg, #all_away, #all_a_fav, #all_a_dog, #all_awrvg, #all_off_win, #all_off_loss, #all_foe_off_win, #all_foe_off_loss').val('');
@@ -2427,6 +2428,26 @@ function hide_load(){
                         if (data.q4.favs != null && data.q4.favs !== '') $('#q4_favs').val(data.q4.favs);
                         if (data.q4.dogs != null && data.q4.dogs !== '') $('#q4_dogs').val(data.q4.dogs);
                     }
+                    
+                    // RushingStats section
+                    if (data.rushing_stats) {
+                        if (data.rushing_stats.home_rush != null && data.rushing_stats.home_rush !== '') $('#rushing_home_rush').val(data.rushing_stats.home_rush);
+                        if (data.rushing_stats.home_oypr != null && data.rushing_stats.home_oypr !== '') $('#rushing_home_oypr').val(data.rushing_stats.home_oypr);
+                        if (data.rushing_stats.home_pass != null && data.rushing_stats.home_pass !== '') $('#rushing_home_pass').val(data.rushing_stats.home_pass);
+                        // Combine year_record and win_total if they exist separately, or use combined field
+                        if (data.rushing_stats.year_record != null && data.rushing_stats.year_record !== '') {
+                            let yearRecordValue = data.rushing_stats.year_record;
+                            if (data.rushing_stats.win_total != null && data.rushing_stats.win_total !== '') {
+                                yearRecordValue += ' • ' + data.rushing_stats.win_total;
+                            }
+                            $('#rushing_year_record').val(yearRecordValue);
+                        } else if (data.rushing_stats.win_total != null && data.rushing_stats.win_total !== '') {
+                            $('#rushing_year_record').val(data.rushing_stats.win_total);
+                        }
+                        if (data.rushing_stats.away_rush != null && data.rushing_stats.away_rush !== '') $('#rushing_away_rush').val(data.rushing_stats.away_rush);
+                        if (data.rushing_stats.away_dypr != null && data.rushing_stats.away_dypr !== '') $('#rushing_away_dypr').val(data.rushing_stats.away_dypr);
+                        if (data.rushing_stats.away_pass != null && data.rushing_stats.away_pass !== '') $('#rushing_away_pass').val(data.rushing_stats.away_pass);
+                    }
                 }
             },
             error: function() {
@@ -2504,6 +2525,15 @@ function hide_load(){
                 away: $('#q4_away').val(),
                 favs: $('#q4_favs').val(),
                 dogs: $('#q4_dogs').val()
+            },
+            rushing_stats: {
+                home_rush: $('#rushing_home_rush').val(),
+                home_oypr: $('#rushing_home_oypr').val(),
+                home_pass: $('#rushing_home_pass').val(),
+                year_record: $('#rushing_year_record').val(),
+                away_rush: $('#rushing_away_rush').val(),
+                away_dypr: $('#rushing_away_dypr').val(),
+                away_pass: $('#rushing_away_pass').val()
             }
         };
         
@@ -2822,6 +2852,61 @@ function hide_load(){
                         }
                     }
                 </style>
+
+                    <!-- RUSHING STATS Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-running me-2"></i>
+                        RUSHING STATS
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-home me-2 text-primary"></i>Home Team Stats
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">RUSH</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_home_rush" placeholder="123">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">OYPR</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_home_oypr" placeholder="5.1">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">PASS</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_home_pass" placeholder="281">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-plane me-2 text-info"></i>Away Team Stats
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">RUSH</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_away_rush" placeholder="123">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">DYPR</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_away_dypr" placeholder="4.0">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">PASS</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_away_pass" placeholder="297">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ats-divider"></div>
+                        <div class="row g-4">
+                            <div class="col-md-12">
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Year, Record & Win Total</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_year_record" placeholder="2024 • 7-10 | 3rd • Win Total: 7.5">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                       <!-- Q4 Section -->
                       <div class="card ats-section-card">

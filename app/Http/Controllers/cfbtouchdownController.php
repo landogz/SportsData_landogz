@@ -188,6 +188,7 @@ class cfbtouchdownController extends Controller
             ->where('team_id', $id)
             ->where('game', 'today')
             ->first();
+
         
         if ($cfb4Data && $cfb4Data->Gdata) {
             $tendenciesData[$team] = [
@@ -577,7 +578,7 @@ $teamStats[$teamName] = $baseQuery
 
 }
 
-//  dd($marginsData);
+//  dd($tendenciesData);
 
     // Prepare data for the view
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
@@ -587,8 +588,46 @@ $teamStats[$teamName] = $baseQuery
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
     : 'Week 00';
 
+    // Get CFB header wings data (categories like First Four, Knockin On The Door, etc.)
+    $seasonType = request()->input('season_type', 'regseason');
+    $year = request()->input('year', '2025');
 
-    return view('pages.cfbplayoffs2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','weatherData','injuriesData','marginsData','games','teamStats','tendenciesData','boxesData'));
+    $categories = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->orderByRaw("FIELD(category_name, 'First Four', 'Knockin On The Door', 'Best Of the Rest', 'Dirty Dozen', 'Dirty Dozen 2', 'Sleeper Cell')")
+        ->get()
+        ->keyBy('category_name');
+
+    // Map category files to category names
+    $categoryMapping = [
+        'one'   => 'First Four',
+        'two'   => 'Knockin On The Door',
+        'three' => 'Best Of the Rest',
+        'four'  => 'Dirty Dozen',
+        'five'  => 'Dirty Dozen 2',
+        'six'   => 'Sleeper Cell',
+    ];
+
+    $cfbHeaderWingsData = [];
+    foreach ($categoryMapping as $fileKey => $categoryName) {
+        $cfbHeaderWingsData[$fileKey] = $categories->get($categoryName);
+    }
+
+    return view('pages.cfbplayoffs2025', compact(
+        'fourcorewinCount',
+        'fourcorelossCount',
+        'fourcorerecordDate',
+        'fourcoreprofit',
+        'weatherData',
+        'injuriesData',
+        'marginsData',
+        'games',
+        'teamStats',
+        'tendenciesData',
+        'boxesData',
+        'cfbHeaderWingsData'
+    ));
    
         // return view('pages.cfbplayoffs');
     }

@@ -219,6 +219,23 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/nfl4/{id}/save-tendencies', [AdminController::class, 'saveNfl4Tendencies'])->name('nfl4.saveTendencies')->middleware('auth');
 	Route::get('/nfl4/{id}/get-boxes', [AdminController::class, 'getNfl4Boxes'])->name('nfl4.getBoxes')->middleware('auth');
 	Route::post('/nfl4/{id}/save-boxes', [AdminController::class, 'saveNfl4Boxes'])->name('nfl4.saveBoxes')->middleware('auth');
+	
+	// Header Wings routes
+	Route::get('/header-wings', [AdminController::class, 'headerWings'])->name('headerWings')->middleware('auth');
+	Route::post('/header-wings/update', [AdminController::class, 'headerWingsUpdate'])->name('headerWings.update')->middleware('auth');
+	Route::get('/header-wings/get', [AdminController::class, 'headerWingsGet'])->name('headerWings.get')->middleware('auth');
+	Route::get('/header-wings/get-data', [AdminController::class, 'headerWingsGetData'])->name('headerWings.getData')->middleware('auth');
+	Route::get('/header-wings/check', [AdminController::class, 'headerWingsCheck'])->name('headerWings.check')->middleware('auth');
+	Route::post('/header-wings/create', [AdminController::class, 'headerWingsCreate'])->name('headerWings.create')->middleware('auth');
+	Route::get('/header-wings/get-combinations', [AdminController::class, 'getExistingHeaderWingsCombinations'])->name('headerWings.getExistingCombinations')->middleware('auth');
+	
+	// CFB Header Wings Routes
+	Route::get('/cfb-header-wings', [AdminController::class, 'cfbHeaderWings'])->name('cfbHeaderWings')->middleware('auth');
+	Route::post('/cfb-header-wings/update', [AdminController::class, 'cfbHeaderWingsUpdate'])->name('cfbHeaderWings.update')->middleware('auth');
+	Route::get('/cfb-header-wings/get-data', [AdminController::class, 'cfbHeaderWingsGetData'])->name('cfbHeaderWings.getData')->middleware('auth');
+	Route::get('/cfb-header-wings/check', [AdminController::class, 'cfbHeaderWingsCheck'])->name('cfbHeaderWings.check')->middleware('auth');
+	Route::post('/cfb-header-wings/create', [AdminController::class, 'cfbHeaderWingsCreate'])->name('cfbHeaderWings.create')->middleware('auth');
+	Route::get('/cfb-header-wings/get-combinations', [AdminController::class, 'getExistingCfbHeaderWingsCombinations'])->name('cfbHeaderWings.getExistingCombinations')->middleware('auth');
 
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
