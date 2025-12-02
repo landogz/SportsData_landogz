@@ -236,7 +236,6 @@ $games[$teamName] = DB::query()
     ->orderBy('event_datetime_input', 'asc')
     ->get();
 
-
 $subQuery = DB::table('odds as main_odds')
     ->leftJoin('odds as related_odds', 'main_odds.event_id', '=', 'related_odds.event_id')
     ->where('main_odds.team_id', $teamId)
