@@ -93,7 +93,7 @@ class NFLmins extends Controller
             'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
             'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
             'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
-            'AFC West' => ['Denver', 'Kansas City', 'San Diego', 'Oakland']
+            'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
         ];
 
         // Create a mapping from full team names to team nicknames
@@ -128,8 +128,8 @@ class NFLmins extends Controller
             'Tennessee' => 'Titans',
             'Denver' => 'Broncos',
             'Kansas City' => 'Chiefs',
-            'San Diego' => 'Chargers',
-            'Oakland' => 'Raiders'
+            'LAChargers' => 'Los Angeles Chargers',
+            'Las Vegas' => 'Las Vegas Raiders'
         ];
 
         // Arrange teams in the same order as /nfl4 admin
@@ -137,7 +137,7 @@ class NFLmins extends Controller
         foreach ($nflDivisions as $division => $teamNames) {
             foreach ($teamNames as $fullTeamName) {
                 $teamNickname = $teamNameMapping[$fullTeamName] ?? $fullTeamName;
-                
+              
                 // Find teams by nickname
                 $teams = $allCombinedData->filter(function($team) use ($teamNickname) {
                     return strtolower($team->team_nickname) === strtolower($teamNickname);
@@ -209,6 +209,7 @@ class NFLmins extends Controller
             ->where('game', 'today')
             ->get();
 
+            
         return view('pages.nfl4core', compact('combinedData', 'zeroTeamData', 'series5Teams', 'series4Teams', 'sleeperCellTeams'));
     }
 
@@ -230,7 +231,7 @@ class NFLmins extends Controller
             'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
             'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
             'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
-            'AFC West' => ['Denver', 'Kansas City', 'San Diego', 'Oakland']
+            'AFC West' => ['Denver', 'Kansas City', 'LA Chargers', 'Las Vegas']
         ];
 
         // Create a mapping from full team names to team nicknames
@@ -265,8 +266,8 @@ class NFLmins extends Controller
             'Tennessee' => 'Titans',
             'Denver' => 'Broncos',
             'Kansas City' => 'Chiefs',
-            'San Diego' => 'Chargers',
-            'Oakland' => 'Raiders'
+            'LA Chargers' => 'Chargers',
+            'Las Vegas' => 'Raiders'
         ];
 
         // Arrange teams in the same order as /nfl4 admin
