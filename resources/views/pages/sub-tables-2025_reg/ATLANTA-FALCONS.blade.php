@@ -415,7 +415,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
-                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right">9/6</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>20 - 23</td>
@@ -450,11 +450,11 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr>
                 <td class="first-column">@ Minnesota</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
-                <td class="categories-border-right">9/14</td>
+                <td class="categories-border-right">9/13</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>22 - 6</td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3'</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3</td>
                 <td class="categories-border-right">ADW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -486,7 +486,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr>
                 <td class="first-column">@ Carolina •</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">9/21</td>
+                <td class="categories-border-right">9/20</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>&lrm; &lrm; 0 - 30</td>
@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y4</td>
-                <td class="categories-border-right">9/28</td>
+                <td class="categories-border-right">9/27</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34 - 27</td>
@@ -564,11 +564,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr>
                 <td class="first-column">BUFFALO M</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
-                <td class="categories-border-right">10/13</td>
+                <td class="categories-border-right">10/12</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24 - 14</td>
-                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3</td>
+                <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;3'</td>
                 <td class="categories-border-right">HDW</td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -585,7 +585,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 @auth
                 <td>
                     <div style="display: flex; align-items: baseline;">
-                        <span style="width: 15px;text-align: left;flex-shrink: 0;">49</span>
+                        <span style="width: 15px;text-align: left;flex-shrink: 0;">49'</span>
                         <span style="flex-grow: 1; text-align: left; padding-left: 5px;">Und</span>
                     </div>
                 </td>
