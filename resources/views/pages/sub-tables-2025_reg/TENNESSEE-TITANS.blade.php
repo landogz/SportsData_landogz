@@ -860,7 +860,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;width: 100%;">
                             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;">
-                            <h6>TITANS Q3 TENDENCIES</h6>
+                            <h6>TITANS Q4 TENDENCIES</h6>
                             </div>
                         </th>
                         <th colspan="1" style="padding-bottom: 0px;margin-bottom: 0px;">
