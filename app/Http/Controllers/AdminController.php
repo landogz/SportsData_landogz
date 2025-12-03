@@ -352,7 +352,7 @@ public function nfl4(){
          'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
          'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
          'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
-         'AFC West' => ['Denver', 'Kansas City', 'San Diego', 'Oakland']
+         'AFC West' => ['Denver', 'Kansas City', 'LA Chargers', 'Las Vegas']
      ];
 
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
@@ -362,6 +362,7 @@ public function nfl4(){
      ->where('nfl4s.game', 'today') // Additional condition on 'game yday/today'
      ->get();
 
+  
      // Group teams by division
      $teamsWithNfl4 = collect();
      foreach ($nflDivisions as $division => $teamNames) {
