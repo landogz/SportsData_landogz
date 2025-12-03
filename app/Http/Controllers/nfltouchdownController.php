@@ -285,25 +285,25 @@ END AS straight_up_result
         "),
         DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
  DB::raw("
-    CASE
-        WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
-        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
-            THEN CONCAT(
-                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
-                \"' UND\"
-            )
-        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
-            THEN CONCAT(
-                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
-                \"' OVR\"
-            )
-        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
-            THEN CONCAT(
-                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
-                \"' Tie\"
-            )
-        ELSE ''
-    END AS over_under_result
+CASE
+    WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
+    WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
+        THEN CONCAT(
+            FLOOR(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2))),
+            CHAR(39), ' OVR'
+        )
+    WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
+        THEN CONCAT(
+            FLOOR(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2))),
+            CHAR(39), ' UND'
+        )
+    WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
+        THEN CONCAT(
+            FLOOR(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2))),
+            CHAR(39), ' Tie'
+        )
+    ELSE ''
+END AS over_under_result
 "),
         DB::raw("CASE WHEN odds_data.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
         DB::raw("CASE WHEN odds_data.game > 0 THEN 'F' WHEN odds_data.game < 0 THEN 'D' ELSE NULL END AS DF"),
