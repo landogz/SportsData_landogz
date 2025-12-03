@@ -706,7 +706,7 @@ a:hover{
                                         @php
                                             // Get the foe_play team data to display logo and team_name
                                             $foePlayTeam = DB::table('teams')
-                                                ->where('team_id', $data->foe_play)
+                                                ->where('id', $data->foe_play)
                                                 ->first();
                                         @endphp
                                         @if($foePlayTeam)
@@ -811,7 +811,7 @@ a:hover{
                                         @php
                                             // Get the foe team data to display logo and team_name
                                             $foeTeam = DB::table('teams')
-                                                ->where('team_id', $data->foe)
+                                                ->where('id', $data->foe)
                                                 ->first();
                                         @endphp
                                         @if($foeTeam)
