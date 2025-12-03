@@ -451,6 +451,7 @@ $query2 = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
+    ->where('ue2.is_manual', '!=',1)
     ->where('ue2.game_date', '<=', Carbon::now())
     ->whereNotExists(function ($sub) use ($teamId) {
         $sub->select(DB::raw(1))
