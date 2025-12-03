@@ -585,7 +585,7 @@ document.addEventListener('DOMContentLoaded', function() {
            @auth
            <td>
                <div style="display: flex; align-items: baseline;">
-                   <span style="width: 15px;text-align: left;flex-shrink: 0;">44'</span>
+                   <span style="width: 15px;text-align: left;flex-shrink: 0;">44' Und</span>
                    <span style="flex-grow: 1; text-align: left; padding-left: 5px;">&nbsp;</span>
                </div>
            </td>
