@@ -42,7 +42,7 @@
                 @php
                     // Get the foe_play team data to display logo and team_name
                     $foePlayTeam = DB::table('teams')
-                        ->where('id', $data->foe_play)
+                        ->where('team_id', $data->foe_play)
                         ->first();
                 @endphp
                 @if($foePlayTeam)
@@ -147,7 +147,7 @@
                 @php
                     // Get the foe team data to display logo and team_name
                     $foeTeam = DB::table('teams')
-                        ->where('id', $data->foe)
+                        ->where('team_id', $data->foe)
                         ->first();
                 @endphp
                 @if($foeTeam)
