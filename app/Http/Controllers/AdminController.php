@@ -367,9 +367,9 @@ public function nfl4(){
      $teamsWithNfl4 = collect();
      foreach ($nflDivisions as $division => $teamNames) {
          foreach ($teamNames as $teamName) {
-            // if($teamNames == 'LAChargers') {
-            //     $teamName = 'LA Chargers';
-            // }
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
              $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
              if ($team) {
                  $team->division = $division;
@@ -389,9 +389,9 @@ public function nfl4(){
      $teamsWithNfl4_yesterday = collect();
      foreach ($nflDivisions as $division => $teamNames) {
          foreach ($teamNames as $teamName) {
-            // if($teamNames == 'LAChargers') {
-            //     $teamName = 'LA Chargers';
-            // }
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
              $team = $allTeamsWithNfl4_yesterday->where('team_name', $teamName)->first();
              if ($team) {
                  $team->division = $division;
