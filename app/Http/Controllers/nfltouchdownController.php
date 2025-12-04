@@ -287,21 +287,40 @@ END AS straight_up_result
  DB::raw("
 CASE
     WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
+
     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
         THEN CONCAT(
             FLOOR(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2))),
-            CHAR(39), ' OVR'
+            CASE 
+                WHEN MOD(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                    THEN ''      -- whole number → no '
+                ELSE CHAR(39)   -- has .5 → add '
+            END,
+            ' OVR'
         )
+
     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
         THEN CONCAT(
             FLOOR(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2))),
-            CHAR(39), ' UND'
+            CASE 
+                WHEN MOD(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                    THEN ''
+                ELSE CHAR(39)
+            END,
+            ' UND'
         )
+
     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
         THEN CONCAT(
             FLOOR(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2))),
-            CHAR(39), ' Tie'
+            CASE 
+                WHEN MOD(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                    THEN ''
+                ELSE CHAR(39)
+            END,
+            ' Tie'
         )
+
     ELSE ''
 END AS over_under_result
 "),
@@ -397,7 +416,7 @@ $upcomingEvents = DB::table('upcoming_events as ue1')
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
     ->where('ue2.game_date', '>=', Carbon::now())
-    ->where('ue2.is_manual', '!=',1)
+    // ->where('ue2.is_manual', '!=',1)
     ->whereNotExists(function ($sub) use ($teamId) {
         $sub->select(DB::raw(1))
             ->from('odds as o1')

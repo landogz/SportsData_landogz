@@ -74,18 +74,47 @@ class StoreUpcomingEvents extends Command
                 DB::raw("TRUNCATE((od1.game * -1), 0) AS game_line"),
 
                 // O/U RESULT
-                DB::raw("
-                    CASE
-                        WHEN sc.away_score IS NULL OR sc.home_score IS NULL THEN ''
-                        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) > (sc.away_score + sc.home_score)
-                            THEN CONCAT(SUBSTRING(od1.ov_un, 2), ' Und')
-                        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) < (sc.away_score + sc.home_score)
-                            THEN CONCAT(SUBSTRING(od1.ov_un, 2), ' OVR')
-                        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) = (sc.away_score + sc.home_score)
-                            THEN CONCAT(SUBSTRING(od1.ov_un, 2), ' Tie')
-                        ELSE ''
-                    END AS over_under_result
-                "),
+              DB::raw("
+    CASE
+        WHEN sc.away_score IS NULL OR sc.home_score IS NULL THEN ''
+
+        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) > (sc.away_score + sc.home_score)
+            THEN CONCAT(
+                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+                CASE 
+                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                        THEN ''
+                        ELSE CHAR(39)
+                END,
+                ' OVR'
+            )
+
+        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) < (sc.away_score + sc.home_score)
+            THEN CONCAT(
+                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+                CASE 
+                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                        THEN ''
+                        ELSE CHAR(39)
+                END,
+                ' UND'
+            )
+
+        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) = (sc.away_score + sc.home_score)
+            THEN CONCAT(
+                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+                CASE 
+                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                        THEN ''
+                        ELSE CHAR(39)
+                END,
+                ' Tie'
+            )
+
+        ELSE ''
+    END AS over_under_result
+"),
+
 
                 DB::raw("'' AS RH"),
                 DB::raw("'' AS DF"),
