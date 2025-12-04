@@ -136,7 +136,7 @@ class InjuriesController extends Controller
                 'team_id' => 'required|integer',
                 'first_name' => 'required|string|max:255',
                 'last_name' => 'required|string|max:255',
-                'position' => 'required|string|in:QB,RB,WR,OL,C,DL,LB,DB,CB,P,PK',
+                'position' => 'required|string|in:QB,RB,WR,TE,OL,C,G,T,DL,DE,DT,LB,DB,CB,S,FS,SS,P,PK,K,LS,FB',
                 'status' => 'required|string|in:Doubtful,Game Time,Out,Probable,Personal,Questions,Unknown'
             ]);
 
@@ -210,7 +210,7 @@ class InjuriesController extends Controller
                     'team_id' => 'required|integer',
                     'first_name' => 'required|string|max:255',
                     'last_name' => 'required|string|max:255',
-                    'position' => 'required|string|in:QB,RB,WR,OL,C,DL,LB,DB,CB,P,PK',
+                    'position' => 'required|string|in:QB,RB,WR,TE,OL,C,G,T,DL,DE,DT,LB,DB,CB,S,FS,SS,P,PK,K,LS,FB',
                     'status' => 'required|string|in:Doubtful,Game Time,Out,Probable,Personal,Questions,Unknown'
                 ]);
 
