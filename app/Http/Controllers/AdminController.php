@@ -367,13 +367,17 @@ public function nfl4(){
      $teamsWithNfl4 = collect();
      foreach ($nflDivisions as $division => $teamNames) {
          foreach ($teamNames as $teamName) {
-             $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
-             if ($team) {
-                 $team->division = $division;
-                 $teamsWithNfl4->push($team);
-             }
-         }
-     }
+            if($teamName == 'LAChargers') {
+                $team = $allTeamsWithNfl4->where('team_name', 'Los Angeles Chargers')->first();
+            } else {
+                $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
+            }
+            if ($team) {
+                $team->division = $division;
+                $teamsWithNfl4->push($team);
+            }
+        }
+    }
 
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
      $allTeamsWithNfl4_yesterday = DB::table('nfl4s')
