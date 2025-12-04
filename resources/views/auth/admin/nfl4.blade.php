@@ -371,7 +371,7 @@
                                                                   @if(isset($team->foe_play) && $team->foe_play)
                                                                       @php
                                                                           $foePlayTeam = DB::table('teams')
-                                                                              ->where('team_id', $team->foe_play)
+                                                                              ->where('id', $team->foe_play)
                                                                               ->first();
                                                                       @endphp
                                                                       @if($foePlayTeam)
@@ -425,7 +425,7 @@
                                                                   @if($team->foe)
                                                                       @php
                                                                           $foeTeam = DB::table('teams')
-                                                                              ->where('team_id', $team->foe)
+                                                                              ->where('id', $team->foe)
                                                                               ->first();
                                                                       @endphp
                                                                       @if($foeTeam)
@@ -562,7 +562,7 @@
                                                                   @if(isset($team->foe_play) && $team->foe_play)
                                                                       @php
                                                                           $foePlayTeam = DB::table('teams')
-                                                                              ->where('team_id', $team->foe_play)
+                                                                              ->where('id', $team->foe_play)
                                                                               ->first();
                                                                       @endphp
                                                                       @if($foePlayTeam)

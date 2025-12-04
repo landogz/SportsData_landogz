@@ -128,8 +128,8 @@ class NFLmins extends Controller
             'Tennessee' => 'Titans',
             'Denver' => 'Broncos',
             'Kansas City' => 'Chiefs',
-            'LA Chargers' => 'Chargers',
-            'Las Vegas' => 'Raiders'
+            'LA Chargers' => 'Los Angeles Chargers',
+            'Las Vegas' => 'Las Vegas Raiders'
         ];
 
         // Arrange teams in the same order as /nfl4 admin
@@ -150,6 +150,8 @@ class NFLmins extends Controller
                 }
             }
         }
+
+        
 
         // If no data found with the division logic, just return all data
         if ($combinedData->isEmpty()) {
