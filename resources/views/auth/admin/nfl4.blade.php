@@ -277,7 +277,7 @@
                                   <button type="button" class="btn btn-primary set_yesterday">
                                       <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
                                   </button>
-                                  <button type="button" class="btn btn-info me-2" data-bs-toggle="modal" data-bs-target="#injuriesModal" style="display: none;">
+                                  <button type="button" class="btn btn-info me-2" data-bs-toggle="modal" data-bs-target="#injuriesModal">
                                       <i class="fas fa-user-injured me-2"></i>Manage Additional Information
                                   </button>
                               </div>
@@ -2057,15 +2057,41 @@ function hide_load(){
                 if (response.success) {
                     $('#margin_team').val(response.margin.team_id);
                     $('#margin_opposite_team').val(response.margin.opposite_team_id);
-                    $('#margin_text1').val(response.margin.text1);
-                    $('#margin_result').val(response.margin.result);
-                    $('#margin_rating').val(response.margin.rating);
+                    $('#margin_rot1').val(response.margin.rot1 || '');
+                    $('#margin_rot2').val(response.margin.rot2 || '');
+                    $('#margin_text1').val(response.margin.text1 || '');
+                    $('#margin_result').val(response.margin.result || '');
+                    $('#margin_rating').val(response.margin.rating || '');
+                    $('#margin_logo_displayed').val(response.margin.logo || '');
+                    
+                    // Set duplicate checkbox
+                    if (response.margin.duplicate == 1) {
+                        $('#margin_duplicate').prop('checked', true);
+                        $('#opposite_team_section').show();
+                        $('#opposite_team_text_section').show();
+                        $('#opposite_team_synopsis_section').show();
+                        $('#margin_opposite_team').prop('required', true);
+                    } else {
+                        $('#margin_duplicate').prop('checked', false);
+                        $('#opposite_team_section').hide();
+                        $('#opposite_team_text_section').hide();
+                        $('#opposite_team_synopsis_section').hide();
+                        $('#margin_opposite_team').prop('required', false);
+                    }
                     
                     // Set CKEditor content if it exists
                     if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text2) {
                         CKEDITOR.instances.margin_text2.setData(response.margin.text2 || '');
                     } else {
-                        $('#margin_text2').val(response.margin.text2);
+                        $('#margin_text2').val(response.margin.text2 || '');
+                    }
+                    
+                    // Set text3 and text4 if they exist
+                    $('#margin_text3').val(response.margin.text3 || '');
+                    if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text4) {
+                        CKEDITOR.instances.margin_text4.setData(response.margin.text4 || '');
+                    } else {
+                        $('#margin_text4').val(response.margin.text4 || '');
                     }
                     
                     // Add hidden field for margin ID
