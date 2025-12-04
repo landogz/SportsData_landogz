@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <tbody class="table_ou">
             <tr>
-                <td class="first-column">n Kansas City • * F</td>
+                <td class="first-column">Kansas City •</td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y7</td>
                 <td class="categories-border-right">9/5</td>
                 @auth
@@ -436,7 +436,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
        
             <tr>
-                <td class="first-column">@ Las Vegas • M</td>
+                <td class="first-column">@ Las Vegas • </td>
                 <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
                 <td class="categories-border-right">9/15</td>
                 @auth
