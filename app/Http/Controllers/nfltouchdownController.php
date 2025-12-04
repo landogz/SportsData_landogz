@@ -416,7 +416,7 @@ $upcomingEvents = DB::table('upcoming_events as ue1')
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
     ->where('ue2.game_date', '>=', Carbon::now())
-    ->where('ue2.is_manual', '!=',1)
+    // ->where('ue2.is_manual', '!=',1)
     ->whereNotExists(function ($sub) use ($teamId) {
         $sub->select(DB::raw(1))
             ->from('odds as o1')
