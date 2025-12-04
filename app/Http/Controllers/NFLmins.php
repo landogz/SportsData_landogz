@@ -93,7 +93,7 @@ class NFLmins extends Controller
             'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
             'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
             'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
-            'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+            'AFC West' => ['Denver', 'Kansas City', 'LA Chargers', 'Las Vegas']
         ];
 
         // Create a mapping from full team names to team nicknames
@@ -128,8 +128,8 @@ class NFLmins extends Controller
             'Tennessee' => 'Titans',
             'Denver' => 'Broncos',
             'Kansas City' => 'Chiefs',
-            'LAChargers' => 'Los Angeles Chargers',
-            'Las Vegas' => 'Las Vegas Raiders'
+            'LA Chargers' => 'Chargers',
+            'Las Vegas' => 'Raiders'
         ];
 
         // Arrange teams in the same order as /nfl4 admin

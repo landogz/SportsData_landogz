@@ -137,14 +137,24 @@ $games = [];
 $teamStats = []; 
 $tendenciesData = [];
 $boxesData = [];
+$idfornfl4s = 0;
 
 foreach ($teamIds as $teamName => $teamId) {
 
+    
+    $idfornfl4s = $teamId;
+    if($idfornfl4s == 14369) {
+        $idfornfl4s = 73;
+      }
+      if($idfornfl4s == 21835) {
+        $idfornfl4s = 96;
+      }
       // Fetch tendencies data from nfl4s table
       $nfl4Data = DB::table('nfl4s')
-      ->where('team_id', $teamId)
+      ->where('team_id', $idfornfl4s)
       ->where('game', 'today')
       ->first();
+
 
     if ($nfl4Data && $nfl4Data->Gdata) {
         $tendenciesData[$teamName] = [
@@ -157,7 +167,6 @@ foreach ($teamIds as $teamName => $teamId) {
             'gtendy' => 'G1'
         ];
     }
-
     // Fetch boxes data from nfl4s table
     if ($nfl4Data && $nfl4Data->BoxesData) {
         $decoded = json_decode($nfl4Data->BoxesData, true);
@@ -169,6 +178,9 @@ foreach ($teamIds as $teamName => $teamId) {
     } else {
         $boxesData[$teamName] = [];
     }
+  
+   
+   
     
 
    // ✅ Weather API
