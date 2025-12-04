@@ -780,26 +780,16 @@ data-bs-backdrop="static" aria-hidden="true">
                         <option value="">Select Position</option>
                         <option value="QB">QB</option>
                         <option value="RB">RB</option>
-                        <option value="FB">FB</option>
                         <option value="WR">WR</option>
-                        <option value="TE">TE</option>
                         <option value="OL">OL</option>
                         <option value="C">C</option>
-                        <option value="G">G</option>
-                        <option value="T">T</option>
                         <option value="DL">DL</option>
-                        <option value="DE">DE</option>
-                        <option value="DT">DT</option>
                         <option value="LB">LB</option>
                         <option value="DB">DB</option>
                         <option value="CB">CB</option>
-                        <option value="S">S</option>
-                        <option value="FS">FS</option>
-                        <option value="SS">SS</option>
                         <option value="P">P</option>
                         <option value="PK">PK</option>
-                        <option value="K">K</option>
-                        <option value="LS">LS</option>
+                        <option value="TE">TE</option>
                       </select>
                     </div>
                   </div>
