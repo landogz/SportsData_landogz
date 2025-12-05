@@ -86,7 +86,7 @@ a:hover{
     gap: 0px;
 }
 .nfl-container18 {
-    height: 30px;
+    height: 40px;
     margin-top: 10px;
     margin-bottom: 10px;
 }
