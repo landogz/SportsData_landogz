@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <table class="table_ou" id="washtable">
+    <table class="table_ou" id="washtable" style="height: 358px;">
         <thead>
             <tr>
                 <th class="categories-border-right-header">SITE/FOE</th>
@@ -1016,7 +1016,7 @@ document.addEventListener('DOMContentLoaded', function() {
         @endauth
     </div>
 
-    <div class="tendencies-red-yellow-wrapper" style="    padding: 10px;">
+    <div class="tendencies-red-yellow-wrapper" style="    padding: 10px;height: 242px;">
         <div style="width: 35%;">
             <img src="{{ asset('img/helmets/helmet_red.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
