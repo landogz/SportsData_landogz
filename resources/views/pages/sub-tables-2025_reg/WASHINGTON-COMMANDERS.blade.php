@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <table class="table_ou" id="washtable" style="height: 358px;">
+    <table class="table_ou" id="washtable" style="height: 358px;min-height: 358px;">
         <thead>
             <tr>
                 <th class="categories-border-right-header">SITE/FOE</th>
