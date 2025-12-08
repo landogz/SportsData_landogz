@@ -133,6 +133,8 @@ class nfltouchdownController extends Controller
 
    
 $weatherData = [];
+$injuriesData = [];
+$marginsData = [];
 $games = []; 
 $teamStats = []; 
 $tendenciesData = [];
@@ -154,6 +156,97 @@ foreach ($teamIds as $teamName => $teamId) {
       ->where('team_id', $idfornfl4s)
       ->where('game', 'today')
       ->first();
+
+         // Fetch real injuries data from database
+    $injuries = DB::table('injuries')
+    ->where('team_id', $idfornfl4s)
+    ->where('Active', 'yes')
+    ->where('sport', 'NFL')
+    ->get();
+
+$injuriesData[$teamName] = [
+    'injured_players' => $injuries->map(function($injury) {
+        return [
+            'name' => $injury->first_name . ' ' . $injury->last_name,
+            'position' => $injury->position,
+            'status' => $injury->status,
+            'id' => $injury->id
+        ];
+    })->toArray(),
+    'total_injured' => $injuries->count()
+];
+
+// Fetch margins data from database
+$margins = DB::table('margins')
+    ->where(function($query) use ($idfornfl4s) {
+        $query->where('team_id', $idfornfl4s)
+              ->orWhere('opposite_team_id', $idfornfl4s);
+    })
+    ->where('sport', 'NFL')
+    ->where('Active', 1)
+    ->get();
+
+$marginsData[$teamName] = $margins->map(function($margin) use ($idfornfl4s) {
+    // Determine image display based on result
+    $image_display = 'null.png';
+    switch ($margin->result) {
+        case 'Win':
+            $image_display = 'money.png';
+            break;
+        case 'Loss':
+            $image_display = 'trash.png';
+            break;
+        case 'Rain':
+            $image_display = 'rain.png';
+            break;
+        case 'Rain1':
+            $image_display = 'rain1.png';
+            break;
+        case 'Push':
+            $image_display = 'push.png';
+            break;
+        case 'Ghost':
+            $image_display = 'ghost.png';
+            break;
+        default:
+            $image_display = 'noimage.png';
+            break;
+    }
+    
+    // Get team logo based on team_id
+    $teamLogo = '';
+    if ($margin->team_id) {
+        // Fetch team logo from teams table or use a mapping
+        $team = DB::table('teams')->where('team_id', $margin->logo)->first();
+        if ($team && isset($team->logo)) {
+            $teamLogo = $team->logo;
+        } 
+    }
+    
+    return [
+        'id' => $margin->id,
+        'duplicate' => $margin->duplicate,
+        'rot1' => $margin->rot1,
+        'rot2' => $margin->rot2,
+        'team_id' => $margin->team_id,
+        'opposite_team_id' => $margin->opposite_team_id,
+        'text1' => $margin->text1,
+        'text2' => $margin->text2,
+        'text3' => $margin->text3,
+        'text4' => $margin->text4,
+        'logo' => $margin->logo,
+        'team_logo' => $teamLogo,
+        'result' => $margin->result,
+        'rating' => $margin->rating,
+        'sport' => $margin->sport,
+        'created_at' => $margin->created_at,
+        'updated_at' => $margin->updated_at,    
+        'title' => $margin->team_id == $idfornfl4s ? $margin->text1 : $margin->text3,
+        'synopsis' => $margin->team_id == $idfornfl4s ? $margin->text2 : $margin->text4,
+        'image_display' => $image_display,
+        'Active' => $margin->Active
+    ];
+})->toArray();
 
 
     if ($nfl4Data && $nfl4Data->Gdata) {
@@ -188,6 +281,8 @@ foreach ($teamIds as $teamName => $teamId) {
     // $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
     // $weatherData[$teamName] = $response->json();
     $weatherData[$teamName] = "";
+
+ 
 
 // ✅ First query (odds)
 $query1 = DB::table('odds as odds1')
@@ -512,7 +607,7 @@ $teamStats[$teamName] = $baseQuery
         $headerWingsData[$fileKey] = $divisions->get($divisionName);
     }
 
-    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData','headerWingsData'));
+    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData','headerWingsData'));
    
     // return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    

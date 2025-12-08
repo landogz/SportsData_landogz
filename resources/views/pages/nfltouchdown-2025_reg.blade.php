@@ -525,6 +525,530 @@
     content: "🔒";
     font-size: 25px !important;
 }
+
+/* Professional Weather Card Styles (matching CFB design) */
+.professional-weather-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.weather-card-header h5 {
+    margin-bottom: 15px;
+}
+
+.weather-header-section {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.weather-main-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.weather-icon-large {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weather-main-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.weather-temp-section {
+    text-align: left;
+}
+
+.weather-temperature {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.2;
+}
+
+.weather-condition {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+.weather-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 15px 0;
+    margin-top: 10px;
+}
+
+.weather-stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    flex-direction: column;
+}
+
+.weather-stat-item .stat-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 18px;
+}
+
+.weather-stat-item .stat-content {
+    text-align: center;
+}
+
+.weather-stat-item .stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+}
+
+.weather-stat-item .stat-label {
+    font-size: 10px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.weather-location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #666;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.weather-location i {
+    color: #dc3545;
+}
+
+.weather-description {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.weather-description p {
+    font-size: 13px;
+    color: #555;
+    margin: 0;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Margin/Insights Card Styles */
+.margins-list {
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.margin-line {
+    background: #ffffff;
+    border: 1px solid #e8e9ea;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.margin-line:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+
+.margin-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.rating-number {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.margin-rating .rating-number {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.margin-rating .stars {
+    display: flex;
+    gap: 1px;
+    color: #ffc107;
+}
+
+.margin-rating .stars i {
+    font-size: 0.9rem;
+}
+
+.pass-badge {
+    background: #6c757d;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.team-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.team-logo-fallback {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 4px rgba(30,64,175,0.3);
+    flex-shrink: 0;
+}
+
+.margin-title {
+    flex: 1;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.result-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.result-badge img {
+    width: 20px;
+    height: 20px;
+}
+
+.margin-synopsis {
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.margin-synopsis p {
+    height: 194px;
+    overflow: hidden;
+    margin-top: 20px;
+    padding: 5px;
+    text-align: justify;
+}
+
+/* Synopsis Content Styles */
+.synopsis-content {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.synopsis-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Modal Margin Header Styles */
+.modal-margin-header {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e3e6ea;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-margin-header::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgba(0,123,255,0.1) 0%, rgba(40,167,69,0.1) 100%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.modal-margin-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+}
+
+.modal-rating-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+}
+
+.modal-rating-number {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #dee2e6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.modal-rating-stars {
+    display: flex;
+    gap: 2px;
+}
+
+.modal-rating-stars .fas {
+    color: #ffc107;
+    font-size: 1.2rem;
+}
+
+.modal-pass-badge {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modal-team-logo-container {
+    width: 100px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.modal-team-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-title-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.modal-title {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.modal-result-badge {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-result-icon {
+    width: 50px;
+    height: 50px;
+}
+
+/* Mobile Responsive Styles for Modal */
+@media (max-width: 768px) {
+    #synopsisModalNFL.modal.show {
+        z-index: 9999 !important;
+    }
+
+    .modal-result-badge {
+        flex-direction: row !important;
+    }
+    
+    #synopsisModalNFL .modal-dialog {
+        margin: 0.5rem !important;
+        max-width: calc(100% - 1rem) !important;
+        z-index: 9999 !important;
+    }
+    
+    #synopsisModalNFL .modal-content {
+        border-radius: 8px !important;
+        z-index: 9999 !important;
+    }
+    
+    #synopsisModalNFL .modal-header {
+        padding: 12px 15px !important;
+    }
+    
+    #synopsisModalNFL .modal-body {
+        max-height: 75vh !important;
+        padding: 15px !important;
+    }
+    
+    .modal-margin-header {
+        padding: 15px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    .modal-margin-content {
+        gap: 12px !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .modal-rating-section {
+        min-width: 50px !important;
+    }
+    
+    .modal-rating-number {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 1.1rem !important;
+    }
+    
+    .modal-rating-stars .fas {
+        font-size: 1rem !important;
+    }
+    
+    .modal-team-logo-container {
+        width: 50px !important;
+        height: 50px !important;
+    }
+    
+    .modal-result-badge {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    
+    .modal-result-icon {
+        width: 100% !important;
+        height: 100% !important;
+    }
+    
+    .modal-title {
+        font-size: 1rem !important;
+    }
+    
+    .modal-title-section {
+        min-width: 150px !important;
+        flex: 1 1 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #synopsisModalNFL .modal-dialog {
+        margin: 0.25rem !important;
+        max-width: calc(100% - 0.5rem) !important;
+    }
+    
+    .modal-margin-header {
+        padding: 12px !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .modal-margin-content {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 10px !important;
+    }
+    
+    .modal-rating-number {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 1rem !important;
+    }
+    
+    .modal-rating-stars .fas {
+        font-size: 0.9rem !important;
+    }
+    
+    .modal-team-logo-container {
+        width: 45px !important;
+        height: 45px !important;
+    }
+    
+    .modal-result-badge {
+        width: 28px !important;
+        height: 28px !important;
+    }
+    
+    .modal-title-section {
+        min-width: 100% !important;
+        margin-top: 5px !important;
+    }
+    
+    .modal-title-section .modal-title {
+        font-size: 0.95rem !important;
+        word-break: break-word !important;
+    }
+}
 </style>
 
 <!-- breadcrumb begin -->
@@ -579,20 +1103,20 @@
     
         <!--BLUE TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.dallas-cowboys',['data' => $weatherData['dallas-cowboys'],
-       'games'   => $games['dallas-cowboys'],'teamStats' => $teamStats['dallas-cowboys'],'tendencies' => $tendenciesData['dallas-cowboys'],'boxes' => $boxesData['dallas-cowboys']] )
+       'games'   => $games['dallas-cowboys'],'teamStats' => $teamStats['dallas-cowboys'],'tendencies' => $tendenciesData['dallas-cowboys'],'boxes' => $boxesData['dallas-cowboys'],'injuries' => $injuriesData['dallas-cowboys'] ?? null,'margins' => $marginsData['dallas-cowboys'] ?? []] )
 
         <!--RED BLUE TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.ny-giants',['data' => $weatherData['ny-giants'],
-       'games'   => $games['ny-giants'],'teamStats' => $teamStats['ny-giants'],'tendencies' => $tendenciesData['ny-giants'],'boxes' => $boxesData['ny-giants']] )
+       'games'   => $games['ny-giants'],'teamStats' => $teamStats['ny-giants'],'tendencies' => $tendenciesData['ny-giants'],'boxes' => $boxesData['ny-giants'],'injuries' => $injuriesData['ny-giants'] ?? null,'margins' => $marginsData['ny-giants'] ?? []] )
 
         
         <!--GREEN GREEN TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.PHILADELPHIA-EAGLES',['data' => $weatherData['PHILADELPHIA-EAGLES'],
-       'games'   => $games['PHILADELPHIA-EAGLES'],'teamStats' => $teamStats['PHILADELPHIA-EAGLES'],'tendencies' => $tendenciesData['PHILADELPHIA-EAGLES'],'boxes' => $boxesData['PHILADELPHIA-EAGLES']] )
+       'games'   => $games['PHILADELPHIA-EAGLES'],'teamStats' => $teamStats['PHILADELPHIA-EAGLES'],'tendencies' => $tendenciesData['PHILADELPHIA-EAGLES'],'boxes' => $boxesData['PHILADELPHIA-EAGLES'],'injuries' => $injuriesData['PHILADELPHIA-EAGLES'] ?? null,'margins' => $marginsData['PHILADELPHIA-EAGLES'] ?? []] )
 
         <!--RED YELLOW TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.WASHINGTON-COMMANDERS',['data' => $weatherData['WASHINGTON-COMMANDERS'],
-       'games'   => $games['WASHINGTON-COMMANDERS'],'teamStats' => $teamStats['WASHINGTON-COMMANDERS'],'tendencies' => $tendenciesData['WASHINGTON-COMMANDERS'],'boxes' => $boxesData['WASHINGTON-COMMANDERS']] )
+       'games'   => $games['WASHINGTON-COMMANDERS'],'teamStats' => $teamStats['WASHINGTON-COMMANDERS'],'tendencies' => $tendenciesData['WASHINGTON-COMMANDERS'],'boxes' => $boxesData['WASHINGTON-COMMANDERS'],'injuries' => $injuriesData['WASHINGTON-COMMANDERS'] ?? null,'margins' => $marginsData['WASHINGTON-COMMANDERS'] ?? []] )
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -750,5 +1274,209 @@
     <!--SPORTS DATA SCHEDULE TABLES-->
     @include('pages.sub-sportsdata-schedule-2025_reg.sportsdata-schedule')
 </div>
+
+<!-- Generic Synopsis Modal for all NFL teams -->
+<div class="modal fade" id="synopsisModalNFL" tabindex="-1" aria-labelledby="synopsisModalNFLLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="synopsisModalNFLLabel">&nbsp;</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="$(this).closest('.modal').modal('hide')" style="opacity: 1; background: none; border: none; color: white; font-size: 1.8rem; font-weight: bold; line-height: 1; padding: 0.5rem 0.75rem; cursor: pointer;">×</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <div class="synopsis-content">
+                    <div id="synopsisContentNFL" style="line-height: 1.6; font-size: 1rem; color: #333;">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="$(this).closest('.modal').modal('hide')">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Generic function to load team weather via AJAX (for all NFL teams)
+function loadTeamWeather(teamId, teamName, containerId) {
+    $.ajax({
+        url: `https://sportsdata.com/api/weather/${teamId}`,
+        method: 'GET',
+        dataType: 'json',
+        success: function(data) {
+            const weatherHtml = `
+                <div class="professional-weather-card">
+                    <div class="weather-card-header">
+                        <h5 class="text-dark mb-0 text-center" style="font-weight: 600; font-size: 1.1rem;">
+                            <i class="fas fa-cloud-sun me-2" style="color: #666;"></i> ${data.team} Forecast
+                        </h5>
+                    </div>
+                    
+                    <div class="weather-header-section">
+                        <div class="weather-main-info">
+                            <div class="weather-icon-large">
+                                <img src="${data.weatherIcon}" alt="${data.shortForecast}" class="weather-main-icon" onerror="this.src='/img/weather/default.png'">
+                            </div>
+                            <div class="weather-temp-section">
+                                <div class="weather-temperature">${data.temperature}</div>
+                                <div class="weather-condition">${data.shortForecast}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-stats-grid">
+                        <div class="weather-stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-cloud-rain"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">${data.chanceofrain}</div>
+                                <div class="stat-label">RAIN CHANCE</div>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">${data.windSpeed}</div>
+                                <div class="stat-label">WIND SPEED</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${data.city}, ${data.state}</span>
+                    </div>
+                    
+                    <div class="weather-description">
+                        <p>${data.detailedForecast}</p>
+                    </div>
+                </div>
+            `;
+            
+            $(`#${containerId}`).html(weatherHtml);
+        },
+        error: function(xhr, status, error) {
+            $(`#${containerId}`).html(`
+                <div class="text-center" style="padding: 20px;">
+                    <i class="fas fa-exclamation-triangle text-warning" style="font-size: 24px;"></i>
+                    <p class="text-muted mt-2" style="font-size: 0.9rem;">Unable to load weather data for ${teamName}</p>
+                </div>
+            `);
+        }
+    });
+}
+
+// Generic Show Synopsis Modal function for all NFL teams
+function showSynopsisModalNFL(marginId, title, modalId = 'synopsisModalNFL', contentId = 'synopsisContentNFL') {
+    // Try multiple selectors to find the synopsis element
+    let synopsisElement = document.querySelector(`[onclick*="showSynopsisModalNFL(${marginId}"]`);
+    
+    if (!synopsisElement) {
+        // Try alternative selector
+        synopsisElement = document.querySelector(`[data-synopsis]`);
+    }
+    
+    const synopsis = synopsisElement ? synopsisElement.getAttribute('data-synopsis') : '';
+    
+    // Get margin data from data attributes
+    const rating = synopsisElement ? synopsisElement.getAttribute('data-rating') : '2';
+    const result = synopsisElement ? synopsisElement.getAttribute('data-result') : 'Win';
+    
+    // Get logo from data-team-logo
+    let teamLogo = synopsisElement ? synopsisElement.getAttribute('data-team-logo') : '';
+    
+    // If no logo found, use a default NFL logo
+    if (!teamLogo || teamLogo === '') {
+        teamLogo = 'img/nfllogo/DAL.png';
+    }
+    
+    // Ensure logo path starts with / if it's a relative path
+    if (teamLogo && !teamLogo.startsWith('http') && !teamLogo.startsWith('/')) {
+        teamLogo = '/' + teamLogo;
+    }
+    
+    const imageDisplay = synopsisElement ? synopsisElement.getAttribute('data-image-display') : 'money.png';
+  
+    // Set the synopsis content (decode HTML entities and render as HTML)
+    let synopsisContent = synopsis || '<p>No synopsis content available.</p>';
+    
+    // Decode HTML entities manually
+    synopsisContent = synopsisContent
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&#39;/g, "'")
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'")
+        .replace(/&#x2F;/g, '/');
+    
+    // Generate stars based on rating
+    let starsHtml = '';
+    let ratingNum = 0;
+    if (rating === 'Pass' || rating === 'PASS') {
+        // Pass badge handled separately
+    } else {
+        ratingNum = parseInt(rating) || 0;
+        for (let i = 0; i < ratingNum; i++) {
+            starsHtml += '<i class="fas fa-star" style="color: #ffc107; font-size: 2.2rem;"></i>';
+        }
+    }
+
+    // Add professional mobile-optimized margin header with real database data
+    const contentWithHeading = `
+        <div class="modal-margin-header">
+            <div class="modal-margin-content">
+                <!-- Rating section -->
+                ${rating === 'Pass' || rating === 'PASS' ? 
+                        `<div class="modal-pass-badge">PASS</div>` : 
+                        `<h3 class="modal-title">${rating}</h3>`
+                    }
+                        
+                <div class="modal-result-badge" ${ratingNum === 2 ? 'style="flex-direction: column;"' : ''}>
+                    ${starsHtml}
+                </div>
+                
+                <!-- Team logo -->
+                <div class="modal-team-logo-container">
+                    <img src="${teamLogo.startsWith('http') || teamLogo.startsWith('/') ? teamLogo : '/' + teamLogo.replace(/^\/+/, '')}" alt="Team Logo" class="modal-team-logo" onerror="this.src='/img/nfllogo/DAL.png';">
+                </div>
+                
+                <!-- Title section -->
+                <div class="modal-title-section">
+                    <h3 class="modal-title">${title}</h3>
+                </div>
+                
+                <!-- Result badge -->
+                <div class="modal-result-badge">
+                    <img src="/img/adds/${imageDisplay}" alt="${result}" class="modal-result-icon">
+                </div>
+            </div>
+        </div>
+        ${synopsisContent}`;
+    
+    document.getElementById(contentId).innerHTML = contentWithHeading;
+    
+    // Show the modal using jQuery without backdrop
+    $(`#${modalId}`).modal({
+        backdrop: false,
+        keyboard: true
+    });
+    $(`#${modalId}`).modal('show');
+    
+    // Ensure modal has high z-index and remove any backdrop
+    $(`#${modalId}`).css('z-index', '9999');
+    $('.modal-backdrop').remove();
+    $('body').removeClass('modal-open');
+    $('body').css('padding-right', '0');
+}
+</script>
 
 @endsection
