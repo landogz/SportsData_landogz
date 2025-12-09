@@ -313,31 +313,31 @@ class StoreOddsDetails extends Command
                                                                 if (!empty($participant_team->event_value->first_half_game)) {
                                                                     $data['first_half_game'] = $participant_team->event_value->first_half_game;
                                                                    }
-                                                                  if (!empty($participant_team->event_value->first_half_game_price)) {
-                                                                    $data['first_half_game_price'] = $participant_team->event_value->first_half_game_price;
-                                                                    }
-                                                                // $data['first_half_game'] = $participant_team->event_value->first_half_game ?? null;
-                                                                // $data['first_half_game_price'] = $participant_team->event_value->first_half_game_price ?? null;
-                                                                // $data['first_half_game_head'] = $participant_team->event_value->first_half_game_head ?? null;
-                                                                 if (!empty($participant_team->event_value->first_half_game_head)) {
-                                                                    $data['first_half_game_head'] = $participant_team->event_value->first_half_game_head;
-                                                                    }
-                                                                // $data['first_half_ov_un'] = $participant_team->event_value->first_half_ov_un ?? null;
-                                                                   if (!empty($participant_team->event_value->first_half_ov_un)) {
-                                                                    $data['first_half_ov_un'] = $participant_team->event_value->first_half_ov_un;
-                                                                    }
-                                                                // $data['first_half_ov_un_price'] = $participant_team->event_value->first_half_ov_un_price ?? null;
-                                                                    if (!empty($participant_team->event_value->first_half_ov_un_price)) {
-                                                                    $data['first_half_ov_un_price'] = $participant_team->event_value->first_half_ov_un_price;
-                                                                    }
-                                                                // $data['first_half_money_line'] = $participant_team->event_value->first_half_money_line ?? null;
-                                                                   if (!empty($participant_team->event_value->first_half_money_line)) {
-                                                                    $data['first_half_money_line'] = $participant_team->event_value->first_half_money_line;
-                                                                    }
-                                                                // $data['money_line'] = $participant_team->event_value->money_line ?? null;
-                                                                  if (!empty($participant_team->event_value->money_line)) {
-                                                                    $data['money_line'] = $participant_team->event_value->money_line;
-                                                                    }
+                                                                //   if (!empty($participant_team->event_value->first_half_game_price)) {
+                                                                //     $data['first_half_game_price'] = $participant_team->event_value->first_half_game_price;
+                                                                //     }
+                                                                $data['first_half_game'] = $participant_team->event_value->first_half_game ?? null;
+                                                                $data['first_half_game_price'] = $participant_team->event_value->first_half_game_price ?? null;
+                                                                $data['first_half_game_head'] = $participant_team->event_value->first_half_game_head ?? null;
+                                                                //  if (!empty($participant_team->event_value->first_half_game_head)) {
+                                                                //     $data['first_half_game_head'] = $participant_team->event_value->first_half_game_head;
+                                                                //     }
+                                                                $data['first_half_ov_un'] = $participant_team->event_value->first_half_ov_un ?? null;
+                                                                //    if (!empty($participant_team->event_value->first_half_ov_un)) {
+                                                                //     $data['first_half_ov_un'] = $participant_team->event_value->first_half_ov_un;
+                                                                //     }
+                                                                $data['first_half_ov_un_price'] = $participant_team->event_value->first_half_ov_un_price ?? null;
+                                                                    // if (!empty($participant_team->event_value->first_half_ov_un_price)) {
+                                                                    // $data['first_half_ov_un_price'] = $participant_team->event_value->first_half_ov_un_price;
+                                                                    // }
+                                                                $data['first_half_money_line'] = $participant_team->event_value->first_half_money_line ?? null;
+                                                                //    if (!empty($participant_team->event_value->first_half_money_line)) {
+                                                                //     $data['first_half_money_line'] = $participant_team->event_value->first_half_money_line;
+                                                                //     }
+                                                                $data['money_line'] = $participant_team->event_value->money_line ?? null;
+                                                                //   if (!empty($participant_team->event_value->money_line)) {
+                                                                //     $data['money_line'] = $participant_team->event_value->money_line;
+                                                                //     }
                                                                 $data['money_line_head'] = $participant_team->event_value->money_line_head ?? null;
                                                                 $data['draw'] = $participant_team->event_value->draw ?? null;
                                                                 $data['total'] = $participant_team->event_value->total ?? null;
