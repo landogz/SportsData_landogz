@@ -848,14 +848,14 @@ data-bs-backdrop="static" aria-hidden="true">
             <div class="card-body">
               <form id="addMarginForm">
                 @csrf
-                <!-- Double Top Matchup Checkbox and Active Checkbox at the top -->
+                <!-- Active Checkbox and Double Top Matchup Checkbox at the top -->
                 <div class="row" style="padding-top: 20px;">
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="margin_duplicate" name="duplicate" value="1">
-                        <label class="form-check-label" for="margin_duplicate">
-                          <strong>Yes, this is a Double Top Matchup</strong>
+                        <input class="form-check-input" type="checkbox" id="margin_active" name="active" value="1" checked>
+                        <label class="form-check-label" for="margin_active">
+                          <strong>Active</strong>
                         </label>
                       </div>
                     </div>
@@ -863,9 +863,9 @@ data-bs-backdrop="static" aria-hidden="true">
                   <div class="col-md-6">
                     <div class="form-group mb-3">
                       <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="margin_active" name="active" value="1" checked>
-                        <label class="form-check-label" for="margin_active">
-                          <strong>Active</strong>
+                        <input class="form-check-input" type="checkbox" id="margin_duplicate" name="duplicate" value="1">
+                        <label class="form-check-label" for="margin_duplicate">
+                          <strong>Yes, this is a Double Top Matchup</strong>
                         </label>
                       </div>
                     </div>
