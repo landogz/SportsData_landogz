@@ -119,6 +119,7 @@ class cfbtouchdownController extends Controller
             })
             ->where('sport', 'CFB')
             ->where('Active', 1)
+            ->orderBy('id', 'desc')
             ->get();
         
         $marginsData[$team] = $margins->map(function($margin) use ($id) {
