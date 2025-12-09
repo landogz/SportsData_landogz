@@ -987,7 +987,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     onclick="showSynopsisModalNFL({{ $margin['id'] ?? 0 }}, '{{ addslashes($margin['title']) }}', 'synopsisModalNFL', 'synopsisContentNFL')" 
                                     data-synopsis="{{ htmlspecialchars($margin['synopsis'] ?? '', ENT_QUOTES, 'UTF-8') }}"
                                     data-rating="{{ $margin['rating'] }}"
-                                    data-team-logo="{{ $margin['logo'] ? 'img/nfllogo/' . $margin['logo'] . '.png' : $margin['team_logo'] }}"
+                                    data-team-logo="{{ $margin['team_logo'] }}"
                                     data-result="{{ $margin['result'] }}"
                                     data-image-display="{{ $margin['image_display'] }}"
                                     style="

@@ -854,6 +854,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <span style="color: #C0C0C0; font-size: 14px; font-weight: 600; letter-spacing: 1px;">Game</span>
             <span style="color: #8B9DC3; font-size: 18px; font-weight: 300;">»</span>
             @php
+            
                 $hasInsightsData = (isset($injuries) && $injuries && count($injuries['injured_players'] ?? []) > 0) || (isset($margins) && $margins && count($margins) > 0);
             @endphp
             <span class="toggle-option insights-toggle" onclick="toggleEaglesContent('insights')" 
@@ -985,7 +986,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     onclick="showSynopsisModalNFL({{ $margin['id'] ?? 0 }}, '{{ addslashes($margin['title']) }}', 'synopsisModalNFL', 'synopsisContentNFL')" 
                                     data-synopsis="{{ htmlspecialchars($margin['synopsis'] ?? '', ENT_QUOTES, 'UTF-8') }}"
                                     data-rating="{{ $margin['rating'] }}"
-                                    data-team-logo="{{ $margin['logo'] ? 'img/nfllogo/' . $margin['logo'] . '.png' : $margin['team_logo'] }}"
+                                    data-team-logo="{{ $margin['team_logo'] }}"
                                     data-result="{{ $margin['result'] }}"
                                     data-image-display="{{ $margin['image_display'] }}"
                                     style="
