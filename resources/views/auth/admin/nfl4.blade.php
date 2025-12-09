@@ -2048,6 +2048,50 @@ function hide_load(){
         });
     }
 
+    // Handle margin active toggle
+    $(document).off('change', '.margin-active-toggle').on('change', '.margin-active-toggle', function() {
+        var id = $(this).data('id');
+        var active = $(this).is(':checked') ? 1 : 0;
+        $.ajax({
+            url: '{{ route("margins.setActive", ":id") }}'.replace(':id', id),
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                active: active
+            },
+            success: function(resp){
+                if(resp.success){
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        title: 'Updated!',
+                        text: 'Active status changed.',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        title: 'Error!',
+                        text: resp.message || 'Failed to update active status.',
+                        icon: 'error'
+                    });
+                }
+            },
+            error: function(){
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    title: 'Error!',
+                    text: 'An error occurred while updating.',
+                    icon: 'error'
+                });
+            }
+        });
+    });
+
     // Function to edit margin
     function editMargin(marginId) {
         $.ajax({
