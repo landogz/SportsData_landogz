@@ -848,14 +848,24 @@ data-bs-backdrop="static" aria-hidden="true">
             <div class="card-body">
               <form id="addMarginForm">
                 @csrf
-                <!-- Double Top Matchup Checkbox at the top -->
+                <!-- Double Top Matchup Checkbox and Active Checkbox at the top -->
                 <div class="row" style="padding-top: 20px;">
-                  <div class="col-md-12">
+                  <div class="col-md-6">
                     <div class="form-group mb-3">
                       <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="margin_duplicate" name="duplicate" value="1">
                         <label class="form-check-label" for="margin_duplicate">
                           <strong>Yes, this is a Double Top Matchup</strong>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="margin_active" name="active" value="1" checked>
+                        <label class="form-check-label" for="margin_active">
+                          <strong>Active</strong>
                         </label>
                       </div>
                     </div>
@@ -1727,6 +1737,8 @@ function hide_load(){
             e.preventDefault();
             
             var formData = $(this).serialize();
+            // Ensure Active flag is included explicitly
+            formData += '&active=' + ($('#margin_active').is(':checked') ? 1 : 0);
             var marginId = $('#margin_id').val();
             var url, method;
             
@@ -1967,6 +1979,7 @@ function hide_load(){
         
         // Reset checkbox state and hide conditional sections
         $('#margin_duplicate').prop('checked', false);
+        $('#margin_active').prop('checked', true); // Default to checked for new margins
         $('#opposite_team_section').hide();
         $('#opposite_team_text_section').hide();
         $('#opposite_team_synopsis_section').hide();
@@ -2122,6 +2135,9 @@ function hide_load(){
                         $('#opposite_team_synopsis_section').hide();
                         $('#margin_opposite_team').prop('required', false);
                     }
+                    
+                    // Set Active checkbox
+                    $('#margin_active').prop('checked', (response.margin.active == 1 || response.margin.Active == 1));
                     
                     // Set CKEditor content if it exists
                     if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.margin_text2) {
