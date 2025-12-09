@@ -176,6 +176,8 @@ div.blue-table table tbody tr td.first-column {
 .tendency-bracket-content h6, .tendency-text-no-bracket h6 {
     font-weight: 800 !important;
 }
+
+/* Styles are now in parent file nfltouchdown-2025_reg.blade.php */
     </style>
 
 @if(!auth()->check())
@@ -285,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endauth
         </div>
     </div>
-    <table class="table_ou">
+    <table class="table_ou" style="height: 358px;min-height: 358px;">
         <thead>
             <tr>
                 <th class="categories-border-right-header">SITE/FOE</th>
@@ -728,7 +730,200 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
+
+    <!-- Weather & Insights Toggle Bar -->
+    <div class="cowboys-toggle-bar" style="margin: 20px 0;">
+        <div class="toggle-bar-container" style="
+            background-image: url(/img/division.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 10px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0, 30, 95, 0.3);
+            position: relative;
+        ">
+            <span class="toggle-option weather-toggle" onclick="toggleCowboysContent('weather')" style="
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 700;
+                padding: 8px 20px;
+                border-radius: 6px;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            ">Weather</span>
+            <span style="color: #8B9DC3; font-size: 18px; font-weight: 300;">«</span>
+            <span style="color: #C0C0C0; font-size: 14px; font-weight: 600; letter-spacing: 1px;">Game</span>
+            <span style="color: #8B9DC3; font-size: 18px; font-weight: 300;">»</span>
+            @php
+                $hasInsightsData = (isset($injuries) && $injuries && count($injuries['injured_players'] ?? []) > 0) || (isset($margins) && $margins && count($margins) > 0);
+            @endphp
+            <span class="toggle-option insights-toggle" onclick="toggleCowboysContent('insights')" 
+                data-has-data="{{ $hasInsightsData ? 'true' : 'false' }}"
+                style="
+                color: {{ $hasInsightsData ? '#ffffff' : '#6c757d' }};
+                font-size: 16px;
+                font-weight: 700;
+                padding: 8px 20px;
+                border-radius: 6px;
+                transition: all 0.3s ease;
+                cursor: {{ $hasInsightsData ? 'pointer' : 'not-allowed' }};
+                opacity: {{ $hasInsightsData ? '1' : '0.5' }};
+            ">Insights</span>
+        </div>
+    </div>
+
+    <!-- Weather Content Container -->
+    <div id="weather-content-cowboys" class="collapsible-content cowboys-content-panel" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div id="weather-container-cowboys" class="text-center">
+                    <div class="d-flex justify-content-center align-items-center mb-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <p class="text-muted">Loading weather data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insights Content Container (matching Texas design) -->
+    <div id="rightsidehere_cowboys" style="display: none;">
+        <div class="professional-weather-card">
+            <div class="weather-card-header">
+                <h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;">
+                    <i class="fas fa-hospital-user me-2"></i> Injuries - Dallas Cowboys
+                </h5>
+            </div>
+            <div class="text-center">
+                @if(isset($injuries) && $injuries && count($injuries['injured_players'] ?? []) > 0)
+                    <div class="injuries-list" style="max-height: {{ count($injuries['injured_players']) > 3 ? '120px' : 'auto' }}; overflow-y: {{ count($injuries['injured_players']) > 3 ? 'auto' : 'visible' }};">
+                        @foreach($injuries['injured_players'] as $player)
+                            <div class="injury-item mb-2" style="padding: 1px 12px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #dc3545;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span style="font-weight: 600; color: #333;">{{ $player['name'] }}</span>
+                                        <span style="color: #666; margin-left: 8px;">{{ $player['position'] }}</span>
+                                    </div>
+                                    <div>
+                                        @php
+                                            $statusClass = 'text-muted';
+                                            if($player['status'] == 'Out') $statusClass = 'text-danger';
+                                            elseif($player['status'] == 'Doubtful') $statusClass = 'text-warning';
+                                            elseif($player['status'] == 'Questionable') $statusClass = 'text-info';
+                                            elseif($player['status'] == 'Probable') $statusClass = 'text-success';
+                                        @endphp
+                                        <span class="{{ $statusClass }}" style="font-size: 0.9rem; font-weight: 500;">
+                                            {{ $player['status'] }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
+                @endif
+            </div>
+        </div>
+        <div class="professional-weather-card">
+            <div class="weather-card-header">
+                <div class="text-center">
+                    @if(isset($margins) && $margins && count($margins) > 0)
+                        <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                            @foreach($margins as $margin)
+                                <div class="margin-line">
+                                    <div class="margin-rating">
+                                        @if($margin['rating'] == 'Pass')
+                                            <span class="pass-badge">PASS</span>
+                                        @else
+                                            <span class="rating-number">{{ $margin['rating'] }}</span>
+                                            <div class="stars" style="flex-direction: column;">
+                                                @for($i = 1; $i <= $margin['rating']; $i++)
+                                                    <i class="fas fa-star"></i>
+                                                @endfor
+                                            </div>
+                                        @endif
+                                    </div>
+                                    
+                                    @if($margin['team_logo'] && $margin['team_logo'] != '')
+                                        <img src="{{ $margin['team_logo'] }}" alt="Team Logo" class="team-logo">
+                                    @else
+                                        <div class="team-logo-fallback">TX</div>
+                                    @endif
+                                    
+                                    <div class="margin-title">
+                                        {{ $margin['title'] }}
+                                    </div>
+                                    
+                                    <div class="result-badge result-{{ strtolower($margin['result']) }}">
+                                        <img src="/img/adds/{{ $margin['image_display'] }}" alt="{{ $margin['result'] }}">
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                </div>
+                @foreach($margins as $margin)
+                    <div class="margin-synopsis">
+                        @php
+                            $synopsis = $margin['synopsis'] ?? '';
+                            $firstParagraph = '';
+                            $remainingContent = '';
+                            
+                            // Extract first <p> tag
+                            if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $synopsis, $matches)) {
+                                $firstParagraph = '<p>' . $matches[1] . '</p>';
+                                $remainingContent = str_replace($matches[0], '', $synopsis);
+                            } else {
+                                $firstParagraph = '<p>' . $synopsis . '</p>';
+                            }
+                        @endphp
+                        
+                        {!! $firstParagraph !!}
+                        @if(trim($synopsis) != '')
+                            <button class="btn btn-outline-primary btn-sm continue-reading-btn" 
+                                    onclick="showSynopsisModalNFL({{ $margin['id'] ?? 0 }}, '{{ addslashes($margin['title']) }}', 'synopsisModalNFL', 'synopsisContentNFL')" 
+                                    data-synopsis="{{ htmlspecialchars($margin['synopsis'] ?? '', ENT_QUOTES, 'UTF-8') }}"
+                                    data-rating="{{ $margin['rating'] }}"
+                                    data-team-logo="{{ $margin['logo'] ? 'img/nfllogo/' . $margin['logo'] . '.png' : $margin['team_logo'] }}"
+                                    data-result="{{ $margin['result'] }}"
+                                    data-image-display="{{ $margin['image_display'] }}"
+                                    style="
+                                        margin-top: 8px;
+                                        font-size: 0.8rem;
+                                        padding: 4px 12px;
+                                        border-radius: 20px;
+                                        font-weight: 500;
+                                        transition: all 0.2s ease;
+                                        border: 1px solid #007bff;
+                                        background: transparent;
+                                        color: #007bff;
+                                    "
+                                    onmouseover="this.style.background='#007bff'; this.style.color='white'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 8px rgba(0,123,255,0.3)';"
+                                    onmouseout="this.style.background='transparent'; this.style.color='#007bff'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                                <i class="fas fa-arrow-right me-1"></i>Continue Reading
+                            </button>
+                        @endif
+                    </div>
+                @endforeach
+                    @else
+                        <p class="text-muted mb-0" style="font-size: 0.9rem;">No margin data available.</p>
+                </div>
+                    @endif
+            </div>
+        </div>
+    </div>
+
+    
 </div>
+
+
 
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
@@ -742,7 +937,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
     </div>
 
-    <div class="tendencies-blue-wrapper" style="    padding: 10px;">
+    <div class="tendencies-blue-wrapper" style="    padding: 10px;height: 242px;">
         <div style="width: 35%;">
             <img src="{{ asset('img/helmets/helmet-grey.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
@@ -1106,57 +1301,207 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-            <!-- Added by Ian -->
+    
 
-    @if(!empty($data) && !empty($data['team']))
-<div class="weather-card">
-        <header class="weather-header">
-            <h2 class="weather-team">{{ $data['team'] }} Weather</h2>
-        </header>
+    <script>
+    // Toggle function for Cowboys content panels
+    function toggleCowboysContent(type) {
+        const weatherContent = document.getElementById('weather-content-cowboys');
+        const insightsContent = document.getElementById('rightsidehere_cowboys');
+        const weatherToggle = document.querySelector('.cowboys-toggle-bar .weather-toggle');
+        const insightsToggle = document.querySelector('.cowboys-toggle-bar .insights-toggle');
+        
+        // Check if insights has data
+        if (type === 'insights' && insightsToggle.getAttribute('data-has-data') === 'false') {
+            return; // Don't toggle if no data
+        }
+        
+        // Reset toggle button styles
+        weatherToggle.style.backgroundColor = 'transparent';
+        weatherToggle.style.color = '#ffffff';
+        insightsToggle.style.backgroundColor = 'transparent';
+        if (insightsToggle.getAttribute('data-has-data') === 'true') {
+            insightsToggle.style.color = '#ffffff';
+        }
+        
+        if (type === 'weather') {
+            if (weatherContent.style.display === 'block') {
+                // Close weather
+                weatherContent.style.display = 'none';
+                resetContainerStylesCowboys(weatherContent);
+            } else {
+                // Show weather, hide insights
+                weatherContent.style.display = 'block';
+                insightsContent.style.display = 'none';
+                resetContainerStylesCowboys(insightsContent);
+                weatherToggle.style.backgroundColor = '#ffffff';
+                weatherToggle.style.color = '#001E5F';
+                
+                // Apply floating on desktop
+                if (window.innerWidth > 768) {
+                    makeContainerFloatCowboys('weather-content-cowboys');
+                } else {
+                    applyMobileStylesCowboys(weatherContent);
+                }
+            }
+        } else if (type === 'insights') {
+            if (insightsContent.style.display === 'block') {
+                // Close insights
+                insightsContent.style.display = 'none';
+                resetContainerStylesCowboys(insightsContent);
+            } else {
+                // Show insights, hide weather
+                insightsContent.style.display = 'block';
+                weatherContent.style.display = 'none';
+                resetContainerStylesCowboys(weatherContent);
+                insightsToggle.style.backgroundColor = '#ffffff';
+                insightsToggle.style.color = '#001E5F';
+                
+                // Apply floating on desktop
+                if (window.innerWidth > 768) {
+                    makeContainerFloatCowboys('rightsidehere_cowboys');
+                } else {
+                    applyMobileStylesCowboys(insightsContent);
+                }
+            }
+        }
+    }
 
-        <div class="weather-content">
-            <p class="weather-forecast">
-                <span class="label">Short Forecast:</span>
-                <span class="value">{{ $data['shortForecast'] ?? '' }}</span>
-                @if(!empty($data['weatherIcon']))
-                    <img src="{{ asset($data['weatherIcon']) }}" 
-                         alt="Weather Icon" 
-                         class="weather-icon">
-                @endif
-            </p>
+    // Make container float below toggle bar (desktop only)
+    function makeContainerFloatCowboys(containerId) {
+        const container = document.getElementById(containerId);
+        const toggleBar = document.querySelector('.cowboys-toggle-bar .toggle-bar-container');
+        
+        if (container && toggleBar) {
+            const barRect = toggleBar.getBoundingClientRect();
+            
+            container.style.position = 'fixed';
+            container.style.top = (barRect.bottom + 10) + 'px';
+            container.style.left = barRect.left + 'px';
+            container.style.width = barRect.width + 'px';
+            container.style.zIndex = '1000';
+            container.style.background = 'white';
+            container.style.borderRadius = '8px';
+            container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            container.style.maxHeight = '70vh';
+            container.style.overflowY = 'auto';
+        }
+    }
 
-            <p class="weather-detail">
-                <span class="label">Temp:</span>
-                <span class="value">{{ $data['temperature'] ?? '' }}</span>
-            </p>
+    // Apply mobile styles (push content, no floating)
+    function applyMobileStylesCowboys(container) {
+        if (container) {
+            container.style.position = 'static';
+            container.style.top = 'auto';
+            container.style.left = 'auto';
+            container.style.width = 'auto';
+            container.style.zIndex = 'auto';
+            container.style.maxHeight = 'none';
+            container.style.overflowY = 'visible';
+            container.style.overflowX = 'visible';
+            container.style.background = 'transparent';
+            container.style.borderRadius = '0';
+            container.style.boxShadow = 'none';
+        }
+    }
 
-            <p class="weather-detail">
-                <span class="label">Chance of Rain:</span>
-                <span class="value">{{ $data['chanceofrain'] ?? '' }}</span>
-            </p>
+    // Reset container styles
+    function resetContainerStylesCowboys(container) {
+        if (container) {
+            container.style.position = 'static';
+            container.style.top = 'auto';
+            container.style.left = 'auto';
+            container.style.width = 'auto';
+            container.style.zIndex = 'auto';
+            container.style.maxHeight = 'none';
+            container.style.overflowY = 'visible';
+            container.style.background = 'transparent';
+            container.style.boxShadow = 'none';
+        }
+    }
 
-            <p class="weather-detail">
-                <span class="label">Wind Speed:</span>
-                <span class="value">{{ $data['windSpeed'] ?? '' }}</span>
-            </p>
+    // Update position on scroll (desktop only)
+    function updateFloatingPositionCowboys() {
+        if (window.innerWidth <= 768) return;
+        
+        const weatherContent = document.getElementById('weather-content-cowboys');
+        const insightsContent = document.getElementById('rightsidehere_cowboys');
+        const toggleBar = document.querySelector('.cowboys-toggle-bar .toggle-bar-container');
+        
+        if (!toggleBar) return;
+        
+        const barRect = toggleBar.getBoundingClientRect();
+        
+        if (weatherContent && weatherContent.style.display === 'block' && weatherContent.style.position === 'fixed') {
+            weatherContent.style.top = (barRect.bottom + 10) + 'px';
+            weatherContent.style.left = barRect.left + 'px';
+            weatherContent.style.width = barRect.width + 'px';
+        }
+        
+        if (insightsContent && insightsContent.style.display === 'block' && insightsContent.style.position === 'fixed') {
+            insightsContent.style.top = (barRect.bottom + 10) + 'px';
+            insightsContent.style.left = barRect.left + 'px';
+            insightsContent.style.width = barRect.width + 'px';
+        }
+    }
 
-            <p class="weather-detail">
-                <span class="label">Wind Direction:</span>
-                <span class="value">{{ $data['windDirection'] ?? '' }}</span>
-            </p>
+    // Handle window resize
+    function handleResizeCowboys() {
+        const weatherContent = document.getElementById('weather-content-cowboys');
+        const insightsContent = document.getElementById('rightsidehere_cowboys');
+        
+        if (window.innerWidth <= 768) {
+            // Mobile: reset to push layout
+            if (weatherContent && weatherContent.style.display === 'block') {
+                applyMobileStylesCowboys(weatherContent);
+            }
+            if (insightsContent && insightsContent.style.display === 'block') {
+                applyMobileStylesCowboys(insightsContent);
+            }
+        } else {
+            // Desktop: apply floating
+            if (weatherContent && weatherContent.style.display === 'block') {
+                makeContainerFloatCowboys('weather-content-cowboys');
+            }
+            if (insightsContent && insightsContent.style.display === 'block') {
+                makeContainerFloatCowboys('rightsidehere_cowboys');
+            }
+        }
+    }
 
-            <p class="weather-detail">
-                <span class="label">Detailed Forecast:</span>
-                <span class="value">{{ $data['detailedForecast'] ?? '' }}</span>
-            </p>
-        </div>
-    </div>
-    @else
-        <!-- <h2>No Weather Data</h2> -->
-    @endif
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load weather data via AJAX (team ID 3 = Dallas Cowboys)
+        loadTeamWeather(3, 'Dallas Cowboys', 'weather-container-cowboys');
+        
+        // Hide containers initially
+        const weatherContent = document.getElementById('weather-content-cowboys');
+        const insightsContent = document.getElementById('rightsidehere_cowboys');
+        
+        if (weatherContent) weatherContent.style.display = 'none';
+        if (insightsContent) insightsContent.style.display = 'none';
+        
+        // Add hover effects to toggle buttons
+        const toggleOptions = document.querySelectorAll('.cowboys-toggle-bar .toggle-option');
+        toggleOptions.forEach(function(option) {
+            option.addEventListener('mouseenter', function() {
+                if (this.style.backgroundColor !== 'rgb(255, 255, 255)') {
+                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+                }
+            });
+            option.addEventListener('mouseleave', function() {
+                if (this.style.backgroundColor !== 'rgb(255, 255, 255)') {
+                    this.style.backgroundColor = 'transparent';
+                }
+            });
+        });
+        
+        // Event listeners for scroll and resize
+        window.addEventListener('scroll', updateFloatingPositionCowboys);
+        window.addEventListener('resize', handleResizeCowboys);
+    });
 
-<!-- End Added -->
-
+    </script>
 
 </div>
 

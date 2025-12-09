@@ -1126,19 +1126,19 @@
         
         <!--orange-violet TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.CHICAGO-BEARS',['data' => $weatherData['CHICAGO-BEARS'],
-       'games'   => $games['CHICAGO-BEARS'],'teamStats' => $teamStats['CHICAGO-BEARS'],'tendencies' => $tendenciesData['CHICAGO-BEARS'],'boxes' => $boxesData['CHICAGO-BEARS']] )
+       'games'   => $games['CHICAGO-BEARS'],'teamStats' => $teamStats['CHICAGO-BEARS'],'tendencies' => $tendenciesData['CHICAGO-BEARS'],'boxes' => $boxesData['CHICAGO-BEARS'],'injuries' => $injuriesData['CHICAGO-BEARS'] ?? null,'margins' => $marginsData['CHICAGO-BEARS'] ?? []] )
                    
         <!--sky-blue TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.DETROIT-LIONS',['data' => $weatherData['DETROIT-LIONS'],
-       'games'   => $games['DETROIT-LIONS'],'teamStats' => $teamStats['DETROIT-LIONS'],'tendencies' => $tendenciesData['DETROIT-LIONS'],'boxes' => $boxesData['DETROIT-LIONS']] )
+       'games'   => $games['DETROIT-LIONS'],'teamStats' => $teamStats['DETROIT-LIONS'],'tendencies' => $tendenciesData['DETROIT-LIONS'],'boxes' => $boxesData['DETROIT-LIONS'],'injuries' => $injuriesData['DETROIT-LIONS'] ?? null,'margins' => $marginsData['DETROIT-LIONS'] ?? []] )
 
         <!--green-yellow TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.GREEN-BAY-PACKERS',['data' => $weatherData['GREEN-BAY-PACKERS'],
-       'games'   => $games['GREEN-BAY-PACKERS'],'teamStats' => $teamStats['GREEN-BAY-PACKERS'],'tendencies' => $tendenciesData['GREEN-BAY-PACKERS'],'boxes' => $boxesData['GREEN-BAY-PACKERS']] )
+       'games'   => $games['GREEN-BAY-PACKERS'],'teamStats' => $teamStats['GREEN-BAY-PACKERS'],'tendencies' => $tendenciesData['GREEN-BAY-PACKERS'],'boxes' => $boxesData['GREEN-BAY-PACKERS'],'injuries' => $injuriesData['GREEN-BAY-PACKERS'] ?? null,'margins' => $marginsData['GREEN-BAY-PACKERS'] ?? []] )
 
         <!--purple-yellow TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.MINNESOTA-VIKINGS',['data' => $weatherData['MINNESOTA-VIKINGS'],
-       'games'   => $games['MINNESOTA-VIKINGS'],'teamStats' => $teamStats['MINNESOTA-VIKINGS'],'tendencies' => $tendenciesData['MINNESOTA-VIKINGS'],'boxes' => $boxesData['MINNESOTA-VIKINGS']] )
+       'games'   => $games['MINNESOTA-VIKINGS'],'teamStats' => $teamStats['MINNESOTA-VIKINGS'],'tendencies' => $tendenciesData['MINNESOTA-VIKINGS'],'boxes' => $boxesData['MINNESOTA-VIKINGS'],'injuries' => $injuriesData['MINNESOTA-VIKINGS'] ?? null,'margins' => $marginsData['MINNESOTA-VIKINGS'] ?? []] )
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -1147,19 +1147,19 @@
 
         <!--red-black TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.ATLANTA-FALCONS',['data' => $weatherData['ATLANTA-FALCONS'],
-       'games'   => $games['ATLANTA-FALCONS'],'teamStats' => $teamStats['ATLANTA-FALCONS'],'tendencies' => $tendenciesData['ATLANTA-FALCONS'],'boxes' => $boxesData['ATLANTA-FALCONS']] )
+       'games'   => $games['ATLANTA-FALCONS'],'teamStats' => $teamStats['ATLANTA-FALCONS'],'tendencies' => $tendenciesData['ATLANTA-FALCONS'],'boxes' => $boxesData['ATLANTA-FALCONS'],'injuries' => $injuriesData['ATLANTA-FALCONS'] ?? null,'margins' => $marginsData['ATLANTA-FALCONS'] ?? []] )
         
         <!--sky-blue-black TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.CAROLINA-PANTHERS',['data' => $weatherData['CAROLINA-PANTHERS'],
-       'games'   => $games['CAROLINA-PANTHERS'],'teamStats' => $teamStats['CAROLINA-PANTHERS'],'tendencies' => $tendenciesData['CAROLINA-PANTHERS'],'boxes' => $boxesData['CAROLINA-PANTHERS']] )
+       'games'   => $games['CAROLINA-PANTHERS'],'teamStats' => $teamStats['CAROLINA-PANTHERS'],'tendencies' => $tendenciesData['CAROLINA-PANTHERS'],'boxes' => $boxesData['CAROLINA-PANTHERS'],'injuries' => $injuriesData['CAROLINA-PANTHERS'] ?? null,'margins' => $marginsData['CAROLINA-PANTHERS'] ?? []] )
 
         <!--gold-black TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.NEW-ORLEANS-SAINTS',['data' => $weatherData['NEW-ORLEANS-SAINTS'],
-       'games'   => $games['NEW-ORLEANS-SAINTS'],'teamStats' => $teamStats['NEW-ORLEANS-SAINTS'],'tendencies' => $tendenciesData['NEW-ORLEANS-SAINTS'],'boxes' => $boxesData['NEW-ORLEANS-SAINTS']] )
+       'games'   => $games['NEW-ORLEANS-SAINTS'],'teamStats' => $teamStats['NEW-ORLEANS-SAINTS'],'tendencies' => $tendenciesData['NEW-ORLEANS-SAINTS'],'boxes' => $boxesData['NEW-ORLEANS-SAINTS'],'injuries' => $injuriesData['NEW-ORLEANS-SAINTS'] ?? null,'margins' => $marginsData['NEW-ORLEANS-SAINTS'] ?? []] )
 
         <!--red-brown TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.TAMPA-BAY-BUCANEERS',['data' => $weatherData['TAMPA-BAY-BUCANEERS'],
-       'games'   => $games['TAMPA-BAY-BUCANEERS'],'teamStats' => $teamStats['TAMPA-BAY-BUCANEERS'],'tendencies' => $tendenciesData['TAMPA-BAY-BUCANEERS'],'boxes' => $boxesData['TAMPA-BAY-BUCANEERS']] )
+       'games'   => $games['TAMPA-BAY-BUCANEERS'],'teamStats' => $teamStats['TAMPA-BAY-BUCANEERS'],'tendencies' => $tendenciesData['TAMPA-BAY-BUCANEERS'],'boxes' => $boxesData['TAMPA-BAY-BUCANEERS'],'injuries' => $injuriesData['TAMPA-BAY-BUCANEERS'] ?? null,'margins' => $marginsData['TAMPA-BAY-BUCANEERS'] ?? []] )
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -1168,19 +1168,19 @@
 
         <!--light-gold-red TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.ARIZONA-CARDINALS',['data' => $weatherData['ARIZONA-CARDINALS'],
-       'games'   => $games['ARIZONA-CARDINALS'],'teamStats' => $teamStats['ARIZONA-CARDINALS'],'tendencies' => $tendenciesData['ARIZONA-CARDINALS'],'boxes' => $boxesData['ARIZONA-CARDINALS']] )
+       'games'   => $games['ARIZONA-CARDINALS'],'teamStats' => $teamStats['ARIZONA-CARDINALS'],'tendencies' => $tendenciesData['ARIZONA-CARDINALS'],'boxes' => $boxesData['ARIZONA-CARDINALS'],'injuries' => $injuriesData['ARIZONA-CARDINALS'] ?? null,'margins' => $marginsData['ARIZONA-CARDINALS'] ?? []] )
 
         <!--light-blue-yellow TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.LA-RAMS',['data' => $weatherData['LA-RAMS'],
-       'games'   => $games['LA-RAMS'],'teamStats' => $teamStats['LA-RAMS'],'tendencies' => $tendenciesData['LA-RAMS'],'boxes' => $boxesData['LA-RAMS']] )
+       'games'   => $games['LA-RAMS'],'teamStats' => $teamStats['LA-RAMS'],'tendencies' => $tendenciesData['LA-RAMS'],'boxes' => $boxesData['LA-RAMS'],'injuries' => $injuriesData['LA-RAMS'] ?? null,'margins' => $marginsData['LA-RAMS'] ?? []] )
 
         <!--dark-red-light-brown TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.SAN-FRANCISCO-49ERS',['data' => $weatherData['SAN-FRANCISCO-49ERS'],
-       'games'   => $games['SAN-FRANCISCO-49ERS'],'teamStats' => $teamStats['SAN-FRANCISCO-49ERS'],'tendencies' => $tendenciesData['SAN-FRANCISCO-49ERS'],'boxes' => $boxesData['SAN-FRANCISCO-49ERS']] )
+       'games'   => $games['SAN-FRANCISCO-49ERS'],'teamStats' => $teamStats['SAN-FRANCISCO-49ERS'],'tendencies' => $tendenciesData['SAN-FRANCISCO-49ERS'],'boxes' => $boxesData['SAN-FRANCISCO-49ERS'],'injuries' => $injuriesData['SAN-FRANCISCO-49ERS'] ?? null,'margins' => $marginsData['SAN-FRANCISCO-49ERS'] ?? []] )
 
         <!--light-green-dark-blue TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.SEATTLE-SEAHAWKS',['data' => $weatherData['SEATTLE-SEAHAWKS'],
-       'games'   => $games['SEATTLE-SEAHAWKS'],'teamStats' => $teamStats['SEATTLE-SEAHAWKS'],'tendencies' => $tendenciesData['SEATTLE-SEAHAWKS'],'boxes' => $boxesData['SEATTLE-SEAHAWKS']] )
+       'games'   => $games['SEATTLE-SEAHAWKS'],'teamStats' => $teamStats['SEATTLE-SEAHAWKS'],'tendencies' => $tendenciesData['SEATTLE-SEAHAWKS'],'boxes' => $boxesData['SEATTLE-SEAHAWKS'],'injuries' => $injuriesData['SEATTLE-SEAHAWKS'] ?? null,'margins' => $marginsData['SEATTLE-SEAHAWKS'] ?? []] )
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -1189,19 +1189,19 @@
 
         <!--light-red-light-blue TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.BUFFALO-BILLS',['data' => $weatherData['BUFFALO-BILLS'],
-       'games'   => $games['BUFFALO-BILLS'],'teamStats' => $teamStats['BUFFALO-BILLS'],'tendencies' => $tendenciesData['BUFFALO-BILLS'],'boxes' => $boxesData['BUFFALO-BILLS']] )
+       'games'   => $games['BUFFALO-BILLS'],'teamStats' => $teamStats['BUFFALO-BILLS'],'tendencies' => $tendenciesData['BUFFALO-BILLS'],'boxes' => $boxesData['BUFFALO-BILLS'],'injuries' => $injuriesData['BUFFALO-BILLS'] ?? null,'margins' => $marginsData['BUFFALO-BILLS'] ?? []] )
 
         <!--light-blue-orange-blue-green TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.MIAMI-DOLPHINS',['data' => $weatherData['MIAMI-DOLPHINS'],
-       'games'   => $games['MIAMI-DOLPHINS'],'teamStats' => $teamStats['MIAMI-DOLPHINS'],'tendencies' => $tendenciesData['MIAMI-DOLPHINS'],'boxes' => $boxesData['MIAMI-DOLPHINS']] )
+       'games'   => $games['MIAMI-DOLPHINS'],'teamStats' => $teamStats['MIAMI-DOLPHINS'],'tendencies' => $tendenciesData['MIAMI-DOLPHINS'],'boxes' => $boxesData['MIAMI-DOLPHINS'],'injuries' => $injuriesData['MIAMI-DOLPHINS'] ?? null,'margins' => $marginsData['MIAMI-DOLPHINS'] ?? []] )
 
         <!--dark-blue-light-red TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.NEW-ENGLAND-PATRIOTS',['data' => $weatherData['NEW-ENGLAND-PATRIOTS'],
-       'games'   => $games['NEW-ENGLAND-PATRIOTS'],'teamStats' => $teamStats['NEW-ENGLAND-PATRIOTS'],'tendencies' => $tendenciesData['NEW-ENGLAND-PATRIOTS'],'boxes' => $boxesData['NEW-ENGLAND-PATRIOTS']] )
+       'games'   => $games['NEW-ENGLAND-PATRIOTS'],'teamStats' => $teamStats['NEW-ENGLAND-PATRIOTS'],'tendencies' => $tendenciesData['NEW-ENGLAND-PATRIOTS'],'boxes' => $boxesData['NEW-ENGLAND-PATRIOTS'],'injuries' => $injuriesData['NEW-ENGLAND-PATRIOTS'] ?? null,'margins' => $marginsData['NEW-ENGLAND-PATRIOTS'] ?? []] )
 
         <!--medium-green TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.NEW-YORK-JETS',['data' => $weatherData['NEW-YORK-JETS'],
-       'games'   => $games['NEW-YORK-JETS'],'teamStats' => $teamStats['NEW-YORK-JETS'],'tendencies' => $tendenciesData['NEW-YORK-JETS'],'boxes' => $boxesData['NEW-YORK-JETS']] )
+       'games'   => $games['NEW-YORK-JETS'],'teamStats' => $teamStats['NEW-YORK-JETS'],'tendencies' => $tendenciesData['NEW-YORK-JETS'],'boxes' => $boxesData['NEW-YORK-JETS'],'injuries' => $injuriesData['NEW-YORK-JETS'] ?? null,'margins' => $marginsData['NEW-YORK-JETS'] ?? []] )
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -1210,19 +1210,19 @@
 
         <!--light-brown-light-purple TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.BALTIMORE-RAVENS',['data' => $weatherData['BALTIMORE-RAVENS'],
-       'games'   => $games['BALTIMORE-RAVENS'],'teamStats' => $teamStats['BALTIMORE-RAVENS'],'tendencies' => $tendenciesData['BALTIMORE-RAVENS'],'boxes' => $boxesData['BALTIMORE-RAVENS']] )
+       'games'   => $games['BALTIMORE-RAVENS'],'teamStats' => $teamStats['BALTIMORE-RAVENS'],'tendencies' => $tendenciesData['BALTIMORE-RAVENS'],'boxes' => $boxesData['BALTIMORE-RAVENS'],'injuries' => $injuriesData['BALTIMORE-RAVENS'] ?? null,'margins' => $marginsData['BALTIMORE-RAVENS'] ?? []] )
 
         <!--light-orange-with-dark-color TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.CINCINNATI-BENGALS',['data' => $weatherData['CINCINNATI-BENGALS'],
-       'games'   => $games['CINCINNATI-BENGALS'],'teamStats' => $teamStats['CINCINNATI-BENGALS'],'tendencies' => $tendenciesData['CINCINNATI-BENGALS'],'boxes' => $boxesData['CINCINNATI-BENGALS']] )
+       'games'   => $games['CINCINNATI-BENGALS'],'teamStats' => $teamStats['CINCINNATI-BENGALS'],'tendencies' => $tendenciesData['CINCINNATI-BENGALS'],'boxes' => $boxesData['CINCINNATI-BENGALS'],'injuries' => $injuriesData['CINCINNATI-BENGALS'] ?? null,'margins' => $marginsData['CINCINNATI-BENGALS'] ?? []] )
 
         <!--pure-orange-with-dark-color TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.CLEVELAND-BROWNS',['data' => $weatherData['CLEVELAND-BROWNS'],
-       'games'   => $games['CLEVELAND-BROWNS'],'teamStats' => $teamStats['CLEVELAND-BROWNS'],'tendencies' => $tendenciesData['CLEVELAND-BROWNS'],'boxes' => $boxesData['CLEVELAND-BROWNS']] )
+       'games'   => $games['CLEVELAND-BROWNS'],'teamStats' => $teamStats['CLEVELAND-BROWNS'],'tendencies' => $tendenciesData['CLEVELAND-BROWNS'],'boxes' => $boxesData['CLEVELAND-BROWNS'],'injuries' => $injuriesData['CLEVELAND-BROWNS'] ?? null,'margins' => $marginsData['CLEVELAND-BROWNS'] ?? []] )
 
         <!--pure-yellow-with-black-color TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.PITTSBURGH-STEELERS',['data' => $weatherData['PITTSBURGH-STEELERS'],
-       'games'   => $games['PITTSBURGH-STEELERS'],'teamStats' => $teamStats['PITTSBURGH-STEELERS'],'tendencies' => $tendenciesData['PITTSBURGH-STEELERS'],'boxes' => $boxesData['PITTSBURGH-STEELERS']] )
+       'games'   => $games['PITTSBURGH-STEELERS'],'teamStats' => $teamStats['PITTSBURGH-STEELERS'],'tendencies' => $tendenciesData['PITTSBURGH-STEELERS'],'boxes' => $boxesData['PITTSBURGH-STEELERS'],'injuries' => $injuriesData['PITTSBURGH-STEELERS'] ?? null,'margins' => $marginsData['PITTSBURGH-STEELERS'] ?? []] )
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -1231,19 +1231,19 @@
 
         <!--pure-dark-purple-with-crimson-red TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.HOUSTON-TEXANS',['data' => $weatherData['HOUSTON-TEXANS'],
-       'games'   => $games['HOUSTON-TEXANS'],'teamStats' => $teamStats['HOUSTON-TEXANS'],'tendencies' => $tendenciesData['HOUSTON-TEXANS'],'boxes' => $boxesData['HOUSTON-TEXANS']] )
+       'games'   => $games['HOUSTON-TEXANS'],'teamStats' => $teamStats['HOUSTON-TEXANS'],'tendencies' => $tendenciesData['HOUSTON-TEXANS'],'boxes' => $boxesData['HOUSTON-TEXANS'],'injuries' => $injuriesData['HOUSTON-TEXANS'] ?? null,'margins' => $marginsData['HOUSTON-TEXANS'] ?? []] )
 
         <!--pure-slight-blue-with-slight-grey TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.INDIANAPOLIS-COLTS',['data' => $weatherData['INDIANAPOLIS-COLTS'],
-       'games'   => $games['INDIANAPOLIS-COLTS'],'teamStats' => $teamStats['INDIANAPOLIS-COLTS'],'tendencies' => $tendenciesData['INDIANAPOLIS-COLTS'],'boxes' => $boxesData['INDIANAPOLIS-COLTS']] )
+       'games'   => $games['INDIANAPOLIS-COLTS'],'teamStats' => $teamStats['INDIANAPOLIS-COLTS'],'tendencies' => $tendenciesData['INDIANAPOLIS-COLTS'],'boxes' => $boxesData['INDIANAPOLIS-COLTS'],'injuries' => $injuriesData['INDIANAPOLIS-COLTS'] ?? null,'margins' => $marginsData['INDIANAPOLIS-COLTS'] ?? []] )
 
         <!--golden-with-blue-green-black TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.JACKSONVILLE-JAGUARS',['data' => $weatherData['JACKSONVILLE-JAGUARS'],
-       'games'   => $games['JACKSONVILLE-JAGUARS'],'teamStats' => $teamStats['JACKSONVILLE-JAGUARS'],'tendencies' => $tendenciesData['JACKSONVILLE-JAGUARS'],'boxes' => $boxesData['JACKSONVILLE-JAGUARS']] )
+       'games'   => $games['JACKSONVILLE-JAGUARS'],'teamStats' => $teamStats['JACKSONVILLE-JAGUARS'],'tendencies' => $tendenciesData['JACKSONVILLE-JAGUARS'],'boxes' => $boxesData['JACKSONVILLE-JAGUARS'],'injuries' => $injuriesData['JACKSONVILLE-JAGUARS'] ?? null,'margins' => $marginsData['JACKSONVILLE-JAGUARS'] ?? []] )
 
         <!--crimson-dark-bluey TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.TENNESSEE-TITANS',['data' => $weatherData['TENNESSEE-TITANS'],
-       'games'   => $games['TENNESSEE-TITANS'],'teamStats' => $teamStats['TENNESSEE-TITANS'],'tendencies' => $tendenciesData['TENNESSEE-TITANS'],'boxes' => $boxesData['TENNESSEE-TITANS']] )
+       'games'   => $games['TENNESSEE-TITANS'],'teamStats' => $teamStats['TENNESSEE-TITANS'],'tendencies' => $tendenciesData['TENNESSEE-TITANS'],'boxes' => $boxesData['TENNESSEE-TITANS'],'injuries' => $injuriesData['TENNESSEE-TITANS'] ?? null,'margins' => $marginsData['TENNESSEE-TITANS'] ?? []] )
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -1252,19 +1252,19 @@
 
         <!--crimson-orange-with-darky-blue TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.DENVER-BRONCOS',['data' => $weatherData['DENVER-BRONCOS'],
-       'games'   => $games['DENVER-BRONCOS'],'teamStats' => $teamStats['DENVER-BRONCOS'],'tendencies' => $tendenciesData['DENVER-BRONCOS'],'boxes' => $boxesData['DENVER-BRONCOS']] )
+       'games'   => $games['DENVER-BRONCOS'],'teamStats' => $teamStats['DENVER-BRONCOS'],'tendencies' => $tendenciesData['DENVER-BRONCOS'],'boxes' => $boxesData['DENVER-BRONCOS'],'injuries' => $injuriesData['DENVER-BRONCOS'] ?? null,'margins' => $marginsData['DENVER-BRONCOS'] ?? []] )
 
         <!--crimson-yellow-crimson-red TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.KANSAS-CITY-CHIEFS',['data' => $weatherData['KANSAS-CITY-CHIEFS'],
-       'games'   => $games['KANSAS-CITY-CHIEFS'],'teamStats' => $teamStats['KANSAS-CITY-CHIEFS'],'tendencies' => $tendenciesData['KANSAS-CITY-CHIEFS'],'boxes' => $boxesData['KANSAS-CITY-CHIEFS']] )
+       'games'   => $games['KANSAS-CITY-CHIEFS'],'teamStats' => $teamStats['KANSAS-CITY-CHIEFS'],'tendencies' => $tendenciesData['KANSAS-CITY-CHIEFS'],'boxes' => $boxesData['KANSAS-CITY-CHIEFS'],'injuries' => $injuriesData['KANSAS-CITY-CHIEFS'] ?? null,'margins' => $marginsData['KANSAS-CITY-CHIEFS'] ?? []] )
 
         <!--blue-light-gray-with-darker TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.LAS-VEGAS-RAIDERS',['data' => $weatherData['LAS-VEGAS-RAIDERS'],
-       'games'   => $games['LAS-VEGAS-RAIDERS'],'teamStats' => $teamStats['LAS-VEGAS-RAIDERS'],'tendencies' => $tendenciesData['LAS-VEGAS-RAIDERS'],'boxes' => $boxesData['LAS-VEGAS-RAIDERS']] )
+       'games'   => $games['LAS-VEGAS-RAIDERS'],'teamStats' => $teamStats['LAS-VEGAS-RAIDERS'],'tendencies' => $tendenciesData['LAS-VEGAS-RAIDERS'],'boxes' => $boxesData['LAS-VEGAS-RAIDERS'],'injuries' => $injuriesData['LAS-VEGAS-RAIDERS'] ?? null,'margins' => $marginsData['LAS-VEGAS-RAIDERS'] ?? []] )
 
         <!--yellow-orange-with-blueish TABLE COLOR-->
         @include('pages.sub-tables-2025_reg.LOS-ANGELES-CHARGERS',['data' => $weatherData['LOS-ANGELES-CHARGERS'],
-       'games'   => $games['LOS-ANGELES-CHARGERS'],'teamStats' => $teamStats['LOS-ANGELES-CHARGERS'],'tendencies' => $tendenciesData['LOS-ANGELES-CHARGERS'],'boxes' => $boxesData['LOS-ANGELES-CHARGERS']] )
+       'games'   => $games['LOS-ANGELES-CHARGERS'],'teamStats' => $teamStats['LOS-ANGELES-CHARGERS'],'tendencies' => $tendenciesData['LOS-ANGELES-CHARGERS'],'boxes' => $boxesData['LOS-ANGELES-CHARGERS'],'injuries' => $injuriesData['LOS-ANGELES-CHARGERS'] ?? null,'margins' => $marginsData['LOS-ANGELES-CHARGERS'] ?? []] )
 
         
         
