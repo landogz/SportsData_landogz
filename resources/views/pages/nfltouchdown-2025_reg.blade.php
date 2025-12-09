@@ -883,7 +883,7 @@
 .modal-team-logo-container {
     width: 100px;
     height: 50px;
-    border-radius: 50%;
+    /* border-radius: 50%; */
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -891,7 +891,7 @@
 .modal-team-logo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    /* object-fit: cover; */
 }
 
 .modal-title-section {
@@ -921,6 +921,35 @@
 .modal-result-icon {
     width: 50px;
     height: 50px;
+}
+
+/* Dimming/Fog Effect for Modal - Theatre Spotlight Effect */
+.page-fog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(80, 80, 80, 0.5);
+    backdrop-filter: blur(3px) grayscale(0.4) brightness(0.7);
+    -webkit-backdrop-filter: blur(3px) grayscale(0.4) brightness(0.7);
+    z-index: 1040;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.page-fog-overlay.active {
+    opacity: 1;
+}
+
+/* Ensure modal stays above the fog */
+#synopsisModalNFL {
+    z-index: 9999 !important;
+}
+
+#synopsisModalNFL .modal-dialog {
+    z-index: 10000 !important;
 }
 
 /* Mobile Responsive Styles for Modal */
@@ -1275,23 +1304,26 @@
     @include('pages.sub-sportsdata-schedule-2025_reg.sportsdata-schedule')
 </div>
 
-<!-- Generic Synopsis Modal for all NFL teams -->
+<!-- Fog Overlay for Theatre Spotlight Effect -->
+<div id="pageFogOverlay" class="page-fog-overlay"></div>
+
+<!-- Generic Synopsis Modal for all NFL teams - USA Theme: Red, White & Blue -->
 <div class="modal fade" id="synopsisModalNFL" tabindex="-1" aria-labelledby="synopsisModalNFLLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title" id="synopsisModalNFLLabel">&nbsp;</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="$(this).closest('.modal').modal('hide')" style="opacity: 1; background: none; border: none; color: white; font-size: 1.8rem; font-weight: bold; line-height: 1; padding: 0.5rem 0.75rem; cursor: pointer;">×</button>
+        <div class="modal-content" style="border: 4px solid #BF0A30; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 2px #002868, 0 8px 32px rgba(0,0,0,0.3);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #002868 0%, #003087 100%); border-bottom: 3px solid #BF0A30;">
+                <h5 class="modal-title" id="synopsisModalNFLLabel" style="color: #BF0A30; font-weight: 700; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">&nbsp;</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="$(this).closest('.modal').modal('hide')" style="opacity: 1; background: none; border: none; color: #FFFFFF; font-size: 1.8rem; font-weight: bold; line-height: 1; padding: 0.5rem 0.75rem; cursor: pointer;">×</button>
             </div>
-            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto; background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%);">
                 <div class="synopsis-content">
                     <div id="synopsisContentNFL" style="line-height: 1.6; font-size: 1rem; color: #333;">
                         <!-- Content will be populated by JavaScript -->
                     </div>
                 </div>
             </div>
-            <div class="modal-footer bg-light">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="$(this).closest('.modal').modal('hide')">
+            <div class="modal-footer" style="background: linear-gradient(135deg, #002868 0%, #003087 100%); border-top: 3px solid #BF0A30;">
+                <button type="button" class="btn" data-bs-dismiss="modal" onclick="$(this).closest('.modal').modal('hide')" style="background: #BF0A30; color: white; border: none; font-weight: 600; padding: 8px 20px; border-radius: 4px;">
                     Close
                 </button>
             </div>
@@ -1394,7 +1426,7 @@ function showSynopsisModalNFL(marginId, title, modalId = 'synopsisModalNFL', con
     
     // If no logo found, use a default NFL logo
     if (!teamLogo || teamLogo === '') {
-        teamLogo = 'img/nfllogo/DAL.png';
+        teamLogo = 'img/noimage.png';
     }
     
     // Ensure logo path starts with / if it's a relative path
@@ -1476,6 +1508,21 @@ function showSynopsisModalNFL(marginId, title, modalId = 'synopsisModalNFL', con
     $('.modal-backdrop').remove();
     $('body').removeClass('modal-open');
     $('body').css('padding-right', '0');
+    
+    // Theatre Spotlight Effect: Start fog after 5.5 seconds
+    clearTimeout(window.fogTimeout); // Clear any existing timeout
+    window.fogTimeout = setTimeout(() => {
+        // Only activate fog if modal is still open
+        if ($(`#${modalId}`).hasClass('show')) {
+            $('#pageFogOverlay').addClass('active');
+        }
+    }, 1000); // 5.5 seconds delay for dramatic effect
+    
+    // Remove fog when modal closes
+    $(`#${modalId}`).off('hidden.bs.modal.fog').on('hidden.bs.modal.fog', function() {
+        clearTimeout(window.fogTimeout);
+        $('#pageFogOverlay').removeClass('active');
+    });
 }
 </script>
 
