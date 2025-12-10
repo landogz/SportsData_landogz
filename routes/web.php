@@ -81,6 +81,7 @@ Route::get('/allodds', 'FinalsController@index');
 
 Route::get('/experts', 'ExpertsController@index');
 Route::get('/testSU', 'ExpertsController@testSU');
+Route::get('/testSUNFL', 'ExpertsController@testSUNFL');
 Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', function () {
