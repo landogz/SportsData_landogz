@@ -16,6 +16,7 @@ class Kernel extends ConsoleKernel
     Commands\StoreOddsDetails::class,
     Commands\ClearOldRecords::class,
     Commands\StoreUpcomingEvents::class,
+    Commands\TestSUNFL::class,
 ];
     //dsfsdfs
     /**
@@ -30,7 +31,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('oddsscores:store')->everyMinute()->runInBackground();
         $schedule->command('clear:old_records')->daily()->runInBackground();
         $schedule->command('cache:clear')->hourly()->runInBackground();
-        $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
+        $schedule->command('store:upcoming_events')->hourly()->runInBackground();
+        $schedule->command('sunfl:test')->hourly()->runInBackground();
         //test
     }
 

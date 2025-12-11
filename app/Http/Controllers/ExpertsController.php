@@ -189,6 +189,7 @@ $SU = trim($record->SU);
     } else {
         DB::table('nfl4s_test')
     ->where('team_id', $record->team1)
+    ->where('game', 'today')
     ->update([
         'BoxesData'  => json_encode($box),
         'last_event_id' => $record->event_id,
