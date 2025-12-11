@@ -396,7 +396,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <table id="seatable">
+    <table id="seatable" style="height: 358px;min-height: 358px;">
         <thead>
             <tr>
                 <th class="categories-border-right-header">SITE/FOE</th>
@@ -810,6 +810,74 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
+
+    <!-- Weather & Insights Toggle Bar -->
+    <div class="seahawks-toggle-bar" style="margin: 20px 0;">
+        <div class="toggle-bar-container" style="background-image: url(/img/division.png); background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 10px; padding: 15px 20px; display: flex; align-items: center; justify-content: center; gap: 15px; box-shadow: 0 4px 15px rgba(0, 30, 95, 0.3); position: relative;">
+            <span class="toggle-option weather-toggle" onclick="toggleSeahawksContent('weather')" style="color: #ffffff; font-size: 16px; font-weight: 700; padding: 8px 20px; border-radius: 6px; transition: all 0.3s ease; cursor: pointer;">Weather</span>
+            <span style="color: #8B9DC3; font-size: 18px; font-weight: 300;">«</span>
+            <span style="color: #C0C0C0; font-size: 14px; font-weight: 600; letter-spacing: 1px;">Game</span>
+            <span style="color: #8B9DC3; font-size: 18px; font-weight: 300;">»</span>
+            @php $hasInsightsData = (isset($injuries) && $injuries && count($injuries['injured_players'] ?? []) > 0) || (isset($margins) && $margins && count($margins) > 0); @endphp
+            <span class="toggle-option insights-toggle" onclick="toggleSeahawksContent('insights')" data-has-data="{{ $hasInsightsData ? 'true' : 'false' }}" style="color: {{ $hasInsightsData ? '#ffffff' : '#6c757d' }}; font-size: 16px; font-weight: 700; padding: 8px 20px; border-radius: 6px; transition: all 0.3s ease; cursor: {{ $hasInsightsData ? 'pointer' : 'not-allowed' }}; opacity: {{ $hasInsightsData ? '1' : '0.5' }};">Insights</span>
+        </div>
+    </div>
+
+    <div id="weather-content-seahawks" class="collapsible-content" style="display: none;">
+        <div class="row justify-content-center"><div class="col-md-12"><div id="weather-container-seahawks" class="text-center"><div class="d-flex justify-content-center align-items-center mb-3"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div><p class="text-muted">Loading weather data...</p></div></div></div>
+    </div>
+
+    <div id="rightsidehere_seahawks" style="display: none;">
+        <div class="professional-weather-card">
+            <div class="weather-card-header"><h5 class="text-dark mb-2 text-center" style="font-weight: 600; font-size: 1.1rem;"><i class="fas fa-hospital-user me-2"></i> Injuries - Seattle Seahawks</h5></div>
+            <div class="text-center">
+                @if(isset($injuries) && $injuries && count($injuries['injured_players'] ?? []) > 0)
+                    <div class="injuries-list" style="max-height: {{ count($injuries['injured_players']) > 3 ? '120px' : 'auto' }}; overflow-y: {{ count($injuries['injured_players']) > 3 ? 'auto' : 'visible' }};">
+                        @foreach($injuries['injured_players'] as $player)
+                            <div class="injury-item mb-2" style="padding: 1px 12px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #dc3545;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><span style="font-weight: 600; color: #333;">{{ $player['name'] }}</span><span style="color: #666; margin-left: 8px;">{{ $player['position'] }}</span></div>
+                                    <div>@php $statusClass = 'text-muted'; if($player['status'] == 'Out') $statusClass = 'text-danger'; elseif($player['status'] == 'Doubtful') $statusClass = 'text-warning'; elseif($player['status'] == 'Questionable') $statusClass = 'text-info'; elseif($player['status'] == 'Probable') $statusClass = 'text-success'; @endphp<span class="{{ $statusClass }}" style="font-size: 0.9rem; font-weight: 500;">{{ $player['status'] }}</span></div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">No current injury reports.</p>
+                @endif
+            </div>
+        </div>
+        <div class="professional-weather-card">
+            <div class="weather-card-header"><div class="text-center">
+                @if(isset($margins) && $margins && count($margins) > 0)
+                    <div class="margins-list" style="max-height: 150px; overflow-y: auto;">
+                        @foreach($margins as $margin)
+                            <div class="margin-line">
+                                <div class="margin-rating">@if($margin['rating'] == 'Pass')<span class="pass-badge">PASS</span>@else<span class="rating-number">{{ $margin['rating'] }}</span><div class="stars" style="flex-direction: column;">@for($i = 1; $i <= $margin['rating']; $i++)<i class="fas fa-star"></i>@endfor</div>@endif</div>
+                                @if($margin['team_logo'] && $margin['team_logo'] != '')<img src="{{ $margin['team_logo'] }}" alt="Team Logo" class="team-logo">@else<div class="team-logo-fallback">SEA</div>@endif
+                                <div class="margin-title">{{ $margin['title'] }}</div>
+                                <div class="result-badge result-{{ strtolower($margin['result']) }}"><img src="/img/adds/{{ $margin['image_display'] }}" alt="{{ $margin['result'] }}"></div>
+                            </div>
+                        @endforeach
+                    </div>
+            </div>
+            @foreach($margins as $margin)
+                <div class="margin-synopsis">
+                    @php $synopsis = $margin['synopsis'] ?? ''; $firstParagraph = ''; if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $synopsis, $matches)) { $firstParagraph = '<p>' . $matches[1] . '</p>'; } else { $firstParagraph = '<p>' . $synopsis . '</p>'; } @endphp
+                    {!! $firstParagraph !!}
+                    @if(trim($synopsis) != '')
+                        <button class="btn btn-outline-primary btn-sm continue-reading-btn" onclick="showSynopsisModalNFL({{ $margin['id'] ?? 0 }}, '{{ addslashes($margin['title']) }}', 'synopsisModalNFL', 'synopsisContentNFL')" data-synopsis="{{ htmlspecialchars($margin['synopsis'] ?? '', ENT_QUOTES, 'UTF-8') }}" data-rating="{{ $margin['rating'] }}" data-team-logo="{{ $margin['team_logo'] }}" data-result="{{ $margin['result'] }}" data-image-display="{{ $margin['image_display'] }}" style="margin-top: 8px; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; font-weight: 500; transition: all 0.2s ease; border: 1px solid #007bff; background: transparent; color: #007bff;" onmouseover="this.style.background='#007bff'; this.style.color='white';" onmouseout="this.style.background='transparent'; this.style.color='#007bff';"><i class="fas fa-arrow-right me-1"></i>Continue Reading</button>
+                    @endif
+                </div>
+            @endforeach
+                @else
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">No margin data available.</p>
+            </div>
+                @endif
+            </div>
+        </div>
+    </div>
+    
 </div>
 
 <!--### light-green-dark-blue TABLE SOLID COLOR-->
@@ -823,7 +891,7 @@ document.addEventListener('DOMContentLoaded', function() {
         @endauth
     </div>
 
-    <div class="tendencies-light-green-dark-blue-wrapper" style="    padding: 10px;">
+    <div class="tendencies-light-green-dark-blue-wrapper" style="    padding: 10px;height: 242px;">
         <div style="width: 35%;">
             <img src="{{ asset('img/helmets/SEATTLE SEAHAWKS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
@@ -1129,7 +1197,30 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- End Added -->
 </div>
 
-
+<script>
+function toggleSeahawksContent(type) {
+    const weatherContent = document.getElementById('weather-content-seahawks');
+    const insightsContent = document.getElementById('rightsidehere_seahawks');
+    const weatherToggle = document.querySelector('.seahawks-toggle-bar .weather-toggle');
+    const insightsToggle = document.querySelector('.seahawks-toggle-bar .insights-toggle');
+    if (type === 'insights' && insightsToggle.getAttribute('data-has-data') === 'false') return;
+    weatherToggle.style.backgroundColor = 'transparent';
+    insightsToggle.style.backgroundColor = 'transparent';
+    if (type === 'weather') {
+        if (weatherContent.style.display === 'block') { weatherContent.style.display = 'none'; resetContainerStylesSeahawks(weatherContent); }
+        else { weatherContent.style.display = 'block'; insightsContent.style.display = 'none'; weatherToggle.style.backgroundColor = 'rgba(255, 255, 255, 0.3)'; if (window.innerWidth > 768) makeContainerFloatSeahawks('weather-content-seahawks'); else applyMobileStylesSeahawks(weatherContent); resetContainerStylesSeahawks(insightsContent); }
+    } else {
+        if (insightsContent.style.display === 'block') { insightsContent.style.display = 'none'; resetContainerStylesSeahawks(insightsContent); }
+        else { insightsContent.style.display = 'block'; weatherContent.style.display = 'none'; insightsToggle.style.backgroundColor = 'rgba(255, 255, 255, 0.3)'; if (window.innerWidth > 768) makeContainerFloatSeahawks('rightsidehere_seahawks'); else applyMobileStylesSeahawks(insightsContent); resetContainerStylesSeahawks(weatherContent); }
+    }
+}
+function makeContainerFloatSeahawks(containerId) { const container = document.getElementById(containerId); const toggleBar = document.querySelector('.seahawks-toggle-bar .toggle-bar-container'); if (container && toggleBar) { const barRect = toggleBar.getBoundingClientRect(); container.style.position = 'fixed'; container.style.top = (barRect.bottom + 10) + 'px'; container.style.left = barRect.left + 'px'; container.style.width = barRect.width + 'px'; container.style.zIndex = '1000'; container.style.background = 'white'; container.style.borderRadius = '8px'; container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)'; container.style.maxHeight = '70vh'; container.style.overflowY = 'auto'; } }
+function applyMobileStylesSeahawks(container) { if (container) { container.style.position = 'static'; container.style.top = 'auto'; container.style.left = 'auto'; container.style.width = 'auto'; container.style.zIndex = 'auto'; container.style.maxHeight = 'none'; container.style.overflowY = 'visible'; container.style.background = 'transparent'; container.style.borderRadius = '0'; container.style.boxShadow = 'none'; } }
+function resetContainerStylesSeahawks(container) { if (container) { container.style.position = 'static'; container.style.top = 'auto'; container.style.left = 'auto'; container.style.width = 'auto'; container.style.zIndex = 'auto'; container.style.maxHeight = 'none'; container.style.overflowY = 'visible'; container.style.background = 'transparent'; container.style.boxShadow = 'none'; } }
+function updateFloatingPositionSeahawks() { if (window.innerWidth <= 768) return; const weatherContent = document.getElementById('weather-content-seahawks'); const insightsContent = document.getElementById('rightsidehere_seahawks'); const toggleBar = document.querySelector('.seahawks-toggle-bar .toggle-bar-container'); if (!toggleBar) return; const barRect = toggleBar.getBoundingClientRect(); if (weatherContent && weatherContent.style.display === 'block' && weatherContent.style.position === 'fixed') { weatherContent.style.top = (barRect.bottom + 10) + 'px'; weatherContent.style.left = barRect.left + 'px'; weatherContent.style.width = barRect.width + 'px'; } if (insightsContent && insightsContent.style.display === 'block' && insightsContent.style.position === 'fixed') { insightsContent.style.top = (barRect.bottom + 10) + 'px'; insightsContent.style.left = barRect.left + 'px'; insightsContent.style.width = barRect.width + 'px'; } }
+function handleResizeSeahawks() { const weatherContent = document.getElementById('weather-content-seahawks'); const insightsContent = document.getElementById('rightsidehere_seahawks'); if (window.innerWidth <= 768) { if (weatherContent && weatherContent.style.display === 'block') applyMobileStylesSeahawks(weatherContent); if (insightsContent && insightsContent.style.display === 'block') applyMobileStylesSeahawks(insightsContent); } else { if (weatherContent && weatherContent.style.display === 'block') makeContainerFloatSeahawks('weather-content-seahawks'); if (insightsContent && insightsContent.style.display === 'block') makeContainerFloatSeahawks('rightsidehere_seahawks'); } }
+document.addEventListener('DOMContentLoaded', function() { loadTeamWeather(15, 'Seattle Seahawks', 'weather-container-seahawks'); const weatherContent = document.getElementById('weather-content-seahawks'); const insightsContent = document.getElementById('rightsidehere_seahawks'); if (weatherContent) weatherContent.style.display = 'none'; if (insightsContent) insightsContent.style.display = 'none'; window.addEventListener('scroll', updateFloatingPositionSeahawks); window.addEventListener('resize', handleResizeSeahawks); });
+</script>
 
 
 
