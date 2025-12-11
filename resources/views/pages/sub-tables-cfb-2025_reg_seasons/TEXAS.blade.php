@@ -1593,29 +1593,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
 </div>
 
-<!-- Synopsis Modal -->
-<div class="modal fade" id="synopsisModal" tabindex="-1" aria-labelledby="synopsisModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title" id="synopsisModalLabel">&nbsp;
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="$(this).closest('.modal').modal('hide')" style="opacity: 1; background: none; border: none; color: white; font-size: 1.8rem; font-weight: bold; line-height: 1; padding: 0.5rem 0.75rem; cursor: pointer;">&times;</button>
-            </div>
-            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
-                <div class="synopsis-content">
-                    <div id="synopsisContent" style="line-height: 1.6; font-size: 1rem; color: #333;"></div>
-                </div>
-            </div>
-            <div class="modal-footer bg-light">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="$(this).closest('.modal').modal('hide')">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
 
 <script>
 
