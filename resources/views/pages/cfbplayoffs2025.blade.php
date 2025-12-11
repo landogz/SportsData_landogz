@@ -956,9 +956,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(80, 80, 80, 0.5);
-    backdrop-filter: blur(3px) grayscale(0.4) brightness(0.7);
-    -webkit-backdrop-filter: blur(3px) grayscale(0.4) brightness(0.7);
+    background: #3a3a3a;
     z-index: 1040;
     pointer-events: none;
     opacity: 0;
