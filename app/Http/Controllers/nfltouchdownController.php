@@ -178,15 +178,15 @@ $injuriesData[$teamName] = [
 
 // Fetch margins data from database
 $margins = DB::table('margins')
-    ->where(function($query) use ($idfornfl4s) {
-        $query->where('team_id', $idfornfl4s)
-              ->orWhere('opposite_team_id', $idfornfl4s);
+    ->where(function($query) use ($teamId) {
+        $query->where('team_id', $teamId)
+              ->orWhere('opposite_team_id', $teamId);
     })
     ->where('sport', 'NFL')
     ->where('Active', 1)
     ->get();
 
-$marginsData[$teamName] = $margins->map(function($margin) use ($idfornfl4s) {
+$marginsData[$teamName] = $margins->map(function($margin) use ($teamId) {
     // Determine image display based on result
     $image_display = 'null.png';
     switch ($margin->result) {

@@ -11,8 +11,8 @@ class MarginsController extends Controller
     {
         try {
             $margins = DB::table('margins')
-                ->leftJoin('teams as main_team', 'margins.team_id', '=', 'main_team.team_id')
-                ->leftJoin('teams as opposite_team', 'margins.opposite_team_id', '=', 'opposite_team.team_id')
+                ->leftJoin('teams as main_team', 'margins.team_id', '=', 'main_team.id')
+                ->leftJoin('teams as opposite_team', 'margins.opposite_team_id', '=', 'opposite_team.id')
                 ->select('margins.*', 'main_team.team_name as main_team_name', 'main_team.logo as main_team_logo', 'opposite_team.team_name as opposite_team_name', 'opposite_team.logo as opposite_team_logo')
                 ->where('margins.sport', (str_contains(request()->url(), 'nfl4') || str_contains(request()->header('referer'), 'nfl4')) ? 'NFL' : 'CFB')
                 ->orderBy('margins.id', 'desc')
