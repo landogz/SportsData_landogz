@@ -33,7 +33,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('cache:clear')->hourly()->runInBackground();
         $schedule->command('store:upcoming_events')->hourly()->runInBackground();
         $schedule->command('sunfl:test')->hourly()->runInBackground();
-        //test
+        //testsss
     }
 
     /**
