@@ -367,7 +367,7 @@ public function nfl4(){
      $teamsWithNfl4 = collect();
      foreach ($nflDivisions as $division => $teamNames) {
          foreach ($teamNames as $teamName) {
-            if($teamName == 'LAChargers') {
+            if($teamNames == 'LAChargers') {
                 $teamName = 'LA Chargers';
             }
              $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
