@@ -409,7 +409,77 @@ public function nfl4(){
 // dd( $teamsWithNfl4);
   return view('auth.admin.nfl4', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
 }
+// TEST
+public function nfl4test(){
+     // Define NFL divisions and their teams
+     $nflDivisions = [
+         'NFC East' => ['Dallas', 'NY Giants', 'Philadelphia', 'Washington'],
+         'NFC North' => ['Chicago', 'Detroit', 'Green Bay', 'Minnesota'],
+         'NFC South' => ['Atlanta', 'Carolina', 'New Orleans', 'Tampa Bay'],
+         'NFC West' => ['Arizona', 'LA Rams', 'San Francisco', 'Seattle'],
+         'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
+         'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
+         'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
+         'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+     ];
 
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $allTeamsWithNfl4 = DB::table('nfl4s_test')
+     ->join('teams', 'nfl4s_test.team_id', '=', 'teams.id')
+     ->select('nfl4s_test.id as nfl4s_id', 'nfl4s_test.team_id', 'nfl4s_test.Active', 'nfl4s_test.line', 'nfl4s_test.home', 'nfl4s_test.away', 'nfl4s_test.day', 'nfl4s_test.favs', 'nfl4s_test.dogs', 'nfl4s_test.Gtendy', 'nfl4s_test.GData', 'nfl4s_test.foe', 'nfl4s_test.foe_play', 'nfl4s_test.series', 'nfl4s_test.status', 'nfl4s_test.dup_line', 'nfl4s_test.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('nfl4s_test.game', 'today') // Additional condition on 'game yday/today'
+     ->get();
+
+  
+     // Group teams by division
+     $teamsWithNfl4 = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
+             $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
+     $allTeamsWithNfl4_yesterday = DB::table('nfl4s_test')
+     ->join('teams', 'nfl4s_test.team_id', '=', 'teams.id')
+     ->select('nfl4s_test.id as nfl4s_id', 'nfl4s_test.team_id', 'nfl4s_test.Active', 'nfl4s_test.line', 'nfl4s_test.home', 'nfl4s_test.away', 'nfl4s_test.day', 'nfl4s_test.favs', 'nfl4s_test.dogs', 'nfl4s_test.Gtendy', 'nfl4s_test.GData', 'nfl4s_test.foe', 'nfl4s_test.foe_play', 'nfl4s_test.series', 'nfl4s_test.status', 'nfl4s_test.dup_line', 'nfl4s_test.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('nfl4s_test.game', 'yesterday') // Additional condition on 'game yday/today'
+     ->get();
+
+     // Group teams by division for yesterday
+     $teamsWithNfl4_yesterday = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
+             $team = $allTeamsWithNfl4_yesterday->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4_yesterday->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $total = DB::table('nfl4s_test')
+     ->where('nfl4s_test.team_id', '-1') // Additional condition on 'game yday/today'
+     ->get();
+
+// dd( $teamsWithNfl4);
+  return view('auth.admin.nfl4test', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
+}
+
+
+
+//TEST
 public function nfl4clear(Request $request)
 {
     // Validate the incoming request
@@ -1729,7 +1799,128 @@ public function getNfl4Boxes($id)
     }
 }
 
+public function getNfl4Boxestest($id)
+{
+    try {
+        // Get the team data with BoxesData and RushingStats
+        $team = DB::table('nfl4s_test')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$team) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Team not found'
+            ], 404);
+        }
+        
+        // Parse BoxesData JSON
+        $boxesData = [];
+        if ($team->BoxesData) {
+            $decoded = json_decode($team->BoxesData, true);
+            if ($decoded && is_array($decoded)) {
+                $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
 public function saveNfl4Boxes(Request $request, $id)
+{
+    try {
+        $boxesData = $request->input('boxes_data', []);
+        
+        if (empty($boxesData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Extract RushingStats from boxesData
+        $rushingStats = null;
+        if (isset($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
+        // Convert to JSON
+        $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
+        
+        // Find the record first to verify it exists
+        $record = DB::table('nfl4s_test')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Record not found for ID: ' . $id
+            ], 404);
+        }
+        
+        // Prepare update data
+        $updateData = ['BoxesData' => $boxesDataJson];
+        if ($rushingStatsJson !== null) {
+            $updateData['RushingStats'] = $rushingStatsJson;
+        }
+        
+        // Update the BoxesData and RushingStats columns
+        $updated = DB::table('nfl4s_test')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        if ($updated === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update database. BoxesData or RushingStats column may not exist. Please run migration.'
+            ], 500);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Boxes data saved successfully',
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats])
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving NFL4 boxes data: ' . $e->getMessage(), [
+            'id' => $id,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+///TESTT
+
+public function saveNfl4Boxestest(Request $request, $id)
 {
     try {
         $boxesData = $request->input('boxes_data', []);
@@ -1803,6 +1994,8 @@ public function saveNfl4Boxes(Request $request, $id)
     }
 }
 
+
+///TESTT
 public function fetchSettings_cfb4(Request $request) {
     // Get the 'game' parameter from the request, default to 'today' if not provided
     $game = $request->get('game');
