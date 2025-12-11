@@ -184,6 +184,7 @@ $margins = DB::table('margins')
     })
     ->where('sport', 'NFL')
     ->where('Active', 1)
+    ->orderBy('id', 'desc')
     ->get();
 
 $marginsData[$teamName] = $margins->map(function($margin) use ($idfornfl4s) {

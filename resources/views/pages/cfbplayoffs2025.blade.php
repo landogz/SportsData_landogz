@@ -949,7 +949,34 @@
         }
     }
 
-    /* Modal Margin Header Styles */
+    /* Dimming/Fog Effect for Modal - Theatre Spotlight Effect */
+.page-fog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #3a3a3a;
+    z-index: 1040;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.page-fog-overlay.active {
+    opacity: 1;
+}
+
+/* Ensure modal stays above the fog */
+#synopsisModal {
+    z-index: 9999 !important;
+}
+
+#synopsisModal .modal-dialog {
+    z-index: 10000 !important;
+}
+
+/* Modal Margin Header Styles */
 .modal-margin-header {
     background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     border: 1px solid #e3e6ea;
@@ -1037,7 +1064,7 @@
 .modal-team-logo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    /* object-fit: cover; */
 }
 
 .modal-title-section {
@@ -1552,6 +1579,32 @@ div[class*='-solid-table'] > div[class*='tendencies-']:first-child {
 
 </div>
 
+<!-- Fog Overlay for Theatre Spotlight Effect -->
+<div id="pageFogOverlay" class="page-fog-overlay"></div>
+
+<!-- Generic Synopsis Modal - USA Theme: Red, White & Blue -->
+<div class="modal fade" id="synopsisModal" tabindex="-1" aria-labelledby="synopsisModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="border: 4px solid #BF0A30; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 2px #002868, 0 8px 32px rgba(0,0,0,0.3);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #002868 0%, #003087 100%); border-bottom: 3px solid #BF0A30;">
+                <h5 class="modal-title" id="synopsisModalLabel" style="color: #BF0A30; font-weight: 700; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">&nbsp;</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="$(this).closest('.modal').modal('hide')" style="opacity: 1; background: none; border: none; color: #FFFFFF; font-size: 1.8rem; font-weight: bold; line-height: 1; padding: 0.5rem 0.75rem; cursor: pointer;">×</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto; background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%);">
+                <div class="synopsis-content">
+                    <div id="synopsisContent" style="line-height: 1.6; font-size: 1rem; color: #333;">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="background: linear-gradient(135deg, #002868 0%, #003087 100%); border-top: 3px solid #BF0A30;">
+                <button type="button" class="btn" data-bs-dismiss="modal" onclick="$(this).closest('.modal').modal('hide')" style="background: #BF0A30; color: white; border: none; font-weight: 600; padding: 8px 20px; border-radius: 4px;">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script>
    
@@ -1814,6 +1867,21 @@ function showSynopsisModal(marginId, title, modalId = 'synopsisModal', contentId
     $('.modal-backdrop').remove();
     $('body').removeClass('modal-open');
     $('body').css('padding-right', '0');
+    
+    // Theatre Spotlight Effect: Start fog after delay
+    clearTimeout(window.fogTimeout); // Clear any existing timeout
+    window.fogTimeout = setTimeout(() => {
+        // Only activate fog if modal is still open
+        if ($(`#${modalId}`).hasClass('show')) {
+            $('#pageFogOverlay').addClass('active');
+        }
+    }, 1000); // 1 second delay for dramatic effect
+    
+    // Remove fog when modal closes
+    $(`#${modalId}`).off('hidden.bs.modal.fog').on('hidden.bs.modal.fog', function() {
+        clearTimeout(window.fogTimeout);
+        $('#pageFogOverlay').removeClass('active');
+    });
 }
 </script>
 

@@ -833,6 +833,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Normalize tendencies data structure
             $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : $tendencies;
             $defaultGtendy = isset($tendencies['gtendy']) ? strtolower($tendencies['gtendy']) : 'g1';
+
         @endphp
         @auth
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
