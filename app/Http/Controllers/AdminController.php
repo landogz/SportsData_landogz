@@ -575,10 +575,16 @@ public function setyesterday_nfl4(Request $request)
                 'favs' => $record->favs,
                 'dogs' => $record->dogs,
                 'foe' => $record->foe,
+                'foe_play' => $record->foe_play,
                 'status' => $record->status,
                 'Active' => $record->Active,
                 'dup_line' => $record->dup_line,
                 'game' => 'yesterday',
+                'series' => $record->series,
+                'Gtendy' => $record->Gtendy,
+                'Gdata' => $record->Gdata,
+                'BoxesData' => $record->BoxesData,
+                'RushingStats' => $record->RushingStats,
             ];
             
             DB::table('nfl4s')->insert($yesterdayData);
@@ -596,7 +602,10 @@ public function setyesterday_nfl4(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
                 'status' => null,
+                'series' => null,
+                'Active' => 'no',
                 'dup_line' => null,
             ]);
 
@@ -1266,11 +1275,16 @@ public function setyesterday_cfb4(Request $request)
                 'favs' => $record->favs,
                 'dogs' => $record->dogs,
                 'foe' => $record->foe,
-                'series' => $record->series,
+                'foe_play' => $record->foe_play,
                 'status' => $record->status,
                 'Active' => $record->Active,
                 'dup_line' => $record->dup_line,
                 'game' => 'yesterday',
+                'series' => $record->series,
+                'Gtendy' => $record->Gtendy,
+                'Gdata' => $record->Gdata,
+                'BoxesData' => $record->BoxesData,
+                'RushingStats' => $record->RushingStats,
             ];
             
             DB::table('cfb4s')->insert($yesterdayData);
@@ -1288,9 +1302,10 @@ public function setyesterday_cfb4(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
                 'series' => null,
                 'status' => null,
-                'Active' => null,
+                'Active' => 'no',
                 'dup_line' => null,
             ]);
 
