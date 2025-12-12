@@ -330,20 +330,32 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-red-light-brown-table">
     <div class="border-dark-red-light-brown-outline-header">
         <div>
-            <h6>RUSH: 135</h6>
-            <h6>OYPR: 3.9</h6>
-            <h6>PASS: 246</h6>
+            @auth
+            <h6>RUSH: {{ $rushingStats['home_rush'] ?? '135' }}</h6>
+            <h6>OYPR: {{ $rushingStats['home_oypr'] ?? '3.9' }}</h6>
+            <h6>PASS: {{ $rushingStats['home_pass'] ?? '246' }}</h6>
+            @else
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">OYPR: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PASS: 🔒</h6>
+            @endauth
         </div>
 
         <div class="title_align">
             <h6 class="team_name">TEXAS LONGHORNS</h6>
-            <small class="team_rank">2025 Wins 10  •  SEC  •  Rank #1</small>
+            <small class="team_rank">{{ $rushingStats['year_record'] ?? '2025 Wins 10  •  SEC  •  Rank #1' }}</small>
         </div>
 
         <div>
-            <h6>RUSH: 78</h6>
-            <h6>DYPR: 2.4</h6>
-            <h6>PASS: 236</h6>
+            @auth
+            <h6>RUSH: {{ $rushingStats['away_rush'] ?? '78' }}</h6>
+            <h6>DYPR: {{ $rushingStats['away_dypr'] ?? '2.4' }}</h6>
+            <h6>PASS: {{ $rushingStats['away_pass'] ?? '236' }}</h6>
+            @else
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">DYPR: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PASS: 🔒</h6>
+            @endauth
         </div>
     </div>
 
