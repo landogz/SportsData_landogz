@@ -513,15 +513,16 @@ public function nfl4clear(Request $request)
     }
 
     // For other cases, where specific team data needs to be cleared
+    // The id sent is nfl4s_id (the id from nfl4s table), not team_id
     $team = DB::table('nfl4s')
-        ->where('team_id', $validated['id'])
+        ->where('id', $validated['id'])
         ->where('game', 'today')
         ->first();
 
     if ($team) {
         // Update the specific team record to clear data
         DB::table('nfl4s')
-            ->where('team_id', $validated['id'])
+            ->where('id', $validated['id'])
             ->where('game', 'today')
             ->update([
                 'line' => null,
@@ -531,8 +532,11 @@ public function nfl4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
+                'series' => null,
                 'status' => null,
                 'dup_line' => null,
+                'Active' => 'no',
             ]);
 
         // Return a success response for clearing the team data
