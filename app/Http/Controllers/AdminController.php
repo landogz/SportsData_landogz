@@ -1505,15 +1505,15 @@ public function saveBoxes(Request $request, $id)
         }
         
         // Extract RushingStats from boxesData
-        $rushingStats = null;
-        if (isset($boxesData['rushing_stats'])) {
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
             $rushingStats = $boxesData['rushing_stats'];
             unset($boxesData['rushing_stats']); // Remove from boxesData
         }
         
         // Convert to JSON
         $boxesDataJson = json_encode($boxesData);
-        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
         
         // Find the record first to verify it exists
         $record = DB::table('cfb4s')
@@ -1528,11 +1528,11 @@ public function saveBoxes(Request $request, $id)
             ], 404);
         }
         
-        // Prepare update data
-        $updateData = ['BoxesData' => $boxesDataJson];
-        if ($rushingStatsJson !== null) {
-            $updateData['RushingStats'] = $rushingStatsJson;
-        }
+        // Prepare update data - always include RushingStats
+        $updateData = [
+            'BoxesData' => $boxesDataJson,
+            'RushingStats' => $rushingStatsJson
+        ];
         
         // Update the BoxesData and RushingStats columns
         $updated = DB::table('cfb4s')
@@ -1742,15 +1742,15 @@ public function saveNfl4Boxes(Request $request, $id)
         }
         
         // Extract RushingStats from boxesData
-        $rushingStats = null;
-        if (isset($boxesData['rushing_stats'])) {
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
             $rushingStats = $boxesData['rushing_stats'];
             unset($boxesData['rushing_stats']); // Remove from boxesData
         }
         
         // Convert to JSON
         $boxesDataJson = json_encode($boxesData);
-        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
         
         // Find the record first to verify it exists
         $record = DB::table('nfl4s')
@@ -1765,11 +1765,11 @@ public function saveNfl4Boxes(Request $request, $id)
             ], 404);
         }
         
-        // Prepare update data
-        $updateData = ['BoxesData' => $boxesDataJson];
-        if ($rushingStatsJson !== null) {
-            $updateData['RushingStats'] = $rushingStatsJson;
-        }
+        // Prepare update data - always include RushingStats
+        $updateData = [
+            'BoxesData' => $boxesDataJson,
+            'RushingStats' => $rushingStatsJson
+        ];
         
         // Update the BoxesData and RushingStats columns
         $updated = DB::table('nfl4s')
