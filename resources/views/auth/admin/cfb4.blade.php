@@ -487,7 +487,7 @@
                                           @foreach ($teamsByConference_yesterday as $conference => $teams)
                                               <!-- Conference Header -->
                                               <tr class="conference-header">
-                                                  <td colspan="14" style="text-align: center;">
+                                                  <td colspan="15" style="text-align: center;">
                                                       {{ $conference }}
                                                   </td>
                                               </tr>
@@ -504,6 +504,7 @@
                                                   <th>Away</th>
                                                   <th>Dogs</th>
                                                   <th>G Default</th>
+                                                  <th>Play On</th>
                                                   <th>Series</th>
                                                   <th>Status</th>
                                                   <th>Actions</th>
@@ -570,6 +571,38 @@
                                                               <option value="G2" {{ (isset($team->Gtendy) && $team->Gtendy == 'G2') ? 'selected' : '' }}>G2</option>
                                                               <option value="G3" {{ (isset($team->Gtendy) && $team->Gtendy == 'G3') ? 'selected' : '' }}>G3</option>
                                                           </select>
+                                                      </td>
+                                                      <td>
+                                                          <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                              <select class="form-select foe-select" data-id="{{ $team->cfb4s_id }}" data-column="foe" disabled style="flex: 1;">
+                                                                  <option value="">Select Opponent</option>
+                                                                  @foreach ($allCfbTeams as $opponent)
+                                                                      @php
+                                                                          // Get the team nickname from teams_name table
+                                                                          $opponentNickname = DB::table('teams_name')
+                                                                              ->where('team_id', $opponent->team_id)
+                                                                              ->value('team_nickname');
+                                                                          // Display team name with nickname, or just team name if no nickname
+                                                                          $displayName = $opponentNickname ? $opponent->team_name . ' (' . $opponentNickname . ')' : $opponent->team_name;
+                                                                      @endphp
+                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe) && $team->foe == $opponent->team_id) ? 'selected' : '' }}>
+                                                                          {{ $displayName }}
+                                                                      </option>
+                                                                  @endforeach
+                                                              </select>
+                                                              <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                  @if(isset($team->foe) && $team->foe)
+                                                                      @php
+                                                                          $foeTeam = DB::table('teams')
+                                                                              ->where('team_id', $team->foe)
+                                                                              ->first();
+                                                                      @endphp
+                                                                      @if($foeTeam)
+                                                                          <img src="{{ asset($foeTeam->logo) }}" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                      @endif
+                                                                  @endif
+                                                              </div>
+                                                          </div>
                                                       </td>
                                                       <td>
                                                           <select class="form-select series-select" data-id="{{ $team->cfb4s_id }}" data-column="series">
