@@ -139,6 +139,7 @@ $games = [];
 $teamStats = []; 
 $tendenciesData = [];
 $boxesData = [];
+$rushingStatsData = [];
 $idfornfl4s = 0;
 
 foreach ($teamIds as $teamName => $teamId) {
@@ -271,6 +272,15 @@ $marginsData[$teamName] = $margins->map(function($margin) use ($idfornfl4s) {
         }
     } else {
         $boxesData[$teamName] = [];
+    }
+    
+    // Fetch RushingStats from nfl4s table
+    $rushingStatsData[$teamName] = [];
+    if ($nfl4Data && $nfl4Data->RushingStats) {
+        $rushingDecoded = json_decode($nfl4Data->RushingStats, true);
+        if ($rushingDecoded && is_array($rushingDecoded)) {
+            $rushingStatsData[$teamName] = $rushingDecoded;
+        }
     }
   
    
@@ -608,7 +618,7 @@ $teamStats[$teamName] = $baseQuery
         $headerWingsData[$fileKey] = $divisions->get($divisionName);
     }
 
-    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData','headerWingsData'));
+    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData','rushingStatsData','headerWingsData'));
    
     // return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    

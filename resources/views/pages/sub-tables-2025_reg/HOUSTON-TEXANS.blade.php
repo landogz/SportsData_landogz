@@ -367,20 +367,32 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="pure-dark-purple-with-crimson-red-table">
     <div class="border-pure-dark-purple-with-crimson-red-outline-header">
         <div>
-            <h6>RUSH: @auth 104 @else 🔒 @endauth</h6>
-            <h6>OYPR: @auth 4.1 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 185 @else 🔒 @endauth</h6>
+            @auth
+            <h6>RUSH: {{ $rushingStats['home_rush'] ?? '104' }}</h6>
+            <h6>OYPR: {{ $rushingStats['home_oypr'] ?? '4.1' }}</h6>
+            <h6>PASS: {{ $rushingStats['home_pass'] ?? '185' }}</h6>
+            @else
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">OYPR: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PASS: 🔒</h6>
+            @endauth
         </div>
 
         <div>
             <h6>HOUSTON TEXANS • AFC SOUTH</h6>
-            <small>2024 • 10-7 | 1st • Win Total: 9.5</small>
+            <small>{{ $rushingStats['year_record'] ?? '2024 • 10-7 | 1st • Win Total: 9.5' }}</small>
         </div>
 
         <div>
-            <h6>RUSH: @auth 102 @else 🔒 @endauth</h6>
-            <h6>DYPR: @auth 4.2 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 178 @else 🔒 @endauth</h6>
+            @auth
+            <h6>RUSH: {{ $rushingStats['away_rush'] ?? '102' }}</h6>
+            <h6>DYPR: {{ $rushingStats['away_dypr'] ?? '4.2' }}</h6>
+            <h6>PASS: {{ $rushingStats['away_pass'] ?? '178' }}</h6>
+            @else
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">DYPR: 🔒</h6>
+            <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PASS: 🔒</h6>
+            @endauth
         </div>
     </div>
 
