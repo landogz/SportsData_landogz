@@ -410,7 +410,7 @@ public function nfl4(){
   return view('auth.admin.nfl4', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
 }
 // TEST
-public function nfl4test(){
+public function  e(){
      // Define NFL divisions and their teams
      $nflDivisions = [
          'NFC East' => ['Dallas', 'NY Giants', 'Philadelphia', 'Washington'],
@@ -1869,7 +1869,7 @@ public function saveNfl4Boxes(Request $request, $id)
         $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
         
         // Find the record first to verify it exists
-        $record = DB::table('nfl4s_test')
+        $record = DB::table('nfl4s')
             ->where('id', $id)
             ->where('game', 'today')
             ->first();
@@ -1888,7 +1888,7 @@ public function saveNfl4Boxes(Request $request, $id)
         }
         
         // Update the BoxesData and RushingStats columns
-        $updated = DB::table('nfl4s_test')
+        $updated = DB::table('nfl4s')
             ->where('id', $id)
             ->where('game', 'today')
             ->update($updateData);

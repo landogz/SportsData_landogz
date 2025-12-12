@@ -9,9 +9,6 @@ column-gap: 20px;
 row-gap: 15px;
 margin-top: 30px;
 } */
-#navbar.header-bottom.fadeInDown.navbar-fixed {
-    position: unset;
-}
 .radio-group {
     display: flex;
     align-items: right;
@@ -27,8 +24,8 @@ input[type="radio"] {
     gap: 10px; /* Adjust spacing between groups */
 }
 .custom-radio {
-    width: 15px;
-    height: 15px;
+    width: 20px;
+    height: 20px;
     border: 2px solid #007bff;
     border-radius: 50%;
     display: inline-block;
@@ -176,7 +173,7 @@ input[type="radio"]:checked + .custom-radio::after {
     }
 
     .matchup-padding {
-        padding-top: 50px;
+        padding-top: 120px;
     }
 
     .matchup-padding .filter-menu .form-control {
@@ -533,7 +530,7 @@ h5 {
   font-weight: 500;
   padding: 8px 32px;
   text-align: center;
-  margin:69px auto 18px auto;
+  margin: 0 auto 18px auto;
   width: fit-content;
   letter-spacing: 0.5px;
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
@@ -725,7 +722,7 @@ h5 {
     font-weight: bold;
     padding: 10px 18px;
     border-radius: 30px;
-    margin: 8px 0 0 0;
+    margin: 18px 0 0 0;
     cursor: pointer;
     font-size: 1.15rem;
     text-align: center;
@@ -768,9 +765,9 @@ h5 {
   .mobile-sidebar-vitals {
     background: #fff;
     border-radius: 18px;
-    margin: 0px 0 0px 0;
+    margin: 24px 0 24px 0;
     box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    padding: 10px 0 10px 0;
+    padding: 22px 0 22px 0;
     width: 94vw;
     max-width: 94vw;
     min-width: 0;
@@ -1149,7 +1146,6 @@ h5 {
   }
 }
 @media (max-width: 767px) {
-    
   .sports-data-header {
     display: flex !important;
     flex-direction: column !important;
@@ -1159,10 +1155,6 @@ h5 {
     min-height: 368px;
     padding: 20px 0;
     position: relative;
-    height: 180px !important;      /* Adjust this value as needed */
-    overflow: hidden !important;
-    min-height: unset !important;
-    max-height: 180px !important; 
   }
   
   #ytdbox{
@@ -1226,46 +1218,10 @@ h5 {
   #mobile-header-leftSidebar,#mobile-header-rightSidebar,#mobile-header-gamesListView,#mobile-header-schedule-panel{
     background-color: black;
     color: white;
-    margin: 40px 20px;
+    margin: 20px 20px;
     
   }
-
-  .radio-group {
-    gap:8px !important;
 }
-
-#mobile-accordion-content-0 .card, #mobile-accordion-content-1 .card, #mobile-accordion-content-2 .card, #mobile-accordion-content-3 .card, #mobile-accordion-content-0 .card-rounded, #mobile-accordion-content-1 .card-rounded, #mobile-accordion-content-2 .card-rounded, #mobile-accordion-content-3 .card-rounded{
-    padding: 0px !important;
-}
-
-#mobile-accordion-content-0 .my-2, #mobile-accordion-content-1 .my-2, #mobile-accordion-content-2 .my-2, #mobile-accordion-content-3 .my-2 {
-    margin-bottom: 2px !important;
-    margin-top: 0rem !important;
-}
-.d-flex.justify-content-center.mb-3.mt-3, .d-flex.justify-content-center.mb-3.mt-3 > .d-flex{
-    margin-bottom: 8px !important;
-    margin-top: 0rem !important;
-}`
-
-#button{
-    display: none !important;
-}
-.mobile-accordion-group-0-1, .mobile-accordion-group-2-3{
-    height: 297px !important;
-}
-
-.card.card-rounded .d-flex.justify-content-between.align-items-start {
-    margin-bottom: 0px;
-}
-.card.card-rounded .d-flex.justify-content-between.align-items-end {
-    margin-bottom: 0px;
-    margin-top: 0px;
-}
-#button{
-    display: none !important;
-}
-}
-
 </style>
 
     <!-- Bootstrap CSS -->
@@ -1465,12 +1421,12 @@ h5 {
                         
                        
 
-                        <div id="gamesListView" style="">
+                        <div id="gamesListView" style="    margin-top: 0px;">
                         <div id="dategame" style="
                                 text-align: center;
                                 color: red;
                                 margin-top: 41px;
-                            " class="sidebar-team-main-name">8:30 PM EST<br>March 8, 2025</div>
+                            " class="sidebar-team-main-name">8:05 PM <br> Feb 4th, 2025</div>
                             <!-- Today's Schedule Panel is now handled by gameView.js -->
                         </div>
                     </div>
@@ -1486,539 +1442,6 @@ h5 {
     </div>
         
     @endsection
-
-<!-- Overview Modal -->
-<div id="overviewModal" class="overview-modal" style="display: none;">
-    <div class="overview-modal-content">
-        <div class="overview-modal-header">
-            <h2 class="overview-modal-title">
-                <i class="fas fa-info-circle" style="color: #ff6000; margin-right: 10px;"></i>
-                Welcome to the SportsData Matchups Lobby
-            </h2>
-            <button class="overview-modal-close" id="closeOverviewModal">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        
-        <div class="overview-modal-body">
-            <div class="overview-section">
-                <p class="overview-intro">
-                    An information page to gain Matchup User Insights
-                </p>
-            </div>
-
-            <div class="overview-section">
-                <div class="game-example">
-                    <p class="game-description">
-                        On March 8, 2025 the Los Angeles Lakers visited the 
-                        Boston Celtics to play a scheduled NBA game.
-                    </p>
-                    <div class="odds-info">
-                        <p>Lakers were listed as the <strong>Underdog [ +6.5 points ]</strong><br>
-                        while the Total ( Over-Under ) was <strong>225.5 points</strong></p>
-                        <p>The Reciprocal of this matchup finds Boston as the<br>
-                        <strong>Favorite ( -6.5 )</strong> with the Ou <strong>225.5 points</strong>.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="overview-section">
-                <h3 class="overview-section-title">
-                    <i class="fas fa-chart-line" style="color: #ff6000; margin-right: 8px;"></i>
-                    The SportsData Stats Matchup Tool
-                </h3>
-                <p class="section-description">
-                    Designed to reveal Streaks and/or patterns on three playing levels.
-                </p>
-                
-                <div class="stats-levels">
-                    <div class="stat-level">
-                        <div class="stat-number">1</div>
-                        <div class="stat-content">
-                            <strong>YTD</strong> ... Year To Date Stats
-                        </div>
-                    </div>
-                    <div class="stat-level">
-                        <div class="stat-number">2</div>
-                        <div class="stat-content">
-                            <strong>Series</strong> ... Head To Head Stats Since 1991
-                        </div>
-                    </div>
-                    <div class="stat-level">
-                        <div class="stat-number">3</div>
-                        <div class="stat-content">
-                            <strong>PLY</strong> ... Post Season Stats Since 1991
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="overview-section">
-                <h3 class="overview-section-title">
-                    <i class="fas fa-cogs" style="color: #ff6000; margin-right: 8px;"></i>
-                    Update Stats | Reset
-                </h3>
-                <p class="section-description">
-                    These buttons are used to interact with the categories 
-                    when activated refining the data of the chosen categories
-                </p>
-            </div>
-
-            <div class="overview-section">
-                <h3 class="overview-section-title">
-                    <i class="fas fa-layer-group" style="color: #ff6000; margin-right: 8px;"></i>
-                    Combine Categories
-                </h3>
-                <ul class="category-list">
-                    <li>Click on the radio button(s) to select a layer/ category</li>
-                    <li>Click Update Stats to refine your search</li>
-                    <li>Default YTD reveals the current season Vitals.</li>
-                    <li>Choose Series to reveal Head-to-Head default data</li>
-                    <li>Choose PLY to reveal Post Season default data</li>
-                    <li>Click Reset to return to default YTD data view</li>
-                </ul>
-            </div>
-
-            <div class="overview-section">
-                <h3 class="overview-section-title">
-                    <i class="fas fa-chart-bar" style="color: #ff6000; margin-right: 8px;"></i>
-                    Vitals
-                </h3>
-                <div class="vitals-definitions">
-                    <div class="vital-item">
-                        <strong>SU</strong> = Straight Up ... the Scoreboard Score
-                    </div>
-                    <div class="vital-item">
-                        <strong>ATS</strong> = Against the Spread ... the line
-                    </div>
-                    <div class="vital-item">
-                        <strong>O/U</strong> = Over/ Under ... the Total of the game
-                    </div>
-                </div>
-            </div>
-
-            <div class="overview-section">
-                <h3 class="overview-section-title">
-                    <i class="fas fa-history" style="color: #ff6000; margin-right: 8px;"></i>
-                    Series Vitals [ Head-to-Head ]
-                </h3>
-                <p class="section-description">
-                    An accumulation of each teams historical
-                    results from games played vs each other since 1991.
-                </p>
-            </div>
-
-            <div class="overview-section">
-                <h3 class="overview-section-title">
-                    <i class="fas fa-calendar-alt" style="color: #ff6000; margin-right: 8px;"></i>
-                    YTD Vitals [ Year To Date ]
-                </h3>
-                <p class="section-description">
-                    An accumulation of each teams performance since the
-                    start of the this season [ Su | ATS | Ou ].
-                </p>
-            </div>
-
-            <div class="overview-section">
-                <h3 class="overview-section-title">
-                    <i class="fas fa-calendar-check" style="color: #ff6000; margin-right: 8px;"></i>
-                    Schedule
-                </h3>
-                <p class="section-description">
-                    Reveals the current schedule of games for NBA & NFL
-                    and a link to view the current Matchup stats
-                </p>
-            </div>
-        </div>
-        
-        <div class="overview-modal-footer">
-            <button class="overview-modal-btn" id="closeOverviewModalBtn">
-                <i class="fas fa-check" style="margin-right: 8px;"></i>
-                Got It!
-            </button>
-        </div>
-    </div>
-</div>
-
-<style>
-/* Overview Modal Styles */
-.overview-modal {
-    position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.overview-modal.show {
-    opacity: 1;
-}
-
-.overview-modal-content {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    width: 90%;
-    max-width: 800px;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    transform: scale(0.7);
-    transition: transform 0.3s ease-in-out;
-    border: 3px solid #ff6000;
-}
-
-.overview-modal.show .overview-modal-content {
-    transform: scale(1);
-}
-
-.overview-modal-header {
-    background: linear-gradient(135deg, #ff6000 0%, #ff7d33 100%);
-    color: white;
-    padding: 25px 30px 20px;
-    border-radius: 17px 17px 0 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.overview-modal-title {
-    margin: 0;
-    font-size: 1.8rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    flex: 1;
-}
-
-.overview-modal-close {
-    background: rgba(255, 255, 255, 0.2);
-    border: none;
-    color: white;
-    font-size: 1.5rem;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    margin-left: 15px;
-}
-
-.overview-modal-close:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: scale(1.1);
-}
-
-.overview-modal-body {
-    padding: 30px;
-}
-
-.overview-section {
-    margin-bottom: 30px;
-}
-
-.overview-section:last-child {
-    margin-bottom: 0;
-}
-
-.overview-intro {
-    font-size: 1.2rem;
-    color: #666;
-    text-align: center;
-    font-style: italic;
-    margin-bottom: 25px;
-    padding: 15px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-radius: 10px;
-    border-left: 4px solid #ff6000;
-}
-
-.game-example {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    padding: 20px;
-    border-radius: 15px;
-    border: 2px solid #dee2e6;
-}
-
-.game-description {
-    font-size: 1.1rem;
-    color: #333;
-    margin-bottom: 15px;
-    line-height: 1.6;
-}
-
-.odds-info {
-    background: white;
-    padding: 15px;
-    border-radius: 10px;
-    border-left: 4px solid #ff6000;
-}
-
-.odds-info p {
-    margin: 8px 0;
-    line-height: 1.5;
-}
-
-.overview-section-title {
-    color: #333;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #ff6000;
-}
-
-.section-description {
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-
-.stats-levels {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.stat-level {
-    display: flex;
-    align-items: center;
-    background: white;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border-left: 4px solid #ff6000;
-}
-
-.stat-number {
-    background: #ff6000;
-    color: white;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 1.1rem;
-    margin-right: 15px;
-    flex-shrink: 0;
-}
-
-.stat-content {
-    font-size: 1.1rem;
-    color: #333;
-    line-height: 1.4;
-}
-
-.category-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.category-list li {
-    background: white;
-    padding: 12px 15px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    border-left: 3px solid #ff6000;
-    position: relative;
-    padding-left: 25px;
-}
-
-.category-list li:before {
-    content: "•";
-    color: #ff6000;
-    font-weight: bold;
-    position: absolute;
-    left: 10px;
-}
-
-.vitals-definitions {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.vital-item {
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
-    line-height: 1.5;
-}
-
-.vital-item:last-child {
-    border-bottom: none;
-}
-
-.vital-item strong {
-    color: #ff6000;
-    font-size: 1.1rem;
-}
-
-.overview-modal-footer {
-    background: #f8f9fa;
-    padding: 20px 30px;
-    border-radius: 0 0 17px 17px;
-    text-align: center;
-    border-top: 1px solid #dee2e6;
-}
-
-.overview-modal-btn {
-    background: linear-gradient(135deg, #ff6000 0%, #ff7d33 100%);
-    color: white;
-    border: none;
-    padding: 12px 30px;
-    border-radius: 25px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    box-shadow: 0 4px 15px rgba(255, 96, 0, 0.3);
-}
-
-.overview-modal-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 96, 0, 0.4);
-}
-
-/* Mobile Optimizations */
-@media (max-width: 767px) {
-    .overview-modal-content {
-        width: 95%;
-        max-height: 95vh;
-        margin: 10px;
-    }
-    
-    .overview-modal-header {
-        padding: 20px 20px 15px;
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
-    
-    .overview-modal-title {
-        font-size: 1.4rem;
-        text-align: center;
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    .overview-modal-close {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        margin-left: 0;
-    }
-    
-    .overview-modal-body {
-        padding: 20px 15px;
-    }
-    
-    .overview-intro {
-        font-size: 1rem;
-        padding: 12px;
-    }
-    
-    .game-example {
-        padding: 15px;
-    }
-    
-    .game-description {
-        font-size: 1rem;
-    }
-    
-    .odds-info {
-        padding: 12px;
-    }
-    
-    .overview-section-title {
-        font-size: 1.2rem;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-    
-    .stat-level {
-        padding: 12px;
-    }
-    
-    .stat-number {
-        width: 30px;
-        height: 30px;
-        font-size: 1rem;
-        margin-right: 12px;
-    }
-    
-    .stat-content {
-        font-size: 1rem;
-    }
-    
-    .category-list li {
-        padding: 10px 12px;
-        padding-left: 20px;
-        font-size: 0.95rem;
-    }
-    
-    .vitals-definitions {
-        padding: 15px;
-    }
-    
-    .vital-item {
-        font-size: 0.95rem;
-    }
-    
-    .overview-modal-footer {
-        padding: 15px 20px;
-    }
-    
-    .overview-modal-btn {
-        padding: 10px 25px;
-        font-size: 1rem;
-        width: 100%;
-        justify-content: center;
-    }
-}
-
-/* Scrollbar Styling */
-.overview-modal-content::-webkit-scrollbar {
-    width: 8px;
-}
-
-.overview-modal-content::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 10px;
-}
-
-.overview-modal-content::-webkit-scrollbar-thumb {
-    background: #ff6000;
-    border-radius: 10px;
-}
-
-.overview-modal-content::-webkit-scrollbar-thumb:hover {
-    background: #ff7d33;
-}
-</style>
-
 <script
       src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
       integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
@@ -2104,8 +1527,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Move (not clone) elements in the correct order (do NOT move navbar)
     if (headerBlock) mobileContainer.appendChild(headerBlock);
-    if (rightSidebar) mobileContainer.appendChild(rightSidebar);
     if (leftSidebar) mobileContainer.appendChild(leftSidebar);
+    if (rightSidebar) mobileContainer.appendChild(rightSidebar);
     if (filters) mobileContainer.appendChild(filters);
     if (mainGameBox) mobileContainer.appendChild(mainGameBox);
     if (schedulePanel) mobileContainer.appendChild(schedulePanel);
@@ -2417,96 +1840,4 @@ document.addEventListener('DOMContentLoaded', function() {
     chevron.innerHTML = '<img src="img/arrow-accordion.jpg" alt="arrow">';
   });
 });
-
-document.addEventListener('DOMContentLoaded', function() {
-  function setSportsHeaderHeight(height) {
-    var header = document.querySelector('.sports-data-header');
-    if (window.innerWidth <= 767 && header) {
-      header.style.setProperty('max-height', height, 'important');
-      header.style.setProperty('height', height, 'important');
-    }
-  }
-
-  // Expand to 368px when any court-btn is clicked
-  document.querySelectorAll('.court-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      setSportsHeaderHeight('368px');
-    });
-  });
-
-  // Collapse to 180px when any close button is clicked
-  ['closeYtdInfo', 'closeSeriesInfo', 'closePlyInfo'].forEach(function(id) {
-    var btn = document.getElementById(id);
-    if (btn) {
-      btn.addEventListener('click', function() {
-        setSportsHeaderHeight('180px');
-      });
-    }
-  });
-
-  // Replace all .accordion-chevron content with the arrow image, using white for schedule panel
-document.querySelectorAll('.accordion-chevron').forEach(function(chevron) {
-  let parent = chevron.closest('#mobile-header-schedule-panel');
-  if (parent) {
-    chevron.innerHTML = '<img src="img/arrow-accordion-white.png" alt="arrow">';
-  } else {
-    chevron.innerHTML = '<img src="img/arrow-accordion.jpg" alt="arrow">';
-  }
-});
-
-
-});
-
-// Overview Modal Functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const overviewBtn = document.querySelector('.nba-header-tab.active');
-    const overviewModal = document.getElementById('overviewModal');
-    const closeModalBtn = document.getElementById('closeOverviewModal');
-    const closeModalBtnFooter = document.getElementById('closeOverviewModalBtn');
-
-    function openModal() {
-        overviewModal.style.display = 'flex';
-        setTimeout(() => {
-            overviewModal.classList.add('show');
-        }, 10);
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-        overviewModal.classList.remove('show');
-        setTimeout(() => {
-            overviewModal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }, 300);
-    }
-
-    // Open modal when Overview button is clicked
-    if (overviewBtn) {
-        overviewBtn.addEventListener('click', openModal);
-    }
-
-    // Close modal when close button is clicked
-    if (closeModalBtn) {
-        closeModalBtn.addEventListener('click', closeModal);
-    }
-
-    if (closeModalBtnFooter) {
-        closeModalBtnFooter.addEventListener('click', closeModal);
-    }
-
-    // Close modal when clicking outside the modal content
-    overviewModal.addEventListener('click', function(e) {
-        if (e.target === overviewModal) {
-            closeModal();
-        }
-    });
-
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && overviewModal.style.display === 'flex') {
-            closeModal();
-        }
-    });
-});
-
 </script>
