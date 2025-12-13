@@ -368,9 +368,9 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-orange-violet-outline-header">
         <div>
             @auth
-            <h6>RUSH: 102</h6>
-            <h6>OYPR: 3.8</h6>
-            <h6>PASS: 226</h6>
+            <h6>RUSH: {{ $rushingStats['home_rush'] ?? '102' }}</h6>
+            <h6>OYPR: {{ $rushingStats['home_oypr'] ?? '3.8' }}</h6>
+            <h6>PASS: {{ $rushingStats['home_pass'] ?? '226' }}</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">OYPR: 🔒</h6>
@@ -380,14 +380,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div>
             <h6>CHICAGO BEARS • NFC NORTH</h6>
-            <small>2024 • 5-12 | 4th • Win Total: 8.5</small>
+            <small>{{ $rushingStats['year_record'] ?? '2024 • 5-12 | 4th • Win Total: 8.5' }}</small>
         </div>
 
         <div>
             @auth
-            <h6>RUSH: 165</h6>
-            <h6>DYPR: 6.1</h6>
-            <h6>PASS: 215</h6>
+            <h6>RUSH: {{ $rushingStats['away_rush'] ?? '165' }}</h6>
+            <h6>DYPR: {{ $rushingStats['away_dypr'] ?? '6.1' }}</h6>
+            <h6>PASS: {{ $rushingStats['away_pass'] ?? '215' }}</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">DYPR: 🔒</h6>

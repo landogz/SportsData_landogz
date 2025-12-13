@@ -81,7 +81,8 @@ class cfbtouchdownController extends Controller
     $games = []; 
     $teamStats = [];
     $tendenciesData = [];
-    $boxesData = []; 
+    $boxesData = [];
+    $rushingStatsData = []; 
 
 
     foreach ($teamIds as $team => $id) {
@@ -209,6 +210,16 @@ class cfbtouchdownController extends Controller
         } else {
             $boxesData[$team] = null;
         }
+        
+        // Fetch rushing stats data from cfb4s table
+        $rushingStats = [];
+        if ($cfb4Data && $cfb4Data->RushingStats) {
+            $rushingDecoded = json_decode($cfb4Data->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $rushingStats = $rushingDecoded;
+            }
+        }
+        $rushingStatsData[$team] = $rushingStats;
     }
 
 
@@ -628,6 +639,7 @@ $teamStats[$teamName] = $baseQuery
         'teamStats',
         'tendenciesData',
         'boxesData',
+        'rushingStatsData',
         'cfbHeaderWingsData'
     ));
    

@@ -487,7 +487,7 @@
                                           @foreach ($teamsByConference_yesterday as $conference => $teams)
                                               <!-- Conference Header -->
                                               <tr class="conference-header">
-                                                  <td colspan="14" style="text-align: center;">
+                                                  <td colspan="15" style="text-align: center;">
                                                       {{ $conference }}
                                                   </td>
                                               </tr>
@@ -504,6 +504,7 @@
                                                   <th>Away</th>
                                                   <th>Dogs</th>
                                                   <th>G Default</th>
+                                                  <th>Play On</th>
                                                   <th>Series</th>
                                                   <th>Status</th>
                                                   <th>Actions</th>
@@ -570,6 +571,38 @@
                                                               <option value="G2" {{ (isset($team->Gtendy) && $team->Gtendy == 'G2') ? 'selected' : '' }}>G2</option>
                                                               <option value="G3" {{ (isset($team->Gtendy) && $team->Gtendy == 'G3') ? 'selected' : '' }}>G3</option>
                                                           </select>
+                                                      </td>
+                                                      <td>
+                                                          <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                              <select class="form-select foe-select" data-id="{{ $team->cfb4s_id }}" data-column="foe" disabled style="flex: 1;">
+                                                                  <option value="">Select Opponent</option>
+                                                                  @foreach ($allCfbTeams as $opponent)
+                                                                      @php
+                                                                          // Get the team nickname from teams_name table
+                                                                          $opponentNickname = DB::table('teams_name')
+                                                                              ->where('team_id', $opponent->team_id)
+                                                                              ->value('team_nickname');
+                                                                          // Display team name with nickname, or just team name if no nickname
+                                                                          $displayName = $opponentNickname ? $opponent->team_name . ' (' . $opponentNickname . ')' : $opponent->team_name;
+                                                                      @endphp
+                                                                      <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe) && $team->foe == $opponent->team_id) ? 'selected' : '' }}>
+                                                                          {{ $displayName }}
+                                                                      </option>
+                                                                  @endforeach
+                                                              </select>
+                                                              <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                  @if(isset($team->foe) && $team->foe)
+                                                                      @php
+                                                                          $foeTeam = DB::table('teams')
+                                                                              ->where('team_id', $team->foe)
+                                                                              ->first();
+                                                                      @endphp
+                                                                      @if($foeTeam)
+                                                                          <img src="{{ asset($foeTeam->logo) }}" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                      @endif
+                                                                  @endif
+                                                              </div>
+                                                          </div>
                                                       </td>
                                                       <td>
                                                           <select class="form-select series-select" data-id="{{ $team->cfb4s_id }}" data-column="series">
@@ -1152,6 +1185,25 @@ $('input.active-checkbox').on('change', function () {
     $('.btn-clear').click(function () {
         let row = $(this).closest('tr');
         let id = row.data('id');
+        
+        // Immediately update UI for this row: Uncheck active checkbox
+        row.find('.active-checkbox').prop('checked', false);
+        
+        // Reset FOE dropdown for this row
+        row.find('.foe-select').val('');
+        
+        // Reset Play On dropdown for this row
+        row.find('.foe-play-select').val('');
+        
+        // Reset Series dropdown for this row
+        row.find('.series-select').val('');
+        
+        // Clear foe logo for this row
+        row.find('.foe-logo').empty();
+        
+        // Clear foe-play logo for this row
+        row.find('.foe-play-logo').empty();
+        
         let originalData = {
             id: id,
             _token: '{{ csrf_token() }}' 
@@ -1207,6 +1259,24 @@ $('.btn-clear-all').click(function () {
         cancelButtonText: 'No, cancel'
     }).then((result) => {
         if (result.isConfirmed) {
+            // Immediately update UI: Uncheck all active checkboxes
+            $('.active-checkbox').prop('checked', false);
+            
+            // Reset all FOE dropdowns (without triggering change to avoid multiple AJAX calls)
+            $('.foe-select').val('');
+            
+            // Reset all Play On dropdowns (without triggering change to avoid multiple AJAX calls)
+            $('.foe-play-select').val('');
+            
+            // Reset all Series dropdowns (without triggering change to avoid multiple AJAX calls)
+            $('.series-select').val('');
+            
+            // Clear all foe logos
+            $('.foe-logo').empty();
+            
+            // Clear all foe-play logos
+            $('.foe-play-logo').empty();
+            
             // User confirmed, proceed with the request
             let id = "alldata";
             let originalData = {
@@ -1843,10 +1913,34 @@ function hide_load(){
                     active: active
                 },
                 success: function(resp){
-                    // optional toast
+                    if(resp.success){
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            title: 'Updated!',
+                            text: 'Active status changed.',
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            title: 'Error!',
+                            text: resp.message || 'Failed to update active status.',
+                            icon: 'error'
+                        });
+                    }
                 },
                 error: function(){
-                    Swal.fire({title:'Error!', text:'Failed to update Active.', icon:'error'});
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        title: 'Error!',
+                        text: 'Failed to update Active.',
+                        icon: 'error'
+                    });
                 }
             });
         });

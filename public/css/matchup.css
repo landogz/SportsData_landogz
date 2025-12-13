@@ -523,7 +523,7 @@ input[type="radio"] {
     grid-template-columns: minmax(auto, 800px);  /* Single column with max width */
     justify-content: center;  /* Center the column */
     row-gap: 0;  /* Remove default gap since we're using margins */
-    margin-top: 90px;
+    margin-top: 30px;
     margin-left: auto;
     margin-right: auto;
     padding-bottom: 30px;  /* Add padding at the bottom to match top spacing */
@@ -663,7 +663,7 @@ input[type="radio"] {
 @media (max-width: 768px) {
   .d-flex.justify-content-center.mb-3.mt-3 {
     flex-direction: column;
-    padding: 0px 0;
+    padding: 20px 0;
   }
 
   .d-flex.justify-content-center.mb-3.mt-3 .d-flex {
@@ -706,7 +706,7 @@ input[type="radio"] {
 
   /* Add more space between box groups */
   .card.card-rounded {
-    margin-bottom: 0px;
+    margin-bottom: 20px;
   }
 
   .stats-container {
@@ -893,8 +893,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   background: #0056b3;
   color: white;
   border-radius: 50%;
@@ -1393,7 +1393,7 @@ body {
     min-width: 0 !important;
     flex: 0 0 auto;
     font-size: 13px !important;
-    padding: 5px 10px !important
+    padding: 4px 10px !important;
   }
   .btn {
     font-size: 13px !important;
@@ -1406,7 +1406,7 @@ body {
     gap: 4px;
   }
   .radio-group label {
-    font-size: 18px !important;
+    font-size: 14px !important;
     margin-right: 2px;
   }
   .radio-group {

@@ -410,7 +410,7 @@ public function nfl4(){
   return view('auth.admin.nfl4', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
 }
 // TEST
-public function nfl4test(){
+public function  e(){
      // Define NFL divisions and their teams
      $nflDivisions = [
          'NFC East' => ['Dallas', 'NY Giants', 'Philadelphia', 'Washington'],
@@ -513,15 +513,16 @@ public function nfl4clear(Request $request)
     }
 
     // For other cases, where specific team data needs to be cleared
+    // The id sent is nfl4s_id (the id from nfl4s table), not team_id
     $team = DB::table('nfl4s')
-        ->where('team_id', $validated['id'])
+        ->where('id', $validated['id'])
         ->where('game', 'today')
         ->first();
 
     if ($team) {
         // Update the specific team record to clear data
         DB::table('nfl4s')
-            ->where('team_id', $validated['id'])
+            ->where('id', $validated['id'])
             ->where('game', 'today')
             ->update([
                 'line' => null,
@@ -531,8 +532,11 @@ public function nfl4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
+                'series' => null,
                 'status' => null,
                 'dup_line' => null,
+                'Active' => 'no',
             ]);
 
         // Return a success response for clearing the team data
@@ -571,10 +575,16 @@ public function setyesterday_nfl4(Request $request)
                 'favs' => $record->favs,
                 'dogs' => $record->dogs,
                 'foe' => $record->foe,
+                'foe_play' => $record->foe_play,
                 'status' => $record->status,
                 'Active' => $record->Active,
                 'dup_line' => $record->dup_line,
                 'game' => 'yesterday',
+                'series' => $record->series,
+                'Gtendy' => $record->Gtendy,
+                'Gdata' => $record->Gdata,
+                'BoxesData' => $record->BoxesData,
+                'RushingStats' => $record->RushingStats,
             ];
             
             DB::table('nfl4s')->insert($yesterdayData);
@@ -592,7 +602,10 @@ public function setyesterday_nfl4(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
                 'status' => null,
+                'series' => null,
+                'Active' => 'no',
                 'dup_line' => null,
             ]);
 
@@ -1188,6 +1201,7 @@ public function cfb4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
                 'series' => null,
                 'status' => null,
                 'dup_line' => null,
@@ -1199,15 +1213,16 @@ public function cfb4clear(Request $request)
     }
 
     // For other cases, where specific team data needs to be cleared
+    // The id sent is cfb4s_id (the id from cfb4s table), not team_id
     $team = DB::table('cfb4s')
-        ->where('team_id', $validated['id'])
+        ->where('id', $validated['id'])
         ->where('game', 'today')
         ->first();
 
     if ($team) {
         // Update the specific team record to clear data
         DB::table('cfb4s')
-            ->where('team_id', $validated['id'])
+            ->where('id', $validated['id'])
             ->where('game', 'today')
             ->update([
                 'line' => null,
@@ -1217,8 +1232,11 @@ public function cfb4clear(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
+                'series' => null,
                 'status' => null,
                 'dup_line' => null,
+                'Active' => 'no',
             ]);
 
         // Return a success response for clearing the team data
@@ -1257,11 +1275,16 @@ public function setyesterday_cfb4(Request $request)
                 'favs' => $record->favs,
                 'dogs' => $record->dogs,
                 'foe' => $record->foe,
-                'series' => $record->series,
+                'foe_play' => $record->foe_play,
                 'status' => $record->status,
                 'Active' => $record->Active,
                 'dup_line' => $record->dup_line,
                 'game' => 'yesterday',
+                'series' => $record->series,
+                'Gtendy' => $record->Gtendy,
+                'Gdata' => $record->Gdata,
+                'BoxesData' => $record->BoxesData,
+                'RushingStats' => $record->RushingStats,
             ];
             
             DB::table('cfb4s')->insert($yesterdayData);
@@ -1279,9 +1302,10 @@ public function setyesterday_cfb4(Request $request)
                 'favs' => null,
                 'dogs' => null,
                 'foe' => null,
+                'foe_play' => null,
                 'series' => null,
                 'status' => null,
-                'Active' => null,
+                'Active' => 'no',
                 'dup_line' => null,
             ]);
 
@@ -1575,15 +1599,15 @@ public function saveBoxes(Request $request, $id)
         }
         
         // Extract RushingStats from boxesData
-        $rushingStats = null;
-        if (isset($boxesData['rushing_stats'])) {
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
             $rushingStats = $boxesData['rushing_stats'];
             unset($boxesData['rushing_stats']); // Remove from boxesData
         }
         
         // Convert to JSON
         $boxesDataJson = json_encode($boxesData);
-        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
         
         // Find the record first to verify it exists
         $record = DB::table('cfb4s')
@@ -1598,11 +1622,11 @@ public function saveBoxes(Request $request, $id)
             ], 404);
         }
         
-        // Prepare update data
-        $updateData = ['BoxesData' => $boxesDataJson];
-        if ($rushingStatsJson !== null) {
-            $updateData['RushingStats'] = $rushingStatsJson;
-        }
+        // Prepare update data - always include RushingStats
+        $updateData = [
+            'BoxesData' => $boxesDataJson,
+            'RushingStats' => $rushingStatsJson
+        ];
         
         // Update the BoxesData and RushingStats columns
         $updated = DB::table('cfb4s')
@@ -1858,18 +1882,18 @@ public function saveNfl4Boxes(Request $request, $id)
         }
         
         // Extract RushingStats from boxesData
-        $rushingStats = null;
-        if (isset($boxesData['rushing_stats'])) {
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
             $rushingStats = $boxesData['rushing_stats'];
             unset($boxesData['rushing_stats']); // Remove from boxesData
         }
         
         // Convert to JSON
         $boxesDataJson = json_encode($boxesData);
-        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
         
         // Find the record first to verify it exists
-        $record = DB::table('nfl4s_test')
+        $record = DB::table('nfl4s')
             ->where('id', $id)
             ->where('game', 'today')
             ->first();
@@ -1888,7 +1912,7 @@ public function saveNfl4Boxes(Request $request, $id)
         }
         
         // Update the BoxesData and RushingStats columns
-        $updated = DB::table('nfl4s_test')
+        $updated = DB::table('nfl4s')
             ->where('id', $id)
             ->where('game', 'today')
             ->update($updateData);
@@ -1956,11 +1980,11 @@ public function saveNfl4Boxestest(Request $request, $id)
             ], 404);
         }
         
-        // Prepare update data
-        $updateData = ['BoxesData' => $boxesDataJson];
-        if ($rushingStatsJson !== null) {
-            $updateData['RushingStats'] = $rushingStatsJson;
-        }
+        // Prepare update data - always include RushingStats
+        $updateData = [
+            'BoxesData' => $boxesDataJson,
+            'RushingStats' => $rushingStatsJson
+        ];
         
         // Update the BoxesData and RushingStats columns
         $updated = DB::table('nfl4s')

@@ -18,12 +18,12 @@ const controlSearchGames = async function () {
     );
 
     // Sidebar team block renderer
-    function renderSidebarFullBlock(rot, su, ats, ou, ssu, sats, sou, logo, name, city, spread, pillText, otherTeam) {
+    function renderSidebarFullBlock(rot, su, ats, ou, logo, name, city, spread, pillText, otherTeam) {
       function stripPercent(val) {
         return typeof val === 'string' ? val.replace(/\s*\(\d+%\)/, '') : val;
       }
-      let leftSideOperator = 'vs';
-      let rightSideOperator = '@';
+      let leftSideOperator = '@';
+      let rightSideOperator = 'vs';
 
       // --- MOBILE-ONLY HTML ---
       // This block is always rendered, but only visible on mobile via CSS
@@ -33,21 +33,43 @@ const controlSearchGames = async function () {
         mobileHtml = `
           <div class=\"mobile-sidebar-vitals\">
             <div class=\"vitals-header-row\">
-              <img class=\"team-logo\" src=\"${otherTeam.logo}\" alt=\"${otherTeam.name}\">
-              <div class=\"sidebar-pill\"><span class=\"header-chevron\">\
-                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
-              </span> ${pillText} <span class=\"header-chevron\">\
-                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
-              </span></div>
-              <img class=\"team-logo\" src=\"${logo}\" alt=\"${name}\">
+              <img class=\"team-logo\" src=\"img/nbalogo/MIA.png\" alt=\"Heat\">
+              <div class=\"sidebar-pill\">${pillText}</div>
+              <img class=\"team-logo\" src=\"img/nbalogo/CHI.png\" alt=\"Bulls\">
             </div>
             <div class=\"vitals-row\">
-              <div class=\"vitals-stat\">${stripPercent(su)}</div>              
+              <div class=\"vitals-stat\">37-45</div>              
+               <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
+              <div class=\"vitals-stat\">39-42</div>
+            </div>
+            <div class=\"vitals-row\">
+              <div class=\"vitals-stat\">39-42</div>              
+                <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
+              <div class=\"vitals-stat\">46-35</div>
+            </div>
+            <div class=\"vitals-row\">
+              <div class=\"vitals-stat\">44-38</div>
+                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
+              <div class=\"vitals-stat\">42-39</div>
+            </div>
+          </div>
+        `;
+      } else {
+        // SERIES: Chicago left, Miami right (match desktop)
+        mobileHtml = `
+          <div class=\"mobile-sidebar-vitals\">
+            <div class=\"vitals-header-row\">
+              <img class=\"team-logo\" src=\"${logo}\" alt=\"${name}\">
+              <div class=\"sidebar-pill\">${pillText}</div>
+              <img class=\"team-logo\" src=\"${otherTeam.logo}\" alt=\"${otherTeam.name}\">
+            </div>
+            <div class=\"vitals-row\">
+              <div class=\"vitals-stat\">${stripPercent(su)}</div>
                <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
               <div class=\"vitals-stat\">${stripPercent(otherTeam.su)}</div>
             </div>
             <div class=\"vitals-row\">
-              <div class=\"vitals-stat\">${stripPercent(ats)}</div>              
+              <div class=\"vitals-stat\">${stripPercent(ats)}</div>
                 <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
               <div class=\"vitals-stat\">${stripPercent(otherTeam.ats)}</div>
             </div>
@@ -58,40 +80,10 @@ const controlSearchGames = async function () {
             </div>
           </div>
         `;
-      } else {
-        // SERIES: Chicago left, Miami right (match desktop)
-        mobileHtml = `
-          <div class=\"mobile-sidebar-vitals\">
-            <div class=\"vitals-header-row\">
-              <img class=\"team-logo\" src=\"${logo}\" alt=\"${name}\">
-              <div class=\"sidebar-pill\"><span class=\"header-chevron\">\
-                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
-              </span> ${pillText} <span class=\"header-chevron\">\
-                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
-              </span></div>
-              <img class=\"team-logo\" src=\"${otherTeam.logo}\" alt=\"${otherTeam.name}\">
-            </div>
-            <div class=\"vitals-row\">
-              <div class=\"vitals-stat\">${stripPercent(ssu)}</div>
-               <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-              <div class=\"vitals-stat\">${stripPercent(otherTeam.ssu)}</div>
-            </div>
-            <div class=\"vitals-row\">
-              <div class=\"vitals-stat\">${stripPercent(sats)}</div>
-                <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-              <div class=\"vitals-stat\">${stripPercent(otherTeam.sats)}</div>
-            </div>
-            <div class=\"vitals-row\">
-              <div class=\"vitals-stat\">${stripPercent(sou)}</div>
-                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-              <div class=\"vitals-stat\">${stripPercent(otherTeam.sou)}</div>
-            </div>
-          </div>
-        `;
       }
 
       // Left sidebar (YTD VITALS): Miami (top), Chicago (bottom)
-      if (pillText === 'SERIES VITALS') {
+      if (pillText === 'YTD VITALS') {
         return mobileHtml + `
           <div class="sidebar-team-main">
             <img class="sidebar-logo-main" src="${logo}" alt="${name}">
@@ -113,15 +105,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">37-43</div>
+                <div class="sidebar-stat-value">39-42</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">41-37</div>
+                <div class="sidebar-stat-value">46-35</div>
               </div>
               <div class="sidebar-stat-row-block">
                  <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">44-35</div>
+                <div class="sidebar-stat-value">42-39</div>
               </div>
             </div>
           </div>
@@ -136,15 +128,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">43-37</div>
+                <div class="sidebar-stat-value">37-45</div>
               </div>
               <div class="sidebar-stat-row-block">
                  <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">37-41</div>
+                <div class="sidebar-stat-value">39-42</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">44-35</div>
+                <div class="sidebar-stat-value">44-38</div>
               </div>
             </div>
           </div>
@@ -173,15 +165,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">45-18</div>
+                <div class="sidebar-stat-value">${stripPercent(su)}</div>
               </div>
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">29-31</div>
+                <div class="sidebar-stat-value">${stripPercent(ats)}</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">29-34</div>
+                <div class="sidebar-stat-value">${stripPercent(ou)}</div>
               </div>
             </div>
           </div>
@@ -196,15 +188,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">40-21</div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.su)}</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">35-25</div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.ats)}</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">29-32</div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.ou)}</div>
               </div>
             </div>
           </div>
@@ -234,35 +226,29 @@ const controlSearchGames = async function () {
         // Miami (team1), Chicago (team2)
         const team1 = {
           rot: firstGame[1].iRotationID,
-          su: firstGame[1]['YTD'].tSUYearTally,
-          ats: firstGame[1]['YTD'].tATSYearTally,
-          ou: firstGame[1]['YTD'].tOUYearTally,
-          ssu: firstGame[1]['SERIES'].tSUYearTally,
-          sats: firstGame[1]['SERIES'].tATSYearTally,
-          sou: firstGame[1]['SERIES'].tOUYearTally,
+          su: firstGame[1].tSUYearTally,
+          ats: firstGame[1].tATSYearTally,
+          ou: firstGame[1].tOUYearTally,
           logo: data.team1_logo,
           name: nbateamname1,
           city: data.team1_city
         };
         const team2 = {
           rot: firstRotatedGame[1].iRotationID,
-          su: firstRotatedGame[1]['YTD'].tSUYearTally,
-          ats: firstRotatedGame[1]['YTD'].tATSYearTally,
-          ou: firstRotatedGame[1]['YTD'].tOUYearTally,
-          ssu: firstRotatedGame[1]['SERIES'].tSUYearTally,
-          sats: firstRotatedGame[1]['SERIES'].tATSYearTally,
-          sou: firstRotatedGame[1]['SERIES'].tOUYearTally,
+          su: firstRotatedGame[1].tSUYearTally,
+          ats: firstRotatedGame[1].tATSYearTally,
+          ou: firstRotatedGame[1].tOUYearTally,
           logo: data.team2_logo,
           name: nbateamname2,
           city: data.team2_city
         };
         // Left: Chicago (top), Miami (bottom)
         document.getElementById('leftSidebar').innerHTML = renderSidebarFullBlock(
-          team1.rot, team1.su, team1.ats, team1.ou, team1.ssu, team1.sats, team1.sou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '225.5', 'SERIES VITALS', team2
+          team1.rot, team1.su, team1.ats, team1.ou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '-3.5', 'SERIES VITALS', team2
         );
         // Right: Miami (top), Chicago (bottom)
         document.getElementById('rightSidebar').innerHTML = renderSidebarFullBlock(
-          team2.rot, team2.su, team2.ats, team2.ou, team2.ssu, team2.sats, team2.sou, team2.logo, team2.name, team2.city, firstGame[1].spread || '-6.5', 'YTD VITALS', team1
+          team2.rot, team2.su, team2.ats, team2.ou, team2.logo, team2.name, team2.city, firstGame[1].spread || '241.5', 'YTD VITALS', team1
         );
       });
     }
@@ -280,14 +266,12 @@ const controlSearchGames = async function () {
 
       state.currentNotRotatedGame = GamesDomInfo[0];
       state.currentRotatedGame = GamesDomInfo[1];
-      // state.currentYTDSeries = GamesDomInfo[2]; //deleted
-      state.currentGameScope = GamesDomInfo[2]; //new code line
+      state.currentYTDSeries = GamesDomInfo[2];
 
       const forcastInfoArray = gameModel.searchGameForcastInformation(
         state.currentNotRotatedGame,
         state.currentRotatedGame,
-        // state.currentYTDSeries, //Deleted
-        state.currentGameScope, //new code line
+        state.currentYTDSeries,
         state.search.results.notRotatedGames,
         state.search.results.rotatedGames
       );
@@ -315,50 +299,15 @@ const controlSearchGames = async function () {
 
       state.currentRotatedGame.rotatedGameRolesForcast =
         forcastInfoArray[1].rotatedGameRolesForcast;
-        //    /* New code block */
-        
-              const currentNotRotatedGameVitals = {
-                gameVitalHeaders: [],
-                gameVitalValues: [],
-              };
-        
-              state.currentNotRotatedGame.notRotatedGameVitals =
-                currentNotRotatedGameVitals.gameVitalHeaders;
-        
-              state.currentNotRotatedGame.notRotatedGameVitalValues =
-                currentNotRotatedGameVitals.gameVitalValues;
-        
-              const currentRotatedGameVitals = {
-                gameVitalHeaders: [],
-                gameVitalValues: [],
-              };
-        
-              state.currentRotatedGame.rotatedGameVitals =
-                currentRotatedGameVitals.gameVitalHeaders;
-        
-              state.currentRotatedGame.rotatedGameVitalValues =
-                currentRotatedGameVitals.gameVitalValues;
-        
-              // /* End new code block */
 
       gameView.renderGameForcastInformation(
         state.currentNotRotatedGame.notRotatedGameId,
-                state.currentNotRotatedGame.notRotatedGameRoles,
-                state.currentNotRotatedGame.notRotatedGameRolesForcast,
-                state.currentNotRotatedGame.notRotatedGameVitals, //new code line
-                state.currentNotRotatedGame.notRotatedGameVitalValues, //new code line
-                state.currentRotatedGame.rotatedGameId,
-                state.currentRotatedGame.rotatedGameRoles,
-                state.currentRotatedGame.rotatedGameRolesForcast,
-                state.currentRotatedGame.rotatedGameVitals, //new code line
-                state.currentRotatedGame.rotatedGameVitalValues //new code line
+        state.currentNotRotatedGame.notRotatedGameRoles,
+        state.currentNotRotatedGame.notRotatedGameRolesForcast,
+        state.currentRotatedGame.rotatedGameId,
+        state.currentRotatedGame.rotatedGameRoles,
+        state.currentRotatedGame.rotatedGameRolesForcast
       );
-             /* New code block */
-            gameView.scopeButtonsControlPerGame(
-              state.currentNotRotatedGame.notRotatedGameId,
-              state.search.results.notRotatedGames[index][1].tGameType
-            ); 
-            /* End new code block */
     }
     state.search.page = 1;
     state.search.resultsPerPage = GAMES_PER_PAGE;
@@ -399,15 +348,12 @@ const controlApplyFilters = function () {
 
     state.currentNotRotatedGame = GamesDomInfo[0];
     state.currentRotatedGame = GamesDomInfo[1];
-    //deleted code line state.currentYTDSeries = GamesDomInfo[2];
-    state.currentGameScope = GamesDomInfo[2]; //new code line
-    
+    state.currentYTDSeries = GamesDomInfo[2];
 
     const forcastInfoArray = gameModel.searchGameForcastInformation(
       state.currentNotRotatedGame,
       state.currentRotatedGame,
-      //deleted code line state.currentYTDSeries,
-      state.currentGameScope, //new code line
+      state.currentYTDSeries,
       state.search.results.notRotatedGames,
       state.search.results.rotatedGames
     );
@@ -436,52 +382,14 @@ const controlApplyFilters = function () {
     state.currentRotatedGame.rotatedGameRolesForcast =
       forcastInfoArray[1].rotatedGameRolesForcast;
 
-       /* New code block */
-      
-          const currentNotRotatedGameVitals = gameModel.getGameVitals(
-            state.search.results.notRotatedGames,
-            state.currentNotRotatedGame.notRotatedGameId,
-            state.currentGameScope
-          );
-      
-          state.currentNotRotatedGame.notRotatedGameVitals =
-            currentNotRotatedGameVitals.gameVitalHeaders;
-      
-          state.currentNotRotatedGame.notRotatedGameVitalValues =
-            currentNotRotatedGameVitals.gameVitalValues;
-      
-          const currentRotatedGameVitals = gameModel.getGameVitals(
-            state.search.results.rotatedGames,
-            state.currentRotatedGame.rotatedGameId,
-            state.currentGameScope
-          );
-      
-          state.currentRotatedGame.rotatedGameVitals =
-            currentRotatedGameVitals.gameVitalHeaders;
-      
-          state.currentRotatedGame.rotatedGameVitalValues =
-            currentRotatedGameVitals.gameVitalValues;
-      
-          /* End new code block */
-
     gameView.renderGameForcastInformation(
       state.currentNotRotatedGame.notRotatedGameId,
       state.currentNotRotatedGame.notRotatedGameRoles,
       state.currentNotRotatedGame.notRotatedGameRolesForcast,
-      state.currentNotRotatedGame.notRotatedGameVitals, //new code line
-      state.currentNotRotatedGame.notRotatedGameVitalValues, //new code line
       state.currentRotatedGame.rotatedGameId,
       state.currentRotatedGame.rotatedGameRoles,
-      state.currentRotatedGame.rotatedGameRolesForcast,
-      state.currentRotatedGame.rotatedGameVitals, //new code line
-      state.currentRotatedGame.rotatedGameVitalValues //new code line
+      state.currentRotatedGame.rotatedGameRolesForcast
     );
-        /* New code block */
-        gameView.scopeButtonsControlPerGame(
-          state.currentNotRotatedGame.notRotatedGameId,
-          state.search.results.notRotatedGames[0][1].tGameType
-        );
-        /* End new code block */
   } catch (error) {
     console.error(error);
     /*gameView.renderError(error);*/
@@ -510,14 +418,12 @@ const controlClearFilters = function () {
 
     state.currentNotRotatedGame = GamesDomInfo[0];
     state.currentRotatedGame = GamesDomInfo[1];
-    //deleted code line state.currentYTDSeries = GamesDomInfo[2];
-    state.currentGameScope = GamesDomInfo[2]; //new code line
+    state.currentYTDSeries = GamesDomInfo[2];
 
     const forcastInfoArray = gameModel.searchGameForcastInformation(
       state.currentNotRotatedGame,
       state.currentRotatedGame,
-      //deleted code line state.currentYTDSeries,
-      state.currentGameScope, //new code line
+      state.currentYTDSeries,
       state.search.results.notRotatedGames,
       state.search.results.rotatedGames
     );
@@ -546,62 +452,14 @@ const controlClearFilters = function () {
     state.currentRotatedGame.rotatedGameRolesForcast =
       forcastInfoArray[1].rotatedGameRolesForcast;
 
-      /* New code block */
-      
-          /*const currentNotRotatedGameVitals = {
-            gameVitalHeaders: [],
-            gameVitalValues: [],
-          };*/
-      
-          const currentNotRotatedGameVitals = gameModel.getGameVitals(
-            state.search.results.notRotatedGames,
-            state.currentNotRotatedGame.notRotatedGameId,
-            state.currentGameScope
-          );
-      
-          state.currentNotRotatedGame.notRotatedGameVitals =
-            currentNotRotatedGameVitals.gameVitalHeaders;
-      
-          state.currentNotRotatedGame.notRotatedGameVitalValues =
-            currentNotRotatedGameVitals.gameVitalValues;
-      
-          /*const currentRotatedGameVitals = {
-            gameVitalHeaders: [],
-            gameVitalValues: [],
-          };*/
-      
-          const currentRotatedGameVitals = gameModel.getGameVitals(
-            state.search.results.rotatedGames,
-            state.currentRotatedGame.rotatedGameId,
-            state.currentGameScope
-          );
-      
-          state.currentRotatedGame.rotatedGameVitals =
-            currentRotatedGameVitals.gameVitalHeaders;
-      
-          state.currentRotatedGame.rotatedGameVitalValues =
-            currentRotatedGameVitals.gameVitalValues;
-      
-          /* End new code block */
-
     gameView.renderGameForcastInformation(
       state.currentNotRotatedGame.notRotatedGameId,
       state.currentNotRotatedGame.notRotatedGameRoles,
       state.currentNotRotatedGame.notRotatedGameRolesForcast,
-      state.currentNotRotatedGame.notRotatedGameVitals, //new code line
-      state.currentNotRotatedGame.notRotatedGameVitalValues, //new code line
       state.currentRotatedGame.rotatedGameId,
       state.currentRotatedGame.rotatedGameRoles,
-      state.currentRotatedGame.rotatedGameRolesForcast,
-      state.currentRotatedGame.rotatedGameVitals, //new code line
-      state.currentRotatedGame.rotatedGameVitalValues //new code line
+      state.currentRotatedGame.rotatedGameRolesForcast
     );
-       /* New code block */
-        gameView.scopeButtonsControlPerGame(
-          state.currentNotRotatedGame.notRotatedGameId,
-          state.search.results.notRotatedGames[0][1].tGameType
-        );
-        /* End new code block */
   } catch (error) {
     console.error(error);
     /*gameView.renderError(error);*/
