@@ -1074,7 +1074,7 @@ data-bs-backdrop="static" aria-hidden="true">
 
             // Send an AJAX request to save the data
             $.ajax({
-                url: '{{ route("nfl4.nfl4update") }}',  // Your update route
+                url: '{{ route("nfl4.nfl4updatetest") }}',  // Your update route
                 method: 'POST',
                 data: data,
                 success: function (response) {
@@ -1119,7 +1119,7 @@ $('input.active-checkbox').on('change', function () {
 
     // Send AJAX request to save the data
     $.ajax({
-        url: '{{ route("nfl4.nfl4update") }}',  // Your update route
+        url: '{{ route("nfl4.nfl4updatetest") }}',  // Your update route
         method: 'POST',
         data: data,
         success: function (response) {
@@ -1157,7 +1157,7 @@ $('input.active-checkbox').on('change', function () {
 
         // Send the original data to the backend to reset it in the database
         $.ajax({
-            url: '{{ route("nfl4.nfl4clear") }}',
+            url: '{{ route("nfl4.nfl4cleartest") }}',
             method: 'POST',
             data: originalData,
             success: function (response) {
@@ -1213,7 +1213,7 @@ $('.btn-clear-all').click(function () {
 
             // Send the original data to the backend to reset it in the database
             $.ajax({
-                url: '{{ route("nfl4.nfl4clear") }}',
+                url: '{{ route("nfl4.nfl4cleartest") }}',
                 method: 'POST',
                 data: originalData,
                 success: function (response) {
@@ -1325,7 +1325,7 @@ fetchSettings_today();
 fetchSettings_yesterday();
 function fetchSettings(gameDate) {
     $.ajax({
-        url: '{{ route('fetchSettings_nfl4') }}',
+        url: '{{ route('fetchSettings_nfl4test') }}',
         method: 'get',
         data: { game: gameDate },  // Send the gameDate parameter
         success: function(response) {
@@ -1357,7 +1357,7 @@ function fetchSettings_yesterday() {
         show_load();
         let id = $(this).attr('id');
         $.ajax({
-          url: '{{ route('editSettings_nfl4') }}',
+          url: '{{ route('editSettings_nfl4test') }}',
           method: 'get',
           data: {
             id: id,
@@ -1380,7 +1380,7 @@ function fetchSettings_yesterday() {
         const fd = new FormData(this);
         $("#edit_header_btn").text('Updating...');
         $.ajax({
-          url: '{{ route('updateSettings_nfl4') }}',
+          url: '{{ route('editSettings_nfl4test') }}',
           method: 'post',
           data: fd,
           cache: false,
@@ -1449,7 +1449,7 @@ function hide_load(){
 
         // Send AJAX request to save the data
         $.ajax({
-            url: '{{ route("nfl4.nfl4update") }}',
+            url: '{{ route("nfl4.nfl4updatetest") }}',
             method: 'POST',
             data: data,
             success: function (response) {
@@ -1507,7 +1507,7 @@ function hide_load(){
 
         // Send AJAX request to save the data
         $.ajax({
-            url: '{{ route("nfl4.nfl4update") }}',
+            url: '{{ route("nfl4.nfl4updatetest") }}',
             method: 'POST',
             data: data,
             success: function (response) {
@@ -1553,7 +1553,7 @@ function hide_load(){
         };
 
         $.ajax({
-            url: '{{ route('nfl4.nfl4update') }}',
+            url: '{{ route('nfl4.nfl4updatetest') }}',
             method: 'POST',
             data: data,
             success: function(response) {
@@ -1599,7 +1599,7 @@ function hide_load(){
         };
 
         $.ajax({
-            url: '{{ route("nfl4.nfl4update") }}',
+            url: '{{ route("nfl4.nfl4updatetest") }}',
             method: 'POST',
             data: data,
             success: function (response) {
@@ -1629,7 +1629,7 @@ function hide_load(){
         };
 
         $.ajax({
-            url: '{{ route("nfl4.nfl4update") }}',
+            url: '{{ route("nfl4.nfl4updatetest") }}',
             method: 'POST',
             data: data,
             success: function (response) {
@@ -2422,7 +2422,7 @@ function hide_load(){
         saveBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Saving...');
         
         $.ajax({
-            url: '{{ route("nfl4.saveBoxes", ":id") }}'.replace(':id', teamId),
+            url: '{{ route("nfl4.saveBoxestest", ":id") }}'.replace(':id', teamId),
             method: 'POST',
             data: {
                 _token: '{{ csrf_token() }}',

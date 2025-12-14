@@ -97,7 +97,7 @@ class StoreUpcomingEvents extends Command
                         THEN ''
                         ELSE CHAR(39)
                 END,
-                ' UND'
+                ' Und'
             )
 
         WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) = (sc.away_score + sc.home_score)

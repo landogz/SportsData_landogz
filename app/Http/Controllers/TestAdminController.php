@@ -356,10 +356,10 @@ public function nfl4test(){
      ];
 
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
-     $allTeamsWithNfl4 = DB::table('nfl4s')
-     ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.Gtendy', 'nfl4s.GData', 'nfl4s.foe', 'nfl4s.foe_play', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
-     ->where('nfl4s.game', 'today') // Additional condition on 'game yday/today'
+     $allTeamsWithNfl4 = DB::table('nfl4s_test')
+     ->join('teams', 'nfl4s_test.team_id', '=', 'teams.id')
+     ->select('nfl4s_test.id as nfl4s_id', 'nfl4s_test.team_id', 'nfl4s_test.Active', 'nfl4s_test.line', 'nfl4s_test.home', 'nfl4s_test.away', 'nfl4s_test.day', 'nfl4s_test.favs', 'nfl4s_test.dogs', 'nfl4s_test.Gtendy', 'nfl4s_test.GData', 'nfl4s_test.foe', 'nfl4s_test.foe_play', 'nfl4s_test.series', 'nfl4s_test.status', 'nfl4s_test.dup_line', 'nfl4s_test.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('nfl4s_test.game', 'today') // Additional condition on 'game yday/today'
      ->get();
 
   
@@ -407,7 +407,7 @@ public function nfl4test(){
      ->get();
 
 // dd( $teamsWithNfl4);
-  return view('auth.admin.nfl4', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
+  return view('auth.admin.nfl4test', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
 }
 // TEST
 public function  e(){
@@ -1539,11 +1539,11 @@ public function saveTendencies(Request $request, $id)
     }
 }
 
-public function getBoxes($id)
+public function getBoxestest($id)
 {
     try {
         // Get the team data with BoxesData and RushingStats
-        $team = DB::table('cfb4s')
+        $team = DB::table('cfb4s_test')
             ->select('id', 'team_id', 'BoxesData', 'RushingStats')
             ->where('id', $id)
             ->where('game', 'today')
