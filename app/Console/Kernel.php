@@ -31,9 +31,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('oddsscores:store')->everyMinute()->runInBackground();
         $schedule->command('clear:old_records')->daily()->runInBackground();
         $schedule->command('cache:clear')->hourly()->runInBackground();
-        $schedule->command('store:upcoming_events')
-         ->everyEightMinutes()
-         ->runInBackground();
+        $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
         $schedule->command('sunfl:test')->hourly()->runInBackground();
         //testsss
     }

@@ -14,6 +14,7 @@ use App\Http\Controllers\CbftouchdownManageController;
 use App\Http\Controllers\NfltouchdownManageController;
 use App\Http\Controllers\PreviousScoreController;
 use App\Http\Controllers\ExpertsController;
+use App\Http\Controllers\TestAdminController;
 
 
 /*
@@ -210,7 +211,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/updateSettings_nba4', [AdminController::class, 'updateSettings_nba4'])->name('updateSettings_nba4');
 
 	Route::get('/nfl4', [AdminController::class, 'nfl4'])->name('nfl4')->middleware('auth');
-	Route::get('/nfl4test', [AdminController::class, 'nfl4test'])->name('nfl4test')->middleware('auth');
+	Route::get('/nfl4test', [TestAdminController::class, 'nfl4test'])->name('nfl4test')->middleware('auth');
 	Route::post('/nfl4/nfl4update', 'AdminController@nfl4update')->name('nfl4.nfl4update')->middleware('auth');
 	Route::post('/nfl4/nfl4clear', 'AdminController@nfl4clear')->name('nfl4.nfl4clear')->middleware('auth');
 	Route::post('/nfl4/setyesterday_nfl4', 'AdminController@setyesterday_nfl4')->name('nfl4.setyesterday_nfl4')->middleware('auth');	
