@@ -425,7 +425,7 @@ CASE
                     THEN ''
                 ELSE CHAR(39)
             END,
-            ' UND'
+            ' Und'
         )
 
     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
