@@ -52,12 +52,26 @@ class StoreUpcomingEvents extends Command
 
                 // SU
                 DB::raw("
-                    CASE 
-                        WHEN (sc.home_score + sc.away_score) = 0 THEN ''
-                        WHEN od1.side = 'HOME' AND sc.home_score > sc.away_score THEN 'L'
-                        WHEN od1.side = 'AWAY' AND sc.away_score > sc.home_score THEN 'L'
-                        ELSE 'W'
-                    END AS straight_up_result
+        CASE
+        -- no score / not played
+        WHEN sc.home_score IS NULL
+          OR sc.away_score IS NULL
+          OR (sc.home_score = 0 AND sc.away_score = 0)
+        THEN ''
+
+        -- HOME team actually WON → reversed = L
+        WHEN od1.side = 'HOME'
+         AND sc.home_score > sc.away_score
+        THEN 'L'
+
+        -- AWAY team actually WON → reversed = L
+        WHEN od1.side = 'AWAY'
+         AND sc.away_score > sc.home_score
+        THEN 'L'
+
+        -- otherwise (team actually lost) → reversed = W
+        ELSE 'W'
+        END AS straight_up_result
                 "),
 
                 // PF-PA

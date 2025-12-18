@@ -444,10 +444,10 @@ $highestCount++;
     } 
   
      else if ($odd_team_data->game === '+0' || $odd_team_data->game === '-0') {
-    $odd_team_data->open_ov_un;
+    $desktop_text31 =  $odd_team_data->open_ov_un;
     }
     else  {
-        $desktop_text31 = $odd_team_data->game;
+        $desktop_text31 = $odd_team_data->open_game;
     }
 
     // desktop-text32 logic
@@ -488,8 +488,8 @@ $highestCount++;
     }
 @endphp
 
-<span class="desktop-text31">{{ $desktop_text31 }}</span>
-<span class="desktop-text32">{{ $desktop_text32 }}</span>
+<span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? '0' : $odd_team_data->open_game) }}</span>
+<span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0' ||  $odd_team_data->last_hour_value === '') ? '0' : $odd_team_data->last_hour_value }}</span>
 <span class="desktop-text33">{{ $desktop_text33 }}</span>
 <span class="desktop-text34">{{ $desktop_text34 }}</span>
                             <span class="desktop-text35">
