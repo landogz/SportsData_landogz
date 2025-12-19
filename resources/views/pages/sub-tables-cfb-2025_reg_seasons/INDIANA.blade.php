@@ -838,7 +838,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
-        <h6 class="fourteen-px">HOOSIERS {{ $boxes['q4']['title'] ?? 'Q4 • ATS RESULTS GAMES 10-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">HOOSIERS {{ $boxes['q4']['title'] ?? 'Q5 • ATS RESULTS GAMES 10-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '1-3' }} • AWAY: {{ $boxes['q4']['away'] ?? '3-3' }} • FAVS: {{ $boxes['q4']['favs'] ?? '1-3' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '3-3' }}</h6>
         @else
@@ -864,7 +864,7 @@
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
                             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsindiana('g3')">
-                            <h6>HOOSIERS Q4 TENDENCIES</h6>
+                            <h6>HOOSIERS Q5 TENDENCIES</h6>
                             </div>
                         </th>
                         <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">

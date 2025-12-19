@@ -930,7 +930,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### purple-yellow-auburn TABLE SOLID COLOR-->
 <div class="purple-yellow-auburn-solid-table-auburn">
     <div class="border-purple-yellow-auburn-solid-header">
-        <h6 class="fourteen-px">TIGERS {{ $boxes['q4']['title'] ?? 'Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">TIGERS {{ $boxes['q4']['title'] ?? 'Q5 • ATS RESULTS Games 10-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '4-2' }} • AWAY: {{ $boxes['q4']['away'] ?? '1-3' }} • FAVS: {{ $boxes['q4']['favs'] ?? '3-2' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '2-3' }}</h6>
         @else
@@ -956,7 +956,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
                             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsAuburn('g3')">
-                            <h6>TIGERS Q4 TENDENCIES</h6>
+                            <h6>TIGERS Q5 TENDENCIES</h6>
                             </div>
                         </th>
                         <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">
