@@ -845,7 +845,7 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">REBELS {{ $boxes['q4']['title'] ?? 'Q4 • ATS RESULTS GAMES 10-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">REBELS {{ $boxes['q4']['title'] ?? 'Q5 • ATS RESULTS GAMES 10-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '2-3' }} • AWAY: {{ $boxes['q4']['away'] ?? '0-3' }} • FAVS: {{ $boxes['q4']['favs'] ?? '0-5' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '2-1' }}</h6>
         @else
@@ -871,7 +871,7 @@
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
                             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsolemiss('g3')">
-                    <h6>REBELS Q4 TENDENCIES</h6>
+                    <h6>REBELS Q5 TENDENCIES</h6>
                 </div>
                         </th>
                         <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">

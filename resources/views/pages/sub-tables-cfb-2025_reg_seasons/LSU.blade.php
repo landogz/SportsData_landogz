@@ -884,7 +884,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
-        <h6 class="fourteen-px">TIGERS {{ $boxes['q4']['title'] ?? 'Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">TIGERS {{ $boxes['q4']['title'] ?? 'Q5 • ATS RESULTS Games 10-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '5-1' }} • AWAY: {{ $boxes['q4']['away'] ?? '0-3' }} • FAVS: {{ $boxes['q4']['favs'] ?? '5-4' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '0-0' }}</h6>
         @else
@@ -910,7 +910,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
                             <div class="outline-tendencies-lsu" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsLsu('g3')">
-                            <h6>TIGERS Q4 TENDENCIES</h6>
+                            <h6>TIGERS Q5 TENDENCIES</h6>
                             </div>
                         </th>
                         <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">

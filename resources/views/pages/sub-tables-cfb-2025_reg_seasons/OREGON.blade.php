@@ -877,7 +877,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
-        <h6 class="fourteen-px">DUCKS {{ $boxes['q4']['title'] ?? 'Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">DUCKS {{ $boxes['q4']['title'] ?? 'Q5 • ATS RESULTS Games 10-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '3-3' }} • AWAY: {{ $boxes['q4']['away'] ?? '1-2' }} • FAVS: {{ $boxes['q4']['favs'] ?? '3-4' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '1-1' }}</h6>
         @else
@@ -903,7 +903,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
                             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsOregon('g3')">
-                            <h6>DUCKS Q4 TENDENCIES</h6>
+                            <h6>DUCKS Q5 TENDENCIES</h6>
                             </div>
                         </th>
                         <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">

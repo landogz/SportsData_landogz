@@ -913,7 +913,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### purple-yellow-scarolina TABLE SOLID COLOR-->
 <div class="purple-yellow-scarolina-solid-table-scarolina">
     <div class="border-purple-yellow-scarolina-solid-header">
-        <h6 class="fourteen-px">GAMECOCKS {{ $boxes['q4']['title'] ?? 'Q4 • ATS RESULTS Games 10-12 • 2022' }}</h6>
+        <h6 class="fourteen-px">GAMECOCKS {{ $boxes['q4']['title'] ?? 'Q5 • ATS RESULTS Games 10-12 • 2022' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q4']['home'] ?? '4-2' }} • AWAY: {{ $boxes['q4']['away'] ?? '2-1' }} • FAVS: {{ $boxes['q4']['favs'] ?? '3-1' }} • DOGS: {{ $boxes['q4']['dogs'] ?? '3-2' }}</h6>
         @else
@@ -939,7 +939,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr>
                         <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;">
                             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;    margin-bottom: 0px;" onclick="toggleColumnsSouthCarolina('g3')">
-                            <h6>GAMECOCKS Q4 TENDENCIES</h6>
+                            <h6>GAMECOCKS Q5 TENDENCIES</h6>
                             </div>
                         </th>
                         <th colspan="2"  style="padding-bottom: 0px;margin-bottom: 0px;">
