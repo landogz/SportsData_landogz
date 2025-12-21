@@ -244,7 +244,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 	//NBA TEST
 
-	// Route::get('/nba/{0}/get-Schedulled', [TestAdminController::class, 'getNbaSchedule'])->name('nba.getNbaSchedule')->middleware('auth');
+	Route::get('/nba/{0}/get-Schedulled', [TestAdminController::class, 'getNbaSchedule'])->name('nba.getNbaSchedule')->middleware('auth');
 	// Header Wings routes
 	Route::get('/header-wings', [AdminController::class, 'headerWings'])->name('headerWings')->middleware('auth');
 	Route::post('/header-wings/update', [AdminController::class, 'headerWingsUpdate'])->name('headerWings.update')->middleware('auth');
