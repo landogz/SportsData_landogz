@@ -253,54 +253,69 @@ public function updateRvng(Request $request)
 
 public function datatable(Request $request)
 {
-    $query = DB::table('upcoming_events')
-        ->where('league', 2)
-        ->orderBy('game_date', 'desc');
+    // 🔹 Base query (NO pagination, NO search)
+    $baseQuery = DB::table('upcoming_events')
+        ->where('league', 2);
 
-    // Handle search
-    if ($request->has('search') && !empty($request->search['value'])) {
-        $searchValue = $request->search['value'];
-        $query->where(function($q) use ($searchValue) {
-            $q->where('event_id', 'like', "%{$searchValue}%")
-              ->orWhere('team_name', 'like', "%{$searchValue}%")
-              ->orWhere('game_date', 'like', "%{$searchValue}%");
+    // 🔹 Total records (before search)
+    $recordsTotal = $baseQuery->count();
+
+    // 🔹 Clone query for filtering
+    $filteredQuery = clone $baseQuery;
+
+    // 🔹 Apply search
+    if ($search = $request->input('search.value')) {
+        $filteredQuery->where(function ($q) use ($search) {
+            $q->where('event_id', 'like', "%{$search}%")
+              ->orWhere('team_name', 'like', "%{$search}%")
+              ->orWhere('game_date', 'like', "%{$search}%");
         });
     }
 
-    // Get total count before pagination
-    $totalRecords = $query->count();
+    // 🔹 Total records (after search)
+    $recordsFiltered = $filteredQuery->count();
 
-    // Handle pagination
-    $start = $request->start ?? 0;
-    $length = $request->length ?? 10;
-    
-    $games = $query->skip($start)->take($length)->get()
+    // 🔹 Pagination
+    $start  = (int) $request->input('start', 0);
+    $length = (int) $request->input('length', 10);
+
+    // 🔹 Fetch data
+    $data = $filteredQuery
+        ->orderBy('game_date', 'desc')
+        ->skip($start)
+        ->take($length)
+        ->get()
         ->groupBy('event_id')
         ->map(function ($group) {
-            $teamNames = $group->pluck('team_name')->filter()->toArray();
-            $eventName = count($teamNames) >= 2
-                ? "{$teamNames[0]} vs {$teamNames[1]}"
-                : (count($teamNames) == 1 ? $teamNames[0] : 'Unknown Teams');
+
+            $teams = $group->pluck('team_name')
+                ->filter()
+                ->values();
 
             return [
-                'id' => $group->first()->id,
-                'event_id' => $group->first()->event_id,
-                'event_name' => $eventName,
-                'game_date' => $group->first()->game_date,
-                'teams' => implode(' vs ', $teamNames),
-                'status' => 'active',
-                'actions' => '' // This will be rendered by the frontend
+                'id'         => $group->first()->id,
+                'event_id'   => $group->first()->event_id,
+                'event_name' => $teams->count() >= 2
+                    ? "{$teams[0]} vs {$teams[1]}"
+                    : ($teams->first() ?? 'Unknown Teams'),
+                'game_date'  => $group->first()->game_date,
+                'teams'      => $teams->implode(' vs '),
+                'status'     => 'active',
+                'actions'    => '',
             ];
         })
-        ->values();
+        ->values()
+        ->all(); // ✅ VERY IMPORTANT
 
+    // 🔹 Proper DataTables JSON
     return response()->json([
-        'draw' => intval($request->draw),
-        'recordsTotal' => $totalRecords,
-        'recordsFiltered' => $totalRecords,
-        'data' => $games
+        'draw'            => intval($request->input('draw', 1)),
+        'recordsTotal'    => $recordsTotal,
+        'recordsFiltered' => $recordsFiltered,
+        'data'            => $data,
     ]);
 }
+
     public function create()
 {
     // You can also fetch teams from DB if you want a dropdown instead of manual entry
