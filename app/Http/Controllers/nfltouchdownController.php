@@ -414,7 +414,7 @@ CASE
                     THEN ''      -- whole number → no '
                 ELSE CHAR(39)   -- has .5 → add '
             END,
-            ' OVR'
+            ' Und'
         )
 
     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
@@ -425,7 +425,7 @@ CASE
                     THEN ''
                 ELSE CHAR(39)
             END,
-            ' Und'
+            ' OVR'
         )
 
     WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
