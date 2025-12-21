@@ -466,10 +466,6 @@
                                                           <button class="btn btn-warning btn-sm btn-clear">
                                                               <i class="fas fa-trash-alt"></i> Clear
                                                           </button>
-
-                                                            <button class="btn btn-warning btn-sm btn-schedulled">
-                                                              <i class="fas fa-calendar-alt"></i> TEST
-                                                          </button>
                                                       </td>
                                                   </tr>
                                               @endforeach
