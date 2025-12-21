@@ -241,6 +241,10 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/nfl4/{id}/save-boxes', [AdminController::class, 'saveNfl4Boxes'])->name('nfl4.saveBoxes')->middleware('auth');
 	Route::post('/nfl4/{id}/save-boxes-test', [AdminController::class, 'saveNfl4Boxestest'])->name('nfl4.saveBoxestest')->middleware('auth');
 	
+
+	//NBA TEST
+
+	Route::get('/nba/{id}/get-Schedulled', [TestAdminController::class, 'getNbaSchedule'])->name('nba.getNbaSchedule')->middleware('auth');
 	// Header Wings routes
 	Route::get('/header-wings', [AdminController::class, 'headerWings'])->name('headerWings')->middleware('auth');
 	Route::post('/header-wings/update', [AdminController::class, 'headerWingsUpdate'])->name('headerWings.update')->middleware('auth');

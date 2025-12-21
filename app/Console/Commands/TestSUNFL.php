@@ -137,7 +137,13 @@ $box  = $state[$teamId]['box'];
 
     $box['all_foes']['away'] =
         $this->updateRecord($box['all_foes']['away'], $SU);
-
+    if ($record->Line == 'F')
+    {
+         $this->updateRecord($box['all_foes']['a_fav'], $SU);
+    }
+    else{
+        $this->updateRecord($box['all_foes']['a_dog'], $SU);
+    }
     if ($record->same_conference == 1) {
 
         $away = $this->updateRecord($away, $SU);
@@ -157,7 +163,13 @@ $box  = $state[$teamId]['box'];
 
     $box['all_foes']['home'] =
         $this->updateRecord($box['all_foes']['home'], $SU);
-
+    if ($record->Line == 'F')
+    {
+         $this->updateRecord($box['all_foes']['h_fav'], $SU);
+    }
+    else{
+        $this->updateRecord($box['all_foes']['h_dog'], $SU);
+    }
     if ($record->same_conference == 1) {
 
         $home = $this->updateRecord($home, $SU);

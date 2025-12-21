@@ -1,0 +1,10036 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\nbamins;
+use App\Models\nflmins;
+use App\Models\cfbmins;
+use App\Models\Cbbmin;
+use Illuminate\Support\Facades\DB; // Import the DB facade
+
+class TestAdminController extends Controller
+{
+      public function index(){
+          // Use the 'teams' database connection
+         $teamsData = DB::table('teams')
+            ->where('sport_id', 2)
+            ->where('league_id', 3)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.admin', compact('teamsData'));
+        // return view('pages.admin')->with('teams',$teams);
+    }
+
+    public function nba4test(){
+         // Perform the INNER JOIN between nba4 and teams based on team_id and id
+         $teamsWithNba4 = DB::table('nba4s_test')
+         ->join('teams', 'nba4s.team_id', '=', 'teams.id')
+         ->select('nba4s.*', 'teams.*') // Select columns from both tables
+         ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
+         ->get();
+
+          // Perform the INNER JOIN between nba4 and teams based on team_id and id
+          $teamsWithNba4_yesterday = DB::table('nba4s_test')
+          ->join('teams', 'nba4s.team_id', '=', 'teams.id')
+          ->select('nba4s.*', 'teams.*') // Select columns from both tables
+          ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
+          ->get();
+
+
+          // Perform the INNER JOIN between nba4 and teams based on team_id and id
+          $total = DB::table('nba4s_test')
+          ->where('nba4s.team_id', '-1') // Additional condition on 'game yday/today'
+          ->get();
+
+// dd( $teamsWithNba4);
+     return view('auth.admin.nba4', compact('teamsWithNba4','total'), compact('teamsWithNba4_yesterday'));
+  }
+  private function curl_get_request($url)
+    {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $response = curl_exec($ch);
+        curl_close($ch);
+
+        return $response;
+    }
+    private function parsePeriodSummary($periodSummary)
+    {
+        $summary = [];
+    
+        // Check if $periodSummary exists and is iterable
+        if (isset($periodSummary) && $periodSummary->period) {
+            foreach ($periodSummary->period as $period) {
+                $scores = [];
+                if (isset($period->score)) {
+                    foreach ($period->score as $score) {
+                        $scores[] = [
+                            'rot' => (int) $score['rot'],
+                            'value' => (int) $score['value'],
+                        ];
+                    }
+                }
+    
+                $summary[] = [
+                    'name' => (string) $period['name'],
+                    'description' => (string) $period['description'],
+                    'time' => (string) $period['time'],
+                    'period_id' => (string) $period['period_id'],
+                    'scores' => $scores,
+                ];
+            }
+        }
+    
+        return $summary;
+    }
+    
+  public function getSportsScorestest($sport = null, $event_id = null)
+  {
+ 
+    $donbest_url = 'http://xml.donbest.com/v2/';
+    $token = 'H!T-u8!J5hC-I!!i';
+    
+
+    $score_xml = $this->curl_get_request($donbest_url . 'score/?token=' . $token);
+    $Newscore_xml = simplexml_load_string($score_xml);
+   
+   foreach ($Newscore_xml->event as $event) {
+        // Prepare data for insertion
+        $eventData = [
+            'event_id' => (int) $event['id'],
+            'league_id' => (int) $event['league_id'],
+            'away_rot' => (int) $event['away_rot'],
+            'home_rot' => (int) $event['home_rot'],
+            'away_score' => (int) $event->current_score['away_score'],
+            'home_score' => (int) $event->current_score['home_score'],
+            'description' => (string) $event->current_score['description'],
+            'time' => (string) $event->current_score['time'],
+            'period' => (string) $event->current_score['period'],
+            'period_id' => (string) $event->current_score['period_id'],
+            'away_score_ext' => (string) $event->current_score['away_score_ext'],
+            'home_score_ext' => (string) $event->current_score['home_score_ext'],
+            'period_summary' => json_encode($this->parsePeriodSummary($event->period_summary)),
+            'created_at' => now(),
+        ];
+    }
+        
+
+      return json_decode($get_sport_score->getBody());
+  }
+
+  public function nba4clear(Request $request)
+  {
+      // Validate the incoming request
+      $validated = $request->validate([
+          'id' => 'required|string', // Ensure id is provided and is a string
+      ]);
+  
+      // Check if the request_id is "alldata"
+      if ($validated['id'] === 'alldata') {
+          // Update records where game is 'today' and team_id is not 0
+          DB::table('nba4s')
+              ->where('game', 'today')
+              ->where('team_id', '!=', 0)
+              ->where('team_id', '!=', -1)
+              ->update([
+                  'line' => null,
+                  'home' => null,
+                  'away' => null,
+                  'day' => null,
+                  'favs' => null,
+                  'dogs' => null,
+                  'dup_line' => null,
+                  'Active' => 'no',
+              ]);
+  
+          // Return a success response for clearing data with game = 'today' and team_id != 0
+          return response()->json(['success' => true, 'message' => 'Data cleared successfully for game = today and team_id != 0']);
+      }
+  
+      // For other cases, where specific team data needs to be cleared
+      $team = DB::table('nba4s')
+          ->where('team_id', $validated['id'])
+          ->where('game', 'today')
+          ->first();
+  
+      if ($team) {
+          // Update the specific team record to clear data
+          DB::table('nba4s')
+              ->where('team_id', $validated['id'])
+              ->where('game', 'today')
+              ->update([
+                  'line' => null,
+                  'home' => null,
+                  'away' => null,
+                  'day' => null,
+                  'favs' => null,
+                  'dogs' => null,
+                  'dup_line' => null,
+              ]);
+  
+          // Return a success response for clearing the team data
+          return response()->json(['success' => true, 'message' => 'Team data cleared successfully']);
+      }
+  
+      // Return an error if the team does not exist
+      return response()->json(['success' => false, 'message' => 'Team not found or game is not today']);
+  }
+  
+
+public function setyesterday_nba4(Request $request)
+{
+    // Validate the incoming request, ensuring the action is legitimate
+    $validated = $request->validate([
+        '_token' => 'required',  // Ensure CSRF token is valid
+    ]);
+
+    // Step 1: Delete all existing records where 'game' column is 'yesterday'
+    $deleted = DB::table('nba4s')
+        ->where('game', 'yesterday')
+        ->delete();
+
+    // Step 2: Update all records and set the 'game' column to 'yesterday' for the old data
+    $updated = DB::table('nba4s')
+        ->where('team_id', '!=', -1) // Ensure team_id = -1 is not updated
+        ->update([
+            'game' => 'yesterday',  // Set the game column to 'yesterday' for all records
+        ]);
+
+    // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
+    $copied = DB::table('nba4s')
+        ->select('team_id', 'line', 'home')  // Also select line and home columns
+        ->where('team_id', '!=', -1) // Exclude team_id = -1
+        ->get()
+        ->each(function ($record) {
+            // Prepare data for insertion
+            $newData = [
+                'team_id' => $record->team_id,  // Copy the team_id
+                'line' => ($record->team_id == 0) ? $record->line : null,  // Copy line if team_id is 0
+                'home' => ($record->team_id == 0) ? $record->home : null,  // Copy home if team_id is 0
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'dup_line' => null,
+                'game' => 'today',  // Set the game column to 'today' for the new record
+            ];
+
+            // Insert a new record with the specified data
+            DB::table('nba4s')->insert($newData);
+        });
+
+    // Check if the update and copy were successful
+    if ($updated && $copied) {
+        return response()->json(['success' => true, 'message' => 'All game dates updated to yesterday, and new records created']);
+    } else {
+        return response()->json(['success' => false, 'message' => 'No records were updated or copied']);
+    }
+}
+
+
+public function nba4updatetest(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'exists:nba4s,team_id', // Ensure team exists by ID
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'string',  // Ensure new value is provided
+    ]);
+
+    // Find the team by ID from the nba4s table
+    $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+
+    // Check if the team exists before trying to update
+    if (!$team) {
+        return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+    }
+
+    // Perform the dynamic update on the specific column
+    DB::table('nba4s')
+        ->where('team_id', $validated['id'])
+        ->where('game', 'today')  // You may want to adjust this condition if needed
+        ->update([$validated['column'] => $validated['value']]);
+
+    // Return a success response
+    return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+}
+
+
+public function fetchSettings_nba4(Request $request) {
+    // Get the 'game' parameter from the request, default to 'today' if not provided
+    $game = $request->get('game');
+    
+    // Query to fetch records based on the team_id and game date
+    $employees = DB::table('nba4s')
+        ->where('team_id', 0)
+        ->where('game', $game)  // Filter based on 'game' column (today or yesterday)
+        ->get();
+
+    // Generate the HTML output
+    $output = '';
+    if ($employees->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings">
+        <thead> 
+            <tr>
+                <th>Middle Text</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>';
+        
+        foreach ($employees as $employee) {
+            $output .= '<tr>
+                <td>' . $employee->line . '</td>
+                <td>' . $employee->home . '</td>
+                <td>
+                    <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+            </tr>';
+        }
+        $output .= '</tbody></table>';
+    } else {
+        $output = '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+
+    return response()->json($output);
+}
+
+
+
+public function editSettings_nba4(Request $request) {
+    // Get the ID from the request
+    $id = $request->id;
+
+    // Use the where method to find the record by ID
+    $emp = DB::table('nba4s')->where('id', $id)->first();  // Use first() to get a single record
+
+    // Return the record as a JSON response
+    return response()->json($emp);
+}
+
+
+   // Update header ajax request
+public function updateSettings_nba4(Request $request) {
+    // Prepare the data to be updated
+    $empData = [
+        'line' => $request->middletext_today,
+        'home' => $request->date_today
+    ];
+
+    // Update the record in the database
+    $updated = DB::table('nba4s')->where('id', $request->header_id)->update($empData);
+
+    // Check if update was successful
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Settings updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update settings.'
+        ]);
+    }
+}
+
+// NFL 4-Core Admin Methods
+public function nfl4test(){
+     // Define NFL divisions and their teams
+     $nflDivisions = [
+         'NFC East' => ['Dallas', 'NY Giants', 'Philadelphia', 'Washington'],
+         'NFC North' => ['Chicago', 'Detroit', 'Green Bay', 'Minnesota'],
+         'NFC South' => ['Atlanta', 'Carolina', 'New Orleans', 'Tampa Bay'],
+         'NFC West' => ['Arizona', 'LA Rams', 'San Francisco', 'Seattle'],
+         'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
+         'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
+         'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
+         'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+     ];
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $allTeamsWithNfl4 = DB::table('nfl4s_test')
+     ->join('teams', 'nfl4s_test.team_id', '=', 'teams.id')
+     ->select('nfl4s_test.id as nfl4s_id', 'nfl4s_test.team_id', 'nfl4s_test.Active', 'nfl4s_test.line', 'nfl4s_test.home', 'nfl4s_test.away', 'nfl4s_test.day', 'nfl4s_test.favs', 'nfl4s_test.dogs', 'nfl4s_test.Gtendy', 'nfl4s_test.GData', 'nfl4s_test.foe', 'nfl4s_test.foe_play', 'nfl4s_test.series', 'nfl4s_test.status', 'nfl4s_test.dup_line', 'nfl4s_test.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('nfl4s_test.game', 'today') // Additional condition on 'game yday/today'
+     ->get();
+
+  
+     // Group teams by division
+     $teamsWithNfl4 = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
+             $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4->push($team);
+             }
+         }
+     }
+
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
+     $allTeamsWithNfl4_yesterday = DB::table('nfl4s')
+     ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.Gtendy', 'nfl4s.GData', 'nfl4s.foe', 'nfl4s.foe_play', 'nfl4s.series', 'nfl4s.status', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('nfl4s.game', 'yesterday') // Additional condition on 'game yday/today'
+     ->get();
+
+     // Group teams by division for yesterday
+     $teamsWithNfl4_yesterday = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
+             $team = $allTeamsWithNfl4_yesterday->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4_yesterday->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $total = DB::table('nfl4s')
+     ->where('nfl4s.team_id', '-1') // Additional condition on 'game yday/today'
+     ->get();
+
+// dd( $teamsWithNfl4);
+  return view('auth.admin.nfl4test', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
+}
+// TEST
+public function  e(){
+     // Define NFL divisions and their teams
+     $nflDivisions = [
+         'NFC East' => ['Dallas', 'NY Giants', 'Philadelphia', 'Washington'],
+         'NFC North' => ['Chicago', 'Detroit', 'Green Bay', 'Minnesota'],
+         'NFC South' => ['Atlanta', 'Carolina', 'New Orleans', 'Tampa Bay'],
+         'NFC West' => ['Arizona', 'LA Rams', 'San Francisco', 'Seattle'],
+         'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
+         'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
+         'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
+         'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+     ];
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $allTeamsWithNfl4 = DB::table('nfl4s_test')
+     ->join('teams', 'nfl4s_test.team_id', '=', 'teams.id')
+     ->select('nfl4s_test.id as nfl4s_id', 'nfl4s_test.team_id', 'nfl4s_test.Active', 'nfl4s_test.line', 'nfl4s_test.home', 'nfl4s_test.away', 'nfl4s_test.day', 'nfl4s_test.favs', 'nfl4s_test.dogs', 'nfl4s_test.Gtendy', 'nfl4s_test.GData', 'nfl4s_test.foe', 'nfl4s_test.foe_play', 'nfl4s_test.series', 'nfl4s_test.status', 'nfl4s_test.dup_line', 'nfl4s_test.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('nfl4s_test.game', 'today') // Additional condition on 'game yday/today'
+     ->get();
+
+  
+     // Group teams by division
+     $teamsWithNfl4 = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
+             $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
+     $allTeamsWithNfl4_yesterday = DB::table('nfl4s_test')
+     ->join('teams', 'nfl4s_test.team_id', '=', 'teams.id')
+     ->select('nfl4s_test.id as nfl4s_id', 'nfl4s_test.team_id', 'nfl4s_test.Active', 'nfl4s_test.line', 'nfl4s_test.home', 'nfl4s_test.away', 'nfl4s_test.day', 'nfl4s_test.favs', 'nfl4s_test.dogs', 'nfl4s_test.Gtendy', 'nfl4s_test.GData', 'nfl4s_test.foe', 'nfl4s_test.foe_play', 'nfl4s_test.series', 'nfl4s_test.status', 'nfl4s_test.dup_line', 'nfl4s_test.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('nfl4s_test.game', 'yesterday') // Additional condition on 'game yday/today'
+     ->get();
+
+     // Group teams by division for yesterday
+     $teamsWithNfl4_yesterday = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+            if($teamNames == 'LAChargers') {
+                $teamName = 'LA Chargers';
+            }
+             $team = $allTeamsWithNfl4_yesterday->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4_yesterday->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $total = DB::table('nfl4s_test')
+     ->where('nfl4s_test.team_id', '-1') // Additional condition on 'game yday/today'
+     ->get();
+
+// dd( $teamsWithNfl4);
+  return view('auth.admin.nfl4test', compact('teamsWithNfl4','total', 'allTeamsWithNfl4'), compact('teamsWithNfl4_yesterday'));
+}
+
+
+
+//TEST
+public function nfl4cleartest(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required|string', // Ensure id is provided and is a string
+    ]);
+
+    // Check if the request_id is "alldata"
+    if ($validated['id'] === 'alldata') {
+        // Update records where game is 'today' and team_id is not 0
+        DB::table('nfl4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', 0)
+            ->where('team_id', '!=', -1)
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'series' => null,
+                'status' => null,
+                'dup_line' => null,
+                'Active' => 'no',
+            ]);
+
+        // Return a success response for clearing data with game = 'today' and team_id != 0
+        return response()->json(['success' => true, 'message' => 'Data cleared successfully for game = today and team_id != 0']);
+    }
+
+    // For other cases, where specific team data needs to be cleared
+    // The id sent is nfl4s_id (the id from nfl4s table), not team_id
+    $team = DB::table('nfl4s')
+        ->where('id', $validated['id'])
+        ->where('game', 'today')
+        ->first();
+
+    if ($team) {
+        // Update the specific team record to clear data
+        DB::table('nfl4s')
+            ->where('id', $validated['id'])
+            ->where('game', 'today')
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'foe_play' => null,
+                'series' => null,
+                'status' => null,
+                'dup_line' => null,
+                'Active' => 'no',
+            ]);
+
+        // Return a success response for clearing the team data
+        return response()->json(['success' => true, 'message' => 'Team data cleared successfully']);
+    }
+
+    // Return an error if the team does not exist
+    return response()->json(['success' => false, 'message' => 'Team not found or game is not today']);
+}
+
+public function setyesterday_nfl4(Request $request)
+{
+    // Validate the incoming request, ensuring the action is legitimate
+    $validated = $request->validate([
+        '_token' => 'required',  // Ensure CSRF token is valid
+    ]);
+
+    try {
+        // Step 1: Delete all existing records where 'game' column is 'yesterday'
+        $deleted = DB::table('nfl4s')
+            ->where('game', 'yesterday')
+            ->delete();
+
+        // Step 2: Copy all current 'today' records to 'yesterday'
+        $todayRecords = DB::table('nfl4s')
+            ->where('game', 'today')
+            ->get();
+
+        foreach ($todayRecords as $record) {
+            $yesterdayData = [
+                'team_id' => $record->team_id,
+                'line' => $record->line,
+                'home' => $record->home,
+                'away' => $record->away,
+                'day' => $record->day,
+                'favs' => $record->favs,
+                'dogs' => $record->dogs,
+                'foe' => $record->foe,
+                'foe_play' => $record->foe_play,
+                'status' => $record->status,
+                'Active' => $record->Active,
+                'dup_line' => $record->dup_line,
+                'game' => 'yesterday',
+                'series' => $record->series,
+                'Gtendy' => $record->Gtendy,
+                'Gdata' => $record->Gdata,
+                'BoxesData' => $record->BoxesData,
+                'RushingStats' => $record->RushingStats,
+            ];
+            
+            DB::table('nfl4s')->insert($yesterdayData);
+        }
+
+        // Step 3: Reset all 'today' records (including team_id = 0)
+        $updated = DB::table('nfl4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'foe_play' => null,
+                'status' => null,
+                'series' => null,
+                'Active' => 'no',
+                'dup_line' => null,
+            ]);
+
+        return response()->json([
+            'success' => true, 
+            'message' => 'Successfully moved today\'s data to yesterday and reset today\'s data'
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error: ' . $e->getMessage()
+        ]);
+    }
+}
+
+public function nfl4updatetest(Request $request)
+{
+
+
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required', // Just require the id to be present
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'nullable',  // Allow null/empty values
+    ]);
+
+    try {
+        // For foe column updates, handle differently
+        if ($validated['column'] === 'foe') {
+            // Convert empty string to null for foe field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+
+            
+            // Update the foe field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe' => $value]);
+                
+        } elseif ($validated['column'] === 'foe_play') {
+            // Convert empty string to null for foe_play field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the foe_play field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe_play' => $value]);
+                
+        } elseif ($validated['column'] === 'status') {
+            // Convert empty string to null for status field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the status field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['status' => $value]);
+
+        } elseif ($validated['column'] === 'series') {
+            // Convert empty string to null for series field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the series field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['series' => $value]);
+
+        } elseif ($validated['column'] === 'Gtendy') {
+            // Convert empty string to null for Gtendy field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the Gtendy field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['Gtendy' => $value]);
+
+        } else {
+            // For other columns, use the original logic
+            DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update([$validated['column'] => $validated['value']]);
+        }
+
+        // Return a success response
+        return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error updating: ' . $e->getMessage()
+        ]);
+    }
+}
+
+public function fetchSettings_nfl4test(Request $request) {
+    // Get the 'game' parameter from the request, default to 'today' if not provided
+    $game = $request->get('game');
+    
+    // Query to fetch records based on the team_id and game date
+    $employees = DB::table('nfl4s_test')
+        ->where('team_id', 0)
+        ->where('game', $game)  // Filter based on 'game' column (today or yesterday)
+        ->get();
+
+    // Generate the HTML output
+    $output = '';
+    if ($employees->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings_wrapper">
+        <thead> 
+            <tr>
+                <th>Middle Text</th>
+                <th>Date</th>
+                <th>Win</th>
+                <th>Loss</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>';
+        
+        foreach ($employees as $employee) {
+            $output .= '<tr>
+                <td>' . $employee->line . '</td>
+                <td>' . $employee->home . '</td>
+                <td>' . $employee->away . '</td>
+                <td>' . $employee->day . '</td>
+                <td>
+                    <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+            </tr>';
+        }
+        $output .= '</tbody></table>';
+    } else {
+        $output = '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+
+    return response()->json($output);
+}
+
+public function editSettings_nfl4test(Request $request) {
+    // Get the ID from the request
+    $id = $request->id;
+
+    // Use the where method to find the record by ID
+    $emp = DB::table('nfl4s_test')->where('id', $id)->first();  // Use first() to get a single record
+
+    // Return the record as a JSON response
+    return response()->json($emp);
+}
+
+// Update header ajax request
+public function updateSettings_nfl4test(Request $request) {
+    // Prepare the data to be updated
+    $empData = [
+        'line' => $request->middletext_today,
+        'home' => $request->date_today,
+        'away' => $request->win_today,
+        'day' => $request->loss_today
+    ];
+
+    // Update the record in the database
+    $updated = DB::table('nfl4s_test')->where('id', $request->header_id)->update($empData);
+
+    // Check if update was successful
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Settings updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update settings.'
+        ]);
+    }
+}
+
+// Header Wings Admin Methods
+public function headerWings(Request $request){
+    // Define all NFL divisions in the correct order
+    $allDivisions = [
+        'NFC East', 'NFC North', 'NFC South', 'NFC West',
+        'AFC East', 'AFC North', 'AFC South', 'AFC West'
+    ];
+    
+    // Get filter parameters from request
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    // Get divisions data filtered by season_type and year
+    $divisions = DB::table('header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    // If no data exists for this combination, create default entries
+    if ($divisions->isEmpty()) {
+        foreach ($allDivisions as $divName) {
+            $conference = strpos($divName, 'NFC') !== false ? 'NFC' : 'AFC';
+            DB::table('header_wings')->insert([
+                'division_name' => $divName,
+                'conference' => $conference,
+                'season_type' => $seasonType,
+                'year' => $year,
+                'non_div_hf' => '0-0',
+                'non_div_rf' => '0-0',
+                'non_div_hd' => '0-0',
+                'non_div_rd' => '0-0',
+                'su' => '0-0',
+                'ats' => '0-0',
+                'ou' => '0-0',
+                'division_rank' => '',
+                'division_full_name' => $divName . ' Division',
+                'vs_divisions' => json_encode([]),
+                'created_at' => now(),
+                'updated_at' => now()
+            ]);
+        }
+        $divisions = DB::table('header_wings')
+            ->where('season_type', $seasonType)
+            ->where('year', $year)
+            ->get();
+    }
+    
+    // Order divisions according to the specified order
+    $divisionsOrdered = collect($allDivisions)->map(function($divName) use ($divisions) {
+        return $divisions->firstWhere('division_name', $divName);
+    })->filter()->values();
+    
+    // Get available season types and years for the filter dropdowns
+    $availableSeasons = DB::table('header_wings')
+        ->select('season_type')
+        ->distinct()
+        ->orderBy('season_type')
+        ->pluck('season_type');
+    
+    $availableYears = DB::table('header_wings')
+        ->select('year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->pluck('year');
+    
+    // Get all existing season_type and year combinations
+    $existingCombinations = DB::table('header_wings')
+        ->select('season_type', 'year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->orderBy('season_type')
+        ->get()
+        ->map(function($item) {
+            return [
+                'value' => $item->season_type . '_' . $item->year,
+                'label' => ucfirst($item->season_type) . ' ' . $item->year,
+                'season_type' => $item->season_type,
+                'year' => $item->year
+            ];
+        });
+    
+    // If this is an AJAX request just for combinations
+    if ($request->ajax() && $request->has('get_combinations_only')) {
+        return response()->json([
+            'status' => 200,
+            'combinations' => $existingCombinations
+        ]);
+    }
+    
+    return view('auth.admin.header-wings', [
+        'divisions' => $divisionsOrdered,
+        'allDivisions' => $allDivisions,
+        'currentSeasonType' => $seasonType,
+        'currentYear' => $year,
+        'availableSeasons' => $availableSeasons,
+        'availableYears' => $availableYears,
+        'existingCombinations' => $existingCombinations
+    ]);
+}
+
+public function headerWingsUpdate(Request $request){
+    $validated = $request->validate([
+        'id' => 'required|integer',
+        'field' => 'required|string',
+        'value' => 'nullable|string',
+    ]);
+    
+    $id = $validated['id'];
+    $field = $validated['field'];
+    $value = $validated['value'] ?? '';
+    
+    // Handle JSON fields
+    if ($field === 'vs_divisions') {
+        // Value is already JSON string, decode to validate
+        $decoded = json_decode($value, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Invalid JSON format.'
+            ]);
+        }
+    }
+    
+    $updated = DB::table('header_wings')
+        ->where('id', $id)
+        ->update([
+            $field => $value,
+            'updated_at' => now()
+        ]);
+    
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update.'
+        ]);
+    }
+}
+
+public function headerWingsGet(Request $request){
+    $id = $request->input('id');
+    
+    $division = DB::table('header_wings')
+        ->where('id', $id)
+        ->first();
+    
+    if ($division) {
+        return response()->json([
+            'status' => 200,
+            'vs_divisions' => json_decode($division->vs_divisions, true) ?? []
+        ]);
+    } else {
+        return response()->json([
+            'status' => 404,
+            'message' => 'Division not found.'
+        ]);
+    }
+}
+
+public function headerWingsGetData(Request $request){
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    // Define all NFL divisions in the correct order
+    $allDivisions = [
+        'NFC East', 'NFC North', 'NFC South', 'NFC West',
+        'AFC East', 'AFC North', 'AFC South', 'AFC West'
+    ];
+    
+    // Get divisions data filtered by season_type and year
+    $divisions = DB::table('header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    // Order divisions according to the specified order
+    $divisionsOrdered = collect($allDivisions)->map(function($divName) use ($divisions) {
+        return $divisions->firstWhere('division_name', $divName);
+    })->filter()->values();
+    
+    // Return HTML partial for AJAX
+    if ($request->ajax()) {
+        $html = view('auth.admin.header-wings-partial', [
+            'divisions' => $divisionsOrdered,
+            'allDivisions' => $allDivisions
+        ])->render();
+        
+        return response()->json([
+            'status' => 200,
+            'html' => $html
+        ]);
+    }
+    
+    return response()->json(['status' => 400, 'message' => 'Invalid request']);
+}
+
+public function headerWingsCheck(Request $request){
+    $seasonType = $request->input('season_type');
+    $year = $request->input('year');
+    
+    $exists = DB::table('header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->exists();
+    
+    return response()->json([
+        'exists' => $exists
+    ]);
+}
+
+public function headerWingsCreate(Request $request){
+    $validated = $request->validate([
+        'season_type' => 'required|string|in:regseason,playoffs',
+        'year' => 'required|string|size:4',
+    ]);
+    
+    $allDivisions = [
+        'NFC East', 'NFC North', 'NFC South', 'NFC West',
+        'AFC East', 'AFC North', 'AFC South', 'AFC West'
+    ];
+    
+    // Check if entries already exist
+    $exists = DB::table('header_wings')
+        ->where('season_type', $validated['season_type'])
+        ->where('year', $validated['year'])
+        ->exists();
+    
+    if ($exists) {
+        return response()->json([
+            'status' => 400,
+            'message' => 'Entries for this combination already exist.'
+        ]);
+    }
+    
+    // Define default vs_divisions for each division (3 divisions each)
+    $defaultVsDivisions = [
+        'NFC East' => [
+            ['division' => 'NFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'NFC North' => [
+            ['division' => 'NFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'NFC South' => [
+            ['division' => 'NFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'NFC West' => [
+            ['division' => 'NFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC East' => [
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC North' => [
+            ['division' => 'AFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC North', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC South' => [
+            ['division' => 'AFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'NFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ],
+        'AFC West' => [
+            ['division' => 'AFC West', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC South', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0'],
+            ['division' => 'AFC East', 'hf' => '0-0', 'rf' => '0-0', 'hd' => '0-0', 'rd' => '0-0']
+        ]
+    ];
+    
+    // Create entries for all divisions
+    foreach ($allDivisions as $divName) {
+        $conference = strpos($divName, 'NFC') !== false ? 'NFC' : 'AFC';
+        DB::table('header_wings')->insert([
+            'division_name' => $divName,
+            'conference' => $conference,
+            'season_type' => $validated['season_type'],
+            'year' => $validated['year'],
+            'non_div_hf' => '0-0',
+            'non_div_rf' => '0-0',
+            'non_div_hd' => '0-0',
+            'non_div_rd' => '0-0',
+            'su' => '0-0',
+            'ats' => '0-0',
+            'ou' => '0-0',
+            'division_rank' => '',
+            'division_full_name' => $divName . ' Division',
+            'vs_divisions' => json_encode($defaultVsDivisions[$divName] ?? []),
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+    }
+    
+    return response()->json([
+        'status' => 200,
+        'message' => 'Entries created successfully.'
+    ]);
+}
+
+// CFB 4-Core Admin Methods
+public function cfb4(){
+     // Define CFB team groupings with team IDs as specified
+     $cfbTeamGroupings = [
+         'Teams Ranked 1-4' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
+         'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
+         'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
+         'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
+         'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99], // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+         'Teams Ranked 25-30' => [4580, 60, 53, 550, 77, 37] // OLE MISS REBELS, INDIANA HOOSIERS, TEXAS TECH RED RAIDERS, UNLV REBELS, MEMPHIS TIGERS, GEORGIA TECH BEES
+     ];
+
+     // Create a flat list of all team IDs from the groupings
+     $allGroupedTeamIds = [];
+     foreach ($cfbTeamGroupings as $group => $teamIds) {
+         foreach ($teamIds as $teamId) {
+             $allGroupedTeamIds[] = $teamId;
+         }
+     }
+
+     // Perform the INNER JOIN between cfb4s and teams based on team_id and id
+     $allTeamsWithCfb4 = DB::table('cfb4s')
+     ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.Gtendy', 'cfb4s.GData', 'cfb4s.foe', 'cfb4s.foe_play', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('cfb4s.game', 'today') // Additional condition on 'game yday/today'
+     ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
+     ->get();
+
+     // Group teams by the specified groupings
+     $teamsWithCfb4 = collect();
+     foreach ($cfbTeamGroupings as $groupName => $teamIds) {
+         foreach ($teamIds as $teamId) {
+             $team = $allTeamsWithCfb4->where('team_id', $teamId)->first();
+             if ($team) {
+                 $team->conference = $groupName; // Use groupName as conference for display
+                 $teamsWithCfb4->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between cfb4s and teams based on team_id and id for yesterday
+     $allTeamsWithCfb4_yesterday = DB::table('cfb4s')
+     ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.Gtendy', 'cfb4s.GData', 'cfb4s.foe', 'cfb4s.foe_play', 'cfb4s.series', 'cfb4s.status', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('cfb4s.game', 'yesterday') // Additional condition on 'game yday/today'
+     ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
+     ->get();
+
+     // Group teams by the specified groupings for yesterday
+     $teamsWithCfb4_yesterday = collect();
+     foreach ($cfbTeamGroupings as $groupName => $teamIds) {
+         foreach ($teamIds as $teamId) {
+             $team = $allTeamsWithCfb4_yesterday->where('team_id', $teamId)->first();
+             if ($team) {
+                 $team->conference = $groupName; // Use groupName as conference for display
+                 $teamsWithCfb4_yesterday->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between cfb4s and teams based on team_id and id
+     $total = DB::table('cfb4s')
+     ->where('cfb4s.team_id', '-1') // Additional condition on 'game yday/today'
+     ->get();
+
+     // Get ALL teams from teams table with sport_id = 1 and league_id = 2 for Play On dropdown
+     // This includes ALL teams, not just the ones in $cfbTeamGroupings
+     $allCfbTeams = DB::table('teams')
+         ->where('sport_id', 1)
+         ->where('league_id', 2)
+         ->select('team_id', 'team_name', 'logo')
+         ->orderBy('team_name')
+         ->get();
+
+// dd( $teamsWithCfb4);
+  return view('auth.admin.cfb4', compact('teamsWithCfb4','total','teamsWithCfb4_yesterday','cfbTeamGroupings','allCfbTeams'));
+}
+
+public function cfb4clear(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required|string', // Ensure id is provided and is a string
+    ]);
+
+    // Check if the request_id is "alldata"
+    if ($validated['id'] === 'alldata') {
+        // Update records where game is 'today' and team_id is not 0
+        DB::table('cfb4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', 0)
+            ->where('team_id', '!=', -1)
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'foe_play' => null,
+                'series' => null,
+                'status' => null,
+                'dup_line' => null,
+                'Active' => 'no',
+            ]);
+
+        // Return a success response for clearing data with game = 'today' and team_id != 0
+        return response()->json(['success' => true, 'message' => 'Data cleared successfully for game = today and team_id != 0']);
+    }
+
+    // For other cases, where specific team data needs to be cleared
+    // The id sent is cfb4s_id (the id from cfb4s table), not team_id
+    $team = DB::table('cfb4s')
+        ->where('id', $validated['id'])
+        ->where('game', 'today')
+        ->first();
+
+    if ($team) {
+        // Update the specific team record to clear data
+        DB::table('cfb4s')
+            ->where('id', $validated['id'])
+            ->where('game', 'today')
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'foe_play' => null,
+                'series' => null,
+                'status' => null,
+                'dup_line' => null,
+                'Active' => 'no',
+            ]);
+
+        // Return a success response for clearing the team data
+        return response()->json(['success' => true, 'message' => 'Team data cleared successfully']);
+    }
+
+    // Return an error if the team does not exist
+    return response()->json(['success' => false, 'message' => 'Team not found or game is not today']);
+}
+
+public function setyesterday_cfb4(Request $request)
+{
+    // Validate the incoming request, ensuring the action is legitimate
+    $validated = $request->validate([
+        '_token' => 'required',  // Ensure CSRF token is valid
+    ]);
+
+    try {
+        // Step 1: Delete all existing records where 'game' column is 'yesterday'
+        $deleted = DB::table('cfb4s')
+            ->where('game', 'yesterday')
+            ->delete();
+
+        // Step 2: Copy all current 'today' records to 'yesterday'
+        $todayRecords = DB::table('cfb4s')
+            ->where('game', 'today')
+            ->get();
+
+        foreach ($todayRecords as $record) {
+            $yesterdayData = [
+                'team_id' => $record->team_id,
+                'line' => $record->line,
+                'home' => $record->home,
+                'away' => $record->away,
+                'day' => $record->day,
+                'favs' => $record->favs,
+                'dogs' => $record->dogs,
+                'foe' => $record->foe,
+                'foe_play' => $record->foe_play,
+                'status' => $record->status,
+                'Active' => $record->Active,
+                'dup_line' => $record->dup_line,
+                'game' => 'yesterday',
+                'series' => $record->series,
+                'Gtendy' => $record->Gtendy,
+                'Gdata' => $record->Gdata,
+                'BoxesData' => $record->BoxesData,
+                'RushingStats' => $record->RushingStats,
+            ];
+            
+            DB::table('cfb4s')->insert($yesterdayData);
+        }
+
+        // Step 3: Reset all 'today' records (including team_id = 0)
+        $updated = DB::table('cfb4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'foe_play' => null,
+                'series' => null,
+                'status' => null,
+                'Active' => 'no',
+                'dup_line' => null,
+            ]);
+
+        return response()->json([
+            'success' => true, 
+            'message' => 'Successfully moved today\'s data to yesterday and reset today\'s data'
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error: ' . $e->getMessage()
+        ]);
+    }
+}
+
+public function cfb4update(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required', // Just require the id to be present
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'nullable',  // Allow null/empty values
+    ]);
+
+    try {
+        // For foe column updates, handle differently
+        if ($validated['column'] === 'foe') {
+            // Convert empty string to null for foe field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the foe field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe' => $value]);
+                
+        } elseif ($validated['column'] === 'foe_play') {
+            // Convert empty string to null for foe_play field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the foe_play field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe_play' => $value]);
+                
+        } elseif ($validated['column'] === 'status') {
+            // Convert empty string to null for status field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the status field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['status' => $value]);
+
+        } elseif ($validated['column'] === 'series') {
+            // Convert empty string to null for series field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the series field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['series' => $value]);
+
+        } elseif ($validated['column'] === 'Gtendy') {
+            // Convert empty string to null for Gtendy field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the Gtendy field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['Gtendy' => $value]);
+
+        } elseif ($validated['column'] === 'GData') {
+            // Handle GData JSON column
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Validate JSON if value is provided
+            if ($value !== null) {
+                json_decode($value);
+                if (json_last_error() !== JSON_ERROR_NONE) {
+                    return response()->json([
+                        'success' => false, 
+                        'message' => 'Invalid JSON format for GData'
+                    ]);
+                }
+            }
+            
+            // Update the GData field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['GData' => $value]);
+
+        } else {
+            // For other columns, use the original logic
+            DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update([$validated['column'] => $validated['value']]);
+        }
+
+        // Return a success response
+        return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error updating: ' . $e->getMessage()
+        ]);
+    }
+}
+
+public function editTendencies($id)
+{
+    // Get the team data with GData
+    $team = DB::table('cfb4s')
+        ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
+        ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Gtendy', 'cfb4s.GData', 'teams.team_name')
+        ->where('cfb4s.id', $id)
+        ->where('cfb4s.game', 'today')
+        ->first();
+    
+    if (!$team) {
+        abort(404, 'Team not found');
+    }
+    
+    // Parse GData JSON
+    $gdata = [];
+    if ($team->GData) {
+        $decoded = json_decode($team->GData, true);
+        if ($decoded && is_array($decoded)) {
+            $gdata = $decoded;
+        }
+    }
+    
+    // Ensure all arrays exist
+    if (!isset($gdata['g1']) || !is_array($gdata['g1'])) $gdata['g1'] = [];
+    if (!isset($gdata['g2']) || !is_array($gdata['g2'])) $gdata['g2'] = [];
+    if (!isset($gdata['g3']) || !is_array($gdata['g3'])) $gdata['g3'] = [];
+    
+    // Ensure each array has at least 3 items
+    while (count($gdata['g1']) < 3) {
+        $gdata['g1'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g2']) < 3) {
+        $gdata['g2'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g3']) < 3) {
+        $gdata['g3'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    
+    return view('auth.admin.edit-tendencies', compact('team', 'gdata'));
+}
+
+public function saveTendencies(Request $request, $id)
+{
+    try {
+        // Get raw data from request
+        $g1 = $request->input('g1', []);
+        $g2 = $request->input('g2', []);
+        $g3 = $request->input('g3', []);
+        $gtendy = $request->input('gtendy');
+        
+        // Build GData structure - ensure all items are included even if empty
+        $gdata = [
+            'g1' => [],
+            'g2' => [],
+            'g3' => []
+        ];
+        
+        // Process each group
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            $groupData = $request->input($group, []);
+            if (is_array($groupData)) {
+                foreach ($groupData as $item) {
+                    if (is_array($item)) {
+                        $gdata[$group][] = [
+                            'sequence' => $item['sequence'] ?? '',
+                            'description' => $item['description'] ?? '',
+                            'image_url' => $item['image_url'] ?? '',
+                            'active' => isset($item['active']) && ($item['active'] == '1' || $item['active'] == 1 || $item['active'] === true) ? true : false
+                        ];
+                    }
+                }
+            }
+        }
+        
+        // Ensure at least 3 items in each array (pad with empty if needed)
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            while (count($gdata[$group]) < 3) {
+                $gdata[$group][] = [
+                    'sequence' => '',
+                    'description' => '',
+                    'image_url' => '',
+                    'active' => false
+                ];
+            }
+        }
+        
+        // Convert to JSON (compact format)
+        $gdataJson = json_encode($gdata);
+        
+        // Update database
+        $updateData = ['GData' => $gdataJson];
+        if ($gtendy && in_array($gtendy, ['G1', 'G2', 'G3'])) {
+            $updateData['Gtendy'] = $gtendy;
+        }
+        
+        DB::table('cfb4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Tendencies saved successfully',
+            'data' => $gdata // Return saved data for debugging
+        ]);
+        
+    } catch (\Exception $e) {
+    return response()->json([
+        'success' => false,
+        'message' => 'Error saving tendencies: ' . $e->getMessage(),
+        'trace' => $e->getTraceAsString()
+    ]);
+    }
+}
+
+public function getBoxestest($id)
+{
+    try {
+        // Get the team data with BoxesData and RushingStats
+        $team = DB::table('cfb4s_test')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$team) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Team not found'
+            ], 404);
+        }
+        
+        // Parse BoxesData JSON
+        $boxesData = [];
+        if ($team->BoxesData) {
+            $decoded = json_decode($team->BoxesData, true);
+            if ($decoded && is_array($decoded)) {
+                $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveBoxes(Request $request, $id)
+{
+    try {
+        $boxesData = $request->input('boxes_data', []);
+        
+        if (empty($boxesData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Extract RushingStats from boxesData
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
+        // Convert to JSON
+        $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
+        
+        // Find the record first to verify it exists
+        $record = DB::table('cfb4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Record not found for ID: ' . $id
+            ], 404);
+        }
+        
+        // Prepare update data - always include RushingStats
+        $updateData = [
+            'BoxesData' => $boxesDataJson,
+            'RushingStats' => $rushingStatsJson
+        ];
+        
+        // Update the BoxesData and RushingStats columns
+        $updated = DB::table('cfb4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        if ($updated === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update database. BoxesData or RushingStats column may not exist. Please run migration.'
+            ], 500);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Boxes data saved successfully',
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats])
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving boxes data: ' . $e->getMessage(), [
+            'id' => $id,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function editNfl4Tendencies($id)
+{
+    // Get the team data with GData
+    $team = DB::table('nfl4s')
+        ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
+        ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Gtendy', 'nfl4s.GData', 'teams.team_name')
+        ->where('nfl4s.id', $id)
+        ->where('nfl4s.game', 'today')
+        ->first();
+    
+    if (!$team) {
+        abort(404, 'Team not found');
+    }
+    
+    // Parse GData JSON
+    $gdata = [];
+    if ($team->GData) {
+        $decoded = json_decode($team->GData, true);
+        if ($decoded && is_array($decoded)) {
+            $gdata = $decoded;
+        }
+    }
+    
+    // Ensure all arrays exist
+    if (!isset($gdata['g1']) || !is_array($gdata['g1'])) $gdata['g1'] = [];
+    if (!isset($gdata['g2']) || !is_array($gdata['g2'])) $gdata['g2'] = [];
+    if (!isset($gdata['g3']) || !is_array($gdata['g3'])) $gdata['g3'] = [];
+    
+    // Ensure each array has at least 4 items (for NFL4)
+    while (count($gdata['g1']) < 4) {
+        $gdata['g1'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g2']) < 4) {
+        $gdata['g2'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    while (count($gdata['g3']) < 4) {
+        $gdata['g3'][] = ['sequence' => '', 'description' => '', 'image_url' => '', 'active' => false];
+    }
+    
+    return view('auth.admin.edit-tendencies-nfl4', compact('team', 'gdata'));
+}
+
+public function saveNfl4Tendencies(Request $request, $id)
+{
+    try {
+        // Get raw data from request
+        $g1 = $request->input('g1', []);
+        $g2 = $request->input('g2', []);
+        $g3 = $request->input('g3', []);
+        $gtendy = $request->input('gtendy');
+        
+        // Build GData structure - ensure all items are included even if empty
+        $gdata = [
+            'g1' => [],
+            'g2' => [],
+            'g3' => []
+        ];
+        
+        // Process each group
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            $groupData = $request->input($group, []);
+            if (is_array($groupData)) {
+                foreach ($groupData as $item) {
+                    if (is_array($item)) {
+                        $gdata[$group][] = [
+                            'sequence' => $item['sequence'] ?? '',
+                            'description' => $item['description'] ?? '',
+                            'image_url' => $item['image_url'] ?? '',
+                            'active' => isset($item['active']) && ($item['active'] == '1' || $item['active'] == 1 || $item['active'] === true) ? true : false
+                        ];
+                    }
+                }
+            }
+        }
+        
+        // Ensure at least 4 items in each array (pad with empty if needed) - for NFL4
+        foreach (['g1', 'g2', 'g3'] as $group) {
+            while (count($gdata[$group]) < 4) {
+                $gdata[$group][] = [
+                    'sequence' => '',
+                    'description' => '',
+                    'image_url' => '',
+                    'active' => false
+                ];
+            }
+        }
+        
+        // Convert to JSON (compact format)
+        $gdataJson = json_encode($gdata);
+        
+        // Update database
+        $updateData = ['GData' => $gdataJson];
+        if ($gtendy && in_array($gtendy, ['G1', 'G2', 'G3'])) {
+            $updateData['Gtendy'] = $gtendy;
+        }
+        
+        DB::table('nfl4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Tendencies saved successfully',
+            'data' => $gdata // Return saved data for debugging
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving tendencies: ' . $e->getMessage(),
+            'trace' => $e->getTraceAsString()
+        ], 500);
+    }
+}
+
+public function getNfl4Boxes($id)
+{
+    try {
+        // Get the team data with BoxesData and RushingStats
+        $team = DB::table('nfl4s')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$team) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Team not found'
+            ], 404);
+        }
+        
+        // Parse BoxesData JSON
+        $boxesData = [];
+        if ($team->BoxesData) {
+            $decoded = json_decode($team->BoxesData, true);
+            if ($decoded && is_array($decoded)) {
+                $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function getNfl4Boxestest($id)
+{
+    try {
+        // Get the team data with BoxesData and RushingStats
+        $team = DB::table('nfl4s_test')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$team) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Team not found'
+            ], 404);
+        }
+        
+        // Parse BoxesData JSON
+        $boxesData = [];
+        if ($team->BoxesData) {
+            $decoded = json_decode($team->BoxesData, true);
+            if ($decoded && is_array($decoded)) {
+                $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+public function saveNfl4Boxes(Request $request, $id)
+{
+    try {
+        $boxesData = $request->input('boxes_data', []);
+        
+        if (empty($boxesData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Extract RushingStats from boxesData
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
+        // Convert to JSON
+        $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
+        
+        // Find the record first to verify it exists
+        $record = DB::table('nfl4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Record not found for ID: ' . $id
+            ], 404);
+        }
+        
+        // Prepare update data
+        $updateData = ['BoxesData' => $boxesDataJson];
+        if ($rushingStatsJson !== null) {
+            $updateData['RushingStats'] = $rushingStatsJson;
+        }
+        
+        // Update the BoxesData and RushingStats columns
+        $updated = DB::table('nfl4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        if ($updated === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update database. BoxesData or RushingStats column may not exist. Please run migration.'
+            ], 500);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Boxes data saved successfully',
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats])
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving NFL4 boxes data: ' . $e->getMessage(), [
+            'id' => $id,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+///TESTT
+
+public function saveNfl4Boxestest(Request $request, $id)
+{
+    try {
+        $boxesData = $request->input('boxes_data', []);
+        
+        if (empty($boxesData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Extract RushingStats from boxesData
+        $rushingStats = null;
+        if (isset($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
+        // Convert to JSON
+        $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = $rushingStats ? json_encode($rushingStats) : null;
+        
+        // Find the record first to verify it exists
+        $record = DB::table('nfl4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Record not found for ID: ' . $id
+            ], 404);
+        }
+        
+        // Prepare update data - always include RushingStats
+        $updateData = [
+            'BoxesData' => $boxesDataJson,
+            'RushingStats' => $rushingStatsJson
+        ];
+        
+        // Update the BoxesData and RushingStats columns
+        $updated = DB::table('nfl4s')
+            ->where('id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        if ($updated === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update database. BoxesData or RushingStats column may not exist. Please run migration.'
+            ], 500);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Boxes data saved successfully',
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats])
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving NFL4 boxes data: ' . $e->getMessage(), [
+            'id' => $id,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+
+///TESTT
+public function fetchSettings_cfb4(Request $request) {
+    // Get the 'game' parameter from the request, default to 'today' if not provided
+    $game = $request->get('game');
+    
+    // Query to fetch records based on the team_id and game date
+    $employees = DB::table('cfb4s')
+        ->where('team_id', 0)
+        ->where('game', $game)  // Filter based on 'game' column (today or yesterday)
+        ->get();
+
+    // Generate the HTML output
+    $output = '';
+    if ($employees->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings">
+        <thead> 
+            <tr>
+                <th>Middle Text</th>
+                <th>Date</th>
+                <th>Win</th>
+                <th>Loss</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>';
+        
+        foreach ($employees as $employee) {
+            $output .= '<tr>
+                <td>' . $employee->line . '</td>
+                <td>' . $employee->home . '</td>
+                <td>' . $employee->away . '</td>
+                <td>' . $employee->day . '</td>
+                <td>
+                    <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+            </tr>';
+        }
+        $output .= '</tbody></table>';
+    } else {
+        $output = '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+
+    return response()->json($output);
+}
+
+public function editSettings_cfb4(Request $request) {
+    // Get the ID from the request
+    $id = $request->id;
+
+    // Use the where method to find the record by ID
+    $emp = DB::table('cfb4s')->where('id', $id)->first();  // Use first() to get a single record
+
+    // Return the record as a JSON response
+    return response()->json($emp);
+}
+
+// Update header ajax request
+public function updateSettings_cfb4(Request $request) {
+    // Prepare the data to be updated
+    $empData = [
+        'line' => $request->middletext_today,
+        'home' => $request->date_today,
+        'away' => $request->win_today,
+        'day' => $request->loss_today
+    ];
+
+    // Update the record in the database
+    $updated = DB::table('cfb4s')->where('id', $request->header_id)->update($empData);
+
+    // Check if update was successful
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Settings updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update settings.'
+        ]);
+    }
+}
+
+
+
+
+ 
+// todays tab
+public function fetchAll() {
+    $employee = DB::table('teams') 
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_bad() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_ugly() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_misc() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_misc_ou() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+// yesterday tab
+public function fetchAll_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_bad_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_ugly_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_misc_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_misc_yday_ou() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+// NFL SETTINGS
+// todays tab
+public function fetchAll_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_bad_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_ugly_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_misc_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+// yesterday tab
+public function fetchAll_yday_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_bad_yday_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_ugly_yday_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_misc_yday_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . 	'Misc' . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+public function fetchAll_misc_nfl_ou() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . 	'Misc' . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_misc_nfl_ou_yday() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . 'Misc' . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchSettings_nfl() {
+           $employee = DB::table('nflmins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'today') // Condition on 'game yday/today'
+            ->get();
+
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_yday_nfl() {
+           $employee = DB::table('nflmins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'yesterday') // Condition on 'game yday/today'
+            ->get();
+
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+
+// CFB SETTINGS
+// todays tab
+public function fetchAll_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_tvbad_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The TV Bad') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_tvgood_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The TV Good') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_tvgood_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The TV Good') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_tvbad_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The TV Bad') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_bad_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_bad_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_ugly_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_ugly_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+
+public function fetchAll_misc_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) { 
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_misc_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) { 
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+
+public function fetchAll_misc_cfb_ou() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) { 
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . 'Misc' . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_misc_cbb_ou() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) { 
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . 'Misc' . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_misc_cfb_ou_yday() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) { 
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . 'Misc' . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+public function fetchAll_misc_cbb_ou_yday() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'Misc_ou') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) { 
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . 'Misc' . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+// yesterday tab
+public function fetchAll_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_tvbad_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The TV Bad') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_tvgood_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The TV Good') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+// yesterday tab
+public function fetchAll_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_tvgood_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The TV Good') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_tvbad_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The TV Bad') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>'; 
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_bad_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_bad_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_ugly_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_ugly_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id',2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_misc_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_misc_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_misc">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchSettings_cfb() {
+           $employee = DB::table('cfbmins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'today') // Condition on 'game yday/today'
+            ->get();
+
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+
+public function fetchSettings_cbb() {
+    $employee = DB::table('cbbmins')
+     ->where('team_id', 506) // Condition on 'team_id'
+     ->where('game', 'today') // Condition on 'game yday/today'
+     ->get();
+
+
+ $output = '';
+ if ($employee->count() > 0) {
+     $output .= '<table class="table table-hover" id="settings">
+     <thead> 
+       <tr>
+         <th>Date</th>
+         <th>Yesterday W-L Tally</th>
+         <th>Week W-L Tally</th>
+         <th>Week W-L Tally Text</th>
+         <th>Action</th>
+       </tr>
+     </thead>
+     <tbody>';
+     foreach ($employee as $rs) {
+         $output .= '<tr>
+         <td>' . $rs->type .'</td>
+         <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+         <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+         <td>' . $rs->the_category .'</td>
+
+         <td>
+           <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+         </td>
+       </tr>';
+     }
+     $output .= '</tbody></table>';
+     echo $output;
+ } else {
+ echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+         No record in the database!
+       </div>';
+ }
+}
+
+public function fetchSettings_yday_cfb() {
+           $employee = DB::table('cfbmins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'yesterday') // Condition on 'game yday/today'
+            ->get();
+
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+
+
+public function fetchSettings_yday_cbb() {
+    $employee = DB::table('cbbmins')
+     ->where('team_id', 506) // Condition on 'team_id'
+     ->where('game', 'yesterday') // Condition on 'game yday/today'
+     ->get();
+
+
+ $output = '';
+ if ($employee->count() > 0) {
+     $output .= '<table class="table table-hover" id="settings">
+     <thead> 
+       <tr>
+         <th>Date</th>
+         <th>Yesterday W-L Tally</th>
+         <th>This Week W-L Tally</th>
+         <th>Week W-L Tally Text</th>
+         <th>Action</th>
+       </tr>
+     </thead>
+     <tbody>';
+     foreach ($employee as $rs) {
+         $output .= '<tr>
+         <td>' . $rs->type .'</td>
+         <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+         <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+         <td>' . $rs->the_category .'</td>
+
+         <td>
+           <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+         </td>
+       </tr>';
+     }
+     $output .= '</tbody></table>';
+     echo $output;
+ } else {
+ echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+         No record in the database!
+       </div>';
+ }
+}
+
+
+public function store_cfb(Request $request) {
+   
+    // Create a new employee record
+    cfbmins::create([
+        'team_id' => $request->team_id,
+        'category' => $request->category,
+        'mrt' => $request->mrt,
+        'one_loss' => $request->one_loss,
+        'two_loss' => $request->two_loss,
+        'type' => $request->type,
+        'the_category' => $request->the_category,
+        'line' => $request->line,
+        'avg_line' => $request->avg_line,
+        'avg_ldiff' => $request->avg_ldiff,
+        'Game_Number' => $request->game,
+        'ytd' => $request->ytd,
+    ]);
+
+    return response()->json([
+        'status' => 200,
+        'message' => 'Employee created successfully',
+    ]);
+}
+
+public function store_cbb(Request $request) {
+   
+    // Create a new employee record
+    Cbbmin::create([
+        'team_id' => $request->team_id,
+        'category' => $request->category,
+        'mrt' => $request->mrt,
+        'one_loss' => $request->one_loss,
+        'two_loss' => $request->two_loss,
+        'type' => $request->type,
+        'the_category' => $request->the_category,
+        'line' => $request->line,
+        'avg_line' => $request->avg_line,
+        'avg_ldiff' => $request->avg_ldiff,
+        'Game_Number' => $request->game,
+        'ytd' => $request->ytd,
+    ]);
+
+    return response()->json([
+        'status' => 200,
+        'message' => 'Employee created successfully',
+    ]);
+}
+
+public function edit_cfb(Request $request) {
+        $id = $request->id;
+        $emp = cfbmins::find($id);
+        return response()->json($emp);
+}
+
+public function edit_cbb(Request $request) {
+    $id = $request->id;
+    $emp = Cbbmin::find($id);
+    return response()->json($emp);
+}
+
+public function delete_cfb(Request $request) {
+        $id = $request->id;
+        $emp = cfbmins::find($id);
+        $emp->delete();
+}
+
+public function delete_cbb(Request $request) {
+    $id = $request->id;
+    $emp = Cbbmin::find($id);
+    $emp->delete();
+}
+
+public function update_cfb(Request $request) {
+        $fileName = '';
+        $emp = cfbmins::find($request->emp_id);
+      
+ 
+        $empData =[
+        'team_id' => $request->team_update,
+        'category' => $request->category_update,
+        'mrt' => $request->mrt_update,
+        'one_loss' => $request->one_loss_update,
+        'two_loss' => $request->two_loss_update,
+        'type' => $request->type_update,
+        'the_category' => $request->the_category_update,
+        'line' => $request->line_update,
+        'avg_line' => $request->avg_line_update,
+        'avg_ldiff' => $request->avg_ldiff_update,
+        'ytd' => $request->ytd_update,
+        'Game_Number' => $request->game_update,
+        'status' => $request->team_status,
+    ];
+ 
+        $emp->update($empData);
+        return response()->json([
+            'status' => 200,
+        ]);
+}
+
+public function update_cbb(Request $request) {
+        $fileName = '';
+        $emp = Cbbmin::find($request->emp_id);
+      
+ 
+        $empData =[
+        'team_id' => $request->team_update,
+        'category' => $request->category_update,
+        'mrt' => $request->mrt_update,
+        'one_loss' => $request->one_loss_update,
+        'two_loss' => $request->two_loss_update,
+        'type' => $request->type_update,
+        'the_category' => $request->the_category_update,
+        'line' => $request->line_update,
+        'avg_line' => $request->avg_line_update,
+        'avg_ldiff' => $request->avg_ldiff_update,
+        'ytd' => $request->ytd_update,
+        'Game_Number' => $request->game_update,
+        'status' => $request->team_status,
+    ];
+ 
+        $emp->update($empData);
+        return response()->json([
+            'status' => 200,
+        ]);
+}
+
+
+public function editSettings_cfb(Request $request) {
+        $id = $request->id;
+        $emp = cfbmins::find($id);
+        return response()->json($emp);
+}
+public function editSettings_cbb(Request $request) {
+    $id = $request->id;
+    $emp = Cbbmin::find($id);
+    return response()->json($emp);
+}
+
+public function updateSettings_cfb(Request $request) {
+        $emp = cfbmins::find($request->header_id);
+ 
+        $empDatas =[
+        'category' => $request->yesterday_1_settings,
+        'mrt' => $request->yesterday_2_settings,
+        'one_loss' => $request->thisweek_1_settings,
+        'two_loss' => $request->thisweek_2_settings,
+        'type' => $request->date_settings,
+        'the_category' => $request->week_text,
+    ];
+ 
+        $emp->update($empDatas);
+        return response()->json([
+            'status' => 200,
+        ]);
+}
+
+public function updateSettings_cbb(Request $request) {
+    $emp = Cbbmin::find($request->header_id);
+
+    $empDatas =[
+    'category' => $request->yesterday_1_settings,
+    'mrt' => $request->yesterday_2_settings,
+    'one_loss' => $request->thisweek_1_settings,
+    'two_loss' => $request->thisweek_2_settings,
+    'type' => $request->date_settings,
+    'the_category' => $request->week_text,
+];
+
+    $emp->update($empDatas);
+    return response()->json([
+        'status' => 200,
+    ]);
+}
+
+public function setghost(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nbamins::where('Category', 'Misc')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+                                
+public function setghost_cfb_ou(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        cfbmins::where('Category', 'Misc_ou')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+public function setghost_cbb_ou(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        Cbbmin::where('Category', 'Misc_ou')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+public function setghost_cfb(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        cfbmins::where('Category', 'Misc')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+public function setghost_cbb(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        Cbbmin::where('Category', 'Misc')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+public function setghost_nfl_ou(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nflmins::where('Category', 'Misc_ou')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+public function setYesterday_cfb(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        cfbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        cfbmins::where('game', 'today')->update(['game' => 'yesterday']);
+
+        // Insert new row with provided data
+        $newData = [
+            'team_id' => 506,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        cfbmins::insert($newData);
+
+         // Insert new row with provided data
+        $newData = [
+            'team_id' => 507,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        cfbmins::insert($newData);
+
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+public function setYesterday_cbb(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        Cbbmin::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        Cbbmin::where('game', 'today')->update(['game' => 'yesterday']);
+
+        // Insert new row with provided data
+        $newData = [
+            'team_id' => 506,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        Cbbmin::insert($newData);
+
+         // Insert new row with provided data
+        $newData = [
+            'team_id' => 507,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        Cbbmin::insert($newData);
+
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+public function fetchAll_overs_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_overs_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_unders_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_unders_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_overs_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+public function fetchAll_overs_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_unders_yday_cfb() {
+    $employee = DB::table('teams')
+        ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 2) // Additional condition on 'league_id'
+        ->where('cfbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cfbmins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cfbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_unders_yday_cbb() {
+    $employee = DB::table('teams')
+        ->join('cbbmins', 'teams.id', '=', 'cbbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'cbbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 4) // Additional condition on 'league_id'
+        ->where('cbbmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('cbbmins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('cbbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchSettings_sou_cfb() {
+            $employee = DB::table('cfbmins')
+            ->where('cfbmins.team_id', 507) // Additional condition on 'team_id'
+            ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+            ->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_sou_cbb() {
+    $employee = DB::table('cbbmins')
+    ->where('cbbmins.team_id', 507) // Additional condition on 'team_id'
+    ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+    ->get();
+
+$output = '';
+if ($employee->count() > 0) {
+    $output .= '<table class="table table-hover" id="settings">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+      <tr>
+        <th>Date</th>
+        <th>Yesterday W-L Tally</th>
+        <th>This Week W-L Tally</th>
+        <th>Week W-L Tally Text</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>';
+    foreach ($employee as $rs) {
+        $output .= '<tr>
+        <td>' . $rs->type .'</td>
+        <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+        <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+        <td>' . $rs->the_category .'</td>
+        <td>
+          <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+        </td>
+      </tr>';
+    }
+    $output .= '</tbody></table>';
+    echo $output;
+} else {
+echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+        No record in the database!
+      </div>';
+}
+}
+
+public function fetchSettings_sou_yday_cfb() {
+            $employee = DB::table('cfbmins')
+            ->where('cfbmins.team_id', 507) // Additional condition on 'team_id'
+            ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+
+public function fetchSettings_sou_yday_cbb() {
+    $employee = DB::table('cbbmins')
+    ->where('cbbmins.team_id', 507) // Additional condition on 'team_id'
+    ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+    ->get();
+
+$output = '';
+if ($employee->count() > 0) {
+    $output .= '<table class="table table-hover" id="settings_yday">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+      <tr>
+        <th>Date</th>
+        <th>Yesterday W-L Tally</th>
+        <th>This Week W-L Tally</th>
+        <th>Week W-L Tally Text</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>';
+    foreach ($employee as $rs) {
+        $output .= '<tr>
+        <td>' . $rs->type .'</td>
+        <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+        <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+        <td>' . $rs->the_category .'</td>
+        <td>
+          <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+        </td>
+      </tr>';
+    }
+    $output .= '</tbody></table>';
+    echo $output;
+} else {
+echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+        No record in the database!
+      </div>';
+}
+}
+
+
+public function store_nfl(Request $request) {
+   
+    // Create a new employee record
+    nflmins::create([
+        'team_id' => $request->team_id,
+        'category' => $request->category,
+        'mrt' => $request->mrt,
+        'one_loss' => $request->one_loss,
+        'two_loss' => $request->two_loss,
+        'type' => $request->type,
+        'the_category' => $request->the_category,
+        'line' => $request->line,
+        'avg_line' => $request->avg_line,
+        'avg_ldiff' => $request->avg_ldiff,
+        'Game_Number' => $request->game,
+        'ytd' => $request->ytd,
+    ]);
+
+    return response()->json([
+        'status' => 200,
+        'message' => 'Employee created successfully',
+    ]);
+}
+
+public function edit_nfl(Request $request) {
+        $id = $request->id;
+        $emp = nflmins::find($id);
+        return response()->json($emp);
+}
+
+ 
+public function update_nfl(Request $request) {
+        $fileName = '';
+        $emp = nflmins::find($request->emp_id);
+      
+ 
+        $empData =[
+        'team_id' => $request->team_update,
+        'category' => $request->category_update,
+        'mrt' => $request->mrt_update,
+        'one_loss' => $request->one_loss_update,
+        'two_loss' => $request->two_loss_update,
+        'type' => $request->type_update,
+        'the_category' => $request->the_category_update,
+        'line' => $request->line_update,
+        'avg_line' => $request->avg_line_update,
+        'avg_ldiff' => $request->avg_ldiff_update,
+        'Game_Number' => $request->game_update,
+        'ytd' => $request->ytd_update,
+        'status' => $request->team_status,
+    ];
+ 
+        $emp->update($empData);
+        return response()->json([
+            'status' => 200,
+        ]);
+}
+
+
+public function editSettings_nfl(Request $request) {
+        $id = $request->id;
+        $emp = nflmins::find($id);
+        return response()->json($emp);
+}
+
+public function updateSettings_nfl(Request $request) {
+        $emp = nflmins::find($request->header_id);
+ 
+        $empDatas =[
+        'category' => $request->yesterday_1_settings,
+        'mrt' => $request->yesterday_2_settings,
+        'one_loss' => $request->thisweek_1_settings,
+        'two_loss' => $request->thisweek_2_settings,
+        'type' => $request->date_settings,
+        'the_category' => $request->week_text,
+    ];
+ 
+        $emp->update($empDatas);
+        return response()->json([
+            'status' => 200,
+        ]);
+}
+
+public function delete_nfl(Request $request) {
+        $id = $request->id;
+        $emp = nflmins::find($id);
+        $emp->delete();
+}
+
+
+public function setghost_nfl(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nflmins::where('Category', 'Misc')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+public function setYesterday_nfl(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        nflmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nflmins::where('game', 'today')->update(['game' => 'yesterday']);
+
+        // Insert new row with provided data
+        $newData = [
+            'team_id' => 506,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        nflmins::insert($newData);
+
+         // Insert new row with provided data
+        $newData = [
+            'team_id' => 507,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        nflmins::insert($newData);
+
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+public function fetchAll_overs() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_overs_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_overs_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_overs_yday_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_unders() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_unders_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchAll_unders_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_unders_yday_nfl() {
+    $employee = DB::table('teams')
+        ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nflmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        ->where('nflmins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nflmins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nflmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchSettings() {
+           $employee = DB::table('nbamins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'today') // Condition on 'game yday/today'
+            ->get();
+
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_yday() {
+           $employee = DB::table('nbamins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'yesterday') // Condition on 'game yday/today'
+            ->get();
+
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_sou() {
+            $employee = DB::table('nbamins')
+            ->where('nbamins.team_id', 507) // Additional condition on 'team_id'
+            ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+            ->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_sou_nfl() {
+            $employee = DB::table('nflmins')
+            ->where('nflmins.team_id', 507) // Additional condition on 'team_id'
+            ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
+            ->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_sou_yday() {
+            $employee = DB::table('nbamins')
+            ->where('nbamins.team_id', 507) // Additional condition on 'team_id'
+            ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_sou_yday_nfl() {
+            $employee = DB::table('nflmins')
+            ->where('nflmins.team_id', 507) // Additional condition on 'team_id'
+            ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+ 
+    // insert a new employee ajax request
+public function store(Request $request) {
+   
+    // Create a new employee record
+    nbamins::create([
+        'team_id' => $request->team_id,
+        'category' => $request->category,
+        'mrt' => $request->mrt,
+        'one_loss' => $request->one_loss,
+        'two_loss' => $request->two_loss,
+        'type' => $request->type,
+        'the_category' => $request->the_category,
+        'line' => $request->line,
+        'avg_line' => $request->avg_line,
+        'avg_ldiff' => $request->avg_ldiff,
+        'Game_Number' => $request->game,
+        'ytd' => $request->ytd,
+    ]);
+
+    return response()->json([
+        'status' => 200,
+        'message' => 'Employee created successfully',
+    ]);
+}
+ 
+    // edit an employee ajax request
+    public function edit(Request $request) {
+        $id = $request->id;
+        $emp = nbamins::find($id);
+        return response()->json($emp);
+    }
+
+       // edit an employee ajax request
+    public function editSettings(Request $request) {
+        $id = $request->id;
+        $emp = nbamins::find($id);
+        return response()->json($emp);
+    }
+ 
+ 
+    // update an employee ajax request
+    public function update(Request $request) {
+        $fileName = '';
+        $emp = nbamins::find($request->emp_id);
+      
+ 
+        $empData =[
+        'team_id' => $request->team_update,
+        'category' => $request->category_update,
+        'mrt' => $request->mrt_update,
+        'one_loss' => $request->one_loss_update,
+        'two_loss' => $request->two_loss_update,
+        'type' => $request->type_update,
+        'the_category' => $request->the_category_update,
+        'line' => $request->line_update,
+        'avg_line' => $request->avg_line_update,
+        'avg_ldiff' => $request->avg_ldiff_update,
+        'ytd' => $request->ytd_update,
+        'Game_Number' => $request->game_update,
+        'status' => $request->team_status,
+    ];
+ 
+        $emp->update($empData);
+        return response()->json([
+            'status' => 200,
+        ]);
+    }
+ 
+
+    // update an header ajax request
+    public function updateSettings(Request $request) {
+        $emp = nbamins::find($request->header_id);
+ 
+        $empDatas =[
+        'category' => $request->yesterday_1_settings,
+        'mrt' => $request->yesterday_2_settings,
+        'one_loss' => $request->thisweek_1_settings,
+        'two_loss' => $request->thisweek_2_settings,
+        'type' => $request->date_settings,
+        'the_category' => $request->week_text,
+    ];
+ 
+        $emp->update($empDatas);
+        return response()->json([
+            'status' => 200,
+        ]);
+    }
+ 
+
+
+    // delete an employee ajax request
+    public function delete(Request $request) {
+        $id = $request->id;
+        $emp = nbamins::find($id);
+            // Delete the employee
+    $emp->delete();
+    }
+
+    // Your delete method
+public function setYesterday(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        nbamins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nbamins::where('game', 'today')->update(['game' => 'yesterday']);
+
+        // Insert new row with provided data
+        $newData = [
+            'team_id' => 506,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        nbamins::insert($newData);
+
+         // Insert new row with provided data
+        $newData = [
+            'team_id' => 507,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        nbamins::insert($newData);
+
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+public function homeSettings()
+{
+    // Get the home settings record (assuming ID = 1)
+    $homeSettings = DB::table('home_settings')
+        ->where('ID', 1)
+        ->first();
+
+    // Get all teams with league and sport information
+    $allTeams = DB::table('teams')
+        ->leftJoin('leagues', function($join) {
+            $join->on('teams.league_id', '=', 'leagues.league_id')
+                 ->on('teams.sport_id', '=', 'leagues.sport_id');
+        })
+        ->select(
+            'teams.team_id', 
+            'teams.team_name',
+            'teams.team_fullname', 
+            'teams.logo',
+            'leagues.league_abbreviation',
+            'leagues.sport_name'
+        )
+        ->orderBy('teams.team_fullname')
+        ->get();
+
+    return view('auth.admin.home-settings', compact('homeSettings', 'allTeams'));
+}
+
+public function updateHomeSettings(Request $request)
+{
+    try {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'team_id' => 'nullable|integer',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $updateData = [
+            'Title' => $request->title,
+            'Description' => $request->description,
+            'Team_ID' => $request->team_id ?? 0,
+            'updated_at' => now(),
+        ];
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '_' . $image->getClientOriginalName();
+            $imagePath = $image->storeAs('home_settings', $imageName, 'public');
+            $updateData['Image'] = $imagePath;
+        }
+
+        // Update the home settings record
+        DB::table('home_settings')
+            ->where('ID', 1)
+            ->update($updateData);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Home settings updated successfully!'
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error updating home settings: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+// CFB Header Wings Management
+public function cfbHeaderWings(Request $request){
+    // Define all CFB categories in the correct order
+    $allCategories = [
+        'First Four',
+        'Knockin On The Door',
+        'Best Of the Rest',
+        'Dirty Dozen',
+        'Dirty Dozen 2',
+        'Sleeper Cell'
+    ];
+    
+    // Get filter parameters from request
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    // Get categories data filtered by season_type and year
+    $categories = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    // If no data exists for this combination, create default entries
+    if ($categories->isEmpty()) {
+        foreach ($allCategories as $catName) {
+            DB::table('cfb_header_wings')->insert([
+                'category_name' => $catName,
+                'season_type' => $seasonType,
+                'year' => $year,
+                'favs' => '0-0',
+                'h_favs' => '0-0',
+                'dd_hf' => '0-0',
+                'h_dogs' => '0-0',
+                'su' => '0-0',
+                'ats' => '0-0',
+                'ou' => '0-0',
+                'dogs' => '0-0',
+                'r_dog' => '0-0',
+                'dd_rf' => '0-0',
+                'r_favs' => '0-0',
+                'created_at' => now(),
+                'updated_at' => now()
+            ]);
+        }
+        $categories = DB::table('cfb_header_wings')
+            ->where('season_type', $seasonType)
+            ->where('year', $year)
+            ->get();
+    }
+    
+    // Order categories according to the specified order
+    $categoriesOrdered = collect($allCategories)->map(function($catName) use ($categories) {
+        return $categories->firstWhere('category_name', $catName);
+    })->filter()->values();
+    
+    // Get available season types and years for the filter dropdowns
+    $availableSeasons = DB::table('cfb_header_wings')
+        ->select('season_type')
+        ->distinct()
+        ->orderBy('season_type')
+        ->pluck('season_type');
+    
+    $availableYears = DB::table('cfb_header_wings')
+        ->select('year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->pluck('year');
+    
+    // Get all existing season_type and year combinations
+    $existingCombinations = DB::table('cfb_header_wings')
+        ->select('season_type', 'year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->orderBy('season_type')
+        ->get()
+        ->map(function($item) {
+            return [
+                'season_type' => $item->season_type,
+                'year' => $item->year,
+                'label' => ucfirst($item->season_type) . ' ' . $item->year
+            ];
+        });
+    
+    return view('auth.admin.cfb-header-wings', [
+        'categories' => $categoriesOrdered,
+        'allCategories' => $allCategories,
+        'currentSeasonType' => $seasonType,
+        'currentYear' => $year,
+        'availableSeasons' => $availableSeasons,
+        'availableYears' => $availableYears,
+        'existingCombinations' => $existingCombinations
+    ]);
+}
+
+public function cfbHeaderWingsUpdate(Request $request){
+    $validated = $request->validate([
+        'id' => 'required|integer',
+        'field' => 'required|string',
+        'value' => 'nullable|string',
+    ]);
+    
+    $id = $validated['id'];
+    $field = $validated['field'];
+    $value = $validated['value'] ?? '';
+    
+    $updated = DB::table('cfb_header_wings')
+        ->where('id', $id)
+        ->update([
+            $field => $value,
+            'updated_at' => now()
+        ]);
+    
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update.'
+        ]);
+    }
+}
+
+public function cfbHeaderWingsCheck(Request $request){
+    $seasonType = $request->input('season_type');
+    $year = $request->input('year');
+    
+    $exists = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->exists();
+    
+    return response()->json([
+        'exists' => $exists
+    ]);
+}
+
+public function cfbHeaderWingsCreate(Request $request){
+    $validated = $request->validate([
+        'season_type' => 'required|string|in:regseason,playoffs',
+        'year' => 'required|string|size:4',
+    ]);
+    
+    $allCategories = [
+        'First Four',
+        'Knockin On The Door',
+        'Best Of the Rest',
+        'Dirty Dozen',
+        'Dirty Dozen 2',
+        'Sleeper Cell'
+    ];
+    
+    // Check if combination already exists
+    $exists = DB::table('cfb_header_wings')
+        ->where('season_type', $validated['season_type'])
+        ->where('year', $validated['year'])
+        ->exists();
+    
+    if ($exists) {
+        return response()->json([
+            'status' => 400,
+            'message' => 'This combination already exists.'
+        ]);
+    }
+    
+    foreach ($allCategories as $catName) {
+        DB::table('cfb_header_wings')->insert([
+            'category_name' => $catName,
+            'season_type' => $validated['season_type'],
+            'year' => $validated['year'],
+            'favs' => '0-0',
+            'h_favs' => '0-0',
+            'dd_hf' => '0-0',
+            'h_dogs' => '0-0',
+            'su' => '0-0',
+            'ats' => '0-0',
+            'ou' => '0-0',
+            'dogs' => '0-0',
+            'r_dog' => '0-0',
+            'dd_rf' => '0-0',
+            'r_favs' => '0-0',
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+    }
+    
+    return response()->json([
+        'status' => 200,
+        'message' => 'New entries created successfully!'
+    ]);
+}
+
+public function cfbHeaderWingsGetData(Request $request) {
+    $allCategories = [
+        'First Four',
+        'Knockin On The Door',
+        'Best Of the Rest',
+        'Dirty Dozen',
+        'Dirty Dozen 2',
+        'Sleeper Cell'
+    ];
+    
+    $seasonType = $request->input('season_type', 'regseason');
+    $year = $request->input('year', '2025');
+    
+    $categories = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->get();
+    
+    $categoriesOrdered = collect($allCategories)->map(function($catName) use ($categories) {
+        return $categories->firstWhere('category_name', $catName);
+    })->filter()->values();
+    
+    // Return HTML partial for AJAX
+    if ($request->ajax()) {
+        $html = view('auth.admin.cfb-header-wings-partial', [
+            'categories' => $categoriesOrdered,
+            'allCategories' => $allCategories
+        ])->render();
+        
+        return response()->json([
+            'status' => 200,
+            'html' => $html
+        ]);
+    }
+    
+    return response()->json(['status' => 400, 'message' => 'Invalid request']);
+}
+
+public function getExistingCfbHeaderWingsCombinations() {
+    $existingCombinations = DB::table('cfb_header_wings')
+        ->select('season_type', 'year')
+        ->distinct()
+        ->orderBy('year', 'desc')
+        ->orderBy('season_type', 'asc')
+        ->get()
+        ->map(function($combo) {
+            return [
+                'season_type' => $combo->season_type,
+                'year' => $combo->year,
+                'label' => ucfirst($combo->season_type) . ' ' . $combo->year
+            ];
+        });
+    return response()->json($existingCombinations);
+}
+
+
+
+}
