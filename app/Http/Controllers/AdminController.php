@@ -341,6 +341,192 @@ public function updateSettings_nba4(Request $request) {
     }
 }
 
+public function getNba4Teams()
+{
+    try {
+        $teams = DB::table('teams')
+            ->where('league_id', 3)
+            ->where('sport_id', 2)
+            ->select('id', 'team_id', 'team_name', 'team_fullname', 'team_abbreviation')
+            ->orderBy('team_name')
+            ->get();
+        
+        return response()->json([
+            'success' => true,
+            'teams' => $teams
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading teams: ' . $e->getMessage(),
+            'teams' => []
+        ], 500);
+    }
+}
+
+public function getNba4Boxes($id)
+{
+    try {
+        // Get the team data with BoxesData, RushingStats, ScheduledGames, and DaysOfWeek
+        // $id is team_id from teams table, so we use team_id to find the nba4s record
+        $team = DB::table('nba4s')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats', 'scheduled_games', 'DaysOfWeek')
+            ->where('team_id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$team) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Team not found'
+            ], 404);
+        }
+        
+        // Parse BoxesData JSON
+        $boxesData = [];
+        if ($team->BoxesData) {
+            $decoded = json_decode($team->BoxesData, true);
+            if ($decoded && is_array($decoded)) {
+                $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
+            }
+        }
+        
+        // Parse ScheduledGames JSON and add to boxesData
+        if ($team->scheduled_games) {
+            $scheduledDecoded = json_decode($team->scheduled_games, true);
+            if ($scheduledDecoded && is_array($scheduledDecoded)) {
+                $boxesData['scheduled_games'] = $scheduledDecoded;
+            }
+        }
+        
+        // Parse DaysOfWeek JSON and add to boxesData
+        if ($team->DaysOfWeek) {
+            $dowDecoded = json_decode($team->DaysOfWeek, true);
+            if ($dowDecoded && is_array($dowDecoded)) {
+                $boxesData['days_of_week'] = $dowDecoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveNba4Boxes(Request $request, $id)
+{
+    try {
+        $boxesData = $request->input('boxes_data', []);
+        
+        if (empty($boxesData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Extract RushingStats from boxesData
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
+        // Extract ScheduledGames from boxesData
+        $scheduledGames = [];
+        if (isset($boxesData['scheduled_games']) && is_array($boxesData['scheduled_games'])) {
+            $scheduledGames = $boxesData['scheduled_games'];
+            unset($boxesData['scheduled_games']); // Remove from boxesData
+        }
+        
+        // Extract DaysOfWeek from boxesData
+        $daysOfWeek = [];
+        if (isset($boxesData['days_of_week']) && is_array($boxesData['days_of_week'])) {
+            $daysOfWeek = $boxesData['days_of_week'];
+            unset($boxesData['days_of_week']); // Remove from boxesData
+        }
+        
+        // Convert to JSON
+        $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
+        $scheduledGamesJson = json_encode($scheduledGames); // Always encode, even if empty
+        $daysOfWeekJson = json_encode($daysOfWeek); // Always encode, even if empty
+        
+        // Find the record first to verify it exists
+        // $id is team_id from teams table, so we use team_id to find the nba4s record
+        $record = DB::table('nba4s')
+            ->where('team_id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Record not found for team_id: ' . $id
+            ], 404);
+        }
+        
+        // Prepare update data
+        $updateData = ['BoxesData' => $boxesDataJson];
+        if ($rushingStatsJson !== null) {
+            $updateData['RushingStats'] = $rushingStatsJson;
+        }
+        if ($scheduledGamesJson !== null) {
+            $updateData['scheduled_games'] = $scheduledGamesJson;
+        }
+        if ($daysOfWeekJson !== null) {
+            $updateData['DaysOfWeek'] = $daysOfWeekJson;
+        }
+        
+        // Update the BoxesData, RushingStats, and scheduled_games columns
+        // Use team_id to update the record
+        $updated = DB::table('nba4s')
+            ->where('team_id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        if ($updated === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update database. BoxesData, RushingStats, or scheduled_games column may not exist. Please run migration.'
+            ], 500);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Boxes data saved successfully',
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats, 'scheduled_games' => $scheduledGames, 'days_of_week' => $daysOfWeek])
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving NBA4 boxes data: ' . $e->getMessage(), [
+            'id' => $id,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
 // NFL 4-Core Admin Methods
 public function nfl4(){
      // Define NFL divisions and their teams

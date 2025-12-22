@@ -356,6 +356,11 @@
                                                                             <i class="fas fa-save"></i> Save
                                                                         </button> --}}
                                                                         &nbsp;
+                                                                        <!-- Boxes Button with Icon -->
+                                                                        <button class="btn btn-success btn-sm btn-boxes" data-id="{{ $team->id }}" data-team-name="{{ $team->team_name }}" style="margin-bottom: 5px;">
+                                                                            <i class="fas fa-box"></i> Boxes
+                                                                        </button>
+                                                                        &nbsp;
                                                                         <!-- Clear Button with Icon -->
                                                                         <button class="btn btn-warning btn-clear">
                                                                             <i class="fas fa-trash-alt"></i> Clear
@@ -941,9 +946,1115 @@ function hide_load(){
         $('.loadings').hide();
         $('form').show();
 }
+
+    // Boxes Modal Handler
+    $(document).on('click', '.btn-boxes', function() {
+        const teamId = $(this).data('id');
+        const teamName = $(this).data('team-name');
+        
+        // Set team info in modal
+        $('#boxesModalLabel').text('Edit ATS Results');
+        $('#boxes_team_name_badge').text(teamName || 'Team');
+        $('#boxes_team_id').val(teamId);
+        
+        // Clear all input fields first
+        $('#all_home, #all_h_fav, #all_h_dog, #all_h_conf, #all_away, #all_a_fav, #all_a_dog, #all_a_conf, #all_hm_off_away, #all_2nd_bb_home, #all_aw_off_home, #all_2nd_bb_away').val('');
+        $('#div_h_favs, #div_h_dogs, #div_h_vrvg, #div_a_favs, #div_a_dogs, #div_a_wrvg, #div_before_div, #div_2nd_bb_div, #div_after_div').val('');
+        $('#q3_title, #q3_home, #q3_away, #q3_favs, #q3_dogs').val('');
+        $('#rushing_ppg, #rushing_fg_percent, #rushing_3pt_percent, #rushing_right_3pt_percent, #rushing_asst, #rushing_topg, #rushing_su, #rushing_ats, #rushing_2025_wins').val('');
+        $('#q3_title_display').text('Q3 • ATS RESULTS GAMES 9-12 • 2022');
+        // Clear scheduled games table
+        $('#scheduledGamesBody').empty();
+        
+        // Set default Q3 title
+        $('#q3_title').val('Q3 • ATS RESULTS GAMES 9-12 • 2022');
+        
+        // Load teams first
+        loadNbaTeams();
+        
+        // Show modal first
+        const modalElement = document.getElementById('boxesModal');
+        const modal = new bootstrap.Modal(modalElement);
+        modal.show();
+        
+        // Show loading overlay
+        $('#boxesModalLoading').css('display', 'block');
+        
+        // Load existing data
+        $.ajax({
+            url: '{{ route("nba4.getBoxes", ":id") }}'.replace(':id', teamId),
+            method: 'GET',
+            success: function(response) {
+                // Hide loading overlay
+                $('#boxesModalLoading').css('display', 'none');
+                
+                if (response.success && response.data) {
+                    const data = response.data;
+                    
+                    // ALL FOES section
+                    if (data.all_foes) {
+                        if (data.all_foes.home != null && data.all_foes.home !== '') $('#all_home').val(data.all_foes.home);
+                        if (data.all_foes.h_fav != null && data.all_foes.h_fav !== '') $('#all_h_fav').val(data.all_foes.h_fav);
+                        if (data.all_foes.h_dog != null && data.all_foes.h_dog !== '') $('#all_h_dog').val(data.all_foes.h_dog);
+                        if (data.all_foes.h_conf != null && data.all_foes.h_conf !== '') $('#all_h_conf').val(data.all_foes.h_conf);
+                        if (data.all_foes.away != null && data.all_foes.away !== '') $('#all_away').val(data.all_foes.away);
+                        if (data.all_foes.a_fav != null && data.all_foes.a_fav !== '') $('#all_a_fav').val(data.all_foes.a_fav);
+                        if (data.all_foes.a_dog != null && data.all_foes.a_dog !== '') $('#all_a_dog').val(data.all_foes.a_dog);
+                        if (data.all_foes.a_conf != null && data.all_foes.a_conf !== '') $('#all_a_conf').val(data.all_foes.a_conf);
+                        if (data.all_foes.hm_off_away != null && data.all_foes.hm_off_away !== '') $('#all_hm_off_away').val(data.all_foes.hm_off_away);
+                        if (data.all_foes.second_bb_home != null && data.all_foes.second_bb_home !== '') $('#all_2nd_bb_home').val(data.all_foes.second_bb_home);
+                        if (data.all_foes.aw_off_home != null && data.all_foes.aw_off_home !== '') $('#all_aw_off_home').val(data.all_foes.aw_off_home);
+                        if (data.all_foes.second_bb_away != null && data.all_foes.second_bb_away !== '') $('#all_2nd_bb_away').val(data.all_foes.second_bb_away);
+                    }
+                    
+                    // DIVISION DATA section
+                    if (data.division_data) {
+                        if (data.division_data.h_favs != null && data.division_data.h_favs !== '') $('#div_h_favs').val(data.division_data.h_favs);
+                        if (data.division_data.h_dogs != null && data.division_data.h_dogs !== '') $('#div_h_dogs').val(data.division_data.h_dogs);
+                        if (data.division_data.h_vrvg != null && data.division_data.h_vrvg !== '') $('#div_h_vrvg').val(data.division_data.h_vrvg);
+                        if (data.division_data.a_favs != null && data.division_data.a_favs !== '') $('#div_a_favs').val(data.division_data.a_favs);
+                        if (data.division_data.a_dogs != null && data.division_data.a_dogs !== '') $('#div_a_dogs').val(data.division_data.a_dogs);
+                        if (data.division_data.a_wrvg != null && data.division_data.a_wrvg !== '') $('#div_a_wrvg').val(data.division_data.a_wrvg);
+                        if (data.division_data.before_div != null && data.division_data.before_div !== '') $('#div_before_div').val(data.division_data.before_div);
+                        if (data.division_data.second_bb_div != null && data.division_data.second_bb_div !== '') $('#div_2nd_bb_div').val(data.division_data.second_bb_div);
+                        if (data.division_data.after_div != null && data.division_data.after_div !== '') $('#div_after_div').val(data.division_data.after_div);
+                    }
+                    
+                    // Q3 section
+                    if (data.q3) {
+                        if (data.q3.title != null && data.q3.title !== '') {
+                            $('#q3_title').val(data.q3.title);
+                            $('#q3_title_display').text(data.q3.title);
+                        }
+                        if (data.q3.home != null && data.q3.home !== '') $('#q3_home').val(data.q3.home);
+                        if (data.q3.away != null && data.q3.away !== '') $('#q3_away').val(data.q3.away);
+                        if (data.q3.favs != null && data.q3.favs !== '') $('#q3_favs').val(data.q3.favs);
+                        if (data.q3.dogs != null && data.q3.dogs !== '') $('#q3_dogs').val(data.q3.dogs);
+                    }
+                    
+                    // RushingStats section
+                    if (data.rushing_stats) {
+                        if (data.rushing_stats.ppg != null && data.rushing_stats.ppg !== '') $('#rushing_ppg').val(data.rushing_stats.ppg);
+                        if (data.rushing_stats.fg_percent != null && data.rushing_stats.fg_percent !== '') $('#rushing_fg_percent').val(data.rushing_stats.fg_percent);
+                        if (data.rushing_stats.three_pt_percent != null && data.rushing_stats.three_pt_percent !== '') $('#rushing_3pt_percent').val(data.rushing_stats.three_pt_percent);
+                        if (data.rushing_stats.right_3pt_percent != null && data.rushing_stats.right_3pt_percent !== '') $('#rushing_right_3pt_percent').val(data.rushing_stats.right_3pt_percent);
+                        if (data.rushing_stats.asst != null && data.rushing_stats.asst !== '') $('#rushing_asst').val(data.rushing_stats.asst);
+                        if (data.rushing_stats.topg != null && data.rushing_stats.topg !== '') $('#rushing_topg').val(data.rushing_stats.topg);
+                        if (data.rushing_stats.su != null && data.rushing_stats.su !== '') $('#rushing_su').val(data.rushing_stats.su);
+                        if (data.rushing_stats.ats != null && data.rushing_stats.ats !== '') $('#rushing_ats').val(data.rushing_stats.ats);
+                        if (data.rushing_stats.wins_2025 != null && data.rushing_stats.wins_2025 !== '') $('#rushing_2025_wins').val(data.rushing_stats.wins_2025);
+                    }
+                    
+                    // Days of Week section
+                    if (data.days_of_week) {
+                        if (data.days_of_week.mon != null && data.days_of_week.mon !== '') $('#dow_mon').val(data.days_of_week.mon);
+                        if (data.days_of_week.tue != null && data.days_of_week.tue !== '') $('#dow_tue').val(data.days_of_week.tue);
+                        if (data.days_of_week.wed != null && data.days_of_week.wed !== '') $('#dow_wed').val(data.days_of_week.wed);
+                        if (data.days_of_week.thu != null && data.days_of_week.thu !== '') $('#dow_thu').val(data.days_of_week.thu);
+                        if (data.days_of_week.fri != null && data.days_of_week.fri !== '') $('#dow_fri').val(data.days_of_week.fri);
+                        if (data.days_of_week.sat != null && data.days_of_week.sat !== '') $('#dow_sat').val(data.days_of_week.sat);
+                        if (data.days_of_week.sun != null && data.days_of_week.sun !== '') $('#dow_sun').val(data.days_of_week.sun);
+                        if (data.days_of_week.atlantic != null && data.days_of_week.atlantic !== '') $('#dow_atlantic').val(data.days_of_week.atlantic);
+                        if (data.days_of_week.central != null && data.days_of_week.central !== '') $('#dow_central').val(data.days_of_week.central);
+                        if (data.days_of_week.seast != null && data.days_of_week.seast !== '') $('#dow_seast').val(data.days_of_week.seast);
+                        if (data.days_of_week.nwest != null && data.days_of_week.nwest !== '') $('#dow_nwest').val(data.days_of_week.nwest);
+                        if (data.days_of_week.pacific != null && data.days_of_week.pacific !== '') $('#dow_pacific').val(data.days_of_week.pacific);
+                        if (data.days_of_week.swest != null && data.days_of_week.swest !== '') $('#dow_swest').val(data.days_of_week.swest);
+                    }
+                    
+                    // Scheduled Games section
+                    if (data.scheduled_games && Array.isArray(data.scheduled_games)) {
+                        $('#scheduledGamesBody').empty();
+                        // Wait a bit for teams to load, then add rows
+                        setTimeout(function() {
+                            data.scheduled_games.forEach(function(game, index) {
+                                let teamId = game.team_id;
+                                let site = game.site || ''; // Get site (Home/Away) from database
+                                
+                                // If site is not available, try to extract from opponent (for backward compatibility)
+                                if (!site && game.opponent) {
+                                    const originalOpponent = game.opponent || '';
+                                    const oppLower = originalOpponent.toLowerCase();
+                                    if (oppLower.startsWith('home ') || oppLower.startsWith('home')) {
+                                        site = 'Home';
+                                    } else if (oppLower.startsWith('away ') || oppLower.startsWith('away')) {
+                                        site = 'Away';
+                                    } else if (oppLower.startsWith('vs ') || oppLower.startsWith('vs')) {
+                                        site = 'Home'; // Convert legacy vs to Home
+                                    } else if (oppLower.startsWith('@ ') || oppLower.startsWith('@')) {
+                                        site = 'Away'; // Convert legacy @ to Away
+                                    }
+                                }
+                                
+                                // If we have a team_id, verify it exists in teams
+                                if (teamId) {
+                                    const team = nbaTeams.find(t => t.team_id == teamId);
+                                    if (!team) {
+                                        // Try to find team by name in opponent (for backward compatibility)
+                                        if (game.opponent) {
+                                            const teamNameMatch = nbaTeams.find(t => {
+                                                const name = t.team_name || t.team_fullname || '';
+                                                return name && game.opponent.includes(name);
+                                            });
+                                            if (teamNameMatch) {
+                                                teamId = teamNameMatch.team_id;
+                                            }
+                                        }
+                                    }
+                                } else if (game.opponent) {
+                                    // Try to find team by name in opponent (for backward compatibility)
+                                    const teamNameMatch = nbaTeams.find(t => {
+                                        const name = t.team_name || t.team_fullname || '';
+                                        return name && game.opponent.includes(name);
+                                    });
+                                    if (teamNameMatch) {
+                                        teamId = teamNameMatch.team_id;
+                                    }
+                                }
+                                
+                                const gameData = {
+                                    ...game,
+                                    team_id: teamId,
+                                    opponent: site ? site + ' ' : '' // Set opponent prefix for display
+                                };
+                                addScheduledGameRow(gameData);
+                            });
+                        }, 300);
+                    }
+                }
+            },
+            error: function() {
+                // Hide loading overlay on error too
+                $('#boxesModalLoading').css('display', 'none');
+                // Fields already cleared, just keep defaults
+            }
+        });
+        
+        // Update Q3 title display when input changes (set up once)
+        $('#q3_title').off('input').on('input', function() {
+            $('#q3_title_display').text($(this).val() || 'Q3 • ATS RESULTS GAMES 9-12 • 2022');
+        });
+    });
+    
+    // Save boxes data
+    $(document).on('click', '#saveBoxesBtn', function() {
+        const teamId = $('#boxes_team_id').val();
+        
+        if (!teamId) {
+            Swal.fire({
+                title: 'Error!',
+                text: 'Team ID is missing. Please try again.',
+                icon: 'error'
+            });
+            return;
+        }
+        
+        const formData = {
+            all_foes: {
+                home: $('#all_home').val(),
+                h_fav: $('#all_h_fav').val(),
+                h_dog: $('#all_h_dog').val(),
+                h_conf: $('#all_h_conf').val(),
+                away: $('#all_away').val(),
+                a_fav: $('#all_a_fav').val(),
+                a_dog: $('#all_a_dog').val(),
+                a_conf: $('#all_a_conf').val(),
+                hm_off_away: $('#all_hm_off_away').val(),
+                second_bb_home: $('#all_2nd_bb_home').val(),
+                aw_off_home: $('#all_aw_off_home').val(),
+                second_bb_away: $('#all_2nd_bb_away').val()
+            },
+            division_data: {
+                h_favs: $('#div_h_favs').val(),
+                h_dogs: $('#div_h_dogs').val(),
+                h_vrvg: $('#div_h_vrvg').val(),
+                a_favs: $('#div_a_favs').val(),
+                a_dogs: $('#div_a_dogs').val(),
+                a_wrvg: $('#div_a_wrvg').val(),
+                before_div: $('#div_before_div').val(),
+                second_bb_div: $('#div_2nd_bb_div').val(),
+                after_div: $('#div_after_div').val()
+            },
+            q3: {
+                title: $('#q3_title').val(),
+                home: $('#q3_home').val(),
+                away: $('#q3_away').val(),
+                favs: $('#q3_favs').val(),
+                dogs: $('#q3_dogs').val()
+            },
+            rushing_stats: {
+                ppg: $('#rushing_ppg').val(),
+                fg_percent: $('#rushing_fg_percent').val(),
+                three_pt_percent: $('#rushing_3pt_percent').val(),
+                right_3pt_percent: $('#rushing_right_3pt_percent').val(),
+                asst: $('#rushing_asst').val(),
+                topg: $('#rushing_topg').val(),
+                su: $('#rushing_su').val(),
+                ats: $('#rushing_ats').val(),
+                wins_2025: $('#rushing_2025_wins').val()
+            },
+            days_of_week: {
+                mon: $('#dow_mon').val(),
+                tue: $('#dow_tue').val(),
+                wed: $('#dow_wed').val(),
+                thu: $('#dow_thu').val(),
+                fri: $('#dow_fri').val(),
+                sat: $('#dow_sat').val(),
+                sun: $('#dow_sun').val(),
+                atlantic: $('#dow_atlantic').val(),
+                central: $('#dow_central').val(),
+                seast: $('#dow_seast').val(),
+                nwest: $('#dow_nwest').val(),
+                pacific: $('#dow_pacific').val(),
+                swest: $('#dow_swest').val()
+            },
+            scheduled_games: getScheduledGamesData()
+        };
+        
+        // Show loading
+        const saveBtn = $(this);
+        const originalText = saveBtn.html();
+        saveBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Saving...');
+        
+        $.ajax({
+            url: '{{ route("nba4.saveBoxes", ":id") }}'.replace(':id', teamId),
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                boxes_data: formData
+            },
+            success: function(response) {
+                saveBtn.prop('disabled', false).html(originalText);
+                
+                if (response.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'ATS Results saved successfully!',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    
+                    // Modal stays open - user can continue editing or close manually
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message || 'Failed to save data.',
+                        icon: 'error'
+                    });
+                }
+            },
+            error: function(xhr) {
+                saveBtn.prop('disabled', false).html(originalText);
+                
+                let errorMessage = 'Failed to save data.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                
+                Swal.fire({
+                    title: 'Error!',
+                    text: errorMessage,
+                    icon: 'error'
+                });
+            }
+        });
+    });
+
+    // Store teams data globally
+    let nbaTeams = [];
+    
+    // Load teams when modal opens
+    function loadNbaTeams() {
+        if (nbaTeams.length === 0) {
+            $.ajax({
+                url: '{{ route("nba4.getTeams") }}',
+                method: 'GET',
+                success: function(response) {
+                    if (response.success && response.teams) {
+                        nbaTeams = response.teams;
+                    }
+                },
+                error: function() {
+                    console.error('Failed to load teams');
+                }
+            });
+        }
+    }
+
+    // Add scheduled game row
+    function addScheduledGameRow(gameData = {}) {
+        const rowId = 'game_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        // Format date for input field (YYYY-MM-DD)
+        let dateValue = '';
+        if (gameData.date) {
+            // If date is already in YYYY-MM-DD format, use it; otherwise try to parse
+            if (gameData.date.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                dateValue = gameData.date;
+            } else {
+                // Try to parse other date formats
+                const parsedDate = new Date(gameData.date);
+                if (!isNaN(parsedDate.getTime())) {
+                    dateValue = parsedDate.toISOString().split('T')[0];
+                }
+            }
+        }
+        
+        // Build team dropdown options
+        let teamOptions = '<option value="">Select Team</option>';
+        const selectedTeamId = gameData.team_id || '';
+        nbaTeams.forEach(function(team) {
+            const selected = (team.team_id == selectedTeamId) ? 'selected' : '';
+            const displayName = team.team_fullname || team.team_name || `Team ${team.team_id}`;
+            teamOptions += `<option value="${team.team_id}" ${selected}>${displayName}</option>`;
+        });
+        
+        // Determine selected prefix from gameData.opponent
+        let prefixSelected = '';
+        if (gameData.opponent) {
+            const oppLower = gameData.opponent.toLowerCase().trim();
+            // Check for Home or Away, also check for legacy vs/@ format
+            if (oppLower.startsWith('home ')) {
+                prefixSelected = 'Home ';
+            } else if (oppLower.startsWith('away ')) {
+                prefixSelected = 'Away ';
+            } else if (oppLower.startsWith('home')) {
+                prefixSelected = 'Home ';
+            } else if (oppLower.startsWith('away')) {
+                prefixSelected = 'Away ';
+            } else if (oppLower.startsWith('vs ')) {
+                prefixSelected = 'Home '; // Convert legacy vs to Home
+            } else if (oppLower.startsWith('@ ')) {
+                prefixSelected = 'Away '; // Convert legacy @ to Away
+            } else if (oppLower.startsWith('vs')) {
+                prefixSelected = 'Home '; // Convert legacy vs to Home
+            } else if (oppLower.startsWith('@')) {
+                prefixSelected = 'Away '; // Convert legacy @ to Away
+            }
+        }
+        
+        const row = `
+            <tr data-row-id="${rowId}">
+                <td>
+                    <div class="d-flex gap-2">
+                        <select class="form-select form-select-sm" name="opponent_prefix" style="flex: 0 0 100px;">
+                            <option value="">--</option>
+                            <option value="Home " ${prefixSelected === 'Home ' ? 'selected' : ''}>Home</option>
+                            <option value="Away " ${prefixSelected === 'Away ' ? 'selected' : ''}>Away</option>
+                        </select>
+                        <select class="form-select form-select-sm" name="team_id" style="flex: 1;" required>
+                            ${teamOptions}
+                        </select>
+                    </div>
+                </td>
+                <td><input type="text" class="form-control form-control-sm" name="rvng" value="${(gameData.rvng || '').replace(/"/g, '&quot;')}" placeholder="Y1"></td>
+                <td><input type="date" class="form-control form-control-sm" name="date" value="${dateValue}"></td>
+                <td><input type="text" class="form-control form-control-sm text-center" name="result" value="${(gameData.result || '').replace(/"/g, '&quot;')}" placeholder="W/L" maxlength="1" style="width: 50px;"></td>
+                <td><input type="text" class="form-control form-control-sm" name="pf_pa" value="${(gameData.pf_pa || '').replace(/"/g, '&quot;')}" placeholder="116-117"></td>
+                <td><input type="text" class="form-control form-control-sm" name="line" value="${(gameData.line || '').replace(/"/g, '&quot;')}" placeholder="-5"></td>
+                <td><input type="text" class="form-control form-control-sm" name="role" value="${(gameData.role || '').replace(/"/g, '&quot;')}" placeholder="HFL"></td>
+                <td><input type="text" class="form-control form-control-sm" name="ou" value="${(gameData.ou || '').replace(/"/g, '&quot;')}" placeholder="230"></td>
+                <td>
+                    <select class="form-select form-select-sm" name="ou_result">
+                        <option value="">--</option>
+                        <option value="OVR" ${(gameData.ou_result || '').toUpperCase() === 'OVR' ? 'selected' : ''}>OVR</option>
+                        <option value="Und" ${(gameData.ou_result || '').toUpperCase() === 'UND' ? 'selected' : ''}>Und</option>
+                    </select>
+                </td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-danger remove-game-row" title="Remove Game">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+        $('#scheduledGamesBody').append(row);
+    }
+
+    // Get scheduled games data
+    function getScheduledGamesData() {
+        const games = [];
+        $('#scheduledGamesBody tr').each(function() {
+            const row = $(this);
+            const opponentPrefix = row.find('select[name="opponent_prefix"]').val() || '';
+            const selectedTeamId = row.find('select[name="team_id"]').val();
+            const selectedTeam = nbaTeams.find(t => t.team_id == selectedTeamId);
+            
+            if (!selectedTeamId || !selectedTeam) {
+                return; // Skip if no team selected
+            }
+            
+            // Extract site (Home or Away) from prefix
+            const site = opponentPrefix.trim().replace(' ', ''); // Remove trailing space if any
+            const siteValue = site === 'Home' ? 'Home' : (site === 'Away' ? 'Away' : '');
+            
+            const game = {
+                team_id: parseInt(selectedTeamId),
+                site: siteValue, // Store Home or Away separately
+                rvng: row.find('input[name="rvng"]').val() || '',
+                date: row.find('input[name="date"]').val() || '',
+                result: row.find('input[name="result"]').val() || '',
+                pf_pa: row.find('input[name="pf_pa"]').val() || '',
+                line: row.find('input[name="line"]').val() || '',
+                role: row.find('input[name="role"]').val() || '',
+                ou: row.find('input[name="ou"]').val() || '',
+                ou_result: row.find('select[name="ou_result"]').val() || ''
+            };
+            
+            games.push(game);
+        });
+        return games;
+    }
+
+    // Add game button handler
+    $(document).on('click', '#addScheduledGameBtn', function() {
+        addScheduledGameRow();
+    });
+
+    // Remove game row handler
+    $(document).on('click', '.remove-game-row', function() {
+        $(this).closest('tr').remove();
+    });
     
     });
 </script>
+
+<!-- Boxes Modal -->
+<div class="modal fade" id="boxesModal" tabindex="-1" aria-labelledby="boxesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" style="max-width: 95%; width: 95%;">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-chart-line me-2 fs-5"></i>
+                    <h5 class="modal-title mb-0 fw-bold" id="boxesModalLabel">Edit ATS Results</h5>
+                    <span class="badge bg-light text-dark ms-3" id="boxes_team_name_badge"></span>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body bg-light" style="max-height: 75vh; overflow-y: auto; position: relative;">
+                <input type="hidden" id="boxes_team_id" value="">
+                
+                <!-- Loading Overlay with Skeleton Cards -->
+                <div id="boxesModalLoading" class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(255, 255, 255, 0.95); z-index: 1050; display: none !important; padding: 1.5rem; overflow-y: auto;">
+                    <!-- Skeleton for ALL FOES Section -->
+                    <div class="card mb-3" style="border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="height: 50px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 12px 12px 0 0; opacity: 0.7;"></div>
+                        <div style="padding: 1.5rem;">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <div style="height: 1px; background: #dee2e6; margin: 1.5rem 0;"></div>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skeleton for DIVISION DATA Section -->
+                    <div class="card mb-3" style="border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px 12px 0 0; opacity: 0.7;"></div>
+                        <div style="padding: 1.5rem;">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skeleton-card mb-3" style="height: 20px; width: 40%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                    <div class="skeleton-card mb-3" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                            <div style="height: 1px; background: #dee2e6; margin: 1.5rem 0;"></div>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 60%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skeleton for Q3 Section -->
+                    <div class="card mb-3" style="border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="height: 50px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 12px 12px 0 0; opacity: 0.7;"></div>
+                        <div style="padding: 1.5rem;">
+                            <div class="skeleton-card mb-3" style="height: 20px; width: 50%; border-radius: 4px;"></div>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="skeleton-card mb-2" style="height: 16px; width: 50%; border-radius: 4px;"></div>
+                                    <div class="skeleton-card" style="height: 38px; border-radius: 6px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <style>
+                    .ats-section-card {
+                        border: none;
+                        border-radius: 12px;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                        transition: transform 0.2s, box-shadow 0.2s;
+                        margin-bottom: 1.5rem;
+                        overflow: hidden;
+                    }
+                    .ats-section-card:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+                    }
+                    .ats-section-header {
+                        padding: 1rem 1.25rem;
+                        font-weight: 600;
+                        font-size: 0.95rem;
+                        letter-spacing: 0.5px;
+                        border-bottom: 2px solid rgba(255,255,255,0.2);
+                    }
+                    .ats-section-body {
+                        padding: 1.5rem;
+                        background: white;
+                    }
+                    .ats-subsection-title {
+                        font-size: 0.85rem;
+                        font-weight: 600;
+                        color: #495057;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: 1rem;
+                        padding-bottom: 0.5rem;
+                        border-bottom: 2px solid #e9ecef;
+                    }
+                    .ats-form-group {
+                        margin-bottom: 1rem;
+                    }
+                    .ats-form-label {
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                        color: #6c757d;
+                        margin-bottom: 0.4rem;
+                        text-transform: uppercase;
+                        letter-spacing: 0.3px;
+                    }
+                    .ats-form-input {
+                        border: 2px solid #e9ecef;
+                        border-radius: 6px;
+                        padding: 0.5rem 0.75rem;
+                        font-size: 0.9rem;
+                        transition: all 0.2s;
+                        font-weight: 500;
+                    }
+                    .ats-form-input:focus {
+                        border-color: #667eea;
+                        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+                        outline: none;
+                    }
+                    .ats-divider {
+                        height: 1px;
+                        background: linear-gradient(to right, transparent, #dee2e6, transparent);
+                        margin: 1.5rem 0;
+                    }
+                    .ats-stats-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                        gap: 1rem;
+                        margin-top: 1rem;
+                    }
+                    .skeleton-card {
+                        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+                        background-size: 200% 100%;
+                        animation: loading 1.5s ease-in-out infinite;
+                    }
+                    @keyframes loading {
+                        0% {
+                            background-position: 200% 0;
+                        }
+                        100% {
+                            background-position: -200% 0;
+                        }
+                    }
+                </style>
+
+                <!-- Tabs Navigation -->
+                <ul class="nav nav-tabs mb-3" id="boxesModalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats-pane" type="button" role="tab" aria-controls="stats-pane" aria-selected="true">
+                            <i class="fas fa-chart-bar me-2"></i>Stats & Results
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="dayofweek-tab" data-bs-toggle="tab" data-bs-target="#dayofweek-pane" type="button" role="tab" aria-controls="dayofweek-pane" aria-selected="false">
+                            <i class="fas fa-calendar-day me-2"></i>Day Of Week
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="schedule-tab" data-bs-toggle="tab" data-bs-target="#schedule-pane" type="button" role="tab" aria-controls="schedule-pane" aria-selected="false">
+                            <i class="fas fa-calendar-check me-2"></i>Scheduled Games
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tabs Content -->
+                <div class="tab-content" id="boxesModalTabsContent">
+                    <!-- Tab 1: Stats & Results -->
+                    <div class="tab-pane fade show active" id="stats-pane" role="tabpanel" aria-labelledby="stats-tab">
+                        <!-- RUSHING STATS Section -->
+                        <div class="card ats-section-card">
+                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                <i class="fas fa-running me-2"></i>
+                                RUSHING STATS
+                            </div>
+                            <div class="ats-section-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="ats-subsection-title">
+                                            <i class="fas fa-chart-line me-2 text-primary"></i>Left
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">PPG</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_ppg" placeholder="0">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">FG%</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_fg_percent" placeholder="0.0">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">3PT%</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_3pt_percent" placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="ats-subsection-title">
+                                            <i class="fas fa-chart-bar me-2 text-info"></i>Right
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">3PT%</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_right_3pt_percent" placeholder="0">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">ASST</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_asst" placeholder="0">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">TOPG</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_topg" placeholder="0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ats-divider"></div>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">SU</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_su" placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">ATS</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_ats" placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">2025 WINS</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2025_wins" placeholder="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                <!-- Q3 Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="q3_title_display">Q3 • ATS RESULTS GAMES 9-12 • 2022</span>
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="ats-form-group mb-3">
+                            <label class="ats-form-label">Section Title</label>
+                            <input type="text" class="form-control ats-form-input" id="q3_title" value="Q3 • ATS RESULTS GAMES 9-12 • 2022">
+                            <small class="text-muted">This text will appear as the section header</small>
+                        </div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">HOME</label>
+                                <input type="text" class="form-control ats-form-input" id="q3_home">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">AWAY</label>
+                                <input type="text" class="form-control ats-form-input" id="q3_away">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">FAVS</label>
+                                <input type="text" class="form-control ats-form-input" id="q3_favs">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">DOGS</label>
+                                <input type="text" class="form-control ats-form-input" id="q3_dogs">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ALL FOES Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-globe me-2"></i>
+                        ATS RESULTS vs ALL FOES SINCE 2021
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-home me-2 text-primary"></i>Home Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Home</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_home">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_h_fav">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_h_dog">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Conf</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_h_conf">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-plane me-2 text-info"></i>Away Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">Away</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_away">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Fav</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_a_fav">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Dog</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_a_dog">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Conf</label>
+                                    <input type="text" class="form-control ats-form-input" id="all_a_conf">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ats-divider"></div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Hm off Away</label>
+                                <input type="text" class="form-control ats-form-input" id="all_hm_off_away">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">2nd BB Home</label>
+                                <input type="text" class="form-control ats-form-input" id="all_2nd_bb_home">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Aw off Home</label>
+                                <input type="text" class="form-control ats-form-input" id="all_aw_off_home">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">2nd BB Away</label>
+                                <input type="text" class="form-control ats-form-input" id="all_2nd_bb_away">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DIVISION DATA Section -->
+                <div class="card ats-section-card">
+                    <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        DIVISION DATA SINCE 2021
+                    </div>
+                    <div class="ats-section-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-home me-2 text-primary"></i>Home Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Favs</label>
+                                    <input type="text" class="form-control ats-form-input" id="div_h_favs">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H Dogs</label>
+                                    <input type="text" class="form-control ats-form-input" id="div_h_dogs">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">H vRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="div_h_vrvg">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ats-subsection-title">
+                                    <i class="fas fa-plane me-2 text-info"></i>Away Section
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Favs</label>
+                                    <input type="text" class="form-control ats-form-input" id="div_a_favs">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A Dogs</label>
+                                    <input type="text" class="form-control ats-form-input" id="div_a_dogs">
+                                </div>
+                                <div class="ats-form-group">
+                                    <label class="ats-form-label">A wRvg</label>
+                                    <input type="text" class="form-control ats-form-input" id="div_a_wrvg">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ats-divider"></div>
+                        <div class="ats-stats-grid">
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">Before Div</label>
+                                <input type="text" class="form-control ats-form-input" id="div_before_div">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">2nd BB Div</label>
+                                <input type="text" class="form-control ats-form-input" id="div_2nd_bb_div">
+                            </div>
+                            <div class="ats-form-group">
+                                <label class="ats-form-label">After Div</label>
+                                <input type="text" class="form-control ats-form-input" id="div_after_div">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                    <!-- End of Tab 1: Stats & Results -->
+
+                    <!-- Tab 2: Day Of Week -->
+                    <div class="tab-pane fade" id="dayofweek-pane" role="tabpanel" aria-labelledby="dayofweek-tab">
+                        <!-- DAY OF WEEK Section -->
+                        <div class="card ats-section-card">
+                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="fas fa-calendar-day me-2"></i>
+                                2020 $ATS DAYS OF THE WEEK
+                            </div>
+                            <div class="ats-section-body">
+                                <!-- Days of the Week -->
+                                <div class="ats-subsection-title mb-3">
+                                    <i class="fas fa-calendar-alt me-2 text-primary"></i>Days of the Week
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-3">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Mon</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_mon" placeholder="1-0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Tue</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_tue" placeholder="1-0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Wed</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_wed" placeholder="3-1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Thu</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_thu" placeholder="0-0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Fri</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_fri" placeholder="2-2">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Sat</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_sat" placeholder="0-0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Sun</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_sun" placeholder="0-3">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ats-divider"></div>
+
+                                <!-- Eastern Conference -->
+                                <div class="ats-subsection-title mb-3">
+                                    <i class="fas fa-map-marker-alt me-2 text-info"></i>Eastern Conference
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Atlantic</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_atlantic" placeholder="0-3">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Central</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_central" placeholder="2-3">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">S East</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_seast" placeholder="3-0">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ats-divider"></div>
+
+                                <!-- Western Conference -->
+                                <div class="ats-subsection-title mb-3">
+                                    <i class="fas fa-map-marker-alt me-2 text-warning"></i>Western Conference
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">N West</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_nwest" placeholder="0-0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Pacific</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_pacific" placeholder="0-0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">S West</label>
+                                            <input type="text" class="form-control ats-form-input" id="dow_swest" placeholder="1-0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End of Tab 2: Day Of Week -->
+
+                    <!-- Tab 3: Scheduled Games -->
+                    <div class="tab-pane fade" id="schedule-pane" role="tabpanel" aria-labelledby="schedule-tab">
+                        <!-- SCHEDULED GAMES Section -->
+                        <div class="card ats-section-card">
+                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="fas fa-calendar-check me-2"></i>
+                                SCHEDULED GAMES
+                            </div>
+                            <div class="ats-section-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0">Game Schedule</h6>
+                                    <button type="button" class="btn btn-sm btn-success" id="addScheduledGameBtn">
+                                        <i class="fas fa-plus me-1"></i>Add Game
+                                    </button>
+                                </div>
+                                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                                    <table class="table table-bordered table-sm table-hover" id="scheduledGamesTable" style="margin-bottom: 0;">
+                                        <thead class="table-light" style="position: sticky; top: 0; z-index: 10; background-color: #f8f9fa;">
+                                            <tr>
+                                                <th style="min-width: 280px;">SITE/FOE</th>
+                                                <th style="min-width: 60px;">RVNG</th>
+                                                <th style="min-width: 120px;">DATE</th>
+                                                <th style="min-width: 50px;">SU</th>
+                                                <th style="min-width: 100px;">PF-PA</th>
+                                                <th style="min-width: 70px;">LINE</th>
+                                                <th style="min-width: 70px;">ROLE</th>
+                                                <th style="min-width: 70px;">OU</th>
+                                                <th style="min-width: 90px;">OU Result</th>
+                                                <th style="min-width: 80px;">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="scheduledGamesBody">
+                                            <!-- Games will be added here dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End of Tab 2: Scheduled Games -->
+                </div>
+                <!-- End of Tabs Content -->
+                
+            </div>
+            <div class="modal-footer bg-white border-top border-2">
+                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-primary px-4" id="saveBoxesBtn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
     
 @endsection

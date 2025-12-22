@@ -14,7 +14,7 @@ use App\Http\Controllers\CbftouchdownManageController;
 use App\Http\Controllers\NfltouchdownManageController;
 use App\Http\Controllers\PreviousScoreController;
 use App\Http\Controllers\ExpertsController;
-use App\Http\Controllers\TestAdminController;
+use App\Http\Controllers\TeamsController;
 
 
 /*
@@ -117,6 +117,7 @@ Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
 Route::get('/nfltouchdown2025', 'nfltouchdownController@index2025_reg');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');
 
+Route::get('/nbatouchdown2025', 'nbatouchdownController@index2025_reg');
 
 Route::get('/nba2mins', 'NBAmins@index');
 Route::get('/nba2minsou', 'NBAmins@nba2minsou');
@@ -209,35 +210,22 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/fetchSettings_nba4', [AdminController::class, 'fetchSettings_nba4'])->name('fetchSettings_nba4');	
 	Route::get('/editSettings_nba4', [AdminController::class, 'editSettings_nba4'])->name('editSettings_nba4');
 	Route::post('/updateSettings_nba4', [AdminController::class, 'updateSettings_nba4'])->name('updateSettings_nba4');
+	Route::get('/nba4/{id}/get-boxes', [AdminController::class, 'getNba4Boxes'])->name('nba4.getBoxes')->middleware('auth');
+	Route::post('/nba4/{id}/save-boxes', [AdminController::class, 'saveNba4Boxes'])->name('nba4.saveBoxes')->middleware('auth');
+	Route::get('/nba4/get-teams', [AdminController::class, 'getNba4Teams'])->name('nba4.getTeams')->middleware('auth');
 
 	Route::get('/nfl4', [AdminController::class, 'nfl4'])->name('nfl4')->middleware('auth');
-	//Test
-	Route::get('/nfl4test', [TestAdminController::class, 'nfl4test'])->name('nfl4test')->middleware('auth');
-	//
+	Route::get('/nfl4test', [AdminController::class, 'nfl4test'])->name('nfl4test')->middleware('auth');
 	Route::post('/nfl4/nfl4update', 'AdminController@nfl4update')->name('nfl4.nfl4update')->middleware('auth');
-	//test
-	Route::post('/nfl4/nfl4updatetest', 'TestAdminController@nfl4updatetest')->name('nfl4.nfl4updatetest')->middleware('auth');
-	//
 	Route::post('/nfl4/nfl4clear', 'AdminController@nfl4clear')->name('nfl4.nfl4clear')->middleware('auth');
-	//test
-	Route::post('/nfl4/nfl4cleartest', 'TestAdminController@nfl4cleartest')->name('nfl4.nfl4cleartest')->middleware('auth');
-	//
 	Route::post('/nfl4/setyesterday_nfl4', 'AdminController@setyesterday_nfl4')->name('nfl4.setyesterday_nfl4')->middleware('auth');	
-	Route::get('/fetchSettings_nfl4', [AdminController::class, 'fetchSettings_nfl4'])->name('fetchSettings_nfl4')->middleware('auth');
-	//test
-	Route::get('/fetchSettings_nfl4test', [TestAdminController::class, 'fetchSettings_nfl4test'])->name('fetchSettings_nfl4test')->middleware('auth');	
-	//
+	Route::get('/fetchSettings_nfl4', [AdminController::class, 'fetchSettings_nfl4'])->name('fetchSettings_nfl4')->middleware('auth');	
 	Route::get('/editSettings_nfl4', [AdminController::class, 'editSettings_nfl4'])->name('editSettings_nfl4')->middleware('auth');
-	//test
-	Route::get('/editSettings_nfl4test', [TestAdminController::class, 'editSettings_nfl4test'])->name('editSettings_nfl4test')->middleware('auth');
-	//
 	Route::post('/updateSettings_nfl4', [AdminController::class, 'updateSettings_nfl4'])->name('updateSettings_nfl4')->middleware('auth');
 	Route::get('/nfl4/{id}/edit-tendencies', [AdminController::class, 'editNfl4Tendencies'])->name('nfl4.editTendencies')->middleware('auth');
 	Route::post('/nfl4/{id}/save-tendencies', [AdminController::class, 'saveNfl4Tendencies'])->name('nfl4.saveTendencies')->middleware('auth');
 	Route::get('/nfl4/{id}/get-boxes', [AdminController::class, 'getNfl4Boxes'])->name('nfl4.getBoxes')->middleware('auth');
-	//Test
-	Route::get('/nfl4/{id}/get-boxes-test', [TestAdminController::class, 'getNfl4Boxestest'])->name('nfl4.getBoxestest')->middleware('auth');
-	//
+	Route::get('/nfl4/{id}/get-boxes-test', [AdminController::class, 'getNfl4Boxestest'])->name('nfl4.getBoxestest')->middleware('auth');
 	Route::post('/nfl4/{id}/save-boxes', [AdminController::class, 'saveNfl4Boxes'])->name('nfl4.saveBoxes')->middleware('auth');
 	Route::post('/nfl4/{id}/save-boxes-test', [AdminController::class, 'saveNfl4Boxestest'])->name('nfl4.saveBoxestest')->middleware('auth');
 	
