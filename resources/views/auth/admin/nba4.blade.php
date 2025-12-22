@@ -364,10 +364,10 @@
                                                                         <!-- Clear Button with Icon -->
                                                                         <button class="btn btn-warning btn-clear">
                                                                             <i class="fas fa-trash-alt"></i> Clear
-                                                                        </button>
+                                                                        <!-- </button>
                                                                             <button class="btn btn-warning btn-sm btn-scheduled">
                                                                             <i class="fas fa-calendar-alt"></i> TEST
-                                                                        </button>
+                                                                        </button> -->
                                                                     </td>
                                                                     
                                                                 </tr>
@@ -1333,8 +1333,12 @@ function hide_load(){
             }
         }
         
+        // Get row count for numbering
+        const rowCount = $('#scheduledGamesBody tr').length + 1;
+        
         const row = `
             <tr data-row-id="${rowId}">
+                <td style="text-align: center; font-weight: 600; color: #6c757d;">${rowCount}</td>
                 <td>
                     <div class="d-flex gap-2">
                         <select class="form-select form-select-sm" name="opponent_prefix" style="flex: 0 0 100px;">
@@ -1414,7 +1418,16 @@ function hide_load(){
     // Remove game row handler
     $(document).on('click', '.remove-game-row', function() {
         $(this).closest('tr').remove();
+        // Update row numbers after removal
+        updateRowNumbers();
     });
+    
+    // Update row numbers function
+    function updateRowNumbers() {
+        $('#scheduledGamesBody tr').each(function(index) {
+            $(this).find('td:first').text(index + 1);
+        });
+    }
     
     });
 </script>
@@ -2019,6 +2032,7 @@ function hide_load(){
                                     <table class="table table-bordered table-sm table-hover" id="scheduledGamesTable" style="margin-bottom: 0;">
                                         <thead class="table-light" style="position: sticky; top: 0; z-index: 10; background-color: #f8f9fa;">
                                             <tr>
+                                                <th style="min-width: 40px; text-align: center;">#</th>
                                                 <th style="min-width: 280px;">SITE/FOE</th>
                                                 <th style="min-width: 60px;">RVNG</th>
                                                 <th style="min-width: 120px;">DATE</th>
