@@ -1910,47 +1910,47 @@ function hide_load(){
                                 <div class="ats-subsection-title mb-3">
                                     <i class="fas fa-calendar-alt me-2 text-primary"></i>Days of the Week
                                 </div>
-                                <div class="row g-3 mb-4">
-                                    <div class="col-md-3">
+                                <div class="row g-2 mb-4">
+                                    <div class="col">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Mon</label>
-                                            <input type="text" class="form-control ats-form-input" id="dow_mon" placeholder="1-0">
+                                            <input type="text" class="form-control ats-form-input" id="dow_mon" placeholder="1">
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Tue</label>
-                                            <input type="text" class="form-control ats-form-input" id="dow_tue" placeholder="1-0">
+                                            <input type="text" class="form-control ats-form-input" id="dow_tue" placeholder="1">
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Wed</label>
-                                            <input type="text" class="form-control ats-form-input" id="dow_wed" placeholder="3-1">
+                                            <input type="text" class="form-control ats-form-input" id="dow_wed" placeholder="1">
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Thu</label>
-                                            <input type="text" class="form-control ats-form-input" id="dow_thu" placeholder="0-0">
+                                            <input type="text" class="form-control ats-form-input" id="dow_thu" placeholder="1">
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Fri</label>
-                                            <input type="text" class="form-control ats-form-input" id="dow_fri" placeholder="2-2">
+                                            <input type="text" class="form-control ats-form-input" id="dow_fri" placeholder="1">
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Sat</label>
-                                            <input type="text" class="form-control ats-form-input" id="dow_sat" placeholder="0-0">
+                                            <input type="text" class="form-control ats-form-input" id="dow_sat" placeholder="1">
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Sun</label>
-                                            <input type="text" class="form-control ats-form-input" id="dow_sun" placeholder="0-3">
+                                            <input type="text" class="form-control ats-form-input" id="dow_sun" placeholder="1">
                                         </div>
                                     </div>
                                 </div>
