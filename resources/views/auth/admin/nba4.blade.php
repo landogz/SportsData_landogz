@@ -820,7 +820,6 @@ $(document).on('click', '.set_yesterday', function(e) {
                     _token: csrf  // Include the CSRF token for security
                 },
                 success: function(response) {
-                    console.log(response);
                     if (response.success) {
                         Swal.fire(
                             'Updated!',
@@ -1060,6 +1059,8 @@ function hide_load(){
                         if (data.days_of_week.nwest != null && data.days_of_week.nwest !== '') $('#dow_nwest').val(data.days_of_week.nwest);
                         if (data.days_of_week.pacific != null && data.days_of_week.pacific !== '') $('#dow_pacific').val(data.days_of_week.pacific);
                         if (data.days_of_week.swest != null && data.days_of_week.swest !== '') $('#dow_swest').val(data.days_of_week.swest);
+                        if (data.days_of_week.active_division_east != null && data.days_of_week.active_division_east !== '') $('#dow_active_division_east').val(data.days_of_week.active_division_east);
+                        if (data.days_of_week.active_division_west != null && data.days_of_week.active_division_west !== '') $('#dow_active_division_west').val(data.days_of_week.active_division_west);
                     }
                     
                     // Scheduled Games section
@@ -1206,7 +1207,9 @@ function hide_load(){
                 seast: $('#dow_seast').val(),
                 nwest: $('#dow_nwest').val(),
                 pacific: $('#dow_pacific').val(),
-                swest: $('#dow_swest').val()
+                swest: $('#dow_swest').val(),
+                active_division_east: $('#dow_active_division_east').val(),
+                active_division_west: $('#dow_active_division_west').val()
             },
             scheduled_games: getScheduledGamesData()
         };
@@ -1951,6 +1954,37 @@ function hide_load(){
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">Sun</label>
                                             <input type="text" class="form-control ats-form-input" id="dow_sun" placeholder="1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ats-divider"></div>
+
+                                <!-- Active Divisions -->
+                                <div class="ats-subsection-title mb-3">
+                                    <i class="fas fa-star me-2 text-warning"></i>Active Divisions
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Eastern Conference Active</label>
+                                            <select class="form-select ats-form-input" id="dow_active_division_east">
+                                                <option value="">-- Select Division --</option>
+                                                <option value="Atlantic">Atlantic</option>
+                                                <option value="Central">Central</option>
+                                                <option value="S East">S East</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Western Conference Active</label>
+                                            <select class="form-select ats-form-input" id="dow_active_division_west">
+                                                <option value="">-- Select Division --</option>
+                                                <option value="N West">N West</option>
+                                                <option value="Pacific">Pacific</option>
+                                                <option value="S West">S West</option>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
