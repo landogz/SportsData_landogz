@@ -1483,10 +1483,18 @@ function hide_load(){
     function initializeSortable() {
         const tbody = document.getElementById('scheduledGamesBody');
         if (tbody && !sortableInstance) {
+            // Find the scrollable container (table-responsive div)
+            const scrollableContainer = tbody.closest('.table-responsive');
+            
             sortableInstance = new Sortable(tbody, {
                 handle: '.drag-handle',
                 animation: 150,
                 ghostClass: 'sortable-ghost',
+                scroll: scrollableContainer || true,
+                scrollSensitivity: 50,
+                scrollSpeed: 20,
+                bubbleScroll: true,
+                forceFallback: false,
                 onEnd: function(evt) {
                     // Update row numbers after drag ends
                     updateRowNumbers();
@@ -1539,9 +1547,9 @@ function hide_load(){
 
 <!-- Boxes Modal -->
 <div class="modal fade" id="boxesModal" tabindex="-1" aria-labelledby="boxesModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable" style="max-width: 95%; width: 95%;">
-        <div class="modal-content shadow-lg border-0">
-            <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="modal-dialog modal-dialog-scrollable" style="max-width: 95%; width: 95%; height: 95vh; max-height: 95vh; margin: 2.5vh auto;">
+        <div class="modal-content shadow-lg border-0" style="height: 100%; display: flex; flex-direction: column;">
+            <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-shrink: 0;">
                 <div class="d-flex align-items-center">
                     <i class="fas fa-chart-line me-2 fs-5"></i>
                     <h5 class="modal-title mb-0 fw-bold" id="boxesModalLabel">Edit ATS Results</h5>
@@ -1549,7 +1557,7 @@ function hide_load(){
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body bg-light" style="max-height: 75vh; overflow-y: auto; position: relative;">
+            <div class="modal-body bg-light" style="flex: 1; overflow-y: auto; position: relative; min-height: 0;">
                 <input type="hidden" id="boxes_team_id" value="">
                 
                 <!-- Loading Overlay with Skeleton Cards -->
@@ -1763,9 +1771,9 @@ function hide_load(){
                 </ul>
 
                 <!-- Tabs Content -->
-                <div class="tab-content" id="boxesModalTabsContent">
+                <div class="tab-content" id="boxesModalTabsContent" style="flex: 1; min-height: 0; display: flex; flex-direction: column;">
                     <!-- Tab 1: Stats & Results -->
-                    <div class="tab-pane fade show active" id="stats-pane" role="tabpanel" aria-labelledby="stats-tab">
+                    <div class="tab-pane fade show active" id="stats-pane" role="tabpanel" aria-labelledby="stats-tab" style="height: 100%; display: flex; flex-direction: column; overflow-y: auto;">
                         <!-- RUSHING STATS Section -->
                         <div class="card ats-section-card">
                             <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
@@ -2003,7 +2011,7 @@ function hide_load(){
                     <!-- End of Tab 1: Stats & Results -->
 
                     <!-- Tab 2: Day Of Week -->
-                    <div class="tab-pane fade" id="dayofweek-pane" role="tabpanel" aria-labelledby="dayofweek-tab">
+                    <div class="tab-pane fade" id="dayofweek-pane" role="tabpanel" aria-labelledby="dayofweek-tab" style="height: 100%; display: flex; flex-direction: column; overflow-y: auto;">
                         <!-- DAY OF WEEK Section -->
                         <div class="card ats-section-card">
                             <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
@@ -2150,21 +2158,21 @@ function hide_load(){
                     <!-- End of Tab 2: Day Of Week -->
 
                     <!-- Tab 3: Scheduled Games -->
-                    <div class="tab-pane fade" id="schedule-pane" role="tabpanel" aria-labelledby="schedule-tab">
+                    <div class="tab-pane fade" id="schedule-pane" role="tabpanel" aria-labelledby="schedule-tab" style="height: 100%; display: flex; flex-direction: column;">
                         <!-- SCHEDULED GAMES Section -->
-                        <div class="card ats-section-card">
-                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="card ats-section-card" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-shrink: 0;">
                                 <i class="fas fa-calendar-check me-2"></i>
                                 SCHEDULED GAMES
                             </div>
-                            <div class="ats-section-body">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="ats-section-body" style="flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden;">
+                                <div class="d-flex justify-content-between align-items-center mb-3" style="flex-shrink: 0;">
                                     <h6 class="mb-0">Game Schedule</h6>
                                     <button type="button" class="btn btn-sm btn-success" id="addScheduledGameBtn">
                                         <i class="fas fa-plus me-1"></i>Add Game
                                     </button>
                                 </div>
-                                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                                <div class="table-responsive" style="flex: 1; overflow-y: auto; min-height: 0;">
                                     <table class="table table-bordered table-sm table-hover" id="scheduledGamesTable" style="margin-bottom: 0;">
                                         <thead class="table-light" style="position: sticky; top: 0; z-index: 10; background-color: #f8f9fa;">
                                             <tr>
@@ -2195,7 +2203,7 @@ function hide_load(){
                 <!-- End of Tabs Content -->
                 
             </div>
-            <div class="modal-footer bg-white border-top border-2">
+            <div class="modal-footer bg-white border-top border-2" style="flex-shrink: 0;">
                 <button type="button" class="btn btn-light border" data-bs-dismiss="modal">
                     <i class="fas fa-times me-2"></i>Cancel
                 </button>
