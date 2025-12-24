@@ -776,38 +776,15 @@ public function setyesterday_nfl4(Request $request)
             DB::table('nfl4s')->insert($yesterdayData);
         }
 
-        // Step 3: Get favs from team_id = 0 before resetting
-        $favsData = DB::table('nfl4s')
-            ->where('game', 'today')
-            ->where('team_id', 0)
-            ->value('favs');
-
-        // Step 4: Reset all 'today' records (including team_id = 0)
+        // Step 3: Reset only Active, Series, and Status fields for 'today' records
         $updated = DB::table('nfl4s')
             ->where('game', 'today')
             ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
             ->update([
-                'line' => null,
-                'home' => null,
-                'away' => null,
-                'day' => null,
-                'favs' => null,
-                'dogs' => null,
-                'foe' => null,
-                'foe_play' => null,
                 'status' => null,
                 'series' => null,
                 'Active' => 'no',
-                'dup_line' => null,
             ]);
-
-        // Step 5: Restore favs field for team_id = 0
-        if ($favsData !== null) {
-            DB::table('nfl4s')
-                ->where('game', 'today')
-                ->where('team_id', 0)
-                ->update(['favs' => $favsData]);
-        }
 
         return response()->json([
             'success' => true, 
@@ -1490,23 +1467,14 @@ public function setyesterday_cfb4(Request $request)
             DB::table('cfb4s')->insert($yesterdayData);
         }
 
-        // Step 3: Reset all 'today' records (including team_id = 0)
+        // Step 3: Reset only Active, Series, and Status fields for 'today' records
         $updated = DB::table('cfb4s')
             ->where('game', 'today')
             ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
             ->update([
-                'line' => null,
-                'home' => null,
-                'away' => null,
-                'day' => null,
-                'favs' => null,
-                'dogs' => null,
-                'foe' => null,
-                'foe_play' => null,
-                'series' => null,
                 'status' => null,
+                'series' => null,
                 'Active' => 'no',
-                'dup_line' => null,
             ]);
 
         return response()->json([
