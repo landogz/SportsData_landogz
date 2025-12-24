@@ -1056,91 +1056,150 @@ data-bs-backdrop="static" aria-hidden="true">
             <div class="card-body">
               <form id="backpageDataForm">
                 @csrf
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_last_week_home">Last Week Home</label>
-                      <input type="text" class="form-control" id="bp_last_week_home" name="last_week_home" placeholder="4-9">
+                
+                <style>
+                  .backpage-boxes-row {
+                    display: flex;
+                    gap: 1.5rem;
+                    margin-bottom: 1.5rem;
+                  }
+                  
+                  .backpage-stat-box {
+                    border: 2px solid #A3B1C4;
+                    border-radius: 15px;
+                    padding: 1.5rem 2rem;
+                    background-color: #ffffff;
+                    flex: 1;
+                  }
+                  
+                  .backpage-stat-item {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 0.75rem 0;
+                    border-bottom: 1px solid #e9ecef;
+                  }
+                  
+                  .backpage-stat-item:last-child {
+                    border-bottom: none;
+                  }
+                  
+                  .backpage-stat-label {
+                    font-weight: 600;
+                    color: #495057;
+                    font-size: 0.95rem;
+                    margin: 0;
+                  }
+                  
+                  .backpage-stat-input {
+                    border: none;
+                    border-bottom: 1px solid #A3B1C4;
+                    border-radius: 0;
+                    padding: 0.25rem 0.5rem;
+                    text-align: center;
+                    font-weight: 600;
+                    color: #495057;
+                    font-size: 0.95rem;
+                    width: 80px;
+                    background: transparent;
+                  }
+                  
+                  .backpage-stat-input:focus {
+                    outline: none;
+                    border-bottom: 2px solid #007bff;
+                    background: #f8f9fa;
+                  }
+                  
+                  .backpage-stat-group {
+                    margin-bottom: 1rem;
+                  }
+                  
+                  .backpage-stat-group:last-child {
+                    margin-bottom: 0;
+                  }
+                  
+                  @media (max-width: 992px) {
+                    .backpage-boxes-row {
+                      flex-direction: column;
+                    }
+                  }
+                </style>
+                
+                <div class="backpage-boxes-row">
+                  <!-- Box 1: Home Team Statistics -->
+                  <div class="backpage-stat-box">
+                    <div class="backpage-stat-group">
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_last_week_home">Last Week Home</label>
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_home" name="last_week_home" placeholder="4-9">
+                      </div>
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_ytd_home">YTD Home</label>
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_home" name="ytd_home" placeholder="36-39">
+                      </div>
+                    </div>
+                    <div class="backpage-stat-group">
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_last_week_hfs">Last Week HF's</label>
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_hfs" name="last_week_hfs" placeholder="3-7">
+                      </div>
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_ytd_home_favs">YTD Home Favs</label>
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_home_favs" name="ytd_home_favs" placeholder="25-23">
+                      </div>
                     </div>
                   </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_ytd_home">YTD Home</label>
-                      <input type="text" class="form-control" id="bp_ytd_home" name="ytd_home" placeholder="36-39">
+                  
+                  <!-- Box 2: Underdog Statistics -->
+                  <div class="backpage-stat-box">
+                    <div class="backpage-stat-group">
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_last_week_dogs">Last Week Dogs</label>
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_dogs" name="last_week_dogs" placeholder="8-6">
+                      </div>
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_ytd_dogs">YTD Dogs</label>
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_dogs" name="ytd_dogs" placeholder="36-42">
+                      </div>
+                    </div>
+                    <div class="backpage-stat-group">
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_last_week_hds">Last Week HD's</label>
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_hds" name="last_week_hds" placeholder="1-2">
+                      </div>
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_ytd_home_dogs">YTD Home Dogs</label>
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_home_dogs" name="ytd_home_dogs" placeholder="11-16">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Box 3: Straight Up Results -->
+                  <div class="backpage-stat-box">
+                    <div class="backpage-stat-group">
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_last_week_sufl">Last Week SuFL</label>
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_sufl" name="last_week_sufl" placeholder="2-3">
+                      </div>
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_ytd_su_fav_loss">YTD Su Fav Loss</label>
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_su_fav_loss" name="ytd_su_fav_loss" placeholder="9-8">
+                      </div>
+                    </div>
+                    <div class="backpage-stat-group">
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_last_week_sudw">Last Week SuDW</label>
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_sudw" name="last_week_sudw" placeholder="1-2">
+                      </div>
+                      <div class="backpage-stat-item">
+                        <label class="backpage-stat-label" for="bp_ytd_su_dog_win">YTD Su Dog Win</label>
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_su_dog_win" name="ytd_su_dog_win" placeholder="7-8">
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_last_week_hfs">Last Week HF's</label>
-                      <input type="text" class="form-control" id="bp_last_week_hfs" name="last_week_hfs" placeholder="3-7">
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_ytd_home_favs">YTD Home Favs</label>
-                      <input type="text" class="form-control" id="bp_ytd_home_favs" name="ytd_home_favs" placeholder="25-23">
-                    </div>
-                  </div>
-                </div>
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_last_week_dogs">Last Week Dogs</label>
-                      <input type="text" class="form-control" id="bp_last_week_dogs" name="last_week_dogs" placeholder="8-6">
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_ytd_dogs">YTD Dogs</label>
-                      <input type="text" class="form-control" id="bp_ytd_dogs" name="ytd_dogs" placeholder="36-42">
-                    </div>
-                  </div>
-                </div>
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_last_week_hds">Last Week HD's</label>
-                      <input type="text" class="form-control" id="bp_last_week_hds" name="last_week_hds" placeholder="1-2">
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_ytd_home_dogs">YTD Home Dogs</label>
-                      <input type="text" class="form-control" id="bp_ytd_home_dogs" name="ytd_home_dogs" placeholder="11-16">
-                    </div>
-                  </div>
-                </div>
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_last_week_sufl">Last Week SuFL</label>
-                      <input type="text" class="form-control" id="bp_last_week_sufl" name="last_week_sufl" placeholder="2-3">
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_ytd_su_fav_loss">YTD Su Fav Loss</label>
-                      <input type="text" class="form-control" id="bp_ytd_su_fav_loss" name="ytd_su_fav_loss" placeholder="9-8">
-                    </div>
-                  </div>
-                </div>
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_last_week_sudw">Last Week SuDW</label>
-                      <input type="text" class="form-control" id="bp_last_week_sudw" name="last_week_sudw" placeholder="1-2">
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="bp_ytd_su_dog_win">YTD Su Dog Win</label>
-                      <input type="text" class="form-control" id="bp_ytd_su_dog_win" name="ytd_su_dog_win" placeholder="7-8">
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
+                
+                <div class="row mt-4">
                   <div class="col-md-12">
                     <button type="submit" class="btn btn-success">
                       <i class="fas fa-save me-2"></i>Save Backpage Data
