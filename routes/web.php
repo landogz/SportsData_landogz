@@ -228,6 +228,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/nfl4/{id}/get-boxes-test', [AdminController::class, 'getNfl4Boxestest'])->name('nfl4.getBoxestest')->middleware('auth');
 	Route::post('/nfl4/{id}/save-boxes', [AdminController::class, 'saveNfl4Boxes'])->name('nfl4.saveBoxes')->middleware('auth');
 	Route::post('/nfl4/{id}/save-boxes-test', [AdminController::class, 'saveNfl4Boxestest'])->name('nfl4.saveBoxestest')->middleware('auth');
+	Route::get('/nfl4/get-backpage-data', [AdminController::class, 'getNfl4BackpageData'])->name('nfl4.getBackpageData')->middleware('auth');
+	Route::post('/nfl4/save-backpage-data', [AdminController::class, 'saveNfl4BackpageData'])->name('nfl4.saveBackpageData')->middleware('auth');
 	
 
 	//NBA TEST
