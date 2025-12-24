@@ -1466,11 +1466,10 @@ $(document).on('click', '.set_yesterday', function(e) {
                     _token: csrf  // Include the CSRF token for security
                 },
                 success: function(response) {
-                    console.log(response);
                     if (response.success) {
                         Swal.fire(
                             'Updated!',
-                            'All game dates have been set to yesterday.',
+                            'All game dates have been set to yesterday. Favs data has been preserved.',
                             'success'
                         );
                         // Optionally, refresh the page or update the UI as needed
@@ -1487,7 +1486,6 @@ $(document).on('click', '.set_yesterday', function(e) {
                 },
                 error: function(xhr, textStatus, errorThrown) {
                     // Handle error in case of AJAX failure
-                    console.error(xhr.responseText);
                     Swal.fire(
                         'Error!',
                         'There was an error processing your request.',
@@ -1709,7 +1707,6 @@ function hide_load(){
                 }
             },
             error: function (xhr, status, error) {
-                console.error('Error updating foe:', error);
                 toastr.error('An error occurred while updating foe.', 'Error', {
                     positionClass: 'toast-top-right',
                     timeOut: 5000
@@ -2205,7 +2202,7 @@ function hide_load(){
                 }
             },
             error: function() {
-                console.error('Failed to load backpage data');
+                // Failed to load backpage data
             }
         });
     }
