@@ -89,7 +89,7 @@
 <div class="single-sidebar" style="display: flex;justify-content: center;flex-direction: column;    align-items: center;padding: 10px 0px;">
     {{-- <h4 class="title">Conference Tipoff</h4> --}}
     <img src="{{ asset('img/blog/blog.jpg') }}" alt="" class="clickable-image" style="width: 100%;height: auto;" onclick="openLightbox('{{ asset('img/blog/blog.jpg') }}')">
-    <h4 class="" style="margin-top: 20px;">Tipoff Sept 14th</h4>
+    <h4 class="" style="margin-top: 20px;">Kickoff 12/19</h4>
     {{-- <img src="{{ asset('img/blog/four1.jpg') }}" alt="" style="width: 80%;height: auto;"><br>
     <img src="{{ asset('img/blog/four3.jpg') }}" alt="" style="width: 80%;height: auto;"> --}}
     <style>
