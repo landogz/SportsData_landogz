@@ -1381,13 +1381,13 @@ padding: 0px;
                   <div class="box-hr-line mt-2">
                     <div class="box-lightblue-small home mt-3">
                       <ul class="list-unstyled mb-3">
-                        <li><h6>Last Week Home: 4-9</h6></li>
-                        <li><h6>YTD Home:  36-39</h6></li>
+                        <li><h6>Last Week Home: <span id="bp_last_week_home_display">{{ $backpageData['last_week_home'] ?? '4-9' }}</span></h6></li>
+                        <li><h6>YTD Home:  <span id="bp_ytd_home_display">{{ $backpageData['ytd_home'] ?? '36-39' }}</span></h6></li>
                       </ul>
 
                       <ul class="list-unstyled">
-                        <li><h6>Last Week HF’s: 3-7</h6></li>
-                        <li><h6>YTD Home Favs:  25-23</h6></li>
+                        <li><h6>Last Week HF's: <span id="bp_last_week_hfs_display">{{ $backpageData['last_week_hfs'] ?? '3-7' }}</span></h6></li>
+                        <li><h6>YTD Home Favs:  <span id="bp_ytd_home_favs_display">{{ $backpageData['ytd_home_favs'] ?? '25-23' }}</span></h6></li>
                       </ul>
                     </div>
                   </div>
@@ -1415,13 +1415,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week Dogs: 8-6</h6></li>
-                      <li><h6>YTD Dogs: 36-42</h6></li>
+                      <li><h6>Last Week Dogs: <span id="bp_last_week_dogs_display">{{ $backpageData['last_week_dogs'] ?? '8-6' }}</span></h6></li>
+                      <li><h6>YTD Dogs: <span id="bp_ytd_dogs_display">{{ $backpageData['ytd_dogs'] ?? '36-42' }}</span></h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week HD’s: 1-2</h6></li>
-                      <li><h6>YTD Home Dogs:  11-16</h6></li>
+                      <li><h6>Last Week HD's: <span id="bp_last_week_hds_display">{{ $backpageData['last_week_hds'] ?? '1-2' }}</span></h6></li>
+                      <li><h6>YTD Home Dogs:  <span id="bp_ytd_home_dogs_display">{{ $backpageData['ytd_home_dogs'] ?? '11-16' }}</span></h6></li>
                     </ul>
                   </div>
               </div>
@@ -1447,13 +1447,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week SuFL: 2-3</h6></li>
-                      <li><h6>YTD Su Fav Loss:	9-8</h6></li>
+                      <li><h6>Last Week SuFL: <span id="bp_last_week_sufl_display">{{ $backpageData['last_week_sufl'] ?? '2-3' }}</span></h6></li>
+                      <li><h6>YTD Su Fav Loss:	<span id="bp_ytd_su_fav_loss_display">{{ $backpageData['ytd_su_fav_loss'] ?? '9-8' }}</span></h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week SuDW: 1-2</h6></li>
-                      <li><h6>YTD Su Dog Win:	7-8</h6></li>
+                      <li><h6>Last Week SuDW: <span id="bp_last_week_sudw_display">{{ $backpageData['last_week_sudw'] ?? '1-2' }}</span></h6></li>
+                      <li><h6>YTD Su Dog Win:	<span id="bp_ytd_su_dog_win_display">{{ $backpageData['ytd_su_dog_win'] ?? '7-8' }}</span></h6></li>
                     </ul>
                   </div>
               </div>

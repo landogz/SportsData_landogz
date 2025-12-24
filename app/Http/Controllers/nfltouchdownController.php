@@ -618,7 +618,22 @@ $teamStats[$teamName] = $baseQuery
         $headerWingsData[$fileKey] = $divisions->get($divisionName);
     }
 
-    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData','rushingStatsData','headerWingsData'));
+    // Get backpage data from nfl4s table where team_id = 0
+    $backpageData = [];
+    $backpageRecord = DB::table('nfl4s')
+        ->select('favs')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->first();
+    
+    if ($backpageRecord && $backpageRecord->favs) {
+        $decoded = json_decode($backpageRecord->favs, true);
+        if ($decoded && is_array($decoded)) {
+            $backpageData = $decoded;
+        }
+    }
+
+    return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit','tendenciesData','boxesData','rushingStatsData','headerWingsData','backpageData'));
    
     // return view('pages.nfltouchdown-2025_reg', compact('fourcorewinCount','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    

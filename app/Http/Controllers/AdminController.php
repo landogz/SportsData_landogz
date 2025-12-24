@@ -2128,6 +2128,97 @@ public function saveNfl4Boxes(Request $request, $id)
         ], 500);
     }
 }
+
+public function getNfl4BackpageData()
+{
+    try {
+        // Get backpage data from nfl4s table where team_id = 0
+        $record = DB::table('nfl4s')
+            ->select('favs')
+            ->where('team_id', 0)
+            ->where('game', 'today')
+            ->first();
+        
+        $backpageData = [];
+        if ($record && $record->favs) {
+            $decoded = json_decode($record->favs, true);
+            if ($decoded && is_array($decoded)) {
+                $backpageData = $decoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $backpageData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading backpage data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveNfl4BackpageData(Request $request)
+{
+    try {
+        $backpageData = $request->input('backpage_data', []);
+        
+        if (empty($backpageData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Convert to JSON
+        $backpageDataJson = json_encode($backpageData);
+        
+        // Find or create record with team_id = 0
+        $record = DB::table('nfl4s')
+            ->where('team_id', 0)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            // Create new record if it doesn't exist
+            DB::table('nfl4s')->insert([
+                'team_id' => 0,
+                'game' => 'today',
+                'favs' => $backpageDataJson,
+                'Active' => 'no',
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'dogs' => null
+            ]);
+        } else {
+            // Update existing record
+            DB::table('nfl4s')
+                ->where('team_id', 0)
+                ->where('game', 'today')
+                ->update(['favs' => $backpageDataJson]);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Backpage data saved successfully',
+            'data' => $backpageData
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving NFL4 backpage data: ' . $e->getMessage(), [
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving backpage data: ' . $e->getMessage()
+        ], 500);
+    }
+}
 ///TESTT
 
 public function saveNfl4Boxestest(Request $request, $id)

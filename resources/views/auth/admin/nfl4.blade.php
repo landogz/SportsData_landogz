@@ -748,6 +748,11 @@ data-bs-backdrop="static" aria-hidden="true">
             <i class="fas fa-chart-line me-2"></i>Margins
           </button>
         </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="backpage-tab" data-bs-toggle="tab" data-bs-target="#backpage" type="button" role="tab" aria-controls="backpage" aria-selected="false">
+            <i class="fas fa-file-alt me-2"></i>Backpage Data
+          </button>
+        </li>
       </ul>
 
       <!-- Tab Content -->
@@ -1038,6 +1043,111 @@ data-bs-backdrop="static" aria-hidden="true">
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backpage Data Tab -->
+        <div class="tab-pane fade" id="backpage" role="tabpanel" aria-labelledby="backpage-tab">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="mb-0">Backpage Data</h6>
+            </div>
+            <div class="card-body">
+              <form id="backpageDataForm">
+                @csrf
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_last_week_home">Last Week Home</label>
+                      <input type="text" class="form-control" id="bp_last_week_home" name="last_week_home" placeholder="4-9">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_ytd_home">YTD Home</label>
+                      <input type="text" class="form-control" id="bp_ytd_home" name="ytd_home" placeholder="36-39">
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_last_week_hfs">Last Week HF's</label>
+                      <input type="text" class="form-control" id="bp_last_week_hfs" name="last_week_hfs" placeholder="3-7">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_ytd_home_favs">YTD Home Favs</label>
+                      <input type="text" class="form-control" id="bp_ytd_home_favs" name="ytd_home_favs" placeholder="25-23">
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_last_week_dogs">Last Week Dogs</label>
+                      <input type="text" class="form-control" id="bp_last_week_dogs" name="last_week_dogs" placeholder="8-6">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_ytd_dogs">YTD Dogs</label>
+                      <input type="text" class="form-control" id="bp_ytd_dogs" name="ytd_dogs" placeholder="36-42">
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_last_week_hds">Last Week HD's</label>
+                      <input type="text" class="form-control" id="bp_last_week_hds" name="last_week_hds" placeholder="1-2">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_ytd_home_dogs">YTD Home Dogs</label>
+                      <input type="text" class="form-control" id="bp_ytd_home_dogs" name="ytd_home_dogs" placeholder="11-16">
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_last_week_sufl">Last Week SuFL</label>
+                      <input type="text" class="form-control" id="bp_last_week_sufl" name="last_week_sufl" placeholder="2-3">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_ytd_su_fav_loss">YTD Su Fav Loss</label>
+                      <input type="text" class="form-control" id="bp_ytd_su_fav_loss" name="ytd_su_fav_loss" placeholder="9-8">
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_last_week_sudw">Last Week SuDW</label>
+                      <input type="text" class="form-control" id="bp_last_week_sudw" name="last_week_sudw" placeholder="1-2">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="bp_ytd_su_dog_win">YTD Su Dog Win</label>
+                      <input type="text" class="form-control" id="bp_ytd_su_dog_win" name="ytd_su_dog_win" placeholder="7-8">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <button type="submit" class="btn btn-success">
+                      <i class="fas fa-save me-2"></i>Save Backpage Data
+                    </button>
+                  </div>
+                </div>
+              </form>
             </div>
           </div>
         </div>
@@ -1736,6 +1846,11 @@ function hide_load(){
         });
 
         // Initialize CKEditor and load margins when margins tab is shown
+        // Load backpage data when tab is clicked
+        $('#backpage-tab').on('click', function() {
+            loadBackpageData();
+        });
+
         $('#margins-tab').on('click', function() {
             if (typeof CKEDITOR !== 'undefined' && !CKEDITOR.instances.margin_text2) {
                 CKEDITOR.replace('margin_text2');
@@ -2066,6 +2181,91 @@ function hide_load(){
             CKEDITOR.instances.margin_text4.setData('');
         }
     }
+
+    // Load backpage data
+    function loadBackpageData() {
+        $.ajax({
+            url: '{{ route("nfl4.getBackpageData") }}',
+            method: 'GET',
+            success: function(response) {
+                if (response.success && response.data) {
+                    const data = response.data;
+                    $('#bp_last_week_home').val(data.last_week_home || '');
+                    $('#bp_ytd_home').val(data.ytd_home || '');
+                    $('#bp_last_week_hfs').val(data.last_week_hfs || '');
+                    $('#bp_ytd_home_favs').val(data.ytd_home_favs || '');
+                    $('#bp_last_week_dogs').val(data.last_week_dogs || '');
+                    $('#bp_ytd_dogs').val(data.ytd_dogs || '');
+                    $('#bp_last_week_hds').val(data.last_week_hds || '');
+                    $('#bp_ytd_home_dogs').val(data.ytd_home_dogs || '');
+                    $('#bp_last_week_sufl').val(data.last_week_sufl || '');
+                    $('#bp_ytd_su_fav_loss').val(data.ytd_su_fav_loss || '');
+                    $('#bp_last_week_sudw').val(data.last_week_sudw || '');
+                    $('#bp_ytd_su_dog_win').val(data.ytd_su_dog_win || '');
+                }
+            },
+            error: function() {
+                console.error('Failed to load backpage data');
+            }
+        });
+    }
+
+    // Save backpage data
+    $('#backpageDataForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            last_week_home: $('#bp_last_week_home').val(),
+            ytd_home: $('#bp_ytd_home').val(),
+            last_week_hfs: $('#bp_last_week_hfs').val(),
+            ytd_home_favs: $('#bp_ytd_home_favs').val(),
+            last_week_dogs: $('#bp_last_week_dogs').val(),
+            ytd_dogs: $('#bp_ytd_dogs').val(),
+            last_week_hds: $('#bp_last_week_hds').val(),
+            ytd_home_dogs: $('#bp_ytd_home_dogs').val(),
+            last_week_sufl: $('#bp_last_week_sufl').val(),
+            ytd_su_fav_loss: $('#bp_ytd_su_fav_loss').val(),
+            last_week_sudw: $('#bp_last_week_sudw').val(),
+            ytd_su_dog_win: $('#bp_ytd_su_dog_win').val()
+        };
+
+        $.ajax({
+            url: '{{ route("nfl4.saveBackpageData") }}',
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                backpage_data: formData
+            },
+            success: function(response) {
+                if (response.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'Backpage data saved successfully!',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message || 'Failed to save data.',
+                        icon: 'error'
+                    });
+                }
+            },
+            error: function(xhr) {
+                let errorMessage = 'Failed to save data.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                Swal.fire({
+                    title: 'Error!',
+                    text: errorMessage,
+                    icon: 'error'
+                });
+            }
+        });
+    });
 
     // Function to load margins list
     function loadMargins() {
