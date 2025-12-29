@@ -378,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endphp
                 <tr style="background-color: #FFFFFF !important; border-bottom: 3px solid #ED174C !important; border-top: 3px solid #ED174C !important;">
                     <td colspan="8" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #006BB6;">
-                                {{ $weekInfo['startFormatted'] }} - {{ $weekInfo['endFormatted'] }}
+                                {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
                     </td>
                 </tr>
             @php

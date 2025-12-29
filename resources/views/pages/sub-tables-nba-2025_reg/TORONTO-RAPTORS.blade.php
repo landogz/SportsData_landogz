@@ -322,11 +322,28 @@ document.addEventListener('DOMContentLoaded', function() {
                     $weekKey = $weekStart->format('Y-m-d');
                     
                     if (!isset($weekData[$weekKey])) {
+                        // Calculate which week of the month (Week 1, Week 2, etc.)
+                        // Use the month where the Tuesday (week start) falls
+                        $monthStart = $weekStart->copy()->startOfMonth();
+                        $firstTuesday = $monthStart->copy();
+                        // Find the first Tuesday of the month
+                        while ($firstTuesday->dayOfWeek != 2) {
+                            $firstTuesday->addDay();
+                        }
+                        // Calculate week number (1-based)
+                        $weekNumber = 1;
+                        if ($weekStart->greaterThanOrEqualTo($firstTuesday)) {
+                            $daysDiff = $weekStart->diffInDays($firstTuesday);
+                            $weekNumber = floor($daysDiff / 7) + 1;
+                        }
+                        
                         $weekData[$weekKey] = [
                             'start' => $weekStart,
                             'end' => $weekEnd,
                             'startFormatted' => $weekStart->format('M j'),
                             'endFormatted' => $weekEnd->format('M j'),
+                            'monthName' => $weekStart->format('F'),
+                            'weekNumber' => $weekNumber,
                         ];
                     }
                 }
@@ -361,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endphp
                 <tr style="background-color:rgb(0, 0, 0) !important; border-bottom: 3px solid #FFFFFF !important;border-top: 3px solid #FFFFFF !important;">
                     <td colspan="8" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color:rgb(255, 255, 255);">
-                                {{ $weekInfo['startFormatted'] }} - {{ $weekInfo['endFormatted'] }}
+                                {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
                     </td>
                 </tr>
             @php
