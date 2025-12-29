@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6 style="font-size: 10px; color: #007A33 !important; font-weight: 800;">BOSTON CELTICS • ATLANTIC</h6>
+            <h6 style="font-size: 10px; color: #007A33 !important; font-weight: 800;">{{ $rushingStats['team_name'] ?? 'BOSTON CELTICS • ATLANTIC' }}</h6>
             <small style="color: #007A33 !important;">SU : {{ $rushingStats['su'] ?? '0-0' }} | ATS : {{ $rushingStats['ats'] ?? '0-0' }} | 2025 Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</small><br>
             <div style="display: flex; justify-content: center; gap: 4px; margin-top: 2px;">
                 <span style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#FFFFFF; border:1px solid #BA9653; border-radius:4px; font-weight:700; letter-spacing:1px; color:#007A33; font-size:10px;">Q1</span>

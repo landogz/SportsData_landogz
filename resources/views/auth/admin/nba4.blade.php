@@ -1284,6 +1284,10 @@ function hide_load(){
                                     <i class="fas fa-running me-2"></i> RUSHING STATS
                                 </div>
                                 <div class="ats-section-body">
+                                    <div class="ats-form-group mb-3">
+                                        <label class="ats-form-label">Team Name</label>
+                                        <input type="text" class="form-control ats-form-input team-rushing-team-name" data-team-id="${teamId}" value="${rushing.team_name || (teamName.toUpperCase() + (team.division ? ' • ' + team.division.toUpperCase() : ''))}" placeholder="BOSTON CELTICS • ATLANTIC">
+                                    </div>
                                     <div class="row g-4">
                                         <div class="col-md-6">
                                             <div class="ats-subsection-title"><i class="fas fa-chart-line me-2 text-primary"></i>Left</div>
@@ -2074,6 +2078,7 @@ function hide_load(){
             const teamData = {
                 team_id: teamId,
                 rushing_stats: {
+                    team_name: $(`.team-rushing-team-name[data-team-id="${teamId}"]`).val() || '',
                     ppg: $(`.team-rushing-ppg[data-team-id="${teamId}"]`).val() || '',
                     fg_percent: $(`.team-rushing-fg-percent[data-team-id="${teamId}"]`).val() || '',
                     three_pt_percent: $(`.team-rushing-3pt-percent[data-team-id="${teamId}"]`).val() || '',
