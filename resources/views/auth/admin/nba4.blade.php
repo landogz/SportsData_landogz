@@ -1804,12 +1804,17 @@ function hide_load(){
                 `;
             });
             
+            // Count scheduled games
+            const gamesCount = scheduledGames.length;
+            const gamesCountBadge = gamesCount > 0 ? `<span class="badge bg-primary ms-2">${gamesCount}</span>` : '';
+            
             accordionHTML += `
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="${headingId}">
                         <button class="accordion-button ${isFirst ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="${collapseId}">
                             ${logoPath ? `<img src="${logoPath}" alt="${teamName}" style="width: 30px; height: 30px; margin-right: 10px; object-fit: contain;">` : ''}
                             <strong>${teamName}</strong>
+                            ${gamesCountBadge}
                         </button>
                     </h2>
                     <div id="${collapseId}" class="accordion-collapse collapse ${isFirst ? 'show' : ''}" aria-labelledby="${headingId}" data-bs-parent="#allTeamsScheduledGamesAccordion">
@@ -2020,6 +2025,7 @@ function hide_load(){
         
         tbody.append(row);
         updateScheduledGamesRowNumbers(teamId);
+        updateScheduledGamesCountBadge(teamId);
     });
     
     // Handler for removing scheduled game row
@@ -2027,7 +2033,24 @@ function hide_load(){
         const teamId = $(this).data('team-id');
         $(this).closest('tr').remove();
         updateScheduledGamesRowNumbers(teamId);
+        updateScheduledGamesCountBadge(teamId);
     });
+    
+    // Function to update the scheduled games count badge
+    function updateScheduledGamesCountBadge(teamId) {
+        const tbody = $(`.team-scheduled-games-body[data-team-id="${teamId}"]`);
+        const gamesCount = tbody.find('tr').length;
+        const headingId = '#teamSchedHeading' + teamId;
+        const $button = $(headingId).find('button');
+        
+        // Remove existing badge if any
+        $button.find('.badge').remove();
+        
+        // Add new badge if there are games
+        if (gamesCount > 0) {
+            $button.append(`<span class="badge bg-primary ms-2">${gamesCount}</span>`);
+        }
+    }
     
     // Function to collect and save all teams data
     function saveAllTeamsData() {
