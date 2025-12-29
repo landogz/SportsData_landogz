@@ -212,6 +212,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/updateSettings_nba4', [AdminController::class, 'updateSettings_nba4'])->name('updateSettings_nba4');
 	Route::get('/nba4/{id}/get-boxes', [AdminController::class, 'getNba4Boxes'])->name('nba4.getBoxes')->middleware('auth');
 	Route::post('/nba4/{id}/save-boxes', [AdminController::class, 'saveNba4Boxes'])->name('nba4.saveBoxes')->middleware('auth');
+	Route::get('/nba4/get-all-boxes', [AdminController::class, 'getAllNba4Boxes'])->name('nba4.getAllBoxes')->middleware('auth');
+	Route::post('/nba4/save-all-boxes', [AdminController::class, 'saveAllNba4Boxes'])->name('nba4.saveAllBoxes')->middleware('auth');
 	Route::get('/nba4/get-teams', [AdminController::class, 'getNba4Teams'])->name('nba4.getTeams')->middleware('auth');
 
 	Route::get('/nfl4', [AdminController::class, 'nfl4'])->name('nfl4')->middleware('auth');

@@ -527,6 +527,207 @@ public function saveNba4Boxes(Request $request, $id)
     }
 }
 
+public function getAllNba4Boxes()
+{
+    try {
+        // Define NBA divisions in order using teams.id as identifier
+        // nba4s.team_id = teams.id (join relationship)
+        // We use teams.id for matching against division arrays
+        $nbaDivisions = [
+            'Atlantic' => [469, 466, 468, 471, 478], // Boston, Brooklyn, New York, Philadelphia, Toronto
+            'Central' => [477, 479, 473, 474, 475], // Chicago, Cleveland, Detroit, Indiana, Milwaukee
+            'Southeast' => [476, 502, 472, 470, 467], // Atlanta, Charlotte, Miami, Orlando, Washington
+            'Northwest' => [487, 483, 503, 488, 485], // Denver, Minnesota, Oklahoma City, Portland, Utah
+            'Pacific' => [493, 494, 492, 491, 489], // Golden State, LA Clippers, LA Lakers, Phoenix, Sacramento
+            'Southwest' => [482, 481, 486, 480, 484] // Dallas, Houston, Memphis, New Orleans, San Antonio
+        ];
+        
+        // Get all NBA teams with their boxes data
+        // nba4s.team_id = teams.id (join relationship)
+        $allTeams = DB::table('nba4s')
+            ->join('teams', 'nba4s.team_id', '=', 'teams.id')
+            ->select('nba4s.id', 'nba4s.team_id', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.scheduled_games', 'nba4s.DaysOfWeek', 'teams.team_name', 'teams.team_fullname', 'teams.logo', 'teams.team_id as teams_team_id', 'teams.id as teams_id')
+            ->where('nba4s.game', 'today')
+            ->where('teams.league_id', 3)
+            ->where('teams.sport_id', 2)
+            ->get();
+        
+        // Create a map of teams.id to team data
+        // This uses teams.id as the key for matching against division arrays
+        $teamsById = [];
+        foreach ($allTeams as $team) {
+            $teamsById[$team->teams_id] = $team;
+        }
+        
+        // Group teams by division in the specified order using teams.id
+        // The order is preserved by iterating through divisions and teamIds in the exact order specified
+        $allTeamsData = [];
+        foreach ($nbaDivisions as $division => $teamIds) {
+            foreach ($teamIds as $teamId) {
+                // teamId here is from teams.id (the identifier in the division array)
+                if (isset($teamsById[$teamId])) {
+                    $team = $teamsById[$teamId];
+                    
+                    $teamData = [
+                        'team_id' => $team->team_id,
+                        'team_name' => $team->team_name,
+                        'team_fullname' => $team->team_fullname,
+                        'logo' => $team->logo,
+                        'division' => $division,
+                    ];
+                    
+                    // Parse BoxesData JSON
+                    if ($team->BoxesData) {
+                        $decoded = json_decode($team->BoxesData, true);
+                        if ($decoded && is_array($decoded)) {
+                            $teamData = array_merge($teamData, $decoded);
+                        }
+                    }
+                    
+                    // Parse RushingStats JSON
+                    if ($team->RushingStats) {
+                        $rushingDecoded = json_decode($team->RushingStats, true);
+                        if ($rushingDecoded && is_array($rushingDecoded)) {
+                            $teamData['rushing_stats'] = $rushingDecoded;
+                        }
+                    }
+                    
+                    // Parse ScheduledGames JSON
+                    if ($team->scheduled_games) {
+                        $scheduledDecoded = json_decode($team->scheduled_games, true);
+                        if ($scheduledDecoded && is_array($scheduledDecoded)) {
+                            $teamData['scheduled_games'] = $scheduledDecoded;
+                        }
+                    }
+                    
+                    // Parse DaysOfWeek JSON
+                    if ($team->DaysOfWeek) {
+                        $dowDecoded = json_decode($team->DaysOfWeek, true);
+                        if ($dowDecoded && is_array($dowDecoded)) {
+                            $teamData['days_of_week'] = $dowDecoded;
+                        }
+                    }
+                    
+                    $allTeamsData[] = $teamData;
+                }
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'teams' => $allTeamsData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading all teams boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveAllNba4Boxes(Request $request)
+{
+    try {
+        // Read JSON data from request body (sent as application/json)
+        $requestData = $request->json()->all();
+        $teamsData = $requestData['teams_data'] ?? [];
+        
+        if (empty($teamsData) || !is_array($teamsData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No teams data provided to save'
+            ], 400);
+        }
+        
+        $savedCount = 0;
+        $errors = [];
+        
+        foreach ($teamsData as $teamData) {
+            if (!isset($teamData['team_id'])) {
+                continue;
+            }
+            
+            $teamId = $teamData['team_id'];
+            
+            // Extract data for this team
+            $boxesData = [];
+            $rushingStats = [];
+            $scheduledGames = [];
+            $daysOfWeek = [];
+            
+            // Extract rushing_stats
+            if (isset($teamData['rushing_stats']) && is_array($teamData['rushing_stats'])) {
+                $rushingStats = $teamData['rushing_stats'];
+            }
+            
+            // Extract scheduled_games
+            if (isset($teamData['scheduled_games']) && is_array($teamData['scheduled_games'])) {
+                $scheduledGames = $teamData['scheduled_games'];
+            }
+            
+            // Extract days_of_week
+            if (isset($teamData['days_of_week']) && is_array($teamData['days_of_week'])) {
+                $daysOfWeek = $teamData['days_of_week'];
+            }
+            
+            // Extract boxes data (q3, all_foes, division_data)
+            if (isset($teamData['q3']) && is_array($teamData['q3'])) {
+                $boxesData['q3'] = $teamData['q3'];
+            }
+            if (isset($teamData['all_foes']) && is_array($teamData['all_foes'])) {
+                $boxesData['all_foes'] = $teamData['all_foes'];
+            }
+            if (isset($teamData['division_data']) && is_array($teamData['division_data'])) {
+                $boxesData['division_data'] = $teamData['division_data'];
+            }
+            
+            // Convert to JSON
+            $boxesDataJson = json_encode($boxesData);
+            $rushingStatsJson = json_encode($rushingStats);
+            $scheduledGamesJson = json_encode($scheduledGames);
+            $daysOfWeekJson = json_encode($daysOfWeek);
+            
+            // Prepare update data
+            $updateData = [
+                'BoxesData' => $boxesDataJson,
+                'RushingStats' => $rushingStatsJson,
+                'scheduled_games' => $scheduledGamesJson,
+                'DaysOfWeek' => $daysOfWeekJson
+            ];
+            
+            // Update the record
+            $updated = DB::table('nba4s')
+                ->where('team_id', $teamId)
+                ->where('game', 'today')
+                ->update($updateData);
+            
+            if ($updated !== false) {
+                $savedCount++;
+            } else {
+                $errors[] = "Failed to update team_id: $teamId";
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => "Successfully saved $savedCount team(s)",
+            'saved_count' => $savedCount,
+            'errors' => $errors
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving all NBA4 boxes data: ' . $e->getMessage(), [
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving all teams boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
 // NFL 4-Core Admin Methods
 public function nfl4(){
      // Define NFL divisions and their teams

@@ -438,7 +438,7 @@ public function fourcore() {
         </tr>
         </thead>
         <tbody>';
-        foreach ($employee as $rs) {
+        foreach ($employee as $rs) { 
             $output .= '<tr>
             <td>' . $rs->date_week .'</td>
             <td>' . $rs->win .'</td>
