@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endauth
         </div>
     </div>
-    <table class="table_ou" style="height: 571px;min-height: 571px;">
+    <table class="table_ou" style="height: 722px;min-height: 722px;">
         <thead>
             <tr style="background-color: #007A33 !important; border-bottom: 1px solid #007A33 !important; color: white !important;">
                 <th class="categories-border-right-header">SITE/FOE</th>
@@ -827,7 +827,7 @@ document.addEventListener('DOMContentLoaded', function() {
         @endauth
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 10px;">
+    <div class="tendencies-blue-wrapper" style="padding: 10px; margin-top: 58px !important;">
         <div style="width: 35%;">
             <img src="{{ asset('img/nbalogo/BOS.png') }}" width="175" height="175" class="img-fluid" alt="" style="height: 124px; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
         </div>
