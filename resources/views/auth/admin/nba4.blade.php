@@ -1736,8 +1736,31 @@ function hide_load(){
                 const dateValue = game.date || '';
                 const prefixSelected = (game.site === 'Home') ? 'Home ' : (game.site === 'Away') ? 'Away ' : '';
                 
-                // Get team options (will be populated by loadNbaTeams)
-                const teamOptions = '<option value="">-- Select Team --</option>';
+                // Build team dropdown options using nbaTeams array
+                // game.team_id should match teams.team_id (not teams.id)
+                let teamOptions = '<option value="">-- Select Team --</option>';
+                const selectedTeamId = game.team_id ? String(game.team_id) : '';
+                let selectedTeamLogo = '';
+                const baseUrl = '{{ url("/") }}';
+                
+                if (nbaTeams && nbaTeams.length > 0) {
+                    nbaTeams.forEach(function(team) {
+                        // Use team.team_id (not team.id) for matching
+                        const teamIdValue = team.team_id ? String(team.team_id) : '';
+                        const selected = (teamIdValue === selectedTeamId) ? 'selected' : '';
+                        const displayName = team.team_fullname || team.team_name || `Team ${team.team_id}`;
+                        teamOptions += `<option value="${team.team_id}" ${selected}>${displayName}</option>`;
+                        
+                        // Get logo for selected team
+                        if (selected && team.logo) {
+                            if (team.logo.startsWith('http')) {
+                                selectedTeamLogo = team.logo;
+                            } else {
+                                selectedTeamLogo = baseUrl + '/' + team.logo.replace(/^\//, '');
+                            }
+                        }
+                    });
+                }
                 
                 gamesRowsHTML += `
                     <tr data-row-id="${rowId}">
@@ -1746,15 +1769,16 @@ function hide_load(){
                             <i class="fas fa-grip-vertical"></i>
                         </td>
                         <td>
-                            <div class="d-flex gap-2">
+                            <div class="d-flex gap-2 align-items-center">
                                 <select class="form-select form-select-sm team-sched-opponent-prefix" data-team-id="${teamId}" data-game-index="${gameIndex}" style="flex: 0 0 100px;">
                                     <option value="">--</option>
                                     <option value="Home " ${prefixSelected === 'Home ' ? 'selected' : ''}>Home</option>
                                     <option value="Away " ${prefixSelected === 'Away ' ? 'selected' : ''}>Away</option>
                                 </select>
-                                <select class="form-select form-select-sm team-sched-team-id" data-team-id="${teamId}" data-game-index="${gameIndex}" style="flex: 1;" required>
+                                <select class="form-select form-select-sm team-sched-team-id" data-team-id="${teamId}" data-game-index="${gameIndex}" data-game-team-id="${selectedTeamId}" style="flex: 1;" required>
                                     ${teamOptions}
                                 </select>
+                                <img src="${selectedTeamLogo}" alt="Team Logo" class="team-sched-team-logo" data-team-id="${teamId}" data-game-index="${gameIndex}" style="width: 30px; height: 30px; object-fit: contain; ${selectedTeamLogo ? '' : 'display: none;'} flex-shrink: 0;">
                             </div>
                         </td>
                         <td><input type="text" class="form-control form-control-sm team-sched-rvng" data-team-id="${teamId}" data-game-index="${gameIndex}" value="${(game.rvng || '').replace(/"/g, '&quot;')}" placeholder="Y1"></td>
@@ -1877,6 +1901,33 @@ function hide_load(){
         });
     }
     
+    // Helper function to update team logo based on selected team_id
+    function updateTeamLogo($select) {
+        const selectedTeamId = $select.val();
+        const $logoImg = $select.siblings('.team-sched-team-logo');
+        const baseUrl = '{{ url("/") }}';
+        
+        if (selectedTeamId && nbaTeams && nbaTeams.length > 0) {
+            const selectedTeam = nbaTeams.find(function(team) {
+                return String(team.team_id) === String(selectedTeamId);
+            });
+            
+            if (selectedTeam && selectedTeam.logo) {
+                let logoPath = '';
+                if (selectedTeam.logo.startsWith('http')) {
+                    logoPath = selectedTeam.logo;
+                } else {
+                    logoPath = baseUrl + '/' + selectedTeam.logo.replace(/^\//, '');
+                }
+                $logoImg.attr('src', logoPath).show();
+            } else {
+                $logoImg.hide();
+            }
+        } else {
+            $logoImg.hide();
+        }
+    }
+    
     // Helper function to populate team dropdowns in scheduled games
     function populateScheduledGamesTeamDropdowns() {
         $('.team-sched-team-id').each(function() {
@@ -1884,18 +1935,33 @@ function hide_load(){
             const teamId = $select.data('team-id');
             const gameIndex = $select.data('game-index');
             
-            // Get the current value (team_id from the game data)
-            const currentValue = $select.val();
+            // Get the team_id from game data (stored in data attribute or current value)
+            // Priority: data-game-team-id (from initial render) > current value
+            const gameTeamId = $select.data('game-team-id') || $select.val();
+            const currentValue = gameTeamId ? String(gameTeamId) : '';
             
             let options = '<option value="">-- Select Team --</option>';
-            nbaTeams.forEach(function(team) {
-                const selected = (currentValue == team.team_id) ? 'selected' : '';
-                options += `<option value="${team.team_id}" ${selected}>${team.team_fullname || team.team_name}</option>`;
-            });
+            if (nbaTeams && nbaTeams.length > 0) {
+                nbaTeams.forEach(function(team) {
+                    // Use team.team_id (not team.id) for matching
+                    const teamIdValue = team.team_id ? String(team.team_id) : '';
+                    const selected = (teamIdValue === currentValue) ? 'selected' : '';
+                    const displayName = team.team_fullname || team.team_name || `Team ${team.team_id}`;
+                    options += `<option value="${team.team_id}" ${selected}>${displayName}</option>`;
+                });
+            }
             
             $select.html(options);
+            
+            // Update logo after populating dropdown
+            updateTeamLogo($select);
         });
     }
+    
+    // Event handler for team dropdown change
+    $(document).on('change', '.team-sched-team-id', function() {
+        updateTeamLogo($(this));
+    });
     
     // Handler for adding scheduled game row
     $(document).on('click', '.add-scheduled-game-btn', function() {
@@ -1918,7 +1984,7 @@ function hide_load(){
                     <i class="fas fa-grip-vertical"></i>
                 </td>
                 <td>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 align-items-center">
                         <select class="form-select form-select-sm team-sched-opponent-prefix" data-team-id="${teamId}" data-game-index="${rowCount}" style="flex: 0 0 100px;">
                             <option value="">--</option>
                             <option value="Home ">Home</option>
@@ -1927,6 +1993,7 @@ function hide_load(){
                         <select class="form-select form-select-sm team-sched-team-id" data-team-id="${teamId}" data-game-index="${rowCount}" style="flex: 1;" required>
                             ${teamOptions}
                         </select>
+                        <img src="" alt="Team Logo" class="team-sched-team-logo" data-team-id="${teamId}" data-game-index="${rowCount}" style="width: 30px; height: 30px; object-fit: contain; display: none; flex-shrink: 0;">
                     </div>
                 </td>
                 <td><input type="text" class="form-control form-control-sm team-sched-rvng" data-team-id="${teamId}" data-game-index="${rowCount}" placeholder="Y1"></td>

@@ -347,7 +347,7 @@ public function getNba4Teams()
         $teams = DB::table('teams')
             ->where('league_id', 3)
             ->where('sport_id', 2)
-            ->select('id', 'team_id', 'team_name', 'team_fullname', 'team_abbreviation')
+            ->select('id', 'team_id', 'team_name', 'team_fullname', 'team_abbreviation', 'logo')
             ->orderBy('team_name')
             ->get();
         
