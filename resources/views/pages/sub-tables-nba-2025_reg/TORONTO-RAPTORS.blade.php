@@ -962,7 +962,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div class="tendencies-blue-wrapper" style="margin-top: 1rem;">
-        <div class="outline-tendencies w-100" style="background-color: #CE1141 !important; border: 4px solid #CE1141 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
+        <div class="outline-tendencies w-100" style="background-color: #000000 !important; border: 4px solid #CE1141 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
             <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800;">RAPTORS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
@@ -1207,14 +1207,14 @@ document.addEventListener('DOMContentLoaded', function() {
         @auth
         <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
             <!-- Top: TENDENCIES Box (Full Width) -->
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #FFFFFF !important; border: 4px solid #CE1141 !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #FFFFFF !important; border: 4px solid #000000 !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
                 <h6 style="font-size: 12px; text-transform: uppercase; color: #CE1141 !important; font-weight: 800; margin: 0;">RAPTORS {{ $qValue }} TENDENCIES</h6>
             </div>
             
             <!-- Bottom: 2025 RESULTS and G1-G4 (Side by Side) -->
             <div style="display: flex; align-items: baseline; gap: 10px;">
                 <!-- Left: 2025 RESULTS Box -->
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #FFFFFF !important; border: 4px solid #CE1141 !important; border-radius: 15px; padding: 0.1rem 0.5rem; flex-shrink: 0;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #FFFFFF !important; border: 4px solid #000000 !important; border-radius: 15px; padding: 0.1rem 0.5rem; flex-shrink: 0;">
                     <h6 style="font-size: 12px; text-transform: uppercase; color: #CE1141 !important; font-weight: 800; margin: 0;">2025 RESULTS</h6>
                 </div>
                 
