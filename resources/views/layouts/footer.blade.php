@@ -399,7 +399,7 @@
         <div class="row justify-content-between">
             <div class="col-xl-5 col-md-6 col-lg-6 d-lg-flex d-lg-flex d-block align-items-center">
                 <p class="copyright-text">
-                    <a href="#">Sportsdata Odds</a> © 2024. PRIVACY POLICY
+                    <a href="#">Sportsdata Odds</a> © {{ date('Y') }}. PRIVACY POLICY
                 </p>
             </div>
             <div class="text-right col-md-6 col-xl-4 col-lg-6 d-xl-flex d-lg-flex d-block align-items-center">

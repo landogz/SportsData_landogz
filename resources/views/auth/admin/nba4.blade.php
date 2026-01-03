@@ -145,10 +145,19 @@
     
     .form-control, .form-select {
         border-radius: 10px;
-        border: 2px solid #e9ecef;
+        border: 2px solid #212529;
         padding: 0.25rem 1rem;
         transition: all 0.3s ease;
         font-size: 0.9rem;
+    }
+    
+    /* Dark borders for text boxes in ats-section-body */
+    .ats-section-body .form-control,
+    .ats-section-body .form-select,
+    .ats-section-body input[type="text"],
+    .ats-section-body input[type="number"],
+    .ats-section-body textarea {
+        border: 2px solid #212529 !important;
     }
     
     .form-control:focus, .form-select:focus {
@@ -1069,8 +1078,11 @@ function hide_load(){
                         if (data.days_of_week.nwest != null && data.days_of_week.nwest !== '') $('#dow_nwest').val(data.days_of_week.nwest);
                         if (data.days_of_week.pacific != null && data.days_of_week.pacific !== '') $('#dow_pacific').val(data.days_of_week.pacific);
                         if (data.days_of_week.swest != null && data.days_of_week.swest !== '') $('#dow_swest').val(data.days_of_week.swest);
-                        if (data.days_of_week.active_division_east != null && data.days_of_week.active_division_east !== '') $('#dow_active_division_east').val(data.days_of_week.active_division_east);
-                        if (data.days_of_week.active_division_west != null && data.days_of_week.active_division_west !== '') $('#dow_active_division_west').val(data.days_of_week.active_division_west);
+                        // Set active division from single field or fallback to east/west
+                        const activeDiv = data.days_of_week.active_division || data.days_of_week.active_division_east || data.days_of_week.active_division_west || '';
+                        if (activeDiv !== '') {
+                            $(`.team-dow-active-division[data-team-id="${teamId}"]`).val(activeDiv);
+                        }
                     }
                     
                     // Scheduled Games section
@@ -1561,7 +1573,7 @@ function hide_load(){
                             <div class="card ats-section-card">
                                 <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                                     <i class="fas fa-calendar-day me-2"></i>
-                                    2020 $ATS DAYS OF THE WEEK
+                                    2022 $ATS DAYS OF THE WEEK
                                 </div>
                                 <div class="ats-section-body">
                                     <!-- Days of the Week -->
@@ -1611,6 +1623,89 @@ function hide_load(){
                                                 <input type="text" class="form-control ats-form-input team-dow-sun" data-team-id="${teamId}" value="${daysOfWeek.sun || ''}" placeholder="1">
                                             </div>
                                         </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">Status</label>
+                                                <div class="d-flex gap-2 align-items-end">
+                                                    <select class="form-select ats-form-input team-dow-status" data-team-id="${teamId}">
+                                                        <option value="">Select Here</option>
+                                                        <option value="money.png" ${daysOfWeek.status === 'money.png' || daysOfWeek.status === 'Win' ? 'selected' : ''}>Win</option>
+                                                        <option value="trash.png" ${daysOfWeek.status === 'trash.png' || daysOfWeek.status === 'Loss' ? 'selected' : ''}>Loss</option>
+                                                        <option value="push.png" ${daysOfWeek.status === 'push.png' ? 'selected' : ''}>TIE</option>
+                                                        <option value="down_.png" ${daysOfWeek.status === 'down_.png' || daysOfWeek.status === 'down' ? 'selected' : ''}>OVR</option>
+                                                        <option value="up_.png" ${daysOfWeek.status === 'up_.png' || daysOfWeek.status === 'up' ? 'selected' : ''}>UND</option>
+                                                    </select>
+                                                    <img src="${(() => { const s = daysOfWeek.status || ''; if (s === 'money.png' || s === 'Win') return '/img/adds/money.png'; if (s === 'trash.png' || s === 'Loss') return '/img/adds/trash.png'; if (s === 'push.png') return '/img/adds/push.png'; if (s === 'down_.png' || s === 'down') return '/img/adds/down_.png'; if (s === 'up_.png' || s === 'up') return '/img/adds/up_.png'; return ''; })()}" alt="Status" class="team-dow-status-img" data-team-id="${teamId}" style="width: 30px; height: 30px; object-fit: contain; ${daysOfWeek.status && daysOfWeek.status !== '' ? '' : 'display: none;'}" onerror="this.style.display='none';">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="ats-divider"></div>
+                                    
+                                    <div class="ats-subsection-title mb-3">
+                                        <i class="fas fa-calendar-alt me-2 text-primary"></i>2022 Days of the Week
+                                    </div>
+                                    
+                                    <div class="row g-2 mb-4">
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">MON (2022)</label>
+                                                <input type="text" class="form-control ats-form-input team-dow-mon-2020" data-team-id="${teamId}" value="${daysOfWeek.mon_2020 || ''}" placeholder="1-2">
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">TUE (2022)</label>
+                                                <input type="text" class="form-control ats-form-input team-dow-tue-2020" data-team-id="${teamId}" value="${daysOfWeek.tue_2020 || ''}" placeholder="2-1">
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">WED (2022)</label>
+                                                <input type="text" class="form-control ats-form-input team-dow-wed-2020" data-team-id="${teamId}" value="${daysOfWeek.wed_2020 || ''}" placeholder="4-1">
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">THU (2022)</label>
+                                                <input type="text" class="form-control ats-form-input team-dow-thu-2020" data-team-id="${teamId}" value="${daysOfWeek.thu_2020 || ''}" placeholder="1-1">
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">FRI (2022)</label>
+                                                <input type="text" class="form-control ats-form-input team-dow-fri-2020" data-team-id="${teamId}" value="${daysOfWeek.fri_2020 || ''}" placeholder="2-4">
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">SAT (2022)</label>
+                                                <input type="text" class="form-control ats-form-input team-dow-sat-2020" data-team-id="${teamId}" value="${daysOfWeek.sat_2020 || ''}" placeholder="2-1">
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">SUN (2022)</label>
+                                                <input type="text" class="form-control ats-form-input team-dow-sun-2020" data-team-id="${teamId}" value="${daysOfWeek.sun_2020 || ''}" placeholder="4-2">
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">Status (2022)</label>
+                                                <div class="d-flex gap-2 align-items-end">
+                                                    <select class="form-select ats-form-input team-dow-status-2020" data-team-id="${teamId}">
+                                                        <option value="">Select Here</option>
+                                                        <option value="money.png" ${daysOfWeek.status_2020 === 'money.png' || daysOfWeek.status_2020 === 'Win' ? 'selected' : ''}>Win</option>
+                                                        <option value="trash.png" ${daysOfWeek.status_2020 === 'trash.png' || daysOfWeek.status_2020 === 'Loss' ? 'selected' : ''}>Loss</option>
+                                                        <option value="push.png" ${daysOfWeek.status_2020 === 'push.png' ? 'selected' : ''}>TIE</option>
+                                                        <option value="down_.png" ${daysOfWeek.status_2020 === 'down_.png' ? 'selected' : ''}>OVR</option>
+                                                        <option value="up_.png" ${daysOfWeek.status_2020 === 'up_.png' ? 'selected' : ''}>UND</option>
+                                                    </select>
+                                                    <img src="${(() => { const s = daysOfWeek.status_2020 || ''; if (s === 'money.png' || s === 'Win') return '/img/adds/money.png'; if (s === 'trash.png' || s === 'Loss') return '/img/adds/trash.png'; if (s === 'push.png') return '/img/adds/push.png'; if (s === 'down_.png') return '/img/adds/down_.png'; if (s === 'up_.png') return '/img/adds/up_.png'; return ''; })()}" alt="Status" class="team-dow-status-2020-img" data-team-id="${teamId}" style="width: 30px; height: 30px; object-fit: contain; ${daysOfWeek.status_2020 && daysOfWeek.status_2020 !== '' ? '' : 'display: none;'}" onerror="this.style.display='none';">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
 
                                     <div class="ats-divider"></div>
@@ -1620,25 +1715,21 @@ function hide_load(){
                                         <i class="fas fa-star me-2 text-warning"></i>Active Divisions
                                     </div>
                                     <div class="row g-3 mb-4">
-                                        <div class="col-md-6">
+                                        <div class="col-md-12">
                                             <div class="ats-form-group">
-                                                <label class="ats-form-label">Eastern Conference Active</label>
-                                                <select class="form-select ats-form-input team-dow-active-division-east" data-team-id="${teamId}">
+                                                <label class="ats-form-label">Active Division</label>
+                                                <select class="form-select ats-form-input team-dow-active-division" data-team-id="${teamId}">
                                                     <option value="">-- Select Division --</option>
-                                                    <option value="Atlantic" ${daysOfWeek.active_division_east === 'Atlantic' ? 'selected' : ''}>Atlantic</option>
-                                                    <option value="Central" ${daysOfWeek.active_division_east === 'Central' ? 'selected' : ''}>Central</option>
-                                                    <option value="S East" ${daysOfWeek.active_division_east === 'S East' ? 'selected' : ''}>S East</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="ats-form-group">
-                                                <label class="ats-form-label">Western Conference Active</label>
-                                                <select class="form-select ats-form-input team-dow-active-division-west" data-team-id="${teamId}">
-                                                    <option value="">-- Select Division --</option>
-                                                    <option value="N West" ${daysOfWeek.active_division_west === 'N West' ? 'selected' : ''}>N West</option>
-                                                    <option value="Pacific" ${daysOfWeek.active_division_west === 'Pacific' ? 'selected' : ''}>Pacific</option>
-                                                    <option value="S West" ${daysOfWeek.active_division_west === 'S West' ? 'selected' : ''}>S West</option>
+                                                    <optgroup label="Eastern Conference">
+                                                        <option value="Atlantic" ${(daysOfWeek.active_division_east === 'Atlantic' || daysOfWeek.active_division === 'Atlantic') ? 'selected' : ''}>Atlantic</option>
+                                                        <option value="Central" ${(daysOfWeek.active_division_east === 'Central' || daysOfWeek.active_division === 'Central') ? 'selected' : ''}>Central</option>
+                                                        <option value="S East" ${(daysOfWeek.active_division_east === 'S East' || daysOfWeek.active_division === 'S East') ? 'selected' : ''}>S East</option>
+                                                    </optgroup>
+                                                    <optgroup label="Western Conference">
+                                                        <option value="N West" ${(daysOfWeek.active_division_west === 'N West' || daysOfWeek.active_division === 'N West') ? 'selected' : ''}>N West</option>
+                                                        <option value="Pacific" ${(daysOfWeek.active_division_west === 'Pacific' || daysOfWeek.active_division === 'Pacific') ? 'selected' : ''}>Pacific</option>
+                                                        <option value="S West" ${(daysOfWeek.active_division_west === 'S West' || daysOfWeek.active_division === 'S West') ? 'selected' : ''}>S West</option>
+                                                    </optgroup>
                                                 </select>
                                             </div>
                                         </div>
@@ -1706,6 +1797,60 @@ function hide_load(){
         });
         
         $('#allTeamsDayOfWeekAccordion').html(accordionHTML);
+        
+        // Add event handlers for status dropdown image updates
+        updateStatusImages();
+    }
+    
+    // Function to get image path for status value
+    function getStatusImagePath(status) {
+        if (!status || status === '') return '';
+        
+        const imageMap = {
+            'money.png': '/img/adds/money.png',
+            'trash.png': '/img/adds/trash.png',
+            'push.png': '/img/adds/push.png',
+            'down_.png': '/img/adds/down_.png',
+            'up_.png': '/img/adds/up_.png',
+            // Legacy support for old values
+            'Win': '/img/adds/money.png',
+            'Loss': '/img/adds/trash.png',
+            'down': '/img/adds/down_.png',
+            'up': '/img/adds/up_.png'
+        };
+        
+        return imageMap[status] || '';
+    }
+    
+    // Function to update status images when dropdown changes
+    function updateStatusImages() {
+        // Handle regular status dropdown
+        $(document).off('change', '.team-dow-status').on('change', '.team-dow-status', function() {
+            const teamId = $(this).data('team-id');
+            const selectedValue = $(this).val();
+            const img = $(`.team-dow-status-img[data-team-id="${teamId}"]`);
+            const imagePath = getStatusImagePath(selectedValue);
+            
+            if (imagePath) {
+                img.attr('src', imagePath).show();
+            } else {
+                img.hide();
+            }
+        });
+        
+        // Handle 2022 status dropdown
+        $(document).off('change', '.team-dow-status-2020').on('change', '.team-dow-status-2020', function() {
+            const teamId = $(this).data('team-id');
+            const selectedValue = $(this).val();
+            const img = $(`.team-dow-status-2020-img[data-team-id="${teamId}"]`);
+            const imagePath = getStatusImagePath(selectedValue);
+            
+            if (imagePath) {
+                img.attr('src', imagePath).show();
+            } else {
+                img.hide();
+            }
+        });
     }
     
     // Function to render all teams Scheduled Games
@@ -2129,8 +2274,24 @@ function hide_load(){
                     fri: $(`.team-dow-fri[data-team-id="${teamId}"]`).val() || '',
                     sat: $(`.team-dow-sat[data-team-id="${teamId}"]`).val() || '',
                     sun: $(`.team-dow-sun[data-team-id="${teamId}"]`).val() || '',
-                    active_division_east: $(`.team-dow-active-division-east[data-team-id="${teamId}"]`).val() || '',
-                    active_division_west: $(`.team-dow-active-division-west[data-team-id="${teamId}"]`).val() || '',
+                    mon_2020: $(`.team-dow-mon-2020[data-team-id="${teamId}"]`).val() || '',
+                    tue_2020: $(`.team-dow-tue-2020[data-team-id="${teamId}"]`).val() || '',
+                    wed_2020: $(`.team-dow-wed-2020[data-team-id="${teamId}"]`).val() || '',
+                    thu_2020: $(`.team-dow-thu-2020[data-team-id="${teamId}"]`).val() || '',
+                    fri_2020: $(`.team-dow-fri-2020[data-team-id="${teamId}"]`).val() || '',
+                    sat_2020: $(`.team-dow-sat-2020[data-team-id="${teamId}"]`).val() || '',
+                    sun_2020: $(`.team-dow-sun-2020[data-team-id="${teamId}"]`).val() || '',
+                    status: $(`.team-dow-status[data-team-id="${teamId}"]`).val() || '',
+                    status_2020: $(`.team-dow-status-2020[data-team-id="${teamId}"]`).val() || '',
+                    active_division: $(`.team-dow-active-division[data-team-id="${teamId}"]`).val() || '',
+                    active_division_east: (() => {
+                        const activeDiv = $(`.team-dow-active-division[data-team-id="${teamId}"]`).val() || '';
+                        return (['Atlantic', 'Central', 'S East'].includes(activeDiv)) ? activeDiv : '';
+                    })(),
+                    active_division_west: (() => {
+                        const activeDiv = $(`.team-dow-active-division[data-team-id="${teamId}"]`).val() || '';
+                        return (['N West', 'Pacific', 'S West'].includes(activeDiv)) ? activeDiv : '';
+                    })(),
                     atlantic: $(`.team-dow-atlantic[data-team-id="${teamId}"]`).val() || '',
                     central: $(`.team-dow-central[data-team-id="${teamId}"]`).val() || '',
                     seast: $(`.team-dow-seast[data-team-id="${teamId}"]`).val() || '',
@@ -2305,8 +2466,15 @@ function hide_load(){
                 nwest: $('#dow_nwest').val(),
                 pacific: $('#dow_pacific').val(),
                 swest: $('#dow_swest').val(),
-                active_division_east: $('#dow_active_division_east').val(),
-                active_division_west: $('#dow_active_division_west').val()
+                active_division: $('#dow_active_division').val() || '',
+                active_division_east: (() => {
+                    const activeDiv = $('#dow_active_division').val() || '';
+                    return (['Atlantic', 'Central', 'S East'].includes(activeDiv)) ? activeDiv : '';
+                })(),
+                active_division_west: (() => {
+                    const activeDiv = $('#dow_active_division').val() || '';
+                    return (['N West', 'Pacific', 'S West'].includes(activeDiv)) ? activeDiv : '';
+                })()
             },
             scheduled_games: getScheduledGamesData()
         };
@@ -2616,7 +2784,7 @@ function hide_load(){
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body bg-light" style="flex: 1; overflow-y: auto; position: relative; min-height: 0;">
+            <div class="modal-body bg-light" style="flex: 1; overflow-y: auto; position: relative; min-height: 0; padding-top: 0px;">
                 <input type="hidden" id="boxes_team_id" value="">
                 
                 <!-- Loading Overlay with Skeleton Cards -->
@@ -2747,7 +2915,7 @@ function hide_load(){
                         border-bottom: 2px solid rgba(255,255,255,0.2);
                     }
                     .ats-section-body {
-                        padding: 1.5rem;
+                        padding: 1rem;
                         background: white;
                     }
                     .ats-subsection-title {
@@ -2756,12 +2924,12 @@ function hide_load(){
                         color: #495057;
                         text-transform: uppercase;
                         letter-spacing: 0.5px;
-                        margin-bottom: 1rem;
-                        padding-bottom: 0.5rem;
+                        margin-bottom: 0.75rem;
+                        padding-bottom: 0.4rem;
                         border-bottom: 2px solid #e9ecef;
                     }
                     .ats-form-group {
-                        margin-bottom: 1rem;
+                        margin-bottom: 0.75rem;
                     }
                     .ats-form-label {
                         font-size: 0.8rem;
@@ -2772,7 +2940,7 @@ function hide_load(){
                         letter-spacing: 0.3px;
                     }
                     .ats-form-input {
-                        border: 2px solid #e9ecef;
+                        border: 2px solid #212529;
                         border-radius: 6px;
                         padding: 0.5rem 0.75rem;
                         font-size: 0.9rem;
@@ -2807,6 +2975,19 @@ function hide_load(){
                         100% {
                             background-position: -200% 0;
                         }
+                    }
+                </style>
+
+                <style>
+                    #boxesModalTabs {
+                        position: sticky;
+                        top: 0;
+                        z-index: 1000;
+                        background-color: #fff;
+                        padding-top: 10px;
+                        padding-bottom: 10px;
+                        margin-bottom: 15px !important;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
                     }
                 </style>
 
@@ -3093,7 +3274,7 @@ function hide_load(){
                         <div class="card ats-section-card">
                             <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                                 <i class="fas fa-calendar-day me-2"></i>
-                                2020 $ATS DAYS OF THE WEEK
+                                2022 $ATS DAYS OF THE WEEK
                             </div>
                             <div class="ats-section-body">
                                 <!-- Days of the Week -->
@@ -3152,25 +3333,21 @@ function hide_load(){
                                     <i class="fas fa-star me-2 text-warning"></i>Active Divisions
                                 </div>
                                 <div class="row g-3 mb-4">
-                                    <div class="col-md-6">
+                                    <div class="col-md-12">
                                         <div class="ats-form-group">
-                                            <label class="ats-form-label">Eastern Conference Active</label>
-                                            <select class="form-select ats-form-input" id="dow_active_division_east">
+                                            <label class="ats-form-label">Active Division</label>
+                                            <select class="form-select ats-form-input" id="dow_active_division">
                                                 <option value="">-- Select Division --</option>
-                                                <option value="Atlantic">Atlantic</option>
-                                                <option value="Central">Central</option>
-                                                <option value="S East">S East</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="ats-form-group">
-                                            <label class="ats-form-label">Western Conference Active</label>
-                                            <select class="form-select ats-form-input" id="dow_active_division_west">
-                                                <option value="">-- Select Division --</option>
-                                                <option value="N West">N West</option>
-                                                <option value="Pacific">Pacific</option>
-                                                <option value="S West">S West</option>
+                                                <optgroup label="Eastern Conference">
+                                                    <option value="Atlantic">Atlantic</option>
+                                                    <option value="Central">Central</option>
+                                                    <option value="S East">S East</option>
+                                                </optgroup>
+                                                <optgroup label="Western Conference">
+                                                    <option value="N West">N West</option>
+                                                    <option value="Pacific">Pacific</option>
+                                                    <option value="S West">S West</option>
+                                                </optgroup>
                                             </select>
                                         </div>
                                     </div>
@@ -3300,6 +3477,100 @@ function hide_load(){
         </div>
     </div>
 </div>
+
+<script>
+    // Function to scroll to top and open first accordion
+    function scrollToTopAndOpenFirstAccordion(accordionId) {
+        // Scroll to top of the modal content
+        const modalContent = document.querySelector('#boxesModal .modal-body');
+        if (modalContent) {
+            modalContent.scrollTop = 0;
+        }
+        
+        // Wait for tab to switch, then open first accordion
+        setTimeout(function() {
+            const accordion = document.querySelector(accordionId);
+            if (accordion) {
+                // Find the first accordion item
+                const firstAccordionItem = accordion.querySelector('.accordion-item:first-child');
+                if (firstAccordionItem) {
+                    const firstButton = firstAccordionItem.querySelector('.accordion-button');
+                    const firstCollapse = firstAccordionItem.querySelector('.accordion-collapse');
+                    
+                    if (firstButton && firstCollapse) {
+                        // Check if it's already open
+                        if (firstButton.classList.contains('collapsed')) {
+                            // Open it using Bootstrap's collapse API
+                            const bsCollapse = new bootstrap.Collapse(firstCollapse, {
+                                show: true
+                            });
+                        }
+                    }
+                }
+            }
+        }, 150);
+    }
+    
+    // Add event listeners to tab buttons
+    $(document).on('click', '#stats-tab, #dayofweek-tab, #schedule-tab', function() {
+        const tabId = $(this).attr('id');
+        let accordionId = '';
+        
+        // Map tab to accordion
+        if (tabId === 'stats-tab') {
+            accordionId = '#allTeamsAccordion';
+        } else if (tabId === 'dayofweek-tab') {
+            accordionId = '#allTeamsDayOfWeekAccordion';
+        } else if (tabId === 'schedule-tab') {
+            accordionId = '#allTeamsScheduledGamesAccordion';
+        }
+        
+        if (accordionId) {
+            scrollToTopAndOpenFirstAccordion(accordionId);
+        }
+    });
+    
+    // Also listen to Bootstrap's shown.bs.tab event for more reliable timing
+    $('#boxesModalTabs button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+        const targetId = $(e.target).attr('data-bs-target');
+        let accordionId = '';
+        
+        // Map tab pane to accordion
+        if (targetId === '#stats-pane') {
+            accordionId = '#allTeamsAccordion';
+        } else if (targetId === '#dayofweek-pane') {
+            accordionId = '#allTeamsDayOfWeekAccordion';
+        } else if (targetId === '#schedule-pane') {
+            accordionId = '#allTeamsScheduledGamesAccordion';
+        }
+        
+        if (accordionId) {
+            // Scroll to top
+            const modalContent = document.querySelector('#boxesModal .modal-body');
+            if (modalContent) {
+                modalContent.scrollTop = 0;
+            }
+            
+            // Open first accordion
+            setTimeout(function() {
+                const accordion = document.querySelector(accordionId);
+                if (accordion) {
+                    const firstAccordionItem = accordion.querySelector('.accordion-item:first-child');
+                    if (firstAccordionItem) {
+                        const firstButton = firstAccordionItem.querySelector('.accordion-button');
+                        const firstCollapse = firstAccordionItem.querySelector('.accordion-collapse');
+                        
+                        if (firstButton && firstCollapse && firstButton.classList.contains('collapsed')) {
+                            const bsCollapse = new bootstrap.Collapse(firstCollapse, {
+                                show: true
+                            });
+                        }
+                    }
+                }
+            }, 50);
+        }
+    });
+</script>
 
     
 @endsection

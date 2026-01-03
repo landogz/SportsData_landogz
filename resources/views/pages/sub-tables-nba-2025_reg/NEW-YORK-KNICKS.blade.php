@@ -235,12 +235,12 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 
 <div class="blue-table new-york-knicks-table">
-    <div class="border-blue-outline-header" style="background-color: #FFFFFF !important; border-color: #006BB6 !important;">
+    <div class="border-blue-outline-header" style="background-color: #FFFFFF !important; background-image: url(/img/nbaback.jpg); background-size: cover; background-position: center; border-color: #006BB6 !important;">
         <div>
             @auth
-            <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800;">PPG: {{ $rushingStats['ppg'] ?? '0' }}</h6>
-            <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800;">FG%: {{ $rushingStats['fg_percent'] ?? '0.0' }}</h6>
-            <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800;">3PT%: {{ $rushingStats['three_pt_percent'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800;">PPG: {{ $rushingStats['ppg'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800;">FG%: {{ $rushingStats['fg_percent'] ?? '0.0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800;">3PT%: {{ $rushingStats['three_pt_percent'] ?? '0' }}</h6>
             @else
             <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PPG: 🔒</h6>
             <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">FG%: 🔒</h6>
@@ -249,21 +249,21 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div>
-            <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800;">{{ $rushingStats['team_name'] ?? 'NEW YORK KNICKS • ATLANTIC' }}</h6>
-            <small style="color: #006BB6 !important;">SU : {{ $rushingStats['su'] ?? '0-0' }} | ATS : {{ $rushingStats['ats'] ?? '0-0' }} | 2025 Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</small><br>
-            <div style="display: flex; justify-content: center; gap: 4px; margin-top: 2px;">
-                <span style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#FFFFFF; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#006BB6; font-size:10px;">Q1</span>
-                <span style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#FFFFFF; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#006BB6; font-size:10px;">Q2</span>
-                <span style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#FFFFFF; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#006BB6; font-size:10px;">Q3</span>
-                <span style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#FFFFFF; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#006BB6; font-size:10px;">Q4</span>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800;">{{ $rushingStats['team_name'] ?? 'NEW YORK KNICKS • ATLANTIC' }}</h6>
+            <small style="color: #000000 !important;">SU : {{ $rushingStats['su'] ?? '0-0' }} | ATS : {{ $rushingStats['ats'] ?? '0-0' }} | 2025 Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</small><br>
+            <div style="display: flex; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
+                <span id="quarter-btn-q1" class="quarter-btn-knicks" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q1')">Q1</span>
+                <span id="quarter-btn-q2" class="quarter-btn-knicks" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q2')">Q2</span>
+                <span id="quarter-btn-q3" class="quarter-btn-knicks" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q3')">Q3</span>
+                <span id="quarter-btn-q4" class="quarter-btn-knicks" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q4')">Q4</span>
             </div>
         </div>
 
         <div>
             @auth
-            <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800;">3PT%: {{ $rushingStats['right_3pt_percent'] ?? '0' }}</h6>
-            <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800;">ASST: {{ $rushingStats['asst'] ?? '0' }}</h6>
-            <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800;">TOPG: {{ $rushingStats['topg'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800;">3PT%: {{ $rushingStats['right_3pt_percent'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800;">ASST: {{ $rushingStats['asst'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800;">TOPG: {{ $rushingStats['topg'] ?? '0' }}</h6>
             @else
             <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PPG: 🔒</h6>
             <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">FG%: 🔒</h6>
@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endauth
         </div>
     </div>
-    <table class="table_ou" style="height: 722px;min-height: 722px;">
+    <table id="knicks-games-table" class="table_ou" style="height: 722px;min-height: 722px;">
         <thead>
             <tr style="background-color: #006BB6 !important; border-bottom: 1px solid #006BB6 !important; color: white !important;">
                 <th class="categories-border-right-header">SITE/FOE</th>
@@ -303,7 +303,33 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 };
                 
-                // First pass: collect week data (Tuesday-Monday weeks)
+                // Helper function to get quarter based on row number
+                $getQuarter = function($rowNum) {
+                    if ($rowNum >= 1 && $rowNum <= 20) {
+                        return 'q1';
+                    } elseif ($rowNum >= 21 && $rowNum <= 41) {
+                        return 'q2';
+                    } elseif ($rowNum >= 42 && $rowNum <= 61) {
+                        return 'q3';
+                    } elseif ($rowNum >= 62 && $rowNum <= 82) {
+                        return 'q4';
+                    }
+                    return 'q1';
+                };
+                
+                // Create array of 82 positions (1-82), initialize with null
+                $gameRows = array_fill(1, 82, null);
+                
+                // Map existing games to their positions (1-based index)
+                $gameIndex = 0;
+                foreach ($teamStats as $stat) {
+                    $gameIndex++;
+                    if ($gameIndex <= 82) {
+                        $gameRows[$gameIndex] = $stat;
+                    }
+                }
+                
+                // Collect week data for existing games
                 $weekData = [];
                 foreach ($teamStats as $stat) {
                     $gameDate = null;
@@ -322,15 +348,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     $weekKey = $weekStart->format('Y-m-d');
                     
                     if (!isset($weekData[$weekKey])) {
-                        // Calculate which week of the month (Week 1, Week 2, etc.)
-                        // Use the month where the Tuesday (week start) falls
                         $monthStart = $weekStart->copy()->startOfMonth();
                         $firstTuesday = $monthStart->copy();
-                        // Find the first Tuesday of the month
                         while ($firstTuesday->dayOfWeek != 2) {
                             $firstTuesday->addDay();
                         }
-                        // Calculate week number (1-based)
                         $weekNumber = 1;
                         if ($weekStart->greaterThanOrEqualTo($firstTuesday)) {
                             $daysDiff = $weekStart->diffInDays($firstTuesday);
@@ -349,151 +371,191 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 
                 ksort($weekData);
-                
                 $previousWeekKey = null;
             @endphp
-            @foreach ($teamStats as $stat)
-            @php 
-                $index = $loop->index;
-                
-                $gameDate = null;
-                if (!empty($stat->game_date)) {
-                    try {
-                        $gameDate = \Carbon\Carbon::parse($stat->game_date);
-                    } catch (\Exception $e) {
-                        $gameDate = \Carbon\Carbon::parse($stat->created_at ?? now());
-                    }
-                } else {
-                    $gameDate = \Carbon\Carbon::parse($stat->created_at ?? now());
-                }
-                
-                $weekStart = $getWeekStart($gameDate);
-                $currentWeekKey = $weekStart->format('Y-m-d');
-                
-                $weekChanged = ($previousWeekKey !== null && $previousWeekKey !== $currentWeekKey);
-                
-                if ($weekChanged || $previousWeekKey === null) {
-                    if (isset($weekData[$currentWeekKey])) {
-                        $weekInfo = $weekData[$currentWeekKey];
-            @endphp
-                <tr style="background-color: #006BB6 !important; border-bottom: 1px solid #ED6A23 !important;">
-                    <td colspan="8" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #FFFFFF;">
-                                {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
-                    </td>
-                </tr>
-            @php
-                    }
-                }
-                
-                $previousWeekKey = $currentWeekKey;
-            @endphp
-
-            <tr style="border-bottom: 1px solid #ED6A23 !important;">
-                <td class="first-column" style="
-                    padding: 3px;
-                    background-color: #d3dae4 !important;
-                    background-image: url('/img/nbaback.jpg');
-                    background-size: cover;
-                    background-position: center;
-                    color: #000000 !important;
-                    font-size: 10px !important;
-                ">
-                    <div style="display: flex; align-items: center; gap: 2px;">
-                        <span style="flex-grow: 1; text-align: left;">
-                            {{ $stat->team_name ?? 'No opponent' }}
-                        </span>
-                        @if(!empty($stat->team_logo))
-                            <span style="width: 20px; text-align: right; flex-shrink: 0;">
-                                <img src="{{ $stat->team_logo }}" alt="logo" style="height: 16px; width: auto; display: block; margin-left: auto;" loading="lazy">
-                            </span>
-                        @endif
-                    </div>
-                </td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
-                <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('m/d') }}</td>
-                @auth
-                <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result ?? '' }}</td>
-                <td>{{ str_replace('-', ' - ', $stat->points_summary ?? '0 - 0') }}</td>
-                <td style="padding: 0px !important;">
-                    {{ ($stat->game_line ?? 0) < 0 ? '  ' : '   ' }}{{ $stat->game_line ?? '' }}
-                </td>
-                <td class="categories-border-right" style="padding: 0 2px !important;">
-                    <div style="display: flex; align-items: center; gap: 2px;">
-                        <span style="min-width: 18px; text-align: left; flex-shrink: 0; font-size: 10px;">
-                            {{ $stat->role_code ?? '' }}
-                        </span>
-                        <span style="flex-grow: 1; text-align: right;">
-                            @php
-                                $icon = $stat->role_icon ?? null;
-                            @endphp
-                            @if($icon)
-                                <img src="/img/adds/{{ $icon }}" alt="role icon" loading="lazy" style="width: 14px !important; padding: 0;" class="desktop-image1">
-                            @endif
-                        </span>
-                    </div>
-                </td>
+            
+            @for($rowNumber = 1; $rowNumber <= 82; $rowNumber++)
                 @php
-                    $ouParts = explode(' ', $stat->over_under_result ?? '');
-                    $ouNumber = $ouParts[0] ?? '';
-                    $ouTextRaw = $ouParts[1] ?? '';
-                    $ouText = $ouTextRaw
-                        ? (strtolower($ouTextRaw) === 'ovr'
-                            ? 'OVR'
-                            : (strtolower($ouTextRaw) === 'und' ? 'Und' : $ouTextRaw))
-                        : '';
-                    $ouIcon = null;
-                    if ($ouText === 'Und') {
-                        $ouIcon = 'up_.png';
-                    } elseif ($ouText === 'OVR') {
-                        $ouIcon = 'down_.png';
+                    $quarter = $getQuarter($rowNumber);
+                    $stat = $gameRows[$rowNumber];
+                    
+                    // Check if we need to show week header
+                    $showWeekHeader = false;
+                    $weekInfo = null;
+                    
+                    if ($stat) {
+                        $gameDate = null;
+                        if (!empty($stat->game_date)) {
+                            try {
+                                $gameDate = \Carbon\Carbon::parse($stat->game_date);
+                            } catch (\Exception $e) {
+                                $gameDate = \Carbon\Carbon::parse($stat->created_at ?? now());
+                            }
+                        } else {
+                            $gameDate = \Carbon\Carbon::parse($stat->created_at ?? now());
+                        }
+                        
+                        $weekStart = $getWeekStart($gameDate);
+                        $currentWeekKey = $weekStart->format('Y-m-d');
+                        
+                        if ($previousWeekKey !== $currentWeekKey) {
+                            if (isset($weekData[$currentWeekKey])) {
+                                $showWeekHeader = true;
+                                $weekInfo = $weekData[$currentWeekKey];
+                            }
+                            $previousWeekKey = $currentWeekKey;
+                        }
                     }
                 @endphp
-                <td style="min-width: 55px; width: 55px;">
-                    <div style="display: flex; align-items: center; gap: 2px;">
-                        @if($ouText === 'OVR')
-                            {{-- OVR: [number] [image] --}}
-                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                            <span style="flex-shrink: 0; text-align: right;">
-                                @if($ouIcon)
-                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                
+                @if($showWeekHeader && $weekInfo)
+                    <tr class="game-row week-header" data-quarter="{{ $quarter }}" style="background-color: #006BB6 !important; border-bottom: 1px solid #ED6A23 !important;">
+                        <td colspan="8" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #FFFFFF;">
+                            {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
+                        </td>
+                    </tr>
+                @endif
+                
+                <tr class="game-row" data-quarter="{{ $quarter }}" data-row-index="{{ $rowNumber }}" style="border-bottom: 1px solid #ED6A23 !important;">
+                    @if($stat)
+                        {{-- Game row with data --}}
+                        <td class="first-column" style="
+                            padding: 3px;
+                            background-color: #d3dae4 !important;
+                            background-image: url('/img/nbaback.jpg');
+                            background-size: cover;
+                            background-position: center;
+                            color: #000000 !important;
+                            font-size: 10px !important;
+                        ">
+                            <div style="display: flex; align-items: center; gap: 2px;">
+                                <span style="flex-grow: 1; text-align: left;">
+                                    {{ $stat->team_name ?? 'No opponent' }}
+                                </span>
+                                @if(!empty($stat->team_logo))
+                                    <span style="width: 20px; text-align: right; flex-shrink: 0;">
+                                        <img src="{{ $stat->team_logo }}" alt="logo" style="height: 16px; width: auto; display: block; margin-left: auto;" loading="lazy">
+                                    </span>
                                 @endif
-                            </span>
-                        @elseif($ouText === 'Und')
-                            {{-- Und: [image] [number] --}}
-                            <span style="flex-shrink: 0; text-align: left;">
-                                @if($ouIcon)
-                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                            </div>
+                        </td>
+                        <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
+                        <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('m/d') }}</td>
+                        @auth
+                        <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result ?? '' }}</td>
+                        <td>{{ str_replace('-', ' - ', $stat->points_summary ?? '0 - 0') }}</td>
+                        <td style="padding: 0px !important;">
+                            {!! ($stat->game_line ?? 0) < 0 ? '&nbsp;&nbsp;' . ($stat->game_line ?? 0) : '&nbsp;&nbsp;&nbsp;' . ($stat->game_line ?? 0) !!}
+                        </td>
+                        <td class="categories-border-right" style="padding: 0 2px !important;">
+                            <div style="display: flex; align-items: center; gap: 2px;">
+                                <span style="min-width: 18px; text-align: left; flex-shrink: 0; font-size: 10px;">
+                                    {{ $stat->role_code ?? '' }}
+                                </span>
+                                <span style="flex-grow: 1; text-align: right;">
+                                    @php
+                                        $icon = $stat->role_icon ?? null;
+                                    @endphp
+                                    @if($icon)
+                                        <img src="/img/adds/{{ $icon }}" alt="role icon" loading="lazy" style="width: 14px !important; padding: 0;" class="desktop-image1">
+                                    @endif
+                                </span>
+                            </div>
+                        </td>
+                        @php
+                            $ouParts = explode(' ', $stat->over_under_result ?? '');
+                            $ouNumber = $ouParts[0] ?? '';
+                            $ouTextRaw = $ouParts[1] ?? '';
+                            $ouText = $ouTextRaw
+                                ? (strtolower($ouTextRaw) === 'ovr'
+                                    ? 'OVR'
+                                    : (strtolower($ouTextRaw) === 'und' ? 'Und' : $ouTextRaw))
+                                : '';
+                            $ouIcon = null;
+                            if ($ouText === 'Und') {
+                                $ouIcon = 'up_.png';
+                            } elseif ($ouText === 'OVR') {
+                                $ouIcon = 'down_.png';
+                            }
+                        @endphp
+                        <td style="min-width: 55px; width: 55px;">
+                            <div style="display: flex; align-items: center; gap: 2px;">
+                                @if($ouText === 'OVR')
+                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                                    <span style="flex-shrink: 0; text-align: right;">
+                                        @if($ouIcon)
+                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                        @endif
+                                    </span>
+                                @elseif($ouText === 'Und')
+                                    <span style="flex-shrink: 0; text-align: left;">
+                                        @if($ouIcon)
+                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                        @endif
+                                    </span>
+                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                                @else
+                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                                    <span style="flex-shrink: 0; text-align: right;">
+                                        @if($ouIcon)
+                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                        @endif
+                                    </span>
                                 @endif
-                            </span>
-                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                            </div>
+                        </td>
                         @else
-                            {{-- Default: [number] [image] --}}
-                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                            <span style="flex-shrink: 0; text-align: right;">
-                                @if($ouIcon)
-                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
-                                @endif
-                            </span>
-                        @endif
-                    </div>
-                </td>
-                @else
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td class="locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line ?? '' }}</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                @endauth
-            </tr>
-            @endforeach
+                        <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        <td class="locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line ?? '' }}</td>
+                        <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        @endauth
+                    @else
+                        {{-- Empty row --}}
+                        <td class="first-column" style="
+                            padding: 3px;
+                            background-color: #d3dae4 !important;
+                            background-image: url('/img/nbaback.jpg');
+                            background-size: cover;
+                            background-position: center;
+                            color: #000000 !important;
+                            font-size: 10px !important;
+                        ">&nbsp;</td>
+                        <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
+                        <td class="categories-border-right">&nbsp;</td>
+                        @auth
+                        <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td style="padding: 0px !important;">&nbsp;</td>
+                        <td class="categories-border-right" style="padding: 0 2px !important;">&nbsp;</td>
+                        <td style="min-width: 55px; width: 55px;">&nbsp;</td>
+                        @else
+                        <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        <td class="locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        <td style="text-align: center;">&nbsp;</td>
+                        <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                            <span style="font-size: 14px;">🔒</span>
+                        </td>
+                        @endauth
+                    @endif
+                </tr>
+            @endfor
             <!-- END AUTOMATION -->
 
             <tr class="site-foe" style="background-color: #006BB6 !important; border-bottom: 1px solid #ED6A23 !important;">
@@ -585,11 +647,47 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Weather Content Container -->
     <div id="weather-content-knicks" class="collapsible-content knicks-content-panel" style="display: none;">
         <div style="background-color: #d3dae4 !important; background-image: url(/img/nbaback.jpg); background-size: cover; background-position: center; padding: 20px; border-radius: 8px;">
-            <h6 style="font-size: 14px; font-weight: 800; color: #000; margin-bottom: 15px; text-align: center; font-family: Arial, sans-serif;">2020 $ATS DAYS OF THE WEEK</h6>
             @php
                 $currentDay = strtolower(date('D')); // Gets Mon, Tue, Wed, etc.
                 // Get DaysOfWeek data from database, fallback to defaults if not available
                 $dowData = $daysOfWeekData['NEW-YORK-KNICKS'] ?? [];
+                
+                // Map day abbreviations to full day names and get current day data
+                $dayMap = [
+                    'mon' => ['label' => 'Mon', 'full' => 'Monday'],
+                    'tue' => ['label' => 'Tue', 'full' => 'Tuesday'],
+                    'wed' => ['label' => 'Wed', 'full' => 'Wednesday'],
+                    'thu' => ['label' => 'Thu', 'full' => 'Thursday'],
+                    'fri' => ['label' => 'Fri', 'full' => 'Friday'],
+                    'sat' => ['label' => 'Sat', 'full' => 'Saturday'],
+                    'sun' => ['label' => 'Sun', 'full' => 'Sunday']
+                ];
+                
+                // Get current day's data
+                $currentDayLabel = $dayMap[$currentDay]['label'] ?? 'Mon';
+                $currentDayRecord = $dowData[$currentDay] ?? '1-0';
+                $currentDayRecord2020 = $dowData[$currentDay . '_2020'] ?? '0-0';
+                $currentDayStatus = $dowData['status'] ?? '';
+                $currentDayStatus2020 = $dowData['status_2020'] ?? '';
+                
+                // Helper function to get status image path
+                $getStatusImage = function($status) {
+                    if (!$status || $status === '') return '/img/adds/noimage.png';
+                    $imageMap = [
+                        'money.png' => '/img/adds/money.png',
+                        'trash.png' => '/img/adds/trash.png',
+                        'push.png' => '/img/adds/push.png',
+                        'down_.png' => '/img/adds/down_.png',
+                        'up_.png' => '/img/adds/up_.png',
+                        'Win' => '/img/adds/money.png',
+                        'Loss' => '/img/adds/trash.png',
+                        'down' => '/img/adds/down_.png',
+                        'up' => '/img/adds/up_.png'
+                    ];
+                    return $imageMap[$status] ?? '/img/adds/noimage.png';
+                };
+                
+                // Get all days data
                 $daysData = [
                     'mon' => ['label' => 'Mon', 'record' => $dowData['mon'] ?? '1-0'],
                     'tue' => ['label' => 'Tue', 'record' => $dowData['tue'] ?? '1-0'],
@@ -599,19 +697,61 @@ document.addEventListener('DOMContentLoaded', function() {
                     'sat' => ['label' => 'Sat', 'record' => $dowData['sat'] ?? '0-0'],
                     'sun' => ['label' => 'Sun', 'record' => $dowData['sun'] ?? '0-3']
                 ];
+                
+                // Filter out current day from bottom row
+                $otherDays = array_filter($daysData, function($key) use ($currentDay) {
+                    return $key !== $currentDay;
+                }, ARRAY_FILTER_USE_KEY);
             @endphp
-            <div style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: nowrap; width: 100%;">
-                @foreach($daysData as $dayKey => $dayInfo)
+            
+            <!-- Top Section: Current Day Cards -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <!-- Left: 2020 Card -->
+                <div style="display: flex; align-items: center; gap: 10px;">
                     @php
-                        $isActive = ($currentDay === $dayKey);
-                        $boxStyle = $isActive 
-                            ? 'background: #006BB6; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));'
-                            : 'background: #fff; border: 1px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
-                        $textColor = $isActive ? '#fff' : '#000';
+                        $status2020Image = $getStatusImage($currentDayStatus2020);
                     @endphp
-                    <div style="flex: 1; {{ $boxStyle }}">
-                        <div style="font-weight: 700; font-size: 12px; color: {{ $textColor }}; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $dayInfo['label'] }}</div>
-                        <div style="font-weight: 700; font-size: 14px; color: {{ $textColor }}; font-family: Arial, sans-serif;">{{ $dayInfo['record'] }}</div>
+                    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #006BB6; border-radius: 4px; background-color: #fff; margin-top: 24px;">
+                        <img src="{{ $status2020Image }}" alt="Status" style="width: 30px; height: 30px; object-fit: contain; display: block; margin: 0 auto;">
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2022</div>
+                        <div style="background: #006BB6; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
+                            <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
+                            <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord2020 }}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Center: Title -->
+                <div style="text-align: center; flex: 0 0 auto; min-width: 120px; margin-top: 24px;">
+                    <h6 style="font-size: 14px; font-weight: 800; color: #000; margin: 0; font-family: Arial, sans-serif;">DAYS OF<br>THE WEEK</h6>
+                </div>
+                
+                <!-- Right: 2025 Card -->
+                <div style="display: flex; align-items: center; gap: 10px; flex-direction: row-reverse;">
+                    @php
+                        $status2025Image = $getStatusImage($currentDayStatus);
+                    @endphp
+                    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #006BB6; border-radius: 4px; background-color: #fff; margin-top: 24px;">
+                        <img src="{{ $status2025Image }}" alt="Status" style="width: 30px; height: 30px; object-fit: contain; display: block; margin: 0 auto;">
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2025</div>
+                        <div style="background: #006BB6; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
+                            <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
+                            <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Section: Other Days -->
+            <div style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: nowrap; width: 100%;">
+                @foreach($otherDays as $dayKey => $dayInfo)
+                    <div style="flex: 1; background: #fff; border: 1px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
+                        <div style="font-weight: 700; font-size: 12px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $dayInfo['label'] }}</div>
+                        <div style="font-weight: 700; font-size: 14px; color: #000; font-family: Arial, sans-serif;">{{ $dayInfo['record'] }}</div>
                     </div>
                 @endforeach
             </div>
@@ -619,10 +759,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         <div style="background: #006BB6; padding: 20px; border-radius: 8px;">
             @php
-                // Get active divisions from DaysOfWeek data, fallback to defaults if not available
+                // Get active division from DaysOfWeek data, fallback to old fields for backward compatibility
                 $dowData = $daysOfWeekData['NEW-YORK-KNICKS'] ?? [];
-                $activeDivisionEast = $dowData['active_division_east'] ?? 'Atlantic';
-                $activeDivisionWest = $dowData['active_division_west'] ?? '';
+                $activeDivision = $dowData['active_division'] ?? $dowData['active_division_east'] ?? $dowData['active_division_west'] ?? '';
             @endphp
             <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <div style="flex: 1; min-width: 120px; padding: 10px; text-align: center;">
@@ -632,19 +771,19 @@ document.addEventListener('DOMContentLoaded', function() {
                     // Get division data from DaysOfWeek, fallback to defaults if not available
                     $dowData = $daysOfWeekData['NEW-YORK-KNICKS'] ?? [];
                     $easternDivisions = [
-                        ['name' => 'Atlantic', 'record' => $dowData['atlantic'] ?? '0-3'],
-                        ['name' => 'Central', 'record' => $dowData['central'] ?? '2-3'],
-                        ['name' => 'S East', 'record' => $dowData['seast'] ?? '3-0']
+                        ['name' => 'Atlantic', 'record' => $dowData['atlantic'] ?? '0-0'],
+                        ['name' => 'Central', 'record' => $dowData['central'] ?? '0-1'],
+                        ['name' => 'S East', 'record' => $dowData['seast'] ?? '0-0']
                     ];
                     $westernDivisions = [
-                        ['name' => 'N West', 'record' => $dowData['nwest'] ?? '0-0'],
+                        ['name' => 'N West', 'record' => $dowData['nwest'] ?? '0-1'],
                         ['name' => 'Pacific', 'record' => $dowData['pacific'] ?? '0-0'],
                         ['name' => 'S West', 'record' => $dowData['swest'] ?? '1-0']
                     ];
                 @endphp
                 @foreach($easternDivisions as $division)
                     @php
-                        $isActive = ($division['name'] === $activeDivisionEast);
+                        $isActive = ($division['name'] === $activeDivision);
                         if ($isActive) {
                             $boxStyle = 'background: #fff; border: 2px solid #006BB6; border-radius: 4px; padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
                             $textColor = '#000';
@@ -663,7 +802,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 @foreach($westernDivisions as $division)
                     @php
-                        $isActive = ($division['name'] === $activeDivisionWest);
+                        $isActive = ($division['name'] === $activeDivision);
                         if ($isActive) {
                             $boxStyle = 'background: #fff; border: 2px solid #006BB6; border-radius: 4px; padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
                             $textColor = '#000';
@@ -808,7 +947,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
-    <div class="border-blue-solid-header" style="background-color: #006BB6 !important;">
+    <div class="border-blue-solid-header" style="background-color: #006BB6 !important; padding: 9px;">
         <h6 class="fourteen-px">KNICKS {{ $boxes['q3']['title'] ?? 'Q3 • ATS RESULTS GAMES 9-12 • 2024' }}</h6>
         @auth
         <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '0-0' }} • AWAY: {{ $boxes['q3']['away'] ?? '0-0' }} • FAVS: {{ $boxes['q3']['favs'] ?? '0-0' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '0-0' }}</h6>
@@ -817,185 +956,13 @@ document.addEventListener('DOMContentLoaded', function() {
         @endauth
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 10px; margin-top: 58px !important;">
-        <div style="width: 35%;">
-            <img src="{{ asset('img/nbalogo/NY.png') }}" width="175" height="175" class="img-fluid" alt="" style="height: 124px; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
-        </div>
+    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 10px;margin-bottom: 10px;height: 229px;background-color: #d3dae4 !important;background-image: url(/img/nbalogo/nba_floors/newyork.jpg);background-size: cover;background-position: center;border: 2px solid #006BB6;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
+        
 
-        @php
-            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : (isset($tendencies) ? $tendencies : null);
-            $activeG = isset($tendencies['gtendy']) ? $tendencies['gtendy'] : 'G1';
-            
-            // Extract Q value from boxes['q3']['title'] (text before first •)
-            $qValue = 'Q4'; // Default fallback
-            if (isset($boxes['q3']['title']) && !empty($boxes['q3']['title'])) {
-                $titleParts = explode('•', $boxes['q3']['title']);
-                if (!empty($titleParts[0])) {
-                    $qValue = trim($titleParts[0]);
-                }
-            }
-            
-            if (!$tendenciesData || !is_array($tendenciesData)) {
-                $tendenciesData = [
-                    'g1' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
-                    'g2' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
-                    'g3' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
-                    'g4' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]]
-                ];
-            }
-            
-            for ($i = 0; $i < 4; $i++) {
-                if (!isset($tendenciesData['g1'][$i])) {
-                    $tendenciesData['g1'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g2'][$i])) {
-                    $tendenciesData['g2'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g3'][$i])) {
-                    $tendenciesData['g3'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g4'][$i])) {
-                    $tendenciesData['g4'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-            }
-        @endphp
-        @auth
-        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 1;">
-                <table cellspacing="0" cellpadding="6">
-                    <thead>
-                        <tr>
-                            <th colspan="1" width="100%" style="padding-bottom: 0px;margin-bottom: 0px;width: 100%;">
-                                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 0px; background-color: #ED6A23 !important; border: 1px solid #006BB6 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
-                                    <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800;">KNICKS {{ $qValue }} TENDENCIES</h6>
-                                </div>
-                            </th>
-                            <th colspan="1" style="padding-bottom: 0px;margin-bottom: 0px;">
-                                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 0px; background-color: #ED6A23 !important; border: 1px solid #006BB6 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
-                                    <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800;">2025 RESULTS</h6>
-                                </div>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th></th>
-                            <th>
-                                <div class="tendecies-score-data-flex texas-g1-header" style="height: 18px;">
-                                    <h6 style="justify-content: center;background-color: #FFFFFF;border: 1px solid #ED6A23;border-radius: 4px;cursor: pointer;transition: all 0.3s ease;margin: 0;font-weight: bold;color: #006BB6;font-size: 11px;">G1</h6>
-                                    <h6 style="justify-content: center;background-color: #FFFFFF;border: 1px solid #ED6A23;border-radius: 4px;cursor: pointer;transition: all 0.3s ease;margin: 0;font-weight: bold;color: #006BB6;font-size: 11px;">G2</h6>
-                                    <h6 style="justify-content: center;background-color: #FFFFFF;border: 1px solid #ED6A23;border-radius: 4px;cursor: pointer;transition: all 0.3s ease;margin: 0;font-weight: bold;color: #006BB6;font-size: 11px;">G3</h6>
-                                    <h6 style="justify-content: center;background-color: #FFFFFF;border: 1px solid #ED6A23;border-radius: 4px;cursor: pointer;transition: all 0.3s ease;margin: 0;font-weight: bold;color: #006BB6;font-size: 11px;">G4</h6>
-                                </div>
-                            </th>
-                        </tr>
-                    </thead>
-                </table>
-            </div>
-        </div>
-        @else
-        <div class="locked-content" style="cursor: pointer; width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; transition: all 0.3s ease;">
-                <h6 style="color: #ED6A23; margin: 0; display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 16px;">🔒</span>
-                    <span>Login Required</span>
-                </h6>
-            </div>
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #ED6A23; margin: 0;">Sign in to view</h6>
-            </div>
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #ED6A23; margin: 0;">2025 results</h6>
-            </div>
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #ED6A23; margin: 0;">and data</h6>
-            </div>
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #ED6A23; margin: 0;">🔒</h6>
-            </div>
-        </div>
-        @endauth
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-bottom: 47px;height: 291px;background-color: #d3dae4 !important;background-image: url(/img/nbaback.jpg);background-size: cover;background-position: center;border: 2px solid #006BB6;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
-        <div class="outline-tendencies-wrapper" style="width: 100%;">
-            <div style="width: 100%;">
-                <table cellspacing="0" cellpadding="6" style="width: 100%;">
-                    <tbody>
-                        @for($i = 0; $i < 4; $i++)
-                        @php
-                            $activeGKey = strtolower($activeG);
-                            $dummyTexts = [
-                                '10-0 vs Foe ø SuL -28↑ pts',
-                                '8-1 vs 250 <-> 450 Foe',
-                                '16-6 Q4 [6-0 L6] • 7-1 H',
-                                '12-4 vs Div • 5-2 A'
-                            ];
-                            $description = isset($tendenciesData[$activeGKey][$i]['description']) && !empty($tendenciesData[$activeGKey][$i]['description']) ? $tendenciesData[$activeGKey][$i]['description'] : ($dummyTexts[$i] ?? '&nbsp;');
-                            $isActive = !empty($tendenciesData) && isset($tendenciesData[$activeGKey][$i]['active']) && ($tendenciesData[$activeGKey][$i]['active'] == true || $tendenciesData[$activeGKey][$i]['active'] == '1' || $tendenciesData[$activeGKey][$i]['active'] === 'yes');
-                            $g1Image = isset($tendenciesData['g1'][$i]['image_url']) && $tendenciesData['g1'][$i]['image_url'] && $tendenciesData['g1'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g1'][$i]['image_url'] : 'noimage.png';
-                            $g2Image = isset($tendenciesData['g2'][$i]['image_url']) && $tendenciesData['g2'][$i]['image_url'] && $tendenciesData['g2'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g2'][$i]['image_url'] : 'noimage.png';
-                            $g3Image = isset($tendenciesData['g3'][$i]['image_url']) && $tendenciesData['g3'][$i]['image_url'] && $tendenciesData['g3'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g3'][$i]['image_url'] : 'noimage.png';
-                            $g4Image = isset($tendenciesData['g4'][$i]['image_url']) && $tendenciesData['g4'][$i]['image_url'] && $tendenciesData['g4'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g4'][$i]['image_url'] : 'noimage.png';
-                        @endphp
-                        <tr>
-                            <th style="width: 500px; padding: 5px; position: relative; padding-inline: 0px !important;">
-                                <div class="tendency-bracket-wrapper">
-                                    @if($isActive)
-                                    <div class="tendency-bracket-line" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
-                                        <span class="tendency-bracket-left">【&nbsp;</span>
-                                        <div class="tendency-bracket-content">
-                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600;">{!! $description ?: '&nbsp;' !!}</h6>
-                                        </div>
-                                        <span class="tendency-bracket-right"> &nbsp;】</span>
-                                    </div>
-                                    @else
-                                    <div class="tendency-text-no-bracket" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
-                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600;">{!! $description ?: '&nbsp;' !!}</h6>
-                                    </div>
-                                    @endif
-                                </div>
-                            </th>
-                            <th style="padding: 5px;">
-                                <div class="tendecies-score-data-flex texas-g1-header" style="">
-                                    <h6 style="margin-top: 0px;">
-                                        @if($g1Image && $g1Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g1Image }}" class="nba-image1 image-right" style="width:20px">
-                                        @else
-                                            <span style="display: inline-block; width: 20px;"></span>
-                                        @endif
-                                    </h6>
-                                    <h6 style="margin-top: 0px;">
-                                        @if($g2Image && $g2Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g2Image }}" class="nba-image1 image-right" style="width:20px">
-                                        @else
-                                            <span style="display: inline-block; width: 20px;"></span>
-                                        @endif
-                                    </h6>
-                                    <h6 style="margin-top: 0px;">
-                                        @if($g3Image && $g3Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g3Image }}" class="nba-image1 image-right" style="width:20px">
-                                        @else
-                                            <span style="display: inline-block; width: 20px;"></span>
-                                        @endif
-                                    </h6>
-                                    <h6 style="margin-top: 0px;">
-                                        @if($g4Image && $g4Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g4Image }}" class="nba-image1 image-right" style="width:20px">
-                                        @else
-                                            <span style="display: inline-block; width: 20px;"></span>
-                                        @endif
-                                    </h6>
-                                </div>
-                            </th>
-                        </tr>
-                        @endfor
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <div class="tendencies-blue-wrapper">
-        <div class="outline-tendencies w-100" style="background-color: #ED6A23 !important; border: 1px solid #006BB6 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
+    <div class="tendencies-blue-wrapper" style="margin-top: 1rem;">
+        <div class="outline-tendencies w-100" style="background-color: #ED6A23 !important; border: 4px solid #006BB6 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
             <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800;">KNICKS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
@@ -1193,6 +1160,178 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
+    <!-- Main Container with Double Border -->
+    <div style="background-color: #FFFFFF; border: 4px double #006BB6; border-radius: 8px; padding: 15px; margin-top: 20px;">
+        <div class="tendencies-blue-wrapper" style="padding: 10px; margin-top: 0px !important; display: flex; gap: 20px; align-items: flex-start;">
+        <div style="width: 35%; flex-shrink: 0;">
+            <img src="{{ asset('img/nbalogo/NY.png') }}" width="175" height="175" class="img-fluid" alt="" style="height: 124px; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
+        </div>
+
+        @php
+            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : (isset($tendencies) ? $tendencies : null);
+            $activeG = isset($tendencies['gtendy']) ? $tendencies['gtendy'] : 'G1';
+            
+            // Extract Q value from boxes['q3']['title'] (text before first •)
+            $qValue = 'Q4'; // Default fallback
+            if (isset($boxes['q3']['title']) && !empty($boxes['q3']['title'])) {
+                $titleParts = explode('•', $boxes['q3']['title']);
+                if (!empty($titleParts[0])) {
+                    $qValue = trim($titleParts[0]);
+                }
+            }
+            
+            if (!$tendenciesData || !is_array($tendenciesData)) {
+                $tendenciesData = [
+                    'g1' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
+                    'g2' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
+                    'g3' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
+                    'g4' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]]
+                ];
+            }
+            
+            for ($i = 0; $i < 4; $i++) {
+                if (!isset($tendenciesData['g1'][$i])) {
+                    $tendenciesData['g1'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                }
+                if (!isset($tendenciesData['g2'][$i])) {
+                    $tendenciesData['g2'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                }
+                if (!isset($tendenciesData['g3'][$i])) {
+                    $tendenciesData['g3'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                }
+                if (!isset($tendenciesData['g4'][$i])) {
+                    $tendenciesData['g4'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                }
+            }
+        @endphp
+        @auth
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+            <!-- Top: TENDENCIES Box (Full Width) -->
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #ED6A23 !important; border: 4px solid #006BB6 !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
+                <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800; margin: 0;">KNICKS {{ $qValue }} TENDENCIES</h6>
+            </div>
+            
+            <!-- Bottom: 2025 RESULTS and G1-G4 (Side by Side) -->
+            <div style="display: flex; align-items: baseline; gap: 10px;">
+                <!-- Left: 2025 RESULTS Box -->
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #ED6A23 !important; border: 4px solid #006BB6 !important; border-radius: 15px; padding: 0.1rem 0.5rem; flex-shrink: 0;">
+                    <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800; margin: 0;">2025 RESULTS</h6>
+                </div>
+                
+                <!-- Right: G1-G4 Boxes -->
+                <div class="tendecies-score-data-flex texas-g1-header" style="display: flex; gap: 2px; align-items: center;">
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #ED6A23; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #006BB6; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G1</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #ED6A23; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #006BB6; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G2</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #ED6A23; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #006BB6; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G3</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #ED6A23; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #006BB6; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G4</h6>
+                </div>
+            </div>
+        </div>
+        @else
+        <div class="locked-content" style="cursor: pointer; width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; transition: all 0.3s ease;">
+                <h6 style="color: #ED6A23; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">🔒</span>
+                    <span>Login Required</span>
+                </h6>
+            </div>
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #ED6A23; margin: 0;">Sign in to view</h6>
+            </div>
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #ED6A23; margin: 0;">2025 results</h6>
+            </div>
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #ED6A23; margin: 0;">and data</h6>
+            </div>
+            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #ED6A23; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                <h6 style="color: #ED6A23; margin: 0;">🔒</h6>
+            </div>
+        </div>
+        @endauth
+    </div>
+
+    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 25px;margin-bottom: 25px;height: 118px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
+        <div class="outline-tendencies-wrapper" style="width: 100%;">
+            <div style="width: 100%;">
+                <table cellspacing="0" cellpadding="6" style="width: 100%;">
+                    <tbody>
+                        @for($i = 0; $i < 4; $i++)
+                        @php
+                            $activeGKey = strtolower($activeG);
+                            $dummyTexts = [
+                                '10-0 vs Foe ø SuL -28↑ pts',
+                                '8-1 vs 250 <-> 450 Foe',
+                                '16-6 Q4 [6-0 L6] • 7-1 H',
+                                '12-4 vs Div • 5-2 A'
+                            ];
+                            $description = isset($tendenciesData[$activeGKey][$i]['description']) && !empty($tendenciesData[$activeGKey][$i]['description']) ? $tendenciesData[$activeGKey][$i]['description'] : ($dummyTexts[$i] ?? '&nbsp;');
+                            $isActive = !empty($tendenciesData) && isset($tendenciesData[$activeGKey][$i]['active']) && ($tendenciesData[$activeGKey][$i]['active'] == true || $tendenciesData[$activeGKey][$i]['active'] == '1' || $tendenciesData[$activeGKey][$i]['active'] === 'yes');
+                            $g1Image = isset($tendenciesData['g1'][$i]['image_url']) && $tendenciesData['g1'][$i]['image_url'] && $tendenciesData['g1'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g1'][$i]['image_url'] : 'noimage.png';
+                            $g2Image = isset($tendenciesData['g2'][$i]['image_url']) && $tendenciesData['g2'][$i]['image_url'] && $tendenciesData['g2'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g2'][$i]['image_url'] : 'noimage.png';
+                            $g3Image = isset($tendenciesData['g3'][$i]['image_url']) && $tendenciesData['g3'][$i]['image_url'] && $tendenciesData['g3'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g3'][$i]['image_url'] : 'noimage.png';
+                            $g4Image = isset($tendenciesData['g4'][$i]['image_url']) && $tendenciesData['g4'][$i]['image_url'] && $tendenciesData['g4'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g4'][$i]['image_url'] : 'noimage.png';
+                        @endphp
+                        <tr>
+                            <th style="width: 500px; padding: 5px; position: relative; padding-inline: 0px !important;">
+                                <div class="tendency-bracket-wrapper">
+                                    @if($isActive)
+                                    <div class="tendency-bracket-line" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
+                                        <span class="tendency-bracket-left">【&nbsp;</span>
+                                        <div class="tendency-bracket-content">
+                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4;">{!! $description ?: '&nbsp;' !!}</h6>
+                                        </div>
+                                        <span class="tendency-bracket-right"> &nbsp;】</span>
+                                    </div>
+                                    @else
+                                    <div class="tendency-text-no-bracket" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
+                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4;">{!! $description ?: '&nbsp;' !!}</h6>
+                                    </div>
+                                    @endif
+                                </div>
+                            </th>
+                            <th style="padding: 5px;">
+                                <div class="tendecies-score-data-flex texas-g1-header" style="">
+                                    <h6 style="margin-top: 0px;">
+                                        @if($g1Image && $g1Image !== 'noimage.png')
+                                            <img alt="image" src="img/adds/{{ $g1Image }}" class="nba-image1 image-right" style="width:20px">
+                                        @else
+                                            <span style="display: inline-block; width: 20px;"></span>
+                                        @endif
+                                    </h6>
+                                    <h6 style="margin-top: 0px;">
+                                        @if($g2Image && $g2Image !== 'noimage.png')
+                                            <img alt="image" src="img/adds/{{ $g2Image }}" class="nba-image1 image-right" style="width:20px">
+                                        @else
+                                            <span style="display: inline-block; width: 20px;"></span>
+                                        @endif
+                                    </h6>
+                                    <h6 style="margin-top: 0px;">
+                                        @if($g3Image && $g3Image !== 'noimage.png')
+                                            <img alt="image" src="img/adds/{{ $g3Image }}" class="nba-image1 image-right" style="width:20px">
+                                        @else
+                                            <span style="display: inline-block; width: 20px;"></span>
+                                        @endif
+                                    </h6>
+                                    <h6 style="margin-top: 0px;">
+                                        @if($g4Image && $g4Image !== 'noimage.png')
+                                            <img alt="image" src="img/adds/{{ $g4Image }}" class="nba-image1 image-right" style="width:20px">
+                                        @else
+                                            <span style="display: inline-block; width: 20px;"></span>
+                                        @endif
+                                    </h6>
+                                </div>
+                            </th>
+                        </tr>
+                        @endfor
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    </div>
+    <!-- End Main Container -->
+
     <script>
     function toggleKnicksContent(type) {
         const weatherContent = document.getElementById('weather-content-knicks');
@@ -1366,6 +1505,51 @@ document.addEventListener('DOMContentLoaded', function() {
         
         window.addEventListener('scroll', updateFloatingPositionKnicks);
         window.addEventListener('resize', handleResizeKnicks);
+    });
+    
+    // Quarter filtering functionality for Knicks
+    function filterGamesByQuarterKnicks(quarter) {
+        // Get only Knicks table rows (scoped to this page's table)
+        const table = document.getElementById('knicks-games-table');
+        if (!table) return;
+        const allRows = table.querySelectorAll('.game-row');
+        
+        // Team color: Orange (#ED6A23)
+        const teamColor = '#ED6A23';
+        const teamTextColor = '#FFFFFF';
+        
+        // Update button states (only Knicks buttons)
+        const buttons = document.querySelectorAll('.quarter-btn-knicks');
+        buttons.forEach(function(btn) {
+            const btnQuarter = btn.getAttribute('data-quarter');
+            
+            if (btnQuarter === quarter) {
+                // Active button - full opacity
+                btn.style.backgroundColor = teamColor;
+                btn.style.color = teamTextColor;
+                btn.style.opacity = '1';
+            } else {
+                // Inactive button - faded
+                btn.style.backgroundColor = teamColor;
+                btn.style.color = teamTextColor;
+                btn.style.opacity = '0.4';
+            }
+        });
+        
+        // Filter rows based on quarter (only in this table)
+        allRows.forEach(function(row) {
+            const rowQuarter = row.getAttribute('data-quarter');
+            if (rowQuarter === quarter) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+    
+    // Initialize: Show Q1 by default on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        filterGamesByQuarterKnicks('q1');
     });
     </script>
 </div>
