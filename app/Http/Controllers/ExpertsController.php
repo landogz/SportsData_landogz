@@ -11,6 +11,136 @@ class ExpertsController extends Controller
     public function index(){
         return view('pages.experts');
     }
+public function nbafetchtest()
+{
+     $records = DB::table('odds as od1')
+            ->leftJoin('scores as sc', 'od1.event_id', '=', 'sc.event_id')
+            ->leftJoin('teams as t1', 'od1.team_id', '=', 't1.team_id')
+            ->leftJoin('odds as od2', function ($join) {
+                $join->on('od1.event_id', '=', 'od2.event_id')
+                     ->on('od1.team_id', '!=', 'od2.team_id');
+            })
+            ->leftJoin('teams as t2', 'od2.team_id', '=', 't2.team_id')
+            ->select([
+                'od1.event_id',
+                't1.team_name',
+                'od1.team_id',
+                'od1.side',
+                'sc.home_score',
+                'sc.away_score',
+                // TEAM NAME BUILDER
+                DB::raw("
+                    CASE 
+                        WHEN od2.side = 'HOME' 
+                            THEN CONCAT('@ ', t2.team_name,
+                                CASE WHEN t2.team_information = t1.team_information THEN ' •' ELSE '' END
+                            )
+                        ELSE CONCAT(
+                                UPPER(t2.team_name),
+                                CASE WHEN t1.team_information = t2.team_information THEN ' •' ELSE '' END
+                        )
+                    END AS opponent
+                "),
+
+                // SU
+                DB::raw("
+        CASE
+        -- no score / not played
+        WHEN sc.home_score IS NULL
+          OR sc.away_score IS NULL
+          OR (sc.home_score = 0 AND sc.away_score = 0)
+        THEN ''
+
+      
+       
+    WHEN od1.side = 'HOME' AND sc.home_score > sc.away_score THEN 'L'
+    WHEN od1.side = 'HOME' AND sc.home_score < sc.away_score THEN 'W'
+    WHEN od1.side = 'AWAY' AND sc.away_score > sc.home_score THEN 'L'
+    WHEN od1.side = 'AWAY' AND sc.away_score < sc.home_score THEN 'W'
+    ELSE 'P'
+
+        END AS straight_up_result
+                "),
+
+                // PF-PA
+                DB::raw("
+                    CASE 
+                        WHEN sc.home_score IS NULL OR sc.away_score IS NULL THEN ''
+                        WHEN od1.side = 'AWAY' THEN CONCAT(sc.away_score, '-', sc.home_score)
+                        WHEN od1.side = 'HOME' THEN CONCAT(sc.home_score, '-', sc.away_score)
+                        ELSE ''
+                    END AS points_summary
+                "),
+
+                // Game line
+                DB::raw("TRUNCATE((od1.game), 0) AS game_line"),
+
+                // O/U RESULT
+              DB::raw("
+    CASE
+        WHEN sc.away_score IS NULL OR sc.home_score IS NULL THEN ''
+
+        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) > (sc.away_score + sc.home_score)
+            THEN CONCAT(
+                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+                CASE 
+                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                        THEN ''
+                        ELSE CHAR(39)
+                END,
+                ' OVR'
+            )
+
+        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) < (sc.away_score + sc.home_score)
+            THEN CONCAT(
+                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+                CASE 
+                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                        THEN ''
+                        ELSE CHAR(39)
+                END,
+                ' Und'
+            )
+
+        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) = (sc.away_score + sc.home_score)
+            THEN CONCAT(
+                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+                CASE 
+                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                        THEN ''
+                        ELSE CHAR(39)
+                END,
+                ' Tie'
+            )
+
+        ELSE ''
+    END AS over_under_result
+"),
+
+
+      DB::raw("
+    CONCAT(
+        CASE WHEN od1.side = 'AWAY' THEN 'R' ELSE 'H' END,
+        CASE WHEN od1.game < 0 THEN 'F' ELSE 'D' END,
+        CASE
+            WHEN od1.side = 'HOME' AND (sc.home_score - sc.away_score + od1.game) > 0 THEN 'L'
+            WHEN od1.side = 'AWAY' AND (sc.away_score - sc.home_score + od1.game) > 0 THEN 'L'
+            WHEN ABS(sc.home_score - sc.away_score + od1.game) < 0.5 THEN 'P'
+            ELSE 'W'
+        END
+    ) AS WLP
+"),
+
+                // WLP
+                'od1.event_datetime_input',
+                'od1.league_id',
+                'od1.rvng',
+            ])
+            ->whereIn('od1.league_id', [3])
+            ->whereIn('sc.description', ['FINAL'])
+            ->get();  
+            dd($records);
+}
 public function updateRecord($value, $result)
 {
     // Ensure starting value is always "0-0" if empty or invalid
