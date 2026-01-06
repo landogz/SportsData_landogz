@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th class="categories-border-right-header">SITE/FOE</th>
                 <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
                 <th class="categories-border-right-header">DATE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
+                <th class="categories-border-right-header" style="text-align: center !important; max-width: 20px; width: 20px; padding: 0px !important;">SU</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
                 <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
                 <th class="categories-border-right-header" style="text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                         <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('D | j') }}</td>
                         @auth
-                        <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result ?? '' }}</td>
+                        <td class="categories-border-right" style="text-align: center !important; max-width: 20px; width: 20px; padding: 0px !important;">{{ $stat->straight_up_result ?? '' }}</td>
                         <td>{{ str_replace('-', ' - ', $stat->points_summary ?? '0 - 0') }}</td>
                         <td style="padding: 0px !important;">
                             {!! ($stat->game_line ?? 0) < 0 ? '&nbsp;&nbsp;' . ($stat->game_line ?? 0) : '&nbsp;&nbsp;&nbsp;' . ($stat->game_line ?? 0) !!}
@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
                         <td class="categories-border-right">&nbsp;</td>
                         @auth
-                        <td class="categories-border-right" style="text-align: center !important;">&nbsp;</td>
+                        <td class="categories-border-right" style="text-align: center !important; max-width: 20px; width: 20px; padding: 0px !important;">&nbsp;</td>
                         <td>&nbsp;</td>
                         <td style="padding: 0px !important;">&nbsp;</td>
                         <td class="categories-border-right" style="padding: 0 2px !important;">&nbsp;</td>
