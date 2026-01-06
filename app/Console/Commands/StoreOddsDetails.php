@@ -259,7 +259,7 @@ class StoreOddsDetails extends Command
                                             foreach ($group->events as $event) {
                                                 $data['event_date'] = $event->event_date ?? null;
                                                 $data['event_id'] = $event->event_id ?? null;
-                                                $data['is_neutral'] = ((string)$event->neutral === 'true') ? 1 : 0;
+                                // $data['is_neutral'] = ((string)$event->neutral === 'true') ? 1 : 0;
                                                 if (isset($event->event_participant) && count($event->event_participant) > 0) {
                                                     // Loop for each participant
                                                     foreach ($event->event_participant as $participant) {
