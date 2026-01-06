@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
                 <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">ROLE</th>
+                <th class="categories-border-right-header" style="text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
                 <th style="text-align: center !important; min-width: 55px; width: 55px;">OU</th>
             </tr>
         </thead>
@@ -440,17 +440,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </td>
                 <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
-                <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('m/d') }}</td>
+                <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('D | j') }}</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result ?? '' }}</td>
                 <td>{{ str_replace('-', ' - ', $stat->points_summary ?? '0 - 0') }}</td>
                 <td style="padding: 0px !important;">
                     {!! ($stat->game_line ?? 0) < 0 ? '&nbsp;&nbsp;' . ($stat->game_line ?? 0) : '&nbsp;&nbsp;&nbsp;' . ($stat->game_line ?? 0) !!}
                 </td>
-                <td class="categories-border-right" style="padding: 0 2px !important;">
+                <td class="categories-border-right" style="padding: 0 2px !important; max-width: 50px; width: 50px;">
                     <div style="display: flex; align-items: center; gap: 2px;">
-                        <span style="min-width: 18px; text-align: left; flex-shrink: 0; font-size: 10px;">
-                                    {{ $stat->role_code ?? '' }}
+                        <span style="min-width: 14px; text-align: left; flex-shrink: 0; font-size: 10px;">
+                                    {{ str_replace(['W', 'L'], '', $stat->role_code ?? '') }}
                         </span>
                         <span style="flex-grow: 1; text-align: right;">
                             @php
@@ -462,48 +462,61 @@ document.addEventListener('DOMContentLoaded', function() {
                         </span>
                     </div>
                 </td>
-                @php
-                    $ouParts = explode(' ', $stat->over_under_result ?? '');
-                    $ouNumber = $ouParts[0] ?? '';
-                    $ouTextRaw = $ouParts[1] ?? '';
-                    $ouText = $ouTextRaw
-                        ? (strtolower($ouTextRaw) === 'ovr'
-                            ? 'OVR'
-                            : (strtolower($ouTextRaw) === 'und' ? 'Und' : $ouTextRaw))
-                        : '';
-                    $ouIcon = null;
-                    if ($ouText === 'Und') {
-                        $ouIcon = 'up_.png';
-                    } elseif ($ouText === 'OVR') {
-                        $ouIcon = 'down_.png';
-                    }
-                @endphp
-                <td style="min-width: 55px; width: 55px;">
+                        @php
+                            $ouParts = explode(' ', trim($stat->over_under_result ?? ''));
+                            $ouNumber = '';
+                            $ouTextRaw = '';
+                            $ouText = '';
+                            $ouIcon = null;
+                            
+                            // Handle different formats: "225 OVR", "OVR 225", "225 Und", "Und 225", etc.
+                            foreach ($ouParts as $part) {
+                                $partLower = strtolower(trim($part));
+                                if ($partLower === 'ovr' || $partLower === 'und' || $partLower === 'over' || $partLower === 'under') {
+                                    $ouTextRaw = $part;
+                                } elseif (is_numeric($part)) {
+                                    $ouNumber = $part;
+                                }
+                            }
+                            
+                            // Normalize text
+                            if ($ouTextRaw) {
+                                $ouTextLower = strtolower(trim($ouTextRaw));
+                                if ($ouTextLower === 'ovr' || $ouTextLower === 'over') {
+                                    $ouText = 'OVR';
+                                    $ouIcon = 'down_.png';
+                                } elseif ($ouTextLower === 'und' || $ouTextLower === 'under') {
+                                    $ouText = 'Und';
+                                    $ouIcon = 'up_.png';
+                                }
+                            }
+                        @endphp
+                        <td style="min-width: 55px; width: 55px;">
                             <div style="display: flex; align-items: center; gap: 2px;">
-                        @if($ouText === 'OVR')
-                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                            <span style="flex-shrink: 0; text-align: right;">
-                                @if($ouIcon)
-                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                @if($ouText === 'OVR')
+                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                                    <span style="flex-shrink: 0; text-align: right;">
+                                        @if($ouIcon)
+                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                        @endif
+                                    </span>
+                                @elseif($ouText === 'Und')
+                                    <span style="flex-shrink: 0; text-align: left;">
+                                        @if($ouIcon)
+                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                        @endif
+                                    </span>
+                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                                @else
+                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                                    <span style="flex-shrink: 0; text-align: right;">
+                                        @if($ouIcon)
+                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                        @endif
+                                    </span>
                                 @endif
-                            </span>
-                        @elseif($ouText === 'Und')
-                            <span style="flex-shrink: 0; text-align: left;">
-                                @if($ouIcon)
-                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
-                                @endif
-                            </span>
-                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                        @else
-                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                            <span style="flex-shrink: 0; text-align: right;">
-                                @if($ouIcon)
-                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
-                                @endif
-                            </span>
-                        @endif
-                    </div>
-                </td>
+                            </div>
+                        </td>
                 @else
                 <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
@@ -587,8 +600,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     font-size: 10px !important;
                 ">{{ $game->team_name ?? 'No opponent' }}</td>
                 <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
-                <td class="categories-border-right">
-                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now())->format('m/d') }}
+                <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now())->format('D | j') }}
                 </td>
                 <td colspan="2" style="color: black !important;">{{ $game->ats_series ?? '' }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt ?? '' }}</td>

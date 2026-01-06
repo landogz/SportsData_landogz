@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
                 <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">ROLE</th>
+                <th class="categories-border-right-header" style="text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
                 <th style="text-align: center !important; min-width: 55px; width: 55px;">OU</th>
             </tr>
         </thead>
@@ -440,17 +440,17 @@ document.addEventListener('DOMContentLoaded', function() {
                             </div>
                         </td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
-                        <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('m/d') }}</td>
+                        <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('D | j') }}</td>
                         @auth
                         <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result ?? '' }}</td>
                         <td>{{ str_replace('-', ' - ', $stat->points_summary ?? '0 - 0') }}</td>
                         <td style="padding: 0px !important;">
                             {!! ($stat->game_line ?? 0) < 0 ? '&nbsp;&nbsp;' . ($stat->game_line ?? 0) : '&nbsp;&nbsp;&nbsp;' . ($stat->game_line ?? 0) !!}
                         </td>
-                        <td class="categories-border-right" style="padding: 0 2px !important;">
+                        <td class="categories-border-right" style="padding: 0 2px !important; max-width: 50px; width: 50px;">
                             <div style="display: flex; align-items: center; gap: 2px;">
-                                <span style="min-width: 18px; text-align: left; flex-shrink: 0; font-size: 10px;">
-                                    {{ $stat->role_code ?? '' }}
+                                <span style="min-width: 14px; text-align: left; flex-shrink: 0; font-size: 10px;">
+                                    {{ str_replace(['W', 'L'], '', $stat->role_code ?? '') }}
                                 </span>
                                 <span style="flex-grow: 1; text-align: right;">
                                     @php
@@ -587,8 +587,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     font-size: 10px !important;
                 ">{{ $game->team_name ?? 'No opponent' }}</td>
                 <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
-                <td class="categories-border-right">
-                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now())->format('m/d') }}
+                <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">
+                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now())->format('D | j') }}
                 </td>
                 <td colspan="2" style="color: black !important;">{{ $game->ats_series ?? '' }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt ?? '' }}</td>
