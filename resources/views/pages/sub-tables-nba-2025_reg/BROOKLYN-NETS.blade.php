@@ -426,10 +426,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     background-size: cover;
                     background-position: center;
                     color: #000000 !important;
-                    font-size: 10px !important;
+                    font-size: 9px !important;
                 ">
                     <div style="display: flex; align-items: center; gap: 2px;">
-                        <span style="flex-grow: 1; text-align: left;">
+                        <span style="flex-grow: 1; text-align: left; font-size: 9px !important;">
                             {{ $stat->team_name ?? 'No opponent' }}
                         </span>
                         @if(!empty($stat->team_logo))
@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             background-size: cover;
                             background-position: center;
                             color: #000000 !important;
-                            font-size: 10px !important;
+                            font-size: 9px !important;
                         ">&nbsp;</td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
                         <td class="categories-border-right">&nbsp;</td>

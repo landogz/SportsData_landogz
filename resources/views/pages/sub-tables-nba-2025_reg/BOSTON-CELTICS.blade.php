@@ -433,7 +433,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             font-size: 9px !important;
                         ">
                             <div style="display: flex; align-items: center; gap: 2px;">
-                                <span style="flex-grow: 1; text-align: left;">
+                                <span style="flex-grow: 1; text-align: left; font-size: 9px !important;">
                                     {{ $stat->team_name ?? 'No opponent' }}
                                 </span>
                                 @if(!empty($stat->team_logo))
