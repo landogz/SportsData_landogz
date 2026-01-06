@@ -139,7 +139,65 @@ public function nbafetchtest()
             ->whereIn('od1.league_id', [3])
             ->whereIn('sc.description', ['FINAL'])
             ->get();  
-            dd($records);
+           foreach ($records as $record) {
+
+    $teamId  = (int) $record->team_id;
+    $eventId = (string) $record->event_id;
+
+    // 🔹 Build game payload
+    $game = [
+        'team_name'          => $record->team_name,
+        'side'               => $record->side,
+        'opponent'           => $record->opponent,
+        'straight_up_result' => $record->straight_up_result,
+        'points_summary'     => $record->points_summary,
+        'game_line'          => (float) $record->game_line,
+        'over_under_result'  => $record->over_under_result,
+        'WLP'                => $record->WLP,
+        'event_datetime'     => $record->event_datetime_input,
+        'league_id'          => (int) $record->league_id,
+        'rvng'               => $record->rvng,
+    ];
+
+    DB::transaction(function () use ($teamId, $eventId, $game) {
+
+        // 🔒 Lock row (prevents race conditions)
+        $row = DB::table('nba4s')
+            ->where('team_id', $teamId)
+            ->lockForUpdate()
+            ->first();
+
+        $games = [];
+
+        if ($row && $row->scheduled_games) {
+            $games = json_decode($row->scheduled_games, true) ?? [];
+        }
+
+        // 🚫 Skip if already saved
+        if (isset($games[$eventId])) {
+            return;
+        }
+
+        // ✅ Append by event_id
+        $games[$eventId] = $game;
+
+        if ($row) {
+            DB::table('nba4s')
+                ->where('team_id', $teamId)
+                ->where('game', 'today')
+                ->update([
+                    'scheduled_games' => json_encode($games, JSON_UNESCAPED_UNICODE),
+                    'updated_at' => now(),
+                ]);
+        } else {
+            DB::table('nba4s')->insert([
+                'team_id'    => $teamId,
+                'scheduled_games' => json_encode([$eventId => $game], JSON_UNESCAPED_UNICODE),
+                'updated_at' => now(),
+            ]);
+        }
+    });
+}
 }
 public function updateRecord($value, $result)
 {
