@@ -1335,7 +1335,7 @@
             <button type="button" class="modal-close-btn btn-close-custom" data-bs-dismiss="modal" aria-label="Close">&times;</button>
             
             <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin-top: 30px;">
-                <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
+                <img src="{{ asset('newsletter-img.png') }}" alt="Profile Image">
                 <h5 class="ms-3" style="text-align: center;">Discover more from SportsData.com</h5>
             </div>
              <!-- Form to handle input and buttons -->

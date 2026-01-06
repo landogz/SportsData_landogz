@@ -79,7 +79,7 @@ select option:disabled {
                             <a href="{{url('home')}}">
                                 <!-- <img src="{{ asset('img/SportsData.png') }}" alt="SportsData" style="width: 170px;height: 116px ;"> -->
                                 <!-- <img src="{{ asset('img/MLBGroupOrange.png') }}" alt="SportsData" style="width: 100px;height: 100px ;"> -->
-                                <img src="{{ asset('img/SportsData_NFL.png') }}" alt="SportsData" style="width: 100px;height: 100px ;">
+                                <img src="{{ asset('img/newsletter-img.png') }}" alt="SportsData" style="width: 100px;height: 100px ;">
                             </a>
                         </div>
                     </div>
