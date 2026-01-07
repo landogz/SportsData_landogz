@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         ">&nbsp;</td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
-                        <td class="categories-border-right">&nbsp;</td>
+                        <td class="categories-border-right" style="margin: 0; padding: 0;">&nbsp;</td>
                         @auth
                         <td>&nbsp;</td>
                         <td style="padding: 0px !important;">&nbsp;</td>
@@ -596,7 +596,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     font-size: 10px !important;
                 ">{{ str_replace('@', '@ ', $game->team_name ?? 'No opponent') }}</td>
                 <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
-                <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">
+                <td class="categories-border-right" style="text-align: center !important; font-weight: 900; margin: 0; padding: 0;">
                     {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now())->format('D | j') }}
                 </td>
                 <td colspan="2" style="color: black !important;">{{ $game->ats_series ?? '' }}</td>
