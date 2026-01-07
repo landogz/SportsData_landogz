@@ -250,12 +250,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $rushingStats['team_name'] ?? 'NEW YORK KNICKS • ATLANTIC' }}</h6>
-            <small style="color: #000000 !important; font-size: 9px; line-height: 1.2;">SU : {{ $rushingStats['su'] ?? '0-0' }} | ATS : {{ $rushingStats['ats'] ?? '0-0' }} | 2025 Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</small>
-            <div style="display: flex; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
+            <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">2025 Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</small>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
+                <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0; margin-right: 8px;">SU : {{ $rushingStats['su'] ?? '0-0' }}</small>
                 <span id="quarter-btn-q1" class="quarter-btn-knicks" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q1')">Q1</span>
                 <span id="quarter-btn-q2" class="quarter-btn-knicks" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q2')">Q2</span>
                 <span id="quarter-btn-q3" class="quarter-btn-knicks" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q3')">Q3</span>
                 <span id="quarter-btn-q4" class="quarter-btn-knicks" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED6A23; border:1px solid #ED6A23; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterKnicks('q4')">Q4</span>
+                <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0; margin-left: 8px;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</small>
             </div>
         </div>
 
