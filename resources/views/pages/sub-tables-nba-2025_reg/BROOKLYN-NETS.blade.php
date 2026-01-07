@@ -443,7 +443,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                 <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('D | j') }}</td>
                 @auth
-                <td>{{ str_replace('-', ' - ', $stat->points_summary ?? '0 - 0') }}</td>
+                <td>
+                    @php
+                        $pointsSummary = $stat->points_summary ?? '0 - 0';
+                        $pointsParts = preg_split('/\s*-\s*/', $pointsSummary);
+                        $score1 = isset($pointsParts[0]) ? trim($pointsParts[0]) : '0';
+                        $score2 = isset($pointsParts[1]) ? trim($pointsParts[1]) : '0';
+                        
+                        if ((int)$score1 > (int)$score2) {
+                            echo '<span style="color: #FF4C00 !important;">' . $score1 . '</span> - ' . $score2;
+                        } elseif ((int)$score2 > (int)$score1) {
+                            echo $score1 . ' - <span style="color: #FF4C00 !important;">' . $score2 . '</span>';
+                        } else {
+                            echo str_replace('-', ' - ', $pointsSummary);
+                        }
+                    @endphp
+                </td>
                 <td style="padding: 0px !important;">
                     {!! ($stat->game_line ?? 0) < 0 ? '&nbsp;&nbsp;' . ($stat->game_line ?? 0) : '&nbsp;&nbsp;&nbsp;' . ($stat->game_line ?? 0) !!}
                 </td>
