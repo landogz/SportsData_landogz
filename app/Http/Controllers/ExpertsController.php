@@ -199,6 +199,125 @@ public function nbafetchtest()
     });
 }
 }
+public function nbafetchtestupcoming()
+{
+     $records = DB::table('odds as od1')
+            ->leftJoin('teams as t1', 'od1.team_id', '=', 't1.team_id')
+            ->leftJoin('odds as od2', function ($join) {
+                $join->on('od1.event_id', '=', 'od2.event_id')
+                     ->on('od1.team_id', '!=', 'od2.team_id');
+            })
+            ->leftJoin('teams as t2', 'od2.team_id', '=', 't2.team_id')
+            ->select([
+                'od1.event_id',
+                't1.team_name',
+                'od1.team_id',
+                'od1.side',
+                // TEAM NAME BUILDER
+                DB::raw("
+                    CASE 
+                        WHEN od2.side = 'HOME' 
+                            THEN CONCAT('@ ', t2.team_name,
+                                CASE WHEN t2.team_information = t1.team_information THEN ' •' ELSE '' END
+                            )
+                        ELSE CONCAT(
+                                UPPER(t2.team_name),
+                                CASE WHEN t1.team_information = t2.team_information THEN ' •' ELSE '' END
+                        )
+                    END AS opponent
+                "),
+
+                // SU
+                DB::raw("'' AS straight_up_result
+                "),
+
+                // PF-PA
+                DB::raw("'' AS points_summary
+                "),
+
+                // Game line
+                DB::raw("TRUNCATE((od1.game), 0) AS game_line"),
+
+                // O/U RESULT
+              DB::raw("SUBSTRING(od1.ov_un, 2) AS over_under_result"),
+
+
+      DB::raw("
+    CONCAT(
+        CASE WHEN od1.side = 'AWAY' THEN 'R' ELSE 'H' END,
+        CASE WHEN od1.game < 0 THEN 'F' ELSE 'D' END
+       
+    ) AS WLP
+"),
+
+                // WLP
+                'od1.event_datetime_input',
+                'od1.league_id',
+                'od1.rvng',
+            ])
+            ->whereIn('od1.league_id', [3])
+            ->where('od1.event_datetime_input', '>', now()->startOfDay())
+            ->get();  
+           foreach ($records as $record) {
+
+    $teamId  = (int) $record->team_id;
+    $eventId = (string) $record->event_id;
+
+    // 🔹 Build game payload
+    $game = [
+        'team_name'          => $record->team_name,
+        'side'               => $record->side,
+        'opponent'           => $record->opponent,
+        'straight_up_result' => $record->straight_up_result,
+        'points_summary'     => $record->points_summary,
+        'game_line'          => (float) $record->game_line,
+        'over_under_result'  => $record->over_under_result,
+        'WLP'                => $record->WLP,
+        'event_datetime'     => $record->event_datetime_input,
+        'league_id'          => (int) $record->league_id,
+        'rvng'               => $record->rvng,
+    ];
+
+    DB::transaction(function () use ($teamId, $eventId, $game) {
+
+        // 🔒 Lock row (prevents race conditions)
+        $row = DB::table('nba4s')
+            ->where('team_id', $teamId)
+            ->lockForUpdate()
+            ->first();
+
+        $games = [];
+
+        if ($row && $row->scheduled_nextgames) {
+            $games = json_decode($row->scheduled_nextgames, true) ?? [];
+        }
+
+        // 🚫 Skip if already saved
+        if (isset($games[$eventId])) {
+            return;
+        }
+
+        // ✅ Append by event_id
+        $games[$eventId] = $game;
+
+        if ($row) {
+            DB::table('nba4s')
+                ->where('team_id', $teamId)
+                ->where('game', 'today')
+                ->update([
+                    'scheduled_nextgames' => json_encode($games, JSON_UNESCAPED_UNICODE),
+                    'updated_at' => now(),
+                ]);
+        } else {
+            DB::table('nba4s')->insert([
+                'team_id'    => $teamId,
+                'scheduled_nextgames' => json_encode([$eventId => $game], JSON_UNESCAPED_UNICODE),
+                'updated_at' => now(),
+            ]);
+        }
+    });
+}
+}
 public function updateRecord($value, $result)
 {
     // Ensure starting value is always "0-0" if empty or invalid
