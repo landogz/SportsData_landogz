@@ -67,9 +67,9 @@ class TestSUNFL extends Command
             ->where('od1.league_id', 1)
             ->where('sc.description', 'FINAL')
             ->get();
-$state = [];
+        $state = [];
         foreach ($records as $record) {
-      $SU = trim($record->SU);
+        $SU = trim($record->SU);
 
     if ($SU === '' || $SU === 'NULL') {
         continue;

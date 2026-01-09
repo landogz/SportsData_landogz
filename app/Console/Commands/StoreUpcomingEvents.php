@@ -88,45 +88,51 @@ class StoreUpcomingEvents extends Command
                 DB::raw("TRUNCATE((od1.game * -1), 0) AS game_line"),
 
                 // O/U RESULT
-              DB::raw("
-    CASE
-        WHEN sc.away_score IS NULL OR sc.home_score IS NULL THEN ''
+DB::raw("
+CASE
+    WHEN sc.away_score IS NULL OR sc.home_score IS NULL THEN ''
 
-        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) > (sc.away_score + sc.home_score)
-            THEN CONCAT(
-                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
-                CASE 
-                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
-                        THEN ''
-                        ELSE CHAR(39)
-                END,
-                ' OVR'
-            )
+    -- OVER
+    WHEN (sc.away_score + sc.home_score)
+         > CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))
+        THEN CONCAT(
+            FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+            CASE 
+                WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                    THEN ''
+                    ELSE CHAR(39)
+            END,
+            ' OVR'
+        )
 
-        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) < (sc.away_score + sc.home_score)
-            THEN CONCAT(
-                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
-                CASE 
-                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
-                        THEN ''
-                        ELSE CHAR(39)
-                END,
-                ' Und'
-            )
+    -- UNDER
+    WHEN (sc.away_score + sc.home_score)
+         < CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))
+        THEN CONCAT(
+            FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+            CASE 
+                WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                    THEN ''
+                    ELSE CHAR(39)
+            END,
+            ' Und'
+        )
 
-        WHEN CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) = (sc.away_score + sc.home_score)
-            THEN CONCAT(
-                FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
-                CASE 
-                    WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
-                        THEN ''
-                        ELSE CHAR(39)
-                END,
-                ' Tie'
-            )
+    -- TIE / PUSH
+    WHEN (sc.away_score + sc.home_score)
+         = CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))
+        THEN CONCAT(
+            FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
+            CASE 
+                WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
+                    THEN ''
+                    ELSE CHAR(39)
+            END,
+            ' Tie'
+        )
 
-        ELSE ''
-    END AS over_under_result
+    ELSE ''
+END AS over_under_result
 "),
 
 
