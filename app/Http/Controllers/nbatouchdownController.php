@@ -304,6 +304,7 @@ class nbatouchdownController extends Controller
                     'role' => $game['role'] ?? '',
                     'ou' => $game['ou'] ?? '',
                     'ou_result' => $game['ou_result'] ?? '',
+                    'marg' => $game['marg'] ?? '',
                     'rvng' => $game['rvng'] ?? '',
                     'date' => $game['date'] ?? null,
                 ];
@@ -471,6 +472,7 @@ class nbatouchdownController extends Controller
             
             $result[] = (object)[
                 'team_name' => $game['opponent'] ?? '',
+                'marg' => $game['marg'] ?? '',
                 'rvng' => $game['rvng'] ?? '',
                 'created_at' => $gameDate,
                 'game_date' => $gameDate,

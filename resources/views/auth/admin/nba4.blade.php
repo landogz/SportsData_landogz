@@ -1930,6 +1930,7 @@ function hide_load(){
                                 <img src="${selectedTeamLogo}" alt="Team Logo" class="team-sched-team-logo" data-team-id="${teamId}" data-game-index="${gameIndex}" style="width: 30px; height: 30px; object-fit: contain; ${selectedTeamLogo ? '' : 'display: none;'} flex-shrink: 0;">
                             </div>
                         </td>
+                        <td><input type="text" class="form-control form-control-sm team-sched-marg" data-team-id="${teamId}" data-game-index="${gameIndex}" value="${(game.marg || '').replace(/"/g, '&quot;')}" placeholder=""></td>
                         <td><input type="text" class="form-control form-control-sm team-sched-rvng" data-team-id="${teamId}" data-game-index="${gameIndex}" value="${(game.rvng || '').replace(/"/g, '&quot;')}" placeholder="Y1"></td>
                         <td><input type="date" class="form-control form-control-sm team-sched-date" data-team-id="${teamId}" data-game-index="${gameIndex}" value="${dateValue}"></td>
                         <td><input type="text" class="form-control form-control-sm text-center team-sched-result" data-team-id="${teamId}" data-game-index="${gameIndex}" value="${(game.result || '').replace(/"/g, '&quot;')}" placeholder="W/L" maxlength="1" style="width: 50px;"></td>
@@ -1990,6 +1991,7 @@ function hide_load(){
                                                     <th style="min-width: 50px; text-align: center;">#</th>
                                                     <th style="min-width: 30px; text-align: center;"><i class="fas fa-grip-vertical"></i></th>
                                                     <th style="min-width: 280px;">SITE/FOE</th>
+                                                    <th style="min-width: 60px;">Marg</th>
                                                     <th style="min-width: 60px;">RVNG</th>
                                                     <th style="min-width: 120px;">DATE</th>
                                                     <th style="min-width: 50px;">SU</th>
@@ -2150,6 +2152,7 @@ function hide_load(){
                         <img src="" alt="Team Logo" class="team-sched-team-logo" data-team-id="${teamId}" data-game-index="${rowCount}" style="width: 30px; height: 30px; object-fit: contain; display: none; flex-shrink: 0;">
                     </div>
                 </td>
+                <td><input type="text" class="form-control form-control-sm team-sched-marg" data-team-id="${teamId}" data-game-index="${rowCount}" placeholder=""></td>
                 <td><input type="text" class="form-control form-control-sm team-sched-rvng" data-team-id="${teamId}" data-game-index="${rowCount}" placeholder="Y1"></td>
                 <td><input type="date" class="form-control form-control-sm team-sched-date" data-team-id="${teamId}" data-game-index="${rowCount}"></td>
                 <td><input type="text" class="form-control form-control-sm text-center team-sched-result" data-team-id="${teamId}" data-game-index="${rowCount}" placeholder="W/L" maxlength="1" style="width: 50px;"></td>
@@ -2319,6 +2322,7 @@ function hide_load(){
                 const game = {
                     team_id: parseInt(selectedTeamId),
                     site: siteValue,
+                    marg: row.find('.team-sched-marg').val() || '',
                     rvng: row.find('.team-sched-rvng').val() || '',
                     date: row.find('.team-sched-date').val() || '',
                     result: row.find('.team-sched-result').val() || '',
@@ -2624,6 +2628,7 @@ function hide_load(){
                         </select>
                     </div>
                 </td>
+                <td><input type="text" class="form-control form-control-sm" name="marg" value="${(gameData.marg || '').replace(/"/g, '&quot;')}" placeholder=""></td>
                 <td><input type="text" class="form-control form-control-sm" name="rvng" value="${(gameData.rvng || '').replace(/"/g, '&quot;')}" placeholder="Y1"></td>
                 <td><input type="date" class="form-control form-control-sm" name="date" value="${dateValue}"></td>
                 <td><input type="text" class="form-control form-control-sm text-center" name="result" value="${(gameData.result || '').replace(/"/g, '&quot;')}" placeholder="W/L" maxlength="1" style="width: 50px;"></td>
@@ -2668,6 +2673,7 @@ function hide_load(){
             const game = {
                 team_id: parseInt(selectedTeamId),
                 site: siteValue, // Store Home or Away separately
+                marg: row.find('input[name="marg"]').val() || '',
                 rvng: row.find('input[name="rvng"]').val() || '',
                 date: row.find('input[name="date"]').val() || '',
                 result: row.find('input[name="result"]').val() || '',
@@ -3442,6 +3448,7 @@ function hide_load(){
                                                 <th style="min-width: 50px; text-align: center;">#</th>
                                                 <th style="min-width: 30px; text-align: center;"><i class="fas fa-grip-vertical"></i></th>
                                                 <th style="min-width: 280px;">SITE/FOE</th>
+                                                <th style="min-width: 60px;">Marg</th>
                                                 <th style="min-width: 60px;">RVNG</th>
                                                 <th style="min-width: 120px;">DATE</th>
                                                 <th style="min-width: 50px;">SU</th>
