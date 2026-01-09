@@ -705,20 +705,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     return $imageMap[$status] ?? '/img/adds/noimage.png';
                 };
                 
-                // Define day order for comparison
-                $dayOrder = ['mon' => 1, 'tue' => 2, 'wed' => 3, 'thu' => 4, 'fri' => 5, 'sat' => 6, 'sun' => 7];
-                $currentDayOrder = $dayOrder[$currentDay] ?? 1;
-                
-                // Get all days data - use 2022 data for previous days (including today), 2025 data for future days
+                // Get all days data - use 2022 data for all days (including future days)
                 $daysData = [];
                 foreach (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as $dayKey) {
-                    $dayOrderNum = $dayOrder[$dayKey];
-                    // If day is before or equal to current day, use 2022 data, otherwise use 2025 data
-                    if ($dayOrderNum <= $currentDayOrder) {
-                        $record = $dowData[$dayKey . '_2020'] ?? ($dowData[$dayKey] ?? '0-0');
-                    } else {
-                        $record = $dowData[$dayKey] ?? '0-0';
-                    }
+                    // Always use 2022 data for all days
+                    $record = $dowData[$dayKey . '_2020'] ?? ($dowData[$dayKey] ?? '0-0');
                     $daysData[$dayKey] = [
                         'label' => $dayMap[$dayKey]['label'] ?? ucfirst($dayKey),
                         'record' => $record
