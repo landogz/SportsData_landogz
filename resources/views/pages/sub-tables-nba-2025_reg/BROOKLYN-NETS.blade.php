@@ -711,16 +711,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     return $imageMap[$status] ?? '/img/adds/noimage.png';
                 };
                 
-                // Get all days data
-                $daysData = [
-                    'mon' => ['label' => 'Mon', 'record' => $dowData['mon'] ?? '1-0'],
-                    'tue' => ['label' => 'Tue', 'record' => $dowData['tue'] ?? '1-0'],
-                    'wed' => ['label' => 'Wed', 'record' => $dowData['wed'] ?? '3-1'],
-                    'thu' => ['label' => 'Thu', 'record' => $dowData['thu'] ?? '0-0'],
-                    'fri' => ['label' => 'Fri', 'record' => $dowData['fri'] ?? '2-2'],
-                    'sat' => ['label' => 'Sat', 'record' => $dowData['sat'] ?? '0-0'],
-                    'sun' => ['label' => 'Sun', 'record' => $dowData['sun'] ?? '0-3']
-                ];
+                // Get all days data - use 2022 data for all days (including future days)
+                $daysData = [];
+                foreach (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as $dayKey) {
+                    // Always use 2022 data for all days
+                    $record = $dowData[$dayKey . '_2020'] ?? ($dowData[$dayKey] ?? '0-0');
+                    $daysData[$dayKey] = [
+                        'label' => $dayMap[$dayKey]['label'] ?? ucfirst($dayKey),
+                        'record' => $record
+                    ];
+                }
                 
                 // Filter out current day from bottom row
                 $otherDays = array_filter($daysData, function($key) use ($currentDay) {
