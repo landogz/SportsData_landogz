@@ -414,37 +414,37 @@ document.addEventListener('DOMContentLoaded', function() {
                     <tr class="game-row week-header" data-quarter="{{ $quarter }}" style="background-color: #000000 !important; border-bottom: 3px solid #FFFFFF !important; border-top: 3px solid #FFFFFF !important;">
                         <td colspan="8" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #FFFFFF;">
                             {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
-                        </td>
-                    </tr>
-                @endif
-                
+                    </td>
+                </tr>
+            @endif
+
                 <tr class="game-row" data-quarter="{{ $quarter }}" data-row-index="{{ $rowNumber }}" style="border-bottom: 1px solid #CE1141 !important;">
                     @if($stat)
                         {{-- Game row with data --}}
-                        <td class="first-column" style="
-                            padding: 3px;
-                            background-color: #d3dae4 !important;
-                            background-image: url('/img/nbaback.jpg');
-                            background-size: cover;
-                            background-position: center;
-                            color: #000000 !important;
+                <td class="first-column" style="
+                    padding: 3px;
+                    background-color: #d3dae4 !important;
+                    background-image: url('/img/nbaback.jpg');
+                    background-size: cover;
+                    background-position: center;
+                    color: #000000 !important;
                             font-size: 9px !important;
-                        ">
-                            <div style="display: flex; align-items: center; gap: 2px;">
+                ">
+                    <div style="display: flex; align-items: center; gap: 2px;">
                                 <span style="flex-grow: 1; text-align: left; font-size: 9px !important;">
                                     {{ str_replace('@', '@ ', $stat->team_name ?? 'No opponent') }}
-                                </span>
-                                @if(!empty($stat->team_logo))
-                                    <span style="width: 20px; text-align: right; flex-shrink: 0;">
-                                        <img src="{{ $stat->team_logo }}" alt="logo" style="height: 16px; width: auto; display: block; margin-left: auto;" loading="lazy">
-                                    </span>
-                                @endif
-                            </div>
-                        </td>
+                        </span>
+                        @if(!empty($stat->team_logo))
+                            <span style="width: 20px; text-align: right; flex-shrink: 0;">
+                                <img src="{{ $stat->team_logo }}" alt="logo" style="height: 16px; width: auto; display: block; margin-left: auto;" loading="lazy">
+                            </span>
+                        @endif
+                    </div>
+                </td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->marg ?? '' }}</td>
-                        <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
+                <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                         <td class="categories-border-right" style="text-align: center !important; font-weight: 900;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('D | j') }}</td>
-                        @auth
+                @auth
                         <td>
                             @php
                                 $pointsSummary = $stat->points_summary ?? '0 - 0';
@@ -461,74 +461,74 @@ document.addEventListener('DOMContentLoaded', function() {
                                 }
                             @endphp
                         </td>
-                        <td style="padding: 0px !important;">
-                            {!! ($stat->game_line ?? 0) < 0 ? '&nbsp;&nbsp;' . ($stat->game_line ?? 0) : '&nbsp;&nbsp;&nbsp;' . ($stat->game_line ?? 0) !!}
-                        </td>
+                <td style="padding: 0px !important;">
+                    {!! ($stat->game_line ?? 0) < 0 ? '&nbsp;&nbsp;' . ($stat->game_line ?? 0) : '&nbsp;&nbsp;&nbsp;' . ($stat->game_line ?? 0) !!}
+                </td>
                         <td class="categories-border-right" style="padding: 0 2px !important; max-width: 50px; width: 50px;">
-                            <div style="display: flex; align-items: center; gap: 2px;">
+                    <div style="display: flex; align-items: center; gap: 2px;">
                                 <span style="min-width: 14px; text-align: left; flex-shrink: 0; font-size: 10px;">
                                     {{ str_replace(['W', 'L'], '', $stat->role_code ?? '') }}
-                                </span>
-                                <span style="flex-grow: 1; text-align: right;">
-                                    @php
-                                        $icon = $stat->role_icon ?? null;
-                                    @endphp
-                                    @if($icon)
-                                        <img src="/img/adds/{{ $icon }}" alt="role icon" loading="lazy" style="width: 14px !important; padding: 0;" class="desktop-image1">
-                                    @endif
-                                </span>
-                            </div>
-                        </td>
-                        @php
-                            $ouParts = explode(' ', $stat->over_under_result ?? '');
-                            $ouNumber = $ouParts[0] ?? '';
-                            $ouTextRaw = $ouParts[1] ?? '';
-                            $ouText = $ouTextRaw
-                                ? (strtolower($ouTextRaw) === 'ovr'
-                                    ? 'OVR'
-                                    : (strtolower($ouTextRaw) === 'und' ? 'Und' : $ouTextRaw))
-                                : '';
-                            $ouIcon = null;
-                            if ($ouText === 'Und') {
-                                $ouIcon = 'up_.png';
-                            } elseif ($ouText === 'OVR') {
-                                $ouIcon = 'down_.png';
-                            }
-                        @endphp
-                        <td style="min-width: 55px; width: 55px;">
+                        </span>
+                        <span style="flex-grow: 1; text-align: right;">
+                            @php
+                                $icon = $stat->role_icon ?? null;
+                            @endphp
+                            @if($icon)
+                                <img src="/img/adds/{{ $icon }}" alt="role icon" loading="lazy" style="width: 14px !important; padding: 0;" class="desktop-image1">
+                            @endif
+                        </span>
+                    </div>
+                </td>
+                @php
+                    $ouParts = explode(' ', $stat->over_under_result ?? '');
+                    $ouNumber = $ouParts[0] ?? '';
+                    $ouTextRaw = $ouParts[1] ?? '';
+                    $ouText = $ouTextRaw
+                        ? (strtolower($ouTextRaw) === 'ovr'
+                            ? 'OVR'
+                            : (strtolower($ouTextRaw) === 'und' ? 'Und' : $ouTextRaw))
+                        : '';
+                    $ouIcon = null;
+                    if ($ouText === 'Und') {
+                        $ouIcon = 'up_.png';
+                    } elseif ($ouText === 'OVR') {
+                        $ouIcon = 'down_.png';
+                    }
+                @endphp
+                <td style="min-width: 55px; width: 55px;">
                             <div style="display: flex; align-items: center; gap: 2px;">
-                                @if($ouText === 'OVR')
-                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                                    <span style="flex-shrink: 0; text-align: right;">
-                                        @if($ouIcon)
-                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
-                                        @endif
-                                    </span>
-                                @elseif($ouText === 'Und')
-                                    <span style="flex-shrink: 0; text-align: left;">
-                                        @if($ouIcon)
-                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
-                                        @endif
-                                    </span>
-                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                                @else
-                                    <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
-                                    <span style="flex-shrink: 0; text-align: right;">
-                                        @if($ouIcon)
-                                            <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
-                                        @endif
-                                    </span>
+                        @if($ouText === 'OVR')
+                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                            <span style="flex-shrink: 0; text-align: right;">
+                                @if($ouIcon)
+                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
                                 @endif
-                            </div>
-                        </td>
+                            </span>
+                        @elseif($ouText === 'Und')
+                            <span style="flex-shrink: 0; text-align: left;">
+                                @if($ouIcon)
+                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                @endif
+                            </span>
+                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
                         @else
-                        <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                            <span style="font-size: 14px;">🔒</span>
-                        </td>
+                            <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
+                            <span style="flex-shrink: 0; text-align: right;">
+                                @if($ouIcon)
+                                    <img src="/img/adds/{{ $ouIcon }}" alt="{{ $ouText }}" loading="lazy" style="width: 18px !important; padding: 0;" class="desktop-image1">
+                                @endif
+                            </span>
+                        @endif
+                    </div>
+                </td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
                         <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line ?? '' }}</td>
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                            <span style="font-size: 14px;">🔒</span>
-                        </td>
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                             <span style="font-size: 14px;">🔒</span>
                         </td>
@@ -557,15 +557,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             <span style="font-size: 14px;">🔒</span>
                         </td>
                         <td style="text-align: center;">&nbsp;</td>
-                        <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                            <span style="font-size: 14px;">🔒</span>
-                        </td>
-                        <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                            <span style="font-size: 14px;">🔒</span>
-                        </td>
-                        @endauth
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
                     @endif
-                </tr>
+            </tr>
             @endfor
             <!-- END AUTOMATION -->
 
@@ -698,16 +698,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     return $imageMap[$status] ?? '/img/adds/noimage.png';
                 };
                 
-                // Get all days data
-                $daysData = [
-                    'mon' => ['label' => 'Mon', 'record' => $dowData['mon'] ?? '1-0'],
-                    'tue' => ['label' => 'Tue', 'record' => $dowData['tue'] ?? '1-0'],
-                    'wed' => ['label' => 'Wed', 'record' => $dowData['wed'] ?? '3-1'],
-                    'thu' => ['label' => 'Thu', 'record' => $dowData['thu'] ?? '0-0'],
-                    'fri' => ['label' => 'Fri', 'record' => $dowData['fri'] ?? '2-2'],
-                    'sat' => ['label' => 'Sat', 'record' => $dowData['sat'] ?? '0-0'],
-                    'sun' => ['label' => 'Sun', 'record' => $dowData['sun'] ?? '0-3']
-                ];
+                // Get all days data - use 2022 data for all days (including future days)
+                $daysData = [];
+                foreach (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as $dayKey) {
+                    // Always use 2022 data for all days
+                    $record = $dowData[$dayKey . '_2020'] ?? ($dowData[$dayKey] ?? '0-0');
+                    $daysData[$dayKey] = [
+                        'label' => $dayMap[$dayKey]['label'] ?? ucfirst($dayKey),
+                        'record' => $record
+                    ];
+                }
                 
                 // Filter out current day from bottom row
                 $otherDays = array_filter($daysData, function($key) use ($currentDay) {
