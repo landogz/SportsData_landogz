@@ -1301,13 +1301,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                     <div class="tendency-bracket-line" data-group="g1" data-row="{{ $i + 1 }}">
                                         <span class="tendency-bracket-left">【&nbsp;</span>
                                         <div class="tendency-bracket-content">
-                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25), 3px 3px 8px rgba(0, 0, 0, 0.2), 4px 4px 16px rgba(0, 0, 0, 0.15), -1px -1px 3px rgba(255, 255, 255, 0.2), 0px 0px 12px rgba(206, 17, 65, 0.25);">{!! $description ?: '&nbsp;' !!}</h6>
+                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);">{!! $description ?: '&nbsp;' !!}</h6>
                                         </div>
                                         <span class="tendency-bracket-right"> &nbsp;】</span>
                                     </div>
                                     @else
                                     <div class="tendency-text-no-bracket" data-group="g1" data-row="{{ $i + 1 }}">
-                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25), 3px 3px 8px rgba(0, 0, 0, 0.2), 4px 4px 16px rgba(0, 0, 0, 0.15), -1px -1px 3px rgba(255, 255, 255, 0.2), 0px 0px 12px rgba(206, 17, 65, 0.25);">{!! $description ?: '&nbsp;' !!}</h6>
+                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);">{!! $description ?: '&nbsp;' !!}</h6>
                                     </div>
                                     @endif
                                 </div>
