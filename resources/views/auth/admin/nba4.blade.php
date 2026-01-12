@@ -1527,9 +1527,10 @@ function hide_load(){
             $(`.team-q3-title-display[data-team-id="${teamId}"]`).text(value);
         });
         
-        // Also render Day Of Week and Scheduled Games
+        // Also render Day Of Week, Scheduled Games, and Tendency
         renderAllTeamsDayOfWeek(teams);
         renderAllTeamsScheduledGames(teams);
+        renderAllTeamsTendency(teams);
     }
     
     // Function to render all teams Day Of Week
@@ -2050,6 +2051,237 @@ function hide_load(){
         }
     }
     
+    // Function to render all teams Tendency
+    function renderAllTeamsTendency(teams) {
+        let accordionHTML = '';
+        const baseUrl = '{{ url("/") }}';
+        
+        teams.forEach(function(team, index) {
+            const teamId = team.team_id;
+            const teamName = team.team_fullname || team.team_name || 'Team ' + teamId;
+            const collapseId = 'teamTendencyCollapse' + teamId;
+            const headingId = 'teamTendencyHeading' + teamId;
+            const isFirst = index === 0;
+            
+            // Get logo path
+            let logoPath = '';
+            if (team.logo) {
+                if (team.logo.startsWith('http')) {
+                    logoPath = team.logo;
+                } else {
+                    logoPath = baseUrl + '/' + team.logo.replace(/^\//, '');
+                }
+            }
+            
+            // Get tendency data
+            const gtendy = team.gtendy || '';
+            const gdata = team.gdata || {};
+            
+            // Ensure g1, g2, g3, g4 arrays exist with at least 4 items each
+            const g1 = (gdata.g1 || []).slice(0, 4);
+            const g2 = (gdata.g2 || []).slice(0, 4);
+            const g3 = (gdata.g3 || []).slice(0, 4);
+            const g4 = (gdata.g4 || []).slice(0, 4);
+            
+            // Pad arrays to 4 items
+            while (g1.length < 4) g1.push({sequence: '', description: '', image_url: '', active: false});
+            while (g2.length < 4) g2.push({sequence: '', description: '', image_url: '', active: false});
+            while (g3.length < 4) g3.push({sequence: '', description: '', image_url: '', active: false});
+            while (g4.length < 4) g4.push({sequence: '', description: '', image_url: '', active: false});
+            
+            // Build table rows (4 rows for 4 items)
+            let tableRowsHTML = '';
+            for (let i = 0; i < 4; i++) {
+                // Parse description (split by <br>)
+                const fullDesc = (g1[i].description || '').replace(/&lt;br&gt;/g, '<br>').replace(/&lt;BR&gt;/g, '<br>');
+                const descParts = fullDesc.split('<br>');
+                const desc1 = (descParts[0] || '').replace(/"/g, '&quot;');
+                const desc2 = (descParts[1] || '').replace(/"/g, '&quot;');
+                
+                // Get active status
+                const isActive = g1[i].active === true || g1[i].active === '1' || g1[i].active === 1 || g1[i].active === 'yes';
+                
+                // Get image URLs
+                const g1Img = g1[i].image_url || '';
+                const g2Img = g2[i].image_url || '';
+                const g3Img = g3[i].image_url || '';
+                const g4Img = g4[i].image_url || '';
+                
+                tableRowsHTML += `
+                    <tr>
+                        <td>
+                            <div class="mb-2">
+                                <label class="tendency-active-label" style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                    <input type="checkbox" class="tendency-active-checkbox" data-team-id="${teamId}" data-row="${i}" ${isActive ? 'checked' : ''}>
+                                    Active
+                                </label>
+                            </div>
+                            <input type="text" class="form-control form-control-sm tendency-description-row mb-2" 
+                                data-team-id="${teamId}" 
+                                data-row="${i}" 
+                                data-desc="1"
+                                value="${desc1}" 
+                                placeholder="Enter description 1" 
+                                maxlength="20">
+                            <input type="text" class="form-control form-control-sm tendency-description-row" 
+                                data-team-id="${teamId}" 
+                                data-row="${i}" 
+                                data-desc="2"
+                                value="${desc2}" 
+                                placeholder="Enter description 2" 
+                                maxlength="20">
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g1"
+                                    data-preview="g1-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g1Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g1Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g1Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g1Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g1Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g1-preview-${teamId}-${i}" 
+                                    src="${g1Img ? baseUrl + '/img/adds/' + g1Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g1Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g2"
+                                    data-preview="g2-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g2Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g2Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g2Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g2Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g2Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g2-preview-${teamId}-${i}" 
+                                    src="${g2Img ? baseUrl + '/img/adds/' + g2Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g2Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g3"
+                                    data-preview="g3-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g3Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g3Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g3Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g3Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g3Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g3-preview-${teamId}-${i}" 
+                                    src="${g3Img ? baseUrl + '/img/adds/' + g3Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g3Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g4"
+                                    data-preview="g4-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g4Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g4Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g4Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g4Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g4Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g4-preview-${teamId}-${i}" 
+                                    src="${g4Img ? baseUrl + '/img/adds/' + g4Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g4Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            accordionHTML += `
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="${headingId}">
+                        <button class="accordion-button ${isFirst ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="${collapseId}">
+                            ${logoPath ? `<img src="${logoPath}" alt="${teamName}" style="width: 30px; height: 30px; margin-right: 10px; object-fit: contain;">` : ''}
+                            <strong>${teamName}</strong>
+                        </button>
+                    </h2>
+                    <div id="${collapseId}" class="accordion-collapse collapse ${isFirst ? 'show' : ''}" aria-labelledby="${headingId}" data-bs-parent="#allTeamsTendencyAccordion">
+                        <div class="accordion-body">
+                            <input type="hidden" class="team-id-field-tendency" value="${teamId}">
+                            
+                            <!-- TENDENCY Section -->
+                            <div class="card ats-section-card">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <i class="fas fa-edit me-2"></i>
+                                    TENDENCY
+                                </div>
+                                <div class="ats-section-body">
+                                    <!-- G Default Selection -->
+                                    <div class="ats-subsection-title mb-3" style="display: none;">
+                                        <i class="fas fa-cog me-2 text-primary"></i>G Default Selection
+                                    </div>
+                                    <div class="ats-form-group mb-4" style="display: none;">
+                                        <label class="ats-form-label">G Default</label>
+                                        <select class="form-select ats-form-input team-tendency-gtendy" data-team-id="${teamId}">
+                                            <option value="">-- Select G --</option>
+                                            <option value="G1" ${gtendy === 'G1' ? 'selected' : ''}>G1</option>
+                                            <option value="G2" ${gtendy === 'G2' ? 'selected' : ''}>G2</option>
+                                            <option value="G3" ${gtendy === 'G3' ? 'selected' : ''}>G3</option>
+                                            <option value="G4" ${gtendy === 'G4' ? 'selected' : ''}>G4</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="ats-divider" style="display: none;"></div>
+                                    
+                                    <!-- Tendencies Data Table -->
+                                    <div class="ats-subsection-title mb-3">
+                                        <i class="fas fa-list-ul me-2 text-primary"></i>Tendencies Data
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-sm">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th style="width: 40%;">Description</th>
+                                                    <th style="width: 15%;">G1</th>
+                                                    <th style="width: 15%;">G2</th>
+                                                    <th style="width: 15%;">G3</th>
+                                                    <th style="width: 15%;">G4</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="team-tendency-tbody" data-team-id="${teamId}">
+                                                ${tableRowsHTML}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        $('#allTeamsTendencyAccordion').html(accordionHTML);
+    }
+    
     // Helper function to update row numbers for scheduled games
     function updateScheduledGamesRowNumbers(teamId) {
         $(`.team-scheduled-games-body[data-team-id="${teamId}"] tr`).each(function(index) {
@@ -2219,6 +2451,9 @@ function hide_load(){
         $('.team-id-field-sched').each(function() {
             teamIds.add($(this).val());
         });
+        $('.team-id-field-tendency').each(function() {
+            teamIds.add($(this).val());
+        });
         
         // Process each team
         teamIds.forEach(function(teamId) {
@@ -2302,8 +2537,68 @@ function hide_load(){
                     pacific: $(`.team-dow-pacific[data-team-id="${teamId}"]`).val() || '',
                     swest: $(`.team-dow-swest[data-team-id="${teamId}"]`).val() || ''
                 },
-                scheduled_games: []
+                scheduled_games: [],
+                gtendy: '',
+                gdata: {
+                    g1: [],
+                    g2: [],
+                    g3: [],
+                    g4: []
+                }
             };
+            
+            // Collect tendency data for this team
+            teamData.gtendy = $(`.team-tendency-gtendy[data-team-id="${teamId}"]`).val() || '';
+            for (let i = 0; i < 4; i++) {
+                // Get description parts and combine with <br>
+                const desc1 = $(`.tendency-description-row[data-team-id="${teamId}"][data-row="${i}"][data-desc="1"]`).val() || '';
+                const desc2 = $(`.tendency-description-row[data-team-id="${teamId}"][data-row="${i}"][data-desc="2"]`).val() || '';
+                let description = '';
+                if (desc1 && desc2) {
+                    description = desc1 + '<br>' + desc2;
+                } else if (desc1) {
+                    description = desc1;
+                } else if (desc2) {
+                    description = desc2;
+                }
+                
+                // Get active status
+                const isActive = $(`.tendency-active-checkbox[data-team-id="${teamId}"][data-row="${i}"]`).is(':checked');
+                
+                // Get image URLs
+                const g1Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g1"]`).val() || '';
+                const g2Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g2"]`).val() || '';
+                const g3Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g3"]`).val() || '';
+                const g4Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g4"]`).val() || '';
+                
+                // Get sequence (default based on row index)
+                const sequence = i === 0 ? '1st' : (i === 1 ? '2nd' : (i === 2 ? '3rd' : '4th'));
+                
+                teamData.gdata.g1.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g1Img,
+                    active: isActive
+                });
+                teamData.gdata.g2.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g2Img,
+                    active: isActive
+                });
+                teamData.gdata.g3.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g3Img,
+                    active: isActive
+                });
+                teamData.gdata.g4.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g4Img,
+                    active: isActive
+                });
+            }
             
             // Collect scheduled games for this team
             const scheduledGamesRows = $(`.team-scheduled-games-body[data-team-id="${teamId}"] tr`);
@@ -3014,6 +3309,11 @@ function hide_load(){
                             <i class="fas fa-calendar-check me-2"></i>Scheduled Games
                         </button>
                     </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tendency-tab" data-bs-toggle="tab" data-bs-target="#tendency-pane" type="button" role="tab" aria-controls="tendency-pane" aria-selected="false">
+                            <i class="fas fa-edit me-2"></i>Tendency
+                        </button>
+                    </li>
                 </ul>
 
                 <!-- Tabs Content -->
@@ -3469,6 +3769,69 @@ function hide_load(){
                         </div>
                     </div>
                     <!-- End of Scheduled Games template -->
+                    
+                    <!-- Tab 4: Tendency -->
+                    <div class="tab-pane fade" id="tendency-pane" role="tabpanel" aria-labelledby="tendency-tab" style="height: 100%; display: flex; flex-direction: column; overflow-y: auto;">
+                        <!-- All Teams Accordion Container for Tendency -->
+                        <div class="accordion" id="allTeamsTendencyAccordion" style="padding: 0;">
+                            <!-- Teams will be dynamically added here -->
+                        </div>
+                    </div>
+                    <!-- End of Tab 4: Tendency -->
+                    
+                    <!-- Hidden template for Tendency section (will be cloned) -->
+                    <div id="tendencySectionTemplate" style="display: none;">
+                        <!-- TENDENCY Section -->
+                        <div class="card ats-section-card">
+                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fas fa-edit me-2"></i>
+                                TENDENCY
+                            </div>
+                            <div class="ats-section-body">
+                                <!-- Hidden team ID field -->
+                                <input type="hidden" class="team-id-field-tendency" value="">
+                                
+                                <!-- G Default Selection -->
+                                <div class="ats-subsection-title mb-3" style="display: none;">
+                                    <i class="fas fa-cog me-2 text-primary"></i>G Default Selection
+                                </div>
+                                <div class="ats-form-group mb-4" style="display: none;">
+                                    <label class="ats-form-label">G Default</label>
+                                    <select class="form-select ats-form-input team-tendency-gtendy" data-team-id="" id="tendency_gtendy">
+                                        <option value="">-- Select G --</option>
+                                        <option value="G1">G1</option>
+                                        <option value="G2">G2</option>
+                                        <option value="G3">G3</option>
+                                        <option value="G4">G4</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="ats-divider" style="display: none;"></div>
+                                
+                                <!-- Tendencies Data Table -->
+                                <div class="ats-subsection-title mb-3">
+                                    <i class="fas fa-list-ul me-2 text-primary"></i>Tendencies Data
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 30%;">Description</th>
+                                                <th style="width: 17.5%;">G1</th>
+                                                <th style="width: 17.5%;">G2</th>
+                                                <th style="width: 17.5%;">G3</th>
+                                                <th style="width: 17.5%;">G4</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="team-tendency-tbody" data-team-id="">
+                                            <!-- Rows will be added dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End of Tendency template -->
                 </div>
                 <!-- End of Tabs Content -->
                 
@@ -3534,6 +3897,21 @@ function hide_load(){
         
         if (accordionId) {
             scrollToTopAndOpenFirstAccordion(accordionId);
+        }
+    });
+    
+    // Image preview handler for tendency images
+    $(document).on('change', '.tendency-image', function() {
+        const selectedValue = $(this).val();
+        const previewId = $(this).data('preview');
+        const $previewImg = $('#' + previewId);
+        const baseUrl = '{{ url("/") }}';
+        
+        if (selectedValue && selectedValue !== '') {
+            $previewImg.attr('src', baseUrl + '/img/adds/' + selectedValue);
+            $previewImg.show();
+        } else {
+            $previewImg.hide();
         }
     });
     

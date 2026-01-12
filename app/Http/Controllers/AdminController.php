@@ -546,7 +546,7 @@ public function getAllNba4Boxes()
         // nba4s.team_id = teams.id (join relationship)
         $allTeams = DB::table('nba4s')
             ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-            ->select('nba4s.id', 'nba4s.team_id', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.scheduled_games', 'nba4s.DaysOfWeek', 'teams.team_name', 'teams.team_fullname', 'teams.logo', 'teams.team_id as teams_team_id', 'teams.id as teams_id')
+            ->select('nba4s.id', 'nba4s.team_id', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.scheduled_games', 'nba4s.DaysOfWeek', 'nba4s.Gtendy', 'nba4s.GData', 'teams.team_name', 'teams.team_fullname', 'teams.logo', 'teams.team_id as teams_team_id', 'teams.id as teams_id')
             ->where('nba4s.game', 'today')
             ->where('teams.league_id', 3)
             ->where('teams.sport_id', 2)
@@ -607,6 +607,17 @@ public function getAllNba4Boxes()
                             $teamData['days_of_week'] = $dowDecoded;
                         }
                     }
+                    
+                    // Parse GData JSON
+                    $gdata = [];
+                    if ($team->GData) {
+                        $gdataDecoded = json_decode($team->GData, true);
+                        if ($gdataDecoded && is_array($gdataDecoded)) {
+                            $gdata = $gdataDecoded;
+                        }
+                    }
+                    $teamData['gtendy'] = $team->Gtendy ?? '';
+                    $teamData['gdata'] = $gdata;
                     
                     $allTeamsData[] = $teamData;
                 }
@@ -671,6 +682,10 @@ public function saveAllNba4Boxes(Request $request)
                 $daysOfWeek = $teamData['days_of_week'];
             }
             
+            // Extract tendencies (gtendy, gdata)
+            $gtendy = $teamData['gtendy'] ?? '';
+            $gdata = $teamData['gdata'] ?? [];
+            
             // Extract boxes data (q3, all_foes, division_data)
             if (isset($teamData['q3']) && is_array($teamData['q3'])) {
                 $boxesData['q3'] = $teamData['q3'];
@@ -687,13 +702,16 @@ public function saveAllNba4Boxes(Request $request)
             $rushingStatsJson = json_encode($rushingStats);
             $scheduledGamesJson = json_encode($scheduledGames);
             $daysOfWeekJson = json_encode($daysOfWeek);
+            $gdataJson = json_encode($gdata);
             
             // Prepare update data
             $updateData = [
                 'BoxesData' => $boxesDataJson,
                 'RushingStats' => $rushingStatsJson,
                 'scheduled_games' => $scheduledGamesJson,
-                'DaysOfWeek' => $daysOfWeekJson
+                'DaysOfWeek' => $daysOfWeekJson,
+                'Gtendy' => $gtendy,
+                'GData' => $gdataJson
             ];
             
             // Update the record
@@ -1907,6 +1925,7 @@ public function saveTendencies(Request $request, $id)
     ]);
     }
 }
+
 
 public function getBoxes($id)
 {

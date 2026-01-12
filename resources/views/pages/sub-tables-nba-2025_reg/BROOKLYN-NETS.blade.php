@@ -1185,15 +1185,23 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <!-- Main Container with Double Border -->
-    <div style="background-color: #FFFFFF; border: 4px double #000000; border-radius: 8px; padding: 15px; margin-top: 20px;">
-        <div class="tendencies-blue-wrapper" style="padding: 10px; margin-top: 0px !important; display: flex; gap: 20px; align-items: flex-start;">
-        <div style="width: 35%; flex-shrink: 0;">
+    <div style="background-color: #FFFFFF; border: 6px solid #000000; border-radius: 0px; padding: 21px; margin-top: 20px; position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto;">
+        <div style="position: absolute; inset: 3px; border: 2px solid #D3DAE4; pointer-events: none;"></div>
+        <div class="tendencies-blue-wrapper" style="padding: 0px; margin-top: 0px !important; display: flex; gap: 8px; align-items: flex-start; position: relative; z-index: 1;">
+        <div style="width: 32%; flex-shrink: 0;">
             <img src="{{ asset('img/nbalogo/BRK.png') }}" width="175" height="175" class="img-fluid" alt="" style="height: 124px; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
         </div>
 
         @php
-            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : (isset($tendencies) ? $tendencies : null);
-            $activeG = isset($tendencies['gtendy']) ? $tendencies['gtendy'] : 'G1';
+            // Extract tendencies data - handle both array structure and direct data
+            if (isset($tendencies['data']) && $tendencies['data'] !== null && is_array($tendencies['data'])) {
+                $tendenciesData = $tendencies['data'];
+            } elseif (isset($tendencies) && is_array($tendencies) && isset($tendencies['g1'])) {
+                // If tendencies is already the data structure (g1, g2, etc.)
+                $tendenciesData = $tendencies;
+            } else {
+                $tendenciesData = null;
+            }
             
             // Extract Q value from boxes['q3']['title'] (text before first •)
             $qValue = 'Q4'; // Default fallback
@@ -1204,7 +1212,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
             
-            if (!$tendenciesData || !is_array($tendenciesData)) {
+            // Only use fallback if data is truly missing or invalid
+            if (!$tendenciesData || !is_array($tendenciesData) || !isset($tendenciesData['g1'])) {
                 $tendenciesData = [
                     'g1' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
                     'g2' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
@@ -1213,18 +1222,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 ];
             }
             
+            // Normalize data structure - ensure all G groups have 4 items and handle null image_url
             for ($i = 0; $i < 4; $i++) {
-                if (!isset($tendenciesData['g1'][$i])) {
-                    $tendenciesData['g1'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g2'][$i])) {
-                    $tendenciesData['g2'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g3'][$i])) {
-                    $tendenciesData['g3'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g4'][$i])) {
-                    $tendenciesData['g4'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                foreach (['g1', 'g2', 'g3', 'g4'] as $gKey) {
+                    if (!isset($tendenciesData[$gKey][$i])) {
+                        $tendenciesData[$gKey][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                    } else {
+                        // Normalize image_url: convert null to 'noimage.png'
+                        if (!isset($tendenciesData[$gKey][$i]['image_url']) || $tendenciesData[$gKey][$i]['image_url'] === null || $tendenciesData[$gKey][$i]['image_url'] === '') {
+                            $tendenciesData[$gKey][$i]['image_url'] = 'noimage.png';
+                        }
+                        // Ensure description exists
+                        if (!isset($tendenciesData[$gKey][$i]['description'])) {
+                            $tendenciesData[$gKey][$i]['description'] = '';
+                        }
+                        // Ensure active exists
+                        if (!isset($tendenciesData[$gKey][$i]['active'])) {
+                            $tendenciesData[$gKey][$i]['active'] = false;
+                        }
+                    }
                 }
             }
         @endphp
@@ -1243,11 +1259,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 
                 <!-- Right: G1-G4 Boxes -->
-                <div class="tendecies-score-data-flex texas-g1-header" style="display: flex; gap: 2px; align-items: center;">
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G1</h6>
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G2</h6>
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G3</h6>
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G4</h6>
+                <div class="tendecies-score-data-flex texas-g1-header" style="display: flex; gap: 8px; align-items: center; justify-content: flex-start; width: 116px; flex-shrink: 0;">
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G1</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G2</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G3</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #D3DAE4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #000000; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G4</h6>
                 </div>
             </div>
         </div>
@@ -1275,73 +1291,68 @@ document.addEventListener('DOMContentLoaded', function() {
         @endauth
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 25px;margin-bottom: 25px;height: 118px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
+    <div class="tendencies-blue-wrapper" style="padding: 0px;margin-top: 25px;margin-bottom: 25px;height: 141px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
         <div class="outline-tendencies-wrapper" style="width: 100%;">
             <div style="width: 100%;">
-                <table cellspacing="0" cellpadding="6" style="width: 100%;">
+                <table cellspacing="0" cellpadding="0" style="width: 100%;">
                     <tbody>
                         @for($i = 0; $i < 4; $i++)
                         @php
-                            $activeGKey = strtolower($activeG);
-                            $dummyTexts = [
-                                '10-0 vs Foe ø SuL -28↑ pts',
-                                '8-1 vs 250 <-> 450 Foe',
-                                '16-6 Q4 [6-0 L6] • 7-1 H',
-                                '12-4 vs Div • 5-2 A'
-                            ];
-                            $description = isset($tendenciesData[$activeGKey][$i]['description']) && !empty($tendenciesData[$activeGKey][$i]['description']) ? $tendenciesData[$activeGKey][$i]['description'] : ($dummyTexts[$i] ?? '&nbsp;');
-                            $isActive = !empty($tendenciesData) && isset($tendenciesData[$activeGKey][$i]['active']) && ($tendenciesData[$activeGKey][$i]['active'] == true || $tendenciesData[$activeGKey][$i]['active'] == '1' || $tendenciesData[$activeGKey][$i]['active'] === 'yes');
-                            $g1Image = isset($tendenciesData['g1'][$i]['image_url']) && $tendenciesData['g1'][$i]['image_url'] && $tendenciesData['g1'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g1'][$i]['image_url'] : 'noimage.png';
-                            $g2Image = isset($tendenciesData['g2'][$i]['image_url']) && $tendenciesData['g2'][$i]['image_url'] && $tendenciesData['g2'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g2'][$i]['image_url'] : 'noimage.png';
-                            $g3Image = isset($tendenciesData['g3'][$i]['image_url']) && $tendenciesData['g3'][$i]['image_url'] && $tendenciesData['g3'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g3'][$i]['image_url'] : 'noimage.png';
-                            $g4Image = isset($tendenciesData['g4'][$i]['image_url']) && $tendenciesData['g4'][$i]['image_url'] && $tendenciesData['g4'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g4'][$i]['image_url'] : 'noimage.png';
+                            // Use G1 for description (no dependency on Gtendy)
+                            $description = isset($tendenciesData['g1'][$i]['description']) && !empty($tendenciesData['g1'][$i]['description']) ? $tendenciesData['g1'][$i]['description'] : '&nbsp;';
+                            $isActive = !empty($tendenciesData) && isset($tendenciesData['g1'][$i]['active']) && ($tendenciesData['g1'][$i]['active'] == true || $tendenciesData['g1'][$i]['active'] == '1' || $tendenciesData['g1'][$i]['active'] === 'yes');
+                            // Handle image_url - convert null/empty to 'noimage.png'
+                            $g1Image = (isset($tendenciesData['g1'][$i]['image_url']) && $tendenciesData['g1'][$i]['image_url'] && $tendenciesData['g1'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g1'][$i]['image_url'] : 'noimage.png';
+                            $g2Image = (isset($tendenciesData['g2'][$i]['image_url']) && $tendenciesData['g2'][$i]['image_url'] && $tendenciesData['g2'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g2'][$i]['image_url'] : 'noimage.png';
+                            $g3Image = (isset($tendenciesData['g3'][$i]['image_url']) && $tendenciesData['g3'][$i]['image_url'] && $tendenciesData['g3'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g3'][$i]['image_url'] : 'noimage.png';
+                            $g4Image = (isset($tendenciesData['g4'][$i]['image_url']) && $tendenciesData['g4'][$i]['image_url'] && $tendenciesData['g4'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g4'][$i]['image_url'] : 'noimage.png';
                         @endphp
                         <tr>
                             <th style="width: 500px; padding: 5px; position: relative; padding-inline: 0px !important;">
                                 <div class="tendency-bracket-wrapper">
                                     @if($isActive)
-                                    <div class="tendency-bracket-line" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
+                                    <div class="tendency-bracket-line" data-group="g1" data-row="{{ $i + 1 }}">
                                         <span class="tendency-bracket-left">【&nbsp;</span>
                                         <div class="tendency-bracket-content">
-                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4;">{!! $description ?: '&nbsp;' !!}</h6>
+                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25), 3px 3px 8px rgba(0, 0, 0, 0.2), 4px 4px 16px rgba(0, 0, 0, 0.15), -1px -1px 3px rgba(255, 255, 255, 0.2), 0px 0px 12px rgba(0, 0, 0, 0.25);">{!! $description ?: '&nbsp;' !!}</h6>
                                         </div>
                                         <span class="tendency-bracket-right"> &nbsp;】</span>
                                     </div>
                                     @else
-                                    <div class="tendency-text-no-bracket" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
-                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4;">{!! $description ?: '&nbsp;' !!}</h6>
+                                    <div class="tendency-text-no-bracket" data-group="g1" data-row="{{ $i + 1 }}">
+                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25), 3px 3px 8px rgba(0, 0, 0, 0.2), 4px 4px 16px rgba(0, 0, 0, 0.15), -1px -1px 3px rgba(255, 255, 255, 0.2), 0px 0px 12px rgba(0, 0, 0, 0.25);">{!! $description ?: '&nbsp;' !!}</h6>
                                     </div>
                                     @endif
                                 </div>
                             </th>
-                            <th style="padding: 5px;">
-                                <div class="tendecies-score-data-flex texas-g1-header" style="">
-                                    <h6 style="margin-top: 0px;">
+                            <th style="padding: 0 !important; width: 116px; vertical-align: middle;">
+                                <div class="tendecies-score-data-flex texas-g1-header" style="display: flex; gap: 8px; align-items: center; justify-content: flex-start; width: 116px; margin: 0; padding: 0;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g1Image && $g1Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g1Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g1Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
-                                    <h6 style="margin-top: 0px;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g2Image && $g2Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g2Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g2Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
-                                    <h6 style="margin-top: 0px;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g3Image && $g3Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g3Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g3Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
-                                    <h6 style="margin-top: 0px;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g4Image && $g4Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g4Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g4Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
                                 </div>

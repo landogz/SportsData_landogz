@@ -54,11 +54,13 @@ class nbatouchdownController extends Controller
 
             $daysOfWeekData[$teamName] = $daysOfWeek;
 
-            // Get BoxesData and RushingStats from database
+            // Get BoxesData, RushingStats, and Tendencies from database
             $boxes = [];
             $rushingStats = [];
+            $nba4Record = null;
             try {
                 $nba4Record = DB::table('nba4s')
+                    ->select('BoxesData', 'RushingStats', 'GData', 'Gtendy')
                     ->where('team_id', $teamId)
                     ->where('game', 'today')
                     ->first();
@@ -84,6 +86,7 @@ class nbatouchdownController extends Controller
                 // If database lookup fails, use empty arrays
                 $boxes = [];
                 $rushingStats = [];
+                $nba4Record = null;
             }
 
             // Weather data (static)
@@ -109,11 +112,19 @@ class nbatouchdownController extends Controller
             // Team stats (static - game results, 20 games)
             $teamStats[$teamName] = $this->getStaticGameStats($teamName);
 
-            // Tendencies data (static)
-            $tendenciesData[$teamName] = [
-                'data' => null,
-                'gtendy' => 'G1'
-            ];
+            // Fetch tendencies data from database
+            if (isset($nba4Record) && $nba4Record && isset($nba4Record->GData) && $nba4Record->GData) {
+                $gdataDecoded = json_decode($nba4Record->GData, true);
+                $tendenciesData[$teamName] = [
+                    'data' => $gdataDecoded,
+                    'gtendy' => $nba4Record->Gtendy ?? 'G1'
+                ];
+            } else {
+                $tendenciesData[$teamName] = [
+                    'data' => null,
+                    'gtendy' => 'G1'
+                ];
+            }
 
             // Boxes data from database
             $boxesData[$teamName] = $boxes;
@@ -313,7 +324,7 @@ class nbatouchdownController extends Controller
 
         // Fallback to hardcoded data if no database data found
         if (empty($games)) {
-            $gameData = [
+        $gameData = [
             'BROOKLYN-NETS' => [
                 ['opponent' => 'vs Miami',        'team_id' => 317, 'result' => 'W', 'pf_pa' => '112-108', 'line' => '-3', 'role' => 'HFL', 'ou' => '225', 'ou_result' => 'Und', 'rvng' => 'Y1'],
                 ['opponent' => '@Boston',         'team_id' => 314, 'result' => 'L', 'pf_pa' => '109-121', 'line' => '5',  'role' => 'RDL', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'N1'],
@@ -402,8 +413,8 @@ class nbatouchdownController extends Controller
                 ['opponent' => '@Orlando',        'team_id' => 315, 'result' => 'W', 'pf_pa' => '112-108', 'line' => '-1', 'role' => 'RFW', 'ou' => '244', 'ou_result' => 'Und', 'rvng' => 'Y6'],
                 ['opponent' => 'vs Atlanta',      'team_id' => 321, 'result' => 'L', 'pf_pa' => '103-115', 'line' => '-3', 'role' => 'HDL', 'ou' => '245', 'ou_result' => 'Und', 'rvng' => 'N14'],
             ],
-            ];
-            
+        ];
+
             // Use hardcoded data as fallback
             $games = $gameData[$teamName] ?? [];
         }
@@ -439,7 +450,7 @@ class nbatouchdownController extends Controller
                     $gameDate = $baseDate->copy()->addDays($index * 2);
                 }
             } else {
-                $gameDate = $baseDate->copy()->addDays($index * 2);
+            $gameDate = $baseDate->copy()->addDays($index * 2);
             }
             
             // Get ROLE (e.g., "HFL" = Home Favorite Loss, "RDL" = Road Dog Loss, "RFW" = Road Favorite Win)
