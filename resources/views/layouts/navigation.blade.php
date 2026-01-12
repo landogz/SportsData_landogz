@@ -210,9 +210,7 @@ select option:disabled {
                                         <span class="nav-link" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; line-height: 1.2; margin-bottom: 5px; cursor: default;">
                                             MADNESS
                                         </span>
-                                        <div style="line-height: 1; margin-top: 3px;">
-                                            <img src="{{ asset('img/balllogo.png') }}" alt="Basketball" style="width: 20px; height: 20px; object-fit: contain;">
-                                        </div>
+                                        <div style="font-size: 20px; line-height: 1;">🏀</div>
                                     </div>
                                 </li>
                                 
