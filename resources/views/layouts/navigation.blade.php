@@ -229,8 +229,8 @@ select option:disabled {
                                         <a class="nav-link" href="{{url('nbatouchdown2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             FASTBREAK
                                         </a>
-                                        <div style="line-height: 1; margin-top: 8px;">
-                                            <img src="{{ asset('img/balllogo.png') }}" alt="Basketball" style="width: 23px; height: 23px; object-fit: contain;">
+                                        <div style="line-height: 1; margin-top: 5px;">
+                                            <img src="{{ asset('img/balllogo.png') }}" alt="Basketball" style="width: 25px; height: 25px; object-fit: contain;">
                                         </div>
                                     </div>
                                 </li>
@@ -249,8 +249,8 @@ select option:disabled {
                                         <a class="nav-link" href="{{url('nfltouchdown2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             TOUCHDOWN
                                         </a>
-                                        <div style="line-height: 1; margin-top: 8px;">
-                                            <img src="{{ asset('img/football.png') }}" alt="Football" style="width: 25px; height: 25px; object-fit: contain;">
+                                        <div style="line-height: 1; margin-top: 0px;">
+                                            <img src="{{ asset('img/football.png') }}" alt="Football" style="width: 29px; height: 29px; object-fit: contain;">
                                         </div>
                                     </div>
                                 </li>
