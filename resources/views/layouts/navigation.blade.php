@@ -19,7 +19,8 @@ select {
    padding: 0 .5em;
    color:#fff;
    cursor:pointer;
-   font-size: 1em;
+   font-size: 1.1em;
+   font-weight: bold;
     font-family: "Poppins", sans-serif;
 }
 select::-ms-expand {
@@ -130,7 +131,7 @@ select option:disabled {
 }
 </style>
 <div class="header">
-<div id="navbar" class="header-bottom">
+<div id="navbar" class="header-bottom" style="padding: 20px 0;">
 
 
     <div class="container">
@@ -159,7 +160,7 @@ select option:disabled {
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav" style="display: flex; align-items: center; width: 100%;">
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 20px;">
-                                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.4; row-gap: 11px;">
+                                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.4; row-gap: 25px;">
                                         <!-- Top Row: HOME and ODDS -->
                                         <div style="display: flex; gap: 20px; align-items: center;">
                                             <a class="nav-link" href="{{url('home')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2;">
@@ -180,7 +181,7 @@ select option:disabled {
                                 
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
-                                    <div style="width: 1px; height: 40px; background-color: #ffffff; opacity: 0.3;"></div>
+                                    <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
                                 
                                 <!-- CFB PLAYOFFS -->
@@ -192,13 +193,13 @@ select option:disabled {
                                         <a class="nav-link" href="{{url('cfbplayoffs2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             PLAYOFFS
                                         </a>
-                                        <div style="font-size: 20px; line-height: 1;">🏈</div>
+                                        <div style="font-size: 20px; line-height: 1; margin-top: 8px;">🏈</div>
                                     </div>
                                 </li>
                                 
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
-                                    <div style="width: 1px; height: 40px; background-color: #ffffff; opacity: 0.3;"></div>
+                                    <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
                                 
                                 <!-- CBB MADNESS -->
@@ -210,13 +211,13 @@ select option:disabled {
                                         <span class="nav-link" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; line-height: 1.2; margin-bottom: 5px; cursor: default;">
                                             MADNESS
                                         </span>
-                                        <div style="font-size: 20px; line-height: 1;">🏀</div>
+                                        <div style="font-size: 20px; line-height: 1; margin-top: 8px;">🏀</div>
                                     </div>
                                 </li>
                                 
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
-                                    <div style="width: 1px; height: 40px; background-color: #ffffff; opacity: 0.3;"></div>
+                                    <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
                                 
                                 <!-- NBA FASTBREAK -->
@@ -228,15 +229,15 @@ select option:disabled {
                                         <a class="nav-link" href="{{url('nbatouchdown2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             FASTBREAK
                                         </a>
-                                        <div style="line-height: 1; margin-top: 3px;">
-                                            <img src="{{ asset('img/balllogo.png') }}" alt="Basketball" style="width: 20px; height: 20px; object-fit: contain;">
+                                        <div style="line-height: 1; margin-top: 8px;">
+                                            <img src="{{ asset('img/balllogo.png') }}" alt="Basketball" style="width: 23px; height: 23px; object-fit: contain;">
                                         </div>
                                     </div>
                                 </li>
                                 
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
-                                    <div style="width: 1px; height: 40px; background-color: #ffffff; opacity: 0.3;"></div>
+                                    <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
                                 
                                 <!-- NFL TOUCHDOWN -->
@@ -248,21 +249,21 @@ select option:disabled {
                                         <a class="nav-link" href="{{url('nfltouchdown2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             TOUCHDOWN
                                         </a>
-                                        <div style="line-height: 1; margin-top: 3px;">
-                                            <img src="{{ asset('img/football.png') }}" alt="Football" style="width: 20px; height: 20px; object-fit: contain;">
+                                        <div style="line-height: 1; margin-top: 8px;">
+                                            <img src="{{ asset('img/football.png') }}" alt="Football" style="width: 25px; height: 25px; object-fit: contain;">
                                         </div>
                                     </div>
                                 </li>
                                 
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
-                                    <div style="width: 1px; height: 40px; background-color: #ffffff; opacity: 0.3;"></div>
+                                    <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
                                 
                                 <li class="nav-item" style="display: flex; align-items: center;margin-right:10px">
                                     <div class="select">
                                        <select name="format" id="format" onchange="handleSelection(this)">
-                                          <option selected disabled>2 Minute Reports</option>
+                                          <option selected disabled>2 Minutes</option>
                                           <option value="NFL" onclick="{{url('nfl2mins')}}">NFL</option>
                                           <option value="NBA" onclick="{{url('nba2mins')}}">NBA</option>
                                           <option value="MLB">MLB</option>
@@ -274,11 +275,9 @@ select option:disabled {
                                 <li class="nav-item" style="display: flex; align-items: center">
                                     <div class="select">
                                        <select name="format" id="format" onchange="handleSelection(this)">
-                                          <option selected disabled>4 Square</option>
+                                          <option selected disabled>4 Core</option>
                                           <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 POINT PLAY</option>
-                                          <option value="CFB" onclick="{{url('cfbplayoffs2025')}}">CFB PLAYOFFS</option>
                                           <option value="CFB4core" onclick="{{url('cfb4core')}}">CFB 4 CORE</option>
-                                          <option value="NFLt" onclick="{{url('nfltouchdown')}}">NFL TOUCHDOWN</option>
                                           <option value="NFL4core" onclick="{{url('nfl4core')}}">NFL 4 CORE</option>
                                        </select>
                                     </div>
