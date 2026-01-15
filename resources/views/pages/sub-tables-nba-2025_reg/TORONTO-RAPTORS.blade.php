@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endauth
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-left: 1px solid #CE1141; padding-left: 8px;">
             @auth
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2024</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2024'] ?? '0' }}</h6>
@@ -272,28 +272,32 @@ document.addEventListener('DOMContentLoaded', function() {
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $teamName }}</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $division }}</h6>
             <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; margin-bottom: 3px;">
-                <span id="quarter-btn-q1" class="quarter-btn-raptors" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q1')">Q1</span>
-                <span id="quarter-btn-q2" class="quarter-btn-raptors" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q2')">Q2</span>
-                <span id="quarter-btn-q3" class="quarter-btn-raptors" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q3')">Q3</span>
-                <span id="quarter-btn-q4" class="quarter-btn-raptors" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q4')">Q4</span>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span id="quarter-btn-q1" class="quarter-btn-raptors" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q1')">Q1</span>
+                    <span id="quarter-btn-q2" class="quarter-btn-raptors" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q2')">Q2</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span id="quarter-btn-q3" class="quarter-btn-raptors" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q3')">Q3</span>
+                    <span id="quarter-btn-q4" class="quarter-btn-raptors" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#CE1141; border:1px solid #CE1141; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterRaptors('q4')">Q4</span>
+                </div>
             </div>
         </div>
 
         <div style="display: flex; gap: 8px; align-items: flex-start;">
-            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
-                @auth
+            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-right: 1px solid #CE1141; padding-right: 8px;">
+            @auth
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2025</h6>
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</h6>
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su'] ?? '0-0' }}</h6>
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</h6>
-                @else
+            @else
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2025</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
-                @endauth
-            </div>
+            @endauth
+        </div>
             <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-end;">
                 @auth
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
@@ -304,25 +308,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
                 @endauth
-            </div>
+    </div>
         </div>
     </div>
     <table id="raptors-games-table" class="table_ou" style="height: 722px;min-height: 722px;">
         <thead>
-            <tr style="background-color: #000000 !important; border-bottom: 1px solid #FFFFFF !important; border-top: 1px solid #FFFFFF !important; color: white !important;">
-                <th class="categories-border-right-header" style="padding: 3px;">
+            <tr style="background-color: white !important; color: #CE1141 !important; border: 1px solid #CE1141 !important;">
+                <th style="padding: 2px 3px;">
                     <div style="display: flex; align-items: center; gap: 4px;">
                         <span style="flex-grow: 1; text-align: left; font-size: 10px;">Site</span>
                         <span style="flex-shrink: 0; font-size: 10px; min-width: 20px; text-align: center;">Frest</span>
                         <span style="width: 20px; text-align: right; flex-shrink: 0; font-size: 10px;">Foe</span>
                     </div>
                 </th>
-                <th class="categories-border-right-header" style="padding-left: 8px; padding-right: 8px; text-align: center !important;">Rvng/Marg</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">DATE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
-                <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header" style="text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
-                <th style="text-align: center !important; min-width: 55px; width: 55px; padding: 0 4px !important;">OU</th>
+                <th style="padding: 2px 8px; text-align: center !important;">Rvng/Marg</th>
+                <th style="padding: 2px; text-align: center !important;">DATE</th>
+                <th style="padding: 2px; text-align: center !important;">PF-PA</th>
+                <th style="padding: 2px 0px !important;text-align: center !important;">LINE</th>
+                <th style="padding: 2px; text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
+                <th style="padding: 2px 4px !important; text-align: center !important; min-width: 55px; width: 55px;">OU</th>
             </tr>
         </thead>
         <tbody>
@@ -344,15 +348,15 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 };
                 
-                // Helper function to get quarter based on row number
-                $getQuarter = function($rowNum) {
-                    if ($rowNum >= 1 && $rowNum <= 20) {
+                // Helper function to get quarter based on game number (1-82)
+                $getQuarter = function($gameNum) {
+                    if ($gameNum >= 1 && $gameNum <= 20) {
                         return 'q1';
-                    } elseif ($rowNum >= 21 && $rowNum <= 41) {
+                    } elseif ($gameNum >= 21 && $gameNum <= 41) {
                         return 'q2';
-                    } elseif ($rowNum >= 42 && $rowNum <= 61) {
+                    } elseif ($gameNum >= 42 && $gameNum <= 61) {
                         return 'q3';
-                    } elseif ($rowNum >= 62 && $rowNum <= 82) {
+                    } elseif ($gameNum >= 62 && $gameNum <= 82) {
                         return 'q4';
                     }
                     return 'q1';
@@ -361,14 +365,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Create array of 82 positions (1-82), initialize with null
                 $gameRows = array_fill(1, 82, null);
                 
-                // Map existing games to their positions (1-based index)
+                // Map existing games to their positions (1-based index = game number)
                 $gameIndex = 0;
+                $latestGameNumber = 0;
                 foreach ($teamStats as $stat) {
                     $gameIndex++;
                     if ($gameIndex <= 82) {
                         $gameRows[$gameIndex] = $stat;
+                        $latestGameNumber = $gameIndex; // Track the latest game number
                     }
                 }
+                
+                // Determine default quarter based on latest game number
+                $defaultQuarter = $getQuarter($latestGameNumber);
                 
                 // Collect week data for existing games
                 $weekData = [];
@@ -417,7 +426,9 @@ document.addEventListener('DOMContentLoaded', function() {
             
             @for($rowNumber = 1; $rowNumber <= 82; $rowNumber++)
                 @php
-                    $quarter = $getQuarter($rowNumber);
+                    // Use game number (rowNumber) to determine quarter
+                    $gameNumber = $rowNumber;
+                    $quarter = $getQuarter($gameNumber);
                     $stat = $gameRows[$rowNumber];
                     
                     // Check if we need to show week header
@@ -476,13 +487,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                 }
                             }
                         @endphp
-                        <td class="first-column" style="
-                            padding: 3px;
-                            background-color: #d3dae4 !important;
-                            background-image: url('/img/nbaback.jpg');
-                            background-size: cover;
-                            background-position: center;
-                            color: #000000 !important;
+                <td class="first-column" style="
+                    padding: 3px;
+                    background-color: #d3dae4 !important;
+                    background-image: url('/img/nbaback.jpg');
+                    background-size: cover;
+                    background-position: center;
+                    color: #000000 !important;
                             font-size: 9px !important;
                         ">
                             <div style="display: flex; align-items: center; gap: 4px;">
@@ -504,14 +515,14 @@ document.addEventListener('DOMContentLoaded', function() {
                                 </span>
                                 <span style="flex-shrink: 0; font-size: 9px !important; min-width: 20px; text-align: center;">
                                     {{ $foeRest }}
-                                </span>
-                                @if(!empty($stat->team_logo))
-                                    <span style="width: 20px; text-align: right; flex-shrink: 0;">
-                                        <img src="{{ $stat->team_logo }}" alt="logo" style="height: 16px; width: auto; display: block; margin-left: auto;" loading="lazy">
-                                    </span>
-                                @endif
-                            </div>
-                        </td>
+                        </span>
+                        @if(!empty($stat->team_logo))
+                            <span style="width: 20px; text-align: right; flex-shrink: 0;">
+                                <img src="{{ $stat->team_logo }}" alt="logo" style="height: 16px; width: auto; display: block; margin-left: auto;" loading="lazy">
+                            </span>
+                        @endif
+                    </div>
+                </td>
                         <td class="categories-border-right second-column-background" style="padding: 0 1px !important;">
                             <div style="display: flex; align-items: center; gap: 8px;">
                                 <span style="flex: 1; text-align: right; font-size: 9px;">
@@ -1707,9 +1718,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Initialize: Show Q1 by default on page load
+    // Initialize: Show default quarter based on latest game number
     document.addEventListener('DOMContentLoaded', function() {
-        filterGamesByQuarterRaptors('q1');
+        filterGamesByQuarterRaptors('{{ $defaultQuarter ?? 'q1' }}');
     });
     </script>
 </div>
