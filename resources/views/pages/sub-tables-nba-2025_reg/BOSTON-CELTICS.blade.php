@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <div class="blue-table boston-celtics-table">
     <div class="border-blue-outline-header" style="background-color: #FFFFFF !important; background-image: url(/img/nbaback.jpg); background-size: cover; background-position: center; border-color: #007A33 !important; display: flex; justify-content: space-between; align-items: center; padding: 8px;">
-        <div style="display: flex; flex-direction: column; gap: 2px;">
+        <div style="display: flex; flex-direction: column; gap: 22px;">
             @auth
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">PPG : {{ $rushingStats['ppg'] ?? '0' }}</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">RMg : {{ $rushingStats['fg_percent'] ?? '0.0' }}</h6>
@@ -248,38 +248,77 @@ document.addEventListener('DOMContentLoaded', function() {
             @endauth
         </div>
 
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $rushingStats['team_name'] ?? 'BOSTON CELTICS • ATLANTIC' }}</h6>
-            <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">2025 Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</small>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
-                <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0; margin-right: 8px;">SU : {{ $rushingStats['su'] ?? '0-0' }}</small>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+            @auth
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2024</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2024'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su_2024'] ?? '0-0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats_2024'] ?? '0-0' }}</h6>
+            @else
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2024</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
+            @endauth
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            @php
+                $teamNameFull = $rushingStats['team_name'] ?? 'BOSTON CELTICS • ATLANTIC';
+                $teamNameParts = explode(' • ', $teamNameFull);
+                $teamName = $teamNameParts[0] ?? 'BOSTON CELTICS';
+                $division = isset($teamNameParts[1]) ? $teamNameParts[1] . ' DIV' : 'ATLANTIC DIV';
+            @endphp
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $teamName }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $division }}</h6>
+            <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; margin-bottom: 3px;">
                 <span id="quarter-btn-q1" class="quarter-btn-celtics" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#007A33; border:1px solid #007A33; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCeltics('q1')">Q1</span>
                 <span id="quarter-btn-q2" class="quarter-btn-celtics" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#007A33; border:1px solid #007A33; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCeltics('q2')">Q2</span>
                 <span id="quarter-btn-q3" class="quarter-btn-celtics" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#007A33; border:1px solid #007A33; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCeltics('q3')">Q3</span>
                 <span id="quarter-btn-q4" class="quarter-btn-celtics" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#007A33; border:1px solid #007A33; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCeltics('q4')">Q4</span>
-                <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0; margin-left: 8px;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</small>
             </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end;">
-            @auth
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['asst'] ?? '2' }} : ATR%</h6>
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['topg'] ?? '2' }} : ToPG</h6>
-            @else
-            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : 3PT%</h6>
-            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
-            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
-            @endauth
+        <div style="display: flex; gap: 8px; align-items: flex-start;">
+            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+                @auth
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2025</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su'] ?? '0-0' }}</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</h6>
+                @else
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2025</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
+                @endauth
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-end;">
+                @auth
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['asst'] ?? '2' }} : ATR%</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['topg'] ?? '2' }} : ToPG</h6>
+                @else
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : 3PT%</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
+                @endauth
+            </div>
         </div>
     </div>
     <table id="celtics-games-table" class="table_ou" style="height: 722px;min-height: 722px;">
         <thead>
             <tr style="background-color: #007A33 !important; border-bottom: 1px solid #007A33 !important; color: white !important;">
-                <th class="categories-border-right-header">SITE/FOE</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">MARG</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
-                <th class="categories-border-right-header">DATE</th>
+                <th class="categories-border-right-header" style="padding: 3px;">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span style="flex-grow: 1; text-align: left; font-size: 10px;">Site</span>
+                        <span style="flex-shrink: 0; font-size: 10px; min-width: 20px; text-align: center;">Frest</span>
+                        <span style="width: 20px; text-align: right; flex-shrink: 0; font-size: 10px;">Foe</span>
+                    </div>
+                </th>
+                <th class="categories-border-right-header" style="padding-left: 8px; padding-right: 8px; text-align: center !important;">Rvng/Marg</th>
+                <th class="categories-border-right-header" style="text-align: center !important;">DATE</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
                 <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
                 <th class="categories-border-right-header" style="text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
@@ -416,7 +455,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 @if($showWeekHeader && $weekInfo)
                     <tr class="game-row week-header" data-quarter="{{ $quarter }}" style="background-color: #007A33 !important; border-bottom: 1px solid #007A33 !important;">
-                        <td colspan="8" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #FFFFFF;">
+                        <td colspan="7" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #FFFFFF;">
                             {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
                         </td>
                     </tr>
@@ -425,6 +464,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 <tr class="game-row" data-quarter="{{ $quarter }}" data-row-index="{{ $rowNumber }}" style="border-bottom: 1px solid #007A33 !important;">
                     @if($stat)
                         {{-- Game row with data --}}
+                        @php
+                            $site = $stat->site ?? '';
+                            $foeRest = $stat->foe_rest ?? '';
+                            $teamAbbr = $stat->team_abbreviation ?? '';
+                            // Extract abbreviation from team_name if not available (e.g., "vs PHI •" -> "PHI")
+                            if (empty($teamAbbr) && !empty($stat->team_name)) {
+                                $teamNameParts = preg_split('/\s+/', $stat->team_name);
+                                foreach ($teamNameParts as $part) {
+                                    $cleanPart = str_replace(['vs', '@', '•'], '', trim($part));
+                                    if (!empty($cleanPart) && strlen($cleanPart) <= 5) {
+                                        $teamAbbr = strtoupper($cleanPart);
+                                        break;
+                                    }
+                                }
+                            }
+                        @endphp
                         <td class="first-column" style="
                             padding: 3px;
                             background-color: #d3dae4 !important;
@@ -434,9 +489,25 @@ document.addEventListener('DOMContentLoaded', function() {
                             color: #000000 !important;
                             font-size: 9px !important;
                         ">
-                            <div style="display: flex; align-items: center; gap: 2px;">
+                            <div style="display: flex; align-items: center; gap: 4px;">
+                                
                                 <span style="flex-grow: 1; text-align: left; font-size: 9px !important;">
-                                    {{ $stat->team_name ?? 'No opponent' }}
+                                    @if($site === 'Home')
+                                        vs {{ $teamAbbr ? strtoupper($teamAbbr) : ($stat->team_name ?? '') }}
+                                    @elseif($site === 'Away')
+                                        @ {{ $teamAbbr ? strtoupper($teamAbbr) : ($stat->team_name ?? '') }}
+                                    @else
+                                        {{ $teamAbbr ? strtoupper($teamAbbr) : ($stat->team_name ?? 'No opponent') }}
+                                    @endif
+                                    @php
+                                        // Check if same division (has • in original team_name)
+                                        if (!empty($stat->team_name) && strpos($stat->team_name, '•') !== false) {
+                                            echo ' •';
+                                        }
+                                    @endphp
+                                </span>
+                                <span style="flex-shrink: 0; font-size: 9px !important; min-width: 20px; text-align: center;">
+                                    {{ $foeRest }}
                                 </span>
                                 @if(!empty($stat->team_logo))
                                     <span style="width: 20px; text-align: right; flex-shrink: 0;">
@@ -445,9 +516,25 @@ document.addEventListener('DOMContentLoaded', function() {
                                 @endif
                             </div>
                         </td>
-                        <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->marg ?? '' }}</td>
-                        <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
-                        <td class="categories-border-right" style="text-align: center !important; font-weight: 900; margin: 0; padding: 0;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('D | j') }}</td>
+                        <td class="categories-border-right second-column-background" style="padding: 0 1px !important;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="flex: 1; text-align: right; font-size: 9px;">
+                                    {{ $stat->rvng ?? '' }}
+                                </span>
+                                <span style="flex: 1; text-align: left; font-size: 9px;">
+                                    {{ $stat->marg ?? '' }}
+                                </span>
+                            </div>
+                        </td>
+                        <td class="categories-border-right" style="text-align: center !important; font-weight: 900; margin: 0; padding: 0;">
+                            @php
+                                $date = \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now());
+                                $dayName = strtoupper($date->format('D'));
+                                $dayNumber = $date->format('j');
+                                $ordinal = $dayNumber . ($dayNumber % 10 == 1 && $dayNumber % 100 != 11 ? 'st' : ($dayNumber % 10 == 2 && $dayNumber % 100 != 12 ? 'nd' : ($dayNumber % 10 == 3 && $dayNumber % 100 != 13 ? 'rd' : 'th')));
+                            @endphp
+                            {{ $dayName }} {{ $ordinal }}
+                        </td>
                         @auth
                         <td>
                             @php
@@ -549,7 +636,6 @@ document.addEventListener('DOMContentLoaded', function() {
                             font-size: 9px !important;
                         ">&nbsp;</td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
-                        <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
                         <td class="categories-border-right" style="margin: 0; padding: 0;">&nbsp;</td>
                         @auth
                         <td>&nbsp;</td>
@@ -591,6 +677,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
             <!-- START AUTOMATION -->
             @forelse($games as $game)
+            @php
+                $gameSite = $game->site ?? '';
+                $gameFoeRest = $game->foe_rest ?? '';
+                $gameTeamAbbr = $game->team_abbreviation ?? '';
+                // Extract abbreviation from team_name if not available
+                if (empty($gameTeamAbbr) && !empty($game->team_name)) {
+                    $teamNameParts = preg_split('/\s+/', $game->team_name);
+                    foreach ($teamNameParts as $part) {
+                        $cleanPart = str_replace(['vs', '@', '•'], '', trim($part));
+                        if (!empty($cleanPart) && strlen($cleanPart) <= 5) {
+                            $gameTeamAbbr = strtoupper($cleanPart);
+                            break;
+                        }
+                    }
+                }
+            @endphp
             <tr style="border-bottom: 1px solid #007A33 !important;">
                 <td class="first-column" style="
                     padding: 3px;
@@ -600,10 +702,46 @@ document.addEventListener('DOMContentLoaded', function() {
                     background-position: center;
                     color: #000000 !important;
                     font-size: 10px !important;
-                ">{{ $game->team_name ?? 'No opponent' }}</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
+                ">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span style="flex-shrink: 0; font-size: 9px !important; min-width: 20px; text-align: center;">
+                            {{ $gameFoeRest }}
+                        </span>
+                        <span style="flex-grow: 1; text-align: left; font-size: 9px !important;">
+                            @if($gameSite === 'Home')
+                                vs {{ $gameTeamAbbr ? strtoupper($gameTeamAbbr) : ($game->team_name ?? '') }}
+                            @elseif($gameSite === 'Away')
+                                @ {{ $gameTeamAbbr ? strtoupper($gameTeamAbbr) : ($game->team_name ?? '') }}
+                            @else
+                                {{ $gameTeamAbbr ? strtoupper($gameTeamAbbr) : ($game->team_name ?? 'No opponent') }}
+                            @endif
+                            @php
+                                // Check if same division (has • in original team_name)
+                                if (!empty($game->team_name) && strpos($game->team_name, '•') !== false) {
+                                    echo ' •';
+                                }
+                            @endphp
+                        </span>
+                    </div>
+                </td>
+                <td class="categories-border-right second-column-background" style="padding: 0 1px !important;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="flex: 1; text-align: right; font-size: 9px;">
+                            {{ $game->rvng ?? '' }}
+                        </span>
+                        <span style="flex: 1; text-align: left; font-size: 9px;">
+                            {{ $game->marg ?? '' }}
+                        </span>
+                    </div>
+                </td>
                 <td class="categories-border-right" style="text-align: center !important; font-weight: 900; margin: 0; padding: 0;">
-                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now())->format('D | j') }}
+                    @php
+                        $date = \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now());
+                        $dayName = strtoupper($date->format('D'));
+                        $dayNumber = $date->format('j');
+                        $ordinal = $dayNumber . ($dayNumber % 10 == 1 && $dayNumber % 100 != 11 ? 'st' : ($dayNumber % 10 == 2 && $dayNumber % 100 != 12 ? 'nd' : ($dayNumber % 10 == 3 && $dayNumber % 100 != 13 ? 'rd' : 'th')));
+                    @endphp
+                    {{ $dayName }} {{ $ordinal }}
                 </td>
                 <td colspan="2" style="color: black !important;">{{ $game->ats_series ?? '' }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt ?? '' }}</td>
@@ -1289,7 +1427,7 @@ document.addEventListener('DOMContentLoaded', function() {
         @endauth
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 0px;margin-top: 25px;margin-bottom: 25px;height: 141px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
+    <div class="tendencies-blue-wrapper" style="padding: 0px;margin-top: 25px;margin-bottom: 25px;height: 169px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
         <div class="outline-tendencies-wrapper" style="width: 100%;">
             <div style="width: 100%;">
                 <table cellspacing="0" cellpadding="0" style="width: 100%;">
@@ -1557,15 +1695,15 @@ document.addEventListener('DOMContentLoaded', function() {
             const btnQuarter = btn.getAttribute('data-quarter');
             
             if (btnQuarter === quarter) {
-                // Active button - full opacity
+                // Active button - white background with team color text
+                btn.style.backgroundColor = '#FFFFFF';
+                btn.style.color = teamColor;
+                btn.style.opacity = '1';
+            } else {
+                // Inactive button - dark color
                 btn.style.backgroundColor = teamColor;
                 btn.style.color = teamTextColor;
                 btn.style.opacity = '1';
-            } else {
-                // Inactive button - faded
-                btn.style.backgroundColor = teamColor;
-                btn.style.color = teamTextColor;
-                btn.style.opacity = '0.4';
             }
         });
         

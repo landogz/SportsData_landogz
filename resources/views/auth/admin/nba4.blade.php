@@ -982,7 +982,7 @@ function hide_load(){
         $('#all_home, #all_h_fav, #all_h_dog, #all_h_conf, #all_away, #all_a_fav, #all_a_dog, #all_a_conf, #all_hm_off_away, #all_2nd_bb_home, #all_aw_off_home, #all_2nd_bb_away').val('');
         $('#div_h_favs, #div_h_dogs, #div_h_vrvg, #div_a_favs, #div_a_dogs, #div_a_wrvg, #div_before_div, #div_2nd_bb_div, #div_after_div').val('');
         $('#q3_title, #q3_home, #q3_away, #q3_favs, #q3_dogs').val('');
-        $('#rushing_ppg, #rushing_fg_percent, #rushing_3pt_percent, #rushing_right_3pt_percent, #rushing_asst, #rushing_topg, #rushing_su, #rushing_ats, #rushing_2025_wins').val('');
+        $('#rushing_ppg, #rushing_fg_percent, #rushing_3pt_percent, #rushing_right_3pt_percent, #rushing_asst, #rushing_topg, #rushing_su, #rushing_ats, #rushing_2025_wins, #rushing_2024_wins, #rushing_2024_su, #rushing_2024_ats, #rushing_2024_first_place').val('');
         $('#q3_title_display').text('Q3 • ATS RESULTS GAMES 9-12 • 2022');
         // Clear scheduled games table
         $('#scheduledGamesBody').empty();
@@ -1061,6 +1061,10 @@ function hide_load(){
                         if (data.rushing_stats.su != null && data.rushing_stats.su !== '') $('#rushing_su').val(data.rushing_stats.su);
                         if (data.rushing_stats.ats != null && data.rushing_stats.ats !== '') $('#rushing_ats').val(data.rushing_stats.ats);
                         if (data.rushing_stats.wins_2025 != null && data.rushing_stats.wins_2025 !== '') $('#rushing_2025_wins').val(data.rushing_stats.wins_2025);
+                        if (data.rushing_stats.wins_2024 != null && data.rushing_stats.wins_2024 !== '') $('#rushing_2024_wins').val(data.rushing_stats.wins_2024);
+                        if (data.rushing_stats.su_2024 != null && data.rushing_stats.su_2024 !== '') $('#rushing_2024_su').val(data.rushing_stats.su_2024);
+                        if (data.rushing_stats.ats_2024 != null && data.rushing_stats.ats_2024 !== '') $('#rushing_2024_ats').val(data.rushing_stats.ats_2024);
+                        if (data.rushing_stats.first_place_2024 != null && data.rushing_stats.first_place_2024 !== '') $('#rushing_2024_first_place').val(data.rushing_stats.first_place_2024);
                     }
                     
                     // Days of Week section
@@ -1333,25 +1337,52 @@ function hide_load(){
                                         </div>
                                     </div>
                                     <div class="ats-divider"></div>
+                                    <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-success"></i>2025</div>
                                     <div class="row g-4">
                                         <div class="col-md-4">
                                             <div class="ats-form-group">
+                                                <label class="ats-form-label">Wins</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2025-wins" data-team-id="${teamId}" value="${rushing.wins_2025 || ''}" placeholder="0">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="ats-form-group">
                                                 <label class="ats-form-label">SU</label>
-                                                <input type="text" class="form-control ats-form-input team-rushing-su" data-team-id="${teamId}" value="${rushing.su || ''}" placeholder="0">
+                                                <input type="text" class="form-control ats-form-input team-rushing-su" data-team-id="${teamId}" value="${rushing.su || ''}" placeholder="1-0">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="ats-form-group">
                                                 <label class="ats-form-label">ATS</label>
-                                                <input type="text" class="form-control ats-form-input team-rushing-ats" data-team-id="${teamId}" value="${rushing.ats || ''}" placeholder="0">
+                                                <input type="text" class="form-control ats-form-input team-rushing-ats" data-team-id="${teamId}" value="${rushing.ats || ''}" placeholder="1-0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ats-divider"></div>
+                                    <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-warning"></i>2024</div>
+                                    <div class="row g-4">
+                                        <div class="col-md-4">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">Wins</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2024-wins" data-team-id="${teamId}" value="${rushing.wins_2024 || ''}" placeholder="0">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="ats-form-group">
-                                                <label class="ats-form-label">2025 WINS</label>
-                                                <input type="text" class="form-control ats-form-input team-rushing-2025-wins" data-team-id="${teamId}" value="${rushing.wins_2025 || ''}" placeholder="0">
+                                                <label class="ats-form-label">SU</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2024-su" data-team-id="${teamId}" value="${rushing.su_2024 || ''}" placeholder="0-0">
                                             </div>
                                         </div>
+                                        <div class="col-md-4">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">ATS</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2024-ats" data-team-id="${teamId}" value="${rushing.ats_2024 || ''}" placeholder="0-0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ats-form-group mt-3">
+                                        <label class="ats-form-label">2024 1st Place</label>
+                                        <input type="text" class="form-control ats-form-input team-rushing-2024-first-place" data-team-id="${teamId}" value="${rushing.first_place_2024 || ''}" placeholder="">
                                     </div>
                                 </div>
                             </div>
@@ -1925,6 +1956,7 @@ function hide_load(){
                                     <option value="Home " ${prefixSelected === 'Home ' ? 'selected' : ''}>Home</option>
                                     <option value="Away " ${prefixSelected === 'Away ' ? 'selected' : ''}>Away</option>
                                 </select>
+                                <input type="text" class="form-control form-control-sm team-sched-foe-rest" data-team-id="${teamId}" data-game-index="${gameIndex}" value="${(game.foe_rest || '').replace(/"/g, '&quot;')}" placeholder="Foe Rest" style="flex: 0 0 80px;">
                                 <select class="form-select form-select-sm team-sched-team-id" data-team-id="${teamId}" data-game-index="${gameIndex}" data-game-team-id="${selectedTeamId}" style="flex: 1;" required>
                                     ${teamOptions}
                                 </select>
@@ -2378,6 +2410,7 @@ function hide_load(){
                             <option value="Home ">Home</option>
                             <option value="Away ">Away</option>
                         </select>
+                        <input type="text" class="form-control form-control-sm team-sched-foe-rest" data-team-id="${teamId}" data-game-index="${rowCount}" placeholder="Foe Rest" style="flex: 0 0 80px;">
                         <select class="form-select form-select-sm team-sched-team-id" data-team-id="${teamId}" data-game-index="${rowCount}" style="flex: 1;" required>
                             ${teamOptions}
                         </select>
@@ -2470,7 +2503,11 @@ function hide_load(){
                     topg: $(`.team-rushing-topg[data-team-id="${teamId}"]`).val() || '',
                     su: $(`.team-rushing-su[data-team-id="${teamId}"]`).val() || '',
                     ats: $(`.team-rushing-ats[data-team-id="${teamId}"]`).val() || '',
-                    wins_2025: $(`.team-rushing-2025-wins[data-team-id="${teamId}"]`).val() || ''
+                    wins_2025: $(`.team-rushing-2025-wins[data-team-id="${teamId}"]`).val() || '',
+                    wins_2024: $(`.team-rushing-2024-wins[data-team-id="${teamId}"]`).val() || '',
+                    su_2024: $(`.team-rushing-2024-su[data-team-id="${teamId}"]`).val() || '',
+                    ats_2024: $(`.team-rushing-2024-ats[data-team-id="${teamId}"]`).val() || '',
+                    first_place_2024: $(`.team-rushing-2024-first-place[data-team-id="${teamId}"]`).val() || ''
                 },
                 q3: {
                     title: $(`.team-q3-title[data-team-id="${teamId}"]`).val() || 'Q3 • ATS RESULTS GAMES 9-12 • 2022',
@@ -2617,6 +2654,7 @@ function hide_load(){
                 const game = {
                     team_id: parseInt(selectedTeamId),
                     site: siteValue,
+                    foe_rest: row.find('.team-sched-foe-rest').val() || '',
                     marg: row.find('.team-sched-marg').val() || '',
                     rvng: row.find('.team-sched-rvng').val() || '',
                     date: row.find('.team-sched-date').val() || '',
@@ -2749,7 +2787,11 @@ function hide_load(){
                 topg: $('#rushing_topg').val(),
                 su: $('#rushing_su').val(),
                 ats: $('#rushing_ats').val(),
-                wins_2025: $('#rushing_2025_wins').val()
+                wins_2025: $('#rushing_2025_wins').val(),
+                wins_2024: $('#rushing_2024_wins').val(),
+                su_2024: $('#rushing_2024_su').val(),
+                ats_2024: $('#rushing_2024_ats').val(),
+                first_place_2024: $('#rushing_2024_first_place').val()
             },
             days_of_week: {
                 mon: $('#dow_mon').val(),
@@ -2918,6 +2960,7 @@ function hide_load(){
                             <option value="Home " ${prefixSelected === 'Home ' ? 'selected' : ''}>Home</option>
                             <option value="Away " ${prefixSelected === 'Away ' ? 'selected' : ''}>Away</option>
                         </select>
+                        <input type="text" class="form-control form-control-sm" name="foe_rest" value="${(gameData.foe_rest || '').replace(/"/g, '&quot;')}" placeholder="Foe Rest" style="flex: 0 0 80px;">
                         <select class="form-select form-select-sm" name="team_id" style="flex: 1;" required>
                             ${teamOptions}
                         </select>
@@ -2968,6 +3011,7 @@ function hide_load(){
             const game = {
                 team_id: parseInt(selectedTeamId),
                 site: siteValue, // Store Home or Away separately
+                foe_rest: row.find('input[name="foe_rest"]').val() || '',
                 marg: row.find('input[name="marg"]').val() || '',
                 rvng: row.find('input[name="rvng"]').val() || '',
                 date: row.find('input[name="date"]').val() || '',
@@ -3373,25 +3417,52 @@ function hide_load(){
                                     </div>
                                 </div>
                                 <div class="ats-divider"></div>
+                                <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-success"></i>2025</div>
                                 <div class="row g-4">
                                     <div class="col-md-4">
                                         <div class="ats-form-group">
+                                            <label class="ats-form-label">Wins</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2025_wins" placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
                                             <label class="ats-form-label">SU</label>
-                                            <input type="text" class="form-control ats-form-input" id="rushing_su" placeholder="0">
+                                            <input type="text" class="form-control ats-form-input" id="rushing_su" placeholder="1-0">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">ATS</label>
-                                            <input type="text" class="form-control ats-form-input" id="rushing_ats" placeholder="0">
+                                            <input type="text" class="form-control ats-form-input" id="rushing_ats" placeholder="1-0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ats-divider"></div>
+                                <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-warning"></i>2024</div>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Wins</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2024_wins" placeholder="0">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="ats-form-group">
-                                            <label class="ats-form-label">2025 WINS</label>
-                                            <input type="text" class="form-control ats-form-input" id="rushing_2025_wins" placeholder="0">
+                                            <label class="ats-form-label">SU</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2024_su" placeholder="0-0">
                                         </div>
                                     </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">ATS</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2024_ats" placeholder="0-0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ats-form-group mt-3">
+                                    <label class="ats-form-label">2024 1st Place</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_2024_first_place" placeholder="">
                                 </div>
                             </div>
                         </div>
@@ -3747,7 +3818,7 @@ function hide_load(){
                                             <tr>
                                                 <th style="min-width: 50px; text-align: center;">#</th>
                                                 <th style="min-width: 30px; text-align: center;"><i class="fas fa-grip-vertical"></i></th>
-                                                <th style="min-width: 280px;">SITE/FOE</th>
+                                                <th style="min-width: 380px;">SITE/FOE</th>
                                                 <th style="min-width: 60px;">Marg</th>
                                                 <th style="min-width: 60px;">RVNG</th>
                                                 <th style="min-width: 120px;">DATE</th>

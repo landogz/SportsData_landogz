@@ -281,6 +281,7 @@ class nbatouchdownController extends Controller
                     ->first();
 
                 $opponentName = $opponentTeam ? ($opponentTeam->team_name ?? $opponentTeam->team_fullname ?? '') : '';
+                $opponentAbbreviation = $opponentTeam ? ($opponentTeam->team_abbreviation ?? '') : '';
                 $opponentDivision = $opponentTeam->team_information ?? null;
                 
                 // Check if teams are in the same division
@@ -290,14 +291,14 @@ class nbatouchdownController extends Controller
                 $site = $game['site'] ?? '';
                 $opponent = '';
                 if ($site === 'Home') {
-                    // Home: "vs [ALL CAPS]"
-                    $opponent = 'vs ' . strtoupper($opponentName);
+                    // Home: "vs [ABBREVIATION]"
+                    $opponent = 'vs ' . ($opponentAbbreviation ? strtoupper($opponentAbbreviation) : strtoupper($opponentName));
                 } elseif ($site === 'Away') {
-                    // Away: "@ [Capitalise]"
-                    $opponent = '@ ' . ucwords(strtolower($opponentName));
+                    // Away: "@ [ABBREVIATION]"
+                    $opponent = '@ ' . ($opponentAbbreviation ? strtoupper($opponentAbbreviation) : ucwords(strtolower($opponentName)));
                 } else {
                     // Fallback if site is not specified
-                    $opponent = $opponentName;
+                    $opponent = $opponentAbbreviation ? strtoupper($opponentAbbreviation) : $opponentName;
                 }
                 
                 // Add dot (•) if teams are in the same division
@@ -309,6 +310,9 @@ class nbatouchdownController extends Controller
                 $games[] = [
                     'opponent' => $opponent,
                     'team_id' => (int)$game['team_id'],
+                    'team_abbreviation' => $opponentAbbreviation,
+                    'site' => $site,
+                    'foe_rest' => $game['foe_rest'] ?? '',
                     'result' => $game['result'] ?? '',
                     'pf_pa' => $game['pf_pa'] ?? '',
                     'line' => $game['line'] ?? '',
@@ -483,6 +487,9 @@ class nbatouchdownController extends Controller
             
             $result[] = (object)[
                 'team_name' => $game['opponent'] ?? '',
+                'team_abbreviation' => $game['team_abbreviation'] ?? '',
+                'site' => $game['site'] ?? '',
+                'foe_rest' => $game['foe_rest'] ?? '',
                 'marg' => $game['marg'] ?? '',
                 'rvng' => $game['rvng'] ?? '',
                 'created_at' => $gameDate,
