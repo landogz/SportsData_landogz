@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
                 <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
                 <th class="categories-border-right-header" style="text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
-                <th style="text-align: center !important; min-width: 55px; width: 55px;">OU</th>
+                <th style="text-align: center !important; min-width: 55px; width: 55px; padding: 0 4px !important;">OU</th>
             </tr>
         </thead>
         <tbody>
@@ -595,7 +595,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 }
                             }
                         @endphp
-                        <td style="min-width: 55px; width: 55px;">
+                        <td style="min-width: 55px; width: 55px; padding: 0 4px !important;">
                             <div style="display: flex; align-items: center; gap: 2px;">
                                 @if($ouText === 'OVR')
                                     <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
@@ -650,7 +650,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <td>&nbsp;</td>
                         <td style="padding: 0px !important;">&nbsp;</td>
                         <td class="categories-border-right" style="padding: 0 2px !important;">&nbsp;</td>
-                        <td style="min-width: 55px; width: 55px;">&nbsp;</td>
+                        <td style="min-width: 55px; width: 55px; padding: 0 4px !important;">&nbsp;</td>
                         @else
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                             <span style="font-size: 14px;">🔒</span>
