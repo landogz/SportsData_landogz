@@ -117,6 +117,11 @@ Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
 Route::get('/nfltouchdown2025', 'nfltouchdownController@index2025_reg');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');
 
+// Redirect old URL to new URL
+Route::get('/nbatouchdown2025', function() {
+    return redirect('/nbafastbreak2025', 301);
+});
+
 Route::get('/nbafastbreak2025', 'nbatouchdownController@index2025_reg');
 
 Route::get('/nba2mins', 'NBAmins@index');
