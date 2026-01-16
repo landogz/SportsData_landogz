@@ -993,7 +993,7 @@
                                     <table class="nfl-playoff-header-table">
                                         <tr>
                                             <td class="nfl-playoff-header-label" style="width: 100px !important;">NBA RegSeason</td>
-                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nbatouchdown2025" class="nfl-playoff-header-link">2025</a></td>
+                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nbafastbreak2025" class="nfl-playoff-header-link">2025</a></td>
                                         </tr>
                                     </table>
                                 </div>
