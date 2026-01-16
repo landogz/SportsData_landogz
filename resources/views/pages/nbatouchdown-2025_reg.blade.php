@@ -1014,7 +1014,7 @@
             <div class="col-12 text-center">
                 <p style="margin: 0; color: #ffffff; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
                     <span style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 4px; margin-right: 8px;">BETA VERSION</span>
-                    <span style="opacity: 0.9;">This page is currently in beta. Features and data may be updated regularly.</span>
+                    <span style="opacity: 0.9;">This page is currently in beta. Features and Data might be updated Sporadically until further Notice.</span>
                 </p>
             </div>
         </div>
