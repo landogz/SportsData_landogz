@@ -873,12 +873,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     @php
                         $status2020Image = $getStatusImage($currentDayStatus2020);
                     @endphp
-                    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #006BB6; border-radius: 4px; background-color: #fff; margin-top: 24px;">
+                    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #ED6A23; border-radius: 4px; background-color: #fff; margin-top: 24px;">
                         <img src="{{ $status2020Image }}" alt="Status" style="width: 30px; height: 30px; object-fit: contain; display: block; margin: 0 auto;">
                     </div>
                     <div>
                         <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2022</div>
-                        <div style="background: #006BB6; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
+                        <div style="background: #ED6A23; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
                             <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
                             <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord2020 }}</div>
                         </div>
@@ -895,12 +895,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     @php
                         $status2025Image = $getStatusImage($currentDayStatus);
                     @endphp
-                    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #006BB6; border-radius: 4px; background-color: #fff; margin-top: 24px;">
+                    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #ED6A23; border-radius: 4px; background-color: #fff; margin-top: 24px;">
                         <img src="{{ $status2025Image }}" alt="Status" style="width: 30px; height: 30px; object-fit: contain; display: block; margin: 0 auto;">
                     </div>
                     <div style="text-align: right;">
                         <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2025</div>
-                        <div style="background: #006BB6; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
+                        <div style="background: #ED6A23; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
                             <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
                             <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord }}</div>
                         </div>
@@ -919,7 +919,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-        <div style="background: #006BB6; padding: 20px; border-radius: 8px;">
+        <div style="background: #ED6A23; padding: 20px; border-radius: 8px;">
             @php
                 // Get active division from DaysOfWeek data, fallback to old fields for backward compatibility
                 $dowData = $daysOfWeekData['NEW-YORK-KNICKS'] ?? [];
@@ -947,7 +947,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     @php
                         $isActive = ($division['name'] === $activeDivision);
                         if ($isActive) {
-                            $boxStyle = 'background: #fff; border: 2px solid #006BB6; border-radius: 4px; padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
+                            $boxStyle = 'background: #fff; border: 2px solid #ED6A23; border-radius: 4px; padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
                             $textColor = '#000';
                         } else {
                             $boxStyle = 'padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
@@ -966,7 +966,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     @php
                         $isActive = ($division['name'] === $activeDivision);
                         if ($isActive) {
-                            $boxStyle = 'background: #fff; border: 2px solid #006BB6; border-radius: 4px; padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
+                            $boxStyle = 'background: #fff; border: 2px solid #ED6A23; border-radius: 4px; padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
                             $textColor = '#000';
                         } else {
                             $boxStyle = 'padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
