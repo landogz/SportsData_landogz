@@ -269,8 +269,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 $teamName = $teamNameParts[0] ?? 'PHILADELPHIA 76ERS';
                 $division = isset($teamNameParts[1]) ? $teamNameParts[1] . ' DIV' : 'ATLANTIC DIV';
             @endphp
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $teamName }}</h6>
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $division }}</h6>
+            <div style="background-color: white; border: 1px solid #006BB6; padding: 8px; border-radius: 4px;">
+                <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800; margin: 0; line-height: 1.5;">{{ $teamName }}</h6>
+                <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800; margin: 0; line-height: 1.5;">{{ $division }}</h6>
+            </div>
             <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
                 <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">

@@ -317,24 +317,36 @@
     .header-nav .dropdown-item {
         padding: 0.75rem 1.5rem;
         transition: all 0.3s ease;
-        color: #495057;
+        color: #495057 !important;
         font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
     }
 
     .header-nav .dropdown-item i {
         margin-right: 0.75rem;
         color: #6c757d;
         transition: color 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .header-nav .dropdown-item span {
+        color: #495057;
     }
 
     .header-nav .dropdown-item:hover {
         background: linear-gradient(90deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0.05) 100%);
-        color: #007bff;
+        color: #007bff !important;
         padding-left: 2rem;
     }
 
     .header-nav .dropdown-item:hover i {
-        color: #007bff;
+        color: #007bff !important;
+    }
+
+    .header-nav .dropdown-item:hover span {
+        color: #007bff !important;
     }
 
     .header-nav .dropdown-divider {
@@ -400,6 +412,15 @@
                       <h6 class="mb-0">{{ auth()->check() ? auth()->user()->name : 'Guest' }}</h6>
                       <span class="badge bg-primary">{{ auth()->check() && auth()->user()->privilege == 'User' ? 'User' : 'Administrator' }}</span>
                       <p class="text-muted small mt-1">Member since {{ auth()->check() && auth()->user()->created_at ? auth()->user()->created_at->format('F Y') : 'N/A' }}</p>
+                  </li>
+                  <li>
+                      <hr class="dropdown-divider">
+                  </li>
+                  <li>
+                      <a class="dropdown-item d-flex align-items-center" href="{{ route('change-password') }}">
+                          <i class="bi bi-key-fill me-2"></i>
+                          <span>Change Password</span>
+                      </a>
                   </li>
                   <li>
                       <hr class="dropdown-divider">
