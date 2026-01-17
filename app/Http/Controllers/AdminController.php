@@ -202,20 +202,30 @@ public function setyesterday_nba4(Request $request)
 
     // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
     $copied = DB::table('nba4s')
-        ->select('team_id', 'line', 'home')  // Also select line and home columns
+        ->select('team_id', 'Active', 'line', 'home', 'away', 'day', 'favs', 'dogs', 'dup_line', 'series', 'Gtendy', 'Gdata', 'BoxesData', 'RushingStats', 'DaysOfWeek', 'scheduled_games', 'nextSingleGame', 'scheduled_nextgames')  // Select all fields to copy
         ->where('team_id', '!=', -1) // Exclude team_id = -1
         ->get()
         ->each(function ($record) {
             // Prepare data for insertion
             $newData = [
                 'team_id' => $record->team_id,  // Copy the team_id
+                'Active' => $record->Active ?? 'no',  // Copy Active (default 'no')
                 'line' => ($record->team_id == 0) ? $record->line : null,  // Copy line if team_id is 0
                 'home' => ($record->team_id == 0) ? $record->home : null,  // Copy home if team_id is 0
-                'away' => null,
-                'day' => null,
-                'favs' => null,
-                'dogs' => null,
-                'dup_line' => null,
+                'away' => $record->away ?? null,  // Copy away
+                'day' => $record->day ?? null,  // Copy day
+                'favs' => $record->favs ?? null,  // Copy favs
+                'dogs' => $record->dogs ?? null,  // Copy dogs
+                'dup_line' => $record->dup_line ?? null,  // Copy dup_line
+                'series' => $record->series ?? null,  // Copy series
+                'Gtendy' => $record->Gtendy ?? null,  // Copy Gtendy
+                'Gdata' => $record->Gdata ?? null,  // Copy Gdata
+                'BoxesData' => $record->BoxesData ?? null,  // Copy BoxesData
+                'RushingStats' => $record->RushingStats ?? null,  // Copy RushingStats
+                'DaysOfWeek' => $record->DaysOfWeek ?? null,  // Copy DaysOfWeek
+                'scheduled_games' => $record->scheduled_games ?? null,  // Copy scheduled_games
+                'nextSingleGame' => $record->nextSingleGame ?? null,  // Copy nextSingleGame
+                'scheduled_nextgames' => $record->scheduled_nextgames ?? null,  // Copy scheduled_nextgames
                 'game' => 'today',  // Set the game column to 'today' for the new record
             ];
 
