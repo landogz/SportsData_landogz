@@ -343,7 +343,7 @@
                                                             @endphp
                                                             <!-- Division Header -->
                                                             <tr class="division-header">
-                                                                <td colspan="10" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                     {{ $division }}
                                                                 </td>
                                                             </tr>
@@ -358,14 +358,17 @@
                                                                 <th>Day</th>
                                                                 <th>Away</th>
                                                                 <th>Dogs</th>
+                                                                <th>Play On</th>
+                                                                <th>Series</th>
+                                                                <th>Status</th>
                                                                 <th>Actions</th>
                                                             </tr>
                                                 
                                                             <!-- Team Rows -->
                                                             @foreach ($chunk as $team)
-                                                                <tr data-id="{{ $team->id }}">
+                                                                <tr data-id="{{ $team->nba4s_id }}">
                                                                     <td>
-                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->nba4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
                                                                     </td>
                                                                     <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                     <td contenteditable="false" class="editable" data-column="logo">
@@ -382,7 +385,48 @@
                                                                     <td contenteditable="true" class="editable" data-column="day">{{ $team->day }}</td>
                                                                     <td contenteditable="true" class="editable" data-column="away">{{ $team->away }}</td>
                                                                     <td contenteditable="true" class="editable" data-column="dogs">{{ $team->dogs }}</td>
-                                                                    {{-- <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td> --}}
+                                                                    <td>
+                                                                        <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                                            <select class="form-select foe-play-select" data-id="{{ $team->nba4s_id }}" data-column="foe_play" style="flex: 1;">
+                                                                                <option value="">Select Opponent</option>
+                                                                                @foreach ($allTeamsWithNba4 as $opponent)
+                                                                                    <option value="{{ $opponent->id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->id) ? 'selected' : '' }}>
+                                                                                        {{ $opponent->team_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                            <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                                @if(isset($team->foe_play) && $team->foe_play)
+                                                                                    @php
+                                                                                        $foePlayTeam = DB::table('teams')
+                                                                                            ->where('id', $team->foe_play)
+                                                                                            ->first();
+                                                                                    @endphp
+                                                                                    @if($foePlayTeam)
+                                                                                        <img src="{{ asset($foePlayTeam->logo) }}" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                                    @endif
+                                                                                @endif
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select class="form-select series-select" data-id="{{ $team->nba4s_id }}" data-column="series">
+                                                                            <option value="">Select Series</option>
+                                                                            <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                                            <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                                        </select>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select class="form-select status-select" data-id="{{ $team->nba4s_id }}" data-column="status">
+                                                                            <option value="">Select Here</option>
+                                                                            <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                                            <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                                            <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                                            <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                                            <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                                            <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                                        </select>
+                                                                    </td>
                                                                     <td width="200">
                                                                         <!-- Clear Button with Icon -->
                                                                         <button class="btn btn-warning btn-clear">
@@ -480,7 +524,7 @@
                                                                 @endphp
                                                                 <!-- Division Header -->
                                                                 <tr class="division-header">
-                                                                    <td colspan="10" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                    <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                         {{ $division }}
                                                                     </td>
                                                                 </tr>
@@ -495,14 +539,17 @@
                                                                     <th>Day</th>
                                                                     <th>Away</th>
                                                                     <th>Dogs</th>
+                                                                    <th>Play On</th>
+                                                                    <th>Series</th>
+                                                                    <th>Status</th>
                                                                     <th>Actions</th>
                                                                 </tr>
                                                     
                                                                 <!-- Team Rows -->
                                                                 @foreach ($chunk as $team)
-                                                                    <tr data-id="{{ $team->id }}">
+                                                                    <tr data-id="{{ $team->nba4s_id }}">
                                                                         <td>
-                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->nba4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
                                                                         </td>
                                                                         <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="logo">
@@ -518,7 +565,48 @@
                                                                         <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="dogs">{{ $team->dogs }}</td>
-                                                                        {{-- <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td> --}}
+                                                                        <td>
+                                                                            <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                                                <select class="form-select foe-play-select" data-id="{{ $team->nba4s_id }}" data-column="foe_play" disabled style="flex: 1;">
+                                                                                    <option value="">Select Opponent</option>
+                                                                                    @foreach ($allTeamsWithNba4 as $opponent)
+                                                                                        <option value="{{ $opponent->id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->id) ? 'selected' : '' }}>
+                                                                                            {{ $opponent->team_name }}
+                                                                                        </option>
+                                                                                    @endforeach
+                                                                                </select>
+                                                                                <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                                    @if(isset($team->foe_play) && $team->foe_play)
+                                                                                        @php
+                                                                                            $foePlayTeam = DB::table('teams')
+                                                                                                ->where('id', $team->foe_play)
+                                                                                                ->first();
+                                                                                        @endphp
+                                                                                        @if($foePlayTeam)
+                                                                                            <img src="{{ asset($foePlayTeam->logo) }}" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                                        @endif
+                                                                                    @endif
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <select class="form-select series-select" data-id="{{ $team->nba4s_id }}" data-column="series" disabled>
+                                                                                <option value="">Select Series</option>
+                                                                                <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                                                <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                                            </select>
+                                                                        </td>
+                                                                        <td>
+                                                                            <select class="form-select status-select" data-id="{{ $team->nba4s_id }}" data-column="status" disabled>
+                                                                                <option value="">Select Here</option>
+                                                                                <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                                                <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                                                <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                                                <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                                                <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                                                <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                                            </select>
+                                                                        </td>
                                                                         <td width="200">
                                                                             <!-- Save Button with Icon -->
                                                                             {{-- <button class="btn btn-success btn-save">
@@ -546,7 +634,10 @@
                                                                     <td contenteditable="true" data-column="day">{{ $total->day ?? 0 }}</td> <!-- Total for 'day' -->
                                                                     <td contenteditable="true" data-column="away">{{ $total->away ?? 0 }}</td> <!-- Total for 'away' -->
                                                                     <td contenteditable="true" data-column="dogs">{{ $total->dogs ?? 0 }}</td> <!-- Total for 'dogs' -->
-                                                                    <td></td>
+                                                                    <td></td> <!-- Play On -->
+                                                                    <td></td> <!-- Series -->
+                                                                    <td></td> <!-- Status -->
+                                                                    <td></td> <!-- Actions -->
                                                                 </tr>
                                                                 @endforeach
                                                         </tbody>
@@ -808,6 +899,202 @@ $('.btn-clear-all').click(function () {
     });
 });
 
+// Handle foe-play-select change event
+$(document).on('change', '.foe-play-select', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id');
+    var selectedFoe = $(this).val();
+    var selectedOption = $(this).find('option:selected');
+    var logoUrl = selectedOption.data('logo');
+    
+    console.log('Play On - ID:', id, 'Selected Foe:', selectedFoe);
+    
+    // Update the logo display immediately
+    var logoContainer = $(this).closest('.foe-container').find('.foe-play-logo');
+    if (selectedFoe && logoUrl) {
+        logoContainer.html('<img src="' + logoUrl + '" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+    } else {
+        logoContainer.empty();
+    }
+
+    // Prepare data for saving
+    var data = {
+        id: id,
+        column: 'foe_play',
+        value: selectedFoe,
+        _token: '{{ csrf_token() }}'
+    };
+
+    // Send AJAX request to save the data
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            console.log('Play On - Response:', response);
+            if (response.success) {
+                if (selectedFoe) {
+                    toastr.success('Play On updated successfully.', 'Success', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                } else {
+                    toastr.success('Play On cleared successfully.', 'Success', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                }
+            } else {
+                toastr.error('Failed to update Play On: ' + (response.message || 'Unknown error'), 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Play On - AJAX Error:', xhr.responseJSON || error);
+            var errorMsg = 'An error occurred while updating Play On.';
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMsg = xhr.responseJSON.message;
+            }
+            toastr.error(errorMsg, 'Error', {
+                positionClass: 'toast-top-right',
+                timeOut: 5000
+            });
+        }
+    });
+});
+
+// Handle series-select change event
+$(document).on('change', '.series-select', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id');
+    var selectedSeries = $(this).val();
+
+    console.log('Series - ID:', id, 'Selected Series:', selectedSeries);
+
+    var data = {
+        id: id,
+        column: 'series',
+        value: selectedSeries,
+        _token: '{{ csrf_token() }}'
+    };
+
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            console.log('Series - Response:', response);
+            if (response.success) {
+                toastr.success('Series updated successfully.', 'Success', { positionClass: 'toast-top-right', timeOut: 5000 });
+            } else {
+                toastr.error('Failed to update series: ' + (response.message || 'Unknown error'), 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Series - AJAX Error:', xhr.responseJSON || error);
+            var errorMsg = 'There was an error updating the series.';
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMsg = xhr.responseJSON.message;
+            }
+            toastr.error(errorMsg, 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+        }
+    });
+});
+
+// Handle status-select change event
+$(document).on('change', '.status-select', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id');
+    var selectedStatus = $(this).val();
+
+    console.log('Status - ID:', id, 'Selected Status:', selectedStatus);
+
+    var data = {
+        id: id,
+        column: 'status',
+        value: selectedStatus,
+        _token: '{{ csrf_token() }}'
+    };
+
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            console.log('Status - Response:', response);
+            if (response.success) {
+                toastr.success('Status updated successfully.', 'Success', { positionClass: 'toast-top-right', timeOut: 5000 });
+            } else {
+                toastr.error('Failed to update status: ' + (response.message || 'Unknown error'), 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Status - AJAX Error:', xhr.responseJSON || error);
+            var errorMsg = 'There was an error updating the status.';
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMsg = xhr.responseJSON.message;
+            }
+            toastr.error(errorMsg, 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+        }
+    });
+});
+
+// Clear button action (per row)
+$(document).on('click', '.btn-clear', function () {
+    let row = $(this).closest('tr');
+    let id = row.data('id');
+    
+    // Immediately update UI for this row: Uncheck active checkbox
+    row.find('.active-checkbox').prop('checked', false);
+    
+    // Reset Play On dropdown for this row
+    row.find('.foe-play-select').val('');
+    
+    // Reset Series dropdown for this row
+    row.find('.series-select').val('');
+    
+    // Reset Status dropdown for this row
+    row.find('.status-select').val('');
+    
+    // Clear foe-play logo for this row
+    row.find('.foe-play-logo').empty();
+    
+    let originalData = {
+        id: id,
+        _token: '{{ csrf_token() }}' 
+    };
+
+    // Send the original data to the backend to reset it in the database
+    $.ajax({
+        url: '{{ route("nba4.nba4clear") }}',
+        method: 'POST',
+        data: originalData,
+        success: function (response) {
+            if (response.success) {
+                // Toastr success notification
+                toastr.success('Team data cleared successfully.', 'Success', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            } else {
+                // Toastr error notification
+                toastr.error('Failed to clear team data.', 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        },
+        error: function () {
+            // Toastr error notification
+            toastr.error('There was an error clearing the team data.', 'Error', {
+                positionClass: 'toast-top-right',
+                timeOut: 5000
+            });
+        }
+    });
+});
 
 // Set all to yesterday button action
 $(document).on('click', '.set_yesterday', function(e) {
