@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="blue-table new-york-knicks-table">
     <div class="border-blue-outline-header" style="background-color: #FFFFFF !important; background-image: url(/img/nbaback.jpg); background-size: cover; background-position: center; border-color: #006BB6 !important; display: flex; justify-content: space-between; align-items: center; padding: 8px;">
         <div style="display: flex; flex-direction: column; gap: 22px;">
-            @auth
+            @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">PPG : {{ $rushingStats['ppg'] ?? '0' }}</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">RMg : {{ $rushingStats['fg_percent'] ?? '0.0' }}</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">FT% : {{ $rushingStats['three_pt_percent'] ?? '0' }}</h6>
@@ -245,11 +245,11 @@ document.addEventListener('DOMContentLoaded', function() {
             <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PPG : 🔒</h6>
             <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RMg : 🔒</h6>
             <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">FT% : 🔒</h6>
-            @endauth
+            @endif
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-left: 1px solid #006BB6; padding-left: 8px;">
-            @auth
+            @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2024</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2024'] ?? '0' }}</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su_2024'] ?? '0-0' }}</h6>
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
             <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
             <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
-            @endauth
+            @endif
         </div>
 
         <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div style="display: flex; gap: 8px; align-items: flex-start;">
             <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-right: 1px solid #006BB6; padding-right: 8px;">
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2025</h6>
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</h6>
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su'] ?? '0-0' }}</h6>
@@ -298,10 +298,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
-                @endauth
+                @endif
             </div>
             <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-end;">
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['asst'] ?? '2' }} : ATR%</h6>
                 <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['topg'] ?? '2' }} : ToPG</h6>
@@ -309,7 +309,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : 3PT%</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
                 <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
-                @endauth
+                @endif
             </div>
         </div>
     </div>
@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             @endphp
                             {{ $dayName }} {{ $ordinal }}
                         </td>
-                        @auth
+                        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                         <td>
                             @php
                                 $pointsSummary = $stat->points_summary ?? '0 - 0';
@@ -632,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                             <span style="font-size: 14px;">🔒</span>
                         </td>
-                        @endauth
+                        @endif
                     @else
                         {{-- Empty row --}}
                         <td class="first-column" style="
@@ -646,7 +646,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         ">&nbsp;</td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
                         <td class="categories-border-right" style="margin: 0; padding: 0;">&nbsp;</td>
-                        @auth
+                        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                         <td>&nbsp;</td>
                         <td style="padding: 0px !important;">&nbsp;</td>
                         <td class="categories-border-right" style="padding: 0 2px !important;">&nbsp;</td>
@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                             <span style="font-size: 14px;">🔒</span>
                         </td>
-                        @endauth
+                        @endif
                     @endif
                 </tr>
             @endfor
@@ -1111,11 +1111,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="blue-solid-table">
     <div class="border-blue-solid-header" style="background-color: #006BB6 !important; padding: 9px;">
         <h6 class="fourteen-px">KNICKS {{ $boxes['q3']['title'] ?? 'Q3 • ATS RESULTS GAMES 9-12 • 2024' }}</h6>
-        @auth
+        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
         <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '0-0' }} • AWAY: {{ $boxes['q3']['away'] ?? '0-0' }} • FAVS: {{ $boxes['q3']['favs'] ?? '0-0' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '0-0' }}</h6>
         @else
         <h6 class="fourteen-px" style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
-        @endauth
+        @endif
     </div>
 
     <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 10px;margin-bottom: 10px;height: 229px;background-color: #d3dae4 !important;background-image: url(/img/nbalogo/nba_floors/newyork.jpg);background-size: cover;background-position: center;border: 2px solid #006BB6;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
@@ -1133,105 +1133,105 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['home'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['h_fav'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['h_dog'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['h_conf'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['away'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['a_fav'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['a_dog'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['a_conf'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['hm_off_away'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['second_bb_home'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['aw_off_home'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['second_bb_away'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
         </div>
     </div>
@@ -1242,81 +1242,81 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['h_favs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['h_dogs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['h_vrvg'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['a_favs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['a_dogs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['a_wrvg'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['before_div'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['second_bb_div'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['after_div'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED6A23; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
             </div>
         </div>
@@ -1382,7 +1382,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         @endphp
-        @auth
+        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
         <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
             <!-- Top: TENDENCIES Box (Full Width) -->
             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #ED6A23 !important; border: 4px solid #006BB6 !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
@@ -1426,7 +1426,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6 style="color: #ED6A23; margin: 0;">🔒</h6>
             </div>
         </div>
-        @endauth
+        @endif
     </div>
 
     <div class="tendencies-blue-wrapper" style="padding: 0px;margin-top: 25px;margin-bottom: 25px;height: 169px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">

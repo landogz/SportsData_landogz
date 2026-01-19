@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 class nbatouchdownController extends Controller
 {
     public function index2025_reg(){
+        // Bypass authentication check - set to true to show data without login
+        $bypassAuth = true;
+        
         // Static data for NBA Atlantic Division teams
         $teamIds = [
             'BOSTON-CELTICS' =>469,
@@ -212,7 +215,8 @@ class nbatouchdownController extends Controller
             'boxesData',
             'rushingStatsData',
             'headerWingsData',
-            'daysOfWeekData'
+            'daysOfWeekData',
+            'bypassAuth'
         ));
     }
 
