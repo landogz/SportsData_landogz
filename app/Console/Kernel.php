@@ -17,7 +17,7 @@ class Kernel extends ConsoleKernel
     Commands\ClearOldRecords::class,
     Commands\StoreUpcomingEvents::class,
     Commands\TestSUNFL::class,
-    Commands\NbaFetchGames::class,
+    // Commands\NbaFetchGames::class,
 ];
     //dsfsdfs
     /**
@@ -34,7 +34,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('cache:clear')->hourly()->runInBackground();
         $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
-        $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
+        // $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
         //testsss
     }
 
