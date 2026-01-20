@@ -699,6 +699,20 @@ data-bs-backdrop="static" aria-hidden="true">
                       </div>
                   </div>
                 </div>
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Win</label>
+                       <input type="text" name="win_today" id="win_today" class="form-control" placeholder="">
+                    </div>
+                  </div>
+                  <div class="col-sm-6">                    
+                    <div class="form-group">
+                        <label>Loss</label>
+                            <input type="text" name="loss_today" id="loss_today" class="form-control" placeholder="">
+                      </div>
+                  </div>
+                </div>
 
 
       </div>
@@ -1206,6 +1220,8 @@ function fetchSettings_yesterday() {
           success: function(response) {
             $("#middletext_today").val(response.line);
             $("#date_today").val(response.home);
+            $("#win_today").val(response.away);
+            $("#loss_today").val(response.day);
             $("#header_id").val(response.id);
             hide_load()
           }

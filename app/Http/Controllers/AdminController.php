@@ -401,6 +401,8 @@ public function fetchSettings_nba4(Request $request) {
             <tr>
                 <th>Middle Text</th>
                 <th>Date</th>
+                <th>Win</th>
+                <th>Loss</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -410,6 +412,8 @@ public function fetchSettings_nba4(Request $request) {
             $output .= '<tr>
                 <td>' . $employee->line . '</td>
                 <td>' . $employee->home . '</td>
+                <td>' . $employee->away . '</td>
+                <td>' . $employee->day . '</td>
                 <td>
                     <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
                 </td>
@@ -444,7 +448,9 @@ public function updateSettings_nba4(Request $request) {
     // Prepare the data to be updated
     $empData = [
         'line' => $request->middletext_today,
-        'home' => $request->date_today
+        'home' => $request->date_today,
+        'away' => $request->win_today,
+        'day' => $request->loss_today
     ];
 
     // Update the record in the database
