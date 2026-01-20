@@ -343,7 +343,7 @@
                                                             @endphp
                                                             <!-- Division Header -->
                                                             <tr class="division-header">
-                                                                <td colspan="10" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                     {{ $division }}
                                                                 </td>
                                                             </tr>
@@ -358,14 +358,17 @@
                                                                 <th>Day</th>
                                                                 <th>Away</th>
                                                                 <th>Dogs</th>
+                                                                <th>Play On</th>
+                                                                <th>Series</th>
+                                                                <th>Status</th>
                                                                 <th>Actions</th>
                                                             </tr>
                                                 
                                                             <!-- Team Rows -->
                                                             @foreach ($chunk as $team)
-                                                                <tr data-id="{{ $team->id }}">
+                                                                <tr data-id="{{ $team->nba4s_id }}">
                                                                     <td>
-                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->nba4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
                                                                     </td>
                                                                     <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                     <td contenteditable="false" class="editable" data-column="logo">
@@ -382,7 +385,48 @@
                                                                     <td contenteditable="true" class="editable" data-column="day">{{ $team->day }}</td>
                                                                     <td contenteditable="true" class="editable" data-column="away">{{ $team->away }}</td>
                                                                     <td contenteditable="true" class="editable" data-column="dogs">{{ $team->dogs }}</td>
-                                                                    {{-- <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td> --}}
+                                                                    <td>
+                                                                        <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                                            <select class="form-select foe-play-select" data-id="{{ $team->nba4s_id }}" data-column="foe_play" style="flex: 1;">
+                                                                                <option value="">Select Opponent</option>
+                                                                                @foreach ($allTeamsWithNba4 as $opponent)
+                                                                                    <option value="{{ $opponent->id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->id) ? 'selected' : '' }}>
+                                                                                        {{ $opponent->team_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                            <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                                @if(isset($team->foe_play) && $team->foe_play)
+                                                                                    @php
+                                                                                        $foePlayTeam = DB::table('teams')
+                                                                                            ->where('id', $team->foe_play)
+                                                                                            ->first();
+                                                                                    @endphp
+                                                                                    @if($foePlayTeam)
+                                                                                        <img src="{{ asset($foePlayTeam->logo) }}" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                                    @endif
+                                                                                @endif
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select class="form-select series-select" data-id="{{ $team->nba4s_id }}" data-column="series">
+                                                                            <option value="">Select Series</option>
+                                                                            <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                                            <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                                        </select>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select class="form-select status-select" data-id="{{ $team->nba4s_id }}" data-column="status">
+                                                                            <option value="">Select Here</option>
+                                                                            <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                                            <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                                            <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                                            <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                                            <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                                            <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                                        </select>
+                                                                    </td>
                                                                     <td width="200">
                                                                         <!-- Clear Button with Icon -->
                                                                         <button class="btn btn-warning btn-clear">
@@ -480,7 +524,7 @@
                                                                 @endphp
                                                                 <!-- Division Header -->
                                                                 <tr class="division-header">
-                                                                    <td colspan="10" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                    <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                         {{ $division }}
                                                                     </td>
                                                                 </tr>
@@ -495,14 +539,17 @@
                                                                     <th>Day</th>
                                                                     <th>Away</th>
                                                                     <th>Dogs</th>
+                                                                    <th>Play On</th>
+                                                                    <th>Series</th>
+                                                                    <th>Status</th>
                                                                     <th>Actions</th>
                                                                 </tr>
                                                     
                                                                 <!-- Team Rows -->
                                                                 @foreach ($chunk as $team)
-                                                                    <tr data-id="{{ $team->id }}">
+                                                                    <tr data-id="{{ $team->nba4s_id }}">
                                                                         <td>
-                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->nba4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
                                                                         </td>
                                                                         <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="logo">
@@ -518,7 +565,48 @@
                                                                         <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="dogs">{{ $team->dogs }}</td>
-                                                                        {{-- <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td> --}}
+                                                                        <td>
+                                                                            <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                                                <select class="form-select foe-play-select" data-id="{{ $team->nba4s_id }}" data-column="foe_play" disabled style="flex: 1;">
+                                                                                    <option value="">Select Opponent</option>
+                                                                                    @foreach ($allTeamsWithNba4 as $opponent)
+                                                                                        <option value="{{ $opponent->id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->id) ? 'selected' : '' }}>
+                                                                                            {{ $opponent->team_name }}
+                                                                                        </option>
+                                                                                    @endforeach
+                                                                                </select>
+                                                                                <div class="foe-play-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                                    @if(isset($team->foe_play) && $team->foe_play)
+                                                                                        @php
+                                                                                            $foePlayTeam = DB::table('teams')
+                                                                                                ->where('id', $team->foe_play)
+                                                                                                ->first();
+                                                                                        @endphp
+                                                                                        @if($foePlayTeam)
+                                                                                            <img src="{{ asset($foePlayTeam->logo) }}" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                                        @endif
+                                                                                    @endif
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <select class="form-select series-select" data-id="{{ $team->nba4s_id }}" data-column="series" disabled>
+                                                                                <option value="">Select Series</option>
+                                                                                <option value="Series 5" {{ $team->series == 'Series 5' ? 'selected' : '' }}>Series 5</option>
+                                                                                <option value="Series 4" {{ $team->series == 'Series 4' ? 'selected' : '' }}>Series 4</option>
+                                                                            </select>
+                                                                        </td>
+                                                                        <td>
+                                                                            <select class="form-select status-select" data-id="{{ $team->nba4s_id }}" data-column="status" disabled>
+                                                                                <option value="">Select Here</option>
+                                                                                <option value="Win" {{ $team->status == 'Win' ? 'selected' : '' }}>Win</option>
+                                                                                <option value="Loss" {{ $team->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                                                                                <option value="Rain" {{ $team->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                                                                                <option value="Rain1" {{ $team->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                                                                                <option value="Push" {{ $team->status == 'Push' ? 'selected' : '' }}>Push</option>
+                                                                                <option value="Ghost" {{ $team->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                                                                            </select>
+                                                                        </td>
                                                                         <td width="200">
                                                                             <!-- Save Button with Icon -->
                                                                             {{-- <button class="btn btn-success btn-save">
@@ -546,7 +634,10 @@
                                                                     <td contenteditable="true" data-column="day">{{ $total->day ?? 0 }}</td> <!-- Total for 'day' -->
                                                                     <td contenteditable="true" data-column="away">{{ $total->away ?? 0 }}</td> <!-- Total for 'away' -->
                                                                     <td contenteditable="true" data-column="dogs">{{ $total->dogs ?? 0 }}</td> <!-- Total for 'dogs' -->
-                                                                    <td></td>
+                                                                    <td></td> <!-- Play On -->
+                                                                    <td></td> <!-- Series -->
+                                                                    <td></td> <!-- Status -->
+                                                                    <td></td> <!-- Actions -->
                                                                 </tr>
                                                                 @endforeach
                                                         </tbody>
@@ -808,6 +899,202 @@ $('.btn-clear-all').click(function () {
     });
 });
 
+// Handle foe-play-select change event
+$(document).on('change', '.foe-play-select', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id');
+    var selectedFoe = $(this).val();
+    var selectedOption = $(this).find('option:selected');
+    var logoUrl = selectedOption.data('logo');
+    
+    console.log('Play On - ID:', id, 'Selected Foe:', selectedFoe);
+    
+    // Update the logo display immediately
+    var logoContainer = $(this).closest('.foe-container').find('.foe-play-logo');
+    if (selectedFoe && logoUrl) {
+        logoContainer.html('<img src="' + logoUrl + '" alt="Foe Play Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+    } else {
+        logoContainer.empty();
+    }
+
+    // Prepare data for saving
+    var data = {
+        id: id,
+        column: 'foe_play',
+        value: selectedFoe,
+        _token: '{{ csrf_token() }}'
+    };
+
+    // Send AJAX request to save the data
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            console.log('Play On - Response:', response);
+            if (response.success) {
+                if (selectedFoe) {
+                    toastr.success('Play On updated successfully.', 'Success', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                } else {
+                    toastr.success('Play On cleared successfully.', 'Success', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                }
+            } else {
+                toastr.error('Failed to update Play On: ' + (response.message || 'Unknown error'), 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Play On - AJAX Error:', xhr.responseJSON || error);
+            var errorMsg = 'An error occurred while updating Play On.';
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMsg = xhr.responseJSON.message;
+            }
+            toastr.error(errorMsg, 'Error', {
+                positionClass: 'toast-top-right',
+                timeOut: 5000
+            });
+        }
+    });
+});
+
+// Handle series-select change event
+$(document).on('change', '.series-select', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id');
+    var selectedSeries = $(this).val();
+
+    console.log('Series - ID:', id, 'Selected Series:', selectedSeries);
+
+    var data = {
+        id: id,
+        column: 'series',
+        value: selectedSeries,
+        _token: '{{ csrf_token() }}'
+    };
+
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            console.log('Series - Response:', response);
+            if (response.success) {
+                toastr.success('Series updated successfully.', 'Success', { positionClass: 'toast-top-right', timeOut: 5000 });
+            } else {
+                toastr.error('Failed to update series: ' + (response.message || 'Unknown error'), 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Series - AJAX Error:', xhr.responseJSON || error);
+            var errorMsg = 'There was an error updating the series.';
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMsg = xhr.responseJSON.message;
+            }
+            toastr.error(errorMsg, 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+        }
+    });
+});
+
+// Handle status-select change event
+$(document).on('change', '.status-select', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id');
+    var selectedStatus = $(this).val();
+
+    console.log('Status - ID:', id, 'Selected Status:', selectedStatus);
+
+    var data = {
+        id: id,
+        column: 'status',
+        value: selectedStatus,
+        _token: '{{ csrf_token() }}'
+    };
+
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            console.log('Status - Response:', response);
+            if (response.success) {
+                toastr.success('Status updated successfully.', 'Success', { positionClass: 'toast-top-right', timeOut: 5000 });
+            } else {
+                toastr.error('Failed to update status: ' + (response.message || 'Unknown error'), 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Status - AJAX Error:', xhr.responseJSON || error);
+            var errorMsg = 'There was an error updating the status.';
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMsg = xhr.responseJSON.message;
+            }
+            toastr.error(errorMsg, 'Error', { positionClass: 'toast-top-right', timeOut: 5000 });
+        }
+    });
+});
+
+// Clear button action (per row)
+$(document).on('click', '.btn-clear', function () {
+    let row = $(this).closest('tr');
+    let id = row.data('id');
+    
+    // Immediately update UI for this row: Uncheck active checkbox
+    row.find('.active-checkbox').prop('checked', false);
+    
+    // Reset Play On dropdown for this row
+    row.find('.foe-play-select').val('');
+    
+    // Reset Series dropdown for this row
+    row.find('.series-select').val('');
+    
+    // Reset Status dropdown for this row
+    row.find('.status-select').val('');
+    
+    // Clear foe-play logo for this row
+    row.find('.foe-play-logo').empty();
+    
+    let originalData = {
+        id: id,
+        _token: '{{ csrf_token() }}' 
+    };
+
+    // Send the original data to the backend to reset it in the database
+    $.ajax({
+        url: '{{ route("nba4.nba4clear") }}',
+        method: 'POST',
+        data: originalData,
+        success: function (response) {
+            if (response.success) {
+                // Toastr success notification
+                toastr.success('Team data cleared successfully.', 'Success', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            } else {
+                // Toastr error notification
+                toastr.error('Failed to clear team data.', 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        },
+        error: function () {
+            // Toastr error notification
+            toastr.error('There was an error clearing the team data.', 'Error', {
+                positionClass: 'toast-top-right',
+                timeOut: 5000
+            });
+        }
+    });
+});
 
 // Set all to yesterday button action
 $(document).on('click', '.set_yesterday', function(e) {
@@ -982,7 +1269,7 @@ function hide_load(){
         $('#all_home, #all_h_fav, #all_h_dog, #all_h_conf, #all_away, #all_a_fav, #all_a_dog, #all_a_conf, #all_hm_off_away, #all_2nd_bb_home, #all_aw_off_home, #all_2nd_bb_away').val('');
         $('#div_h_favs, #div_h_dogs, #div_h_vrvg, #div_a_favs, #div_a_dogs, #div_a_wrvg, #div_before_div, #div_2nd_bb_div, #div_after_div').val('');
         $('#q3_title, #q3_home, #q3_away, #q3_favs, #q3_dogs').val('');
-        $('#rushing_ppg, #rushing_fg_percent, #rushing_3pt_percent, #rushing_right_3pt_percent, #rushing_asst, #rushing_topg, #rushing_su, #rushing_ats, #rushing_2025_wins').val('');
+        $('#rushing_ppg, #rushing_fg_percent, #rushing_3pt_percent, #rushing_right_3pt_percent, #rushing_asst, #rushing_topg, #rushing_su, #rushing_ats, #rushing_2025_wins, #rushing_2024_wins, #rushing_2024_su, #rushing_2024_ats, #rushing_2024_first_place').val('');
         $('#q3_title_display').text('Q3 • ATS RESULTS GAMES 9-12 • 2022');
         // Clear scheduled games table
         $('#scheduledGamesBody').empty();
@@ -1061,6 +1348,10 @@ function hide_load(){
                         if (data.rushing_stats.su != null && data.rushing_stats.su !== '') $('#rushing_su').val(data.rushing_stats.su);
                         if (data.rushing_stats.ats != null && data.rushing_stats.ats !== '') $('#rushing_ats').val(data.rushing_stats.ats);
                         if (data.rushing_stats.wins_2025 != null && data.rushing_stats.wins_2025 !== '') $('#rushing_2025_wins').val(data.rushing_stats.wins_2025);
+                        if (data.rushing_stats.wins_2024 != null && data.rushing_stats.wins_2024 !== '') $('#rushing_2024_wins').val(data.rushing_stats.wins_2024);
+                        if (data.rushing_stats.su_2024 != null && data.rushing_stats.su_2024 !== '') $('#rushing_2024_su').val(data.rushing_stats.su_2024);
+                        if (data.rushing_stats.ats_2024 != null && data.rushing_stats.ats_2024 !== '') $('#rushing_2024_ats').val(data.rushing_stats.ats_2024);
+                        if (data.rushing_stats.first_place_2024 != null && data.rushing_stats.first_place_2024 !== '') $('#rushing_2024_first_place').val(data.rushing_stats.first_place_2024);
                     }
                     
                     // Days of Week section
@@ -1333,25 +1624,52 @@ function hide_load(){
                                         </div>
                                     </div>
                                     <div class="ats-divider"></div>
+                                    <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-success"></i>2025</div>
                                     <div class="row g-4">
                                         <div class="col-md-4">
                                             <div class="ats-form-group">
+                                                <label class="ats-form-label">Wins</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2025-wins" data-team-id="${teamId}" value="${rushing.wins_2025 || ''}" placeholder="0">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="ats-form-group">
                                                 <label class="ats-form-label">SU</label>
-                                                <input type="text" class="form-control ats-form-input team-rushing-su" data-team-id="${teamId}" value="${rushing.su || ''}" placeholder="0">
+                                                <input type="text" class="form-control ats-form-input team-rushing-su" data-team-id="${teamId}" value="${rushing.su || ''}" placeholder="1-0">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="ats-form-group">
                                                 <label class="ats-form-label">ATS</label>
-                                                <input type="text" class="form-control ats-form-input team-rushing-ats" data-team-id="${teamId}" value="${rushing.ats || ''}" placeholder="0">
+                                                <input type="text" class="form-control ats-form-input team-rushing-ats" data-team-id="${teamId}" value="${rushing.ats || ''}" placeholder="1-0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ats-divider"></div>
+                                    <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-warning"></i>2024</div>
+                                    <div class="row g-4">
+                                        <div class="col-md-4">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">Wins</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2024-wins" data-team-id="${teamId}" value="${rushing.wins_2024 || ''}" placeholder="0">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="ats-form-group">
-                                                <label class="ats-form-label">2025 WINS</label>
-                                                <input type="text" class="form-control ats-form-input team-rushing-2025-wins" data-team-id="${teamId}" value="${rushing.wins_2025 || ''}" placeholder="0">
+                                                <label class="ats-form-label">SU</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2024-su" data-team-id="${teamId}" value="${rushing.su_2024 || ''}" placeholder="0-0">
                                             </div>
                                         </div>
+                                        <div class="col-md-4">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">ATS</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-2024-ats" data-team-id="${teamId}" value="${rushing.ats_2024 || ''}" placeholder="0-0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ats-form-group mt-3">
+                                        <label class="ats-form-label">2024 1st Place</label>
+                                        <input type="text" class="form-control ats-form-input team-rushing-2024-first-place" data-team-id="${teamId}" value="${rushing.first_place_2024 || ''}" placeholder="">
                                     </div>
                                 </div>
                             </div>
@@ -1527,9 +1845,10 @@ function hide_load(){
             $(`.team-q3-title-display[data-team-id="${teamId}"]`).text(value);
         });
         
-        // Also render Day Of Week and Scheduled Games
+        // Also render Day Of Week, Scheduled Games, and Tendency
         renderAllTeamsDayOfWeek(teams);
         renderAllTeamsScheduledGames(teams);
+        renderAllTeamsTendency(teams);
     }
     
     // Function to render all teams Day Of Week
@@ -1924,6 +2243,7 @@ function hide_load(){
                                     <option value="Home " ${prefixSelected === 'Home ' ? 'selected' : ''}>Home</option>
                                     <option value="Away " ${prefixSelected === 'Away ' ? 'selected' : ''}>Away</option>
                                 </select>
+                                <input type="text" class="form-control form-control-sm team-sched-foe-rest" data-team-id="${teamId}" data-game-index="${gameIndex}" value="${(game.foe_rest || '').replace(/"/g, '&quot;')}" placeholder="Foe Rest" style="flex: 0 0 80px;">
                                 <select class="form-select form-select-sm team-sched-team-id" data-team-id="${teamId}" data-game-index="${gameIndex}" data-game-team-id="${selectedTeamId}" style="flex: 1;" required>
                                     ${teamOptions}
                                 </select>
@@ -2050,6 +2370,237 @@ function hide_load(){
         }
     }
     
+    // Function to render all teams Tendency
+    function renderAllTeamsTendency(teams) {
+        let accordionHTML = '';
+        const baseUrl = '{{ url("/") }}';
+        
+        teams.forEach(function(team, index) {
+            const teamId = team.team_id;
+            const teamName = team.team_fullname || team.team_name || 'Team ' + teamId;
+            const collapseId = 'teamTendencyCollapse' + teamId;
+            const headingId = 'teamTendencyHeading' + teamId;
+            const isFirst = index === 0;
+            
+            // Get logo path
+            let logoPath = '';
+            if (team.logo) {
+                if (team.logo.startsWith('http')) {
+                    logoPath = team.logo;
+                } else {
+                    logoPath = baseUrl + '/' + team.logo.replace(/^\//, '');
+                }
+            }
+            
+            // Get tendency data
+            const gtendy = team.gtendy || '';
+            const gdata = team.gdata || {};
+            
+            // Ensure g1, g2, g3, g4 arrays exist with at least 4 items each
+            const g1 = (gdata.g1 || []).slice(0, 4);
+            const g2 = (gdata.g2 || []).slice(0, 4);
+            const g3 = (gdata.g3 || []).slice(0, 4);
+            const g4 = (gdata.g4 || []).slice(0, 4);
+            
+            // Pad arrays to 4 items
+            while (g1.length < 4) g1.push({sequence: '', description: '', image_url: '', active: false});
+            while (g2.length < 4) g2.push({sequence: '', description: '', image_url: '', active: false});
+            while (g3.length < 4) g3.push({sequence: '', description: '', image_url: '', active: false});
+            while (g4.length < 4) g4.push({sequence: '', description: '', image_url: '', active: false});
+            
+            // Build table rows (4 rows for 4 items)
+            let tableRowsHTML = '';
+            for (let i = 0; i < 4; i++) {
+                // Parse description (split by <br>)
+                const fullDesc = (g1[i].description || '').replace(/&lt;br&gt;/g, '<br>').replace(/&lt;BR&gt;/g, '<br>');
+                const descParts = fullDesc.split('<br>');
+                const desc1 = (descParts[0] || '').replace(/"/g, '&quot;');
+                const desc2 = (descParts[1] || '').replace(/"/g, '&quot;');
+                
+                // Get active status
+                const isActive = g1[i].active === true || g1[i].active === '1' || g1[i].active === 1 || g1[i].active === 'yes';
+                
+                // Get image URLs
+                const g1Img = g1[i].image_url || '';
+                const g2Img = g2[i].image_url || '';
+                const g3Img = g3[i].image_url || '';
+                const g4Img = g4[i].image_url || '';
+                
+                tableRowsHTML += `
+                    <tr>
+                        <td>
+                            <div class="mb-2">
+                                <label class="tendency-active-label" style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                    <input type="checkbox" class="tendency-active-checkbox" data-team-id="${teamId}" data-row="${i}" ${isActive ? 'checked' : ''}>
+                                    Active
+                                </label>
+                            </div>
+                            <input type="text" class="form-control form-control-sm tendency-description-row mb-2" 
+                                data-team-id="${teamId}" 
+                                data-row="${i}" 
+                                data-desc="1"
+                                value="${desc1}" 
+                                placeholder="Enter description 1" 
+                                maxlength="20">
+                            <input type="text" class="form-control form-control-sm tendency-description-row" 
+                                data-team-id="${teamId}" 
+                                data-row="${i}" 
+                                data-desc="2"
+                                value="${desc2}" 
+                                placeholder="Enter description 2" 
+                                maxlength="20">
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g1"
+                                    data-preview="g1-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g1Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g1Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g1Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g1Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g1Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g1-preview-${teamId}-${i}" 
+                                    src="${g1Img ? baseUrl + '/img/adds/' + g1Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g1Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g2"
+                                    data-preview="g2-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g2Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g2Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g2Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g2Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g2Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g2-preview-${teamId}-${i}" 
+                                    src="${g2Img ? baseUrl + '/img/adds/' + g2Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g2Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g3"
+                                    data-preview="g3-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g3Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g3Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g3Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g3Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g3Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g3-preview-${teamId}-${i}" 
+                                    src="${g3Img ? baseUrl + '/img/adds/' + g3Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g3Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <select class="form-select form-select-sm tendency-image" 
+                                    data-team-id="${teamId}" 
+                                    data-row="${i}" 
+                                    data-group="g4"
+                                    data-preview="g4-preview-${teamId}-${i}">
+                                    <option value="">Select Image</option>
+                                    <option value="money.png" ${g4Img === 'money.png' ? 'selected' : ''}>Win</option>
+                                    <option value="trash.png" ${g4Img === 'trash.png' ? 'selected' : ''}>Loss</option>
+                                    <option value="push.png" ${g4Img === 'push.png' ? 'selected' : ''}>TIE</option>
+                                    <option value="checkactive.png" ${g4Img === 'checkactive.png' ? 'selected' : ''}>Active Check</option>
+                                    <option value="noimage.png" ${g4Img === 'noimage.png' ? 'selected' : ''}>Blank</option>
+                                </select>
+                                <img id="g4-preview-${teamId}-${i}" 
+                                    src="${g4Img ? baseUrl + '/img/adds/' + g4Img : ''}" 
+                                    alt="Preview" 
+                                    style="width: 40px; height: 40px; object-fit: contain; display: ${g4Img ? 'block' : 'none'}; border: 1px solid #ddd; border-radius: 5px; padding: 2px;">
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            accordionHTML += `
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="${headingId}">
+                        <button class="accordion-button ${isFirst ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="${collapseId}">
+                            ${logoPath ? `<img src="${logoPath}" alt="${teamName}" style="width: 30px; height: 30px; margin-right: 10px; object-fit: contain;">` : ''}
+                            <strong>${teamName}</strong>
+                        </button>
+                    </h2>
+                    <div id="${collapseId}" class="accordion-collapse collapse ${isFirst ? 'show' : ''}" aria-labelledby="${headingId}" data-bs-parent="#allTeamsTendencyAccordion">
+                        <div class="accordion-body">
+                            <input type="hidden" class="team-id-field-tendency" value="${teamId}">
+                            
+                            <!-- TENDENCY Section -->
+                            <div class="card ats-section-card">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <i class="fas fa-edit me-2"></i>
+                                    TENDENCY
+                                </div>
+                                <div class="ats-section-body">
+                                    <!-- G Default Selection -->
+                                    <div class="ats-subsection-title mb-3" style="display: none;">
+                                        <i class="fas fa-cog me-2 text-primary"></i>G Default Selection
+                                    </div>
+                                    <div class="ats-form-group mb-4" style="display: none;">
+                                        <label class="ats-form-label">G Default</label>
+                                        <select class="form-select ats-form-input team-tendency-gtendy" data-team-id="${teamId}">
+                                            <option value="">-- Select G --</option>
+                                            <option value="G1" ${gtendy === 'G1' ? 'selected' : ''}>G1</option>
+                                            <option value="G2" ${gtendy === 'G2' ? 'selected' : ''}>G2</option>
+                                            <option value="G3" ${gtendy === 'G3' ? 'selected' : ''}>G3</option>
+                                            <option value="G4" ${gtendy === 'G4' ? 'selected' : ''}>G4</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="ats-divider" style="display: none;"></div>
+                                    
+                                    <!-- Tendencies Data Table -->
+                                    <div class="ats-subsection-title mb-3">
+                                        <i class="fas fa-list-ul me-2 text-primary"></i>Tendencies Data
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-sm">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th style="width: 40%;">Description</th>
+                                                    <th style="width: 15%;">G1</th>
+                                                    <th style="width: 15%;">G2</th>
+                                                    <th style="width: 15%;">G3</th>
+                                                    <th style="width: 15%;">G4</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="team-tendency-tbody" data-team-id="${teamId}">
+                                                ${tableRowsHTML}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        $('#allTeamsTendencyAccordion').html(accordionHTML);
+    }
+    
     // Helper function to update row numbers for scheduled games
     function updateScheduledGamesRowNumbers(teamId) {
         $(`.team-scheduled-games-body[data-team-id="${teamId}"] tr`).each(function(index) {
@@ -2146,6 +2697,7 @@ function hide_load(){
                             <option value="Home ">Home</option>
                             <option value="Away ">Away</option>
                         </select>
+                        <input type="text" class="form-control form-control-sm team-sched-foe-rest" data-team-id="${teamId}" data-game-index="${rowCount}" placeholder="Foe Rest" style="flex: 0 0 80px;">
                         <select class="form-select form-select-sm team-sched-team-id" data-team-id="${teamId}" data-game-index="${rowCount}" style="flex: 1;" required>
                             ${teamOptions}
                         </select>
@@ -2219,6 +2771,9 @@ function hide_load(){
         $('.team-id-field-sched').each(function() {
             teamIds.add($(this).val());
         });
+        $('.team-id-field-tendency').each(function() {
+            teamIds.add($(this).val());
+        });
         
         // Process each team
         teamIds.forEach(function(teamId) {
@@ -2235,7 +2790,11 @@ function hide_load(){
                     topg: $(`.team-rushing-topg[data-team-id="${teamId}"]`).val() || '',
                     su: $(`.team-rushing-su[data-team-id="${teamId}"]`).val() || '',
                     ats: $(`.team-rushing-ats[data-team-id="${teamId}"]`).val() || '',
-                    wins_2025: $(`.team-rushing-2025-wins[data-team-id="${teamId}"]`).val() || ''
+                    wins_2025: $(`.team-rushing-2025-wins[data-team-id="${teamId}"]`).val() || '',
+                    wins_2024: $(`.team-rushing-2024-wins[data-team-id="${teamId}"]`).val() || '',
+                    su_2024: $(`.team-rushing-2024-su[data-team-id="${teamId}"]`).val() || '',
+                    ats_2024: $(`.team-rushing-2024-ats[data-team-id="${teamId}"]`).val() || '',
+                    first_place_2024: $(`.team-rushing-2024-first-place[data-team-id="${teamId}"]`).val() || ''
                 },
                 q3: {
                     title: $(`.team-q3-title[data-team-id="${teamId}"]`).val() || 'Q3 • ATS RESULTS GAMES 9-12 • 2022',
@@ -2302,8 +2861,68 @@ function hide_load(){
                     pacific: $(`.team-dow-pacific[data-team-id="${teamId}"]`).val() || '',
                     swest: $(`.team-dow-swest[data-team-id="${teamId}"]`).val() || ''
                 },
-                scheduled_games: []
+                scheduled_games: [],
+                gtendy: '',
+                gdata: {
+                    g1: [],
+                    g2: [],
+                    g3: [],
+                    g4: []
+                }
             };
+            
+            // Collect tendency data for this team
+            teamData.gtendy = $(`.team-tendency-gtendy[data-team-id="${teamId}"]`).val() || '';
+            for (let i = 0; i < 4; i++) {
+                // Get description parts and combine with <br>
+                const desc1 = $(`.tendency-description-row[data-team-id="${teamId}"][data-row="${i}"][data-desc="1"]`).val() || '';
+                const desc2 = $(`.tendency-description-row[data-team-id="${teamId}"][data-row="${i}"][data-desc="2"]`).val() || '';
+                let description = '';
+                if (desc1 && desc2) {
+                    description = desc1 + '<br>' + desc2;
+                } else if (desc1) {
+                    description = desc1;
+                } else if (desc2) {
+                    description = desc2;
+                }
+                
+                // Get active status
+                const isActive = $(`.tendency-active-checkbox[data-team-id="${teamId}"][data-row="${i}"]`).is(':checked');
+                
+                // Get image URLs
+                const g1Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g1"]`).val() || '';
+                const g2Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g2"]`).val() || '';
+                const g3Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g3"]`).val() || '';
+                const g4Img = $(`.tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g4"]`).val() || '';
+                
+                // Get sequence (default based on row index)
+                const sequence = i === 0 ? '1st' : (i === 1 ? '2nd' : (i === 2 ? '3rd' : '4th'));
+                
+                teamData.gdata.g1.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g1Img,
+                    active: isActive
+                });
+                teamData.gdata.g2.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g2Img,
+                    active: isActive
+                });
+                teamData.gdata.g3.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g3Img,
+                    active: isActive
+                });
+                teamData.gdata.g4.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g4Img,
+                    active: isActive
+                });
+            }
             
             // Collect scheduled games for this team
             const scheduledGamesRows = $(`.team-scheduled-games-body[data-team-id="${teamId}"] tr`);
@@ -2322,6 +2941,7 @@ function hide_load(){
                 const game = {
                     team_id: parseInt(selectedTeamId),
                     site: siteValue,
+                    foe_rest: row.find('.team-sched-foe-rest').val() || '',
                     marg: row.find('.team-sched-marg').val() || '',
                     rvng: row.find('.team-sched-rvng').val() || '',
                     date: row.find('.team-sched-date').val() || '',
@@ -2454,7 +3074,11 @@ function hide_load(){
                 topg: $('#rushing_topg').val(),
                 su: $('#rushing_su').val(),
                 ats: $('#rushing_ats').val(),
-                wins_2025: $('#rushing_2025_wins').val()
+                wins_2025: $('#rushing_2025_wins').val(),
+                wins_2024: $('#rushing_2024_wins').val(),
+                su_2024: $('#rushing_2024_su').val(),
+                ats_2024: $('#rushing_2024_ats').val(),
+                first_place_2024: $('#rushing_2024_first_place').val()
             },
             days_of_week: {
                 mon: $('#dow_mon').val(),
@@ -2623,6 +3247,7 @@ function hide_load(){
                             <option value="Home " ${prefixSelected === 'Home ' ? 'selected' : ''}>Home</option>
                             <option value="Away " ${prefixSelected === 'Away ' ? 'selected' : ''}>Away</option>
                         </select>
+                        <input type="text" class="form-control form-control-sm" name="foe_rest" value="${(gameData.foe_rest || '').replace(/"/g, '&quot;')}" placeholder="Foe Rest" style="flex: 0 0 80px;">
                         <select class="form-select form-select-sm" name="team_id" style="flex: 1;" required>
                             ${teamOptions}
                         </select>
@@ -2673,6 +3298,7 @@ function hide_load(){
             const game = {
                 team_id: parseInt(selectedTeamId),
                 site: siteValue, // Store Home or Away separately
+                foe_rest: row.find('input[name="foe_rest"]').val() || '',
                 marg: row.find('input[name="marg"]').val() || '',
                 rvng: row.find('input[name="rvng"]').val() || '',
                 date: row.find('input[name="date"]').val() || '',
@@ -3014,6 +3640,11 @@ function hide_load(){
                             <i class="fas fa-calendar-check me-2"></i>Scheduled Games
                         </button>
                     </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tendency-tab" data-bs-toggle="tab" data-bs-target="#tendency-pane" type="button" role="tab" aria-controls="tendency-pane" aria-selected="false">
+                            <i class="fas fa-edit me-2"></i>Tendency
+                        </button>
+                    </li>
                 </ul>
 
                 <!-- Tabs Content -->
@@ -3073,25 +3704,52 @@ function hide_load(){
                                     </div>
                                 </div>
                                 <div class="ats-divider"></div>
+                                <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-success"></i>2025</div>
                                 <div class="row g-4">
                                     <div class="col-md-4">
                                         <div class="ats-form-group">
+                                            <label class="ats-form-label">Wins</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2025_wins" placeholder="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
                                             <label class="ats-form-label">SU</label>
-                                            <input type="text" class="form-control ats-form-input" id="rushing_su" placeholder="0">
+                                            <input type="text" class="form-control ats-form-input" id="rushing_su" placeholder="1-0">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="ats-form-group">
                                             <label class="ats-form-label">ATS</label>
-                                            <input type="text" class="form-control ats-form-input" id="rushing_ats" placeholder="0">
+                                            <input type="text" class="form-control ats-form-input" id="rushing_ats" placeholder="1-0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ats-divider"></div>
+                                <div class="ats-subsection-title"><i class="fas fa-calendar me-2 text-warning"></i>2024</div>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Wins</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2024_wins" placeholder="0">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="ats-form-group">
-                                            <label class="ats-form-label">2025 WINS</label>
-                                            <input type="text" class="form-control ats-form-input" id="rushing_2025_wins" placeholder="0">
+                                            <label class="ats-form-label">SU</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2024_su" placeholder="0-0">
                                         </div>
                                     </div>
+                                    <div class="col-md-4">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">ATS</label>
+                                            <input type="text" class="form-control ats-form-input" id="rushing_2024_ats" placeholder="0-0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ats-form-group mt-3">
+                                    <label class="ats-form-label">2024 1st Place</label>
+                                    <input type="text" class="form-control ats-form-input" id="rushing_2024_first_place" placeholder="">
                                 </div>
                             </div>
                         </div>
@@ -3447,7 +4105,7 @@ function hide_load(){
                                             <tr>
                                                 <th style="min-width: 50px; text-align: center;">#</th>
                                                 <th style="min-width: 30px; text-align: center;"><i class="fas fa-grip-vertical"></i></th>
-                                                <th style="min-width: 280px;">SITE/FOE</th>
+                                                <th style="min-width: 380px;">SITE/FOE</th>
                                                 <th style="min-width: 60px;">Marg</th>
                                                 <th style="min-width: 60px;">RVNG</th>
                                                 <th style="min-width: 120px;">DATE</th>
@@ -3469,6 +4127,69 @@ function hide_load(){
                         </div>
                     </div>
                     <!-- End of Scheduled Games template -->
+                    
+                    <!-- Tab 4: Tendency -->
+                    <div class="tab-pane fade" id="tendency-pane" role="tabpanel" aria-labelledby="tendency-tab" style="height: 100%; display: flex; flex-direction: column; overflow-y: auto;">
+                        <!-- All Teams Accordion Container for Tendency -->
+                        <div class="accordion" id="allTeamsTendencyAccordion" style="padding: 0;">
+                            <!-- Teams will be dynamically added here -->
+                        </div>
+                    </div>
+                    <!-- End of Tab 4: Tendency -->
+                    
+                    <!-- Hidden template for Tendency section (will be cloned) -->
+                    <div id="tendencySectionTemplate" style="display: none;">
+                        <!-- TENDENCY Section -->
+                        <div class="card ats-section-card">
+                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fas fa-edit me-2"></i>
+                                TENDENCY
+                            </div>
+                            <div class="ats-section-body">
+                                <!-- Hidden team ID field -->
+                                <input type="hidden" class="team-id-field-tendency" value="">
+                                
+                                <!-- G Default Selection -->
+                                <div class="ats-subsection-title mb-3" style="display: none;">
+                                    <i class="fas fa-cog me-2 text-primary"></i>G Default Selection
+                                </div>
+                                <div class="ats-form-group mb-4" style="display: none;">
+                                    <label class="ats-form-label">G Default</label>
+                                    <select class="form-select ats-form-input team-tendency-gtendy" data-team-id="" id="tendency_gtendy">
+                                        <option value="">-- Select G --</option>
+                                        <option value="G1">G1</option>
+                                        <option value="G2">G2</option>
+                                        <option value="G3">G3</option>
+                                        <option value="G4">G4</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="ats-divider" style="display: none;"></div>
+                                
+                                <!-- Tendencies Data Table -->
+                                <div class="ats-subsection-title mb-3">
+                                    <i class="fas fa-list-ul me-2 text-primary"></i>Tendencies Data
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 30%;">Description</th>
+                                                <th style="width: 17.5%;">G1</th>
+                                                <th style="width: 17.5%;">G2</th>
+                                                <th style="width: 17.5%;">G3</th>
+                                                <th style="width: 17.5%;">G4</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="team-tendency-tbody" data-team-id="">
+                                            <!-- Rows will be added dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End of Tendency template -->
                 </div>
                 <!-- End of Tabs Content -->
                 
@@ -3534,6 +4255,21 @@ function hide_load(){
         
         if (accordionId) {
             scrollToTopAndOpenFirstAccordion(accordionId);
+        }
+    });
+    
+    // Image preview handler for tendency images
+    $(document).on('change', '.tendency-image', function() {
+        const selectedValue = $(this).val();
+        const previewId = $(this).data('preview');
+        const $previewImg = $('#' + previewId);
+        const baseUrl = '{{ url("/") }}';
+        
+        if (selectedValue && selectedValue !== '') {
+            $previewImg.attr('src', baseUrl + '/img/adds/' + selectedValue);
+            $previewImg.show();
+        } else {
+            $previewImg.hide();
         }
     });
     

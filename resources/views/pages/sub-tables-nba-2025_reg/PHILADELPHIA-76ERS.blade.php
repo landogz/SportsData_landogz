@@ -236,54 +236,99 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <div class="blue-table philadelphia-76ers-table">
     <div class="border-blue-outline-header" style="background-color: #FFFFFF !important; background-image: url(/img/nbaback.jpg); background-size: cover; background-position: center; border-color: #006BB6 !important; display: flex; justify-content: space-between; align-items: center; padding: 8px;">
-        <div style="display: flex; flex-direction: column; gap: 2px;">
-            @auth
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+            @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">PPG : {{ $rushingStats['ppg'] ?? '0' }}</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">RMg : {{ $rushingStats['fg_percent'] ?? '0.0' }}</h6>
             <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">FT% : {{ $rushingStats['three_pt_percent'] ?? '0' }}</h6>
             @else
-            <h6 style="font-size: 10px; color: #ED174C; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PPG : 🔒</h6>
-            <h6 style="font-size: 10px; color: #ED174C; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RMg : 🔒</h6>
-            <h6 style="font-size: 10px; color: #ED174C; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">FT% : 🔒</h6>
-            @endauth
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PPG : 🔒</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RMg : 🔒</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">FT% : 🔒</h6>
+            @endif
         </div>
 
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">{{ $rushingStats['team_name'] ?? 'PHILADELPHIA 76ERS • ATLANTIC' }}</h6>
-            <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">2025 Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</small>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
-                <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0; margin-right: 8px;">SU : {{ $rushingStats['su'] ?? '0-0' }}</small>
-                <span id="quarter-btn-q1" class="quarter-btn-sixers" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q1')">Q1</span>
-                <span id="quarter-btn-q2" class="quarter-btn-sixers" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q2')">Q2</span>
-                <span id="quarter-btn-q3" class="quarter-btn-sixers" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q3')">Q3</span>
-                <span id="quarter-btn-q4" class="quarter-btn-sixers" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q4')">Q4</span>
-                <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0; margin-left: 8px;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</small>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-left: 1px solid #006BB6; padding-left: 8px;">
+            @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2024</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2024'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su_2024'] ?? '0-0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats_2024'] ?? '0-0' }}</h6>
+            @else
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2024</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
+            <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
+            @endif
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            @php
+                $teamNameFull = $rushingStats['team_name'] ?? 'PHILADELPHIA 76ERS • ATLANTIC';
+                $teamNameParts = explode(' • ', $teamNameFull);
+                $teamName = $teamNameParts[0] ?? 'PHILADELPHIA 76ERS';
+                $division = isset($teamNameParts[1]) ? $teamNameParts[1] . ' DIV' : 'ATLANTIC DIV';
+            @endphp
+            <div style="background-color: white; border: 1px solid #006BB6; padding: 8px; border-radius: 4px;">
+                <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800; margin: 0; line-height: 1.5;">{{ $teamName }}</h6>
+                <h6 style="font-size: 10px; color: #006BB6 !important; font-weight: 800; margin: 0; line-height: 1.5;">{{ $division }}</h6>
+            </div>
+            <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span id="quarter-btn-q1" class="quarter-btn-sixers" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q1')">Q1</span>
+                    <span id="quarter-btn-q2" class="quarter-btn-sixers" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q2')">Q2</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span id="quarter-btn-q3" class="quarter-btn-sixers" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q3')">Q3</span>
+                    <span id="quarter-btn-q4" class="quarter-btn-sixers" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#ED174C; border:1px solid #ED174C; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSixers('q4')">Q4</span>
+                </div>
             </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end;">
-            @auth
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['asst'] ?? '2' }} : ATR%</h6>
-            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['topg'] ?? '2' }} : ToPG</h6>
-            @else
-            <h6 style="font-size: 10px; color: #ED174C; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : 3PT%</h6>
-            <h6 style="font-size: 10px; color: #ED174C; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
-            <h6 style="font-size: 10px; color: #ED174C; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
-            @endauth
+        <div style="display: flex; gap: 8px; align-items: flex-start;">
+            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-right: 1px solid #006BB6; padding-right: 8px;">
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2025</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su'] ?? '0-0' }}</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</h6>
+                @else
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2025</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
+                @endif
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-end;">
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['asst'] ?? '2' }} : ATR%</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['topg'] ?? '2' }} : ToPG</h6>
+                @else
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : 3PT%</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
+                <h6 style="font-size: 10px; color: #963821; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
+                @endif
+            </div>
         </div>
     </div>
     <table id="sixers-games-table" class="table_ou" style="height: 722px;min-height: 722px;">
         <thead>
-            <tr style="background-color: #006BB6 !important; border-bottom: 1px solid #006BB6 !important; color: white !important;">
-                <th class="categories-border-right-header">SITE/FOE</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">MARG</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
-                <th class="categories-border-right-header">DATE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
-                <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header" style="text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
-                <th style="text-align: center !important; min-width: 55px; width: 55px;">OU</th>
+            <tr style="background-color: white !important; color: #006BB6 !important; border: 1px solid #006BB6 !important;">
+                <th style="padding: 2px 3px;">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span style="flex-grow: 1; text-align: left; font-size: 10px;">Site</span>
+                        <span style="flex-shrink: 0; font-size: 10px; min-width: 20px; text-align: center;">Frest</span>
+                        <span style="width: 20px; text-align: right; flex-shrink: 0; font-size: 10px;">Foe</span>
+                    </div>
+                </th>
+                <th style="padding: 2px 8px; text-align: center !important;">Rvng/Marg</th>
+                <th style="padding: 2px; text-align: center !important;">DATE</th>
+                <th style="padding: 2px; text-align: center !important;">PF-PA</th>
+                <th style="padding: 2px 0px !important;text-align: center !important;">LINE</th>
+                <th style="padding: 2px; text-align: center !important; max-width: 50px; width: 50px;">ROLE</th>
+                <th style="padding: 2px 4px !important; text-align: center !important; min-width: 55px; width: 55px;">OU</th>
             </tr>
         </thead>
         <tbody>
@@ -305,15 +350,15 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 };
                 
-                // Helper function to get quarter based on row number
-                $getQuarter = function($rowNum) {
-                    if ($rowNum >= 1 && $rowNum <= 20) {
+                // Helper function to get quarter based on game number (1-82)
+                $getQuarter = function($gameNum) {
+                    if ($gameNum >= 1 && $gameNum <= 20) {
                         return 'q1';
-                    } elseif ($rowNum >= 21 && $rowNum <= 41) {
+                    } elseif ($gameNum >= 21 && $gameNum <= 41) {
                         return 'q2';
-                    } elseif ($rowNum >= 42 && $rowNum <= 61) {
+                    } elseif ($gameNum >= 42 && $gameNum <= 61) {
                         return 'q3';
-                    } elseif ($rowNum >= 62 && $rowNum <= 82) {
+                    } elseif ($gameNum >= 62 && $gameNum <= 82) {
                         return 'q4';
                     }
                     return 'q1';
@@ -322,14 +367,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Create array of 82 positions (1-82), initialize with null
                 $gameRows = array_fill(1, 82, null);
                 
-                // Map existing games to their positions (1-based index)
+                // Map existing games to their positions (1-based index = game number)
                 $gameIndex = 0;
+                $latestGameNumber = 0;
                 foreach ($teamStats as $stat) {
                     $gameIndex++;
                     if ($gameIndex <= 82) {
                         $gameRows[$gameIndex] = $stat;
+                        $latestGameNumber = $gameIndex; // Track the latest game number
                     }
                 }
+                
+                // Determine default quarter based on latest game number
+                $defaultQuarter = $getQuarter($latestGameNumber);
                 
                 // Collect week data for existing games
                 $weekData = [];
@@ -378,7 +428,9 @@ document.addEventListener('DOMContentLoaded', function() {
             
             @for($rowNumber = 1; $rowNumber <= 82; $rowNumber++)
                 @php
-                    $quarter = $getQuarter($rowNumber);
+                    // Use game number (rowNumber) to determine quarter
+                    $gameNumber = $rowNumber;
+                    $quarter = $getQuarter($gameNumber);
                     $stat = $gameRows[$rowNumber];
                     
                     // Check if we need to show week header
@@ -412,7 +464,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 @if($showWeekHeader && $weekInfo)
                     <tr class="game-row week-header" data-quarter="{{ $quarter }}" style="background-color: #FFFFFF !important; border-bottom: 3px solid #ED174C !important; border-top: 3px solid #ED174C !important;">
-                        <td colspan="8" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #006BB6;">
+                        <td colspan="7" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #006BB6;">
                             {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
                         </td>
                     </tr>
@@ -421,6 +473,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 <tr class="game-row" data-quarter="{{ $quarter }}" data-row-index="{{ $rowNumber }}" style="border-bottom: 1px solid #ED174C !important;">
                     @if($stat)
                         {{-- Game row with data --}}
+                        @php
+                            $site = $stat->site ?? '';
+                            $foeRest = $stat->foe_rest ?? '';
+                            $teamAbbr = $stat->team_abbreviation ?? '';
+                            // Extract abbreviation from team_name if not available (e.g., "vs PHI •" -> "PHI")
+                            if (empty($teamAbbr) && !empty($stat->team_name)) {
+                                $teamNameParts = preg_split('/\s+/', $stat->team_name);
+                                foreach ($teamNameParts as $part) {
+                                    $cleanPart = str_replace(['vs', '@', '•'], '', trim($part));
+                                    if (!empty($cleanPart) && strlen($cleanPart) <= 5) {
+                                        $teamAbbr = strtoupper($cleanPart);
+                                        break;
+                                    }
+                                }
+                            }
+                        @endphp
                         <td class="first-column" style="
                             padding: 3px;
                             background-color: #d3dae4 !important;
@@ -430,9 +498,25 @@ document.addEventListener('DOMContentLoaded', function() {
                             color: #000000 !important;
                             font-size: 9px !important;
                         ">
-                            <div style="display: flex; align-items: center; gap: 2px;">
+                            <div style="display: flex; align-items: center; gap: 4px;">
+                                
                                 <span style="flex-grow: 1; text-align: left; font-size: 9px !important;">
-                                    {{ $stat->team_name ?? 'No opponent' }}
+                                    @if($site === 'Home')
+                                        vs {{ $teamAbbr ? strtoupper($teamAbbr) : ($stat->team_name ?? '') }}
+                                    @elseif($site === 'Away')
+                                        @ {{ $teamAbbr ? strtoupper($teamAbbr) : ($stat->team_name ?? '') }}
+                                    @else
+                                        {{ $teamAbbr ? strtoupper($teamAbbr) : ($stat->team_name ?? 'No opponent') }}
+                                    @endif
+                                    @php
+                                        // Check if same division (has • in original team_name)
+                                        if (!empty($stat->team_name) && strpos($stat->team_name, '•') !== false) {
+                                            echo ' •';
+                                        }
+                                    @endphp
+                                </span>
+                                <span style="flex-shrink: 0; font-size: 9px !important; min-width: 20px; text-align: center;">
+                                    {{ $foeRest }}
                                 </span>
                                 @if(!empty($stat->team_logo))
                                     <span style="width: 20px; text-align: right; flex-shrink: 0;">
@@ -441,10 +525,26 @@ document.addEventListener('DOMContentLoaded', function() {
                                 @endif
                             </div>
                         </td>
-                        <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->marg ?? '' }}</td>
-                        <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
-                        <td class="categories-border-right" style="text-align: center !important; font-weight: 900; margin: 0; padding: 0;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now())->format('D | j') }}</td>
-                        @auth
+                        <td class="categories-border-right second-column-background" style="padding: 0 1px !important;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="flex: 1; text-align: right; font-size: 9px;">
+                                    {{ $stat->rvng ?? '' }}
+                                </span>
+                                <span style="flex: 1; text-align: left; font-size: 9px;">
+                                    {{ $stat->marg ?? '' }}
+                                </span>
+                            </div>
+                        </td>
+                        <td class="categories-border-right" style="text-align: center !important; font-weight: 900; margin: 0; padding: 0;">
+                            @php
+                                $date = \Carbon\Carbon::parse($stat->created_at ?? $stat->game_date ?? now());
+                                $dayName = strtoupper($date->format('D'));
+                                $dayNumber = $date->format('j');
+                                $ordinal = $dayNumber . ($dayNumber % 10 == 1 && $dayNumber % 100 != 11 ? 'st' : ($dayNumber % 10 == 2 && $dayNumber % 100 != 12 ? 'nd' : ($dayNumber % 10 == 3 && $dayNumber % 100 != 13 ? 'rd' : 'th')));
+                            @endphp
+                            {{ $dayName }} {{ $ordinal }}
+                        </td>
+                        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                         <td>
                             @php
                                 $pointsSummary = $stat->points_summary ?? '0 - 0';
@@ -495,7 +595,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 $ouIcon = 'down_.png';
                             }
                         @endphp
-                        <td style="min-width: 55px; width: 55px;">
+                        <td style="min-width: 55px; width: 55px; padding: 0 4px !important;">
                             <div style="display: flex; align-items: center; gap: 2px;">
                                 @if($ouText === 'OVR')
                                     <span style="min-width: 28px; text-align: left; flex-shrink: 0; font-size: 10px;">{{ $ouNumber }}</span>
@@ -532,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                             <span style="font-size: 14px;">🔒</span>
                         </td>
-                        @endauth
+                        @endif
                     @else
                         {{-- Empty row --}}
                         <td class="first-column" style="
@@ -545,13 +645,12 @@ document.addEventListener('DOMContentLoaded', function() {
                             font-size: 9px !important;
                         ">&nbsp;</td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
-                        <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
                         <td class="categories-border-right" style="margin: 0; padding: 0;">&nbsp;</td>
-                        @auth
+                        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                         <td>&nbsp;</td>
                         <td style="padding: 0px !important;">&nbsp;</td>
                         <td class="categories-border-right" style="padding: 0 2px !important;">&nbsp;</td>
-                        <td style="min-width: 55px; width: 55px;">&nbsp;</td>
+                        <td style="min-width: 55px; width: 55px; padding: 0 4px !important;">&nbsp;</td>
                         @else
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                             <span style="font-size: 14px;">🔒</span>
@@ -563,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                             <span style="font-size: 14px;">🔒</span>
                         </td>
-                        @endauth
+                        @endif
                     @endif
                 </tr>
             @endfor
@@ -587,6 +686,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
             <!-- START AUTOMATION -->
             @forelse($games as $game)
+            @php
+                $gameSite = $game->site ?? '';
+                $gameFoeRest = $game->foe_rest ?? '';
+                $gameTeamAbbr = $game->team_abbreviation ?? '';
+                // Extract abbreviation from team_name if not available
+                if (empty($gameTeamAbbr) && !empty($game->team_name)) {
+                    $teamNameParts = preg_split('/\s+/', $game->team_name);
+                    foreach ($teamNameParts as $part) {
+                        $cleanPart = str_replace(['vs', '@', '•'], '', trim($part));
+                        if (!empty($cleanPart) && strlen($cleanPart) <= 5) {
+                            $gameTeamAbbr = strtoupper($cleanPart);
+                            break;
+                        }
+                    }
+                }
+            @endphp
             <tr style="border-bottom: 1px solid #ED174C !important;">
                 <td class="first-column" style="
                     padding: 3px;
@@ -596,10 +711,46 @@ document.addEventListener('DOMContentLoaded', function() {
                     background-position: center;
                     color: #000000 !important;
                     font-size: 10px !important;
-                ">{{ $game->team_name ?? 'No opponent' }}</td>
-                <td class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
+                ">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span style="flex-shrink: 0; font-size: 9px !important; min-width: 20px; text-align: center;">
+                            {{ $gameFoeRest }}
+                        </span>
+                        <span style="flex-grow: 1; text-align: left; font-size: 9px !important;">
+                            @if($gameSite === 'Home')
+                                vs {{ $gameTeamAbbr ? strtoupper($gameTeamAbbr) : ($game->team_name ?? '') }}
+                            @elseif($gameSite === 'Away')
+                                @ {{ $gameTeamAbbr ? strtoupper($gameTeamAbbr) : ($game->team_name ?? '') }}
+                            @else
+                                {{ $gameTeamAbbr ? strtoupper($gameTeamAbbr) : ($game->team_name ?? 'No opponent') }}
+                            @endif
+                            @php
+                                // Check if same division (has • in original team_name)
+                                if (!empty($game->team_name) && strpos($game->team_name, '•') !== false) {
+                                    echo ' •';
+                                }
+                            @endphp
+                        </span>
+                    </div>
+                </td>
+                <td class="categories-border-right second-column-background" style="padding: 0 1px !important;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="flex: 1; text-align: right; font-size: 9px;">
+                            {{ $game->rvng ?? '' }}
+                        </span>
+                        <span style="flex: 1; text-align: left; font-size: 9px;">
+                            {{ $game->marg ?? '' }}
+                        </span>
+                    </div>
+                </td>
                 <td class="categories-border-right" style="text-align: center !important; font-weight: 900; margin: 0; padding: 0;">
-                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now())->format('D | j') }}
+                    @php
+                        $date = \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date ?? now());
+                        $dayName = strtoupper($date->format('D'));
+                        $dayNumber = $date->format('j');
+                        $ordinal = $dayNumber . ($dayNumber % 10 == 1 && $dayNumber % 100 != 11 ? 'st' : ($dayNumber % 10 == 2 && $dayNumber % 100 != 12 ? 'nd' : ($dayNumber % 10 == 3 && $dayNumber % 100 != 13 ? 'rd' : 'th')));
+                    @endphp
+                    {{ $dayName }} {{ $ordinal }}
                 </td>
                 <td colspan="2" style="color: black !important;">{{ $game->ats_series ?? '' }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt ?? '' }}</td>
@@ -960,11 +1111,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="blue-solid-table">
     <div class="border-blue-solid-header" style="background-color: #006BB6 !important; padding: 9px;">
         <h6 class="fourteen-px">76ERS {{ $boxes['q3']['title'] ?? 'Q3 • ATS RESULTS GAMES 9-12 • 2024' }}</h6>
-        @auth
+        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
         <h6 class="fourteen-px">HOME: {{ $boxes['q3']['home'] ?? '0-0' }} • AWAY: {{ $boxes['q3']['away'] ?? '0-0' }} • FAVS: {{ $boxes['q3']['favs'] ?? '0-0' }} • DOGS: {{ $boxes['q3']['dogs'] ?? '0-0' }}</h6>
         @else
         <h6 class="fourteen-px" style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
-        @endauth
+        @endif
     </div>
 
     <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 10px;margin-bottom: 10px;height: 229px;background-color: #d3dae4 !important;background-image: url(/img/nbalogo/nba_floors/phila.jpg);background-size: cover;background-position: center;border: 2px solid #006BB6;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
@@ -982,105 +1133,105 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['home'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['h_fav'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['h_dog'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['h_conf'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['away'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['a_fav'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['a_dog'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['a_conf'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['hm_off_away'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['second_bb_home'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['aw_off_home'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                @auth
+                @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                 <h6>{{ $boxes['all_foes']['second_bb_away'] ?? '0-0' }}</h6>
                 @else
                 <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                @endauth
+                @endif
             </div>
         </div>
     </div>
@@ -1091,96 +1242,104 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['h_favs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['h_dogs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['h_vrvg'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['a_favs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['a_dogs'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['a_wrvg'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['before_div'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['second_bb_div'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    @auth
+                    @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
                     <h6>{{ $boxes['division_data']['after_div'] ?? '0-0' }}</h6>
                     @else
                     <h6 style="color: #ED174C; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
-                    @endauth
+                    @endif
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Main Container with Double Border -->
-    <div style="background-color: #FFFFFF; border: 4px double #ED174C; border-radius: 8px; padding: 15px; margin-top: 20px;">
-        <div class="tendencies-blue-wrapper" style="padding: 10px; margin-top: 0px !important; display: flex; gap: 20px; align-items: flex-start;">
-        <div style="width: 35%; flex-shrink: 0;">
+    <div style="background-color: #FFFFFF; border: 6px solid #ED174C; border-radius: 0px; padding: 21px; margin-top: 20px; position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto;">
+        <div style="position: absolute; inset: 3px; border: 2px solid #C4CED4; pointer-events: none;"></div>
+        <div class="tendencies-blue-wrapper" style="padding: 0px; margin-top: 0px !important; display: flex; gap: 8px; align-items: flex-start; position: relative; z-index: 1;">
+        <div style="width: 32%; flex-shrink: 0;">
             <img src="{{ asset('img/nbalogo/PHI.png') }}" width="175" height="175" class="img-fluid" alt="" style="height: 124px; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
         </div>
 
         @php
-            $tendenciesData = isset($tendencies['data']) ? $tendencies['data'] : (isset($tendencies) ? $tendencies : null);
-            $activeG = isset($tendencies['gtendy']) ? $tendencies['gtendy'] : 'G1';
+            // Extract tendencies data - handle both array structure and direct data
+            if (isset($tendencies['data']) && $tendencies['data'] !== null && is_array($tendencies['data'])) {
+                $tendenciesData = $tendencies['data'];
+            } elseif (isset($tendencies) && is_array($tendencies) && isset($tendencies['g1'])) {
+                // If tendencies is already the data structure (g1, g2, etc.)
+                $tendenciesData = $tendencies;
+            } else {
+                $tendenciesData = null;
+            }
             
             // Extract Q value from boxes['q3']['title'] (text before first •)
             $qValue = 'Q4'; // Default fallback
@@ -1191,7 +1350,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
             
-            if (!$tendenciesData || !is_array($tendenciesData)) {
+            // Only use fallback if data is truly missing or invalid
+            if (!$tendenciesData || !is_array($tendenciesData) || !isset($tendenciesData['g1'])) {
                 $tendenciesData = [
                     'g1' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
                     'g2' => [['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false], ['description' => '', 'image_url' => 'noimage.png', 'active' => false]],
@@ -1200,22 +1360,29 @@ document.addEventListener('DOMContentLoaded', function() {
                 ];
             }
             
+            // Normalize data structure - ensure all G groups have 4 items and handle null image_url
             for ($i = 0; $i < 4; $i++) {
-                if (!isset($tendenciesData['g1'][$i])) {
-                    $tendenciesData['g1'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g2'][$i])) {
-                    $tendenciesData['g2'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g3'][$i])) {
-                    $tendenciesData['g3'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
-                }
-                if (!isset($tendenciesData['g4'][$i])) {
-                    $tendenciesData['g4'][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                foreach (['g1', 'g2', 'g3', 'g4'] as $gKey) {
+                    if (!isset($tendenciesData[$gKey][$i])) {
+                        $tendenciesData[$gKey][$i] = ['description' => '', 'image_url' => 'noimage.png', 'active' => false];
+                    } else {
+                        // Normalize image_url: convert null to 'noimage.png'
+                        if (!isset($tendenciesData[$gKey][$i]['image_url']) || $tendenciesData[$gKey][$i]['image_url'] === null || $tendenciesData[$gKey][$i]['image_url'] === '') {
+                            $tendenciesData[$gKey][$i]['image_url'] = 'noimage.png';
+                        }
+                        // Ensure description exists
+                        if (!isset($tendenciesData[$gKey][$i]['description'])) {
+                            $tendenciesData[$gKey][$i]['description'] = '';
+                        }
+                        // Ensure active exists
+                        if (!isset($tendenciesData[$gKey][$i]['active'])) {
+                            $tendenciesData[$gKey][$i]['active'] = false;
+                        }
+                    }
                 }
             }
         @endphp
-        @auth
+        @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
         <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
             <!-- Top: TENDENCIES Box (Full Width) -->
             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #C4CED4 !important; border: 4px solid #ED174C !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
@@ -1230,11 +1397,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 
                 <!-- Right: G1-G4 Boxes -->
-                <div class="tendecies-score-data-flex texas-g1-header" style="display: flex; gap: 2px; align-items: center;">
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G1</h6>
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G2</h6>
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G3</h6>
-                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; min-width: 23px; height: 30px;">G4</h6>
+                <div class="tendecies-score-data-flex texas-g1-header" style="display: flex; gap: 8px; align-items: center; justify-content: flex-start; width: 116px; flex-shrink: 0;">
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G1</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G2</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G3</h6>
+                    <h6 style="display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; border: 1px solid #C4CED4; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; margin: 0; font-weight: bold; color: #ED174C; font-size: 11px; padding: 0px; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">G4</h6>
                 </div>
             </div>
         </div>
@@ -1259,76 +1426,71 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6 style="color: #ED174C; margin: 0;">🔒</h6>
             </div>
         </div>
-        @endauth
+        @endif
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 25px;margin-bottom: 25px;height: 118px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
+    <div class="tendencies-blue-wrapper" style="padding: 0px;margin-top: 25px;margin-bottom: 25px;height: 169px;background-size: cover;background-position: center;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
         <div class="outline-tendencies-wrapper" style="width: 100%;">
             <div style="width: 100%;">
-                <table cellspacing="0" cellpadding="6" style="width: 100%;">
+                <table cellspacing="0" cellpadding="0" style="width: 100%;">
                     <tbody>
                         @for($i = 0; $i < 4; $i++)
                         @php
-                            $activeGKey = strtolower($activeG);
-                            $dummyTexts = [
-                                '10-0 vs Foe ø SuL -28↑ pts',
-                                '8-1 vs 250 <-> 450 Foe',
-                                '16-6 Q4 [6-0 L6] • 7-1 H',
-                                '12-4 vs Div • 5-2 A'
-                            ];
-                            $description = isset($tendenciesData[$activeGKey][$i]['description']) && !empty($tendenciesData[$activeGKey][$i]['description']) ? $tendenciesData[$activeGKey][$i]['description'] : ($dummyTexts[$i] ?? '&nbsp;');
-                            $isActive = !empty($tendenciesData) && isset($tendenciesData[$activeGKey][$i]['active']) && ($tendenciesData[$activeGKey][$i]['active'] == true || $tendenciesData[$activeGKey][$i]['active'] == '1' || $tendenciesData[$activeGKey][$i]['active'] === 'yes');
-                            $g1Image = isset($tendenciesData['g1'][$i]['image_url']) && $tendenciesData['g1'][$i]['image_url'] && $tendenciesData['g1'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g1'][$i]['image_url'] : 'noimage.png';
-                            $g2Image = isset($tendenciesData['g2'][$i]['image_url']) && $tendenciesData['g2'][$i]['image_url'] && $tendenciesData['g2'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g2'][$i]['image_url'] : 'noimage.png';
-                            $g3Image = isset($tendenciesData['g3'][$i]['image_url']) && $tendenciesData['g3'][$i]['image_url'] && $tendenciesData['g3'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g3'][$i]['image_url'] : 'noimage.png';
-                            $g4Image = isset($tendenciesData['g4'][$i]['image_url']) && $tendenciesData['g4'][$i]['image_url'] && $tendenciesData['g4'][$i]['image_url'] !== 'noimage.png' ? $tendenciesData['g4'][$i]['image_url'] : 'noimage.png';
+                            // Use G1 for description (no dependency on Gtendy)
+                            $description = isset($tendenciesData['g1'][$i]['description']) && !empty($tendenciesData['g1'][$i]['description']) ? $tendenciesData['g1'][$i]['description'] : '&nbsp;';
+                            $isActive = !empty($tendenciesData) && isset($tendenciesData['g1'][$i]['active']) && ($tendenciesData['g1'][$i]['active'] == true || $tendenciesData['g1'][$i]['active'] == '1' || $tendenciesData['g1'][$i]['active'] === 'yes');
+                            // Handle image_url - convert null/empty to 'noimage.png'
+                            $g1Image = (isset($tendenciesData['g1'][$i]['image_url']) && $tendenciesData['g1'][$i]['image_url'] && $tendenciesData['g1'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g1'][$i]['image_url'] : 'noimage.png';
+                            $g2Image = (isset($tendenciesData['g2'][$i]['image_url']) && $tendenciesData['g2'][$i]['image_url'] && $tendenciesData['g2'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g2'][$i]['image_url'] : 'noimage.png';
+                            $g3Image = (isset($tendenciesData['g3'][$i]['image_url']) && $tendenciesData['g3'][$i]['image_url'] && $tendenciesData['g3'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g3'][$i]['image_url'] : 'noimage.png';
+                            $g4Image = (isset($tendenciesData['g4'][$i]['image_url']) && $tendenciesData['g4'][$i]['image_url'] && $tendenciesData['g4'][$i]['image_url'] !== 'noimage.png') ? $tendenciesData['g4'][$i]['image_url'] : 'noimage.png';
                         @endphp
                         <tr>
                             <th style="width: 500px; padding: 5px; position: relative; padding-inline: 0px !important;">
                                 <div class="tendency-bracket-wrapper">
                                     @if($isActive)
-                                    <div class="tendency-bracket-line" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
+                                    <div class="tendency-bracket-line" data-group="g1" data-row="{{ $i + 1 }}">
                                         <span class="tendency-bracket-left">【&nbsp;</span>
                                         <div class="tendency-bracket-content">
-                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4;">{!! $description ?: '&nbsp;' !!}</h6>
+                                            <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);">{!! $description ?: '&nbsp;' !!}</h6>
                                         </div>
                                         <span class="tendency-bracket-right"> &nbsp;】</span>
                                     </div>
                                     @else
-                                    <div class="tendency-text-no-bracket" data-group="{{ $activeGKey }}" data-row="{{ $i + 1 }}">
-                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4;">{!! $description ?: '&nbsp;' !!}</h6>
+                                    <div class="tendency-text-no-bracket" data-group="g1" data-row="{{ $i + 1 }}">
+                                        <h6 style="margin-top: 0px; font-size: 14px; font-weight: 600; line-height: 1.4; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);">{!! $description ?: '&nbsp;' !!}</h6>
                                     </div>
                                     @endif
                                 </div>
                             </th>
-                            <th style="padding: 5px;">
-                                <div class="tendecies-score-data-flex texas-g1-header" style="">
-                                    <h6 style="margin-top: 0px;">
+                            <th style="padding: 0 !important; width: 116px; vertical-align: middle;">
+                                <div class="tendecies-score-data-flex texas-g1-header" style="display: flex; gap: 8px; align-items: center; justify-content: flex-start; width: 116px; margin: 0; padding: 0;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g1Image && $g1Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g1Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g1Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
-                                    <h6 style="margin-top: 0px;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g2Image && $g2Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g2Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g2Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
-                                    <h6 style="margin-top: 0px;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g3Image && $g3Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g3Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g3Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
-                                    <h6 style="margin-top: 0px;">
+                                    <h6 style="margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; width: 23px; height: 30px; flex-shrink: 0; box-sizing: border-box;">
                                         @if($g4Image && $g4Image !== 'noimage.png')
-                                            <img alt="image" src="img/adds/{{ $g4Image }}" class="nba-image1 image-right" style="width:20px">
+                                            <img alt="image" src="img/adds/{{ $g4Image }}" class="nba-image1 image-right" style="width:20px; height:20px; object-fit: contain; display: block; margin: 0 auto;">
                                         @else
-                                            <span style="display: inline-block; width: 20px;"></span>
+                                            <span style="display: inline-block; width: 20px; height: 20px;"></span>
                                         @endif
                                     </h6>
                                 </div>
@@ -1535,15 +1697,15 @@ document.addEventListener('DOMContentLoaded', function() {
             const btnQuarter = btn.getAttribute('data-quarter');
             
             if (btnQuarter === quarter) {
-                // Active button - full opacity
+                // Active button - white background with team color text
+                btn.style.backgroundColor = '#FFFFFF';
+                btn.style.color = teamColor;
+                btn.style.opacity = '1';
+            } else {
+                // Inactive button - dark color
                 btn.style.backgroundColor = teamColor;
                 btn.style.color = teamTextColor;
                 btn.style.opacity = '1';
-            } else {
-                // Inactive button - faded
-                btn.style.backgroundColor = teamColor;
-                btn.style.color = teamTextColor;
-                btn.style.opacity = '0.4';
             }
         });
         
@@ -1558,9 +1720,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Initialize: Show Q1 by default on page load
+    // Initialize: Show default quarter based on latest game number
     document.addEventListener('DOMContentLoaded', function() {
-        filterGamesByQuarterSixers('q1');
+        filterGamesByQuarterSixers('{{ $defaultQuarter ?? 'q1' }}');
     });
     </script>
 </div>

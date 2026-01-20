@@ -28,17 +28,24 @@ class AdminController extends Controller
          // Perform the INNER JOIN between nba4 and teams based on team_id and id
          $teamsWithNba4 = DB::table('nba4s')
          ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-         ->select('nba4s.*', 'teams.*') // Select columns from both tables
+         ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
          ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
          ->get();
 
           // Perform the INNER JOIN between nba4 and teams based on team_id and id
           $teamsWithNba4_yesterday = DB::table('nba4s')
           ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-          ->select('nba4s.*', 'teams.*') // Select columns from both tables
+          ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
           ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
           ->get();
 
+          // Get all teams for Play On dropdown (NBA teams - league_id = 3, sport_id = 2)
+          $allTeamsWithNba4 = DB::table('teams')
+              ->where('league_id', 3)
+              ->where('sport_id', 2)
+              ->select('id', 'team_id', 'team_name', 'logo')
+              ->orderBy('team_name', 'asc')
+              ->get();
 
           // Perform the INNER JOIN between nba4 and teams based on team_id and id
           $total = DB::table('nba4s')
@@ -46,7 +53,7 @@ class AdminController extends Controller
           ->get();
 
 // dd( $teamsWithNba4);
-     return view('auth.admin.nba4', compact('teamsWithNba4','total'), compact('teamsWithNba4_yesterday'));
+     return view('auth.admin.nba4', compact('teamsWithNba4','total', 'allTeamsWithNba4'), compact('teamsWithNba4_yesterday'));
   }
   private function curl_get_request($url)
     {
@@ -144,6 +151,9 @@ class AdminController extends Controller
                   'favs' => null,
                   'dogs' => null,
                   'dup_line' => null,
+                  'foe_play' => null,
+                  'series' => null,
+                  'status' => null,
                   'Active' => 'no',
               ]);
   
@@ -170,6 +180,9 @@ class AdminController extends Controller
                   'favs' => null,
                   'dogs' => null,
                   'dup_line' => null,
+                  'foe_play' => null,
+                  'series' => null,
+                  'status' => null,
               ]);
   
           // Return a success response for clearing the team data
@@ -202,20 +215,30 @@ public function setyesterday_nba4(Request $request)
 
     // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
     $copied = DB::table('nba4s')
-        ->select('team_id', 'line', 'home')  // Also select line and home columns
+        ->select('team_id', 'Active', 'line', 'home', 'away', 'day', 'favs', 'dogs', 'dup_line', 'series', 'Gtendy', 'Gdata', 'BoxesData', 'RushingStats', 'DaysOfWeek', 'scheduled_games', 'nextSingleGame', 'scheduled_nextgames')  // Select all fields to copy
         ->where('team_id', '!=', -1) // Exclude team_id = -1
         ->get()
         ->each(function ($record) {
             // Prepare data for insertion
             $newData = [
                 'team_id' => $record->team_id,  // Copy the team_id
+                'Active' => $record->Active ?? 'no',  // Copy Active (default 'no')
                 'line' => ($record->team_id == 0) ? $record->line : null,  // Copy line if team_id is 0
                 'home' => ($record->team_id == 0) ? $record->home : null,  // Copy home if team_id is 0
-                'away' => null,
-                'day' => null,
-                'favs' => null,
-                'dogs' => null,
-                'dup_line' => null,
+                'away' => $record->away ?? null,  // Copy away
+                'day' => $record->day ?? null,  // Copy day
+                'favs' => $record->favs ?? null,  // Copy favs
+                'dogs' => $record->dogs ?? null,  // Copy dogs
+                'dup_line' => $record->dup_line ?? null,  // Copy dup_line
+                'series' => $record->series ?? null,  // Copy series
+                'Gtendy' => $record->Gtendy ?? null,  // Copy Gtendy
+                'Gdata' => $record->Gdata ?? null,  // Copy Gdata
+                'BoxesData' => $record->BoxesData ?? null,  // Copy BoxesData
+                'RushingStats' => $record->RushingStats ?? null,  // Copy RushingStats
+                'DaysOfWeek' => $record->DaysOfWeek ?? null,  // Copy DaysOfWeek
+                'scheduled_games' => $record->scheduled_games ?? null,  // Copy scheduled_games
+                'nextSingleGame' => $record->nextSingleGame ?? null,  // Copy nextSingleGame
+                'scheduled_nextgames' => $record->scheduled_nextgames ?? null,  // Copy scheduled_nextgames
                 'game' => 'today',  // Set the game column to 'today' for the new record
             ];
 
@@ -236,27 +259,106 @@ public function nba4update(Request $request)
 {
     // Validate the incoming request
     $validated = $request->validate([
-        'id' => 'exists:nba4s,team_id', // Ensure team exists by ID
+        'id' => 'required', // Just require the id to be present
         'column' => 'required|string', // Ensure column name is provided
-        'value' => 'string',  // Ensure new value is provided
+        'value' => 'nullable',  // Allow null/empty values
     ]);
 
-    // Find the team by ID from the nba4s table
-    $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+    try {
+        // For foe_play column updates, handle differently
+        if ($validated['column'] === 'foe_play') {
+            // Convert empty string to null for foe_play field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the foe_play field directly
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe_play' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+                
+        } elseif ($validated['column'] === 'status') {
+            // Convert empty string to null for status field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the status field directly
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['status' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
 
-    // Check if the team exists before trying to update
-    if (!$team) {
-        return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+        } elseif ($validated['column'] === 'series') {
+            // Convert empty string to null for series field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the series field directly
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['series' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+        } else {
+            // For other columns, use the original logic
+            // Find the team by ID from the nba4s table
+            $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+
+            // Check if the team exists before trying to update
+            if (!$team) {
+                return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+            }
+
+            // Perform the dynamic update on the specific column
+            DB::table('nba4s')
+                ->where('team_id', $validated['id'])
+                ->where('game', 'today')
+                ->update([$validated['column'] => $validated['value']]);
+        }
+
+        // Return a success response
+        return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
     }
-
-    // Perform the dynamic update on the specific column
-    DB::table('nba4s')
-        ->where('team_id', $validated['id'])
-        ->where('game', 'today')  // You may want to adjust this condition if needed
-        ->update([$validated['column'] => $validated['value']]);
-
-    // Return a success response
-    return response()->json(['success' => true, 'message' => 'Team updated successfully']);
 }
 
 
@@ -546,7 +648,7 @@ public function getAllNba4Boxes()
         // nba4s.team_id = teams.id (join relationship)
         $allTeams = DB::table('nba4s')
             ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-            ->select('nba4s.id', 'nba4s.team_id', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.scheduled_games', 'nba4s.DaysOfWeek', 'teams.team_name', 'teams.team_fullname', 'teams.logo', 'teams.team_id as teams_team_id', 'teams.id as teams_id')
+            ->select('nba4s.id', 'nba4s.team_id', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.scheduled_games', 'nba4s.DaysOfWeek', 'nba4s.Gtendy', 'nba4s.GData', 'teams.team_name', 'teams.team_fullname', 'teams.logo', 'teams.team_id as teams_team_id', 'teams.id as teams_id')
             ->where('nba4s.game', 'today')
             ->where('teams.league_id', 3)
             ->where('teams.sport_id', 2)
@@ -607,6 +709,17 @@ public function getAllNba4Boxes()
                             $teamData['days_of_week'] = $dowDecoded;
                         }
                     }
+                    
+                    // Parse GData JSON
+                    $gdata = [];
+                    if ($team->GData) {
+                        $gdataDecoded = json_decode($team->GData, true);
+                        if ($gdataDecoded && is_array($gdataDecoded)) {
+                            $gdata = $gdataDecoded;
+                        }
+                    }
+                    $teamData['gtendy'] = $team->Gtendy ?? '';
+                    $teamData['gdata'] = $gdata;
                     
                     $allTeamsData[] = $teamData;
                 }
@@ -671,6 +784,10 @@ public function saveAllNba4Boxes(Request $request)
                 $daysOfWeek = $teamData['days_of_week'];
             }
             
+            // Extract tendencies (gtendy, gdata)
+            $gtendy = $teamData['gtendy'] ?? '';
+            $gdata = $teamData['gdata'] ?? [];
+            
             // Extract boxes data (q3, all_foes, division_data)
             if (isset($teamData['q3']) && is_array($teamData['q3'])) {
                 $boxesData['q3'] = $teamData['q3'];
@@ -687,13 +804,16 @@ public function saveAllNba4Boxes(Request $request)
             $rushingStatsJson = json_encode($rushingStats);
             $scheduledGamesJson = json_encode($scheduledGames);
             $daysOfWeekJson = json_encode($daysOfWeek);
+            $gdataJson = json_encode($gdata);
             
             // Prepare update data
             $updateData = [
                 'BoxesData' => $boxesDataJson,
                 'RushingStats' => $rushingStatsJson,
                 'scheduled_games' => $scheduledGamesJson,
-                'DaysOfWeek' => $daysOfWeekJson
+                'DaysOfWeek' => $daysOfWeekJson,
+                'Gtendy' => $gtendy,
+                'GData' => $gdataJson
             ];
             
             // Update the record
@@ -955,23 +1075,23 @@ public function setyesterday_nfl4(Request $request)
         foreach ($todayRecords as $record) {
             $yesterdayData = [
                 'team_id' => $record->team_id,
-                'line' => $record->line,
-                'home' => $record->home,
-                'away' => $record->away,
-                'day' => $record->day,
-                'favs' => $record->favs,
-                'dogs' => $record->dogs,
-                'foe' => $record->foe,
-                'foe_play' => $record->foe_play,
-                'status' => $record->status,
-                'Active' => $record->Active,
-                'dup_line' => $record->dup_line,
+                'Active' => $record->Active ?? 'no',
+                'line' => $record->line ?? null,
+                'home' => $record->home ?? null,
+                'away' => $record->away ?? null,
+                'day' => $record->day ?? null,
+                'favs' => $record->favs ?? null,
+                'dogs' => $record->dogs ?? null,
+                'foe' => $record->foe ?? null,
+                'foe_play' => $record->foe_play ?? null,
+                'dup_line' => $record->dup_line ?? null,
                 'game' => 'yesterday',
-                'series' => $record->series,
-                'Gtendy' => $record->Gtendy,
-                'Gdata' => $record->Gdata,
-                'BoxesData' => $record->BoxesData,
-                'RushingStats' => $record->RushingStats,
+                'status' => $record->status ?? null,
+                'series' => $record->series ?? null,
+                'Gtendy' => $record->Gtendy ?? null,
+                'Gdata' => $record->Gdata ?? null,
+                'BoxesData' => $record->BoxesData ?? null,
+                'RushingStats' => $record->RushingStats ?? null,
             ];
             
             DB::table('nfl4s')->insert($yesterdayData);
@@ -1646,23 +1766,23 @@ public function setyesterday_cfb4(Request $request)
         foreach ($todayRecords as $record) {
             $yesterdayData = [
                 'team_id' => $record->team_id,
-                'line' => $record->line,
-                'home' => $record->home,
-                'away' => $record->away,
-                'day' => $record->day,
-                'favs' => $record->favs,
-                'dogs' => $record->dogs,
-                'foe' => $record->foe,
-                'foe_play' => $record->foe_play,
-                'status' => $record->status,
-                'Active' => $record->Active,
-                'dup_line' => $record->dup_line,
+                'Active' => $record->Active ?? 'no',
+                'line' => $record->line ?? null,
+                'home' => $record->home ?? null,
+                'away' => $record->away ?? null,
+                'day' => $record->day ?? null,
+                'favs' => $record->favs ?? null,
+                'dogs' => $record->dogs ?? null,
+                'foe' => $record->foe ?? null,
+                'foe_play' => $record->foe_play ?? null,
+                'dup_line' => $record->dup_line ?? null,
                 'game' => 'yesterday',
-                'series' => $record->series,
-                'Gtendy' => $record->Gtendy,
-                'Gdata' => $record->Gdata,
-                'BoxesData' => $record->BoxesData,
-                'RushingStats' => $record->RushingStats,
+                'status' => $record->status ?? null,
+                'series' => $record->series ?? null,
+                'Gtendy' => $record->Gtendy ?? null,
+                'Gdata' => $record->Gdata ?? null,
+                'BoxesData' => $record->BoxesData ?? null,
+                'RushingStats' => $record->RushingStats ?? null,
             ];
             
             DB::table('cfb4s')->insert($yesterdayData);
@@ -1908,6 +2028,7 @@ public function saveTendencies(Request $request, $id)
     }
 }
 
+
 public function getBoxes($id)
 {
     try {
@@ -2148,9 +2269,9 @@ public function saveNfl4Tendencies(Request $request, $id)
 public function getNfl4Boxes($id)
 {
     try {
-        // Get the team data with BoxesData and RushingStats
+        // Get the team data with BoxesData, RushingStats, Gtendy, and GData
         $team = DB::table('nfl4s')
-            ->select('id', 'team_id', 'BoxesData', 'RushingStats')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats', 'Gtendy', 'GData')
             ->where('id', $id)
             ->where('game', 'today')
             ->first();
@@ -2177,6 +2298,19 @@ public function getNfl4Boxes($id)
             if ($rushingDecoded && is_array($rushingDecoded)) {
                 $boxesData['rushing_stats'] = $rushingDecoded;
             }
+        }
+        
+        // Add Gtendy and GData to response
+        $boxesData['gtendy'] = $team->Gtendy ?? '';
+        if ($team->GData) {
+            $gdataDecoded = json_decode($team->GData, true);
+            if ($gdataDecoded && is_array($gdataDecoded)) {
+                $boxesData['gdata'] = $gdataDecoded;
+            } else {
+                $boxesData['gdata'] = ['g1' => [], 'g2' => [], 'g3' => []];
+            }
+        } else {
+            $boxesData['gdata'] = ['g1' => [], 'g2' => [], 'g3' => []];
         }
         
         return response()->json([
@@ -2257,9 +2391,15 @@ public function saveNfl4Boxes(Request $request, $id)
             unset($boxesData['rushing_stats']); // Remove from boxesData
         }
         
+        // Extract Gtendy and GData from boxesData
+        $gtendy = isset($boxesData['gtendy']) ? $boxesData['gtendy'] : null;
+        $gdata = isset($boxesData['gdata']) ? $boxesData['gdata'] : null;
+        unset($boxesData['gtendy'], $boxesData['gdata']); // Remove from boxesData
+        
         // Convert to JSON
         $boxesDataJson = json_encode($boxesData);
         $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
+        $gdataJson = $gdata ? json_encode($gdata) : null;
         
         // Find the record first to verify it exists
         $record = DB::table('nfl4s')
@@ -2279,8 +2419,14 @@ public function saveNfl4Boxes(Request $request, $id)
         if ($rushingStatsJson !== null) {
             $updateData['RushingStats'] = $rushingStatsJson;
         }
+        if ($gtendy && in_array($gtendy, ['G1', 'G2', 'G3'])) {
+            $updateData['Gtendy'] = $gtendy;
+        }
+        if ($gdataJson !== null) {
+            $updateData['GData'] = $gdataJson;
+        }
         
-        // Update the BoxesData and RushingStats columns
+        // Update the BoxesData, RushingStats, Gtendy, and GData columns
         $updated = DB::table('nfl4s')
             ->where('id', $id)
             ->where('game', 'today')
@@ -2308,6 +2454,298 @@ public function saveNfl4Boxes(Request $request, $id)
         return response()->json([
             'success' => false,
             'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function getNfl4Teams()
+{
+    try {
+        $teams = DB::table('teams')
+            ->where('league_id', 1) // NFL league_id
+            ->where('sport_id', 1) // Football sport_id
+            ->select('id', 'team_id', 'team_name', 'team_fullname', 'logo')
+            ->get();
+        
+        return response()->json([
+            'success' => true,
+            'teams' => $teams
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading teams: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function getAllNfl4Boxes()
+{
+    try {
+        // Define NFL divisions
+        $nflDivisions = [
+            'NFC East' => ['Dallas', 'NY Giants', 'Philadelphia', 'Washington'],
+            'NFC North' => ['Chicago', 'Detroit', 'Green Bay', 'Minnesota'],
+            'NFC South' => ['Atlanta', 'Carolina', 'New Orleans', 'Tampa Bay'],
+            'NFC West' => ['Arizona', 'LA Rams', 'San Francisco', 'Seattle'],
+            'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
+            'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
+            'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
+            'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+        ];
+        
+        // Get all NFL teams with their boxes data
+        $allTeams = DB::table('nfl4s')
+            ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
+            ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.BoxesData', 'nfl4s.RushingStats', 'nfl4s.Gtendy', 'nfl4s.GData', 'teams.team_name', 'teams.team_fullname', 'teams.logo', 'teams.id as teams_id')
+            ->where('nfl4s.game', 'today')
+            ->where('teams.league_id', 1)
+            ->where('teams.sport_id', 1)
+            ->get();
+        
+        \Log::info('getAllNfl4Boxes - Total teams found: ' . $allTeams->count());
+        
+        // If no teams found, return empty array
+        if ($allTeams->isEmpty()) {
+            \Log::warning('getAllNfl4Boxes - No teams found in nfl4s table with game=today');
+            return response()->json([
+                'success' => true,
+                'teams' => [],
+                'count' => 0,
+                'message' => 'No teams found. Make sure you have teams in the nfl4s table with game = "today".'
+            ]);
+        }
+        
+        // Create a map of team_name to team data (handle both LA Chargers and LAChargers)
+        $teamsByName = [];
+        foreach ($allTeams as $team) {
+            $teamName = $team->team_name;
+            // Store with original name
+            $teamsByName[$teamName] = $team;
+            // Also store with alternative name for matching
+            if ($teamName === 'LA Chargers') {
+                $teamsByName['LAChargers'] = $team;
+            } elseif ($teamName === 'LAChargers') {
+                $teamsByName['LA Chargers'] = $team;
+            }
+        }
+        
+        // Track which teams have been added
+        $addedTeamIds = [];
+        
+        // Group teams by division in the specified order
+        $allTeamsData = [];
+        foreach ($nflDivisions as $division => $teamNames) {
+            foreach ($teamNames as $teamName) {
+                // Try both names
+                $team = null;
+                if (isset($teamsByName[$teamName])) {
+                    $team = $teamsByName[$teamName];
+                } elseif ($teamName === 'LAChargers' && isset($teamsByName['LA Chargers'])) {
+                    $team = $teamsByName['LA Chargers'];
+                } elseif ($teamName === 'LA Chargers' && isset($teamsByName['LAChargers'])) {
+                    $team = $teamsByName['LAChargers'];
+                }
+                
+                if ($team) {
+                    $addedTeamIds[] = $team->nfl4s_id;
+                    
+                    $teamData = [
+                        'team_id' => $team->team_id,
+                        'nfl4s_id' => $team->nfl4s_id,
+                        'team_name' => $team->team_name,
+                        'team_fullname' => $team->team_fullname,
+                        'logo' => $team->logo,
+                        'division' => $division,
+                    ];
+                    
+                    // Parse BoxesData JSON
+                    if ($team->BoxesData) {
+                        $decoded = json_decode($team->BoxesData, true);
+                        if ($decoded && is_array($decoded)) {
+                            $teamData = array_merge($teamData, $decoded);
+                        }
+                    }
+                    
+                    // Parse RushingStats JSON
+                    if ($team->RushingStats) {
+                        $rushingDecoded = json_decode($team->RushingStats, true);
+                        if ($rushingDecoded && is_array($rushingDecoded)) {
+                            $teamData['rushing_stats'] = $rushingDecoded;
+                        }
+                    }
+                    
+                    // Parse GData JSON
+                    $gdata = [];
+                    if ($team->GData) {
+                        $gdataDecoded = json_decode($team->GData, true);
+                        if ($gdataDecoded && is_array($gdataDecoded)) {
+                            $gdata = $gdataDecoded;
+                        }
+                    }
+                    $teamData['gtendy'] = $team->Gtendy ?? '';
+                    $teamData['gdata'] = $gdata;
+                    
+                    $allTeamsData[] = $teamData;
+                }
+            }
+        }
+        
+        // Add any remaining teams that weren't in the division list
+        foreach ($allTeams as $team) {
+            if (!in_array($team->nfl4s_id, $addedTeamIds)) {
+                $teamData = [
+                    'team_id' => $team->team_id,
+                    'nfl4s_id' => $team->nfl4s_id,
+                    'team_name' => $team->team_name,
+                    'team_fullname' => $team->team_fullname,
+                    'logo' => $team->logo,
+                    'division' => 'Other',
+                ];
+                
+                // Parse BoxesData JSON
+                if ($team->BoxesData) {
+                    $decoded = json_decode($team->BoxesData, true);
+                    if ($decoded && is_array($decoded)) {
+                        $teamData = array_merge($teamData, $decoded);
+                    }
+                }
+                
+                // Parse RushingStats JSON
+                if ($team->RushingStats) {
+                    $rushingDecoded = json_decode($team->RushingStats, true);
+                    if ($rushingDecoded && is_array($rushingDecoded)) {
+                        $teamData['rushing_stats'] = $rushingDecoded;
+                    }
+                }
+                
+                // Parse GData JSON
+                $gdata = [];
+                if ($team->GData) {
+                    $gdataDecoded = json_decode($team->GData, true);
+                    if ($gdataDecoded && is_array($gdataDecoded)) {
+                        $gdata = $gdataDecoded;
+                    }
+                }
+                $teamData['gtendy'] = $team->Gtendy ?? '';
+                $teamData['gdata'] = $gdata;
+                
+                $allTeamsData[] = $teamData;
+            }
+        }
+        
+        \Log::info('getAllNfl4Boxes - Teams processed: ' . count($allTeamsData));
+        
+        return response()->json([
+            'success' => true,
+            'teams' => $allTeamsData,
+            'count' => count($allTeamsData)
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('getAllNfl4Boxes Error: ' . $e->getMessage(), [
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading all teams boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveAllNfl4Boxes(Request $request)
+{
+    try {
+        // Read JSON data from request body (sent as application/json)
+        $requestData = $request->json()->all();
+        $teamsData = $requestData['teams_data'] ?? [];
+        
+        if (empty($teamsData) || !is_array($teamsData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No teams data provided to save'
+            ], 400);
+        }
+        
+        $savedCount = 0;
+        $errors = [];
+        
+        foreach ($teamsData as $teamId => $teamData) {
+            if (!$teamId) {
+                continue;
+            }
+            
+            // Extract data for this team
+            $boxesData = [];
+            $rushingStats = [];
+            
+            // Extract rushing_stats
+            if (isset($teamData['rushing_stats']) && is_array($teamData['rushing_stats'])) {
+                $rushingStats = $teamData['rushing_stats'];
+            }
+            
+            // Extract tendencies (gtendy, gdata)
+            $gtendy = $teamData['gtendy'] ?? '';
+            $gdata = $teamData['gdata'] ?? [];
+            
+            // Extract boxes data (q3, all_foes, division_data)
+            if (isset($teamData['q3']) && is_array($teamData['q3'])) {
+                $boxesData['q3'] = $teamData['q3'];
+            }
+            if (isset($teamData['all_foes']) && is_array($teamData['all_foes'])) {
+                $boxesData['all_foes'] = $teamData['all_foes'];
+            }
+            if (isset($teamData['division_data']) && is_array($teamData['division_data'])) {
+                $boxesData['division_data'] = $teamData['division_data'];
+            }
+            
+            // Convert to JSON
+            $boxesDataJson = json_encode($boxesData);
+            $rushingStatsJson = json_encode($rushingStats);
+            $gdataJson = json_encode($gdata);
+            
+            // Prepare update data
+            $updateData = [
+                'BoxesData' => $boxesDataJson,
+                'RushingStats' => $rushingStatsJson,
+            ];
+            
+            if ($gtendy && in_array($gtendy, ['G1', 'G2', 'G3'])) {
+                $updateData['Gtendy'] = $gtendy;
+            }
+            if ($gdataJson !== null) {
+                $updateData['GData'] = $gdataJson;
+            }
+            
+            // Update the record - teamId here is nfl4s.id
+            $updated = DB::table('nfl4s')
+                ->where('id', $teamId)
+                ->where('game', 'today')
+                ->update($updateData);
+            
+            if ($updated !== false) {
+                $savedCount++;
+            } else {
+                $errors[] = "Failed to update team_id: $teamId";
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => "Successfully saved $savedCount team(s)",
+            'saved_count' => $savedCount,
+            'errors' => $errors
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving all NFL4 boxes data: ' . $e->getMessage(), [
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving all teams boxes data: ' . $e->getMessage()
         ], 500);
     }
 }

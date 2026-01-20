@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 class nbatouchdownController extends Controller
 {
     public function index2025_reg(){
+        // Bypass authentication check - set to true to show data without login
+        $bypassAuth = true;
+        
         // Static data for NBA Atlantic Division teams
         $teamIds = [
             'BOSTON-CELTICS' =>469,
@@ -54,11 +57,13 @@ class nbatouchdownController extends Controller
 
             $daysOfWeekData[$teamName] = $daysOfWeek;
 
-            // Get BoxesData and RushingStats from database
+            // Get BoxesData, RushingStats, and Tendencies from database
             $boxes = [];
             $rushingStats = [];
+            $nba4Record = null;
             try {
                 $nba4Record = DB::table('nba4s')
+                    ->select('BoxesData', 'RushingStats', 'GData', 'Gtendy')
                     ->where('team_id', $teamId)
                     ->where('game', 'today')
                     ->first();
@@ -84,6 +89,7 @@ class nbatouchdownController extends Controller
                 // If database lookup fails, use empty arrays
                 $boxes = [];
                 $rushingStats = [];
+                $nba4Record = null;
             }
 
             // Weather data (static)
@@ -109,11 +115,19 @@ class nbatouchdownController extends Controller
             // Team stats (static - game results, 20 games)
             $teamStats[$teamName] = $this->getStaticGameStats($teamName);
 
-            // Tendencies data (static)
-            $tendenciesData[$teamName] = [
-                'data' => null,
-                'gtendy' => 'G1'
-            ];
+            // Fetch tendencies data from database
+            if (isset($nba4Record) && $nba4Record && isset($nba4Record->GData) && $nba4Record->GData) {
+                $gdataDecoded = json_decode($nba4Record->GData, true);
+                $tendenciesData[$teamName] = [
+                    'data' => $gdataDecoded,
+                    'gtendy' => $nba4Record->Gtendy ?? 'G1'
+                ];
+            } else {
+                $tendenciesData[$teamName] = [
+                    'data' => null,
+                    'gtendy' => 'G1'
+                ];
+            }
 
             // Boxes data from database
             $boxesData[$teamName] = $boxes;
@@ -201,7 +215,8 @@ class nbatouchdownController extends Controller
             'boxesData',
             'rushingStatsData',
             'headerWingsData',
-            'daysOfWeekData'
+            'daysOfWeekData',
+            'bypassAuth'
         ));
     }
 
@@ -270,6 +285,7 @@ class nbatouchdownController extends Controller
                     ->first();
 
                 $opponentName = $opponentTeam ? ($opponentTeam->team_name ?? $opponentTeam->team_fullname ?? '') : '';
+                $opponentAbbreviation = $opponentTeam ? ($opponentTeam->team_abbreviation ?? '') : '';
                 $opponentDivision = $opponentTeam->team_information ?? null;
                 
                 // Check if teams are in the same division
@@ -279,14 +295,14 @@ class nbatouchdownController extends Controller
                 $site = $game['site'] ?? '';
                 $opponent = '';
                 if ($site === 'Home') {
-                    // Home: "vs [ALL CAPS]"
-                    $opponent = 'vs ' . strtoupper($opponentName);
+                    // Home: "vs [ABBREVIATION]"
+                    $opponent = 'vs ' . ($opponentAbbreviation ? strtoupper($opponentAbbreviation) : strtoupper($opponentName));
                 } elseif ($site === 'Away') {
-                    // Away: "@ [Capitalise]"
-                    $opponent = '@ ' . ucwords(strtolower($opponentName));
+                    // Away: "@ [ABBREVIATION]"
+                    $opponent = '@ ' . ($opponentAbbreviation ? strtoupper($opponentAbbreviation) : ucwords(strtolower($opponentName)));
                 } else {
                     // Fallback if site is not specified
-                    $opponent = $opponentName;
+                    $opponent = $opponentAbbreviation ? strtoupper($opponentAbbreviation) : $opponentName;
                 }
                 
                 // Add dot (•) if teams are in the same division
@@ -298,6 +314,9 @@ class nbatouchdownController extends Controller
                 $games[] = [
                     'opponent' => $opponent,
                     'team_id' => (int)$game['team_id'],
+                    'team_abbreviation' => $opponentAbbreviation,
+                    'site' => $site,
+                    'foe_rest' => $game['foe_rest'] ?? '',
                     'result' => $game['result'] ?? '',
                     'pf_pa' => $game['pf_pa'] ?? '',
                     'line' => $game['line'] ?? '',
@@ -313,7 +332,7 @@ class nbatouchdownController extends Controller
 
         // Fallback to hardcoded data if no database data found
         if (empty($games)) {
-            $gameData = [
+        $gameData = [
             'BROOKLYN-NETS' => [
                 ['opponent' => 'vs Miami',        'team_id' => 317, 'result' => 'W', 'pf_pa' => '112-108', 'line' => '-3', 'role' => 'HFL', 'ou' => '225', 'ou_result' => 'Und', 'rvng' => 'Y1'],
                 ['opponent' => '@Boston',         'team_id' => 314, 'result' => 'L', 'pf_pa' => '109-121', 'line' => '5',  'role' => 'RDL', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'N1'],
@@ -402,8 +421,8 @@ class nbatouchdownController extends Controller
                 ['opponent' => '@Orlando',        'team_id' => 315, 'result' => 'W', 'pf_pa' => '112-108', 'line' => '-1', 'role' => 'RFW', 'ou' => '244', 'ou_result' => 'Und', 'rvng' => 'Y6'],
                 ['opponent' => 'vs Atlanta',      'team_id' => 321, 'result' => 'L', 'pf_pa' => '103-115', 'line' => '-3', 'role' => 'HDL', 'ou' => '245', 'ou_result' => 'Und', 'rvng' => 'N14'],
             ],
-            ];
-            
+        ];
+
             // Use hardcoded data as fallback
             $games = $gameData[$teamName] ?? [];
         }
@@ -439,7 +458,7 @@ class nbatouchdownController extends Controller
                     $gameDate = $baseDate->copy()->addDays($index * 2);
                 }
             } else {
-                $gameDate = $baseDate->copy()->addDays($index * 2);
+            $gameDate = $baseDate->copy()->addDays($index * 2);
             }
             
             // Get ROLE (e.g., "HFL" = Home Favorite Loss, "RDL" = Road Dog Loss, "RFW" = Road Favorite Win)
@@ -472,6 +491,9 @@ class nbatouchdownController extends Controller
             
             $result[] = (object)[
                 'team_name' => $game['opponent'] ?? '',
+                'team_abbreviation' => $game['team_abbreviation'] ?? '',
+                'site' => $game['site'] ?? '',
+                'foe_rest' => $game['foe_rest'] ?? '',
                 'marg' => $game['marg'] ?? '',
                 'rvng' => $game['rvng'] ?? '',
                 'created_at' => $gameDate,

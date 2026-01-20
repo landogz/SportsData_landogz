@@ -993,7 +993,7 @@
                                     <table class="nfl-playoff-header-table">
                                         <tr>
                                             <td class="nfl-playoff-header-label" style="width: 100px !important;">NBA RegSeason</td>
-                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nbatouchdown2025" class="nfl-playoff-header-link">2025</a></td>
+                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nbafastbreak2025" class="nfl-playoff-header-link">2025</a></td>
                                         </tr>
                                     </table>
                                 </div>
@@ -1006,6 +1006,20 @@
     </div>
 </div>
 <!-- breadcrumb end -->
+
+<!-- Beta Banner -->
+<div class="beta-banner" style="background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); padding: 12px 0; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <p style="margin: 0; color: #ffffff; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
+                    <span style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 4px; margin-right: 8px;">BETA VERSION</span>
+                    <span style="opacity: 0.9;">This page is currently in beta. Features and Data might be updated Sporadically until further Notice.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="container container-max-width-custom">
 

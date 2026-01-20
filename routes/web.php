@@ -117,7 +117,12 @@ Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
 Route::get('/nfltouchdown2025', 'nfltouchdownController@index2025_reg');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');
 
-Route::get('/nbatouchdown2025', 'nbatouchdownController@index2025_reg');
+// Redirect old URL to new URL
+Route::get('/nbatouchdown2025', function() {
+    return redirect('/nbafastbreak2025', 301);
+});
+
+Route::get('/nbafastbreak2025', 'nbatouchdownController@index2025_reg');
 
 Route::get('/nba2mins', 'NBAmins@index');
 Route::get('/nba2minsou', 'NBAmins@nba2minsou');
@@ -201,6 +206,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
     Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
     Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
     Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
+    Route::get('/change-password', 'showChangePasswordForm')->name('change-password');
+    Route::post('/change-password', 'updatePassword')->name('change-password.update');
     Route::post('/logout', 'logout')->name('logout');
 
 	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4');
