@@ -136,10 +136,10 @@ class NBAmins extends Controller
             return $divisionOrder[$team->division] ?? 999;
         });
 
-        // Fetch records where team_id = 0 and select only the line and home columns
+        // Fetch records where team_id = 0 and select line, home, away, and day columns
     $zeroTeamData = DB::table('nba4s')
     ->where('team_id', 0)
-    ->select('line', 'home')
+    ->select('line', 'home', 'away', 'day')
     ->where('game', 'today') // Additional condition on 'game yday/today'
     ->get();
     
@@ -209,10 +209,10 @@ class NBAmins extends Controller
                 return $divisionOrder[$team->division] ?? 999;
             });
     
-            // Fetch records where team_id = 0 and select only the line and home columns
+            // Fetch records where team_id = 0 and select line, home, away, and day columns
             $zeroTeamData = DB::table('nba4s')
             ->where('team_id', 0)
-            ->select('line', 'home')
+            ->select('line', 'home', 'away', 'day')
             ->where('game', 'yesterday') // Additional condition on 'game yday/today'
             ->get();
 

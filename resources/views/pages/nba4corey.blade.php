@@ -27,14 +27,26 @@
     padding: 4.5rem 7rem;
     display: flex;
 }
+.sports-data-header h2 {
+    color: white;
+    text-align: center;
+    padding-top: 0px;
+    font-size: 40px;
+    margin: 10px 0px;
+}
+
 .sports-data-header span{
     color:white;
     font-weight: 900;
     font-size: 21px;
     text-align: center;
 }
-.sports-flex-start{
+.sports-flex-start {
+    display: flex;
     align-content: center;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
 }
 .sports-flex-center{
     align-content: center;
@@ -282,10 +294,54 @@ a:hover{
     }
 
     .sports-data-header {
-        padding: 1rem 2.2rem !important;
+        padding: 0.5rem 2rem !important;
+        flex-wrap: wrap;
     }
 
-    .sports-flex-start span,
+    .sports-flex-start {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-start span {
+        font-size: 7px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-start span:first-child {
+        font-size: 8px !important;
+        font-weight: bold !important;
+    }
+    
+    .sports-flex-center {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-center h2 {
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-center span {
+        font-size: 6px !important;
+        line-height: 1.2 !important;
+    }
+    
+    .sports-flex-end {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
     .sports-flex-end span {
         font-size: 8px !important;
     }
@@ -299,7 +355,6 @@ a:hover{
     }
     .sports-data-header .col-sm-4 {
         padding: 0px !important;
-
     }
     .image-left {
         margin-right: 0px !important;
@@ -598,7 +653,8 @@ a:hover{
     display: block;
 }
 .nba-filter-buttons {
-    margin: auto auto;
+    margin: 0;
+    text-align: left;
 }
 
 
@@ -649,6 +705,113 @@ a:hover{
 }
 
 
+/* 2025 YTD Wins Loss Section Styles */
+.ytd-wins-loss {
+    border-radius: 8px;
+    text-align: center;
+}
+
+.ytd-wins-loss .ytd-label {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.ytd-wins-loss .wins-loss-label {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.ytd-wins-loss .values-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.ytd-wins-loss .value-box {
+    background: white;
+    color: black;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 27px;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* Mobile responsive styles for YTD section */
+@media (max-width: 1024px) {
+    .ytd-wins-loss {
+        padding: 12px 0px !important;
+        border-radius: 4px;
+        min-width: 150px;
+        max-width: 150px;
+        margin: 0 auto;
+    }
+    
+    .ytd-wins-loss .ytd-label {
+        font-size: 6px;
+        line-height: 0px;
+        margin-bottom: 0px;
+        font-weight: bold;
+    }
+    
+    .ytd-wins-loss .wins-loss-label {
+        font-size: 5px;
+        line-height:0px;
+        margin-bottom: 0px;
+        font-weight: normal;
+    }
+    
+    .ytd-wins-loss .values-container {
+        gap: 4px;
+        margin-top: 3px;
+        flex-wrap: nowrap;
+    }
+    
+    .ytd-wins-loss .value-box {
+        padding: 1px;
+        border-radius: 2px;
+        min-width: 15px;
+        font-size: 15px;
+        font-weight: bold;
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+    .ytd-wins-loss {
+        padding: 0px;
+        min-width: 60px;
+        max-width: 80px;
+    }
+    
+    .ytd-wins-loss .ytd-label {
+        font-size: 5px;
+        padding: 8px !important;
+    }
+    
+    .ytd-wins-loss .wins-loss-label {
+        font-size: 4px;
+    }
+    
+    .ytd-wins-loss .value-box {
+        padding: 2px 3px;
+        font-size: 6px;
+        min-width: 12px;
+    }
+    
+    .ytd-wins-loss .values-container {
+        gap: 3px;
+    }
+}
+
 </style>
     <div>
 <div class="nba-container">
@@ -660,15 +823,22 @@ a:hover{
          </div> --}}
          <div class="sports-data-header">
             <div class="col-sm-4 sports-flex-start">
-                <span>OU</span>
+                <span style="cursor:pointer; color: #FF6600;" onclick="window.location.href='{{url('nba4core')}}';">Today</span>
+                <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
             </div>
             <div class="col-sm-4 sports-flex-center">
-                <h2>NBA 4 Point Play</h2>
-                <span id="middletext">{{ $zeroTeamData->first()->line ?? '' }}</span>
+                <h2>NBA 4 Core</h2>
+                <span id="middletext">{!! $zeroTeamData->first()->line ?? '' !!}</span>
             </div>
             <div class="col-sm-4 sports-flex-end">
-                <span style="cursor:pointer" onclick="window.location.href='{{url('nba4core')}}';">Today</span>
-                <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
+                <div class="ytd-wins-loss">
+                    <span class="ytd-label">2025 YTD</span>
+                    <span class="wins-loss-label">Wins Loss</span>
+                    <div class="values-container">
+                        <div class="value-box">{{ $zeroTeamData->first()->away ?? '0' }}</div>
+                        <div class="value-box">{{ $zeroTeamData->first()->day ?? '0' }}</div>
+                    </div>
+                </div>
             </div>
         </div>
      </div> 
