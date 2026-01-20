@@ -100,6 +100,18 @@ a:hover{
    height: 40px;
     margin-top: 20px;
     margin-bottom: 0px;
+    position: relative;
+}
+.nba-container07::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border: 3px solid white;
+    border-radius: 0px;
+    pointer-events: none;
 }
 .nba-image1 {
     width: 30px;
