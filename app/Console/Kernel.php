@@ -36,6 +36,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         // $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
         //testsss
+        //
     }
 
     /**
