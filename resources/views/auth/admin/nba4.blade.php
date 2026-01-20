@@ -794,45 +794,45 @@ data-bs-backdrop="static" aria-hidden="true">
     });
 
     // Listen for changes in the Active checkbox
-$('input.active-checkbox').on('change', function () {
-    var row = $(this).closest('tr');
-    var id = $(this).data('id'); // Get the team ID
-    var isActive = $(this).prop('checked') ? 'yes' : 'no'; // Determine whether active or not
+    $('input.active-checkbox').on('change', function () {
+        var row = $(this).closest('tr');
+        var id = $(this).data('id'); // This is nba4s primary key (nba4s_id)
+        var isActive = $(this).prop('checked') ? 'yes' : 'no'; // Determine whether active or not
 
-    // Prepare data for saving
-    var data = {
-        id: id,
-        column: 'active',
-        value: isActive,
-        _token: '{{ csrf_token() }}'  // CSRF token for security
-    };
+        // Prepare data for saving
+        var data = {
+            id: id,
+            column: 'Active', // Match DB column name and controller branch
+            value: isActive,
+            _token: '{{ csrf_token() }}'  // CSRF token for security
+        };
 
-    // Send AJAX request to save the data
-    $.ajax({
-        url: '{{ route("nba4.nba4update") }}',  // Your update route
-        method: 'POST',
-        data: data,
-        success: function (response) {
-            if (response.success) {
-                toastr.success('Active status updated successfully.', 'Success', {
-                    positionClass: 'toast-top-right',
-                    timeOut: 5000
-                });
-            } else {
-                toastr.error('Failed to update Active status.', 'Error', {
+        // Send AJAX request to save the data
+        $.ajax({
+            url: '{{ route("nba4.nba4update") }}',  // Your update route
+            method: 'POST',
+            data: data,
+            success: function (response) {
+                if (response.success) {
+                    toastr.success('Active status updated successfully.', 'Success', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                } else {
+                    toastr.error('Failed to update Active status.', 'Error', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                }
+            },
+            error: function () {
+                toastr.error('There was an error updating the Active status.', 'Error', {
                     positionClass: 'toast-top-right',
                     timeOut: 5000
                 });
             }
-        },
-        error: function () {
-            toastr.error('There was an error updating the Active status.', 'Error', {
-                positionClass: 'toast-top-right',
-                timeOut: 5000
-            });
-        }
+        });
     });
-});
 //load nba games
 
 

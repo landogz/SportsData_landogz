@@ -337,6 +337,27 @@ public function nba4update(Request $request)
             if ($updated === 0) {
                 return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
             }
+        } elseif ($validated['column'] === 'Active') {
+            // Handle Active column updates using primary key id
+            $value = empty($validated['value']) ? 'no' : $validated['value'];
+
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Team not found or game is not today'], 404);
+            }
+
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['Active' => $value]);
+
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
         } else {
             // For other columns, use the original logic
             // Find the team by ID from the nba4s table
