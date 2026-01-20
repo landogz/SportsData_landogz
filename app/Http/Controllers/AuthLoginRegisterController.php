@@ -325,6 +325,11 @@ $teamsData = DB::table('teams')
         if(Auth::check())
         {
               $teamsData = DB::table('teams')
+            ->where(function($query) {
+                $query->where('sport_id', 2)
+                      ->where('league_id', 4);
+            })
+            ->orWhere('team_name', 'SDXperts')
             ->where('sport_id', 2)
             ->where('league_id', 4)
             ->orderBy('team_fullname', 'asc')
@@ -537,9 +542,14 @@ $teamsData = DB::table('teams')
         if(Auth::check())
         { 
               $teamsData = DB::table('teams')
+            ->where(function($query) {
+                $query->where('sport_id', 2)
+                      ->where('league_id', 4);
+            })
+            ->orWhere('team_name', 'SDXperts')
             ->where('sport_id', 2)
             ->where('league_id', 4)
-             ->orderBy('team_fullname', 'asc')
+            ->orderBy('team_fullname', 'asc')
             ->get();
 
         // Process $teamsData as needed
