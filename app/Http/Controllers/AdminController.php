@@ -28,14 +28,14 @@ class AdminController extends Controller
          // Perform the INNER JOIN between nba4 and teams based on team_id and id
          $teamsWithNba4 = DB::table('nba4s')
          ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-         ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
+         ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
          ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
          ->get();
 
           // Perform the INNER JOIN between nba4 and teams based on team_id and id
           $teamsWithNba4_yesterday = DB::table('nba4s')
           ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-          ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
+          ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
           ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
           ->get();
 
@@ -151,6 +151,7 @@ class AdminController extends Controller
                   'favs' => null,
                   'dogs' => null,
                   'dup_line' => null,
+                  'foe' => null,
                   'foe_play' => null,
                   'series' => null,
                   'status' => null,
@@ -180,6 +181,7 @@ class AdminController extends Controller
                   'favs' => null,
                   'dogs' => null,
                   'dup_line' => null,
+                  'foe' => null,
                   'foe_play' => null,
                   'series' => null,
                   'status' => null,
@@ -265,8 +267,32 @@ public function nba4update(Request $request)
     ]);
 
     try {
-        // For foe_play column updates, handle differently
-        if ($validated['column'] === 'foe_play') {
+        // For foe column updates, handle differently
+        if ($validated['column'] === 'foe') {
+            // Convert empty string to null for foe field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the foe field directly
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+                
+        } elseif ($validated['column'] === 'foe_play') {
             // Convert empty string to null for foe_play field
             $value = empty($validated['value']) ? null : $validated['value'];
             

@@ -73,14 +73,14 @@ a:hover{
 }
 .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
  {
-    width: 12.5%;
+    width: 11.11%;
     height: 30px;
    padding-top: 25px;
    padding-bottom: 25px;
    justify-content: center;
 }
 .nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
-   width: 12.5%;
+   width: 11.11%;
    height: 30px;
    padding-top: 25px;
    padding-bottom: 25px;
@@ -155,7 +155,7 @@ a:hover{
     .nba-container13,
     .nba-container14,
     .nba-container15 {
-        width: 12.5% !important;
+        width: 11.11% !important;
         height: unset !important;
         display: flex;
     }
@@ -168,7 +168,7 @@ a:hover{
     .nba-container24,
     .nba-container25 {
         display: flex;
-        width: 12.5% !important;
+        width: 11.11% !important;
         padding-top: 0px !important;
         padding-bottom: 0px !important;
     }
@@ -242,7 +242,7 @@ a:hover{
     .nba-container13,
     .nba-container14,
     .nba-container15 {
-        width: 12.5% !important;
+        width: 11.11% !important;
         height: unset !important;
         display: flex;
     }
@@ -255,7 +255,7 @@ a:hover{
     .nba-container24,
     .nba-container25 {
         display: flex;
-        width: 12.5% !important;
+        width: 11.11% !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
     }
@@ -952,6 +952,9 @@ a:hover{
                          <h1 class="nba-text025">Line</h1>
                      </div>
                      <div class="nba-container10">
+                         <h1 class="nba-text025">Foe</h1>
+                     </div>
+                     <div class="nba-container10">
                          <h1 class="nba-text025">Home</h1>
                      </div>
                      <div class="nba-container12">
@@ -987,6 +990,25 @@ a:hover{
                  </div>
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{!! $data->line !!}</h1>
+                 </div>
+                 <!-- Foe column (displays opponent logo & name) -->
+                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     @php
+                         $foeTeam = null;
+                         if (isset($data->foe) && $data->foe) {
+                             $foeTeam = DB::table('teams')
+                                 ->where('id', $data->foe)
+                                 ->first();
+                         }
+                     @endphp
+                     @if($foeTeam)
+                         <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                             <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                             <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                         </div>
+                     @else
+                         <h1 class="nba-text044"></h1>
+                     @endif
                  </div>
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{!! $data->home !!}</h1>
@@ -1094,6 +1116,9 @@ a:hover{
                              <h1 class="nba-text025">Line</h1>
                          </div>
                          <div class="nba-container10">
+                             <h1 class="nba-text025">Foe</h1>
+                         </div>
+                         <div class="nba-container10">
                              <h1 class="nba-text025">Home</h1>
                          </div>
                          <div class="nba-container12">
@@ -1121,6 +1146,25 @@ a:hover{
                      </div>
                      <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <h1 class="nba-text044">{!! $data->line !!}</h1>
+                     </div>
+                     <!-- Foe column -->
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $foeTeam = null;
+                             if (isset($data->foe) && $data->foe) {
+                                 $foeTeam = DB::table('teams')
+                                     ->where('id', $data->foe)
+                                     ->first();
+                             }
+                         @endphp
+                         @if($foeTeam)
+                             <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                                 <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                             </div>
+                         @else
+                             <h1 class="nba-text044"></h1>
+                         @endif
                      </div>
                      <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <h1 class="nba-text044">{!! $data->home !!}</h1>
@@ -1223,6 +1267,9 @@ a:hover{
                              <h1 class="nba-text025">Line</h1>
                          </div>
                          <div class="nba-container10">
+                             <h1 class="nba-text025">Foe</h1>
+                         </div>
+                         <div class="nba-container10">
                              <h1 class="nba-text025">Home</h1>
                          </div>
                          <div class="nba-container12">
@@ -1250,6 +1297,25 @@ a:hover{
                      </div>
                      <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <h1 class="nba-text044">{!! $data->line !!}</h1>
+                     </div>
+                     <!-- Foe column -->
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $foeTeam = null;
+                             if (isset($data->foe) && $data->foe) {
+                                 $foeTeam = DB::table('teams')
+                                     ->where('id', $data->foe)
+                                     ->first();
+                             }
+                         @endphp
+                         @if($foeTeam)
+                             <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                                 <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                             </div>
+                         @else
+                             <h1 class="nba-text044"></h1>
+                         @endif
                      </div>
                      <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <h1 class="nba-text044">{!! $data->home !!}</h1>

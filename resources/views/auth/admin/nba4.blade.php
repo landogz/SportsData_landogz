@@ -343,7 +343,7 @@
                                                             @endphp
                                                             <!-- Division Header -->
                                                             <tr class="division-header">
-                                                                <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                <td colspan="14" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                     {{ $division }}
                                                                 </td>
                                                             </tr>
@@ -353,6 +353,7 @@
                                                                 <th>Team Name</th>
                                                                 <th>Logo</th>
                                                                 <th>Line</th>
+                                                                <th>Foe</th>
                                                                 <th>Home</th>
                                                                 <th>Favs</th>
                                                                 <th>Day</th>
@@ -380,6 +381,30 @@
                                                                         @endif
                                                                     </td>
                                                                     <td contenteditable="true" class="editable" data-column="line">{{ $team->line }}</td>
+                                                                    <td>
+                                                                        <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                                            <select class="form-select foe-select" data-id="{{ $team->nba4s_id }}" data-column="foe" style="flex: 1;">
+                                                                                <option value="">Select Opponent</option>
+                                                                                @foreach ($allTeamsWithNba4 as $opponent)
+                                                                                    <option value="{{ $opponent->id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe) && $team->foe == $opponent->id) ? 'selected' : '' }}>
+                                                                                        {{ $opponent->team_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                            <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                                @if(isset($team->foe) && $team->foe)
+                                                                                    @php
+                                                                                        $foeTeam = DB::table('teams')
+                                                                                            ->where('id', $team->foe)
+                                                                                            ->first();
+                                                                                    @endphp
+                                                                                    @if($foeTeam)
+                                                                                        <img src="{{ asset($foeTeam->logo) }}" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                                    @endif
+                                                                                @endif
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
                                                                     <td contenteditable="true" class="editable" data-column="home">{{ $team->home }}</td>
                                                                     <td contenteditable="true" class="editable" data-column="favs">{{ $team->favs }}</td>
                                                                     <td contenteditable="true" class="editable" data-column="day">{{ $team->day }}</td>
@@ -524,7 +549,7 @@
                                                                 @endphp
                                                                 <!-- Division Header -->
                                                                 <tr class="division-header">
-                                                                    <td colspan="13" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
+                                                                    <td colspan="14" style="background-color: #f1f1f1; font-weight: bold; text-align: center;">
                                                                         {{ $division }}
                                                                     </td>
                                                                 </tr>
@@ -534,6 +559,7 @@
                                                                     <th>Team Name</th>
                                                                     <th>Logo</th>
                                                                     <th>Line</th>
+                                                                    <th>Foe</th>
                                                                     <th>Home</th>
                                                                     <th>Favs</th>
                                                                     <th>Day</th>
@@ -560,6 +586,30 @@
                                                                             @endif
                                                                         </td>
                                                                         <td contenteditable="false" class="editable" data-column="line">{{ $team->line }}</td>
+                                                                        <td>
+                                                                            <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                                                <select class="form-select foe-select" data-id="{{ $team->nba4s_id }}" data-column="foe" disabled style="flex: 1;">
+                                                                                    <option value="">Select Opponent</option>
+                                                                                    @foreach ($allTeamsWithNba4 as $opponent)
+                                                                                        <option value="{{ $opponent->id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe) && $team->foe == $opponent->id) ? 'selected' : '' }}>
+                                                                                            {{ $opponent->team_name }}
+                                                                                        </option>
+                                                                                    @endforeach
+                                                                                </select>
+                                                                                <div class="foe-logo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                                                    @if(isset($team->foe) && $team->foe)
+                                                                                        @php
+                                                                                            $foeTeam = DB::table('teams')
+                                                                                                ->where('id', $team->foe)
+                                                                                                ->first();
+                                                                                        @endphp
+                                                                                        @if($foeTeam)
+                                                                                            <img src="{{ asset($foeTeam->logo) }}" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                                                                        @endif
+                                                                                    @endif
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
                                                                         <td contenteditable="false" class="editable" data-column="home">{{ $team->home }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="favs">{{ $team->favs }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
@@ -913,6 +963,68 @@ $('.btn-clear-all').click(function () {
     });
 });
 
+// Handle foe-select change event
+$(document).on('change', '.foe-select', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id');
+    var selectedFoe = $(this).val();
+    var selectedOption = $(this).find('option:selected');
+    var logoUrl = selectedOption.data('logo');
+    
+    console.log('Foe - ID:', id, 'Selected Foe:', selectedFoe);
+    
+    // Update the logo display immediately
+    var logoContainer = $(this).closest('.foe-container').find('.foe-logo');
+    if (selectedFoe && logoUrl) {
+        logoContainer.html('<img src="' + logoUrl + '" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+    } else {
+        logoContainer.empty();
+    }
+
+    // Prepare data for saving
+    var data = {
+        id: id,
+        column: 'foe',
+        value: selectedFoe,
+        _token: '{{ csrf_token() }}'
+    };
+
+    // Send AJAX request to save the data
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            console.log('Foe - Response:', response);
+            if (response.success) {
+                if (selectedFoe) {
+                    toastr.success('Foe updated successfully.', 'Success', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                } else {
+                    toastr.success('Foe cleared successfully.', 'Success', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                }
+            } else {
+                toastr.error('Failed to update Foe: ' + (response.message || 'Unknown error'), 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Foe - Error:', error);
+            toastr.error('An error occurred while updating Foe.', 'Error', {
+                positionClass: 'toast-top-right',
+                timeOut: 5000
+            });
+        }
+    });
+});
+
 // Handle foe-play-select change event
 $(document).on('change', '.foe-play-select', function () {
     var row = $(this).closest('tr');
@@ -1062,6 +1174,12 @@ $(document).on('click', '.btn-clear', function () {
     
     // Immediately update UI for this row: Uncheck active checkbox
     row.find('.active-checkbox').prop('checked', false);
+    
+    // Reset Foe dropdown for this row
+    row.find('.foe-select').val('');
+    
+    // Clear foe logo for this row
+    row.find('.foe-logo').empty();
     
     // Reset Play On dropdown for this row
     row.find('.foe-play-select').val('');
