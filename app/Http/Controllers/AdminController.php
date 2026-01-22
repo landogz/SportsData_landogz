@@ -8,6 +8,7 @@ use App\Models\nflmins;
 use App\Models\cfbmins;
 use App\Models\Cbbmin;
 use Illuminate\Support\Facades\DB; // Import the DB facade
+use Illuminate\Support\Facades\Log; // Import the Log facade
 
 class AdminController extends Controller
 {
@@ -291,6 +292,8 @@ public function nba4update(Request $request)
             if ($updated === 0) {
                 return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
             }
+            
+            return response()->json(['success' => true, 'message' => 'Foe updated successfully']);
                 
         } elseif ($validated['column'] === 'foe_play') {
             // Convert empty string to null for foe_play field
@@ -385,20 +388,27 @@ public function nba4update(Request $request)
                 return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
             }
         } else {
-            // For other columns, use the original logic
-            // Find the team by ID from the nba4s table
-            $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+            // For other columns, use the nba4s.id (primary key) to update
+            // The id being sent is nba4s_id, not team_id
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
 
-            // Check if the team exists before trying to update
-            if (!$team) {
-                return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+            // Check if the record exists before trying to update
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
             }
 
-            // Perform the dynamic update on the specific column
-            DB::table('nba4s')
-                ->where('team_id', $validated['id'])
+            // Perform the dynamic update on the specific column using nba4s.id
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
                 ->where('game', 'today')
                 ->update([$validated['column'] => $validated['value']]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
         }
 
         // Return a success response
