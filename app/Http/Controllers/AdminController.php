@@ -8,6 +8,7 @@ use App\Models\nflmins;
 use App\Models\cfbmins;
 use App\Models\Cbbmin;
 use Illuminate\Support\Facades\DB; // Import the DB facade
+use Illuminate\Support\Facades\Log; // Import the Log facade
 
 class AdminController extends Controller
 {
@@ -28,14 +29,14 @@ class AdminController extends Controller
          // Perform the INNER JOIN between nba4 and teams based on team_id and id
          $teamsWithNba4 = DB::table('nba4s')
          ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-         ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
+         ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
          ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
          ->get();
 
           // Perform the INNER JOIN between nba4 and teams based on team_id and id
           $teamsWithNba4_yesterday = DB::table('nba4s')
           ->join('teams', 'nba4s.team_id', '=', 'teams.id')
-          ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
+          ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
           ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
           ->get();
 
@@ -151,6 +152,7 @@ class AdminController extends Controller
                   'favs' => null,
                   'dogs' => null,
                   'dup_line' => null,
+                  'foe' => null,
                   'foe_play' => null,
                   'series' => null,
                   'status' => null,
@@ -180,6 +182,7 @@ class AdminController extends Controller
                   'favs' => null,
                   'dogs' => null,
                   'dup_line' => null,
+                  'foe' => null,
                   'foe_play' => null,
                   'series' => null,
                   'status' => null,
@@ -265,8 +268,34 @@ public function nba4update(Request $request)
     ]);
 
     try {
-        // For foe_play column updates, handle differently
-        if ($validated['column'] === 'foe_play') {
+        // For foe column updates, handle differently
+        if ($validated['column'] === 'foe') {
+            // Convert empty string to null for foe field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the foe field directly
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+            
+            return response()->json(['success' => true, 'message' => 'Foe updated successfully']);
+                
+        } elseif ($validated['column'] === 'foe_play') {
             // Convert empty string to null for foe_play field
             $value = empty($validated['value']) ? null : $validated['value'];
             
@@ -337,21 +366,49 @@ public function nba4update(Request $request)
             if ($updated === 0) {
                 return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
             }
-        } else {
-            // For other columns, use the original logic
-            // Find the team by ID from the nba4s table
-            $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+        } elseif ($validated['column'] === 'Active') {
+            // Handle Active column updates using primary key id
+            $value = empty($validated['value']) ? 'no' : $validated['value'];
 
-            // Check if the team exists before trying to update
-            if (!$team) {
-                return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Team not found or game is not today'], 404);
             }
 
-            // Perform the dynamic update on the specific column
-            DB::table('nba4s')
-                ->where('team_id', $validated['id'])
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['Active' => $value]);
+
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+        } else {
+            // For other columns, use the nba4s.id (primary key) to update
+            // The id being sent is nba4s_id, not team_id
+            $record = DB::table('nba4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+
+            // Check if the record exists before trying to update
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+
+            // Perform the dynamic update on the specific column using nba4s.id
+            $updated = DB::table('nba4s')
+                ->where('id', $validated['id'])
                 ->where('game', 'today')
                 ->update([$validated['column'] => $validated['value']]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
         }
 
         // Return a success response
@@ -380,6 +437,8 @@ public function fetchSettings_nba4(Request $request) {
             <tr>
                 <th>Middle Text</th>
                 <th>Date</th>
+                <th>Win</th>
+                <th>Loss</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -389,6 +448,8 @@ public function fetchSettings_nba4(Request $request) {
             $output .= '<tr>
                 <td>' . $employee->line . '</td>
                 <td>' . $employee->home . '</td>
+                <td>' . $employee->away . '</td>
+                <td>' . $employee->day . '</td>
                 <td>
                     <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
                 </td>
@@ -423,7 +484,9 @@ public function updateSettings_nba4(Request $request) {
     // Prepare the data to be updated
     $empData = [
         'line' => $request->middletext_today,
-        'home' => $request->date_today
+        'home' => $request->date_today,
+        'away' => $request->win_today,
+        'day' => $request->loss_today
     ];
 
     // Update the record in the database

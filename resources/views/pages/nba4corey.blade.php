@@ -27,14 +27,26 @@
     padding: 4.5rem 7rem;
     display: flex;
 }
+.sports-data-header h2 {
+    color: white;
+    text-align: center;
+    padding-top: 0px;
+    font-size: 40px;
+    margin: 10px 0px;
+}
+
 .sports-data-header span{
     color:white;
     font-weight: 900;
     font-size: 21px;
     text-align: center;
 }
-.sports-flex-start{
+.sports-flex-start {
+    display: flex;
     align-content: center;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
 }
 .sports-flex-center{
     align-content: center;
@@ -61,14 +73,14 @@ a:hover{
 }
 .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
  {
-    width: 12.5%;
+    width: 11.11%;
     height: 30px;
    padding-top: 25px;
    padding-bottom: 25px;
    justify-content: center;
 }
 .nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
-   width: 12.5%;
+   width: 11.11%;
    height: 30px;
    padding-top: 25px;
    padding-bottom: 25px;
@@ -88,6 +100,18 @@ a:hover{
    height: 40px;
     margin-top: 20px;
     margin-bottom: 0px;
+    position: relative;
+}
+.nba-container07::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border: 3px solid white;
+    border-radius: 0px;
+    pointer-events: none;
 }
 .nba-image1 {
     width: 30px;
@@ -131,7 +155,7 @@ a:hover{
     .nba-container13,
     .nba-container14,
     .nba-container15 {
-        width: 12.5% !important;
+        width: 11.11% !important;
         height: unset !important;
         display: flex;
     }
@@ -144,7 +168,7 @@ a:hover{
     .nba-container24,
     .nba-container25 {
         display: flex;
-        width: 12.5% !important;
+        width: 11.11% !important;
         padding-top: 0px !important;
         padding-bottom: 0px !important;
     }
@@ -218,7 +242,7 @@ a:hover{
     .nba-container13,
     .nba-container14,
     .nba-container15 {
-        width: 12.5% !important;
+        width: 11.11% !important;
         height: unset !important;
         display: flex;
     }
@@ -231,9 +255,14 @@ a:hover{
     .nba-container24,
     .nba-container25 {
         display: flex;
-        width: 12.5% !important;
+        width: 11.11% !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
+    }
+
+    /* Hide Play On text on mobile, show only logo */
+    .nba-container22 .nba-text048 {
+        display: none !important;
     }
 
     .nba-text051 {
@@ -277,10 +306,54 @@ a:hover{
     }
 
     .sports-data-header {
-        padding: 1rem 2.2rem !important;
+        padding: 0.5rem 2rem !important;
+        flex-wrap: wrap;
     }
 
-    .sports-flex-start span,
+    .sports-flex-start {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-start span {
+        font-size: 7px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-start span:first-child {
+        font-size: 8px !important;
+        font-weight: bold !important;
+    }
+    
+    .sports-flex-center {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
+    .sports-flex-center h2 {
+        margin-bottom: 2px !important;
+    }
+    
+    .sports-flex-center span {
+        font-size: 6px !important;
+        line-height: 1.2 !important;
+    }
+    
+    .sports-flex-end {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 0 !important;
+    }
+    
     .sports-flex-end span {
         font-size: 8px !important;
     }
@@ -294,7 +367,6 @@ a:hover{
     }
     .sports-data-header .col-sm-4 {
         padding: 0px !important;
-
     }
     .image-left {
         margin-right: 0px !important;
@@ -593,7 +665,8 @@ a:hover{
     display: block;
 }
 .nba-filter-buttons {
-    margin: auto auto;
+    margin: 0;
+    text-align: left;
 }
 
 
@@ -644,6 +717,113 @@ a:hover{
 }
 
 
+/* 2025 YTD Wins Loss Section Styles */
+.ytd-wins-loss {
+    border-radius: 8px;
+    text-align: center;
+}
+
+.ytd-wins-loss .ytd-label {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.ytd-wins-loss .wins-loss-label {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.ytd-wins-loss .values-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.ytd-wins-loss .value-box {
+    background: white;
+    color: black;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 27px;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* Mobile responsive styles for YTD section */
+@media (max-width: 1024px) {
+    .ytd-wins-loss {
+        padding: 12px 0px !important;
+        border-radius: 4px;
+        min-width: 150px;
+        max-width: 150px;
+        margin: 0 auto;
+    }
+    
+    .ytd-wins-loss .ytd-label {
+        font-size: 6px;
+        line-height: 0px;
+        margin-bottom: 0px;
+        font-weight: bold;
+    }
+    
+    .ytd-wins-loss .wins-loss-label {
+        font-size: 5px;
+        line-height:0px;
+        margin-bottom: 0px;
+        font-weight: normal;
+    }
+    
+    .ytd-wins-loss .values-container {
+        gap: 4px;
+        margin-top: 3px;
+        flex-wrap: nowrap;
+    }
+    
+    .ytd-wins-loss .value-box {
+        padding: 1px;
+        border-radius: 2px;
+        min-width: 15px;
+        font-size: 15px;
+        font-weight: bold;
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+    .ytd-wins-loss {
+        padding: 0px;
+        min-width: 60px;
+        max-width: 80px;
+    }
+    
+    .ytd-wins-loss .ytd-label {
+        font-size: 5px;
+        padding: 8px !important;
+    }
+    
+    .ytd-wins-loss .wins-loss-label {
+        font-size: 4px;
+    }
+    
+    .ytd-wins-loss .value-box {
+        padding: 2px 3px;
+        font-size: 6px;
+        min-width: 12px;
+    }
+    
+    .ytd-wins-loss .values-container {
+        gap: 3px;
+    }
+}
+
 </style>
     <div>
 <div class="nba-container">
@@ -655,15 +835,22 @@ a:hover{
          </div> --}}
          <div class="sports-data-header">
             <div class="col-sm-4 sports-flex-start">
-                <span>OU</span>
+                <span style="cursor:pointer; color: #FF6600;" onclick="window.location.href='{{url('nba4core')}}';">Today</span>
+                <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
             </div>
             <div class="col-sm-4 sports-flex-center">
-                <h2>NBA 4 Point Play</h2>
-                <span id="middletext">{{ $zeroTeamData->first()->line ?? '' }}</span>
+                <h2>NBA 4 Core</h2>
+                <span id="middletext">{!! $zeroTeamData->first()->line ?? '' !!}</span>
             </div>
             <div class="col-sm-4 sports-flex-end">
-                <span style="cursor:pointer" onclick="window.location.href='{{url('nba4core')}}';">Today</span>
-                <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
+                <div class="ytd-wins-loss">
+                    <span class="ytd-label">2025 YTD</span>
+                    <span class="wins-loss-label">Wins Loss</span>
+                    <div class="values-container">
+                        <div class="value-box">{{ $zeroTeamData->first()->away ?? '0' }}</div>
+                        <div class="value-box">{{ $zeroTeamData->first()->day ?? '0' }}</div>
+                    </div>
+                </div>
             </div>
         </div>
      </div> 
@@ -672,9 +859,8 @@ a:hover{
         <button id="toggle-view" class="btn btn-primary">Show Active</button>
     </div>
 
-
- 
-    <div class="nba-container06">
+    <!-- Division-based view (default) -->
+      <div class="nba-container06" id="division-view">
         @php
             $divisions = [
                 'Atlantic' => asset('img/eastern_logo.png'),
@@ -704,13 +890,13 @@ a:hover{
                          <h1 class="nba-text025">Line</h1>
                      </div>
                      <div class="nba-container10">
+                         <h1 class="nba-text025">Foe</h1>
+                     </div>
+                     <div class="nba-container10">
                          <h1 class="nba-text025">Home</h1>
                      </div>
                      <div class="nba-container12">
                          <h1 class="nba-text025">Favs</h1>
-                     </div>
-                     <div class="nba-container12">
-                         <h1 class="nba-text025">Day</h1>
                      </div>
                      <div class="nba-container11">
                          <h1 class="nba-text025">Away</h1>
@@ -718,8 +904,13 @@ a:hover{
                      <div class="nba-container14">
                          <h1 class="nba-text025">Dogs</h1>
                      </div>
+                     <!-- Play On column -->
+                     <div class="nba-container12">
+                         <h1 class="nba-text025">Play On</h1>
+                     </div>
+                     <!-- Status column -->
                      <div class="nba-container15">
-                         <h1 class="nba-text025">Line</h1>
+                         <h1 class="nba-text025">Status</h1>
                      </div>
                  </div>
                  @php
@@ -738,14 +929,30 @@ a:hover{
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{!! $data->line !!}</h1>
                  </div>
+                 <!-- Foe column (displays opponent logo & name) -->
+                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     @php
+                         $foeTeam = null;
+                         if (isset($data->foe) && $data->foe) {
+                             $foeTeam = DB::table('teams')
+                                 ->where('id', $data->foe)
+                                 ->first();
+                         }
+                     @endphp
+                     @if($foeTeam)
+                         <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                             <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                             <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                         </div>
+                     @else
+                         <h1 class="nba-text044"></h1>
+                     @endif
+                 </div>
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{!! $data->home !!}</h1>
                  </div>
                  <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text048">{!! $data->favs !!}</h1>
-                 </div>
-                 <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text048">{!! $data->day !!}</h1>
                  </div>
                  <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text045">{!! $data->away !!}</h1>
@@ -753,12 +960,373 @@ a:hover{
                  <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text052">{!! $data->dogs !!}</h1>
                  </div>
+                 <!-- Play On (uses foe_play to show opponent logo & name, like NFL 4 Core) -->
+                 <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     @php
+                         $foePlayTeam = null;
+                         if (isset($data->foe_play) && $data->foe_play) {
+                             $foePlayTeam = DB::table('teams')
+                                 ->where('id', $data->foe_play)
+                                 ->first();
+                         }
+                     @endphp
+                     @if($foePlayTeam)
+                         <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                             <img alt="Play On" src="{{ asset($foePlayTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                             <span class="nba-text048" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</span>
+                         </div>
+                     @else
+                         <h1 class="nba-text048"></h1>
+                     @endif
+                 </div>
+                 <!-- Status (map status to icon like NFL 4 Core) -->
                  <div class="nba-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text053">{!! $data->line !!}</h1>
+                     @php
+                         $image_display = '';
+                         $is_image = true;
+                         switch ($data->status ?? '') {
+                             case 'Win':
+                                 $image_display = 'img/adds/money.png';
+                                 break;
+                             case 'Loss':
+                                 $image_display = 'img/adds/trash.png';
+                                 break;
+                             case 'Rain':
+                                 $image_display = 'img/adds/rain.png';
+                                 break;
+                             case 'Rain1':
+                                 $image_display = 'img/adds/rain1.png';
+                                 break;
+                             case 'Push':
+                                 $image_display = 'img/adds/push.png';
+                                 break;
+                             case 'Ghost':
+                                 $image_display = 'img/adds/ghost.png';
+                                 break;
+                             default:
+                                 $image_display = '';
+                                 $is_image = false;
+                                 break;
+                         }
+                     @endphp
+                     @if($is_image)
+                         <img alt="Status" src="{{ asset($image_display) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                     @else
+                         <h1 class="nba-text053"></h1>
+                     @endif
                  </div>
              </div>
          @endforeach
+     </div>
 
+     <!-- Series-based view (hidden by default) -->
+     <div class="nba-container06" id="series-view" style="display: none;">
+         @php
+             $currentDivision = '';
+         @endphp
+
+         <!-- Series 5 Section -->
+         @if($series5Teams->count() > 0)
+         <div style="margin-bottom: 30px; width: 100%;">
+             <div style="text-align: center; margin-bottom: 20px;">
+                 <h2 class="double-border">5 SERIES</h2>
+             </div>
+             @php $currentDivision = ''; @endphp
+             @foreach ($series5Teams as $index => $data)
+                 @if($data->division !== $currentDivision)
+                     @php $currentDivision = $data->division; @endphp
+                     <div class="nba-container07" style="height: 70px;">
+                         <div class="nba-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                             @php
+                                 $divisions = [
+                                     'Atlantic' => asset('img/eastern_logo.png'),
+                                     'Central' => asset('img/eastern_logo.png'),
+                                     'Southeast' => asset('img/eastern_logo.png'),
+                                     'Northwest' => asset('img/western_logo.png'),
+                                     'Pacific' => asset('img/western_logo.png'),
+                                     'Southwest' => asset('img/western_logo.png'),
+                                 ];
+                             @endphp
+                             <img src="{{ $divisions[$data->division] ?? asset('img/eastern_logo.png') }}" alt="{{ $data->division }} logo" class="nba-image-header image-left">
+                             <h1 class="nba-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
+                         </div>
+                         <div class="nba-container09">
+                             <h1 class="nba-text025">Line</h1>
+                         </div>
+                         <div class="nba-container10">
+                             <h1 class="nba-text025">Foe</h1>
+                         </div>
+                         <div class="nba-container10">
+                             <h1 class="nba-text025">Home</h1>
+                         </div>
+                         <div class="nba-container12">
+                             <h1 class="nba-text025">Favs</h1>
+                         </div>
+                         <div class="nba-container11">
+                             <h1 class="nba-text025">Away</h1>
+                         </div>
+                         <div class="nba-container14">
+                             <h1 class="nba-text025">Dogs</h1>
+                         </div>
+                         <div class="nba-container12">
+                             <h1 class="nba-text025">Play On</h1>
+                         </div>
+                         <div class="nba-container15">
+                             <h1 class="nba-text025">Status</h1>
+                         </div>
+                     </div>
+                 @endif
+                 <!-- Team row -->
+                 <div class="nba-container18" data-active="yes">
+                     <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
+                         <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
+                     </div>
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text044">{!! $data->line !!}</h1>
+                     </div>
+                     <!-- Foe column -->
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $foeTeam = null;
+                             if (isset($data->foe) && $data->foe) {
+                                 $foeTeam = DB::table('teams')
+                                     ->where('id', $data->foe)
+                                     ->first();
+                             }
+                         @endphp
+                         @if($foeTeam)
+                             <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                                 <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                             </div>
+                         @else
+                             <h1 class="nba-text044"></h1>
+                         @endif
+                     </div>
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text044">{!! $data->home !!}</h1>
+                     </div>
+                     <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text048">{!! $data->favs !!}</h1>
+                     </div>
+                     <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text045">{!! $data->away !!}</h1>
+                     </div>
+                     <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text052">{!! $data->dogs !!}</h1>
+                     </div>
+                     <!-- Play On -->
+                     <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $foePlayTeam = null;
+                             if (isset($data->foe_play) && $data->foe_play) {
+                                 $foePlayTeam = DB::table('teams')
+                                     ->where('id', $data->foe_play)
+                                     ->first();
+                             }
+                         @endphp
+                         @if($foePlayTeam)
+                             <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                                 <img alt="Play On" src="{{ asset($foePlayTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                                 <span class="nba-text048" style="font-size: 11px; font-weight: 900;">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</span>
+                             </div>
+                         @else
+                             <h1 class="nba-text048"></h1>
+                         @endif
+                     </div>
+                     <!-- Status -->
+                     <div class="nba-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $image_display = '';
+                             $is_image = true;
+                             switch ($data->status ?? '') {
+                                 case 'Win':
+                                     $image_display = 'img/adds/money.png';
+                                     break;
+                                 case 'Loss':
+                                     $image_display = 'img/adds/trash.png';
+                                     break;
+                                 case 'Rain':
+                                     $image_display = 'img/adds/rain.png';
+                                     break;
+                                 case 'Rain1':
+                                     $image_display = 'img/adds/rain1.png';
+                                     break;
+                                 case 'Push':
+                                     $image_display = 'img/adds/push.png';
+                                     break;
+                                 case 'Ghost':
+                                     $image_display = 'img/adds/ghost.png';
+                                     break;
+                                 default:
+                                     $image_display = '';
+                                     $is_image = false;
+                                     break;
+                             }
+                         @endphp
+                         @if($is_image)
+                             <img alt="Status" src="{{ asset($image_display) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                         @else
+                             <h1 class="nba-text053"></h1>
+                         @endif
+                     </div>
+                 </div>
+             @endforeach
+         </div>
+         @endif
+
+         <!-- Series 4 Section -->
+         @if($series4Teams->count() > 0)
+         <div style="margin-bottom: 30px; width: 100%;">
+             <div style="text-align: center; margin-bottom: 20px;">
+                 <h2 class="double-border">4 SERIES</h2>
+             </div>
+             @php $currentDivision = ''; @endphp
+             @foreach ($series4Teams as $index => $data)
+                 @if($data->division !== $currentDivision)
+                     @php $currentDivision = $data->division; @endphp
+                     <div class="nba-container07" style="height: 70px;">
+                         <div class="nba-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                             @php
+                                 $divisions = [
+                                     'Atlantic' => asset('img/eastern_logo.png'),
+                                     'Central' => asset('img/eastern_logo.png'),
+                                     'Southeast' => asset('img/eastern_logo.png'),
+                                     'Northwest' => asset('img/western_logo.png'),
+                                     'Pacific' => asset('img/western_logo.png'),
+                                     'Southwest' => asset('img/western_logo.png'),
+                                 ];
+                             @endphp
+                             <img src="{{ $divisions[$data->division] ?? asset('img/eastern_logo.png') }}" alt="{{ $data->division }} logo" class="nba-image-header image-left">
+                             <h1 class="nba-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $data->division }}</h1>
+                         </div>
+                         <div class="nba-container09">
+                             <h1 class="nba-text025">Line</h1>
+                         </div>
+                         <div class="nba-container10">
+                             <h1 class="nba-text025">Foe</h1>
+                         </div>
+                         <div class="nba-container10">
+                             <h1 class="nba-text025">Home</h1>
+                         </div>
+                         <div class="nba-container12">
+                             <h1 class="nba-text025">Favs</h1>
+                         </div>
+                         <div class="nba-container11">
+                             <h1 class="nba-text025">Away</h1>
+                         </div>
+                         <div class="nba-container14">
+                             <h1 class="nba-text025">Dogs</h1>
+                         </div>
+                         <div class="nba-container12">
+                             <h1 class="nba-text025">Play On</h1>
+                         </div>
+                         <div class="nba-container15">
+                             <h1 class="nba-text025">Status</h1>
+                         </div>
+                     </div>
+                 @endif
+                 <!-- Team row -->
+                 <div class="nba-container18" data-active="yes">
+                     <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
+                         <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
+                     </div>
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text044">{!! $data->line !!}</h1>
+                     </div>
+                     <!-- Foe column -->
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $foeTeam = null;
+                             if (isset($data->foe) && $data->foe) {
+                                 $foeTeam = DB::table('teams')
+                                     ->where('id', $data->foe)
+                                     ->first();
+                             }
+                         @endphp
+                         @if($foeTeam)
+                             <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                                 <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                             </div>
+                         @else
+                             <h1 class="nba-text044"></h1>
+                         @endif
+                     </div>
+                     <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text044">{!! $data->home !!}</h1>
+                     </div>
+                     <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text048">{!! $data->favs !!}</h1>
+                     </div>
+                     <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text045">{!! $data->away !!}</h1>
+                     </div>
+                     <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         <h1 class="nba-text052">{!! $data->dogs !!}</h1>
+                     </div>
+                     <!-- Play On -->
+                     <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $foePlayTeam = null;
+                             if (isset($data->foe_play) && $data->foe_play) {
+                                 $foePlayTeam = DB::table('teams')
+                                     ->where('id', $data->foe_play)
+                                     ->first();
+                             }
+                         @endphp
+                         @if($foePlayTeam)
+                             <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                                 <img alt="Play On" src="{{ asset($foePlayTeam->logo) }}"
+                                      style="width: 26px; height: 26px; object-fit: contain;">
+                                 <span class="nba-text048" style="font-size: 11px; font-weight: 900;">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</span>
+                             </div>
+                         @else
+                             <h1 class="nba-text048"></h1>
+                         @endif
+                     </div>
+                     <!-- Status -->
+                     <div class="nba-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                         @php
+                             $image_display = '';
+                             $is_image = true;
+                             switch ($data->status ?? '') {
+                                 case 'Win':
+                                     $image_display = 'img/adds/money.png';
+                                     break;
+                                 case 'Loss':
+                                     $image_display = 'img/adds/trash.png';
+                                     break;
+                                 case 'Rain':
+                                     $image_display = 'img/adds/rain.png';
+                                     break;
+                                 case 'Rain1':
+                                     $image_display = 'img/adds/rain1.png';
+                                     break;
+                                 case 'Push':
+                                     $image_display = 'img/adds/push.png';
+                                     break;
+                                 case 'Ghost':
+                                     $image_display = 'img/adds/ghost.png';
+                                     break;
+                                 default:
+                                     $image_display = '';
+                                     $is_image = false;
+                                     break;
+                             }
+                         @endphp
+                         @if($is_image)
+                             <img alt="Status" src="{{ asset($image_display) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                         @else
+                             <h1 class="nba-text053"></h1>
+                         @endif
+                     </div>
+                 </div>
+             @endforeach
+         </div>
+         @endif
      </div>
      
      <div class="nba-container18" style="display: flex;" id="total1">
@@ -886,29 +1454,32 @@ function updateTotalVisibility() {
 
     // Toggle the view button functionality
     $('#toggle-view').on('click', function () {
-        var isActiveView = $(this).text() === "View Active"; // Check if currently active teams are being shown
-
-        if (isActiveView) {
-            // Show only active teams
-            $('.nba-container18').each(function () {
-                if ($(this).data('active') === 'yes') {
-                    $(this).css('display', 'flex'); // Set display to flex for active teams
-                } else {
-                    $(this).css('display', 'none'); // Hide non-active teams
-                }
+        var currentText = $(this).text().trim();
+        console.log('Button clicked, current text:', currentText);
+        console.log('Division view exists:', $('#division-view').length);
+        console.log('Series view exists:', $('#series-view').length);
+        
+        if (currentText === "View Active" || currentText === "Show Active") {
+            // Show series-based view (active teams only)
+            console.log('Switching to series view');
+            $('#division-view').fadeOut(300, function() {
+                $('#series-view').fadeIn(300);
+                // Adjust margin-top when switching to series view
+                $('#series-view').css('margin-top', '21px');
             });
             $(this).text("View All");
         } else {
-            // Show all teams
-            $('.nba-container18').css('display', 'flex'); // Set display to flex for all teams
+            // Show division-based view (all teams)
+            console.log('Switching to division view');
+            $('#series-view').fadeOut(300, function() {
+                $('#division-view').fadeIn(300);
+                // Remove margin-top when switching back to division view
+                $('#series-view').css('margin-top', '0px');
+            });
             $(this).text("View Active");
         }
-
-        // Update division headers visibility
-        updateDivisionHeaders();
-        updateTotalVisibility();
     });
-
+    
     // Initial division headers update
     updateDivisionHeaders();
 
