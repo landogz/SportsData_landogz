@@ -56,6 +56,38 @@ class AdminController extends Controller
 // dd( $teamsWithNba4);
      return view('auth.admin.nba4', compact('teamsWithNba4','total', 'allTeamsWithNba4'), compact('teamsWithNba4_yesterday'));
   }
+
+    public function cbb4(){
+         // Perform the INNER JOIN between cbb4s and teams based on team_id and id
+         $teamsWithCbb4 = DB::table('cbb4s')
+         ->join('teams', 'cbb4s.team_id', '=', 'teams.id')
+         ->select('cbb4s.id as cbb4s_id', 'cbb4s.team_id', 'cbb4s.Active', 'cbb4s.line', 'cbb4s.home', 'cbb4s.away', 'cbb4s.day', 'cbb4s.favs', 'cbb4s.dogs', 'cbb4s.foe', 'cbb4s.foe_play', 'cbb4s.series', 'cbb4s.status', 'cbb4s.dup_line', 'cbb4s.game', 'cbb4s.Gtendy', 'cbb4s.GData', 'cbb4s.BoxesData', 'cbb4s.RushingStats', 'cbb4s.DaysOfWeek', 'cbb4s.scheduled_games', 'cbb4s.nextSingleGame', 'cbb4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
+         ->where('cbb4s.game', 'today') // Additional condition on 'game yday/today'
+         ->get();
+
+          // Perform the INNER JOIN between cbb4s and teams based on team_id and id
+          $teamsWithCbb4_yesterday = DB::table('cbb4s')
+          ->join('teams', 'cbb4s.team_id', '=', 'teams.id')
+          ->select('cbb4s.id as cbb4s_id', 'cbb4s.team_id', 'cbb4s.Active', 'cbb4s.line', 'cbb4s.home', 'cbb4s.away', 'cbb4s.day', 'cbb4s.favs', 'cbb4s.dogs', 'cbb4s.foe', 'cbb4s.foe_play', 'cbb4s.series', 'cbb4s.status', 'cbb4s.dup_line', 'cbb4s.game', 'cbb4s.Gtendy', 'cbb4s.GData', 'cbb4s.BoxesData', 'cbb4s.RushingStats', 'cbb4s.DaysOfWeek', 'cbb4s.scheduled_games', 'cbb4s.nextSingleGame', 'cbb4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
+          ->where('cbb4s.game', 'yesterday') // Additional condition on 'game yday/today'
+          ->get();
+
+          // Get all teams for Play On dropdown (CBB teams - league_id = 4, sport_id = 2)
+          $allTeamsWithCbb4 = DB::table('teams')
+              ->where('league_id', 4)
+              ->where('sport_id', 2)
+              ->select('id', 'team_id', 'team_name', 'logo')
+              ->orderBy('team_name', 'asc')
+              ->get();
+
+          // Perform the INNER JOIN between cbb4s and teams based on team_id and id
+          $total = DB::table('cbb4s')
+          ->where('cbb4s.team_id', '-1') // Additional condition on 'game yday/today'
+          ->get();
+
+// dd( $teamsWithCbb4);
+     return view('auth.admin.cbb4', compact('teamsWithCbb4','total', 'allTeamsWithCbb4'), compact('teamsWithCbb4_yesterday'));
+  }
   private function curl_get_request($url)
     {
         $ch = curl_init();
@@ -901,6 +933,856 @@ public function saveAllNba4Boxes(Request $request)
         
     } catch (\Exception $e) {
         \Log::error('Error saving all NBA4 boxes data: ' . $e->getMessage(), [
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving all teams boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+  public function cbb4clear(Request $request)
+  {
+      // Validate the incoming request
+      $validated = $request->validate([
+          'id' => 'required|string', // Ensure id is provided and is a string
+      ]);
+  
+      // Check if the request_id is "alldata"
+      if ($validated['id'] === 'alldata') {
+          // Update records where game is 'today' and team_id is not 0
+          DB::table('cbb4s')
+              ->where('game', 'today')
+              ->where('team_id', '!=', 0)
+              ->where('team_id', '!=', -1)
+              ->update([
+                  'line' => null,
+                  'home' => null,
+                  'away' => null,
+                  'day' => null,
+                  'favs' => null,
+                  'dogs' => null,
+                  'dup_line' => null,
+                  'foe' => null,
+                  'foe_play' => null,
+                  'series' => null,
+                  'status' => null,
+                  'Active' => 'no',
+              ]);
+  
+          // Return a success response for clearing data with game = 'today' and team_id != 0
+          return response()->json(['success' => true, 'message' => 'Data cleared successfully for game = today and team_id != 0']);
+      }
+  
+      // For other cases, where specific team data needs to be cleared
+      $team = DB::table('cbb4s')
+          ->where('team_id', $validated['id'])
+          ->where('game', 'today')
+          ->first();
+  
+      if ($team) {
+          // Update the specific team record to clear data
+          DB::table('cbb4s')
+              ->where('team_id', $validated['id'])
+              ->where('game', 'today')
+              ->update([
+                  'line' => null,
+                  'home' => null,
+                  'away' => null,
+                  'day' => null,
+                  'favs' => null,
+                  'dogs' => null,
+                  'dup_line' => null,
+                  'foe' => null,
+                  'foe_play' => null,
+                  'series' => null,
+                  'status' => null,
+              ]);
+  
+          // Return a success response for clearing the team data
+          return response()->json(['success' => true, 'message' => 'Team data cleared successfully']);
+      }
+  
+      // Return an error if the team does not exist
+      return response()->json(['success' => false, 'message' => 'Team not found or game is not today']);
+  }
+  
+
+public function setyesterday_cbb4(Request $request)
+{
+    // Validate the incoming request, ensuring the action is legitimate
+    $validated = $request->validate([
+        '_token' => 'required',  // Ensure CSRF token is valid
+    ]);
+
+    // Step 1: Delete all existing records where 'game' column is 'yesterday'
+    $deleted = DB::table('cbb4s')
+        ->where('game', 'yesterday')
+        ->delete();
+
+    // Step 2: Update all records and set the 'game' column to 'yesterday' for the old data
+    $updated = DB::table('cbb4s')
+        ->where('team_id', '!=', -1) // Ensure team_id = -1 is not updated
+        ->update([
+            'game' => 'yesterday',  // Set the game column to 'yesterday' for all records
+        ]);
+
+    // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
+    $copied = DB::table('cbb4s')
+        ->select('team_id', 'Active', 'line', 'home', 'away', 'day', 'favs', 'dogs', 'dup_line', 'series', 'Gtendy', 'Gdata', 'BoxesData', 'RushingStats', 'DaysOfWeek', 'scheduled_games', 'nextSingleGame', 'scheduled_nextgames')  // Select all fields to copy
+        ->where('team_id', '!=', -1) // Exclude team_id = -1
+        ->get()
+        ->each(function ($record) {
+            // Prepare data for insertion
+            $newData = [
+                'team_id' => $record->team_id,  // Copy the team_id
+                'Active' => $record->Active ?? 'no',  // Copy Active (default 'no')
+                'line' => ($record->team_id == 0) ? $record->line : null,  // Copy line if team_id is 0
+                'home' => ($record->team_id == 0) ? $record->home : null,  // Copy home if team_id is 0
+                'away' => $record->away ?? null,  // Copy away
+                'day' => $record->day ?? null,  // Copy day
+                'favs' => $record->favs ?? null,  // Copy favs
+                'dogs' => $record->dogs ?? null,  // Copy dogs
+                'dup_line' => $record->dup_line ?? null,  // Copy dup_line
+                'series' => $record->series ?? null,  // Copy series
+                'Gtendy' => $record->Gtendy ?? null,  // Copy Gtendy
+                'Gdata' => $record->Gdata ?? null,  // Copy Gdata
+                'BoxesData' => $record->BoxesData ?? null,  // Copy BoxesData
+                'RushingStats' => $record->RushingStats ?? null,  // Copy RushingStats
+                'DaysOfWeek' => $record->DaysOfWeek ?? null,  // Copy DaysOfWeek
+                'scheduled_games' => $record->scheduled_games ?? null,  // Copy scheduled_games
+                'nextSingleGame' => $record->nextSingleGame ?? null,  // Copy nextSingleGame
+                'scheduled_nextgames' => $record->scheduled_nextgames ?? null,  // Copy scheduled_nextgames
+                'game' => 'today',  // Set the game column to 'today' for the new record
+            ];
+
+            // Insert a new record with the specified data
+            DB::table('cbb4s')->insert($newData);
+        });
+
+    // Check if the update and copy were successful
+    if ($updated && $copied) {
+        return response()->json(['success' => true, 'message' => 'All game dates updated to yesterday, and new records created']);
+    } else {
+        return response()->json(['success' => false, 'message' => 'No records were updated or copied']);
+    }
+}
+
+
+public function cbb4update(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required', // Just require the id to be present
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'nullable',  // Allow null/empty values
+    ]);
+
+    try {
+        // For foe column updates, handle differently
+        if ($validated['column'] === 'foe') {
+            // Convert empty string to null for foe field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the foe field directly
+            $updated = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+            
+            return response()->json(['success' => true, 'message' => 'Foe updated successfully']);
+                
+        } elseif ($validated['column'] === 'foe_play') {
+            // Convert empty string to null for foe_play field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the foe_play field directly
+            $updated = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe_play' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+                
+        } elseif ($validated['column'] === 'status') {
+            // Convert empty string to null for status field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the status field directly
+            $updated = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['status' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+
+        } elseif ($validated['column'] === 'series') {
+            // Convert empty string to null for series field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Check if record exists first
+            $record = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+            
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+            
+            // Update the series field directly
+            $updated = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['series' => $value]);
+            
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+        } elseif ($validated['column'] === 'Active') {
+            // Handle Active column updates using primary key id
+            $value = empty($validated['value']) ? 'no' : $validated['value'];
+
+            $record = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Team not found or game is not today'], 404);
+            }
+
+            $updated = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['Active' => $value]);
+
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+        } else {
+            // For other columns, use the cbb4s.id (primary key) to update
+            // The id being sent is cbb4s_id, not team_id
+            $record = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->first();
+
+            // Check if the record exists before trying to update
+            if (!$record) {
+                return response()->json(['success' => false, 'message' => 'Record not found with id: ' . $validated['id']], 404);
+            }
+
+            // Update the specific column
+            $updateData = [$validated['column'] => $validated['value']];
+            $updated = DB::table('cbb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update($updateData);
+
+            if ($updated === 0) {
+                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
+            }
+        }
+
+        return response()->json(['success' => true, 'message' => 'Data updated successfully']);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' => 'Error updating data: ' . $e->getMessage()], 500);
+    }
+}
+
+public function fetchSettings_cbb4(Request $request) {
+    // Get the 'game' parameter from the request, default to 'today' if not provided
+    $game = $request->get('game');
+    
+    // Query to fetch records based on the team_id and game date
+    $employees = DB::table('cbb4s')
+        ->where('team_id', 0)
+        ->where('game', $game)  // Filter based on 'game' column (today or yesterday)
+        ->get();
+
+    // Generate the HTML output
+    $output = '';
+    if ($employees->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings">
+        <thead> 
+            <tr>
+                <th>Middle Text</th>
+                <th>Date</th>
+                <th>Win</th>
+                <th>Loss</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>';
+        
+        foreach ($employees as $employee) {
+            $output .= '<tr>
+                <td>' . $employee->line . '</td>
+                <td>' . $employee->home . '</td>
+                <td>' . $employee->away . '</td>
+                <td>' . $employee->day . '</td>
+                <td>
+                    <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+            </tr>';
+        }
+        $output .= '</tbody></table>';
+    } else {
+        $output = '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+
+    return response()->json($output);
+}
+
+
+
+public function editSettings_cbb4(Request $request) {
+    // Get the ID from the request
+    $id = $request->id;
+
+    // Use the where method to find the record by ID
+    $emp = DB::table('cbb4s')->where('id', $id)->first();  // Use first() to get a single record
+
+    // Return the record as a JSON response
+    return response()->json($emp);
+}
+
+
+   // Update header ajax request
+public function updateSettings_cbb4(Request $request) {
+    // Prepare the data to be updated
+    $empData = [
+        'line' => $request->middletext_today,
+        'home' => $request->date_today,
+        'away' => $request->win_today,
+        'day' => $request->loss_today
+    ];
+
+    // Update the record in the database
+    $updated = DB::table('cbb4s')->where('id', $request->header_id)->update($empData);
+
+    // Check if update was successful
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Settings updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update settings.'
+        ]);
+    }
+}
+
+public function getCbb4Teams()
+{
+    try {
+        $teams = DB::table('teams')
+            ->where('league_id', 4)
+            ->where('sport_id', 2)
+            ->select('id', 'team_id', 'team_name', 'team_fullname', 'team_abbreviation', 'logo')
+            ->orderBy('team_name')
+            ->get();
+        
+        return response()->json([
+            'success' => true,
+            'teams' => $teams
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading teams: ' . $e->getMessage(),
+            'teams' => []
+        ], 500);
+    }
+}
+
+public function getCbb4Boxes($id)
+{
+    try {
+        // Get the team data with BoxesData, RushingStats, ScheduledGames, and DaysOfWeek
+        // $id is team_id from teams table, so we use team_id to find the cbb4s record
+        $team = DB::table('cbb4s')
+            ->select('id', 'team_id', 'BoxesData', 'RushingStats', 'scheduled_games', 'DaysOfWeek')
+            ->where('team_id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$team) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Team not found'
+            ], 404);
+        }
+        
+        // Parse BoxesData JSON
+        $boxesData = [];
+        if ($team->BoxesData) {
+            $decoded = json_decode($team->BoxesData, true);
+            if ($decoded && is_array($decoded)) {
+                $boxesData = $decoded;
+            }
+        }
+        
+        // Parse RushingStats JSON and add to boxesData
+        if ($team->RushingStats) {
+            $rushingDecoded = json_decode($team->RushingStats, true);
+            if ($rushingDecoded && is_array($rushingDecoded)) {
+                $boxesData['rushing_stats'] = $rushingDecoded;
+            }
+        }
+        
+        // Parse ScheduledGames JSON and add to boxesData
+        if ($team->scheduled_games) {
+            $scheduledDecoded = json_decode($team->scheduled_games, true);
+            if ($scheduledDecoded && is_array($scheduledDecoded)) {
+                $boxesData['scheduled_games'] = $scheduledDecoded;
+            }
+        }
+        
+        // Parse DaysOfWeek JSON and add to boxesData
+        if ($team->DaysOfWeek) {
+            $dowDecoded = json_decode($team->DaysOfWeek, true);
+            if ($dowDecoded && is_array($dowDecoded)) {
+                $boxesData['days_of_week'] = $dowDecoded;
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $boxesData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveCbb4Boxes(Request $request, $id)
+{
+    try {
+        $boxesData = $request->input('boxes_data', []);
+        
+        if (empty($boxesData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data provided to save'
+            ], 400);
+        }
+        
+        // Extract RushingStats from boxesData
+        $rushingStats = [];
+        if (isset($boxesData['rushing_stats']) && is_array($boxesData['rushing_stats'])) {
+            $rushingStats = $boxesData['rushing_stats'];
+            unset($boxesData['rushing_stats']); // Remove from boxesData
+        }
+        
+        // Extract ScheduledGames from boxesData
+        $scheduledGames = [];
+        if (isset($boxesData['scheduled_games']) && is_array($boxesData['scheduled_games'])) {
+            $scheduledGames = $boxesData['scheduled_games'];
+            unset($boxesData['scheduled_games']); // Remove from boxesData
+        }
+        
+        // Extract DaysOfWeek from boxesData
+        $daysOfWeek = [];
+        if (isset($boxesData['days_of_week']) && is_array($boxesData['days_of_week'])) {
+            $daysOfWeek = $boxesData['days_of_week'];
+            unset($boxesData['days_of_week']); // Remove from boxesData
+        }
+        
+        // Convert to JSON
+        $boxesDataJson = json_encode($boxesData);
+        $rushingStatsJson = json_encode($rushingStats); // Always encode, even if empty
+        $scheduledGamesJson = json_encode($scheduledGames); // Always encode, even if empty
+        $daysOfWeekJson = json_encode($daysOfWeek); // Always encode, even if empty
+        
+        // Find the record first to verify it exists
+        // $id is team_id from teams table, so we use team_id to find the cbb4s record
+        $record = DB::table('cbb4s')
+            ->where('team_id', $id)
+            ->where('game', 'today')
+            ->first();
+        
+        if (!$record) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Record not found for team_id: ' . $id
+            ], 404);
+        }
+        
+        // Prepare update data
+        $updateData = ['BoxesData' => $boxesDataJson];
+        if ($rushingStatsJson !== null) {
+            $updateData['RushingStats'] = $rushingStatsJson;
+        }
+        if ($scheduledGamesJson !== null) {
+            $updateData['scheduled_games'] = $scheduledGamesJson;
+        }
+        if ($daysOfWeekJson !== null) {
+            $updateData['DaysOfWeek'] = $daysOfWeekJson;
+        }
+        
+        // Update the BoxesData, RushingStats, and scheduled_games columns
+        // Use team_id to update the record
+        $updated = DB::table('cbb4s')
+            ->where('team_id', $id)
+            ->where('game', 'today')
+            ->update($updateData);
+        
+        if ($updated === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update database. BoxesData, RushingStats, or scheduled_games column may not exist. Please run migration.'
+            ], 500);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Boxes data saved successfully',
+            'data' => array_merge($boxesData, ['rushing_stats' => $rushingStats, 'scheduled_games' => $scheduledGames, 'days_of_week' => $daysOfWeek])
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving CBB4 boxes data: ' . $e->getMessage(), [
+            'id' => $id,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error saving boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function getAllCbb4Boxes()
+{
+    try {
+        // Define the specific team order by team_id (matching modal arrangement)
+        // team_id here refers to teams.id (which is cbb4s.team_id)
+        // Format: team_id => order_position (1-24)
+        // Fill in the actual team_id values from your cbb4s table (cbb4s.team_id = teams.id)
+        $teamOrderIds = [
+            // Replace these with your actual team_id values in the correct order:
+            760 => 1,   // Purdue (team_id from cbb4s table = teams.id)
+            799 => 2,   // Houston
+            923 => 3,   // Florida
+            724 => 4,   // UConn/Connecticut
+            725 => 5,   // St. John's/St. Johns
+            691 => 6,   // Duke
+            765 => 7,   // Michigan
+            876 => 8,   // BYU
+            925 => 9,   // Kentucky
+            713 => 10,  // Texas Tech
+            789 => 11,  // Louisville
+            912 => 12,  // UCLA
+            906 => 13,  // Arizona
+            933 => 14,  // Arkansas
+            928 => 15,  // Alabama
+            715 => 16,  // Iowa State
+            756 => 17,  // Illinois
+            922 => 18,  // Tennessee
+            722 => 19,  // Kansas
+            932 => 20,  // Auburn
+            978 => 21,  // Gonzaga
+            762 => 22,  // Michigan State
+            866 => 23,  // Creighton
+            758 => 24   // Wisconsin
+        ];
+        
+        // If teamOrderIds is empty, fetch team_id values dynamically from team names
+        if (empty($teamOrderIds)) {
+            $teamOrderNames = [
+                'Purdue', 'Houston', 'Florida', 'UConn', 'St. John\'s',
+                'Duke', 'Michigan', 'BYU', 'Kentucky', 'Texas Tech',
+                'Louisville', 'UCLA', 'Arizona', 'Arkansas', 'Alabama',
+                'Iowa State', 'Illinois', 'Tennessee', 'Kansas', 'Auburn',
+                'Gonzaga', 'Michigan State', 'Creighton', 'Wisconsin'
+            ];
+            
+            foreach ($teamOrderNames as $index => $teamName) {
+                $team = DB::table('teams')
+                    ->where('league_id', 4)
+                    ->where('sport_id', 2)
+                    ->where(function($query) use ($teamName) {
+                        $query->where('team_name', $teamName)
+                              ->orWhere('team_fullname', 'like', '%' . $teamName . '%');
+                        
+                        if ($teamName === 'UConn') {
+                            $query->orWhere('team_name', 'Connecticut')
+                                  ->orWhere('team_fullname', 'like', '%Connecticut%');
+                        } elseif ($teamName === 'St. John\'s') {
+                            $query->orWhere('team_name', 'St. Johns')
+                                  ->orWhere('team_name', 'St. John\'s')
+                                  ->orWhere('team_fullname', 'like', '%St. John%');
+                        }
+                    })
+                    ->first();
+                
+                if ($team) {
+                    $teamOrderIds[$team->id] = $index + 1;
+                }
+            }
+        }
+        
+        // Get all CBB teams with their boxes data
+        // Use groupBy to ensure we only get one record per team_id
+        $allTeams = DB::table('cbb4s')
+            ->join('teams', 'cbb4s.team_id', '=', 'teams.id')
+            ->select('cbb4s.id', 'cbb4s.team_id', 'cbb4s.BoxesData', 'cbb4s.RushingStats', 'cbb4s.scheduled_games', 'cbb4s.DaysOfWeek', 'cbb4s.Gtendy', 'cbb4s.GData', 'teams.team_name', 'teams.team_fullname', 'teams.logo', 'teams.team_id as teams_team_id', 'teams.id as teams_id')
+            ->where('cbb4s.game', 'today')
+            ->where('teams.league_id', 4)
+            ->where('teams.sport_id', 2)
+            ->get();
+        
+        // Remove duplicates by team_id (keep first occurrence) using groupBy
+        // This ensures each team_id appears only once
+        // Convert team_id to integer to ensure consistent grouping
+        $uniqueTeams = $allTeams->groupBy(function($item) {
+            return (int) $item->team_id;
+        })->map(function($group) {
+            return $group->first();
+        });
+        
+        // Sort teams according to the specified order using team_id
+        $sortedTeams = $uniqueTeams->sortBy(function($team) use ($teamOrderIds) {
+            $teamId = (int) $team->team_id; // This is teams.id (cbb4s.team_id = teams.id)
+            
+            // Check if this team_id is in our order list
+            if (isset($teamOrderIds[$teamId])) {
+                return $teamOrderIds[$teamId];
+            }
+            
+            // If not found in order list, put at the end
+            return 9999;
+        })->values();
+        
+        // Additional safeguard: track team_ids to prevent duplicates
+        $processedTeamIds = [];
+        $allTeamsData = [];
+        foreach ($sortedTeams as $team) {
+            $teamId = (int) $team->team_id;
+            
+            // Skip if we've already processed this team_id
+            if (in_array($teamId, $processedTeamIds)) {
+                continue;
+            }
+            
+            $processedTeamIds[] = $teamId;
+            $teamData = [
+                'team_id' => $team->team_id,
+                'team_name' => $team->team_name,
+                'team_fullname' => $team->team_fullname,
+                'logo' => $team->logo,
+            ];
+            
+            // Parse BoxesData JSON
+            if ($team->BoxesData) {
+                $decoded = json_decode($team->BoxesData, true);
+                if ($decoded && is_array($decoded)) {
+                    $teamData = array_merge($teamData, $decoded);
+                }
+            }
+            
+            // Parse RushingStats JSON
+            if ($team->RushingStats) {
+                $rushingDecoded = json_decode($team->RushingStats, true);
+                if ($rushingDecoded && is_array($rushingDecoded)) {
+                    $teamData['rushing_stats'] = $rushingDecoded;
+                }
+            }
+            
+            // Parse ScheduledGames JSON
+            if ($team->scheduled_games) {
+                $scheduledDecoded = json_decode($team->scheduled_games, true);
+                if ($scheduledDecoded && is_array($scheduledDecoded)) {
+                    $teamData['scheduled_games'] = $scheduledDecoded;
+                }
+            }
+            
+            // Parse DaysOfWeek JSON
+            if ($team->DaysOfWeek) {
+                $dowDecoded = json_decode($team->DaysOfWeek, true);
+                if ($dowDecoded && is_array($dowDecoded)) {
+                    $teamData['days_of_week'] = $dowDecoded;
+                }
+            }
+            
+            // Parse GData JSON
+            $gdata = [];
+            if ($team->GData) {
+                $gdataDecoded = json_decode($team->GData, true);
+                if ($gdataDecoded && is_array($gdataDecoded)) {
+                    $gdata = $gdataDecoded;
+                }
+            }
+            $teamData['gtendy'] = $team->Gtendy ?? '';
+            $teamData['gdata'] = $gdata;
+            
+            $allTeamsData[] = $teamData;
+        }
+        
+        return response()->json([
+            'success' => true,
+            'teams' => $allTeamsData
+        ]);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading all teams boxes data: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
+public function saveAllCbb4Boxes(Request $request)
+{
+    try {
+        // Read JSON data from request body (sent as application/json)
+        $requestData = $request->json()->all();
+        $teamsData = $requestData['teams_data'] ?? [];
+        
+        if (empty($teamsData) || !is_array($teamsData)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No teams data provided to save'
+            ], 400);
+        }
+        
+        $savedCount = 0;
+        $errors = [];
+        
+        foreach ($teamsData as $teamData) {
+            if (!isset($teamData['team_id'])) {
+                continue;
+            }
+            
+            $teamId = $teamData['team_id'];
+            
+            // Extract data for this team
+            $boxesData = [];
+            $rushingStats = [];
+            $scheduledGames = [];
+            $daysOfWeek = [];
+            
+            // Extract rushing_stats
+            if (isset($teamData['rushing_stats']) && is_array($teamData['rushing_stats'])) {
+                $rushingStats = $teamData['rushing_stats'];
+            }
+            
+            // Extract scheduled_games
+            if (isset($teamData['scheduled_games']) && is_array($teamData['scheduled_games'])) {
+                $scheduledGames = $teamData['scheduled_games'];
+            }
+            
+            // Extract days_of_week
+            if (isset($teamData['days_of_week']) && is_array($teamData['days_of_week'])) {
+                $daysOfWeek = $teamData['days_of_week'];
+            }
+            
+            // Extract tendencies (gtendy, gdata)
+            $gtendy = $teamData['gtendy'] ?? '';
+            $gdata = $teamData['gdata'] ?? [];
+            
+            // Extract boxes data (q3, all_foes, division_data)
+            if (isset($teamData['q3']) && is_array($teamData['q3'])) {
+                $boxesData['q3'] = $teamData['q3'];
+            }
+            if (isset($teamData['all_foes']) && is_array($teamData['all_foes'])) {
+                $boxesData['all_foes'] = $teamData['all_foes'];
+            }
+            if (isset($teamData['division_data']) && is_array($teamData['division_data'])) {
+                $boxesData['division_data'] = $teamData['division_data'];
+            }
+            
+            // Convert to JSON
+            $boxesDataJson = json_encode($boxesData);
+            $rushingStatsJson = json_encode($rushingStats);
+            $scheduledGamesJson = json_encode($scheduledGames);
+            $daysOfWeekJson = json_encode($daysOfWeek);
+            $gdataJson = json_encode($gdata);
+            
+            // Prepare update data
+            $updateData = [
+                'BoxesData' => $boxesDataJson,
+                'RushingStats' => $rushingStatsJson,
+                'scheduled_games' => $scheduledGamesJson,
+                'DaysOfWeek' => $daysOfWeekJson,
+                'Gtendy' => $gtendy,
+                'GData' => $gdataJson
+            ];
+            
+            // Update the record
+            $updated = DB::table('cbb4s')
+                ->where('team_id', $teamId)
+                ->where('game', 'today')
+                ->update($updateData);
+            
+            if ($updated !== false) {
+                $savedCount++;
+            } else {
+                $errors[] = "Failed to update team_id: $teamId";
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => "Successfully saved $savedCount team(s)",
+            'saved_count' => $savedCount,
+            'errors' => $errors
+        ]);
+        
+    } catch (\Exception $e) {
+        \Log::error('Error saving all CBB4 boxes data: ' . $e->getMessage(), [
             'trace' => $e->getTraceAsString()
         ]);
         

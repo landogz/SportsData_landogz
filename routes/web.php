@@ -223,6 +223,19 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::post('/nba4/save-all-boxes', [AdminController::class, 'saveAllNba4Boxes'])->name('nba4.saveAllBoxes')->middleware('auth');
 	Route::get('/nba4/get-teams', [AdminController::class, 'getNba4Teams'])->name('nba4.getTeams')->middleware('auth');
 
+	Route::get('/cbb4', [AdminController::class, 'cbb4'])->name('cbb4');
+	Route::post('/cbb4/cbb4update', 'AdminController@cbb4update')->name('cbb4.cbb4update');
+	Route::post('/cbb4/cbb4clear', 'AdminController@cbb4clear')->name('cbb4.cbb4clear');
+	Route::post('/cbb4/setyesterday_cbb4', 'AdminController@setyesterday_cbb4')->name('cbb4.setyesterday_cbb4');	
+	Route::get('/fetchSettings_cbb4', [AdminController::class, 'fetchSettings_cbb4'])->name('fetchSettings_cbb4');	
+	Route::get('/editSettings_cbb4', [AdminController::class, 'editSettings_cbb4'])->name('editSettings_cbb4');
+	Route::post('/updateSettings_cbb4', [AdminController::class, 'updateSettings_cbb4'])->name('updateSettings_cbb4');
+	Route::get('/cbb4/get-teams', [AdminController::class, 'getCbb4Teams'])->name('cbb4.getTeams')->middleware('auth');
+	Route::get('/cbb4/{id}/get-boxes', [AdminController::class, 'getCbb4Boxes'])->name('cbb4.getBoxes')->middleware('auth');
+	Route::post('/cbb4/{id}/save-boxes', [AdminController::class, 'saveCbb4Boxes'])->name('cbb4.saveBoxes')->middleware('auth');
+	Route::get('/cbb4/get-all-boxes', [AdminController::class, 'getAllCbb4Boxes'])->name('cbb4.getAllBoxes')->middleware('auth');
+	Route::post('/cbb4/save-all-boxes', [AdminController::class, 'saveAllCbb4Boxes'])->name('cbb4.saveAllBoxes')->middleware('auth');
+
 	Route::get('/nfl4', [AdminController::class, 'nfl4'])->name('nfl4')->middleware('auth');
 	Route::get('/nfl4test', [AdminController::class, 'nfl4test'])->name('nfl4test')->middleware('auth');
 	Route::post('/nfl4/nfl4update', 'AdminController@nfl4update')->name('nfl4.nfl4update')->middleware('auth');
