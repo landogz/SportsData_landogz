@@ -497,6 +497,12 @@
               <span>NBA 4 Core</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbb4') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CBB 4 Core</span>
+            </a>
+          </li>
         </ul>
       </li>
       
