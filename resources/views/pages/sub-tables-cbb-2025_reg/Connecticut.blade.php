@@ -1118,7 +1118,7 @@ document.addEventListener('DOMContentLoaded', function() {
         @endif
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 10px;margin-bottom: 10px;height: 229px;background-color: #d3dae4 !important;background-image: url(/img/CollegeBasketball/edit/cbb_floors/connecticut.jpg);background-size: cover;background-position: center;border: 2px solid #000E2F;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
+    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 10px;margin-bottom: 10px;height: 229px;background-color: #d3dae4 !important;background-image: url(/img/CollegeBasketball/edit/cbb_floors/CONNECTICUT.jpg);background-size: cover;background-position: center;border: 2px solid #000E2F;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
         
 
     </div>
@@ -1327,7 +1327,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div style="position: absolute; inset: 3px; border: 2px solid #E4002B; pointer-events: none;"></div>
         <div class="tendencies-blue-wrapper" style="padding: 0px; margin-top: 0px !important; display: flex; gap: 8px; align-items: flex-start; position: relative; z-index: 1;">
         <div style="width: 32%; flex-shrink: 0;">
-            <img src="{{ asset('img/CollegeBasketball/edit/con.png') }}" width="175" height="175" class="img-fluid" alt="" style="height: 124px;">
+            <img src="{{ asset('img/CollegeBasketball/edit/uconn.png') }}" width="175" height="175" class="img-fluid" alt="" style="height: 124px;">
         </div>
 
         @php
