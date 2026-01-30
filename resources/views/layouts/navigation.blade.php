@@ -205,12 +205,12 @@ select option:disabled {
                                 <!-- CBB MADNESS -->
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                        <span class="nav-link" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; line-height: 1.2; margin-bottom: 3px; cursor: default;">
+                                        <a class="nav-link" href="{{ url('cbbmadness2025') }}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 3px;">
                                             CBB
-                                        </span>
-                                        <span class="nav-link" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; line-height: 1.2; margin-bottom: 5px; cursor: default;">
+                                        </a>
+                                        <a class="nav-link" href="{{ url('cbbmadness2025') }}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             MADNESS
-                                        </span>
+                                        </a>
                                         <div style="font-size: 20px; line-height: 1; margin-top: 8px;">🏀</div>
                                     </div>
                                 </li>

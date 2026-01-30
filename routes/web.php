@@ -123,6 +123,7 @@ Route::get('/nbatouchdown2025', function() {
 });
 
 Route::get('/nbafastbreak2025', 'nbatouchdownController@index2025_reg');
+Route::get('/cbbmadness2025', 'cbbmadnessController@index2025_reg');
 
 Route::get('/nba2mins', 'NBAmins@index');
 Route::get('/nba2minsou', 'NBAmins@nba2minsou');
@@ -210,26 +211,26 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
     Route::post('/change-password', 'updatePassword')->name('change-password.update');
     Route::post('/logout', 'logout')->name('logout');
 
-	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4');
-	Route::post('/nba4/nba4update', 'AdminController@nba4update')->name('nba4.nba4update');
-	Route::post('/nba4/nba4clear', 'AdminController@nba4clear')->name('nba4.nba4clear');
-	Route::post('/nba4/setyesterday_nba4', 'AdminController@setyesterday_nba4')->name('nba4.setyesterday_nba4');	
-	Route::get('/fetchSettings_nba4', [AdminController::class, 'fetchSettings_nba4'])->name('fetchSettings_nba4');	
-	Route::get('/editSettings_nba4', [AdminController::class, 'editSettings_nba4'])->name('editSettings_nba4');
-	Route::post('/updateSettings_nba4', [AdminController::class, 'updateSettings_nba4'])->name('updateSettings_nba4');
+	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4')->middleware('auth');
+	Route::post('/nba4/nba4update', 'AdminController@nba4update')->name('nba4.nba4update')->middleware('auth');
+	Route::post('/nba4/nba4clear', 'AdminController@nba4clear')->name('nba4.nba4clear')->middleware('auth');
+	Route::post('/nba4/setyesterday_nba4', 'AdminController@setyesterday_nba4')->name('nba4.setyesterday_nba4')->middleware('auth');	
+	Route::get('/fetchSettings_nba4', [AdminController::class, 'fetchSettings_nba4'])->name('fetchSettings_nba4')->middleware('auth');	
+	Route::get('/editSettings_nba4', [AdminController::class, 'editSettings_nba4'])->name('editSettings_nba4')->middleware('auth');
+	Route::post('/updateSettings_nba4', [AdminController::class, 'updateSettings_nba4'])->name('updateSettings_nba4')->middleware('auth');
 	Route::get('/nba4/{id}/get-boxes', [AdminController::class, 'getNba4Boxes'])->name('nba4.getBoxes')->middleware('auth');
 	Route::post('/nba4/{id}/save-boxes', [AdminController::class, 'saveNba4Boxes'])->name('nba4.saveBoxes')->middleware('auth');
 	Route::get('/nba4/get-all-boxes', [AdminController::class, 'getAllNba4Boxes'])->name('nba4.getAllBoxes')->middleware('auth');
 	Route::post('/nba4/save-all-boxes', [AdminController::class, 'saveAllNba4Boxes'])->name('nba4.saveAllBoxes')->middleware('auth');
 	Route::get('/nba4/get-teams', [AdminController::class, 'getNba4Teams'])->name('nba4.getTeams')->middleware('auth');
 
-	Route::get('/cbb4', [AdminController::class, 'cbb4'])->name('cbb4');
-	Route::post('/cbb4/cbb4update', 'AdminController@cbb4update')->name('cbb4.cbb4update');
-	Route::post('/cbb4/cbb4clear', 'AdminController@cbb4clear')->name('cbb4.cbb4clear');
-	Route::post('/cbb4/setyesterday_cbb4', 'AdminController@setyesterday_cbb4')->name('cbb4.setyesterday_cbb4');	
-	Route::get('/fetchSettings_cbb4', [AdminController::class, 'fetchSettings_cbb4'])->name('fetchSettings_cbb4');	
-	Route::get('/editSettings_cbb4', [AdminController::class, 'editSettings_cbb4'])->name('editSettings_cbb4');
-	Route::post('/updateSettings_cbb4', [AdminController::class, 'updateSettings_cbb4'])->name('updateSettings_cbb4');
+	Route::get('/cbb4', [AdminController::class, 'cbb4'])->name('cbb4')->middleware('auth');
+	Route::post('/cbb4/cbb4update', 'AdminController@cbb4update')->name('cbb4.cbb4update')->middleware('auth');
+	Route::post('/cbb4/cbb4clear', 'AdminController@cbb4clear')->name('cbb4.cbb4clear')->middleware('auth');
+	Route::post('/cbb4/setyesterday_cbb4', 'AdminController@setyesterday_cbb4')->name('cbb4.setyesterday_cbb4')->middleware('auth');	
+	Route::get('/fetchSettings_cbb4', [AdminController::class, 'fetchSettings_cbb4'])->name('fetchSettings_cbb4')->middleware('auth');	
+	Route::get('/editSettings_cbb4', [AdminController::class, 'editSettings_cbb4'])->name('editSettings_cbb4')->middleware('auth');
+	Route::post('/updateSettings_cbb4', [AdminController::class, 'updateSettings_cbb4'])->name('updateSettings_cbb4')->middleware('auth');
 	Route::get('/cbb4/get-teams', [AdminController::class, 'getCbb4Teams'])->name('cbb4.getTeams')->middleware('auth');
 	Route::get('/cbb4/{id}/get-boxes', [AdminController::class, 'getCbb4Boxes'])->name('cbb4.getBoxes')->middleware('auth');
 	Route::post('/cbb4/{id}/save-boxes', [AdminController::class, 'saveCbb4Boxes'])->name('cbb4.saveBoxes')->middleware('auth');
@@ -281,20 +282,20 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/cfb-header-wings/get-combinations', [AdminController::class, 'getExistingCfbHeaderWingsCombinations'])->name('cfbHeaderWings.getExistingCombinations')->middleware('auth');
 
 
-	Route::post('/store', [AdminController::class, 'store'])->name('store');
+	Route::post('/store', [AdminController::class, 'store'])->name('store')->middleware('auth');
+	
+	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll')->middleware('auth');
+	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad')->middleware('auth');
+	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly')->middleware('auth');
+	Route::get('/fetchAll_misc', [AdminController::class, 'fetchAll_misc'])->name('fetchAll_misc')->middleware('auth');
+	Route::get('/fetchAll_misc_ou', [AdminController::class, 'fetchAll_misc_ou'])->name('fetchAll_misc_ou')->middleware('auth');
 
-	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
-	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
-	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
-	Route::get('/fetchAll_misc', [AdminController::class, 'fetchAll_misc'])->name('fetchAll_misc');
-	Route::get('/fetchAll_misc_ou', [AdminController::class, 'fetchAll_misc_ou'])->name('fetchAll_misc_ou');
 
-
-	Route::get('/fetchAll_yday', [AdminController::class, 'fetchAll_yday'])->name('fetchAll_yday');
-	Route::get('/fetchAll_bad_yday', [AdminController::class, 'fetchAll_bad_yday'])->name('fetchAll_bad_yday');
-	Route::get('/fetchAll_ugly_yday', [AdminController::class, 'fetchAll_ugly_yday'])->name('fetchAll_ugly_yday');
-	Route::get('/fetchAll_misc_yday', [AdminController::class, 'fetchAll_misc_yday'])->name('fetchAll_misc_yday');
-	Route::get('/fetchAll_misc_yday_ou', [AdminController::class, 'fetchAll_misc_yday_ou'])->name('fetchAll_misc_yday_ou');
+	Route::get('/fetchAll_yday', [AdminController::class, 'fetchAll_yday'])->name('fetchAll_yday')->middleware('auth');
+	Route::get('/fetchAll_bad_yday', [AdminController::class, 'fetchAll_bad_yday'])->name('fetchAll_bad_yday')->middleware('auth');
+	Route::get('/fetchAll_ugly_yday', [AdminController::class, 'fetchAll_ugly_yday'])->name('fetchAll_ugly_yday')->middleware('auth');
+	Route::get('/fetchAll_misc_yday', [AdminController::class, 'fetchAll_misc_yday'])->name('fetchAll_misc_yday')->middleware('auth');
+	Route::get('/fetchAll_misc_yday_ou', [AdminController::class, 'fetchAll_misc_yday_ou'])->name('fetchAll_misc_yday_ou')->middleware('auth');
 
 	// NFL SETTINGS
 

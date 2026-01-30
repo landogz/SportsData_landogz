@@ -1,0 +1,517 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class cbbmadnessController extends Controller
+{
+    public function index2025_reg(){
+        // Bypass authentication check - set to true to show data without login
+        $bypassAuth = true;
+
+        // Static data for CBB teams (mapped to teams.id / cbb4s.team_id)
+        // First 4 teams:
+        // 760 - Purdue
+        // 799 - Houston U
+        // 923 - Florida
+        // 724 - Connecticut
+        $teamIds = [
+            'PURDUE'       => 760,
+            'HOUSTON-U'    => 799,
+            'FLORIDA'      => 923,
+            'CONNECTICUT'  => 724,
+        ];
+
+        // Initialize data arrays with static data
+        $weatherData = [];
+        $injuriesData = [];
+        $marginsData = [];
+        $games = []; 
+        $teamStats = []; 
+        $tendenciesData = [];
+        $boxesData = [];
+        $rushingStatsData = [];
+
+        // DaysOfWeek data for each team
+        $daysOfWeekData = [];
+
+        // Static data for each team
+        foreach ($teamIds as $teamName => $teamId) {
+            // Get DaysOfWeek data from database using the correct database team ID
+            $daysOfWeek = [];
+            try {
+                $cbb4Record = DB::table('cbb4s')
+                    ->where('team_id', $teamId)
+                    ->where('game', 'today')
+                    ->first();
+
+                if ($cbb4Record && isset($cbb4Record->DaysOfWeek) && $cbb4Record->DaysOfWeek) {
+                    $daysOfWeekJson = json_decode($cbb4Record->DaysOfWeek, true);
+                    if (is_array($daysOfWeekJson)) {
+                        $daysOfWeek = $daysOfWeekJson;
+                    }
+                }
+            } catch (\Exception $e) {
+                // If database lookup fails, use empty array
+                $daysOfWeek = [];
+            }
+
+            $daysOfWeekData[$teamName] = $daysOfWeek;
+
+            // Get BoxesData, RushingStats, and Tendencies from database
+            $boxes = [];
+            $rushingStats = [];
+            $cbb4Record = null;
+            try {
+                $cbb4Record = DB::table('cbb4s')
+                    ->select('BoxesData', 'RushingStats', 'GData', 'Gtendy')
+                    ->where('team_id', $teamId)
+                    ->where('game', 'today')
+                    ->first();
+
+                if ($cbb4Record) {
+                    // Parse BoxesData JSON
+                    if ($cbb4Record->BoxesData) {
+                        $boxesDecoded = json_decode($cbb4Record->BoxesData, true);
+                        if (is_array($boxesDecoded)) {
+                            $boxes = $boxesDecoded;
+                        }
+                    }
+                    
+                    // Parse RushingStats JSON
+                    if ($cbb4Record->RushingStats) {
+                        $rushingDecoded = json_decode($cbb4Record->RushingStats, true);
+                        if (is_array($rushingDecoded)) {
+                            $rushingStats = $rushingDecoded;
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                // If database lookup fails, use empty arrays
+                $boxes = [];
+                $rushingStats = [];
+                $cbb4Record = null;
+            }
+
+            // Weather data (static)
+            $weatherData[$teamName] = [
+                'temperature' => '72°F',
+                'condition' => 'Clear',
+                'wind' => '5 mph',
+                'humidity' => '45%'
+            ];
+
+            // Injuries data (static)
+            $injuriesData[$teamName] = [
+                'injured_players' => [],
+                'total_injured' => 0
+            ];
+
+            // Margins data (static - empty for now)
+            $marginsData[$teamName] = [];
+
+            // Games data (static - upcoming games)
+            $games[$teamName] = [];
+
+            // Team stats (static - game results, 20 games)
+            $teamStats[$teamName] = $this->getStaticGameStats($teamName);
+
+            // Fetch tendencies data from database
+            if (isset($cbb4Record) && $cbb4Record && isset($cbb4Record->GData) && $cbb4Record->GData) {
+                $gdataDecoded = json_decode($cbb4Record->GData, true);
+                $tendenciesData[$teamName] = [
+                    'data' => $gdataDecoded,
+                    'gtendy' => $cbb4Record->Gtendy ?? 'G1'
+                ];
+            } else {
+                $tendenciesData[$teamName] = [
+                    'data' => null,
+                    'gtendy' => 'G1'
+                ];
+            }
+
+            // Boxes data from database
+            $boxesData[$teamName] = $boxes;
+
+            // Rushing stats from database - use decoded JSON directly
+            // The JSON structure: {"ppg":"1","fg_percent":"1","three_pt_percent":"1","right_3pt_percent":"1","asst":"1","topg":"1","su":"1-0","ats":"1-0","wins_2025":"68.5"}
+            $rushingStatsData[$teamName] = $rushingStats ?: [
+                'ppg' => '0',
+                'fg_percent' => '0.0',
+                'three_pt_percent' => '0',
+                'right_3pt_percent' => '0',
+                'asst' => '0',
+                'topg' => '0',
+                'su' => '0-0',
+                'ats' => '0-0',
+                'wins_2025' => '0'
+            ];
+        }
+
+        // Four core data (static)
+        $fourcore = (object)[
+            'win' => 0,
+            'loss' => 0,
+            'profit' => 0,
+            'date_week' => Carbon::now()
+        ];
+
+        $fourcorewinCount = $fourcore->win ?? 0;
+        $fourcorelossCount = $fourcore->loss ?? 0;
+        $fourcoreprofit = $fourcore->profit ?? 0;
+        $fourcorerecordDate = isset($fourcore->date_week) 
+            ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+            : 'Week 00';
+
+        // Static division data for Atlantic Division
+        $headerWingsData = [
+            'atlantic' => (object)[
+                'division_name' => 'Atlantic',
+                'division_full_name' => 'Atlantic Division',
+                'division_rank' => '1',
+                'su' => '0-0',
+                'ats' => '0-0',
+                'ou' => '0-0',
+                'non_div_hf' => '0-0',
+                'non_div_rf' => '0-0',
+                'non_div_hd' => '0-0',
+                'non_div_rd' => '0-0',
+                'vs_divisions' => json_encode([
+                    [
+                        'division' => 'Central',
+                        'hf' => '0-0',
+                        'rf' => '0-0',
+                        'hd' => '0-0',
+                        'rd' => '0-0'
+                    ],
+                    [
+                        'division' => 'Southeast',
+                        'hf' => '0-0',
+                        'rf' => '0-0',
+                        'hd' => '0-0',
+                        'rd' => '0-0'
+                    ],
+                    [
+                        'division' => 'Northwest',
+                        'hf' => '0-0',
+                        'rf' => '0-0',
+                        'hd' => '0-0',
+                        'rd' => '0-0'
+                    ]
+                ])
+            ]
+        ];
+
+        return view('pages.cbbtouchdown-2025_reg', compact(
+            'fourcorewinCount',
+            'fourcorelossCount',
+            'fourcorerecordDate',
+            'fourcoreprofit',
+            'weatherData',
+            'injuriesData',
+            'marginsData',
+            'games',
+            'teamStats',
+            'tendenciesData',
+            'boxesData',
+            'rushingStatsData',
+            'headerWingsData',
+            'daysOfWeekData',
+            'bypassAuth'
+        ));
+    }
+
+    private function getStaticGameStats($teamName)
+    {
+        $baseDate = Carbon::parse('2024-10-22');
+        $games = [];
+
+        // Map team names to team IDs for database lookup (CBB / cbb4s.team_id)
+        $teamIds = [
+            'PURDUE'       => 760,
+            'HOUSTON-U'    => 799,
+            'FLORIDA'      => 923,
+            'CONNECTICUT'  => 724,
+        ];
+
+        // Get the team_id for database lookup
+        $teamId = $teamIds[$teamName] ?? null;
+
+        // Get current team's division (team_information) for comparison
+        $currentTeamDivision = null;
+        try {
+            if ($teamId) {
+                $currentTeam = DB::table('teams')
+                    ->where('id', $teamId)
+                    ->first();
+                $currentTeamDivision = $currentTeam->team_information ?? null;
+            }
+        } catch (\Exception $e) {
+            // If lookup fails, division will remain null
+        }
+
+        // Try to get scheduled games from database
+        $scheduledGames = [];
+        try {
+            if ($teamId) {
+                // Get scheduled_games from cbb4s table using team_id
+                // cbb4s.team_id = teams.id
+                $cbb4Record = DB::table('cbb4s')
+                    ->join('teams', 'cbb4s.team_id', '=', 'teams.id')
+                    ->where('cbb4s.team_id', $teamId)
+                    ->where('cbb4s.game', 'today')
+                    ->select('cbb4s.*')
+                    ->first();
+
+                if ($cbb4Record && $cbb4Record->scheduled_games) {
+                    $scheduledGamesJson = json_decode($cbb4Record->scheduled_games, true);
+                    if (is_array($scheduledGamesJson)) {
+                        $scheduledGames = $scheduledGamesJson;
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            // If database lookup fails, fall back to empty array
+            $scheduledGames = [];
+        }
+
+        // Transform scheduled games from database format to expected format
+        if (!empty($scheduledGames)) {
+            foreach ($scheduledGames as $game) {
+                // Get opponent team name
+                // The game['team_id'] in JSON corresponds to teams.team_id
+                $opponentTeam = DB::table('teams')
+                    ->where('team_id', $game['team_id'])
+                    ->first();
+
+                $opponentName = $opponentTeam ? ($opponentTeam->team_name ?? $opponentTeam->team_fullname ?? '') : '';
+                $opponentAbbreviation = $opponentTeam ? ($opponentTeam->team_abbreviation ?? '') : '';
+                $opponentDivision = $opponentTeam->team_information ?? null;
+                
+                // Check if teams are in the same division
+                $isSameDivision = ($currentTeamDivision && $opponentDivision && $currentTeamDivision === $opponentDivision);
+                
+                // Build opponent string based on site
+                $site = $game['site'] ?? '';
+                $opponent = '';
+                if ($site === 'Home') {
+                    // Home: "vs [ABBREVIATION]"
+                    $opponent = 'vs ' . ($opponentAbbreviation ? strtoupper($opponentAbbreviation) : strtoupper($opponentName));
+                } elseif ($site === 'Away') {
+                    // Away: "@ [ABBREVIATION]"
+                    $opponent = '@ ' . ($opponentAbbreviation ? strtoupper($opponentAbbreviation) : ucwords(strtolower($opponentName)));
+                } else {
+                    // Fallback if site is not specified
+                    $opponent = $opponentAbbreviation ? strtoupper($opponentAbbreviation) : $opponentName;
+                }
+                
+                // Add dot (•) if teams are in the same division
+                if ($isSameDivision) {
+                    $opponent .= ' •';
+                }
+
+                // Transform to expected format
+                $games[] = [
+                    'opponent' => $opponent,
+                    'team_id' => (int)$game['team_id'],
+                    'team_abbreviation' => $opponentAbbreviation,
+                    'site' => $site,
+                    'foe_rest' => $game['foe_rest'] ?? '',
+                    'result' => $game['result'] ?? '',
+                    'pf_pa' => $game['pf_pa'] ?? '',
+                    'line' => $game['line'] ?? '',
+                    'role' => $game['role'] ?? '',
+                    'ou' => $game['ou'] ?? '',
+                    'ou_result' => $game['ou_result'] ?? '',
+                    'marg' => $game['marg'] ?? '',
+                    'rvng' => $game['rvng'] ?? '',
+                    'date' => $game['date'] ?? null,
+                ];
+            }
+        }
+
+        // Fallback to hardcoded data if no database data found
+        if (empty($games)) {
+        $gameData = [
+            'BROOKLYN-NETS' => [
+                ['opponent' => 'vs Miami',        'team_id' => 317, 'result' => 'W', 'pf_pa' => '112-108', 'line' => '-3', 'role' => 'HFL', 'ou' => '225', 'ou_result' => 'Und', 'rvng' => 'Y1'],
+                ['opponent' => '@Boston',         'team_id' => 314, 'result' => 'L', 'pf_pa' => '109-121', 'line' => '5',  'role' => 'RDL', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'N1'],
+                ['opponent' => 'vs New York',     'team_id' => 313, 'result' => 'L', 'pf_pa' => '105-112', 'line' => '-1', 'role' => 'HDL', 'ou' => '226', 'ou_result' => 'Und', 'rvng' => 'N2'],
+                ['opponent' => '@Toronto',        'team_id' => 323, 'result' => 'W', 'pf_pa' => '115-107', 'line' => '-2', 'role' => 'RFW', 'ou' => '227', 'ou_result' => 'Und', 'rvng' => 'Y2'],
+                ['opponent' => 'vs Philadelphia', 'team_id' => 316, 'result' => 'L', 'pf_pa' => '98-110',  'line' => '-4', 'role' => 'HDL', 'ou' => '228', 'ou_result' => 'Und', 'rvng' => 'N3'],
+                ['opponent' => '@Atlanta',        'team_id' => 321, 'result' => 'W', 'pf_pa' => '118-114', 'line' => '1',  'role' => 'RFW', 'ou' => '229', 'ou_result' => 'OVR', 'rvng' => 'Y3'],
+                ['opponent' => 'vs Charlotte',    'team_id' => 2884,'result' => 'W', 'pf_pa' => '120-102', 'line' => '-6', 'role' => 'HFL', 'ou' => '230', 'ou_result' => 'Und', 'rvng' => 'Y4'],
+                ['opponent' => '@Chicago',        'team_id' => 322, 'result' => 'L', 'pf_pa' => '103-115', 'line' => '2',  'role' => 'RDL', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'N4'],
+                ['opponent' => 'vs Indiana',      'team_id' => 319, 'result' => 'W', 'pf_pa' => '116-109', 'line' => '-5', 'role' => 'HFL', 'ou' => '232', 'ou_result' => 'Und', 'rvng' => 'Y5'],
+                ['opponent' => '@Washington',     'team_id' => 312, 'result' => 'L', 'pf_pa' => '107-118', 'line' => '1',  'role' => 'RDL', 'ou' => '233', 'ou_result' => 'Und', 'rvng' => 'N5'],
+                ['opponent' => 'vs Orlando',      'team_id' => 315, 'result' => 'W', 'pf_pa' => '114-106', 'line' => '-4', 'role' => 'HFL', 'ou' => '234', 'ou_result' => 'Und', 'rvng' => 'Y6'],
+                ['opponent' => '@Detroit',        'team_id' => 318, 'result' => 'W', 'pf_pa' => '119-111', 'line' => '-3', 'role' => 'RFW', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'Y7'],
+                ['opponent' => 'vs Boston',       'team_id' => 314, 'result' => 'L', 'pf_pa' => '99-128',  'line' => '11', 'role' => 'HDL', 'ou' => '236', 'ou_result' => 'Und', 'rvng' => 'N6'],
+                ['opponent' => '@Miami',          'team_id' => 317, 'result' => 'L', 'pf_pa' => '108-120', 'line' => '3',  'role' => 'RDL', 'ou' => '237', 'ou_result' => 'Und', 'rvng' => 'N7'],
+                ['opponent' => 'vs Toronto',      'team_id' => 323, 'result' => 'W', 'pf_pa' => '122-105', 'line' => '-7', 'role' => 'HFL', 'ou' => '238', 'ou_result' => 'Und', 'rvng' => 'Y8'],
+                ['opponent' => '@New York',       'team_id' => 313, 'result' => 'L', 'pf_pa' => '104-115', 'line' => '2',  'role' => 'RDL', 'ou' => '239', 'ou_result' => 'Und', 'rvng' => 'N8'],
+                ['opponent' => 'vs Cleveland',    'team_id' => 324, 'result' => 'W', 'pf_pa' => '117-110', 'line' => '-5', 'role' => 'HFL', 'ou' => '240', 'ou_result' => 'Und', 'rvng' => 'Y9'],
+                ['opponent' => '@Philadelphia',   'team_id' => 316, 'result' => 'L', 'pf_pa' => '106-118', 'line' => '4',  'role' => 'RDL', 'ou' => '241', 'ou_result' => 'Und', 'rvng' => 'N9'],
+                ['opponent' => 'vs Milwaukee',    'team_id' => 320, 'result' => 'W', 'pf_pa' => '113-107', 'line' => '-2', 'role' => 'HFL', 'ou' => '242', 'ou_result' => 'Und', 'rvng' => 'Y10'],
+                ['opponent' => '@Indiana',        'team_id' => 319, 'result' => 'L', 'pf_pa' => '104-116', 'line' => '1',  'role' => 'RDL', 'ou' => '243', 'ou_result' => 'Und', 'rvng' => 'N10'],
+            ],
+            'NEW-YORK-KNICKS' => [
+                ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'W', 'pf_pa' => '105-95',  'line' => '-3', 'role' => 'RFW', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'Y1'],
+                ['opponent' => 'vs Brooklyn',    'team_id' => 311, 'result' => 'W', 'pf_pa' => '112-105', 'line' => '1',  'role' => 'HFL', 'ou' => '226', 'ou_result' => 'Und', 'rvng' => 'Y2'],
+                ['opponent' => 'vs Toronto',     'team_id' => 323, 'result' => 'W', 'pf_pa' => '118-100', 'line' => '-8', 'role' => 'HFL', 'ou' => '227', 'ou_result' => 'Und', 'rvng' => 'Y3'],
+                ['opponent' => '@Philadelphia',  'team_id' => 316, 'result' => 'L', 'pf_pa' => '108-115', 'line' => '2',  'role' => 'RDL', 'ou' => '228', 'ou_result' => 'Und', 'rvng' => 'N1'],
+                ['opponent' => 'vs Miami',       'team_id' => 317, 'result' => 'W', 'pf_pa' => '120-112', 'line' => '-4', 'role' => 'HFL', 'ou' => '229', 'ou_result' => 'OVR', 'rvng' => 'Y4'],
+                ['opponent' => '@Atlanta',       'team_id' => 321, 'result' => 'L', 'pf_pa' => '110-118', 'line' => '-1', 'role' => 'RDL', 'ou' => '230', 'ou_result' => 'Und', 'rvng' => 'N2'],
+                ['opponent' => 'vs Chicago',     'team_id' => 322, 'result' => 'W', 'pf_pa' => '115-104', 'line' => '-6', 'role' => 'HFL', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'Y5'],
+                ['opponent' => '@Cleveland',     'team_id' => 324, 'result' => 'W', 'pf_pa' => '116-109', 'line' => '-2', 'role' => 'RFW', 'ou' => '232', 'ou_result' => 'Und', 'rvng' => 'Y6'],
+                ['opponent' => 'vs Detroit',     'team_id' => 318, 'result' => 'W', 'pf_pa' => '122-98',  'line' => '-9', 'role' => 'HFL', 'ou' => '233', 'ou_result' => 'Und', 'rvng' => 'Y7'],
+                ['opponent' => '@Orlando',       'team_id' => 315, 'result' => 'L', 'pf_pa' => '107-114', 'line' => '1',  'role' => 'RDL', 'ou' => '234', 'ou_result' => 'Und', 'rvng' => 'N3'],
+                ['opponent' => 'vs Washington',  'team_id' => 312, 'result' => 'W', 'pf_pa' => '119-105', 'line' => '-7', 'role' => 'HFL', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'Y8'],
+                ['opponent' => '@Milwaukee',     'team_id' => 320, 'result' => 'L', 'pf_pa' => '103-120', 'line' => '3',  'role' => 'RDL', 'ou' => '236', 'ou_result' => 'Und', 'rvng' => 'N4'],
+                ['opponent' => 'vs Brooklyn',    'team_id' => 311, 'result' => 'W', 'pf_pa' => '115-104', 'line' => '-2', 'role' => 'HFL', 'ou' => '239', 'ou_result' => 'Und', 'rvng' => 'Y9'],
+                ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'L', 'pf_pa' => '102-118', 'line' => '4',  'role' => 'RDL', 'ou' => '237', 'ou_result' => 'Und', 'rvng' => 'N5'],
+                ['opponent' => 'vs Philadelphia','team_id' => 316, 'result' => 'W', 'pf_pa' => '114-108', 'line' => '-3', 'role' => 'HFL', 'ou' => '238', 'ou_result' => 'Und', 'rvng' => 'Y10'],
+                ['opponent' => '@Toronto',       'team_id' => 323, 'result' => 'W', 'pf_pa' => '117-110', 'line' => '-2', 'role' => 'RFW', 'ou' => '240', 'ou_result' => 'Und', 'rvng' => 'Y11'],
+                ['opponent' => 'vs Indiana',     'team_id' => 319, 'result' => 'W', 'pf_pa' => '121-106', 'line' => '-5', 'role' => 'HFL', 'ou' => '241', 'ou_result' => 'Und', 'rvng' => 'Y12'],
+                ['opponent' => '@Charlotte',     'team_id' => 2884,'result' => 'L', 'pf_pa' => '109-116', 'line' => '-1', 'role' => 'RDL', 'ou' => '242', 'ou_result' => 'Und', 'rvng' => 'N6'],
+                ['opponent' => 'vs Cleveland',   'team_id' => 324, 'result' => 'W', 'pf_pa' => '118-107', 'line' => '-4', 'role' => 'HFL', 'ou' => '243', 'ou_result' => 'Und', 'rvng' => 'Y13'],
+                ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'L', 'pf_pa' => '102-118', 'line' => '4',  'role' => 'RDL', 'ou' => '244', 'ou_result' => 'Und', 'rvng' => 'N7'],
+            ],
+            'PHILADELPHIA-76ERS' => [
+                ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'W', 'pf_pa' => '117-116', 'line' => '5',  'role' => 'RFW', 'ou' => '230', 'ou_result' => 'OVR', 'rvng' => 'Y1'],
+                ['opponent' => 'vs Brooklyn',    'team_id' => 311, 'result' => 'W', 'pf_pa' => '110-98',  'line' => '4',  'role' => 'HFL', 'ou' => '228', 'ou_result' => 'Und', 'rvng' => 'Y2'],
+                ['opponent' => 'vs New York',    'team_id' => 313, 'result' => 'W', 'pf_pa' => '115-108', 'line' => '-2', 'role' => 'HFL', 'ou' => '228', 'ou_result' => 'Und', 'rvng' => 'Y3'],
+                ['opponent' => '@Toronto',       'team_id' => 323, 'result' => 'L', 'pf_pa' => '105-112', 'line' => '-3', 'role' => 'RDL', 'ou' => '227', 'ou_result' => 'Und', 'rvng' => 'N1'],
+                ['opponent' => 'vs Miami',       'team_id' => 317, 'result' => 'W', 'pf_pa' => '118-110', 'line' => '-4', 'role' => 'HFL', 'ou' => '229', 'ou_result' => 'Und', 'rvng' => 'Y4'],
+                ['opponent' => '@Atlanta',       'team_id' => 321, 'result' => 'L', 'pf_pa' => '106-115', 'line' => '-1', 'role' => 'RDL', 'ou' => '230', 'ou_result' => 'Und', 'rvng' => 'N2'],
+                ['opponent' => 'vs Boston',      'team_id' => 314, 'result' => 'W', 'pf_pa' => '114-108', 'line' => '-2', 'role' => 'HFL', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'Y5'],
+                ['opponent' => '@Chicago',       'team_id' => 322, 'result' => 'W', 'pf_pa' => '116-109', 'line' => '-3', 'role' => 'RFW', 'ou' => '232', 'ou_result' => 'Und', 'rvng' => 'Y6'],
+                ['opponent' => 'vs Orlando',     'team_id' => 315, 'result' => 'W', 'pf_pa' => '120-103', 'line' => '-6', 'role' => 'HFL', 'ou' => '233', 'ou_result' => 'Und', 'rvng' => 'Y7'],
+                ['opponent' => '@Detroit',       'team_id' => 318, 'result' => 'L', 'pf_pa' => '107-114', 'line' => '-2', 'role' => 'RDL', 'ou' => '234', 'ou_result' => 'Und', 'rvng' => 'N3'],
+                ['opponent' => 'vs Washington',  'team_id' => 312, 'result' => 'W', 'pf_pa' => '119-105', 'line' => '-7', 'role' => 'HFL', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'Y8'],
+                ['opponent' => '@Milwaukee',     'team_id' => 320, 'result' => 'L', 'pf_pa' => '102-118', 'line' => '3',  'role' => 'RDL', 'ou' => '236', 'ou_result' => 'Und', 'rvng' => 'N4'],
+                ['opponent' => 'vs Cleveland',   'team_id' => 324, 'result' => 'W', 'pf_pa' => '115-108', 'line' => '-4', 'role' => 'HFL', 'ou' => '237', 'ou_result' => 'Und', 'rvng' => 'Y9'],
+                ['opponent' => '@New York',      'team_id' => 313, 'result' => 'L', 'pf_pa' => '108-114', 'line' => '-2', 'role' => 'RDL', 'ou' => '238', 'ou_result' => 'Und', 'rvng' => 'N5'],
+                ['opponent' => 'vs Toronto',     'team_id' => 323, 'result' => 'W', 'pf_pa' => '122-98',  'line' => '-9', 'role' => 'HFL', 'ou' => '239', 'ou_result' => 'Und', 'rvng' => 'Y10'],
+                ['opponent' => '@Brooklyn',      'team_id' => 311, 'result' => 'W', 'pf_pa' => '118-106', 'line' => '-4', 'role' => 'RFW', 'ou' => '241', 'ou_result' => 'Und', 'rvng' => 'Y11'],
+                ['opponent' => 'vs Indiana',     'team_id' => 319, 'result' => 'W', 'pf_pa' => '116-104', 'line' => '-5', 'role' => 'HFL', 'ou' => '240', 'ou_result' => 'Und', 'rvng' => 'Y12'],
+                ['opponent' => '@Charlotte',     'team_id' => 2884,'result' => 'L', 'pf_pa' => '109-117', 'line' => '-1', 'role' => 'RDL', 'ou' => '242', 'ou_result' => 'Und', 'rvng' => 'N6'],
+                ['opponent' => 'vs Boston',      'team_id' => 314, 'result' => 'L', 'pf_pa' => '111-119', 'line' => '-3', 'role' => 'HDL', 'ou' => '243', 'ou_result' => 'Und', 'rvng' => 'N7'],
+                ['opponent' => '@Miami',         'team_id' => 317, 'result' => 'W', 'pf_pa' => '114-108', 'line' => '-2', 'role' => 'RFW', 'ou' => '244', 'ou_result' => 'Und', 'rvng' => 'Y13'],
+            ],
+            'TORONTO-RAPTORS' => [
+                ['opponent' => 'vs Boston',       'team_id' => 314, 'result' => 'L', 'pf_pa' => '105-118', 'line' => '5',  'role' => 'HDL', 'ou' => '230', 'ou_result' => 'Und', 'rvng' => 'N1'],
+                ['opponent' => '@New York',       'team_id' => 313, 'result' => 'L', 'pf_pa' => '100-118', 'line' => '8',  'role' => 'RDL', 'ou' => '227', 'ou_result' => 'Und', 'rvng' => 'N2'],
+                ['opponent' => 'vs Brooklyn',     'team_id' => 311, 'result' => 'L', 'pf_pa' => '107-115', 'line' => '2',  'role' => 'HDL', 'ou' => '227', 'ou_result' => 'Und', 'rvng' => 'N3'],
+                ['opponent' => 'vs Philadelphia', 'team_id' => 316, 'result' => 'W', 'pf_pa' => '112-105', 'line' => '3',  'role' => 'HFL', 'ou' => '227', 'ou_result' => 'Und', 'rvng' => 'Y1'],
+                ['opponent' => '@Miami',          'team_id' => 317, 'result' => 'L', 'pf_pa' => '98-115',  'line' => '4',  'role' => 'RDL', 'ou' => '228', 'ou_result' => 'Und', 'rvng' => 'N4'],
+                ['opponent' => 'vs Atlanta',      'team_id' => 321, 'result' => 'W', 'pf_pa' => '114-108', 'line' => '-2', 'role' => 'HFL', 'ou' => '229', 'ou_result' => 'Und', 'rvng' => 'Y2'],
+                ['opponent' => '@Chicago',        'team_id' => 322, 'result' => 'L', 'pf_pa' => '103-116', 'line' => '1',  'role' => 'RDL', 'ou' => '230', 'ou_result' => 'Und', 'rvng' => 'N5'],
+                ['opponent' => 'vs Orlando',      'team_id' => 315, 'result' => 'L', 'pf_pa' => '106-114', 'line' => '-3', 'role' => 'HDL', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'N6'],
+                ['opponent' => '@Detroit',        'team_id' => 318, 'result' => 'W', 'pf_pa' => '115-107', 'line' => '-2', 'role' => 'RFW', 'ou' => '232', 'ou_result' => 'Und', 'rvng' => 'Y3'],
+                ['opponent' => 'vs Washington',   'team_id' => 312, 'result' => 'L', 'pf_pa' => '102-119', 'line' => '-4', 'role' => 'HDL', 'ou' => '233', 'ou_result' => 'Und', 'rvng' => 'N7'],
+                ['opponent' => '@Milwaukee',      'team_id' => 320, 'result' => 'L', 'pf_pa' => '98-120',  'line' => '5',  'role' => 'RDL', 'ou' => '234', 'ou_result' => 'Und', 'rvng' => 'N8'],
+                ['opponent' => 'vs Cleveland',    'team_id' => 324, 'result' => 'W', 'pf_pa' => '111-105', 'line' => '-3', 'role' => 'HFL', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'Y4'],
+                ['opponent' => '@New York',       'team_id' => 313, 'result' => 'L', 'pf_pa' => '110-117', 'line' => '2',  'role' => 'RDL', 'ou' => '240', 'ou_result' => 'Und', 'rvng' => 'N9'],
+                ['opponent' => 'vs Brooklyn',     'team_id' => 311, 'result' => 'L', 'pf_pa' => '105-122', 'line' => '7',  'role' => 'HDL', 'ou' => '238', 'ou_result' => 'Und', 'rvng' => 'N10'],
+                ['opponent' => '@Philadelphia',   'team_id' => 316, 'result' => 'L', 'pf_pa' => '98-122',  'line' => '9',  'role' => 'RDL', 'ou' => '239', 'ou_result' => 'Und', 'rvng' => 'N11'],
+                ['opponent' => 'vs Indiana',      'team_id' => 319, 'result' => 'W', 'pf_pa' => '116-109', 'line' => '-4', 'role' => 'HFL', 'ou' => '241', 'ou_result' => 'Und', 'rvng' => 'Y5'],
+                ['opponent' => '@Charlotte',      'team_id' => 2884,'result' => 'L', 'pf_pa' => '104-113', 'line' => '1',  'role' => 'RDL', 'ou' => '242', 'ou_result' => 'Und', 'rvng' => 'N12'],
+                ['opponent' => 'vs Boston',       'team_id' => 314, 'result' => 'L', 'pf_pa' => '108-124', 'line' => '6',  'role' => 'HDL', 'ou' => '243', 'ou_result' => 'Und', 'rvng' => 'N13'],
+                ['opponent' => '@Orlando',        'team_id' => 315, 'result' => 'W', 'pf_pa' => '112-108', 'line' => '-1', 'role' => 'RFW', 'ou' => '244', 'ou_result' => 'Und', 'rvng' => 'Y6'],
+                ['opponent' => 'vs Atlanta',      'team_id' => 321, 'result' => 'L', 'pf_pa' => '103-115', 'line' => '-3', 'role' => 'HDL', 'ou' => '245', 'ou_result' => 'Und', 'rvng' => 'N14'],
+            ],
+        ];
+
+            // Use hardcoded data as fallback
+            $games = $gameData[$teamName] ?? [];
+        }
+        
+        // Use database games if available, otherwise use hardcoded data
+        $teamGames = $games;
+
+        $result = [];
+
+        // Build logo map from teams table (CBB league_id = 4, sport_id = 2)
+        $teams = DB::table('teams')
+            ->where('league_id', 4)
+            ->where('sport_id', 2)
+            ->get();
+
+        // Map for resolving logos by team_id
+        $logoById = [];  // keyed by team_id
+
+        foreach ($teams as $team) {
+            $logoPath = '/' . ltrim($team->logo ?? '', '/');
+
+            if (!empty($team->team_id)) {
+                $logoById[(int)$team->team_id] = $logoPath;
+            }
+        }
+
+        foreach ($teamGames as $index => $game) {
+            // Get date from JSON data if available, otherwise calculate from base date
+            if (!empty($game['date'])) {
+                try {
+                    $gameDate = Carbon::parse($game['date']);
+                } catch (\Exception $e) {
+                    $gameDate = $baseDate->copy()->addDays($index * 2);
+                }
+            } else {
+            $gameDate = $baseDate->copy()->addDays($index * 2);
+            }
+            
+            // Get ROLE (e.g., "HFL" = Home Favorite Loss, "RDL" = Road Dog Loss, "RFW" = Road Favorite Win)
+            $role = $game['role'] ?? '';
+
+            // Determine role icon image (money for wins, trash for losses, noimage for no result)
+            $roleIcon = 'noimage.png';
+            if (isset($game['result']) && $game['result'] !== '') {
+                if ($game['result'] === 'L') {
+                    $roleIcon = 'trash.png';
+                } elseif ($game['result'] === 'W') {
+                    $roleIcon = 'money.png';
+                }
+            }
+
+            // Determine opponent logo using team_id from game data
+            $opponentTeamId = isset($game['team_id']) ? (int)$game['team_id'] : null;
+
+            $teamLogo = null;
+
+            // Use team_id if available and mapped
+            if ($opponentTeamId && isset($logoById[$opponentTeamId])) {
+                $teamLogo = $logoById[$opponentTeamId];
+            }
+            
+            // Format OU result - show last 2 digits, some with apostrophe
+                      // Format OU result - show 3 digits, some with apostrophe
+            $ouNumber = $game['ou'] ?? ''; 
+            $ouResult = ($ouNumber ? $ouNumber . ' ' : '') . ($game['ou_result'] ?? '');
+            
+            $result[] = (object)[
+                'team_name' => $game['opponent'] ?? '',
+                'team_abbreviation' => $game['team_abbreviation'] ?? '',
+                'site' => $game['site'] ?? '',
+                'foe_rest' => $game['foe_rest'] ?? '',
+                'marg' => $game['marg'] ?? '',
+                'rvng' => $game['rvng'] ?? '',
+                'created_at' => $gameDate,
+                'game_date' => $gameDate,
+                'straight_up_result' => $game['result'],
+                'points_summary' => $game['pf_pa'],
+                'game_line' => $game['line'],
+                'role_code' => $role,
+                'role_icon' => $roleIcon,
+                'team_logo' => $teamLogo,
+                'over_under_result' => $ouResult,
+            ];
+        }
+
+        return $result;
+    }
+}
+

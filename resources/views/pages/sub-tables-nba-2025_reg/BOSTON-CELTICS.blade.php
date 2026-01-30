@@ -813,13 +813,6 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Weather Content Container -->
     <div id="weather-content-celtics" class="collapsible-content celtics-content-panel" style="display: none;">
         <div style="background-color: #d3dae4 !important; background-image: url(/img/nbaback.jpg); background-size: cover; background-position: center; padding: 20px; border-radius: 8px;">
-            <!-- Development Notice -->
-            <div style="background-color: #FFA500; border: 2px solid #007A33; border-radius: 6px; padding: 12px; margin-bottom: 20px; text-align: center;">
-                <p style="font-weight: 700; font-size: 14px; color: #000000; margin: 0; font-family: Arial, sans-serif;">
-                    ⚠️ We're testing this team for development purposes
-                </p>
-            </div>
-            
             @php
                 $currentDay = strtolower(date('D')); // Gets Mon, Tue, Wed, etc.
                 // Get DaysOfWeek data from database, fallback to defaults if not available
