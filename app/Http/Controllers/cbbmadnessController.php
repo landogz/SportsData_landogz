@@ -18,11 +18,21 @@ class cbbmadnessController extends Controller
         // 799 - Houston U
         // 923 - Florida
         // 724 - Connecticut
+        // Additional teams (set team_id to actual teams.id from cbb4s when available):
+        // St. John's, Duke, Michigan, BYU
         $teamIds = [
             'PURDUE'       => 760,
             'HOUSTON-U'    => 799,
             'FLORIDA'      => 923,
             'CONNECTICUT'  => 724,
+            'STJOHNS'      => 725,  // St. John's Red Storm - set to actual team_id
+            'DUKE'         => 691,  // Duke Blue Devils - set to actual team_id
+            'MICHIGAN'     => 765,  // Michigan Wolverines - set to actual team_id
+            'BYU'          => 876,  // BYU Cougars - set to actual team_id
+            'KENTUCKY'    => 0,   // Kentucky Wildcats - set to actual team_id
+            'TEXASTECH'   => 0,   // Texas Tech Red Raiders - set to actual team_id
+            'LOUISVILLE'  => 0,   // Louisville Cardinals - set to actual team_id
+            'UCLA'        => 0,   // UCLA Bruins - set to actual team_id
         ];
 
         // Initialize data arrays with static data
@@ -235,6 +245,14 @@ class cbbmadnessController extends Controller
             'HOUSTON-U'    => 799,
             'FLORIDA'      => 923,
             'CONNECTICUT'  => 724,
+            'STJOHNS'      => 725,
+            'DUKE'         => 691,
+            'MICHIGAN'     => 765,
+            'BYU'          => 876,
+            'KENTUCKY'     => 925,
+            'TEXASTECH'    => 713,
+            'LOUISVILLE'   => 789,
+            'UCLA'         => 912,
         ];
 
         // Get the team_id for database lookup

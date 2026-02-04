@@ -1088,6 +1088,60 @@
             'rushingStats' => $rushingStatsData['CONNECTICUT'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
+
+        <!--ST. JOHN'S-->
+        @include('pages.sub-tables-cbb-2025_reg.StJohns', [
+            'data' => $weatherData['STJOHNS'] ?? null,
+            'games' => $games['STJOHNS'] ?? [],
+            'teamStats' => $teamStats['STJOHNS'] ?? [],
+            'tendencies' => $tendenciesData['STJOHNS'] ?? [],
+            'boxes' => $boxesData['STJOHNS'] ?? [],
+            'injuries' => $injuriesData['STJOHNS'] ?? null,
+            'margins' => $marginsData['STJOHNS'] ?? [],
+            'rushingStats' => $rushingStatsData['STJOHNS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--DUKE-->
+        @include('pages.sub-tables-cbb-2025_reg.Duke', [
+            'data' => $weatherData['DUKE'] ?? null,
+            'games' => $games['DUKE'] ?? [],
+            'teamStats' => $teamStats['DUKE'] ?? [],
+            'tendencies' => $tendenciesData['DUKE'] ?? [],
+            'boxes' => $boxesData['DUKE'] ?? [],
+            'injuries' => $injuriesData['DUKE'] ?? null,
+            'margins' => $marginsData['DUKE'] ?? [],
+            'rushingStats' => $rushingStatsData['DUKE'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--MICHIGAN-->
+        @include('pages.sub-tables-cbb-2025_reg.Michigan', [
+            'data' => $weatherData['MICHIGAN'] ?? null,
+            'games' => $games['MICHIGAN'] ?? [],
+            'teamStats' => $teamStats['MICHIGAN'] ?? [],
+            'tendencies' => $tendenciesData['MICHIGAN'] ?? [],
+            'boxes' => $boxesData['MICHIGAN'] ?? [],
+            'injuries' => $injuriesData['MICHIGAN'] ?? null,
+            'margins' => $marginsData['MICHIGAN'] ?? [],
+            'rushingStats' => $rushingStatsData['MICHIGAN'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--BYU-->
+        @include('pages.sub-tables-cbb-2025_reg.BYU', [
+            'data' => $weatherData['BYU'] ?? null,
+            'games' => $games['BYU'] ?? [],
+            'teamStats' => $teamStats['BYU'] ?? [],
+            'tendencies' => $tendenciesData['BYU'] ?? [],
+            'boxes' => $boxesData['BYU'] ?? [],
+            'injuries' => $injuriesData['BYU'] ?? null,
+            'margins' => $marginsData['BYU'] ?? [],
+            'rushingStats' => $rushingStatsData['BYU'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+    
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->
