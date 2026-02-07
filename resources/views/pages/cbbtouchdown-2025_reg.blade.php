@@ -1141,7 +1141,57 @@
             'daysOfWeekData' => $daysOfWeekData
         ])
 
-    
+        <!--KENTUCKY-->
+        @include('pages.sub-tables-cbb-2025_reg.Kentucky', [
+            'data' => $weatherData['KENTUCKY'] ?? null,
+            'games' => $games['KENTUCKY'] ?? [],
+            'teamStats' => $teamStats['KENTUCKY'] ?? [],
+            'tendencies' => $tendenciesData['KENTUCKY'] ?? [],
+            'boxes' => $boxesData['KENTUCKY'] ?? [],
+            'injuries' => $injuriesData['KENTUCKY'] ?? null,
+            'margins' => $marginsData['KENTUCKY'] ?? [],
+            'rushingStats' => $rushingStatsData['KENTUCKY'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--TEXAS TECH-->
+        @include('pages.sub-tables-cbb-2025_reg.TexasTech', [
+            'data' => $weatherData['TEXASTECH'] ?? null,
+            'games' => $games['TEXASTECH'] ?? [],
+            'teamStats' => $teamStats['TEXASTECH'] ?? [],
+            'tendencies' => $tendenciesData['TEXASTECH'] ?? [],
+            'boxes' => $boxesData['TEXASTECH'] ?? [],
+            'injuries' => $injuriesData['TEXASTECH'] ?? null,
+            'margins' => $marginsData['TEXASTECH'] ?? [],
+            'rushingStats' => $rushingStatsData['TEXASTECH'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--LOUISVILLE-->
+        @include('pages.sub-tables-cbb-2025_reg.Louisville', [
+            'data' => $weatherData['LOUISVILLE'] ?? null,
+            'games' => $games['LOUISVILLE'] ?? [],
+            'teamStats' => $teamStats['LOUISVILLE'] ?? [],
+            'tendencies' => $tendenciesData['LOUISVILLE'] ?? [],
+            'boxes' => $boxesData['LOUISVILLE'] ?? [],
+            'injuries' => $injuriesData['LOUISVILLE'] ?? null,
+            'margins' => $marginsData['LOUISVILLE'] ?? [],
+            'rushingStats' => $rushingStatsData['LOUISVILLE'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--UCLA-->
+        @include('pages.sub-tables-cbb-2025_reg.UCLA', [
+            'data' => $weatherData['UCLA'] ?? null,
+            'games' => $games['UCLA'] ?? [],
+            'teamStats' => $teamStats['UCLA'] ?? [],
+            'tendencies' => $tendenciesData['UCLA'] ?? [],
+            'boxes' => $boxesData['UCLA'] ?? [],
+            'injuries' => $injuriesData['UCLA'] ?? null,
+            'margins' => $marginsData['UCLA'] ?? [],
+            'rushingStats' => $rushingStatsData['UCLA'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->

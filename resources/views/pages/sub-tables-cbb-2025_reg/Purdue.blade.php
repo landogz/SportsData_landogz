@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 @endphp
                 
                 @if($showWeekHeader && $weekInfo)
-                    <tr class="game-row week-header" data-quarter="{{ $quarter }}" style="background-color: #000000 !important; border: 1px solid #000000 !important; box-shadow: inset 0 0 0 3px white !important;">
+                    <tr class="game-row week-header" data-quarter="{{ $quarter }}" style="background-color: #000000 !important; border: 1px solid #CEB888 !important; box-shadow: inset 0 0 0 3px white !important;">
                         <td colspan="7" style="text-align: center !important; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #FFFFFF;">
                             {{ $weekInfo['monthName'] }} - Week {{ $weekInfo['weekNumber'] }}
                         </td>
