@@ -313,6 +313,18 @@ $(function() {
     $('#emailSenderForm').on('submit', function(e) {
         e.preventDefault();
         var form = this;
+
+        // Check at least one recipient is selected
+        var checkedCount = $('.to-list-item .to-checkbox:checked').length;
+        if (checkedCount === 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'No recipient selected',
+                text: 'Please select at least one recipient from the list before sending.'
+            });
+            return;
+        }
+
         var $btn = $('#btnSend');
         var $btnText = $btn.find('.btn-text');
         var originalText = $btnText.text();
