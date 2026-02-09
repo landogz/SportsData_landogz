@@ -30,8 +30,10 @@ class EmailListController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|email|unique:email_list,email',
             'name'  => 'nullable|string|max:255',
+        ], [
+            'email.unique' => 'This email is already in the list.',
         ]);
 
         EmailList::create($validated);
@@ -54,8 +56,10 @@ class EmailListController extends Controller
     public function update(Request $request, EmailList $emailList)
     {
         $validated = $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|email|unique:email_list,email,' . $emailList->id,
             'name'  => 'nullable|string|max:255',
+        ], [
+            'email.unique' => 'This email is already in the list.',
         ]);
 
         $emailList->update($validated);
