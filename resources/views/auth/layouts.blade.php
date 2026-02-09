@@ -378,6 +378,10 @@
             padding: 0.6rem 1rem 0.6rem 2rem;
         }
     }
+
+    #main {
+        margin-top: 93px;
+    }
   </style>
 
 </head>
@@ -510,13 +514,6 @@
         <a class="nav-link collapsed" href="{{ url('/blogs/list') }}">
           <i class="bi bi-grid"></i>
           <span>Blogs</span>
-        </a>
-      </li>
-      
-      <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('home.settings') }}">
-          <i class="bi bi-house-door"></i>
-          <span>Home Settings</span>
         </a>
       </li>
 
@@ -676,6 +673,26 @@
         </ul>
       </li>
 
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-settings" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-gear"></i><span>Settings</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-settings" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('home.settings') }}">
+              <i class="bi bi-house-door"></i>
+              <span>Home Settings</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('email-list.index') }}">
+              <i class="bi bi-envelope-at"></i>
+              <span>Email List</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
       @else
         <li class="nav-item">
           <a class="nav-link collapsed" href="{{ route('member') }}">
@@ -761,6 +778,7 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
   <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
   <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+  @stack('scripts')
   <script src="{{ asset('rolan/assets/vendor/tinymce/tinymce.min.js') }}"></script>
   <script src="{{ asset('rolan/assets/vendor/php-email-form/validate.js') }}"></script>
 
@@ -820,7 +838,8 @@
             '/cfb4', '/cfbsettings', '/cfbsousettings', '/cbfgames',
             '/nfl4', '/nflsettings', '/nflsousettings', '/nflgames',
             '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
-            '/nba4', '/mlbsettings', '/blogs'
+            '/nba4', '/mlbsettings', '/blogs',
+            '/email-list', '/home-settings'
         ];
 
         routePatterns.forEach(function(pattern) {

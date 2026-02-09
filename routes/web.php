@@ -15,6 +15,7 @@ use App\Http\Controllers\NfltouchdownManageController;
 use App\Http\Controllers\PreviousScoreController;
 use App\Http\Controllers\ExpertsController;
 use App\Http\Controllers\TeamsController;
+use App\Http\Controllers\EmailListController;
 
 
 /*
@@ -634,3 +635,11 @@ Route::get('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'sho
 Route::put('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'update'])->name('margins.update')->middleware('auth');
 Route::delete('/margins/{id}', [App\Http\Controllers\MarginsController::class, 'destroy'])->name('margins.destroy')->middleware('auth');
 Route::post('/margins/{id}/active', [App\Http\Controllers\MarginsController::class, 'setActive'])->name('margins.setActive')->middleware('auth');
+
+// Email List CRUD (admin)
+Route::get('/email-list', [EmailListController::class, 'index'])->name('email-list.index')->middleware('auth');
+Route::get('/email-list/create', [EmailListController::class, 'create'])->name('email-list.create')->middleware('auth');
+Route::post('/email-list', [EmailListController::class, 'store'])->name('email-list.store')->middleware('auth');
+Route::get('/email-list/{emailList}/edit', [EmailListController::class, 'edit'])->name('email-list.edit')->middleware('auth');
+Route::put('/email-list/{emailList}', [EmailListController::class, 'update'])->name('email-list.update')->middleware('auth');
+Route::delete('/email-list/{id}', [EmailListController::class, 'destroy'])->name('email-list.destroy')->middleware('auth');
