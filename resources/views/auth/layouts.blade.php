@@ -690,6 +690,12 @@
               <span>Email List</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('email-sender.index') }}">
+              <i class="bi bi-send"></i>
+              <span>Email Sender</span>
+            </a>
+          </li>
         </ul>
       </li>
 
@@ -839,7 +845,7 @@
             '/nfl4', '/nflsettings', '/nflsousettings', '/nflgames',
             '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
-            '/email-list', '/home-settings'
+            '/email-list', '/home-settings', '/email-sender'
         ];
 
         routePatterns.forEach(function(pattern) {

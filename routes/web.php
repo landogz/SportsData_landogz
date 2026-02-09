@@ -16,6 +16,7 @@ use App\Http\Controllers\PreviousScoreController;
 use App\Http\Controllers\ExpertsController;
 use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\EmailListController;
+use App\Http\Controllers\EmailSenderController;
 
 
 /*
@@ -643,3 +644,7 @@ Route::post('/email-list', [EmailListController::class, 'store'])->name('email-l
 Route::get('/email-list/{emailList}/edit', [EmailListController::class, 'edit'])->name('email-list.edit')->middleware('auth');
 Route::put('/email-list/{emailList}', [EmailListController::class, 'update'])->name('email-list.update')->middleware('auth');
 Route::delete('/email-list/{id}', [EmailListController::class, 'destroy'])->name('email-list.destroy')->middleware('auth');
+
+// Email Sender (admin)
+Route::get('/email-sender', [EmailSenderController::class, 'index'])->name('email-sender.index')->middleware('auth');
+Route::post('/email-sender/send', [EmailSenderController::class, 'send'])->name('email-sender.send')->middleware('auth');
