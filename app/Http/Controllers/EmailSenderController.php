@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Mail\BulkEmail;
 use App\Models\EmailList;
+use App\Models\BlogPost;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -22,7 +24,8 @@ class EmailSenderController extends Controller
             'to_ids.*' => 'integer|exists:email_list,id',
             'cc'       => 'nullable|string|max:2000',
             'subject'  => 'required|string|max:255',
-            'body'     => 'required|string',
+            'body'     => $request->input('template') === 'blackbook' ? 'nullable|string' : 'required|string',
+            'template' => 'required|string|in:dark,blank,blackbook',
             'attachments.*' => 'nullable|file|max:10240', // 10MB per file
         ]);
 
@@ -56,13 +59,80 @@ class EmailSenderController extends Controller
             }
         }
 
+        if ($validated['template'] === 'blank') {
+            $templateView = 'emails.bulk-email-blank';
+        } elseif ($validated['template'] === 'blackbook') {
+            $templateView = 'emails.bulk-email-blackbook';
+        } else {
+            $templateView = 'emails.bulk-email';
+        }
+
+        $viewData = [];
+        if ($validated['template'] === 'blackbook') {
+            $viewData['latestPosts'] = BlogPost::orderBy('created_at', 'desc')->take(2)->get();
+
+            // Get NBA 4 tab settings directly from nba4s (game = 'today', team_id = 0)
+            $nbaRow = DB::table('nba4s')
+                ->where('team_id', 0)
+                ->where('game', 'today')
+                ->orderByDesc('id')
+                ->first();
+
+            if ($nbaRow) {
+                $viewData['nba4core'] = [
+                    'date'   => $nbaRow->home ?? '',
+                    'middle' => $nbaRow->line ?? '',
+                    'wins'   => $nbaRow->away ?? '0',
+                    'loss'   => $nbaRow->day ?? '0',
+                ];
+            }
+
+            // Get CFB 4 tab settings from cfb4s
+            $cfbRow = DB::table('cfb4s')
+                ->where('team_id', 0)
+                ->where('game', 'today')
+                ->orderByDesc('id')
+                ->first();
+
+            if ($cfbRow) {
+                $viewData['cfb4core'] = [
+                    'date'   => $cfbRow->home ?? '',
+                    'middle' => $cfbRow->line ?? '',
+                    'wins'   => $cfbRow->away ?? '0',
+                    'loss'   => $cfbRow->day ?? '0',
+                ];
+            }
+
+            // Get NFL 4 tab settings from nfl4s
+            $nflRow = DB::table('nfl4s')
+                ->where('team_id', 0)
+                ->where('game', 'today')
+                ->orderByDesc('id')
+                ->first();
+
+            if ($nflRow) {
+                $viewData['nfl4core'] = [
+                    'date'   => $nflRow->home ?? '',
+                    'middle' => $nflRow->line ?? '',
+                    'wins'   => $nflRow->away ?? '0',
+                    'loss'   => $nflRow->day ?? '0',
+                ];
+            }
+        }
+
+        $emailBody = $validated['template'] === 'blackbook'
+            ? (string) ($validated['body'] ?? '')
+            : $validated['body'];
+
         try {
             Mail::send(new BulkEmail(
                 $toEmails,
                 array_values($ccEmails),
                 $validated['subject'],
-                $validated['body'],
-                $tempFiles
+                $emailBody,
+                $tempFiles,
+                $templateView,
+                $viewData
             ));
         } catch (\Throwable $e) {
             foreach ($tempFiles as $f) {

@@ -15,14 +15,18 @@ class BulkEmail extends Mailable
         public array $ccAddresses,
         public string $emailSubject,
         public string $emailBody,
-        public array $attachmentFiles = []
+        public array $attachmentFiles = [],
+        public string $templateView = 'emails.bulk-email',
+        public array $templateData = []
     ) {}
 
     public function build()
     {
         $mail = $this->subject($this->emailSubject)
-            ->view('emails.bulk-email')
-            ->with('emailBody', $this->emailBody);
+            ->view($this->templateView, array_merge(
+                ['emailBody' => $this->emailBody],
+                $this->templateData
+            ));
 
         $mail->to($this->recipients);
         if (!empty($this->ccAddresses)) {

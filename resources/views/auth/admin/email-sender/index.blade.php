@@ -181,26 +181,56 @@
                             @error('subject')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="body" class="field-label">Description <span class="text-danger">*</span></label>
+                        <div class="mb-4" id="descriptionWrap">
+                            <label for="body" class="field-label">Description <span class="text-danger" id="bodyRequiredStar">*</span></label>
                             <textarea name="body" id="body" class="form-control @error('body') is-invalid @enderror" rows="12" placeholder="Compose your message...">{{ old('body') }}</textarea>
+                            <p class="field-subtitle mt-1 d-none" id="customTemplateHint">Not used for Custom email template; the template content is sent as-is.</p>
                             @error('body')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
 
-                        <div class="mb-4">
+                        <div class="mb-4" id="attachmentsWrap">
                             <label class="field-label">Attachments</label>
+                            <p class="field-subtitle mt-1 d-none" id="customTemplateAttachmentsHint">Attachments are allowed for the Custom email template.</p>
                             <div class="upload-dropzone" id="dropzone" tabindex="0">
                                 <input type="file" id="attachments" name="attachments[]" multiple accept="*">
-                                <div class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
-                                <div class="upload-text">Click to upload or drag and drop</div>
-                                <div class="upload-hint">PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, JPG, PNG, GIF (Max: 10MB per file)</div>
+                                <label for="attachments" style="display:block; cursor:pointer; margin:0;">
+                                    <div class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                                    <div class="upload-text">Click to upload or drag and drop</div>
+                                    <div class="upload-hint">PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, JPG, PNG, GIF (Max: 10MB per file)</div>
+                                </label>
                                 <div class="upload-files-list" id="uploadFilesList"></div>
                             </div>
                         </div>
                     </div>
 
-                    {{-- Right column: To, CC, Buttons --}}
+                    {{-- Right column: Template, To, CC, Buttons --}}
                     <div class="col-lg-4">
+                        <div class="mb-4">
+                            <label class="field-label">Template</label>
+                            <p class="field-subtitle">Choose how the email layout will look.</p>
+                            @php
+                                $selectedTemplate = old('template', 'dark');
+                            @endphp
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="template" id="template_dark" value="dark" {{ $selectedTemplate === 'dark' ? 'checked' : '' }}>
+                                <label class="form-check-label" for="template_dark">
+                                    Dark template (SportsData ODDS header & footer)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="template" id="template_blank" value="blank" {{ $selectedTemplate === 'blank' ? 'checked' : '' }}>
+                                <label class="form-check-label" for="template_blank">
+                                    Blank template (just your content)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="template" id="template_blackbook" value="blackbook" {{ $selectedTemplate === 'blackbook' ? 'checked' : '' }}>
+                                <label class="form-check-label" for="template_blackbook">
+                                    Custom email template
+                                </label>
+                            </div>
+                        </div>
+
                         <div class="mb-4">
                             <label class="field-label">Allowed Users <span class="text-danger">*</span></label>
                             <p class="field-subtitle">Select recipients from your email list.</p>
@@ -263,6 +293,36 @@
 <script>
 $(function() {
     CKEDITOR.replace('body');
+
+    // Toggle Description and Attachments hint when Custom email template is selected
+    function setDescriptionForTemplate() {
+        var isCustom = ($('input[name="template"]:checked').val() === 'blackbook');
+        var $wrap = $('#descriptionWrap');
+        var $star = $('#bodyRequiredStar');
+        var $hint = $('#customTemplateHint');
+        var $attachmentsHint = $('#customTemplateAttachmentsHint');
+        if (isCustom) {
+            $wrap.addClass('opacity-75');
+            $('#body').prop('required', false);
+            $star.addClass('d-none');
+            $hint.removeClass('d-none');
+            $attachmentsHint.removeClass('d-none');
+            if (CKEDITOR.instances.body) {
+                CKEDITOR.instances.body.setReadOnly(true);
+            }
+        } else {
+            $wrap.removeClass('opacity-75');
+            $('#body').prop('required', true);
+            $star.removeClass('d-none');
+            $hint.addClass('d-none');
+            $attachmentsHint.addClass('d-none');
+            if (CKEDITOR.instances.body) {
+                CKEDITOR.instances.body.setReadOnly(false);
+            }
+        }
+    }
+    $('input[name="template"]').on('change', setDescriptionForTemplate);
+    setDescriptionForTemplate();
 
     // Search To list
     $('#toSearch').on('input', function() {
@@ -334,6 +394,10 @@ $(function() {
         }
 
         var formData = new FormData(form);
+        // For Custom email template, send empty body so server uses template-only content
+        if ($('input[name="template"]:checked').val() === 'blackbook') {
+            formData.set('body', '');
+        }
         $btn.prop('disabled', true);
         $btnText.text('Sending...');
         $('#senderStatus').text('').removeClass('text-success text-danger');

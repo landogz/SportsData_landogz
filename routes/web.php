@@ -648,3 +648,57 @@ Route::delete('/email-list/{id}', [EmailListController::class, 'destroy'])->name
 // Email Sender (admin)
 Route::get('/email-sender', [EmailSenderController::class, 'index'])->name('email-sender.index')->middleware('auth');
 Route::post('/email-sender/send', [EmailSenderController::class, 'send'])->name('email-sender.send')->middleware('auth');
+
+// Preview Black Book email template (for viewing in browser)
+Route::get('/email-template/blackbook-preview', function () {
+    $emailBody = '<p>This is a sample Black Book Club email body. Replace this content by sending from the Email Sender page.</p>';
+    $latestPosts = \App\Models\BlogPost::orderBy('created_at', 'desc')->take(2)->get();
+
+    $nba4core = null;
+    $cfb4core = null;
+    $nfl4core = null;
+
+    $nbaRow = \Illuminate\Support\Facades\DB::table('nba4s')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->orderByDesc('id')
+        ->first();
+    if ($nbaRow) {
+        $nba4core = [
+            'date'   => $nbaRow->home ?? '',
+            'middle' => $nbaRow->line ?? '',
+            'wins'   => $nbaRow->away ?? '0',
+            'loss'   => $nbaRow->day ?? '0',
+        ];
+    }
+
+    $cfbRow = \Illuminate\Support\Facades\DB::table('cfb4s')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->orderByDesc('id')
+        ->first();
+    if ($cfbRow) {
+        $cfb4core = [
+            'date'   => $cfbRow->home ?? '',
+            'middle' => $cfbRow->line ?? '',
+            'wins'   => $cfbRow->away ?? '0',
+            'loss'   => $cfbRow->day ?? '0',
+        ];
+    }
+
+    $nflRow = \Illuminate\Support\Facades\DB::table('nfl4s')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->orderByDesc('id')
+        ->first();
+    if ($nflRow) {
+        $nfl4core = [
+            'date'   => $nflRow->home ?? '',
+            'middle' => $nflRow->line ?? '',
+            'wins'   => $nflRow->away ?? '0',
+            'loss'   => $nflRow->day ?? '0',
+        ];
+    }
+
+    return view('emails.bulk-email-blackbook', compact('emailBody', 'latestPosts', 'nba4core', 'cfb4core', 'nfl4core'));
+})->middleware('auth')->name('email-template.blackbook-preview');
