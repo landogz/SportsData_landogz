@@ -654,6 +654,13 @@ Route::get('/email-template/blackbook-preview', function () {
     $emailBody = '<p>This is a sample Black Book Club email body. Replace this content by sending from the Email Sender page.</p>';
     $latestPosts = \App\Models\BlogPost::orderBy('created_at', 'desc')->take(2)->get();
 
+    $normalizeMiddle = function ($html) {
+        if (!is_string($html) || $html === '') {
+            return $html;
+        }
+        return preg_replace('/&nbsp;?/i', '&#160;', $html);
+    };
+
     $nba4core = null;
     $cfb4core = null;
     $nfl4core = null;
@@ -666,7 +673,7 @@ Route::get('/email-template/blackbook-preview', function () {
     if ($nbaRow) {
         $nba4core = [
             'date'   => $nbaRow->home ?? '',
-            'middle' => $nbaRow->line ?? '',
+            'middle' => $normalizeMiddle($nbaRow->line ?? ''),
             'wins'   => $nbaRow->away ?? '0',
             'loss'   => $nbaRow->day ?? '0',
         ];
@@ -680,7 +687,7 @@ Route::get('/email-template/blackbook-preview', function () {
     if ($cfbRow) {
         $cfb4core = [
             'date'   => $cfbRow->home ?? '',
-            'middle' => $cfbRow->line ?? '',
+            'middle' => $normalizeMiddle($cfbRow->line ?? ''),
             'wins'   => $cfbRow->away ?? '0',
             'loss'   => $cfbRow->day ?? '0',
         ];
@@ -694,7 +701,7 @@ Route::get('/email-template/blackbook-preview', function () {
     if ($nflRow) {
         $nfl4core = [
             'date'   => $nflRow->home ?? '',
-            'middle' => $nflRow->line ?? '',
+            'middle' => $normalizeMiddle($nflRow->line ?? ''),
             'wins'   => $nflRow->away ?? '0',
             'loss'   => $nflRow->day ?? '0',
         ];

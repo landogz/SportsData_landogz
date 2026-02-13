@@ -78,10 +78,18 @@ class EmailSenderController extends Controller
                 ->orderByDesc('id')
                 ->first();
 
+            // Normalize middle content so &nbsp / &nbsp; render as space in email (use &#160;)
+            $normalizeMiddle = function ($html) {
+                if (!is_string($html) || $html === '') {
+                    return $html;
+                }
+                return preg_replace('/&nbsp;?/i', '&#160;', $html);
+            };
+
             if ($nbaRow) {
                 $viewData['nba4core'] = [
                     'date'   => $nbaRow->home ?? '',
-                    'middle' => $nbaRow->line ?? '',
+                    'middle' => $normalizeMiddle($nbaRow->line ?? ''),
                     'wins'   => $nbaRow->away ?? '0',
                     'loss'   => $nbaRow->day ?? '0',
                 ];
@@ -97,7 +105,7 @@ class EmailSenderController extends Controller
             if ($cfbRow) {
                 $viewData['cfb4core'] = [
                     'date'   => $cfbRow->home ?? '',
-                    'middle' => $cfbRow->line ?? '',
+                    'middle' => $normalizeMiddle($cfbRow->line ?? ''),
                     'wins'   => $cfbRow->away ?? '0',
                     'loss'   => $cfbRow->day ?? '0',
                 ];
@@ -113,7 +121,7 @@ class EmailSenderController extends Controller
             if ($nflRow) {
                 $viewData['nfl4core'] = [
                     'date'   => $nflRow->home ?? '',
-                    'middle' => $nflRow->line ?? '',
+                    'middle' => $normalizeMiddle($nflRow->line ?? ''),
                     'wins'   => $nflRow->away ?? '0',
                     'loss'   => $nflRow->day ?? '0',
                 ];
