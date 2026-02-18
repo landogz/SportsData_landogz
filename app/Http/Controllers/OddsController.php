@@ -602,6 +602,383 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
     }
 
     /**
+     * Generate plain-text odds output for Inmate Exchange (league + date).
+     *
+     * OUTPUT FORMAT (do not change without product approval):
+     * - Line 1: League abbreviation + tab + date (e.g. "CBB\t\t02.18.26")
+     * - Line 2: blank
+     * - Line 3: Header with first game time in col 1: "06:00PM EST    Open    Current MLine   (1st HL) 1HSc   Public%"
+     * - Lines 4–5: First game’s two team rows (rot + name, then Open, Current, MLine, (1st HL), 1HSc, Public%). No time line before them.
+     * - Two blank lines, then for each following game: time line (e.g. "06:00PM EST"), then two team rows, then two blank lines.
+     * - Last line: "thanks and be safe"
+     * - Sort: by rot. No "N/A"; use empty string. Column widths: numName 22, open 8, current 8, line 8, f5l 8, f5sc 6, public 8.
+     */
+    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158)
+    {
+        $leagueMap = [
+            'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
+            'NCAAFB' => 'cfb', 'CFB' => 'cfb', 'MLB' => 'mlb', 'NHL' => 'nhl',
+            'CFL' => 'cfl', 'WNBA' => 'wnba', 'SOCCER' => 'soc', 'GOLF' => 'golf',
+        ];
+        $key = $leagueMap[strtoupper($leagueKey)] ?? strtolower($leagueKey);
+        $config = $this->sports_list[$key] ?? null;
+        if (!$config) {
+            return "Unknown league: {$leagueKey}\n";
+        }
+        $league_id = $config['league_id'];
+        $sport_id = $config['sport_id'];
+        $odds = $this->displayOddsDetails($league_id, $sport_id, $sportsbook_id, false);
+        $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
+        $filtered = array_filter($odds, function ($pair) use ($targetDate) {
+            $raw = $pair[0]->event_datetime_input ?? null;
+            if (!$raw) {
+                return false;
+            }
+            $eventDate = Carbon::parse($raw, 'America/New_York');
+            return $eventDate->isSameDay($targetDate);
+        });
+        $filtered = array_values($filtered);
+        // Sort by rot (same as details_basketball_ncaab.blade.php)
+        usort($filtered, function ($a, $b) {
+            $rotA = $a[0]->rot ?? 0;
+            $rotB = $b[0]->rot ?? 0;
+            return $rotA <=> $rotB;
+        });
+        $leagueAbbrev = !empty($filtered) ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey)) : strtoupper($leagueKey);
+        $dateFormatted = $targetDate->format('m.d.y');
+        $formatLeague = strtoupper($leagueKey);
+        if ($formatLeague === 'CBB') {
+            $formatLeague = 'NCAAB';
+        }
+
+        $lines = [];
+        $lines[] = $leagueAbbrev . "\t\t" . $dateFormatted;
+        $lines[] = '';
+
+        $na = function ($v) { return ($v === 'N/A' || $v === null) ? '' : (string)$v; };
+
+        if ($formatLeague === 'NHL') {
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'nhl');
+        }
+        if ($formatLeague === 'NBA') {
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'nba');
+        }
+        if ($formatLeague === 'NCAAFB') {
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'ncaafb');
+        }
+        if ($formatLeague === 'MLB') {
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'mlb');
+        }
+        if ($formatLeague === 'SOCCER') {
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'soccer');
+        }
+        if ($formatLeague === 'WNBA') {
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'wnba');
+        }
+        if ($formatLeague === 'GOLF') {
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'golf');
+        }
+        // NCAAB, NFL, and default: NCAAB-style (header only at top, two blank lines between blocks)
+        return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'ncaab');
+    }
+
+    /**
+     * Build league-specific plain-text output for Inmate Exchange.
+     * Formats: ncaab (header only at top), ncaafb (same + "!\n" after each block), nba (header row per block), nfl (same as ncaab), nhl (Gline), mlb (Pitcher, Rline, 1st5L, F5Sc), soccer (Open, Match, OU, Draw, Goal, Public%, ATS), wnba (NCAAB-style + ATS, tighter widths), golf (Golfer, 1HRnds, 1HSc, Final).
+     */
+    protected function buildInmateExchangeOutput(array $filtered, array $lines, callable $na, string $format): string
+    {
+        $getTime = function ($pair) {
+            $t = $pair[0]->time_input ?? Carbon::parse($pair[0]->event_datetime_input ?? 'now', 'America/New_York')->format('h:iA') . ' EST';
+            return preg_replace('/\s+([AP]M)\b/i', '$1', $t);
+        };
+        $stripO = function ($v) {
+            return is_string($v) ? preg_replace('/^[ou]/i', '', $v) : $v;
+        };
+        $getRowData = function ($row) use ($na, $stripO) {
+            $open = $na($row->open_view ?? ($row->game > 0 ? ($row->open_ov_un ?? '') : ($row->open_game ?? 'pk')));
+            $current = $na($row->game > 0 ? ($row->ov_un ?? '') : ($row->game ?? ''));
+            $mline = $na($row->money_line ?? '');
+            $firstH = $row->game > 0 ? (is_string($row->first_half_ov_un ?? null) ? $row->first_half_ov_un : '') : ($row->first_half_game ?? '');
+            $firstH = $na($firstH);
+            $open = $stripO($open);
+            $current = $stripO($current);
+            $firstH = $stripO($firstH);
+            $f5sc = $na($row->half_time_score ?? '');
+            $ats = $na($row->ats ?? '');
+            $teamName = $row->team_name ?? $row->team_abbreviation ?? '';
+            $numName = (string)$row->rot . ' ' . $teamName;
+            return compact('open', 'current', 'mline', 'firstH', 'f5sc', 'ats', 'numName');
+        };
+
+        if ($format === 'nhl') {
+            $w = ['numName' => 12, 'open' => 5, 'current' => 7, 'line' => 10, 'f5l' => 8, 'f5sc' => 5, 'public' => 7, 'ats' => 12];
+            $lineLabel = 'Gline';
+            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+            $lines[] = sprintf(
+                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                $firstTimeStr, 'Open', 'Current', $lineLabel, '(1st HL)', '1HSc', 'Public%', ''
+            );
+            $index = 0;
+            foreach ($filtered as $pair) {
+                $timeStr = $getTime($pair);
+                if ($index > 0) {
+                    $lines[] = $timeStr;
+                }
+                foreach ($pair as $row) {
+                    $d = $getRowData($row);
+                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
+                    $public = '';
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
+                    );
+                }
+                $lines[] = '';
+                $lines[] = '';
+                $index++;
+            }
+            $lines[] = 'thanks and be safe';
+            return $this->applyInmateExchangeSplitter($lines);
+        }
+
+        if ($format === 'nba') {
+            $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 10, 'ats' => 12];
+            $index = 0;
+            foreach ($filtered as $pair) {
+                $timeStr = $getTime($pair);
+                $header = $index === 0
+                    ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'Public%', '')
+                    : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '', '');
+                $lines[] = rtrim($header);
+                foreach ($pair as $row) {
+                    $d = $getRowData($row);
+                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
+                    $public = '';
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
+                    );
+                }
+                $lines[] = '';
+                $lines[] = '';
+                $index++;
+            }
+            $lines[] = 'thanks and be safe';
+            return $this->applyInmateExchangeSplitter($lines);
+        }
+
+        if ($format === 'ncaafb') {
+            $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 8];
+            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+            $lines[] = sprintf(
+                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
+                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%'
+            );
+            $index = 0;
+            foreach ($filtered as $pair) {
+                $timeStr = $getTime($pair);
+                if ($index > 0) {
+                    $lines[] = $timeStr;
+                }
+                foreach ($pair as $row) {
+                    $d = $getRowData($row);
+                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
+                    $public = '';
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
+                    );
+                }
+                $lines[] = '!';
+                $lines[] = '';
+                $index++;
+            }
+            $lines[] = 'thanks and be safe';
+            return $this->applyInmateExchangeSplitter($lines);
+        }
+
+        if ($format === 'mlb') {
+            $w = ['numName' => 11, 'pitcher' => 7, 'open' => 5, 'current' => 7, 'line' => 9, 'f5l' => 6, 'f5sc' => 7, 'public' => 8, 'ats' => 10];
+            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+            $lines[] = sprintf(
+                "%-{$w['numName']}s %-{$w['pitcher']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                $firstTimeStr, 'Pitcher', 'Open', 'Current', 'Rline', '1st5L', 'F5Sc', 'FScore', ''
+            );
+            $index = 0;
+            foreach ($filtered as $pair) {
+                $timeStr = $getTime($pair);
+                if ($index > 0) {
+                    $lines[] = $timeStr;
+                }
+                foreach ($pair as $row) {
+                    $d = $getRowData($row);
+                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
+                    $pitcher = '';
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['pitcher']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                        $d['numName'], $pitcher, $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $na($row->final_score ?? ''), $d['ats']
+                    );
+                }
+                $lines[] = '';
+                $lines[] = '';
+                $index++;
+            }
+            $lines[] = 'thanks and be safe';
+            return $this->applyInmateExchangeSplitter($lines);
+        }
+
+        // Soccer: Open, Match, OU, Draw, Goal, Public%, ATS; first row has empty OU/Draw, second row has ou/draw
+        if ($format === 'soccer') {
+            $w = ['numName' => 12, 'open' => 7, 'match' => 7, 'ou' => 6, 'draw' => 6, 'goal' => 12, 'public' => 7, 'ats' => 12];
+            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+            $lines[] = sprintf(
+                "%-{$w['numName']}s %-{$w['open']}s %-{$w['match']}s %-{$w['ou']}s %-{$w['draw']}s %-{$w['goal']}s %-{$w['public']}s %-{$w['ats']}s",
+                $firstTimeStr, 'Open', 'Match', 'OU', 'Draw', 'Goal', 'Public%', ''
+            );
+            $index = 0;
+            foreach ($filtered as $pair) {
+                $timeStr = $getTime($pair);
+                if ($index > 0) {
+                    $lines[] = $timeStr;
+                }
+                $rowIndex = 0;
+                foreach ($pair as $row) {
+                    $d = $getRowData($row);
+                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
+                    $ou = $rowIndex === 0 ? '' : $stripO($na($row->ov_un ?? ''));
+                    $draw = $rowIndex === 0 ? '' : $na($row->draw ?? '');
+                    $goal = $stripO($na($row->first_half_ov_un ?? ($row->half_time_score ?? '')));
+                    $public = $na($row->final_score ?? '');
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['match']}s %-{$w['ou']}s %-{$w['draw']}s %-{$w['goal']}s %-{$w['public']}s %-{$w['ats']}s",
+                        $d['numName'], $d['open'], $d['current'], $ou, $draw, $goal, $public, $d['ats']
+                    );
+                    $rowIndex++;
+                }
+                $lines[] = '';
+                $lines[] = '';
+                $index++;
+            }
+            $lines[] = 'thanks and be safe';
+            return $this->applyInmateExchangeSplitter($lines);
+        }
+
+        // WNBA: NCAAB-style (header only at top) with ATS; column widths [12, 4, 7, 5, 8, 4, 7, 8]
+        if ($format === 'wnba') {
+            $w = ['numName' => 12, 'open' => 4, 'current' => 7, 'line' => 5, 'f5l' => 8, 'f5sc' => 4, 'public' => 7, 'ats' => 8];
+            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+            $lines[] = sprintf(
+                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%', ''
+            );
+            $index = 0;
+            foreach ($filtered as $pair) {
+                $timeStr = $getTime($pair);
+                if ($index > 0) {
+                    $lines[] = $timeStr;
+                }
+                foreach ($pair as $row) {
+                    $d = $getRowData($row);
+                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
+                    $public = $na($row->final_score ?? '');
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
+                    );
+                }
+                $lines[] = '';
+                $lines[] = '';
+                $index++;
+            }
+            $lines[] = 'thanks and be safe';
+            return $this->applyInmateExchangeSplitter($lines);
+        }
+
+        // Golf: time, Golfer (number + name), Open, Current, MLine, 1HRnds, 1HSc, Final; widths [12, 7, 7, 7, 8, 6, 10, 12]
+        if ($format === 'golf') {
+            $w = ['time' => 12, 'golfer' => 7, 'open' => 7, 'current' => 7, 'line' => 8, 'f5l' => 6, 'f5sc' => 10, 'public' => 12];
+            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+            $lines[] = sprintf(
+                "%-{$w['time']}s %-{$w['golfer']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
+                $firstTimeStr, 'Golfer', 'Open', 'Current', 'MLine', '1HRnds', '1HSc', 'Final'
+            );
+            $index = 0;
+            foreach ($filtered as $pair) {
+                $timeStr = $getTime($pair);
+                if ($index > 0) {
+                    $lines[] = $timeStr;
+                }
+                foreach ($pair as $row) {
+                    $d = $getRowData($row);
+                    $golfer = $row->team_name ?? $row->team_abbreviation ?? '';
+                    $golfer = strlen($golfer) > $w['golfer'] ? substr($golfer, 0, $w['golfer']) : $golfer;
+                    $public = $na($row->final_score ?? '');
+                    // First column: number (rot) for data rows to align with time column width
+                    $lines[] = sprintf(
+                        "%-{$w['time']}s %-{$w['golfer']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
+                        (string)($row->rot ?? ''), $golfer, $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
+                    );
+                }
+                $lines[] = '';
+                $lines[] = '';
+                $index++;
+            }
+            $lines[] = 'thanks and be safe';
+            return $this->applyInmateExchangeSplitter($lines);
+        }
+
+        // ncaab / nfl: header only at top, two blank lines between blocks
+        $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 8];
+        $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+        $lines[] = sprintf(
+            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
+            $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%'
+        );
+        $index = 0;
+        foreach ($filtered as $pair) {
+            $timeStr = $getTime($pair);
+            if ($index > 0) {
+                $lines[] = $timeStr;
+            }
+            foreach ($pair as $row) {
+                $d = $getRowData($row);
+                $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
+                $public = '';
+                $lines[] = sprintf(
+                    "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
+                    $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
+                );
+            }
+            $lines[] = '';
+            $lines[] = '';
+            $index++;
+        }
+        $lines[] = 'thanks and be safe';
+        return $this->applyInmateExchangeSplitter($lines);
+    }
+
+    /**
+     * Apply splitter to Inmate Exchange output: when chunk length exceeds maxChars (default 11000),
+     * insert "#thanks and be safe\n\n" and start a new chunk (matches Node scripts).
+     */
+    protected function applyInmateExchangeSplitter(array $lines, int $maxChars = 11000): string
+    {
+        $result = '';
+        $chunkLen = 0;
+        foreach ($lines as $line) {
+            $lineStr = $line . "\n";
+            if ($chunkLen > 0 && $chunkLen + strlen($lineStr) > $maxChars) {
+                $result .= "#thanks and be safe\n\n";
+                $chunkLen = 0;
+            }
+            $result .= $lineStr;
+            $chunkLen += strlen($lineStr);
+        }
+        return $result;
+    }
+
+    /**
      * Function Get Odds 
      * @param $league_id integer
      * @param $sport_id integer
