@@ -24,6 +24,9 @@
   <!-- DataTables CSS -->
   <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
   <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
+  <!-- Select2 -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
   <link href="{{ asset('rolan/assets/css/style.css') }}" rel="stylesheet">
@@ -699,6 +702,74 @@
         </ul>
       </li>
 
+      @if(auth()->user()->email === 'rolan.benavidez@gmail.com')
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-insidescore" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-layout-text-window-reverse"></i><span>Insidescore</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-insidescore" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('corrlinks-accounts.index') }}">
+              <i class="bi bi-person-badge"></i>
+              <span>Corrlinks Accounts</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('inmate-facilities.index') }}">
+              <i class="bi bi-building"></i>
+              <span>Inmate Facilities</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('inmate-accounts.index') }}">
+              <i class="bi bi-person-lines-fill"></i>
+              <span>Inmate Accounts</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('inmate-exchange.index') }}">
+              <i class="bi bi-play-btn"></i>
+              <span>Inmate Exchange</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-mailbox" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-envelope"></i><span>Mailbox</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-mailbox" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          {{-- Inbox hidden for now
+          <li>
+            <a class="nav-link collapsed" href="{{ route('mailbox.index') }}">
+              <i class="bi bi-inbox"></i>
+              <span>Inbox</span>
+            </a>
+          </li>
+          --}}
+          <li>
+            <a class="nav-link collapsed" href="{{ route('mailbox.create') }}">
+              <i class="bi bi-envelope-plus"></i>
+              <span>New Message</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('mailbox.drafts') }}">
+              <i class="bi bi-file-earmark-text"></i>
+              <span>Draft Messages</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('mailbox.sent') }}">
+              <i class="bi bi-send-check"></i>
+              <span>Sent Messages</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      @endif
+
       @else
         <li class="nav-item">
           <a class="nav-link collapsed" href="{{ route('member') }}">
@@ -784,6 +855,8 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
   <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
   <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+  <!-- Select2 -->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
   @stack('scripts')
   <script src="{{ asset('rolan/assets/vendor/tinymce/tinymce.min.js') }}"></script>
   <script src="{{ asset('rolan/assets/vendor/php-email-form/validate.js') }}"></script>
@@ -845,7 +918,8 @@
             '/nfl4', '/nflsettings', '/nflsousettings', '/nflgames',
             '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
-            '/email-list', '/home-settings', '/email-sender'
+            '/email-list', '/home-settings', '/email-sender',
+            '/insidescore', '/mailbox'
         ];
 
         routePatterns.forEach(function(pattern) {

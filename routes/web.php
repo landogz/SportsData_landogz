@@ -17,6 +17,11 @@ use App\Http\Controllers\ExpertsController;
 use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\EmailListController;
 use App\Http\Controllers\EmailSenderController;
+use App\Http\Controllers\CorrlinksAccountsController;
+use App\Http\Controllers\InmateFacilitiesController;
+use App\Http\Controllers\InmateAccountsController;
+use App\Http\Controllers\InmateExchangeController;
+use App\Http\Controllers\MailboxController;
 
 
 /*
@@ -648,6 +653,39 @@ Route::delete('/email-list/{id}', [EmailListController::class, 'destroy'])->name
 // Email Sender (admin)
 Route::get('/email-sender', [EmailSenderController::class, 'index'])->name('email-sender.index')->middleware('auth');
 Route::post('/email-sender/send', [EmailSenderController::class, 'send'])->name('email-sender.send')->middleware('auth');
+
+// Insidescore (admin)
+Route::get('/insidescore/corrlinks-accounts', [CorrlinksAccountsController::class, 'index'])->name('corrlinks-accounts.index')->middleware('auth');
+Route::get('/insidescore/corrlinks-accounts/create', [CorrlinksAccountsController::class, 'create'])->name('corrlinks-accounts.create')->middleware('auth');
+Route::post('/insidescore/corrlinks-accounts', [CorrlinksAccountsController::class, 'store'])->name('corrlinks-accounts.store')->middleware('auth');
+Route::get('/insidescore/corrlinks-accounts/{corrlinksAccount}/edit', [CorrlinksAccountsController::class, 'edit'])->name('corrlinks-accounts.edit')->middleware('auth');
+Route::put('/insidescore/corrlinks-accounts/{corrlinksAccount}', [CorrlinksAccountsController::class, 'update'])->name('corrlinks-accounts.update')->middleware('auth');
+Route::delete('/insidescore/corrlinks-accounts/{corrlinksAccount}', [CorrlinksAccountsController::class, 'destroy'])->name('corrlinks-accounts.destroy')->middleware('auth');
+
+Route::get('/insidescore/inmate-facilities', [InmateFacilitiesController::class, 'index'])->name('inmate-facilities.index')->middleware('auth');
+Route::get('/insidescore/inmate-facilities/create', [InmateFacilitiesController::class, 'create'])->name('inmate-facilities.create')->middleware('auth');
+Route::post('/insidescore/inmate-facilities', [InmateFacilitiesController::class, 'store'])->name('inmate-facilities.store')->middleware('auth');
+Route::get('/insidescore/inmate-facilities/{inmateFacility}/edit', [InmateFacilitiesController::class, 'edit'])->name('inmate-facilities.edit')->middleware('auth');
+Route::put('/insidescore/inmate-facilities/{inmateFacility}', [InmateFacilitiesController::class, 'update'])->name('inmate-facilities.update')->middleware('auth');
+Route::delete('/insidescore/inmate-facilities/{inmateFacility}', [InmateFacilitiesController::class, 'destroy'])->name('inmate-facilities.destroy')->middleware('auth');
+
+Route::get('/insidescore/inmate-accounts', [InmateAccountsController::class, 'index'])->name('inmate-accounts.index')->middleware('auth');
+Route::get('/insidescore/inmate-accounts/create', [InmateAccountsController::class, 'create'])->name('inmate-accounts.create')->middleware('auth');
+Route::post('/insidescore/inmate-accounts', [InmateAccountsController::class, 'store'])->name('inmate-accounts.store')->middleware('auth');
+Route::get('/insidescore/inmate-accounts/{inmateAccount}/edit', [InmateAccountsController::class, 'edit'])->name('inmate-accounts.edit')->middleware('auth');
+Route::put('/insidescore/inmate-accounts/{inmateAccount}', [InmateAccountsController::class, 'update'])->name('inmate-accounts.update')->middleware('auth');
+Route::delete('/insidescore/inmate-accounts/{inmateAccount}', [InmateAccountsController::class, 'destroy'])->name('inmate-accounts.destroy')->middleware('auth');
+
+Route::get('/insidescore/inmate-exchange', [InmateExchangeController::class, 'index'])->name('inmate-exchange.index')->middleware('auth');
+Route::post('/insidescore/inmate-exchange/preview', [InmateExchangeController::class, 'preview'])->name('inmate-exchange.preview')->middleware('auth');
+Route::post('/insidescore/inmate-exchange/generate', [InmateExchangeController::class, 'generate'])->name('inmate-exchange.generate')->middleware('auth');
+
+// Mailbox (admin)
+Route::get('/mailbox', [MailboxController::class, 'index'])->name('mailbox.index')->middleware('auth');
+Route::get('/mailbox/new', [MailboxController::class, 'create'])->name('mailbox.create')->middleware('auth');
+Route::post('/mailbox', [MailboxController::class, 'store'])->name('mailbox.store')->middleware('auth');
+Route::get('/mailbox/drafts', [MailboxController::class, 'drafts'])->name('mailbox.drafts')->middleware('auth');
+Route::get('/mailbox/sent', [MailboxController::class, 'sent'])->name('mailbox.sent')->middleware('auth');
 
 // Preview Black Book email template (for viewing in browser)
 Route::get('/email-template/blackbook-preview', function () {
