@@ -644,6 +644,11 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             $rotB = $b[0]->rot ?? 0;
             return $rotA <=> $rotB;
         });
+        // Only include games with 3-digit rot (e.g. 831, 832); exclude 6-digit etc. (e.g. 306579)
+        $filtered = array_values(array_filter($filtered, function ($pair) {
+            $rot = (string)($pair[0]->rot ?? '');
+            return strlen($rot) === 3;
+        }));
         $leagueAbbrev = !empty($filtered) ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey)) : strtoupper($leagueKey);
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
