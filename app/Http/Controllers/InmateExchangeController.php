@@ -21,6 +21,41 @@ class InmateExchangeController extends Controller
         return ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];
     }
 
+    /** Remove trailing "thanks and be safe" / "#thanks and be safe" and blank lines from a league block. */
+    protected static function stripThanksAndBeSafe(string $text): string
+    {
+        $lines = explode("\n", $text);
+        while (count($lines) > 0) {
+            $last = trim(end($lines));
+            if ($last === '' || strpos($last, 'thanks and be safe') !== false) {
+                array_pop($lines);
+            } else {
+                break;
+            }
+        }
+        return implode("\n", $lines);
+    }
+
+    /** Return true if generated text contains at least one game row (not just header + "thanks and be safe"). */
+    protected static function hasOddsData(string $text): bool
+    {
+        $lines = explode("\n", $text);
+        $endIdx = null;
+        foreach ($lines as $i => $line) {
+            if (strpos(trim($line), 'thanks and be safe') !== false) {
+                $endIdx = $i;
+                break;
+            }
+        }
+        if ($endIdx === null || $endIdx <= 2) {
+            return false;
+        }
+        // Content block: lines 2 to $endIdx-1 (line 0 = league+date, line 1 = blank, line 2 = header)
+        $content = array_slice($lines, 2, $endIdx - 2);
+        $nonBlank = array_filter($content, fn ($l) => trim($l) !== '');
+        return count($nonBlank) > 1;
+    }
+
     /**
      * Preview: generate text and show it on the page below Summary (then user can download).
      */
@@ -37,11 +72,11 @@ class InmateExchangeController extends Controller
             $parts = [];
             foreach (self::allLeagues() as $l) {
                 $t = $oddsController->generateOddsText($l, $date);
-                if (strpos($t, 'Unknown league') === false) {
-                    $parts[] = $t;
+                if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
+                    $parts[] = self::stripThanksAndBeSafe($t);
                 }
             }
-            $text = implode("\n\n", $parts);
+            $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
         } else {
             $text = $oddsController->generateOddsText($league, $date);
         }
@@ -68,11 +103,11 @@ class InmateExchangeController extends Controller
             $parts = [];
             foreach (self::allLeagues() as $l) {
                 $t = $oddsController->generateOddsText($l, $date);
-                if (strpos($t, 'Unknown league') === false) {
-                    $parts[] = $t;
+                if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
+                    $parts[] = self::stripThanksAndBeSafe($t);
                 }
             }
-            $text = implode("\n\n", $parts);
+            $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
         } else {
             $text = $oddsController->generateOddsText($league, $date);
         }
