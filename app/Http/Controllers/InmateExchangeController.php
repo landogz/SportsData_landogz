@@ -16,6 +16,11 @@ class InmateExchangeController extends Controller
         return view('auth.admin.insidescore.inmate-exchange.index', compact('generatedText', 'generatedLeague', 'generatedDate'));
     }
 
+    protected static function allLeagues(): array
+    {
+        return ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];
+    }
+
     /**
      * Preview: generate text and show it on the page below Summary (then user can download).
      */
@@ -28,7 +33,18 @@ class InmateExchangeController extends Controller
         $league = $validated['league'];
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
-        $text = $oddsController->generateOddsText($league, $date);
+        if (strtoupper($league) === 'ALL') {
+            $parts = [];
+            foreach (self::allLeagues() as $l) {
+                $t = $oddsController->generateOddsText($l, $date);
+                if (strpos($t, 'Unknown league') === false) {
+                    $parts[] = $t;
+                }
+            }
+            $text = implode("\n\n", $parts);
+        } else {
+            $text = $oddsController->generateOddsText($league, $date);
+        }
         return redirect()->route('inmate-exchange.index')->withInput()->with([
             'generated_text'   => $text,
             'generated_league' => $league,
@@ -48,7 +64,18 @@ class InmateExchangeController extends Controller
         $league = $validated['league'];
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
-        $text = $oddsController->generateOddsText($league, $date);
+        if (strtoupper($league) === 'ALL') {
+            $parts = [];
+            foreach (self::allLeagues() as $l) {
+                $t = $oddsController->generateOddsText($l, $date);
+                if (strpos($t, 'Unknown league') === false) {
+                    $parts[] = $t;
+                }
+            }
+            $text = implode("\n\n", $parts);
+        } else {
+            $text = $oddsController->generateOddsText($league, $date);
+        }
         $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $league) . '-' . str_replace(['-'], '', $date) . '.txt';
         return Response::make($text, 200, [
             'Content-Type'        => 'text/plain; charset=UTF-8',

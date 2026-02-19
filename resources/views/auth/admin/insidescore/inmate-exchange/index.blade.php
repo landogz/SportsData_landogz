@@ -84,6 +84,7 @@
                     <div class="script-panel">
                         <div class="script-panel-title">League</div>
                         <div class="script-options-wrap">
+                            <button type="button" class="script-option-btn" data-group="league" data-value="ALL">All</button>
                             @foreach(['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'] as $opt)
                                 <button type="button" class="script-option-btn" data-group="league" data-value="{{ $opt }}">{{ $opt }}</button>
                             @endforeach
