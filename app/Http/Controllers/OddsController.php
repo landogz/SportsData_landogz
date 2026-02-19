@@ -751,7 +751,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
 
         if ($format === 'nba') {
-            $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 10, 'ats' => 12];
+            $w = ['numName' => 26, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 10, 'ats' => 12];
             $index = 0;
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
