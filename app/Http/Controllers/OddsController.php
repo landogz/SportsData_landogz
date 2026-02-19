@@ -650,6 +650,9 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             return strlen($rot) === 3;
         }));
         $leagueAbbrev = !empty($filtered) ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey)) : strtoupper($leagueKey);
+        if ($leagueAbbrev === 'CBK') {
+            $leagueAbbrev = 'CBB';
+        }
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
         if ($formatLeague === 'CBB') {
