@@ -928,12 +928,12 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             return $this->applyInmateExchangeSplitter($lines);
         }
 
-        // ncaab / nfl: header only at top, two blank lines between blocks
-        $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 8];
+        // ncaab / nfl: header only at top, FScore + ATS columns, two blank lines between blocks
+        $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 7, 'ats' => 12];
         $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
         $lines[] = sprintf(
-            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
-            $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%'
+            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+            $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', ''
         );
         $index = 0;
         foreach ($filtered as $pair) {
@@ -944,10 +944,10 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             foreach ($pair as $row) {
                 $d = $getRowData($row);
                 $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                $public = '';
+                $public = $na($row->final_score ?? '');
                 $lines[] = sprintf(
-                    "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
-                    $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
+                    "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                    $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
                 );
             }
             $lines[] = '';
