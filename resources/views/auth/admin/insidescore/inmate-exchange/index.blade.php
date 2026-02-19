@@ -108,7 +108,7 @@
             </div>
         </form>
 
-        @if(!empty(trim($generatedText ?? '')))
+        @if(!empty($generatedText))
             <div class="script-panel mt-4">
                 <div class="script-panel-title mb-3">Output</div>
                 <div class="position-relative">
