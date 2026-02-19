@@ -644,11 +644,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             $rotB = $b[0]->rot ?? 0;
             return $rotA <=> $rotB;
         });
-        // Exclude games where rot >= 6 (do not add to display)
-        $filtered = array_values(array_filter($filtered, function ($pair) {
-            $rot = (int)($pair[0]->rot ?? 0);
-            return $rot < 6;
-        }));
         $leagueAbbrev = !empty($filtered) ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey)) : strtoupper($leagueKey);
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
