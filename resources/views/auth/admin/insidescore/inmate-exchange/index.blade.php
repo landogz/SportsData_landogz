@@ -111,7 +111,12 @@
         @if(!empty($generatedText))
             <div class="script-panel mt-4">
                 <div class="script-panel-title mb-3">Output</div>
-                <pre class="bg-light border rounded p-3 mb-3 overflow-auto" style="max-height: 70vh; font-size: 0.8rem; white-space: pre;">{{ $generatedText }}</pre>
+                <div class="position-relative">
+                    <pre id="inmate-exchange-output" class="bg-light border rounded p-3 mb-3 overflow-auto" style="max-height: 70vh; font-size: 0.8rem; white-space: pre;">{{ $generatedText }}</pre>
+                    <button type="button" class="btn btn-sm btn-outline-secondary position-absolute top-0 end-0 m-2" id="btn-copy-output" title="Copy to clipboard" style="z-index: 5;">
+                        <i class="bi bi-clipboard"></i> Copy
+                    </button>
+                </div>
                 <form action="{{ route('inmate-exchange.generate') }}" method="POST" target="_blank">
                     @csrf
                     <input type="hidden" name="league" value="{{ $generatedLeague }}">
@@ -157,6 +162,21 @@ $(function() {
             alert('Please select a league.');
             return false;
         }
+    });
+
+    $('#btn-copy-output').on('click', function() {
+        var pre = document.getElementById('inmate-exchange-output');
+        if (!pre) return;
+        var text = pre.textContent || pre.innerText;
+        var btn = $('#btn-copy-output');
+        navigator.clipboard.writeText(text).then(function() {
+            btn.html('<i class="bi bi-clipboard-check"></i> Copied!');
+            setTimeout(function() {
+                btn.html('<i class="bi bi-clipboard"></i> Copy');
+            }, 2000);
+        }).catch(function() {
+            alert('Copy failed.');
+        });
     });
 
     updateSummary();
