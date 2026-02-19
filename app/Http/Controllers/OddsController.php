@@ -644,6 +644,11 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             $rotB = $b[0]->rot ?? 0;
             return $rotA <=> $rotB;
         });
+        // Exclude games where rot >= 6 (do not add to display)
+        $filtered = array_values(array_filter($filtered, function ($pair) {
+            $rot = (int)($pair[0]->rot ?? 0);
+            return $rot < 6;
+        }));
         $leagueAbbrev = !empty($filtered) ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey)) : strtoupper($leagueKey);
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
@@ -928,13 +933,30 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             return $this->applyInmateExchangeSplitter($lines);
         }
 
-        // ncaab / nfl: header only at top, FScore + ATS columns, two blank lines between blocks
+        // ncaab / nfl: header only at top; when final score present, omit (1st HL) column
+        $hasFinalScore = false;
+        foreach ($filtered as $pair) {
+            foreach ($pair as $row) {
+                $fs = $row->final_score ?? null;
+                if ($fs !== null && $fs !== '' && $fs !== 'N/A') {
+                    $hasFinalScore = true;
+                    break 2;
+                }
+            }
+        }
         $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 7, 'ats' => 12];
         $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
-        $lines[] = sprintf(
-            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-            $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', ''
-        );
+        if ($hasFinalScore) {
+            $lines[] = sprintf(
+                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                $firstTimeStr, 'Open', 'Current', 'MLine', '1HSc', 'FScore', ''
+            );
+        } else {
+            $lines[] = sprintf(
+                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', ''
+            );
+        }
         $index = 0;
         foreach ($filtered as $pair) {
             $timeStr = $getTime($pair);
@@ -945,10 +967,17 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 $d = $getRowData($row);
                 $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
                 $public = $na($row->final_score ?? '');
-                $lines[] = sprintf(
-                    "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                    $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
-                );
+                if ($hasFinalScore) {
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['f5sc'], $public, $d['ats']
+                    );
+                } else {
+                    $lines[] = sprintf(
+                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
+                    );
+                }
             }
             $lines[] = '';
             $lines[] = '';
