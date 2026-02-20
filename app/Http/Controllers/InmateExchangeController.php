@@ -101,20 +101,8 @@ class InmateExchangeController extends Controller
             }
             $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
         } else {
-            if ($isEarlyMorning) {
-                $rawLast = $oddsController->generateOddsText($league, $lastDay);
-                $rawNext = $oddsController->generateOddsText($league, $nextDate);
-                $parts = [];
-                if (strpos($rawLast, 'Unknown league') === false && self::hasOddsData($rawLast)) {
-                    $parts[] = self::stripThanksAndBeSafe($rawLast);
-                }
-                if (strpos($rawNext, 'Unknown league') === false && self::hasOddsData($rawNext)) {
-                    $parts[] = self::stripThanksAndBeSafe($rawNext);
-                }
-                $text = count($parts) > 0 ? implode("\n\n", $parts) . "\n\nthanks and be safe" : $oddsController->generateOddsText($league, $date);
-            } else {
-                $text = $oddsController->generateOddsText($league, $date);
-            }
+            // Single league: always selected date only (yesterday+today preview only for All)
+            $text = $oddsController->generateOddsText($league, $date);
         }
         return redirect()->route('inmate-exchange.index')->withInput()->with([
             'generated_text'   => $text,
