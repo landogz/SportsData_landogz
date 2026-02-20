@@ -1098,6 +1098,39 @@
             'rushingStats' => $rushingStatsData['TORONTO-RAPTORS'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-nba-2025_reg.central-division')
+        </div>
+
+        <!--CHICAGO BULLS-->
+        @include('pages.sub-tables-nba-2025_reg.CHICAGO-BULLS', [
+            'data' => $weatherData['CHICAGO-BULLS'] ?? null,
+            'games' => $games['CHICAGO-BULLS'] ?? [],
+            'teamStats' => $teamStats['CHICAGO-BULLS'] ?? [],
+            'tendencies' => $tendenciesData['CHICAGO-BULLS'] ?? [],
+            'boxes' => $boxesData['CHICAGO-BULLS'] ?? [],
+            'injuries' => $injuriesData['CHICAGO-BULLS'] ?? null,
+            'margins' => $marginsData['CHICAGO-BULLS'] ?? [],
+            'rushingStats' => $rushingStatsData['CHICAGO-BULLS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-nba-2025_reg.southeast-division')
+        </div>
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-nba-2025_reg.northwest-division')
+        </div>
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-nba-2025_reg.pacific-division')
+        </div>
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-nba-2025_reg.southwest-division')
+        </div>
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->
@@ -1304,4 +1337,3 @@ function showSynopsisModalNFL(marginId, title, modalId = 'synopsisModalNFL', con
 </script>
 
 @endsection
-

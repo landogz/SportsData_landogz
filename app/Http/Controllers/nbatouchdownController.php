@@ -16,6 +16,7 @@ class nbatouchdownController extends Controller
         $teamIds = [
             'BOSTON-CELTICS' =>469,
             'BROOKLYN-NETS' => 466,
+            'CHICAGO-BULLS' => 477,
             'NEW-YORK-KNICKS' => 468,
             'PHILADELPHIA-76ERS' => 471,
             'TORONTO-RAPTORS' => 478,
@@ -229,6 +230,7 @@ class nbatouchdownController extends Controller
         $teamIds = [
             'BOSTON-CELTICS' => 469,
             'BROOKLYN-NETS' => 466,
+            'CHICAGO-BULLS' => 477,
             'NEW-YORK-KNICKS' => 468,
             'PHILADELPHIA-76ERS' => 471,
             'TORONTO-RAPTORS' => 478,
@@ -511,4 +513,3 @@ class nbatouchdownController extends Controller
         return $result;
     }
 }
-
