@@ -18,6 +18,7 @@
     .insidescore-card .actions-cell { white-space: nowrap; }
     .insidescore-card .actions-cell .btn { margin-left: 0.25rem; }
     .insidescore-card .actions-cell .btn:first-child { margin-left: 0; }
+    .sub-exp-today { color: #dc3545; font-weight: 500; }
 </style>
 <div class="page-header">
     <div class="p-2">
@@ -69,7 +70,7 @@
                                         <td>{{ $item->name }}</td>
                                         <td>{{ $item->inmate_id ?? '—' }}</td>
                                         <td>{{ $item->sub_options ?? '—' }}</td>
-                                        <td>{{ $item->sub_exp_date ? $item->sub_exp_date->format('Y-m-d') : '—' }}</td>
+                                        <td><span @if($item->sub_exp_date && !$item->sub_exp_date->isFuture()) class="sub-exp-today" @endif>{{ $item->sub_exp_date ? $item->sub_exp_date->format('Y-m-d') : '—' }}</span></td>
                                         <td>{{ $item->sms_number ?? '—' }}</td>
                                         <td>{{ $item->sms_exp_date ? $item->sms_exp_date->format('Y-m-d') : '—' }}</td>
                                         <td>{{ $item->inmateFacility?->name ?? '—' }}</td>

@@ -15,7 +15,7 @@ class MailboxController extends Controller
 
     public function create()
     {
-        $inmateAccounts = InmateAccount::orderBy('name')->get(['id', 'name']);
+        $inmateAccounts = InmateAccount::orderBy('name')->get(['id', 'name', 'inmate_id']);
         return view('auth.admin.mailbox.create', compact('inmateAccounts'));
     }
 
