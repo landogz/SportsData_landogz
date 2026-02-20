@@ -29,6 +29,7 @@ class AdminController extends Controller
          // Perform the INNER JOIN between nba4 and teams based on team_id and id
          $teamsWithNba4 = DB::table('nba4s')
          ->join('teams', 'nba4s.team_id', '=', 'teams.id')
+         ->where('teams.league_id', 3)
          ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
          ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
          ->get();
@@ -36,6 +37,7 @@ class AdminController extends Controller
           // Perform the INNER JOIN between nba4 and teams based on team_id and id
           $teamsWithNba4_yesterday = DB::table('nba4s')
           ->join('teams', 'nba4s.team_id', '=', 'teams.id')
+          ->where('teams.league_id', 3)
           ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
           ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
           ->get();
@@ -248,10 +250,14 @@ public function setyesterday_nba4(Request $request)
             'game' => 'yesterday',  // Set the game column to 'yesterday' for all records
         ]);
 
-    // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
+    // Step 3: Copy existing records (NBA teams only, or team_id 0 for settings) and reset their attributes
     $copied = DB::table('nba4s')
-        ->select('team_id', 'Active', 'line', 'home', 'away', 'day', 'favs', 'dogs', 'dup_line', 'series', 'Gtendy', 'Gdata', 'BoxesData', 'RushingStats', 'DaysOfWeek', 'scheduled_games', 'nextSingleGame', 'scheduled_nextgames')  // Select all fields to copy
-        ->where('team_id', '!=', -1) // Exclude team_id = -1
+        ->leftJoin('teams', 'nba4s.team_id', '=', 'teams.id')
+        ->where('nba4s.team_id', '!=', -1)
+        ->where(function ($q) {
+            $q->where('nba4s.team_id', 0)->orWhere('teams.league_id', 3);
+        })
+        ->select('nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.dup_line', 'nba4s.series', 'nba4s.Gtendy', 'nba4s.Gdata', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames')
         ->get()
         ->each(function ($record) {
             // Prepare data for insertion
