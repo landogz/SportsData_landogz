@@ -948,16 +948,17 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             }
         }
         $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 7, 'ats' => 12];
+        $wFinalScore = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5sc' => 6, 'public' => 7, 'ats' => 8];
         $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
         if ($hasFinalScore) {
             $lines[] = sprintf(
-                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                $firstTimeStr, 'Open', 'Current', 'MLine', '1HSc', 'FScore', ''
+                "%-{$wFinalScore['numName']}s %-{$wFinalScore['open']}s %-{$wFinalScore['current']}s %-{$wFinalScore['line']}s %-{$wFinalScore['f5sc']}s %-{$wFinalScore['public']}s %-{$wFinalScore['ats']}s",
+                $firstTimeStr, 'Open', 'Current', 'MLine', '1HSc', 'FScore', 'ATS'
             );
         } else {
             $lines[] = sprintf(
                 "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', ''
+                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', 'ATS'
             );
         }
         $index = 0;
@@ -972,7 +973,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 $public = $na($row->final_score ?? '');
                 if ($hasFinalScore) {
                     $lines[] = sprintf(
-                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                        "%-{$wFinalScore['numName']}s %-{$wFinalScore['open']}s %-{$wFinalScore['current']}s %-{$wFinalScore['line']}s %-{$wFinalScore['f5sc']}s %-{$wFinalScore['public']}s %-{$wFinalScore['ats']}s",
                         $d['numName'], $d['open'], $d['current'], $d['mline'], $d['f5sc'], $public, $d['ats']
                     );
                 } else {
