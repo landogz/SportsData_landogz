@@ -649,6 +649,18 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             $rot = (string)($pair[0]->rot ?? '');
             return strlen($rot) === 3;
         }));
+        // When not including final score (outside 1–6 AM), remove games that are already done (have final score)
+        if (!$includeFinalScore) {
+            $filtered = array_values(array_filter($filtered, function ($pair) {
+                foreach ($pair as $row) {
+                    $fs = $row->final_score ?? null;
+                    if ($fs !== null && $fs !== '' && (string)$fs !== 'N/A') {
+                        return false;
+                    }
+                }
+                return true;
+            }));
+        }
         $leagueAbbrev = !empty($filtered) ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey)) : strtoupper($leagueKey);
         if ($leagueAbbrev === 'CBK') {
             $leagueAbbrev = 'CBB';
