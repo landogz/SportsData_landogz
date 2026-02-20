@@ -613,7 +613,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * - Last line: "thanks and be safe"
      * - Sort: by rot. No "N/A"; use empty string. Column widths: numName 22, open 8, current 8, line 8, f5l 8, f5sc 6, public 8.
      */
-    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158)
+    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true)
     {
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
@@ -666,35 +666,35 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         $na = function ($v) { return ($v === 'N/A' || $v === null) ? '' : (string)$v; };
 
         if ($formatLeague === 'NHL') {
-            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'nhl');
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'nhl', $includeFinalScore);
         }
         if ($formatLeague === 'NBA') {
-            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'nba');
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'nba', $includeFinalScore);
         }
         if ($formatLeague === 'NCAAFB') {
-            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'ncaafb');
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'ncaafb', $includeFinalScore);
         }
         if ($formatLeague === 'MLB') {
-            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'mlb');
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'mlb', $includeFinalScore);
         }
         if ($formatLeague === 'SOCCER') {
-            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'soccer');
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'soccer', $includeFinalScore);
         }
         if ($formatLeague === 'WNBA') {
-            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'wnba');
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'wnba', $includeFinalScore);
         }
         if ($formatLeague === 'GOLF') {
-            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'golf');
+            return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'golf', $includeFinalScore);
         }
         // NCAAB, NFL, and default: NCAAB-style (header only at top, two blank lines between blocks)
-        return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'ncaab');
+        return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'ncaab', $includeFinalScore);
     }
 
     /**
      * Build league-specific plain-text output for Inmate Exchange.
      * Formats: ncaab (header only at top), ncaafb (same + "!\n" after each block), nba (header row per block), nfl (same as ncaab), nhl (Gline), mlb (Pitcher, Rline, 1st5L, F5Sc), soccer (Open, Match, OU, Draw, Goal, Public%, ATS), wnba (NCAAB-style + ATS, tighter widths), golf (Golfer, 1HRnds, 1HSc, Final).
      */
-    protected function buildInmateExchangeOutput(array $filtered, array $lines, callable $na, string $format): string
+    protected function buildInmateExchangeOutput(array $filtered, array $lines, callable $na, string $format, bool $includeFinalScore = true): string
     {
         $getTime = function ($pair) {
             $t = $pair[0]->time_input ?? Carbon::parse($pair[0]->event_datetime_input ?? 'now', 'America/New_York')->format('h:iA') . ' EST';
@@ -936,14 +936,16 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             return $this->applyInmateExchangeSplitter($lines);
         }
 
-        // ncaab / nfl: header only at top; when final score present, omit (1st HL) column
+        // ncaab / nfl: header only at top; when final score present and allowed, omit (1st HL) column
         $hasFinalScore = false;
-        foreach ($filtered as $pair) {
-            foreach ($pair as $row) {
-                $fs = $row->final_score ?? null;
-                if ($fs !== null && $fs !== '' && $fs !== 'N/A') {
-                    $hasFinalScore = true;
-                    break 2;
+        if ($includeFinalScore) {
+            foreach ($filtered as $pair) {
+                foreach ($pair as $row) {
+                    $fs = $row->final_score ?? null;
+                    if ($fs !== null && $fs !== '' && $fs !== 'N/A') {
+                        $hasFinalScore = true;
+                        break 2;
+                    }
                 }
             }
         }
@@ -970,16 +972,17 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             foreach ($pair as $row) {
                 $d = $getRowData($row);
                 $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                $public = $na($row->final_score ?? '');
+                $public = ($includeFinalScore && $hasFinalScore) ? $na($row->final_score ?? '') : '';
+                $atsVal = ($includeFinalScore && $hasFinalScore) ? $d['ats'] : '';
                 if ($hasFinalScore) {
                     $lines[] = sprintf(
                         "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$wAts}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['f5sc'], $public, $d['ats']
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['f5sc'], $public, $atsVal
                     );
                 } else {
                     $lines[] = sprintf(
                         "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
+                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $atsVal
                     );
                 }
             }

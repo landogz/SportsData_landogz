@@ -71,8 +71,9 @@ class InmateExchangeController extends Controller
         $oddsController = app(OddsController::class);
 
         $now = Carbon::now('America/New_York');
-        // Only 1:00 AM–6:00 AM: show previous day (with final score) + selected date; otherwise selected date only
+        // Only 1:00 AM–6:00 AM: show previous day (with final score) + selected date; otherwise selected date only, no final score
         $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
+        $includeFinalScore = $isEarlyMorning;
         $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
         $nextDate = $date;
 
@@ -80,20 +81,20 @@ class InmateExchangeController extends Controller
             $parts = [];
             if ($isEarlyMorning) {
                 foreach (self::allLeagues() as $l) {
-                    $t = $oddsController->generateOddsText($l, $lastDay);
+                    $t = $oddsController->generateOddsText($l, $lastDay, 158, true);
                     if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
                         $parts[] = self::stripThanksAndBeSafe($t);
                     }
                 }
                 foreach (self::allLeagues() as $l) {
-                    $t = $oddsController->generateOddsText($l, $nextDate);
+                    $t = $oddsController->generateOddsText($l, $nextDate, 158, true);
                     if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
                         $parts[] = self::stripThanksAndBeSafe($t);
                     }
                 }
             } else {
                 foreach (self::allLeagues() as $l) {
-                    $t = $oddsController->generateOddsText($l, $date);
+                    $t = $oddsController->generateOddsText($l, $date, 158, $includeFinalScore);
                     if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
                         $parts[] = self::stripThanksAndBeSafe($t);
                     }
@@ -102,7 +103,7 @@ class InmateExchangeController extends Controller
             $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
         } else {
             // Single league: always selected date only (yesterday+today preview only for All)
-            $text = $oddsController->generateOddsText($league, $date);
+            $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore);
         }
         return redirect()->route('inmate-exchange.index')->withInput()->with([
             'generated_text'   => $text,
@@ -123,17 +124,19 @@ class InmateExchangeController extends Controller
         $league = $validated['league'];
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
+        $now = Carbon::now('America/New_York');
+        $includeFinalScore = ($now->hour >= 1 && $now->hour < 6);
         if (strtoupper($league) === 'ALL') {
             $parts = [];
             foreach (self::allLeagues() as $l) {
-                $t = $oddsController->generateOddsText($l, $date);
+                $t = $oddsController->generateOddsText($l, $date, 158, $includeFinalScore);
                 if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
                     $parts[] = self::stripThanksAndBeSafe($t);
                 }
             }
             $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
         } else {
-            $text = $oddsController->generateOddsText($league, $date);
+            $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore);
         }
         $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $league) . '-' . str_replace(['-'], '', $date) . '.txt';
         return Response::make($text, 200, [
