@@ -29,7 +29,11 @@ class NbaFetchGames extends Command
     {
         $records = DB::table('odds as od1')
             ->leftJoin('scores as sc', 'od1.event_id', '=', 'sc.event_id')
-            ->leftJoin('teams as t1', 'od1.team_id', '=', 't1.team_id')
+            ->join('teams as t1', function ($join) {
+                $join->on('od1.team_id', '=', 't1.team_id')
+                     ->where('t1.league_id', '=', 3)
+                     ->where('t1.sport_id', '=', 2);
+            })
             ->leftJoin('odds as od2', function ($join) {
                 $join->on('od1.event_id', '=', 'od2.event_id')
                      ->on('od1.team_id', '!=', 'od2.team_id');
@@ -38,6 +42,7 @@ class NbaFetchGames extends Command
             ->select([
                 'od1.event_id',
                 't1.team_name',
+                't1.id as teams_id',
                 'od1.team_id',
                 'od1.side',
                 'sc.home_score',
@@ -128,7 +133,11 @@ class NbaFetchGames extends Command
     private function fetchUpcomingGames()
     {
         $records = DB::table('odds as od1')
-            ->leftJoin('teams as t1', 'od1.team_id', '=', 't1.team_id')
+            ->join('teams as t1', function ($join) {
+                $join->on('od1.team_id', '=', 't1.team_id')
+                     ->where('t1.league_id', '=', 3)
+                     ->where('t1.sport_id', '=', 2);
+            })
             ->leftJoin('odds as od2', function ($join) {
                 $join->on('od1.event_id', '=', 'od2.event_id')
                      ->on('od1.team_id', '!=', 'od2.team_id');
@@ -137,6 +146,7 @@ class NbaFetchGames extends Command
             ->select([
                 'od1.event_id',
                 't1.team_name',
+                't1.id as teams_id',
                 'od1.team_id',
                 'od1.side',
 
@@ -186,7 +196,11 @@ class NbaFetchGames extends Command
     private function fetchNextSingleGame()
     {
         $records = DB::table('odds as od1')
-            ->leftJoin('teams as t1', 'od1.team_id', '=', 't1.team_id')
+            ->join('teams as t1', function ($join) {
+                $join->on('od1.team_id', '=', 't1.team_id')
+                     ->where('t1.league_id', '=', 3)
+                     ->where('t1.sport_id', '=', 2);
+            })
             ->leftJoin('odds as od2', function ($join) {
                 $join->on('od1.event_id', '=', 'od2.event_id')
                      ->on('od1.team_id', '!=', 'od2.team_id');
@@ -195,6 +209,7 @@ class NbaFetchGames extends Command
             ->select([
                 'od1.event_id',
                 't1.team_name',
+                't1.id as teams_id',
                 'od1.team_id',
                 'od1.side',
 
@@ -242,7 +257,7 @@ class NbaFetchGames extends Command
      */
     private function storeGame($record, string $column)
     {
-        $teamId  = (int) $record->team_id;
+        $teamId  = (int) ($record->teams_id ?? $record->team_id);
         $eventId = (string) $record->event_id;
 
         $game = [
@@ -302,7 +317,7 @@ class NbaFetchGames extends Command
      */
 private function storeSingleGame($record)
 {
-    $teamId  = (int) $record->team_id;
+    $teamId  = (int) ($record->teams_id ?? $record->team_id);
     $eventId = (string) $record->event_id;
 
     $game = [
