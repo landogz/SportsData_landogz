@@ -280,6 +280,9 @@ class nbatouchdownController extends Controller
         // Transform scheduled games from database format to expected format
         if (!empty($scheduledGames)) {
             foreach ($scheduledGames as $game) {
+                if (!isset($game['team_id'])) {
+                    continue;
+                }
                 // Get opponent team name
                 // The game['team_id'] in JSON corresponds to teams.team_id
                 $opponentTeam = DB::table('teams')
