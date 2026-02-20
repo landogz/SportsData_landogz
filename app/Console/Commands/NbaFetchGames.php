@@ -29,11 +29,7 @@ class NbaFetchGames extends Command
     {
         $records = DB::table('odds as od1')
             ->leftJoin('scores as sc', 'od1.event_id', '=', 'sc.event_id')
-            ->join('teams as t1', function ($join) {
-                $join->on('od1.team_id', '=', 't1.team_id')
-                     ->where('t1.league_id', '=', 3)
-                     ->where('t1.sport_id', '=', 2);
-            })
+            ->leftJoin('teams as t1', 'od1.team_id', '=', 't1.team_id')
             ->leftJoin('odds as od2', function ($join) {
                 $join->on('od1.event_id', '=', 'od2.event_id')
                      ->on('od1.team_id', '!=', 'od2.team_id');
@@ -42,7 +38,6 @@ class NbaFetchGames extends Command
             ->select([
                 'od1.event_id',
                 't1.team_name',
-                't1.id as teams_id',
                 'od1.team_id',
                 'od1.side',
                 'sc.home_score',
