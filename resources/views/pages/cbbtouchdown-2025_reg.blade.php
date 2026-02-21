@@ -1062,7 +1062,7 @@
             'rushingStats' => $rushingStatsData['HOUSTON-U'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
-
+ 
         <!--FLORIDA-->
         @include('pages.sub-tables-cbb-2025_reg.Florida', [
             'data' => $weatherData['FLORIDA'] ?? null,
@@ -1192,6 +1192,163 @@
             'rushingStats' => $rushingStatsData['UCLA'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
+
+         <!--ARIZONA-->
+        @include('pages.sub-tables-cbb-2025_reg.Arizona', [
+            'data' => $weatherData['ARIZONA'] ?? null,
+            'games' => $games['ARIZONA'] ?? [],
+            'teamStats' => $teamStats['ARIZONA'] ?? [],
+            'tendencies' => $tendenciesData['ARIZONA'] ?? [],
+            'boxes' => $boxesData['ARIZONA'] ?? [],
+            'injuries' => $injuriesData['ARIZONA'] ?? null,
+            'margins' => $marginsData['ARIZONA'] ?? [],
+            'rushingStats' => $rushingStatsData['ARIZONA'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--ARKANSAS-->
+        @include('pages.sub-tables-cbb-2025_reg.Arkansas', [
+            'data' => $weatherData['ARKANSAS'] ?? null,
+            'games' => $games['ARKANSAS'] ?? [],
+            'teamStats' => $teamStats['ARKANSAS'] ?? [],
+            'tendencies' => $tendenciesData['ARKANSAS'] ?? [],
+            'boxes' => $boxesData['ARKANSAS'] ?? [],
+            'injuries' => $injuriesData['ARKANSAS'] ?? null,
+            'margins' => $marginsData['ARKANSAS'] ?? [],
+            'rushingStats' => $rushingStatsData['ARKANSAS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--ALABAMA-->
+        @include('pages.sub-tables-cbb-2025_reg.Alabama', [
+            'data' => $weatherData['ALAMABA'] ?? null,
+            'games' => $games['ALAMABA'] ?? [],
+            'teamStats' => $teamStats['ALAMABA'] ?? [],
+            'tendencies' => $tendenciesData['ALAMABA'] ?? [],
+            'boxes' => $boxesData['ALAMABA'] ?? [],
+            'injuries' => $injuriesData['ALAMABA'] ?? null,
+            'margins' => $marginsData['ALAMABA'] ?? [],
+            'rushingStats' => $rushingStatsData['ALAMABA'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+         <!--IOWASTATE-->
+        @include('pages.sub-tables-cbb-2025_reg.IowaState', [
+            'data' => $weatherData['IOWASTATE'] ?? null,
+            'games' => $games['IOWASTATE'] ?? [],
+            'teamStats' => $teamStats['IOWASTATE'] ?? [],
+            'tendencies' => $tendenciesData['IOWASTATE'] ?? [],
+            'boxes' => $boxesData['IOWASTATE'] ?? [],
+            'injuries' => $injuriesData['IOWASTATE'] ?? null,
+            'margins' => $marginsData['IOWASTATE'] ?? [],
+            'rushingStats' => $rushingStatsData['IOWASTATE'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+         <!--ILLINOIS-->
+        @include('pages.sub-tables-cbb-2025_reg.Illinois', [
+            'data' => $weatherData['ILLINOIS'] ?? null,
+            'games' => $games['ILLINOIS'] ?? [],
+            'teamStats' => $teamStats['ILLINOIS'] ?? [],
+            'tendencies' => $tendenciesData['ILLINOISE'] ?? [],
+            'boxes' => $boxesData['ILLINOIS'] ?? [],
+            'injuries' => $injuriesData['ILLINOIS'] ?? null,
+            'margins' => $marginsData['ILLINOIS'] ?? [],
+            'rushingStats' => $rushingStatsData['ILLINOIS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--TENNESSEE -->
+        @include('pages.sub-tables-cbb-2025_reg.Tennessee', [
+            'data' => $weatherData['TENNESSEE'] ?? null,
+            'games' => $games['TENNESSEE'] ?? [],
+            'teamStats' => $teamStats['TENNESSEE'] ?? [],
+            'tendencies' => $tendenciesData['TENNESSEE'] ?? [],
+            'boxes' => $boxesData['TENNESSEE'] ?? [],
+            'injuries' => $injuriesData['TENNESSEE'] ?? null,
+            'margins' => $marginsData['TENNESSEE'] ?? [],
+            'rushingStats' => $rushingStatsData['TENNESSEE'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+         <!--KANSAS -->
+        @include('pages.sub-tables-cbb-2025_reg.Kansas', [
+            'data' => $weatherData['KANSAS'] ?? null,
+            'games' => $games['KANSAS'] ?? [],
+            'teamStats' => $teamStats['KANSAS'] ?? [],
+            'tendencies' => $tendenciesData['KANSAS'] ?? [],
+            'boxes' => $boxesData['KANSAS'] ?? [],
+            'injuries' => $injuriesData['KANSAS'] ?? null,
+            'margins' => $marginsData['KANSAS'] ?? [],
+            'rushingStats' => $rushingStatsData['KANSAS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+         <!--AUBURN -->
+        @include('pages.sub-tables-cbb-2025_reg.Auburn', [
+            'data' => $weatherData['AUBURN'] ?? null,
+            'games' => $games['AUBURN'] ?? [],
+            'teamStats' => $teamStats['AUBURN'] ?? [],
+            'tendencies' => $tendenciesData['AUBURN'] ?? [],
+            'boxes' => $boxesData['AUBURN'] ?? [],
+            'injuries' => $injuriesData['AUBURN'] ?? null,
+            'margins' => $marginsData['AUBURN'] ?? [],
+            'rushingStats' => $rushingStatsData['AUBURN'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--GONZAGA -->
+        @include('pages.sub-tables-cbb-2025_reg.Gonzaga', [
+            'data' => $weatherData['GONZAGA'] ?? null,
+            'games' => $games['GONZAGA'] ?? [],
+            'teamStats' => $teamStats['GONZAGA'] ?? [],
+            'tendencies' => $tendenciesData['GONZAGA'] ?? [],
+            'boxes' => $boxesData['GONZAGA'] ?? [],
+            'injuries' => $injuriesData['GONZAGA'] ?? null,
+            'margins' => $marginsData['GONZAGA'] ?? [],
+            'rushingStats' => $rushingStatsData['GONZAGA'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--MICHIGANSTATE -->
+        @include('pages.sub-tables-cbb-2025_reg.MichiganState', [
+            'data' => $weatherData['MICHIGANSTATE'] ?? null,
+            'games' => $games['MICHIGANSTATE'] ?? [],
+            'teamStats' => $teamStats['MICHIGANSTATE'] ?? [],
+            'tendencies' => $tendenciesData['MICHIGANSTATE'] ?? [],
+            'boxes' => $boxesData['MICHIGANSTATE'] ?? [],
+            'injuries' => $injuriesData['MICHIGANSTATE'] ?? null,
+            'margins' => $marginsData['MICHIGANSTATE'] ?? [],
+            'rushingStats' => $rushingStatsData['MICHIGANSTATE'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--CREIGHTON -->
+        @include('pages.sub-tables-cbb-2025_reg.Creighton', [
+            'data' => $weatherData['CREIGHTONE'] ?? null,
+            'games' => $games['CREIGHTON'] ?? [],
+            'teamStats' => $teamStats['CREIGHTON'] ?? [],
+            'tendencies' => $tendenciesData['CREIGHTON'] ?? [],
+            'boxes' => $boxesData['CREIGHTON'] ?? [],
+            'injuries' => $injuriesData['CREIGHTON'] ?? null,
+            'margins' => $marginsData['CREIGHTON'] ?? [],
+            'rushingStats' => $rushingStatsData['CREIGHTON'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--WISCONSIN -->
+        @include('pages.sub-tables-cbb-2025_reg.Wisconsin', [
+            'data' => $weatherData['WISCONSIN'] ?? null,
+            'games' => $games['WISCONSIN'] ?? [],
+            'teamStats' => $teamStats['WISCONSIN'] ?? [],
+            'tendencies' => $tendenciesData['WISCONSIN'] ?? [],
+            'boxes' => $boxesData['WISCONSIN'] ?? [],
+            'injuries' => $injuriesData['WISCONSIN'] ?? null,
+            'margins' => $marginsData['WISCONSIN'] ?? [],
+            'rushingStats' => $rushingStatsData['WISCONSIN'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->

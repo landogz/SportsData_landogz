@@ -33,6 +33,18 @@ class cbbmadnessController extends Controller
             'TEXASTECH'   => 0,   // Texas Tech Red Raiders - set to actual team_id
             'LOUISVILLE'  => 0,   // Louisville Cardinals - set to actual team_id
             'UCLA'        => 0,   // UCLA Bruins - set to actual team_id
+            'ARIZONA'     => 16,   // Arizona- set to actual team_id
+            'ARKANSAS'     => 208,   // Arkansas- set to actual team_id
+            'ALABAMA'     => 209,   // Alabama- set to actual team_id
+            'IOWASTATE'     => 135,   // Iowa State- set to actual team_id
+            'ILLINOIS'     => 157,   // Illinois- set to actual team_id
+            'TENNESSEE'     => 27,   //Tennessee- set to actual team_id
+            'KANSAS'     => 140,   //Kansas- set to actual team_id
+            'AUBURN'     => 206,   //Auburn- set to actual team_id
+            'GONZAGA'     => 978,   //Gonzaga- set to actual team_id
+            'MICHIGANSTATE'     => 154,   //Michigan State- set to actual team_id
+            'CREIGHTON'     => 866,   //Creighton State- set to actual team_id
+            'WISCONSIN'     => 147,   //Wisconsin State- set to actual team_id
         ];
 
         // Initialize data arrays with static data
@@ -253,6 +265,18 @@ class cbbmadnessController extends Controller
             'TEXASTECH'    => 713,
             'LOUISVILLE'   => 789,
             'UCLA'         => 912,
+            'ARIZONA'        => 16,
+            'ARKANSAS'       => 208,
+            'ALABAMA'        => 209,
+            'IOWASTATE'      => 135,
+            'ILLINOIS'       => 157, 
+            'TENNESSEE'      => 27,
+            'KANSAS'         => 140,
+            'AUBURN'         => 206,
+            'GONZAGA'        => 978,
+            'MICHIGANSTATE'  => 154,
+            'CREIGHTON'      => 866,
+            'WISCONSIN'      => 147,
         ];
 
         // Get the team_id for database lookup
