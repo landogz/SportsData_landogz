@@ -1028,8 +1028,6 @@
 
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
-
-        <!--#####################################################################-->
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.atlantic-division')
         </div>
@@ -1172,6 +1170,75 @@
             @include('pages.sub-title-division-nba-2025_reg.southeast-division')
         </div>
 
+
+        <!--ATLANTA HAWKS-->
+        @include('pages.sub-tables-nba-2025_reg.ATLANTA-HAWKS', [
+            'data' => $weatherData['ATLANTA-HAWKS'] ?? null,
+            'games' => $games['ATLANTA-HAWKS'] ?? [],
+            'teamStats' => $teamStats['ATLANTA-HAWKS'] ?? [],
+            'tendencies' => $tendenciesData['ATLANTA-HAWKS'] ?? [],
+            'boxes' => $boxesData['ATLANTA-HAWKS'] ?? [],
+            'injuries' => $injuriesData['ATLANTA-HAWKS'] ?? null,
+            'margins' => $marginsData['ATLANTA-HAWKS'] ?? [],
+            'rushingStats' => $rushingStatsData['ATLANTA-HAWKS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+
+        <!--CHARLOTTE HORNETS-->
+        @include('pages.sub-tables-nba-2025_reg.CHARLOTTE-HORNETS', [
+            'data' => $weatherData['CHARLOTTE-HORNETS'] ?? null,
+            'games' => $games['CHARLOTTE-HORNETS'] ?? [],
+            'teamStats' => $teamStats['CHARLOTTE-HORNETS'] ?? [],
+            'tendencies' => $tendenciesData['CHARLOTTE-HORNETS'] ?? [],
+            'boxes' => $boxesData['CHARLOTTE-HORNETS'] ?? [],
+            'injuries' => $injuriesData['CHARLOTTE-HORNETS'] ?? null,
+            'margins' => $marginsData['CHARLOTTE-HORNETS'] ?? [],
+            'rushingStats' => $rushingStatsData['CHARLOTTE-HORNETS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+
+        <!--MIAMI HEAT-->
+        @include('pages.sub-tables-nba-2025_reg.MIAMI-HEAT', [
+            'data' => $weatherData['MIAMI-HEAT'] ?? null,
+            'games' => $games['MIAMI-HEAT'] ?? [],
+            'teamStats' => $teamStats['MIAMI-HEAT'] ?? [],
+            'tendencies' => $tendenciesData['MIAMI-HEAT'] ?? [],
+            'boxes' => $boxesData['MIAMI-HEAT'] ?? [],
+            'injuries' => $injuriesData['MIAMI-HEAT'] ?? null,
+            'margins' => $marginsData['MIAMI-HEAT'] ?? [],
+            'rushingStats' => $rushingStatsData['MIAMI-HEAT'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+
+        <!--ORLANDO MAGIC-->
+        @include('pages.sub-tables-nba-2025_reg.ORLANDO-MAGIC', [
+            'data' => $weatherData['ORLANDO-MAGIC'] ?? null,
+            'games' => $games['ORLANDO-MAGIC'] ?? [],
+            'teamStats' => $teamStats['ORLANDO-MAGIC'] ?? [],
+            'tendencies' => $tendenciesData['ORLANDO-MAGIC'] ?? [],
+            'boxes' => $boxesData['ORLANDO-MAGIC'] ?? [],
+            'injuries' => $injuriesData['ORLANDO-MAGIC'] ?? null,
+            'margins' => $marginsData['ORLANDO-MAGIC'] ?? [],
+            'rushingStats' => $rushingStatsData['ORLANDO-MAGIC'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--WASHINGTON WIZARDS-->
+        @include('pages.sub-tables-nba-2025_reg.WASHINGTON-WIZARDS', [
+            'data' => $weatherData['WASHINGTON-WIZARDS'] ?? null,
+            'games' => $games['WASHINGTON-WIZARDS'] ?? [],
+            'teamStats' => $teamStats['WASHINGTON-WIZARDS'] ?? [],
+            'tendencies' => $tendenciesData['WASHINGTON-WIZARDS'] ?? [],
+            'boxes' => $boxesData['WASHINGTON-WIZARDS'] ?? [],
+            'injuries' => $injuriesData['WASHINGTON-WIZARDS'] ?? null,
+            'margins' => $marginsData['WASHINGTON-WIZARDS'] ?? [],
+            'rushingStats' => $rushingStatsData['WASHINGTON-WIZARDS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.northwest-division')
         </div>
@@ -1183,7 +1250,6 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.southwest-division')
         </div>
-
 
     </div>
 

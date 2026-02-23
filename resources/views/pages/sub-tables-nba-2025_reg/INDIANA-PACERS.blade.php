@@ -95,7 +95,7 @@ div.blue-table table tbody tr td.first-column {
 
 .rvng-column-locked {
     background-color: #f8f9fa !important;
-    color: #002D62 !important;
+    color: #000000 !important;
     cursor: pointer !important;
     position: relative;
 }
@@ -238,27 +238,27 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-blue-outline-header" style="background-color: #FFFFFF !important; background-image: url(/img/nbaback.jpg); background-size: cover; background-position: center; border-color: #FDBB30 !important; display: flex; justify-content: space-between; align-items: center; padding: 8px;">
         <div style="display: flex; flex-direction: column; gap: 22px;">
             @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
-            <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2;">PPG : {{ $rushingStats['ppg'] ?? '0' }}</h6>
-            <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2;">RMg : {{ $rushingStats['fg_percent'] ?? '0.0' }}</h6>
-            <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2;">FT% : {{ $rushingStats['three_pt_percent'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">PPG : {{ $rushingStats['ppg'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">RMg : {{ $rushingStats['fg_percent'] ?? '0.0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2;">FT% : {{ $rushingStats['three_pt_percent'] ?? '0' }}</h6>
             @else
-            <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PPG : 🔒</h6>
-            <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RMg : 🔒</h6>
-            <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">FT% : 🔒</h6>
+            <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">PPG : 🔒</h6>
+            <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RMg : 🔒</h6>
+            <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">FT% : 🔒</h6>
             @endif
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-left: 1px solid #FDBB30; padding-left: 8px;">
             @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
-            <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2024</h6>
-            <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2024'] ?? '0' }}</h6>
-            <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su_2024'] ?? '0-0' }}</h6>
-            <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats_2024'] ?? '0-0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2024</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2024'] ?? '0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su_2024'] ?? '0-0' }}</h6>
+            <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats_2024'] ?? '0-0' }}</h6>
             @else
-            <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2024</h6>
-            <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
-            <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
-            <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
+            <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2024</h6>
+            <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
+            <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
+            <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
             @endif
         </div>
 
@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6 style="font-size: 10px; color: #FDBB30 !important; font-weight: 800; margin: 0; line-height: 1.5;">{{ $teamName }}</h6>
                 <h6 style="font-size: 10px; color: #FDBB30 !important; font-weight: 800; margin: 0; line-height: 1.5;">{{ $division }}</h6>
             </div>
-            <small style="color: #002D62 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
+            <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
                 <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
                     <span id="quarter-btn-q1" class="quarter-btn-pacers" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#002D62; border:1px solid #002D62; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterPacers('q1')">Q1</span>
@@ -289,26 +289,26 @@ document.addEventListener('DOMContentLoaded', function() {
         <div style="display: flex; gap: 8px; align-items: flex-start;">
             <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; border-right: 1px solid #FDBB30; padding-right: 8px;">
                 @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
-                <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2025</h6>
-                <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</h6>
-                <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su'] ?? '0-0' }}</h6>
-                <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">2025</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">Wins : {{ $rushingStats['wins_2025'] ?? '0' }}</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">SU : {{ $rushingStats['su'] ?? '0-0' }}</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: center;">ATS : {{ $rushingStats['ats'] ?? '0-0' }}</h6>
                 @else
-                <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2025</h6>
-                <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
-                <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
-                <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
+                <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">2025</h6>
+                <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">Wins : 🔒</h6>
+                <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">SU : 🔒</h6>
+                <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: center;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">ATS : 🔒</h6>
                 @endif
             </div>
             <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-end;">
                 @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
-                <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
-                <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['asst'] ?? '2' }} : ATR%</h6>
-                <h6 style="font-size: 10px; color: #002D62 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['topg'] ?? '2' }} : ToPG</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['right_3pt_percent'] ?? '2' }} : 3PT%</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['asst'] ?? '2' }} : ATR%</h6>
+                <h6 style="font-size: 10px; color: #000000 !important; font-weight: 800; margin: 0; line-height: 1.2; text-align: right;">{{ $rushingStats['topg'] ?? '2' }} : ToPG</h6>
                 @else
-                <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : 3PT%</h6>
-                <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
-                <h6 style="font-size: 10px; color: #FDBB30; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
+                <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : 3PT%</h6>
+                <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ATR%</h6>
+                <h6 style="font-size: 10px; color: #000000; cursor: pointer; transition: background-color 0.3s ease; margin: 0; line-height: 1.2; text-align: right;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒 : ToPG</h6>
                 @endif
             </div>
         </div>
@@ -495,7 +495,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             background-image: url('/img/nbaback.jpg');
                             background-size: cover;
                             background-position: center;
-                            color: #002D62 !important;
+                            color: #000000 !important;
                             font-size: 9px !important;
                         ">
                             <div style="display: flex; align-items: center; gap: 4px;">
@@ -641,7 +641,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             background-image: url('/img/nbaback.jpg');
                             background-size: cover;
                             background-position: center;
-                            color: #002D62 !important;
+                            color: #000000 !important;
                             font-size: 9px !important;
                         ">&nbsp;</td>
                         <td class="categories-border-right second-column-background" style="text-align: center !important;">&nbsp;</td>
@@ -675,7 +675,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     background-image: url('/img/nbaback.jpg');
                     background-size: cover;
                     background-position: center;
-                    color: #002D62 !important;
+                    color: #000000 !important;
                     font-size: 10px !important;
                 "></td>
                 <td class="categories-border-right text-center"></td>
@@ -709,7 +709,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     background-image: url('/img/nbaback.jpg');
                     background-size: cover;
                     background-position: center;
-                    color: #002D62 !important;
+                    color: #000000 !important;
                     font-size: 10px !important;
                 ">
                     <div style="display: flex; align-items: center; gap: 4px;">
@@ -1124,7 +1124,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div class="tendencies-blue-wrapper" style="margin-top: 1rem;">
-        <div class="outline-tendencies w-100" style="background-color: #002D62 !important; border: 4px solid #FDBB30 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
+        <div class="outline-tendencies w-100" style="background-color: #000000 !important; border: 4px solid #FDBB30 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
             <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800;">PACERS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
@@ -1385,14 +1385,14 @@ document.addEventListener('DOMContentLoaded', function() {
         @if((isset($bypassAuth) && $bypassAuth) || auth()->check())
         <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
             <!-- Top: TENDENCIES Box (Full Width) -->
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #002D62 !important; border: 4px solid #FDBB30 !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
+            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #000000 !important; border: 4px solid #FDBB30 !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
                 <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800; margin: 0;">PACERS {{ $qValue }} TENDENCIES</h6>
             </div>
             
             <!-- Bottom: 2025 RESULTS and G1-G4 (Side by Side) -->
             <div style="display: flex; align-items: baseline; gap: 10px;">
                 <!-- Left: 2025 RESULTS Box -->
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #002D62 !important; border: 4px solid #FDBB30 !important; border-radius: 15px; padding: 0.1rem 0.5rem; flex-shrink: 0;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #000000 !important; border: 4px solid #FDBB30 !important; border-radius: 15px; padding: 0.1rem 0.5rem; flex-shrink: 0;">
                     <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800; margin: 0;">2025 RESULTS</h6>
                 </div>
                 

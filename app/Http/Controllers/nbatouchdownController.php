@@ -14,6 +14,7 @@ class nbatouchdownController extends Controller
         
         // Static data for NBA Atlantic Division teams
         $teamIds = [
+            'ATLANTA-HAWKS' => 476,
             'BOSTON-CELTICS' =>469,
             'BROOKLYN-NETS' => 466,
             'CHICAGO-BULLS' => 477,
@@ -21,9 +22,13 @@ class nbatouchdownController extends Controller
             'DETROIT-PISTONS' => 473,
             'INDIANA-PACERS' => 474,
             'MILWAUKEE-BUCKS' => 475,
+            'CHARLOTTE-HORNETS' => 502,
+            'MIAMI-HEAT' => 472,
             'NEW-YORK-KNICKS' => 468,
+            'ORLANDO-MAGIC' => 470,
             'PHILADELPHIA-76ERS' => 471,
             'TORONTO-RAPTORS' => 478,
+            'WASHINGTON-WIZARDS' => 467,
         ];
 
         // Initialize data arrays with static data
@@ -232,6 +237,7 @@ class nbatouchdownController extends Controller
 
         // Map team names to team IDs for database lookup
         $teamIds = [
+            'ATLANTA-HAWKS' => 476,
             'BOSTON-CELTICS' => 469,
             'BROOKLYN-NETS' => 466,
             'CHICAGO-BULLS' => 477,
@@ -239,9 +245,13 @@ class nbatouchdownController extends Controller
             'DETROIT-PISTONS' => 473,
             'INDIANA-PACERS' => 474,
             'MILWAUKEE-BUCKS' => 475,
+            'CHARLOTTE-HORNETS' => 502,
+            'MIAMI-HEAT' => 472,
             'NEW-YORK-KNICKS' => 468,
+            'ORLANDO-MAGIC' => 470,
             'PHILADELPHIA-76ERS' => 471,
             'TORONTO-RAPTORS' => 478,
+            'WASHINGTON-WIZARDS' => 467,
         ];
 
         // Get the team_id for database lookup
