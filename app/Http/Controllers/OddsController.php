@@ -763,25 +763,57 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
 
         if ($format === 'nba') {
-            $w = ['numName' => 26, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 10, 'ats' => 12];
+            $hasFinalScore = false;
+            if ($includeFinalScore) {
+                foreach ($filtered as $pair) {
+                    foreach ($pair as $row) {
+                        $fs = $row->final_score ?? null;
+                        if ($fs !== null && $fs !== '' && (string)$fs !== 'N/A') {
+                            $hasFinalScore = true;
+                            break 2;
+                        }
+                    }
+                }
+            }
+            // Same ATS spacing as CBB: no Public% column, ats width 8; with final score use FScore + ATS
+            $w = ['numName' => 26, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'ats' => 8];
+            $wFscore = 7;
             $index = 0;
+            $total = count($filtered);
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
-                $header = $index === 0
-                    ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'Public%', '')
-                    : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '', '');
+                if ($hasFinalScore) {
+                    $header = $index === 0
+                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'FScore', 'ATS')
+                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '', '');
+                } else {
+                    $header = $index === 0
+                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', '')
+                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '');
+                }
                 $lines[] = rtrim($header);
                 foreach ($pair as $row) {
                     $d = $getRowData($row);
                     $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                    $public = '';
-                    $lines[] = sprintf(
-                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
-                    );
+                    if ($hasFinalScore) {
+                        $fscore = $na($row->final_score ?? '');
+                        $lines[] = sprintf(
+                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
+                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $fscore, $d['ats']
+                        );
+                    } else {
+                        $lines[] = sprintf(
+                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s",
+                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $d['ats']
+                        );
+                    }
                 }
+                // Two blank lines between blocks; only one after the last block (before "thanks and be safe")
+                $isLast = ($index === $total - 1);
                 $lines[] = '';
-                $lines[] = '';
+                if (!$isLast) {
+                    $lines[] = '';
+                }
                 $index++;
             }
             $lines[] = 'thanks and be safe';
