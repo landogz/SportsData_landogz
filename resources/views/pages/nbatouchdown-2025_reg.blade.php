@@ -1116,6 +1116,20 @@
             'daysOfWeekData' => $daysOfWeekData
         ])
 
+        <!--CLEVELAND CAVALIERS-->
+        @include('pages.sub-tables-nba-2025_reg.CLEVELAND-CAVALIERS', [
+            'data' => $weatherData['CLEVELAND-CAVALIERS'] ?? null,
+            'games' => $games['CLEVELAND-CAVALIERS'] ?? [],
+            'teamStats' => $teamStats['CLEVELAND-CAVALIERS'] ?? [],
+            'tendencies' => $tendenciesData['CLEVELAND-CAVALIERS'] ?? [],
+            'boxes' => $boxesData['CLEVELAND-CAVALIERS'] ?? [],
+            'injuries' => $injuriesData['CLEVELAND-CAVALIERS'] ?? null,
+            'margins' => $marginsData['CLEVELAND-CAVALIERS'] ?? [],
+            'rushingStats' => $rushingStatsData['CLEVELAND-CAVALIERS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.southeast-division')
         </div>
@@ -1130,6 +1144,10 @@
 
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.southwest-division')
+        </div>
+  
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-nba-2025_reg.southeast-division')
         </div>
     </div>
 
