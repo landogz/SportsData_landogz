@@ -276,12 +276,12 @@ document.addEventListener('DOMContentLoaded', function() {
             <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
                 <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span id="quarter-btn-q1" class="quarter-btn-cavaliers" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterBulls('q1')">Q1</span>
-                    <span id="quarter-btn-q2" class="quarter-btn-cavaliers" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterBulls('q2')">Q2</span>
+                    <span id="quarter-btn-q1" class="quarter-btn-cavaliers" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCavaliers('q1')">Q1</span>
+                    <span id="quarter-btn-q2" class="quarter-btn-cavaliers" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCavaliers('q2')">Q2</span>
                 </div>
                 <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span id="quarter-btn-q3" class="quarter-btn-cavaliers" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterBulls('q3')">Q3</span>
-                    <span id="quarter-btn-q4" class="quarter-btn-cavaliers" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterBulls('q4')">Q4</span>
+                    <span id="quarter-btn-q3" class="quarter-btn-cavaliers" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCavaliers('q3')">Q3</span>
+                    <span id="quarter-btn-q4" class="quarter-btn-cavaliers" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#000000; border:1px solid #000000; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterCavaliers('q4')">Q4</span>
                 </div>
             </div>
         </div>
@@ -776,7 +776,7 @@ document.addEventListener('DOMContentLoaded', function() {
             box-shadow: 0 4px 15px rgba(0, 30, 95, 0.3);
             position: relative;
         ">
-            <span class="toggle-option weather-toggle" onclick="toggleBullsContent('weather')" style="
+            <span class="toggle-option weather-toggle" onclick="toggleCavaliersContent('weather')" style="
                 color: #ffffff;
                 font-size: 16px;
                 font-weight: 700;
@@ -791,7 +791,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @php
                 $hasInsightsData = (isset($injuries) && $injuries && count($injuries['injured_players'] ?? []) > 0) || (isset($margins) && $margins && count($margins) > 0);
             @endphp
-            <span class="toggle-option insights-toggle" onclick="toggleBullsContent('insights')" 
+            <span class="toggle-option insights-toggle" onclick="toggleCavaliersContent('insights')" 
                 data-has-data="{{ $hasInsightsData ? 'true' : 'false' }}"
                 style="
                 color: {{ $hasInsightsData ? '#ffffff' : '#6c757d' }};
@@ -1506,7 +1506,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- End Main Container -->
 
     <script>
-    function toggleBullsContent(type) {
+    function toggleCavaliersContent(type) {
         const weatherContent = document.getElementById('weather-content-cavaliers');
         const insightsContent = document.getElementById('rightsidehere_cavaliers');
         const weatherToggle = document.querySelector('.cavaliers-toggle-bar .weather-toggle');
@@ -1610,7 +1610,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    function updateFloatingPositionBulls() {
+    function updateFloatingPositionCavaliers() {
         if (window.innerWidth <= 768) return;
         
         const weatherContent = document.getElementById('weather-content-cavaliers');
@@ -1634,7 +1634,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    function handleResizeBulls() {
+    function handleResizeCavaliers() {
         const weatherContent = document.getElementById('weather-content-cavaliers');
         const insightsContent = document.getElementById('rightsidehere_cavaliers');
         
@@ -1676,12 +1676,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
         
-        window.addEventListener('scroll', updateFloatingPositionBulls);
-        window.addEventListener('resize', handleResizeBulls);
+        window.addEventListener('scroll', updateFloatingPositionCavaliers);
+        window.addEventListener('resize', handleResizeCavaliers);
     });
     
     // Quarter filtering functionality for Bulls
-    function filterGamesByQuarterBulls(quarter) {
+    function filterGamesByQuarterCavaliers(quarter) {
         // Get only Bulls table rows (scoped to this page's table)
         const table = document.getElementById('cavaliers-games-table');
         if (!table) return;
@@ -1722,7 +1722,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize: Show default quarter based on latest game number
     document.addEventListener('DOMContentLoaded', function() {
-        filterGamesByQuarterBulls('{{ $defaultQuarter ?? 'q1' }}');
+        filterGamesByQuarterCavaliers('{{ $defaultQuarter ?? 'q1' }}');
     });
     </script>
 </div>

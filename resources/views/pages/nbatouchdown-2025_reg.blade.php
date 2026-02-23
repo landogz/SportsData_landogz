@@ -1116,8 +1116,20 @@
             'daysOfWeekData' => $daysOfWeekData
         ])
 
-        <!--CLEVELAND CAVALIERS-->
-        @include('pages.sub-tables-nba-2025_reg.CLEVELAND-CAVALIERS', [
+        <!--DETROIT PISTONS-->
+        @include('pages.sub-tables-nba-2025_reg.DETROIT-PISTONS', [
+            'data' => $weatherData['DETROIT-PISTONS'] ?? null,
+            'games' => $games['DETROIT-PISTONS'] ?? [],
+            'teamStats' => $teamStats['DETROIT-PISTONS'] ?? [],
+            'tendencies' => $tendenciesData['DETROIT-PISTONS'] ?? [],
+            'boxes' => $boxesData['DETROIT-PISTONS'] ?? [],
+            'injuries' => $injuriesData['DETROIT-PISTONS'] ?? null,
+            'margins' => $marginsData['DETROIT-PISTONS'] ?? [],
+            'rushingStats' => $rushingStatsData['DETROIT-PISTONS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+         <!--CLEVELAND CAVALIERS-->
+         @include('pages.sub-tables-nba-2025_reg.CLEVELAND-CAVALIERS', [
             'data' => $weatherData['CLEVELAND-CAVALIERS'] ?? null,
             'games' => $games['CLEVELAND-CAVALIERS'] ?? [],
             'teamStats' => $teamStats['CLEVELAND-CAVALIERS'] ?? [],
@@ -1126,6 +1138,32 @@
             'injuries' => $injuriesData['CLEVELAND-CAVALIERS'] ?? null,
             'margins' => $marginsData['CLEVELAND-CAVALIERS'] ?? [],
             'rushingStats' => $rushingStatsData['CLEVELAND-CAVALIERS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--INDIANA PACERS-->
+        @include('pages.sub-tables-nba-2025_reg.INDIANA-PACERS', [
+            'data' => $weatherData['INDIANA-PACERS'] ?? null,
+            'games' => $games['INDIANA-PACERS'] ?? [],
+            'teamStats' => $teamStats['INDIANA-PACERS'] ?? [],
+            'tendencies' => $tendenciesData['INDIANA-PACERS'] ?? [],
+            'boxes' => $boxesData['INDIANA-PACERS'] ?? [],
+            'injuries' => $injuriesData['INDIANA-PACERS'] ?? null,
+            'margins' => $marginsData['INDIANA-PACERS'] ?? [],
+            'rushingStats' => $rushingStatsData['INDIANA-PACERS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--MILWAUKEE BUCKS-->
+        @include('pages.sub-tables-nba-2025_reg.MILWAUKEE-BUCKS', [
+            'data' => $weatherData['MILWAUKEE-BUCKS'] ?? null,
+            'games' => $games['MILWAUKEE-BUCKS'] ?? [],
+            'teamStats' => $teamStats['MILWAUKEE-BUCKS'] ?? [],
+            'tendencies' => $tendenciesData['MILWAUKEE-BUCKS'] ?? [],
+            'boxes' => $boxesData['MILWAUKEE-BUCKS'] ?? [],
+            'injuries' => $injuriesData['MILWAUKEE-BUCKS'] ?? null,
+            'margins' => $marginsData['MILWAUKEE-BUCKS'] ?? [],
+            'rushingStats' => $rushingStatsData['MILWAUKEE-BUCKS'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
 
@@ -1145,10 +1183,8 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.southwest-division')
         </div>
-  
-        <div class="column-span-every-division">
-            @include('pages.sub-title-division-nba-2025_reg.southeast-division')
-        </div>
+
+
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->
