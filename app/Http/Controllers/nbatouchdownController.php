@@ -14,11 +14,26 @@ class nbatouchdownController extends Controller
         
         // Static data for NBA Atlantic Division teams
         $teamIds = [
+            'ATLANTA-HAWKS' => 476,
             'BOSTON-CELTICS' =>469,
             'BROOKLYN-NETS' => 466,
+            'CHICAGO-BULLS' => 477,
+            'CLEVELAND-CAVALIERS' => 479,
+            'DENVER-NUGGETS' => 487,
+            'DETROIT-PISTONS' => 473,
+            'INDIANA-PACERS' => 474,
+            'MILWAUKEE-BUCKS' => 475,
+            'CHARLOTTE-HORNETS' => 502,
+            'MIAMI-HEAT' => 472,
+            'MINNESOTA-TIMBERWOLVES' => 483,
             'NEW-YORK-KNICKS' => 468,
+            'OKLAHOMA-CITY-THUNDER' => 503,
+            'ORLANDO-MAGIC' => 470,
+            'PORTLAND-TRAIL-BLAZERS' => 488,
             'PHILADELPHIA-76ERS' => 471,
             'TORONTO-RAPTORS' => 478,
+            'UTAH-JAZZ' => 485,
+            'WASHINGTON-WIZARDS' => 467,
         ];
 
         // Initialize data arrays with static data
@@ -227,11 +242,26 @@ class nbatouchdownController extends Controller
 
         // Map team names to team IDs for database lookup
         $teamIds = [
+            'ATLANTA-HAWKS' => 476,
             'BOSTON-CELTICS' => 469,
             'BROOKLYN-NETS' => 466,
+            'CHICAGO-BULLS' => 477,
+            'CLEVELAND-CAVALIERS' => 479,
+            'DENVER-NUGGETS' => 487,
+            'DETROIT-PISTONS' => 473,
+            'INDIANA-PACERS' => 474,
+            'MILWAUKEE-BUCKS' => 475,
+            'CHARLOTTE-HORNETS' => 502,
+            'MIAMI-HEAT' => 472,
+            'MINNESOTA-TIMBERWOLVES' => 483,
             'NEW-YORK-KNICKS' => 468,
+            'OKLAHOMA-CITY-THUNDER' => 503,
+            'ORLANDO-MAGIC' => 470,
+            'PORTLAND-TRAIL-BLAZERS' => 488,
             'PHILADELPHIA-76ERS' => 471,
             'TORONTO-RAPTORS' => 478,
+            'UTAH-JAZZ' => 485,
+            'WASHINGTON-WIZARDS' => 467,
         ];
 
         // Get the team_id for database lookup
@@ -357,6 +387,28 @@ class nbatouchdownController extends Controller
                 ['opponent' => '@Philadelphia',   'team_id' => 316, 'result' => 'L', 'pf_pa' => '106-118', 'line' => '4',  'role' => 'RDL', 'ou' => '241', 'ou_result' => 'Und', 'rvng' => 'N9'],
                 ['opponent' => 'vs Milwaukee',    'team_id' => 320, 'result' => 'W', 'pf_pa' => '113-107', 'line' => '-2', 'role' => 'HFL', 'ou' => '242', 'ou_result' => 'Und', 'rvng' => 'Y10'],
                 ['opponent' => '@Indiana',        'team_id' => 319, 'result' => 'L', 'pf_pa' => '104-116', 'line' => '1',  'role' => 'RDL', 'ou' => '243', 'ou_result' => 'Und', 'rvng' => 'N10'],
+            ],
+            'CHICAGO-BULLS' => [
+                ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'W', 'pf_pa' => '105-95',  'line' => '-3', 'role' => 'RFW', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'Y1'],
+                ['opponent' => 'vs Brooklyn',    'team_id' => 311, 'result' => 'W', 'pf_pa' => '112-105', 'line' => '1',  'role' => 'HFL', 'ou' => '226', 'ou_result' => 'Und', 'rvng' => 'Y2'],
+                ['opponent' => 'vs Toronto',     'team_id' => 323, 'result' => 'W', 'pf_pa' => '118-100', 'line' => '-8', 'role' => 'HFL', 'ou' => '227', 'ou_result' => 'Und', 'rvng' => 'Y3'],
+                ['opponent' => '@Philadelphia',  'team_id' => 316, 'result' => 'L', 'pf_pa' => '108-115', 'line' => '2',  'role' => 'RDL', 'ou' => '228', 'ou_result' => 'Und', 'rvng' => 'N1'],
+                ['opponent' => 'vs Miami',       'team_id' => 317, 'result' => 'W', 'pf_pa' => '120-112', 'line' => '-4', 'role' => 'HFL', 'ou' => '229', 'ou_result' => 'OVR', 'rvng' => 'Y4'],
+                ['opponent' => '@Atlanta',       'team_id' => 321, 'result' => 'L', 'pf_pa' => '110-118', 'line' => '-1', 'role' => 'RDL', 'ou' => '230', 'ou_result' => 'Und', 'rvng' => 'N2'],
+                ['opponent' => 'vs New York',    'team_id' => 313, 'result' => 'W', 'pf_pa' => '115-104', 'line' => '-6', 'role' => 'HFL', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'Y5'],
+                ['opponent' => '@Cleveland',     'team_id' => 324, 'result' => 'W', 'pf_pa' => '116-109', 'line' => '-2', 'role' => 'RFW', 'ou' => '232', 'ou_result' => 'Und', 'rvng' => 'Y6'],
+                ['opponent' => 'vs Detroit',     'team_id' => 318, 'result' => 'W', 'pf_pa' => '122-98',  'line' => '-9', 'role' => 'HFL', 'ou' => '233', 'ou_result' => 'Und', 'rvng' => 'Y7'],
+                ['opponent' => '@Orlando',       'team_id' => 315, 'result' => 'L', 'pf_pa' => '107-114', 'line' => '1',  'role' => 'RDL', 'ou' => '234', 'ou_result' => 'Und', 'rvng' => 'N3'],
+                ['opponent' => 'vs Washington',  'team_id' => 312, 'result' => 'W', 'pf_pa' => '119-105', 'line' => '-7', 'role' => 'HFL', 'ou' => '235', 'ou_result' => 'Und', 'rvng' => 'Y8'],
+                ['opponent' => '@Milwaukee',     'team_id' => 320, 'result' => 'L', 'pf_pa' => '103-120', 'line' => '3',  'role' => 'RDL', 'ou' => '236', 'ou_result' => 'Und', 'rvng' => 'N4'],
+                ['opponent' => 'vs Brooklyn',    'team_id' => 311, 'result' => 'W', 'pf_pa' => '115-104', 'line' => '-2', 'role' => 'HFL', 'ou' => '239', 'ou_result' => 'Und', 'rvng' => 'Y9'],
+                ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'L', 'pf_pa' => '102-118', 'line' => '4',  'role' => 'RDL', 'ou' => '237', 'ou_result' => 'Und', 'rvng' => 'N5'],
+                ['opponent' => 'vs Philadelphia','team_id' => 316, 'result' => 'W', 'pf_pa' => '114-108', 'line' => '-3', 'role' => 'HFL', 'ou' => '238', 'ou_result' => 'Und', 'rvng' => 'Y10'],
+                ['opponent' => '@Toronto',       'team_id' => 323, 'result' => 'W', 'pf_pa' => '117-110', 'line' => '-2', 'role' => 'RFW', 'ou' => '240', 'ou_result' => 'Und', 'rvng' => 'Y11'],
+                ['opponent' => 'vs Indiana',     'team_id' => 319, 'result' => 'W', 'pf_pa' => '121-106', 'line' => '-5', 'role' => 'HFL', 'ou' => '241', 'ou_result' => 'Und', 'rvng' => 'Y12'],
+                ['opponent' => '@Charlotte',     'team_id' => 2884,'result' => 'L', 'pf_pa' => '109-116', 'line' => '-1', 'role' => 'RDL', 'ou' => '242', 'ou_result' => 'Und', 'rvng' => 'N6'],
+                ['opponent' => 'vs Cleveland',   'team_id' => 324, 'result' => 'W', 'pf_pa' => '118-107', 'line' => '-4', 'role' => 'HFL', 'ou' => '243', 'ou_result' => 'Und', 'rvng' => 'Y13'],
+                ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'L', 'pf_pa' => '102-118', 'line' => '4',  'role' => 'RDL', 'ou' => '244', 'ou_result' => 'Und', 'rvng' => 'N7'],
             ],
             'NEW-YORK-KNICKS' => [
                 ['opponent' => '@Boston',        'team_id' => 314, 'result' => 'W', 'pf_pa' => '105-95',  'line' => '-3', 'role' => 'RFW', 'ou' => '231', 'ou_result' => 'Und', 'rvng' => 'Y1'],
@@ -514,4 +566,3 @@ class nbatouchdownController extends Controller
         return $result;
     }
 }
-
