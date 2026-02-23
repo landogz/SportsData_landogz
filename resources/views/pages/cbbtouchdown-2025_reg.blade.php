@@ -1039,21 +1039,29 @@
             @include('pages.sub-title-division-nba-2025_reg.atlantic-division')
         </div> --}}
         
-       {{-- @foreach($teamStats as $teamKey => $stats)
-            @includeIf('pages.sub-tables-cbb-2025_reg.' . \Illuminate\Support\Str::studly(str_replace('-', '', $teamKey)), [
-                'data' => $weatherData[$teamKey] ?? null,
-                'games' => $games[$teamKey] ?? [],
-                'teamStats' => $teamStats[$teamKey] ?? [],
-                'tendencies' => $tendenciesData[$teamKey] ?? [],
-                'boxes' => $boxesData[$teamKey] ?? [],
-                'injuries' => $injuriesData[$teamKey] ?? null,
-                'margins' => $marginsData[$teamKey] ?? [],
-                'rushingStats' => $rushingStatsData[$teamKey] ?? [],
-                'daysOfWeekData' => $daysOfWeekData[$teamKey] ?? []
-            ])
-        @endforeach --}}
+        @foreach($teamStats as $teamKey => $stats)
+            @php
+                // Use the exact view name from the mapping array
+                $normalizedKey = strtoupper($teamKey); // ensure key matches array
+                $viewFile = $viewName[$normalizedKey] ?? null;
+            @endphp
 
-       <!--PURDUE-->
+            @if($viewFile)
+                @includeIf('pages.sub-tables-cbb-2025_reg.' . $viewFile, [
+                    'data' => $weatherData[$teamKey] ?? null,
+                    'games' => $games[$teamKey] ?? [],
+                    'teamStats' => $teamStats[$teamKey] ?? [],
+                    'tendencies' => $tendenciesData[$teamKey] ?? [],
+                    'boxes' => $boxesData[$teamKey] ?? [],
+                    'injuries' => $injuriesData[$teamKey] ?? null,
+                    'margins' => $marginsData[$teamKey] ?? [],
+                    'rushingStats' => $rushingStatsData[$teamKey] ?? [],
+                    'daysOfWeekData' => $daysOfWeekData[$teamKey] ?? []
+                ])
+            @endif
+        @endforeach
+
+       {{-- <!--PURDUE-->
         @include('pages.sub-tables-cbb-2025_reg.Purdue', [
             'data' => $weatherData['PURDUE'] ?? null,
             'games' => $games['PURDUE'] ?? [],
@@ -1364,7 +1372,7 @@
             'rushingStats' => $rushingStatsData['WISCONSIN'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ]) 
-
+ --}}
 
     </div>
 

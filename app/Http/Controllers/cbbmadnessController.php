@@ -59,6 +59,33 @@ class cbbmadnessController extends Controller
 
         // DaysOfWeek data for each team
         $daysOfWeekData = [];
+ 
+        $viewName = [
+            'PURDUE'        => 'Purdue',
+            'HOUSTON-U'     => 'HoustonU',
+            'FLORIDA'       => 'Florida',
+            'CONNECTICUT'   => 'Connecticut',
+            'STJOHNS'       => 'StJohns',
+            'DUKE'          => 'Duke',
+            'MICHIGAN'      => 'Michigan',
+            'BYU'           => 'BYU',
+            'KENTUCKY'      => 'Kentucky',
+            'TEXASTECH'     => 'TexasTech',
+            'LOUISVILLE'    => 'Louisville',
+            'UCLA'          => 'UCLA',
+            'ARIZONA'       => 'Arizona',
+            'ARKANSAS'      => 'Arkansas',
+            'ALABAMA'       => 'Alabama',
+            'IOWASTATE'     => 'IowaState',
+            'ILLINOIS'      => 'Illinois',
+            'TENNESSEE'     => 'Tennessee',
+            'KANSAS'        => 'Kansas',
+            'AUBURN'        => 'Auburn',
+            'GONZAGA'       => 'Gonzaga',
+            'MICHIGANSTATE' => 'MichiganState',
+            'CREIGHTON'     => 'Creighton',
+            'WISCONSIN'     => 'Wisconsin',
+        ];
 
         // Static data for each team
         foreach ($teamIds as $teamName => $teamId) {
@@ -228,23 +255,7 @@ class cbbmadnessController extends Controller
                 ])
             ]
         ];
-// dd(
-//     $fourcorewinCount,
-//     $fourcorelossCount,
-//     $fourcorerecordDate,
-//     $fourcoreprofit,
-//     $weatherData,
-//     $injuriesData,
-//     $marginsData,
-//     $games,
-//     $teamStats,
-//     $tendenciesData,
-    // $boxesData,
-//     $rushingStatsData,
-//     $headerWingsData,
-//     $daysOfWeekData,
-//     $bypassAuth
-// );
+ 
         return view('pages.cbbtouchdown-2025_reg', compact(
             'fourcorewinCount',
             'fourcorelossCount',
@@ -260,7 +271,8 @@ class cbbmadnessController extends Controller
             'rushingStatsData',
             'headerWingsData',
             'daysOfWeekData',
-            'bypassAuth'
+            'bypassAuth',
+            'viewName'
         ));
     }
 
