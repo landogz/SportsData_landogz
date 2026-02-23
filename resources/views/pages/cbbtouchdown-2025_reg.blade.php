@@ -1032,166 +1032,27 @@
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
 
+
+        
         <!--#####################################################################-->
         {{-- <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.atlantic-division')
         </div> --}}
+        
+       @foreach($teamStats as $teamKey => $stats)
+            @includeIf('pages.sub-tables-cbb-2025_reg.' . \Illuminate\Support\Str::studly(str_replace('-', '', $teamKey)), [
+                'data' => $weatherData[$teamKey] ?? null,
+                'games' => $games[$teamKey] ?? [],
+                'teamStats' => $teamStats[$teamKey] ?? [],
+                'tendencies' => $tendenciesData[$teamKey] ?? [],
+                'boxes' => $boxesData[$teamKey] ?? [],
+                'injuries' => $injuriesData[$teamKey] ?? null,
+                'margins' => $marginsData[$teamKey] ?? [],
+                'rushingStats' => $rushingStatsData[$teamKey] ?? [],
+                'daysOfWeekData' => $daysOfWeekData[$teamKey] ?? []
+            ])
+        @endforeach
 
-        <!--PURDUE-->
-        @include('pages.sub-tables-cbb-2025_reg.Purdue', [
-            'data' => $weatherData['PURDUE'] ?? null,
-            'games' => $games['PURDUE'] ?? [],
-            'teamStats' => $teamStats['PURDUE'] ?? [],
-            'tendencies' => $tendenciesData['PURDUE'] ?? [],
-            'boxes' => $boxesData['PURDUE'] ?? [],
-            'injuries' => $injuriesData['PURDUE'] ?? null,
-            'margins' => $marginsData['PURDUE'] ?? [],
-            'rushingStats' => $rushingStatsData['PURDUE'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--HOUSTON U-->
-        @include('pages.sub-tables-cbb-2025_reg.Houston', [
-            'data' => $weatherData['HOUSTON-U'] ?? null,
-            'games' => $games['HOUSTON-U'] ?? [],
-            'teamStats' => $teamStats['HOUSTON-U'] ?? [],
-            'tendencies' => $tendenciesData['HOUSTON-U'] ?? [],
-            'boxes' => $boxesData['HOUSTON-U'] ?? [],
-            'injuries' => $injuriesData['HOUSTON-U'] ?? null,
-            'margins' => $marginsData['HOUSTON-U'] ?? [],
-            'rushingStats' => $rushingStatsData['HOUSTON-U'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--FLORIDA-->
-        @include('pages.sub-tables-cbb-2025_reg.Florida', [
-            'data' => $weatherData['FLORIDA'] ?? null,
-            'games' => $games['FLORIDA'] ?? [],
-            'teamStats' => $teamStats['FLORIDA'] ?? [],
-            'tendencies' => $tendenciesData['FLORIDA'] ?? [],
-            'boxes' => $boxesData['FLORIDA'] ?? [],
-            'injuries' => $injuriesData['FLORIDA'] ?? null,
-            'margins' => $marginsData['FLORIDA'] ?? [],
-            'rushingStats' => $rushingStatsData['FLORIDA'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--CONNECTICUT-->
-        @include('pages.sub-tables-cbb-2025_reg.Connecticut', [
-            'data' => $weatherData['CONNECTICUT'] ?? null,
-            'games' => $games['CONNECTICUT'] ?? [],
-            'teamStats' => $teamStats['CONNECTICUT'] ?? [],
-            'tendencies' => $tendenciesData['CONNECTICUT'] ?? [],
-            'boxes' => $boxesData['CONNECTICUT'] ?? [],
-            'injuries' => $injuriesData['CONNECTICUT'] ?? null,
-            'margins' => $marginsData['CONNECTICUT'] ?? [],
-            'rushingStats' => $rushingStatsData['CONNECTICUT'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--ST. JOHN'S-->
-        @include('pages.sub-tables-cbb-2025_reg.StJohns', [
-            'data' => $weatherData['STJOHNS'] ?? null,
-            'games' => $games['STJOHNS'] ?? [],
-            'teamStats' => $teamStats['STJOHNS'] ?? [],
-            'tendencies' => $tendenciesData['STJOHNS'] ?? [],
-            'boxes' => $boxesData['STJOHNS'] ?? [],
-            'injuries' => $injuriesData['STJOHNS'] ?? null,
-            'margins' => $marginsData['STJOHNS'] ?? [],
-            'rushingStats' => $rushingStatsData['STJOHNS'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--DUKE-->
-        @include('pages.sub-tables-cbb-2025_reg.Duke', [
-            'data' => $weatherData['DUKE'] ?? null,
-            'games' => $games['DUKE'] ?? [],
-            'teamStats' => $teamStats['DUKE'] ?? [],
-            'tendencies' => $tendenciesData['DUKE'] ?? [],
-            'boxes' => $boxesData['DUKE'] ?? [],
-            'injuries' => $injuriesData['DUKE'] ?? null,
-            'margins' => $marginsData['DUKE'] ?? [],
-            'rushingStats' => $rushingStatsData['DUKE'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--MICHIGAN-->
-        @include('pages.sub-tables-cbb-2025_reg.Michigan', [
-            'data' => $weatherData['MICHIGAN'] ?? null,
-            'games' => $games['MICHIGAN'] ?? [],
-            'teamStats' => $teamStats['MICHIGAN'] ?? [],
-            'tendencies' => $tendenciesData['MICHIGAN'] ?? [],
-            'boxes' => $boxesData['MICHIGAN'] ?? [],
-            'injuries' => $injuriesData['MICHIGAN'] ?? null,
-            'margins' => $marginsData['MICHIGAN'] ?? [],
-            'rushingStats' => $rushingStatsData['MICHIGAN'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--BYU-->
-        @include('pages.sub-tables-cbb-2025_reg.BYU', [
-            'data' => $weatherData['BYU'] ?? null,
-            'games' => $games['BYU'] ?? [],
-            'teamStats' => $teamStats['BYU'] ?? [],
-            'tendencies' => $tendenciesData['BYU'] ?? [],
-            'boxes' => $boxesData['BYU'] ?? [],
-            'injuries' => $injuriesData['BYU'] ?? null,
-            'margins' => $marginsData['BYU'] ?? [],
-            'rushingStats' => $rushingStatsData['BYU'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--KENTUCKY-->
-        @include('pages.sub-tables-cbb-2025_reg.Kentucky', [
-            'data' => $weatherData['KENTUCKY'] ?? null,
-            'games' => $games['KENTUCKY'] ?? [],
-            'teamStats' => $teamStats['KENTUCKY'] ?? [],
-            'tendencies' => $tendenciesData['KENTUCKY'] ?? [],
-            'boxes' => $boxesData['KENTUCKY'] ?? [],
-            'injuries' => $injuriesData['KENTUCKY'] ?? null,
-            'margins' => $marginsData['KENTUCKY'] ?? [],
-            'rushingStats' => $rushingStatsData['KENTUCKY'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--TEXAS TECH-->
-        @include('pages.sub-tables-cbb-2025_reg.TexasTech', [
-            'data' => $weatherData['TEXASTECH'] ?? null,
-            'games' => $games['TEXASTECH'] ?? [],
-            'teamStats' => $teamStats['TEXASTECH'] ?? [],
-            'tendencies' => $tendenciesData['TEXASTECH'] ?? [],
-            'boxes' => $boxesData['TEXASTECH'] ?? [],
-            'injuries' => $injuriesData['TEXASTECH'] ?? null,
-            'margins' => $marginsData['TEXASTECH'] ?? [],
-            'rushingStats' => $rushingStatsData['TEXASTECH'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--LOUISVILLE-->
-        @include('pages.sub-tables-cbb-2025_reg.Louisville', [
-            'data' => $weatherData['LOUISVILLE'] ?? null,
-            'games' => $games['LOUISVILLE'] ?? [],
-            'teamStats' => $teamStats['LOUISVILLE'] ?? [],
-            'tendencies' => $tendenciesData['LOUISVILLE'] ?? [],
-            'boxes' => $boxesData['LOUISVILLE'] ?? [],
-            'injuries' => $injuriesData['LOUISVILLE'] ?? null,
-            'margins' => $marginsData['LOUISVILLE'] ?? [],
-            'rushingStats' => $rushingStatsData['LOUISVILLE'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
-
-        <!--UCLA-->
-        @include('pages.sub-tables-cbb-2025_reg.UCLA', [
-            'data' => $weatherData['UCLA'] ?? null,
-            'games' => $games['UCLA'] ?? [],
-            'teamStats' => $teamStats['UCLA'] ?? [],
-            'tendencies' => $tendenciesData['UCLA'] ?? [],
-            'boxes' => $boxesData['UCLA'] ?? [],
-            'injuries' => $injuriesData['UCLA'] ?? null,
-            'margins' => $marginsData['UCLA'] ?? [],
-            'rushingStats' => $rushingStatsData['UCLA'] ?? [],
-            'daysOfWeekData' => $daysOfWeekData
-        ])
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->

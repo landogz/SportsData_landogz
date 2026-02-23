@@ -1122,7 +1122,7 @@ document.addEventListener('DOMContentLoaded', function() {
         @endif
     </div>
 
-    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 10px;margin-bottom: 10px;height: 229px;background-color: #d3dae4 !important;background-image: url(/img/CollegeBasketball/edit/cbb_floors/byu.jpg);background-size: cover;background-position: center;border: 2px solid #0062B8;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
+    <div class="tendencies-blue-wrapper" style="padding: 15px;margin-top: 10px;margin-bottom: 10px;height: 229px;background-color: #d3dae4 !important;background-image: url(/img/CollegeBasketball/edit/cbb_floors/byu.png);background-size: cover;background-position: center;border: 2px solid #0062B8;border-radius: 4px;box-shadow: inset 0 0 0 1px #FFFFFF;align-items: center;">
         
 
     </div>

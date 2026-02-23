@@ -21,19 +21,31 @@ class cbbmadnessController extends Controller
         // Additional teams (set team_id to actual teams.id from cbb4s when available):
         // St. John's, Duke, Michigan, BYU
         $teamIds = [
-            'PURDUE'       => 760,
-            'HOUSTON-U'    => 799,
-            'FLORIDA'      => 923,
-            'CONNECTICUT'  => 724,
-            'STJOHNS'      => 725,  // St. John's Red Storm - set to actual team_id
-            'DUKE'         => 691,  // Duke Blue Devils - set to actual team_id
-            'MICHIGAN'     => 765,  // Michigan Wolverines - set to actual team_id
-            'BYU'          => 876,  // BYU Cougars - set to actual team_id
-            'KENTUCKY'    => 0,   // Kentucky Wildcats - set to actual team_id
-            'TEXASTECH'   => 0,   // Texas Tech Red Raiders - set to actual team_id
-            'LOUISVILLE'  => 0,   // Louisville Cardinals - set to actual team_id
-            'UCLA'        => 0,   // UCLA Bruins - set to actual team_id
-        ];
+                'PURDUE'        => 760,   // Purdue Boilermakers
+                'HOUSTON-U'     => 799,   // Houston Cougars
+                'FLORIDA'       => 923,   // Florida Gators
+                'CONNECTICUT'   => 724,   // Connecticut Huskies
+                'STJOHNS'       => 725,   // St. John's Red Storm
+                'DUKE'          => 691,   // Duke Blue Devils
+                'MICHIGAN'      => 765,   // Michigan Wolverines
+                'BYU'           => 876,   // BYU Cougars
+                'KENTUCKY'      => 925,   // Kentucky Wildcats
+                'TEXASTECH'     => 713,   // Texas Tech Red Raiders
+                'LOUISVILLE'    => 789,   // Louisville Cardinals
+                'UCLA'          => 912,   // UCLA Bruins
+                'ARIZONA'       => 906,   // Arizona Wildcats
+                'ARKANSAS'      => 933,   // Arkansas Razorbacks
+                'ALABAMA'       => 928,   // Alabama Crimson Tide
+                'IOWASTATE'     => 715,   // Iowa State Cyclones
+                'ILLINOIS'      => 756,   // Illinois Fighting Illini
+                'TENNESSEE'     => 922,   // Tennessee Volunteers
+                'KANSAS'        => 722,   // Kansas Jayhawks
+                'AUBURN'        => 932,   // Auburn Tigers
+                'GONZAGA'       => 978,   // Gonzaga Bulldogs
+                'MICHIGANSTATE' => 762,   // Michigan State Spartans
+                'CREIGHTON'     => 866,   // Creighton Bluejays
+                'WISCONSIN'     => 758,   // Wisconsin Badgers
+            ];
 
         // Initialize data arrays with static data
         $weatherData = [];
@@ -100,6 +112,8 @@ class cbbmadnessController extends Controller
                     }
                 }
             } catch (\Exception $e) {
+
+            
                 // If database lookup fails, use empty arrays
                 $boxes = [];
                 $rushingStats = [];
@@ -113,7 +127,7 @@ class cbbmadnessController extends Controller
                 'wind' => '5 mph',
                 'humidity' => '45%'
             ];
-
+ 
             // Injuries data (static)
             $injuriesData[$teamName] = [
                 'injured_players' => [],
@@ -214,7 +228,23 @@ class cbbmadnessController extends Controller
                 ])
             ]
         ];
-
+// dd(
+//     $fourcorewinCount,
+//     $fourcorelossCount,
+//     $fourcorerecordDate,
+//     $fourcoreprofit,
+//     $weatherData,
+//     $injuriesData,
+//     $marginsData,
+//     $games,
+//     $teamStats,
+//     $tendenciesData,
+    // $boxesData,
+//     $rushingStatsData,
+//     $headerWingsData,
+//     $daysOfWeekData,
+//     $bypassAuth
+// );
         return view('pages.cbbtouchdown-2025_reg', compact(
             'fourcorewinCount',
             'fourcorelossCount',
@@ -253,6 +283,18 @@ class cbbmadnessController extends Controller
             'TEXASTECH'    => 713,
             'LOUISVILLE'   => 789,
             'UCLA'         => 912,
+            'ARIZONA'        => 906,
+            'ARKANSAS'       => 933,
+            'ALABAMA'        => 928,
+            'IOWASTATE'      => 715,
+            'ILLINOIS'       => 756, 
+            'TENNESSEE'      => 922,
+            'KANSAS'         => 722,
+            'AUBURN'         => 932,
+            'GONZAGA'        => 978,
+            'MICHIGANSTATE'  => 762,
+            'CREIGHTON'      => 866,
+            'WISCONSIN'      => 758,
         ];
 
         // Get the team_id for database lookup
@@ -352,7 +394,7 @@ class cbbmadnessController extends Controller
         }
 
         // Fallback to hardcoded data if no database data found
-        if (empty($games)) {
+        if (empty($games)) {       
         $gameData = [
             'BROOKLYN-NETS' => [
                 ['opponent' => 'vs Miami',        'team_id' => 317, 'result' => 'W', 'pf_pa' => '112-108', 'line' => '-3', 'role' => 'HFL', 'ou' => '225', 'ou_result' => 'Und', 'rvng' => 'Y1'],
