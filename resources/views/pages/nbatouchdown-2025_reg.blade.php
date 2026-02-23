@@ -1243,6 +1243,71 @@
             @include('pages.sub-title-division-nba-2025_reg.northwest-division')
         </div>
 
+        <!--DENVER NUGGETS-->
+        @include('pages.sub-tables-nba-2025_reg.DENVER-NUGGETS', [
+            'data' => $weatherData['DENVER-NUGGETS'] ?? null,
+            'games' => $games['DENVER-NUGGETS'] ?? [],
+            'teamStats' => $teamStats['DENVER-NUGGETS'] ?? [],
+            'tendencies' => $tendenciesData['DENVER-NUGGETS'] ?? [],
+            'boxes' => $boxesData['DENVER-NUGGETS'] ?? [],
+            'injuries' => $injuriesData['DENVER-NUGGETS'] ?? null,
+            'margins' => $marginsData['DENVER-NUGGETS'] ?? [],
+            'rushingStats' => $rushingStatsData['DENVER-NUGGETS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--MINNESOTA TIMBERWOLVES-->
+        @include('pages.sub-tables-nba-2025_reg.MINNESOTA-TIMBERWOLVES', [
+            'data' => $weatherData['MINNESOTA-TIMBERWOLVES'] ?? null,
+            'games' => $games['MINNESOTA-TIMBERWOLVES'] ?? [],
+            'teamStats' => $teamStats['MINNESOTA-TIMBERWOLVES'] ?? [],
+            'tendencies' => $tendenciesData['MINNESOTA-TIMBERWOLVES'] ?? [],
+            'boxes' => $boxesData['MINNESOTA-TIMBERWOLVES'] ?? [],
+            'injuries' => $injuriesData['MINNESOTA-TIMBERWOLVES'] ?? null,
+            'margins' => $marginsData['MINNESOTA-TIMBERWOLVES'] ?? [],
+            'rushingStats' => $rushingStatsData['MINNESOTA-TIMBERWOLVES'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--OKLAHOMA CITY THUNDER-->
+        @include('pages.sub-tables-nba-2025_reg.OKLAHOMA-CITY-THUNDER', [
+            'data' => $weatherData['OKLAHOMA-CITY-THUNDER'] ?? null,
+            'games' => $games['OKLAHOMA-CITY-THUNDER'] ?? [],
+            'teamStats' => $teamStats['OKLAHOMA-CITY-THUNDER'] ?? [],
+            'tendencies' => $tendenciesData['OKLAHOMA-CITY-THUNDER'] ?? [],
+            'boxes' => $boxesData['OKLAHOMA-CITY-THUNDER'] ?? [],
+            'injuries' => $injuriesData['OKLAHOMA-CITY-THUNDER'] ?? null,
+            'margins' => $marginsData['OKLAHOMA-CITY-THUNDER'] ?? [],
+            'rushingStats' => $rushingStatsData['OKLAHOMA-CITY-THUNDER'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--PORTLAND TRAIL BLAZERS-->
+        @include('pages.sub-tables-nba-2025_reg.PORTLAND-TRAIL-BLAZERS', [
+            'data' => $weatherData['PORTLAND-TRAIL-BLAZERS'] ?? null,
+            'games' => $games['PORTLAND-TRAIL-BLAZERS'] ?? [],
+            'teamStats' => $teamStats['PORTLAND-TRAIL-BLAZERS'] ?? [],
+            'tendencies' => $tendenciesData['PORTLAND-TRAIL-BLAZERS'] ?? [],
+            'boxes' => $boxesData['PORTLAND-TRAIL-BLAZERS'] ?? [],
+            'injuries' => $injuriesData['PORTLAND-TRAIL-BLAZERS'] ?? null,
+            'margins' => $marginsData['PORTLAND-TRAIL-BLAZERS'] ?? [],
+            'rushingStats' => $rushingStatsData['PORTLAND-TRAIL-BLAZERS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--UTAH JAZZ-->
+        @include('pages.sub-tables-nba-2025_reg.UTAH-JAZZ', [
+            'data' => $weatherData['UTAH-JAZZ'] ?? null,
+            'games' => $games['UTAH-JAZZ'] ?? [],
+            'teamStats' => $teamStats['UTAH-JAZZ'] ?? [],
+            'tendencies' => $tendenciesData['UTAH-JAZZ'] ?? [],
+            'boxes' => $boxesData['UTAH-JAZZ'] ?? [],
+            'injuries' => $injuriesData['UTAH-JAZZ'] ?? null,
+            'margins' => $marginsData['UTAH-JAZZ'] ?? [],
+            'rushingStats' => $rushingStatsData['UTAH-JAZZ'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.pacific-division')
         </div>
