@@ -299,6 +299,7 @@
     .nfl-playoff-header-years {
         font-size: 26px;
         font-family: 'Times New Roman', Times, serif;
+        padding-left: 53px;
     }
     .nfl-playoff-header-link {
         color: rgb(255, 68, 0) !important;
@@ -966,12 +967,47 @@
 }
 
 .container-max-width-custom {
-    max-width: 1750px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-inline: 12px !important;
 }
 
 .bulk-various-color-table-wrapper {
-    grid-template-columns: repeat(4, 424px);
-    column-gap: 8px;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.bulk-various-color-table-wrapper > * {
+    min-width: 0 !important;
+}
+
+.column-span-every-division {
+    grid-column: 1 / -1 !important;
+    margin: 2rem 0 1rem !important;
+}
+
+@media (max-width: 1200px) {
+    .bulk-various-color-table-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .title-box-nfl {
+        width: 100% !important;
+    }
+    .nfl-playoff-header-years {
+        padding-left: 10px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .bulk-various-color-table-wrapper {
+        grid-template-columns: 1fr !important;
+    }
 }
 .tendencies-blue-wrapper {
     align-items: flex-start;
@@ -993,7 +1029,7 @@
                                     <table class="nfl-playoff-header-table">
                                         <tr>
                                             <td class="nfl-playoff-header-label" style="width: 100px !important;">NBA RegSeason</td>
-                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nbafastbreak2025" class="nfl-playoff-header-link">2025</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet"></span> <a href="/nbafastbreak2025" class="nfl-playoff-header-link">2025</a></td>
                                         </tr>
                                     </table>
                                 </div>
