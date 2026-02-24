@@ -925,7 +925,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 $dowData = $daysOfWeekData['LOS-ANGELES-CLIPPERS'] ?? [];
                 $activeDivision = $dowData['active_division'] ?? $dowData['active_division_east'] ?? $dowData['active_division_west'] ?? '';
             @endphp
-            <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center;">
                 <div style="flex: 1; min-width: 120px; padding: 10px; text-align: center;">
                     <div style="font-weight: 700; font-size: 12px; color: #fff; font-family: Arial, sans-serif;">Eastern Conference</div>
                 </div>
