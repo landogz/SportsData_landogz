@@ -108,6 +108,10 @@ Route::get('/nflmatchuptom', function () {
 })->name('matchup.nfltom');
 
 
+Route::get('/cube', function () {
+    return view('pages.cube');
+})->name('cube');
+
 Route::get('/lobby', function () {
     return view('pages.lobby');
 });
