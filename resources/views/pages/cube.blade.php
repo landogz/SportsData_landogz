@@ -433,6 +433,7 @@
     .cashapp-screen-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-bottom: 2rem; max-width: 320px; margin-left: auto; margin-right: auto; }
     .cashapp-open-btn {
       display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      white-space: nowrap;
       background: var(--cashapp); color: #000;
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 1.05rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
