@@ -276,12 +276,12 @@ document.addEventListener('DOMContentLoaded', function() {
             <small style="color: #000000 !important; font-size: 10px; font-weight: 600; line-height: 1.2; margin: 0;">{{ ($rushingStats['first_place_2024'] ?? '') ? '' . ($rushingStats['first_place_2024'] ?? '') : '' }}</small>
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; margin-bottom: 3px;">
                 <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span id="quarter-btn-q1" class="quarter-btn-spurs" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q1')">Q1</span>
-                    <span id="quarter-btn-q2" class="quarter-btn-spurs" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q2')">Q2</span>
+                    <span id="quarter-btn-q1" class="quarter-btn-spurs" data-quarter="q1" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#000000; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q1')">Q1</span>
+                    <span id="quarter-btn-q2" class="quarter-btn-spurs" data-quarter="q2" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#000000; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q2')">Q2</span>
                 </div>
                 <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span id="quarter-btn-q3" class="quarter-btn-spurs" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q3')">Q3</span>
-                    <span id="quarter-btn-q4" class="quarter-btn-spurs" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#FFFFFF; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q4')">Q4</span>
+                    <span id="quarter-btn-q3" class="quarter-btn-spurs" data-quarter="q3" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#000000; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q3')">Q3</span>
+                    <span id="quarter-btn-q4" class="quarter-btn-spurs" data-quarter="q4" style="display:inline-block; min-width:20px; text-align:center; padding:0 4px; background-color:#C4CED4; border:1px solid #C4CED4; border-radius:4px; font-weight:700; letter-spacing:1px; color:#000000; font-size:10px; cursor:pointer; transition:all 0.2s ease;" onclick="filterGamesByQuarterSpurs('q4')">Q4</span>
                 </div>
             </div>
         </div>
@@ -879,8 +879,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div>
                         <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2022</div>
                         <div style="background: #C4CED4; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
-                            <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
-                            <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord2020 }}</div>
+                            <div style="font-weight: 700; font-size: 12px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
+                            <div style="font-weight: 700; font-size: 14px; color: #000; font-family: Arial, sans-serif;">{{ $currentDayRecord2020 }}</div>
                         </div>
                     </div>
                 </div>
@@ -901,8 +901,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div style="text-align: right;">
                         <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2025</div>
                         <div style="background: #C4CED4; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
-                            <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
-                            <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord }}</div>
+                            <div style="font-weight: 700; font-size: 12px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
+                            <div style="font-weight: 700; font-size: 14px; color: #000; font-family: Arial, sans-serif;">{{ $currentDayRecord }}</div>
                         </div>
                     </div>
                 </div>
@@ -927,7 +927,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endphp
             <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <div style="flex: 1; min-width: 120px; padding: 10px; text-align: center;">
-                    <div style="font-weight: 700; font-size: 12px; color: #fff; font-family: Arial, sans-serif;">Eastern Conference</div>
+                    <div style="font-weight: 700; font-size: 12px; color: #000; font-family: Arial, sans-serif;">Eastern Conference</div>
                 </div>
                 @php
                     // Get division data from DaysOfWeek, fallback to defaults if not available
@@ -951,7 +951,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             $textColor = '#000';
                         } else {
                             $boxStyle = 'padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
-                            $textColor = '#fff';
+                            $textColor = '#000';
                         }
                     @endphp
                     <div style="flex: 1; min-width: 80px; {{ $boxStyle }}">
@@ -960,7 +960,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 @endforeach
                 <div style="flex: 1; min-width: 120px; padding: 10px; text-align: center;">
-                    <div style="font-weight: 700; font-size: 12px; color: #fff; font-family: Arial, sans-serif;">Western Conference</div>
+                    <div style="font-weight: 700; font-size: 12px; color: #000; font-family: Arial, sans-serif;">Western Conference</div>
                 </div>
                 @foreach($westernDivisions as $division)
                     @php
@@ -970,7 +970,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             $textColor = '#000';
                         } else {
                             $boxStyle = 'padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
-                            $textColor = '#fff';
+                            $textColor = '#000';
                         }
                     @endphp
                     <div style="flex: 1; min-width: 80px; {{ $boxStyle }}">
@@ -1125,7 +1125,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <div class="tendencies-blue-wrapper" style="margin-top: 1rem;">
         <div class="outline-tendencies w-100" style="background-color: #C4CED4 !important; border: 4px solid #000000 !important; border-radius: 15px; padding: 0.1rem 0.5rem;">
-            <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800;">SPURS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6 style="font-size: 12px; text-transform: uppercase; color: #000000 !important; font-weight: 800;">SPURS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -1386,14 +1386,14 @@ document.addEventListener('DOMContentLoaded', function() {
         <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
             <!-- Top: TENDENCIES Box (Full Width) -->
             <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #C4CED4 !important; border: 4px solid #000000 !important; border-radius: 15px; padding: 0.1rem 0.5rem; width: 100%;">
-                <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800; margin: 0;">SPURS {{ $qValue }} TENDENCIES</h6>
+                <h6 style="font-size: 12px; text-transform: uppercase; color: #000000 !important; font-weight: 800; margin: 0;">SPURS {{ $qValue }} TENDENCIES</h6>
             </div>
             
             <!-- Bottom: 2025 RESULTS and G1-G4 (Side by Side) -->
             <div style="display: flex; align-items: baseline; gap: 10px;">
                 <!-- Left: 2025 RESULTS Box -->
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #C4CED4 !important; border: 4px solid #000000 !important; border-radius: 15px; padding: 0.1rem 0.5rem; flex-shrink: 0;">
-                    <h6 style="font-size: 12px; text-transform: uppercase; color: #FFFFFF !important; font-weight: 800; margin: 0;">2025 RESULTS</h6>
+                    <h6 style="font-size: 12px; text-transform: uppercase; color: #000000 !important; font-weight: 800; margin: 0;">2025 RESULTS</h6>
                 </div>
                 
                 <!-- Right: G1-G4 Boxes -->
@@ -1689,7 +1689,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Team color: Spurs Black (#C4CED4)
         const teamColor = '#C4CED4';
-        const teamTextColor = '#FFFFFF';
+        const teamTextColor = '#000000';
         
         // Update button states (only Spurs buttons)
         const buttons = document.querySelectorAll('.quarter-btn-spurs');
