@@ -473,25 +473,25 @@
       <div class="app-tile tile-purple fade-up d2" onclick="showIframe('{{ url('/cube/lines-proxy') }}?sport=nfl&period=0', 'Scores & Lines')">
         <div class="tile-icon">📊</div><div class="tile-label">Scores & Lines</div>
       </div>
-      <div class="app-tile tile-blue fade-up d3" onclick="alert('Login / Register')">
+      <div class="app-tile tile-blue fade-up d3" onclick="showIframe('https://cube-app.com/login-register', 'Login / Register')">
         <div class="tile-icon">🔒</div><div class="tile-label">Login Register</div>
       </div>
-      <div class="app-tile tile-navy fade-up d4" onclick="alert('Handicappers Report Card')">
+      <div class="app-tile tile-navy fade-up d4" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/cube/cappers_report_card.php', 'Handicappers Report Card')">
         <div class="tile-icon">📋</div><div class="tile-label">Handicappers Report Card</div>
       </div>
       <div class="app-tile tile-red fade-up d5" onclick="showPayment()">
         <div class="tile-icon">📰</div><div class="tile-label">Newsletters & Publications</div>
       </div>
-      <div class="app-tile tile-amber fade-up d6" onclick="alert('Today\'s Matchups')">
+      <div class="app-tile tile-amber fade-up d6" onclick="alert('Coming soon')">
         <div class="tile-icon">📈</div><div class="tile-label">Today's Matchups & Trends</div>
       </div>
-      <div class="app-tile tile-teal fade-up d7" onclick="alert('Steam Alerts')">
+      <div class="app-tile tile-teal fade-up d7" onclick="showIframe('https://itsplaybook.com/member/steamalert/all', 'Steam Alerts')">
         <div class="tile-icon">⚡</div><div class="tile-label">Steam Alerts</div>
       </div>
-      <div class="app-tile tile-indigo fade-up d8" onclick="alert('Videos & Podcasts')">
+      <div class="app-tile tile-indigo fade-up d8" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/cube/video_podcast/video_podcast.html', 'Videos & Podcasts')">
         <div class="tile-icon">🎬</div><div class="tile-label">Videos & Podcasts</div>
       </div>
-      <div class="app-tile tile-green fade-up d9" onclick="alert('Betting Tools')">
+      <div class="app-tile tile-green fade-up d9" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/cube/hcap_lounge2012.html', 'Betting Tools')">
         <div class="tile-icon">🛠️</div><div class="tile-label">Betting Tools</div>
       </div>
     </div>
@@ -807,17 +807,11 @@
     setTimeout(function() {
       if (bar) { bar.style.opacity = '0'; setTimeout(function() { bar.style.width = '0%'; bar.style.opacity = '1'; }, 400); }
     }, 300);
-    try {
-      const iframe = document.getElementById('main-iframe');
-      if (!iframe) return;
-      const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
-      if (!doc || !doc.body) throw new Error('blocked');
-    } catch(e) {
-      try {
-        document.getElementById('main-iframe').style.display = 'none';
-        document.getElementById('iframe-blocked').style.display = 'flex';
-      } catch(_) {}
-    }
+    // Keep iframe visible. Don't check contentDocument: cross-origin iframes throw when accessed,
+    // so we would wrongly show "Site Blocked" even when the page loaded (e.g. ipsports, cube-app).
+    document.getElementById('iframe-blocked').style.display = 'none';
+    var iframe = document.getElementById('main-iframe');
+    if (iframe) iframe.style.display = 'block';
   }
 
   /* ── PAYMENT METHOD ── */
