@@ -361,4 +361,94 @@ class ProxyController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Proxy for ipsports lines page. Fetches HTML server-side, rewrites HTTP→HTTPS
+     * to fix mixed content, and injects <base> so relative URLs resolve. Reduces
+     * console errors when embedded in cube iframe (third-party script errors still
+     * run in browser but mixed content is fixed).
+     */
+    public function linesProxy(Request $request)
+    {
+        $baseUrl = 'https://www.ipsports.net/ecps/cube-content/lines/lines.php';
+        $query = $request->query();
+        $query = array_merge(['sport' => 'nfl', 'period' => '0'], $query);
+        $targetUrl = $baseUrl . '?' . http_build_query($query);
+
+        try {
+            $response = Http::timeout(15)
+                ->withOptions(['verify' => true])
+                ->withHeaders([
+                    'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                    'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                ])
+                ->get($targetUrl);
+
+            if (!$response->successful()) {
+                return response('<p>Unable to load lines. Try again later.</p>', 502)
+                    ->header('Content-Type', 'text/html; charset=UTF-8');
+            }
+
+            $html = $response->body();
+
+            // Fix mixed content: force HTTPS for asset URLs
+            $html = preg_replace('#\bhttp://(www\.(ipsports\.net|sportsoptions\.com)[^\s"\'<>]*)#i', 'https://$1', $html);
+
+            // Strip the problematic script that throws getElementsByTagName / className errors in iframe
+            $html = preg_replace('#<script[^>]*\bsrc="[^"]*combined_Obfs\.js"[^>]*>\s*</script>#is', '<!-- combined_Obfs.js stripped by proxy -->', $html);
+
+            // Inject <base> after <head> so relative URLs (scripts, images, CSS) resolve to ipsports
+            $baseTag = '<base href="https://www.ipsports.net/ecps/cube-content/lines/">';
+            if (stripos($html, '<head') !== false) {
+                $html = preg_replace('/<head(\s[^>]*)?>/i', '<head$1>' . $baseTag, $html, 1);
+            }
+
+            return response($html)
+                ->header('Content-Type', 'text/html; charset=UTF-8');
+        } catch (\Exception $e) {
+            return response('<p>Proxy error: ' . htmlspecialchars($e->getMessage()) . '</p>', 502)
+                ->header('Content-Type', 'text/html; charset=UTF-8');
+        }
+    }
+
+    /**
+     * Proxy for Expert Picks (picksite.com). Fetches HTML server-side, rewrites
+     * HTTP→HTTPS for mixed content, injects <base> so relative URLs resolve.
+     */
+    public function expertPicksProxy(Request $request)
+    {
+        $targetUrl = 'https://www.picksite.com/picks';
+
+        try {
+            $response = Http::timeout(15)
+                ->withOptions(['verify' => true])
+                ->withHeaders([
+                    'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                    'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                ])
+                ->get($targetUrl);
+
+            if (!$response->successful()) {
+                return response('<p>Unable to load Expert Picks. Try again later.</p>', 502)
+                    ->header('Content-Type', 'text/html; charset=UTF-8');
+            }
+
+            $html = $response->body();
+
+            // Fix mixed content: force HTTPS for picksite and common domains
+            $html = preg_replace('#\bhttp://(www\.picksite\.com[^\s"\'<>]*)#i', 'https://$1', $html);
+
+            // Inject <base> so relative URLs resolve to picksite
+            $baseTag = '<base href="https://www.picksite.com/">';
+            if (stripos($html, '<head') !== false) {
+                $html = preg_replace('/<head(\s[^>]*)?>/i', '<head$1>' . $baseTag, $html, 1);
+            }
+
+            return response($html)
+                ->header('Content-Type', 'text/html; charset=UTF-8');
+        } catch (\Exception $e) {
+            return response('<p>Proxy error: ' . htmlspecialchars($e->getMessage()) . '</p>', 502)
+                ->header('Content-Type', 'text/html; charset=UTF-8');
+        }
+    }
 }

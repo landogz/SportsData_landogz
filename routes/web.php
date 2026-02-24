@@ -112,6 +112,9 @@ Route::get('/cube', function () {
     return view('pages.cube');
 })->name('cube');
 
+Route::get('/cube/lines-proxy', [ProxyController::class, 'linesProxy'])->name('cube.lines-proxy');
+Route::get('/cube/expert-picks-proxy', [ProxyController::class, 'expertPicksProxy'])->name('cube.expert-picks-proxy');
+
 Route::get('/lobby', function () {
     return view('pages.lobby');
 });
