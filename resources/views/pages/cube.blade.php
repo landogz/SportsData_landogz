@@ -4,6 +4,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Playbook Cube — Next Gen Sports Gaming</title>
+  <script>
+    (function(){
+      var s; try { s = localStorage.getItem('playbook-cube-theme'); } catch(e){}
+      if (s === 'light' || s === 'dark') { document.documentElement.setAttribute('data-theme', s); return; }
+      if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@600;700;900&display=swap" rel="stylesheet"/>
   <style>
@@ -11,36 +19,38 @@
        THEME VARIABLES
     ══════════════════════════════════════ */
     [data-theme="dark"] {
-      --bg:         #18181B;
-      --bg-2:       #222226;
-      --bg-3:       #2C2C31;
-      --bg-4:       #38383F;
-      --text:       #F4F4EF;
-      --muted:      #888892;
-      --border:     rgba(255,255,255,0.07);
-      --border-2:   rgba(255,255,255,0.14);
-      --nav-bg:     rgba(24,24,27,0.97);
-      --label-line: rgba(255,255,255,0.07);
-      --shadow:     rgba(0,0,0,0.5);
-      --pub-hover:  #2C2C31;
-      --divider:    rgba(255,255,255,0.08);
-      --footer-txt: #444;
+      --bg:         #111827;
+      --bg-2:       #1F2937;
+      --bg-3:       #1E293B;
+      --bg-4:       #334155;
+      --text:       #F1F5F9;
+      --muted:      #9CA3AF;
+      --label-txt:  #9CA3AF;
+      --border:     #2D3748;
+      --border-2:   rgba(255,255,255,0.12);
+      --nav-bg:     rgba(17,24,39,0.97);
+      --label-line: rgba(255,255,255,0.08);
+      --shadow:     rgba(0,0,0,0.4);
+      --pub-hover:  #1E293B;
+      --divider:    #2D3748;
+      --footer-txt: #6B7280;
     }
     [data-theme="light"] {
-      --bg:         #F5F5F0;
+      --bg:         #F9FAFB;
       --bg-2:       #FFFFFF;
-      --bg-3:       #EDEDE8;
-      --bg-4:       #E0E0DB;
-      --text:       #1A1A1C;
-      --muted:      #6B6B75;
+      --bg-3:       #FFFFFF;
+      --bg-4:       #F3F4F6;
+      --text:       #111827;
+      --muted:      #4B5563;
       --border:     rgba(0,0,0,0.08);
-      --border-2:   rgba(0,0,0,0.15);
-      --nav-bg:     rgba(245,245,240,0.97);
+      --border-2:   rgba(0,0,0,0.12);
+      --nav-bg:     rgba(255,255,255,0.98);
       --label-line: rgba(0,0,0,0.08);
-      --shadow:     rgba(0,0,0,0.12);
-      --pub-hover:  #EDEDE8;
+      --label-txt:  #4B5563;
+      --shadow:     rgba(0,0,0,0.06);
+      --pub-hover:  #F9FAFB;
       --divider:    rgba(0,0,0,0.1);
-      --footer-txt: #aaa;
+      --footer-txt: #4B5563;
     }
     :root {
       --orange:        #E07400;
@@ -48,16 +58,23 @@
       --cashapp:       #00D244;
       --paypal:        #0070F3;
       --zelle:         #6D1ED4;
+      --font-weight-data: 600;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Barlow', sans-serif;
+      font-weight: 400;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       transition: background 0.3s, color 0.3s;
+    }
+    [data-theme="dark"] body { font-weight: 500; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
     }
 
     /* SCREENS */
@@ -70,6 +87,7 @@
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(224,116,0,0.18);
       height: 58px;
+      position: relative;
       display: flex; align-items: center;
       justify-content: space-between;
       padding: 0 1.25rem;
@@ -77,6 +95,7 @@
       flex-shrink: 0; gap: 0.75rem;
       transition: background 0.3s;
     }
+    [data-theme="dark"] .top-nav { box-shadow: 0 1px 0 var(--border); }
     .nav-logo {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.5rem; letter-spacing: 0.08em;
@@ -84,7 +103,8 @@
       transition: color 0.3s;
     }
     .nav-logo em { color: var(--orange); font-style: normal; }
-    .nav-right { display: flex; align-items: center; gap: 0.6rem; }
+    .nav-right { display: flex; align-items: center; gap: 0.75rem; }
+    [data-theme="light"] .top-nav { background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,251,245,0.97) 50%, var(--nav-bg) 100%); }
 
     /* THEME TOGGLE */
     .theme-toggle {
@@ -101,10 +121,12 @@
       transition: all 0.22s; color: var(--muted);
       display: flex; align-items: center; justify-content: center;
     }
+    .theme-btn:not(.active) { opacity: 0.85; }
     .theme-btn.active {
       background: var(--orange); color: #fff;
       box-shadow: 0 2px 8px rgba(224,116,0,0.35);
     }
+    .theme-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
     .nav-back {
       font-size: 0.73rem; font-weight: 700;
@@ -116,6 +138,7 @@
       background: rgba(224,116,0,0.06); flex-shrink: 0;
     }
     .nav-back:hover { background: rgba(224,116,0,0.14); border-color: var(--orange); }
+    .nav-back:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
     .nav-login {
       font-size: 0.72rem; font-weight: 700;
@@ -134,6 +157,27 @@
       border-bottom: 1px solid rgba(224,116,0,0.12);
       transition: background 0.3s;
     }
+    [data-theme="dark"] .hero-banner {
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.06) inset, 0 1px 0 0 rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+    }
+    [data-theme="dark"] .hero-banner::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      pointer-events: none;
+    }
+    [data-theme="light"] .hero-banner {
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset;
+    }
+    [data-theme="light"] .hero-grid-bg {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    }
+    [data-theme="light"] .hero-glow { background: radial-gradient(circle, rgba(0,0,0,0.02) 0%, transparent 70%); }
     .hero-grid-bg {
       position: absolute; inset: 0;
       background-image:
@@ -190,6 +234,7 @@
       border: 1px solid rgba(224,116,0,0.3);
       padding: 0.18rem 0.55rem; border-radius: 2px; margin-bottom: 0.5rem;
     }
+    [data-theme="light"] .hero-kicker { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .hero-text h1 {
       font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(1.7rem,4vw,2.6rem);
@@ -197,16 +242,18 @@
       margin-bottom: 0.5rem; color: var(--text); transition: color 0.3s;
     }
     .hero-text h1 span { color: var(--orange); }
+    [data-theme="dark"] .hero-text h1 span { text-shadow: 0 0 20px rgba(224,116,0,0.4); }
     .hero-text p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; max-width: 360px; }
 
     /* APP GRID */
     .app-grid-wrap { flex: 1; padding: 1.25rem 1rem 2rem; max-width: 680px; margin: 0 auto; width: 100%; }
     .grid-section-label {
-      font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 0.7rem; padding-left: 0.2rem;
+      font-size: 0.8rem; font-weight: 900;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--label-txt, var(--muted)); margin-bottom: 0.75rem; padding-left: 0.2rem;
       display: flex; align-items: center; gap: 0.5rem;
     }
+    [data-theme="light"] .grid-section-label { color: var(--text); opacity: 0.9; }
     .grid-section-label::after { content: ''; flex: 1; height: 1px; background: var(--label-line); }
     .app-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-bottom: 1.25rem; }
     .app-tile {
@@ -216,12 +263,19 @@
       gap: 7px; cursor: pointer; position: relative; overflow: hidden;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       border: 1px solid rgba(255,255,255,0.06); text-decoration: none;
+      outline: none;
     }
+    .app-tile:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
     .app-tile::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0); transition: background 0.18s; }
     .app-tile:hover { transform: scale(1.04) translateY(-2px); box-shadow: 0 16px 40px var(--shadow); }
     .app-tile:hover::before { background: rgba(255,255,255,0.08); }
     .app-tile:active { transform: scale(0.97); }
-    .tile-icon { font-size: 1.9rem; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+    [data-theme="dark"] .app-tile { box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 0 rgba(0,0,0,0.25); border-color: rgba(0,0,0,0.25); }
+    [data-theme="dark"] .app-tile:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 24px var(--shadow), 0 2px 0 rgba(0,0,0,0.25); }
+    [data-theme="light"] .app-tile { box-shadow: 0 2px 4px var(--shadow), 0 4px 12px rgba(0,0,0,0.06); }
+    [data-theme="light"] .app-tile:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.08); }
+    .tile-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .tile-icon svg { width: 100%; height: 100%; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)); }
     .tile-label {
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 0.65rem; font-weight: 700;
@@ -229,6 +283,7 @@
       color: #fff; text-align: center; line-height: 1.2;
       padding: 0 5px; text-shadow: 0 1px 3px rgba(0,0,0,0.4);
     }
+    .text-data, .odds-value, .stat-number { font-weight: var(--font-weight-data); }
     .tile-orange { background: linear-gradient(145deg,#E07400,#B85C00); }
     .tile-purple { background: linear-gradient(145deg,#7C3AED,#5B21B6); }
     .tile-blue   { background: linear-gradient(145deg,#2563EB,#1D4ED8); }
@@ -238,16 +293,29 @@
     .tile-teal   { background: linear-gradient(145deg,#0D9488,#0F766E); }
     .tile-indigo { background: linear-gradient(145deg,#4F46E5,#4338CA); }
     .tile-green  { background: linear-gradient(145deg,#16A34A,#15803D); }
+    /* Dark mode: desaturated tiles so they don't glow aggressively */
+    [data-theme="dark"] .tile-orange { background: linear-gradient(145deg,#C2410C,#9A3412); }
+    [data-theme="dark"] .tile-purple { background: linear-gradient(145deg,#5B21B6,#4C1D95); }
+    [data-theme="dark"] .tile-blue   { background: linear-gradient(145deg,#1D4ED8,#1E40AF); }
+    [data-theme="dark"] .tile-navy   { background: linear-gradient(145deg,#1E3A8A,#172554); }
+    [data-theme="dark"] .tile-red    { background: linear-gradient(145deg,#B91C1C,#991B1B); }
+    [data-theme="dark"] .tile-amber  { background: linear-gradient(145deg,#B45309,#92400E); }
+    [data-theme="dark"] .tile-teal   { background: linear-gradient(145deg,#0F766E,#115E59); }
+    [data-theme="dark"] .tile-indigo { background: linear-gradient(145deg,#4338CA,#3730A3); }
+    [data-theme="dark"] .tile-green  { background: linear-gradient(145deg,#15803D,#166534); }
 
     .odds-logic-tile {
       grid-column: span 3; aspect-ratio: unset; min-height: 76px;
       flex-direction: row; justify-content: space-between;
       padding: 1rem 1.2rem; border-radius: 14px;
-      background: linear-gradient(135deg,#0F172A,#1E293B,#0F172A);
+      background: linear-gradient(135deg,#0F172A,#151B2B,#0F172A);
       border: 1px solid rgba(99,102,241,0.3);
+      border-left: 3px solid var(--orange);
       cursor: pointer; display: flex; align-items: center;
       overflow: hidden; position: relative; text-decoration: none; transition: all 0.2s;
+      outline: none;
     }
+    .odds-logic-tile:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
     .odds-logic-tile::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(99,102,241,0.08),transparent); }
     .odds-logic-tile:hover { border-color: rgba(99,102,241,0.6); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(99,102,241,0.15); }
     .odds-text { position: relative; z-index: 1; }
@@ -260,8 +328,17 @@
       letter-spacing: 0.1em; text-transform: uppercase;
       padding: 0.42rem 0.85rem; border-radius: 6px;
       white-space: nowrap; flex-shrink: 0; transition: background 0.2s;
+      border: none; cursor: pointer; outline: none;
     }
+    .odds-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .odds-logic-tile:hover .odds-cta { background: #6366F1; }
+    [data-theme="dark"] .odds-logic-tile:hover .odds-cta { box-shadow: 0 0 20px rgba(99,102,241,0.5); }
+    [data-theme="light"] .odds-logic-tile {
+      background: linear-gradient(135deg,#1E3A5F,#1E293B);
+      border: 1px solid rgba(30,58,95,0.5);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    [data-theme="light"] .odds-logic-tile:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
 
     .app-footer { padding: 1.25rem 1rem; text-align: center; border-top: 1px solid var(--border); flex-shrink: 0; }
     .app-footer p { font-size: 0.68rem; color: var(--footer-txt); letter-spacing: 0.06em; }
@@ -275,11 +352,15 @@
     .payment-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.05em; margin-bottom: 0.25rem; color: var(--text); }
     .payment-title span { color: var(--orange); }
     .payment-subtitle { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.75rem; line-height: 1.55; }
-    .pub-section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.5rem; }
+    .pub-section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label-txt, var(--muted)); margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.5rem; }
     .pub-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    .payment-method-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 1.75rem; }
-    .pay-method-card { background: var(--bg-2); border: 2px solid var(--border); border-radius: 14px; padding: 1.25rem 0.85rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; cursor: pointer; transition: all 0.22s; }
+    .payment-method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.75rem; }
+    .pay-method-card { background: var(--bg-2); border: 2px solid var(--border); border-radius: 14px; padding: 1.25rem 0.85rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; cursor: pointer; transition: all 0.22s; outline: none; text-decoration: none; color: inherit; }
     .pay-method-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px var(--shadow); }
+    [data-theme="light"] .pay-method-card { box-shadow: 0 2px 4px var(--shadow), 0 4px 12px rgba(0,0,0,0.06); }
+    [data-theme="light"] .pay-method-card:hover { box-shadow: 0 12px 36px var(--shadow), 0 6px 16px rgba(0,0,0,0.08); }
+    [data-theme="light"] .pub-item { box-shadow: 0 1px 3px var(--shadow); }
+    .pay-method-card:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
     .cashapp-card { border-color: rgba(0,210,68,0.25); }
     .cashapp-card:hover, .cashapp-card.active { border-color: var(--cashapp); box-shadow: 0 0 0 1px rgba(0,210,68,0.3), 0 8px 24px rgba(0,210,68,0.12); }
     .paypal-card { border-color: rgba(0,112,243,0.25); }
@@ -302,7 +383,11 @@
     .pub-num  { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
     .pub-arrow { color: var(--muted); font-size: 0.85rem; transition: color 0.18s, transform 0.18s; }
     .pub-item:hover .pub-arrow { color: var(--orange); transform: translateX(3px); }
-    .pay-btn { width: 100%; padding: 0.95rem; border-radius: 10px; border: none; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.55rem; }
+    .pub-item.selected { border-color: var(--orange); background: rgba(224,116,0,0.08); box-shadow: 0 0 0 2px rgba(224,116,0,0.2); }
+    .pub-item.selected .pub-dot { background: var(--orange); box-shadow: 0 0 0 2px rgba(224,116,0,0.3); }
+    .pub-item:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .pay-btn { width: 100%; padding: 0.95rem; border-radius: 10px; border: none; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.55rem; outline: none; }
+    .pay-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
     .pay-btn-cashapp { background: var(--cashapp); color: #000; }
     .pay-btn-cashapp:hover { background: #00E84D; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,210,68,0.3); }
     .pay-btn-paypal { background: var(--paypal); color: #fff; }
@@ -358,67 +443,71 @@
       box-shadow: 0 6px 20px rgba(0,210,68,0.25);
     }
     .cashapp-open-btn:hover { background: #00E84D; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,210,68,0.4); }
-    .cashapp-copy-row {
-      display: flex; align-items: center; gap: 0.5rem;
-      background: var(--bg-2); border: 1px solid var(--border-2);
-      border-radius: 8px; padding: 0.65rem 0.9rem;
-      margin: 1rem 0; max-width: 320px; width: 100%;
-      cursor: pointer; transition: border-color 0.2s;
-    }
-    .cashapp-copy-row:hover { border-color: var(--cashapp); }
-    .cashapp-copy-tag { flex: 1; font-family: monospace; font-size: 0.9rem; font-weight: 700; color: var(--cashapp); text-align: left; }
-    .cashapp-copy-btn { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border-2); background: var(--bg-3); padding: 0.25rem 0.6rem; border-radius: 4px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-    .cashapp-copy-btn:hover { border-color: var(--cashapp); color: var(--cashapp); }
-    .cashapp-copy-btn.copied { background: var(--cashapp); color: #000; border-color: var(--cashapp); }
-    .cashapp-steps { text-align: left; width: 100%; max-width: 320px; margin-top: 1.5rem; }
-    .cashapp-steps-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
-    .cashapp-step { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.65rem; }
-    .cashapp-step-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(0,210,68,0.15); border: 1px solid rgba(0,210,68,0.3); color: var(--cashapp); font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-    .cashapp-step-text { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
-    .cashapp-step-text strong { color: var(--text); font-weight: 600; }
+    .cashapp-open-btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+    [data-theme="dark"] .cashapp-logo-big { box-shadow: 0 12px 32px rgba(0,210,68,0.25); }
+    [data-theme="dark"] .cashapp-cashtag { background: rgba(0,210,68,0.15); border-color: rgba(0,210,68,0.35); }
+    [data-theme="dark"] .cashapp-open-btn { box-shadow: 0 6px 20px rgba(0,210,68,0.2); }
+    [data-theme="dark"] .cashapp-open-btn:hover { box-shadow: 0 8px 28px rgba(0,210,68,0.35); }
 
-    /* ZELLE SCREEN (reuse cashapp layout, zelle colors) */
-    .zelle-logo-big { background: var(--zelle); box-shadow: 0 12px 36px rgba(109,30,212,0.35); padding: 14px; overflow: hidden; }
-    .zelle-logo-big img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .cashapp-copy-row { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 0.5rem 0 1rem; flex-wrap: wrap; cursor: pointer; }
+    .cashapp-copy-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; color: var(--cashapp); }
+    .cashapp-copy-btn { font-size: 0.78rem; color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+    .cashapp-copy-btn:hover { color: var(--text); border-color: var(--cashapp); }
+    .cashapp-steps { width: 100%; max-width: 320px; margin-top: 1.5rem; text-align: left; }
+    .cashapp-steps-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text); margin-bottom: 0.75rem; }
+    .cashapp-step { display: flex; gap: 0.75rem; margin-bottom: 0.6rem; align-items: flex-start; }
+    .cashapp-step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-3); border: 1px solid var(--border); color: var(--text); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .cashapp-step-text { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .selected-pub-banner {
+      width: 100%; max-width: 320px; margin-bottom: 1rem; padding: 0.65rem 1rem;
+      background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--orange);
+      border-radius: 8px; font-size: 0.8rem; color: var(--text); line-height: 1.4;
+    }
+    .selected-pub-banner:empty { display: none; }
+    .selected-pub-banner .selected-pub-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+    .selected-pub-banner .selected-pub-name { font-weight: 600; }
+    .selected-pub-banner .selected-pub-num { color: var(--orange); font-weight: 700; }
+
+    /* Zelle screen overrides — purple branding, not green */
+    .zelle-logo-big {
+      background: var(--zelle) !important;
+      box-shadow: 0 12px 36px rgba(109,30,212,0.35);
+      animation: none;
+    }
+    [data-theme="dark"] .zelle-logo-big { box-shadow: 0 12px 32px rgba(109,30,212,0.3); }
     .zelle-screen-body .cashapp-screen-title span { color: var(--zelle); }
-    .zelle-phone-display { color: var(--zelle); background: rgba(109,30,212,0.1); border-color: rgba(109,30,212,0.3); }
-    .zelle-copy-tag { color: var(--zelle); }
-    .cashapp-copy-row:hover { border-color: inherit; }
-    .zelle-screen-body .cashapp-copy-row:hover { border-color: var(--zelle); }
-    .zelle-step-num { background: rgba(109,30,212,0.15); border-color: rgba(109,30,212,0.3); color: var(--zelle); }
-
-    /* IFRAME SCREEN */
-    .iframe-bottom-bar { background: var(--bg-2); border-top: 1px solid var(--border); padding: 0.55rem 1rem; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; transition: background 0.3s; }
-    .iframe-url-txt { font-size: 0.65rem; color: var(--muted); font-family: monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
-    .iframe-open-link { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); text-decoration: none; white-space: nowrap; transition: color 0.2s; }
-    .iframe-open-link:hover { color: var(--orange-bright); }
-    .iframe-blocked-msg { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; background: var(--bg); }
-    .iframe-blocked-msg h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; letter-spacing: 0.05em; margin-bottom: 0.5rem; color: var(--text); }
-    .iframe-blocked-msg p { font-size: 0.82rem; color: var(--muted); max-width: 300px; line-height: 1.6; margin-bottom: 1.25rem; }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
-    .fade-up { animation: fadeUp 0.5s ease forwards; }
-    .d1  { animation-delay:0.05s; opacity:0; } .d2  { animation-delay:0.10s; opacity:0; }
-    .d3  { animation-delay:0.15s; opacity:0; } .d4  { animation-delay:0.20s; opacity:0; }
-    .d5  { animation-delay:0.25s; opacity:0; } .d6  { animation-delay:0.30s; opacity:0; }
-    .d7  { animation-delay:0.35s; opacity:0; } .d8  { animation-delay:0.40s; opacity:0; }
-    .d9  { animation-delay:0.45s; opacity:0; } .d10 { animation-delay:0.50s; opacity:0; }
-
-    /* Payment method grid: 1 col mobile, 2 col tablet, 3 col desktop */
-    @media (min-width: 481px) {
-      .payment-method-grid { grid-template-columns: repeat(2, 1fr); }
+    .zelle-phone-display,
+    .zelle-screen-body .cashapp-cashtag {
+      color: #fff !important;
+      background: var(--zelle) !important;
+      border-color: rgba(255,255,255,0.25) !important;
+      box-shadow: 0 4px 16px rgba(109,30,212,0.25);
     }
-    @media (min-width: 640px) {
-      .payment-method-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    [data-theme="dark"] .zelle-phone-display,
+    [data-theme="dark"] .zelle-screen-body .cashapp-cashtag { box-shadow: 0 4px 20px rgba(109,30,212,0.35); }
+    .zelle-copy-tag { color: var(--zelle) !important; }
+    .zelle-screen-body .cashapp-copy-btn:hover { border-color: var(--zelle); }
+    .zelle-step-num { background: rgba(109,30,212,0.2) !important; border-color: rgba(109,30,212,0.4) !important; color: var(--text) !important; }
+
+    /* iframe screen: title bar below nav, centered */
+    .iframe-title-bar {
+      text-align: center;
+      padding: 0.5rem 1rem;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
-    @media (max-width:480px) {
-      .hero-inner { flex-direction:column; align-items:flex-start; }
-      .hero-phone { display:none; }
-      .pay-method-card { padding: 1rem 0.75rem; }
-      .pay-logo-wrap { width: 44px; height: 44px; font-size: 1.4rem; }
-      .pay-method-name { font-size: 0.75rem; }
-      .pay-method-tag { font-size: 0.6rem; }
+    .iframe-title-bar #iframe-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      display: block;
     }
 
     /* ══════════════════════════════════════
@@ -437,6 +526,8 @@
         min-height: 100vh;
       }
       .screen.active { box-shadow: 0 24px 80px rgba(0,0,0,0.35), 0 0 0 1px var(--border); }
+      [data-theme="light"] .screen { box-shadow: 0 16px 48px var(--shadow), 0 0 0 1px var(--border-2); }
+      [data-theme="light"] .screen.active { box-shadow: 0 16px 48px var(--shadow), 0 0 0 1px var(--border-2); }
       .top-nav { border-radius: 0; }
       .hero-banner { border-radius: 0; }
       .app-grid-wrap { padding: 1.5rem 1.25rem 2.5rem; }
@@ -469,9 +560,9 @@
   <nav class="top-nav">
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
-      <div class="theme-toggle">
-        <button class="theme-btn active" id="btn-dark-main" onclick="setTheme('dark')" title="Dark">🌙</button>
-        <button class="theme-btn"        id="btn-light-main" onclick="setTheme('light')" title="Light">☀️</button>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" class="theme-btn active" id="btn-dark-main" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn" id="btn-light-main" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
     </div>
   </nav>
@@ -489,7 +580,7 @@
           <div class="hp-tile" style="background:#1E40AF"><span class="ti">📋</span><span>Report</span></div>
           <div class="hp-tile" style="background:#DC2626"><span class="ti">📰</span><span>News</span></div>
           <div class="hp-tile" style="background:#D97706"><span class="ti">📈</span><span>Stats</span></div>
-          <div class="hp-tile" style="background:#0D9488"><span class="ti">⚡</span><span>Steam</span></div>
+          <div class="hp-tile" style="background:#DC2626"><span class="ti">⚡</span><span>Stream</span></div>
           <div class="hp-tile" style="background:#4F46E5"><span class="ti">🎬</span><span>Video</span></div>
           <div class="hp-tile" style="background:#16A34A"><span class="ti">🛠️</span><span>Tools</span></div>
         </div>
@@ -506,42 +597,42 @@
     <div class="grid-section-label">Core Features</div>
     <div class="app-grid">
       <div class="app-tile tile-orange fade-up d1" onclick="showIframe('https://cube-app.com/picks-mobile','Expert Picks')">
-        <div class="tile-icon">👥</div><div class="tile-label">Expert Picks</div>
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="tile-label">Expert Picks</div>
       </div>
-      <div class="app-tile tile-purple fade-up d2" onclick="showIframe('{{ url('/cube/lines-proxy') }}?sport=nfl&period=0', 'Scores & Lines')">
-        <div class="tile-icon">📊</div><div class="tile-label">Scores & Lines</div>
+      <div class="app-tile tile-blue fade-up d2" onclick="showIframe('{{ url('/cube/lines-proxy') }}?sport=nfl&period=0', 'Scores & Lines')">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><div class="tile-label">Scores & Lines</div>
       </div>
       <div class="app-tile tile-blue fade-up d3" onclick="showIframe('https://cube-app.com/login-register', 'Login / Register')">
-        <div class="tile-icon">🔒</div><div class="tile-label">Login Register</div>
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div class="tile-label">Login Register</div>
       </div>
-      <div class="app-tile tile-navy fade-up d4" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/cube/cappers_report_card.php', 'Handicappers Report Card')">
-        <div class="tile-icon">📋</div><div class="tile-label">Handicappers Report Card</div>
+      <div class="app-tile tile-purple fade-up d4" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/cube/cappers_report_card.php', 'Handicappers Report Card')">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div><div class="tile-label">Handicappers Report Card</div>
       </div>
       <div class="app-tile tile-red fade-up d5" onclick="showPayment()">
-        <div class="tile-icon">📰</div><div class="tile-label">Newsletters & Publications</div>
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg></div><div class="tile-label">Newsletters & Publications</div>
       </div>
-      <div class="app-tile tile-amber fade-up d6" onclick="alert('Coming soon')">
-        <div class="tile-icon">📈</div><div class="tile-label">Today's Matchups & Trends</div>
+      <div class="app-tile tile-teal fade-up d6" onclick="alert('Coming soon')">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4v16a2 2 0 002 2h12a2 2 0 002-2V4"/></svg></div><div class="tile-label">Today's Matchups & Trends</div>
       </div>
-      <div class="app-tile tile-teal fade-up d7" onclick="showIframe('https://itsplaybook.com/member/steamalert/all', 'Steam Alerts')">
-        <div class="tile-icon">⚡</div><div class="tile-label">Steam Alerts</div>
+      <div class="app-tile tile-red fade-up d7" onclick="showIframe('https://itsplaybook.com/member/steamalert/all', 'Stream Alerts')">
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><div class="tile-label">Stream Alerts</div>
       </div>
       <div class="app-tile tile-indigo fade-up d8" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/cube/video_podcast/video_podcast.html', 'Videos & Podcasts')">
-        <div class="tile-icon">🎬</div><div class="tile-label">Videos & Podcasts</div>
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div><div class="tile-label">Videos & Podcasts</div>
       </div>
       <div class="app-tile tile-green fade-up d9" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/cube/hcap_lounge2012.html', 'Betting Tools')">
-        <div class="tile-icon">🛠️</div><div class="tile-label">Betting Tools</div>
+        <div class="tile-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><div class="tile-label">Betting Tools</div>
       </div>
     </div>
 
     <div class="grid-section-label">Featured Partner</div>
-    <a class="odds-logic-tile fade-up d10" href="#" onclick="event.preventDefault();showIframe('https://oddslogic.com/playbook','OddsLogic Tool')">
+    <a class="odds-logic-tile fade-up d10" href="https://oddslogic.com/playbook" target="_blank" rel="noopener noreferrer">
       <div class="odds-text">
         <div class="odds-badge">⚡ Powered Tool</div>
         <div class="odds-title">OddsLogic</div>
         <div class="odds-url">oddslogic.com/playbooksports</div>
       </div>
-      <div class="odds-cta">Click For 1-Day Trial →</div>
+      <div class="odds-cta">Click For 7-Day Trial →</div>
     </a>
   </div>
 
@@ -558,9 +649,9 @@
   <nav class="top-nav">
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
-      <div class="theme-toggle">
-        <button class="theme-btn active" id="btn-dark-pay" onclick="setTheme('dark')">🌙</button>
-        <button class="theme-btn"        id="btn-light-pay" onclick="setTheme('light')">☀️</button>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" class="theme-btn active" id="btn-dark-pay" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn" id="btn-light-pay" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
       <button class="nav-back" onclick="showMain()">← Back</button>
     </div>
@@ -594,11 +685,11 @@
     </div>
 
     <div class="pub-section-label">Select Publication</div>
-    <div class="pub-list">
-      <div class="pub-item"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Playbook Football Newsletter</div><div class="pub-num">#16</div></div></div><div class="pub-arrow">›</div></div>
-      <div class="pub-item"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Playbook NFL Totals Tipsheet</div><div class="pub-num">#14</div></div></div><div class="pub-arrow">›</div></div>
-      <div class="pub-item"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Wise Guys Report</div><div class="pub-num">#14</div></div></div><div class="pub-arrow">›</div></div>
-      <div class="pub-item"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Playbook Midweek Alert Late Newsletter</div><div class="pub-num">#12</div></div></div><div class="pub-arrow">›</div></div>
+    <div class="pub-list" id="pub-list">
+      <div class="pub-item selected" data-pub-name="2025 Playbook Football Newsletter" data-pub-num="#16" onclick="selectPublication(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPublication(this);}" role="button" tabindex="0"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Playbook Football Newsletter</div><div class="pub-num">#16</div></div></div><div class="pub-arrow">›</div></div>
+      <div class="pub-item" data-pub-name="2025 Playbook NFL Totals Tipsheet" data-pub-num="#14" onclick="selectPublication(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPublication(this);}" role="button" tabindex="0"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Playbook NFL Totals Tipsheet</div><div class="pub-num">#14</div></div></div><div class="pub-arrow">›</div></div>
+      <div class="pub-item" data-pub-name="2025 Wise Guys Report" data-pub-num="#14" onclick="selectPublication(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPublication(this);}" role="button" tabindex="0"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Wise Guys Report</div><div class="pub-num">#14</div></div></div><div class="pub-arrow">›</div></div>
+      <div class="pub-item" data-pub-name="2025 Playbook Midweek Alert Late Newsletter" data-pub-num="#12" onclick="selectPublication(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPublication(this);}" role="button" tabindex="0"><div class="pub-item-left"><div class="pub-dot"></div><div><div class="pub-name">2025 Playbook Midweek Alert Late Newsletter</div><div class="pub-num">#12</div></div></div><div class="pub-arrow">›</div></div>
     </div>
 
     <div id="pay-cashapp-section">
@@ -625,15 +716,16 @@
   <nav class="top-nav">
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
-      <div class="theme-toggle">
-        <button class="theme-btn active" id="btn-dark-ca" onclick="setTheme('dark')">🌙</button>
-        <button class="theme-btn"        id="btn-light-ca" onclick="setTheme('light')">☀️</button>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" class="theme-btn active" id="btn-dark-ca" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn" id="btn-light-ca" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
       <button class="nav-back" onclick="showPayment()">← Back</button>
     </div>
   </nav>
 
   <div class="cashapp-screen-body">
+    <div id="selected-pub-cashapp" class="selected-pub-banner" role="status"></div>
     <div class="cashapp-logo-big" style="background: #ffffff;"><img src="{{ asset('img/cube/cashapp.webp') }}" alt="Cash App"></div>
     <div class="cashapp-screen-title">Pay With <span>Cash App</span></div>
     <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;">Send payment to our official Cashtag:</p>
@@ -687,15 +779,16 @@
   <nav class="top-nav">
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
-      <div class="theme-toggle">
-        <button class="theme-btn active" id="btn-dark-z" onclick="setTheme('dark')">🌙</button>
-        <button class="theme-btn" id="btn-light-z" onclick="setTheme('light')">☀️</button>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" class="theme-btn active" id="btn-dark-z" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn" id="btn-light-z" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
       <button class="nav-back" onclick="showPayment()">← Back</button>
     </div>
   </nav>
 
   <div class="cashapp-screen-body zelle-screen-body">
+    <div id="selected-pub-zelle" class="selected-pub-banner" role="status"></div>
     <div class="cashapp-logo-big zelle-logo-big"><img src="{{ asset('img/cube/zelle.png') }}" alt="Zelle"></div>
     <div class="cashapp-screen-title">Pay With <span>Zelle</span></div>
     <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;">Send payment to our mobile number:</p>
@@ -745,14 +838,17 @@
   <nav class="top-nav">
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
-      <div class="theme-toggle">
-        <button class="theme-btn active" id="btn-dark-if" onclick="setTheme('dark')">🌙</button>
-        <button class="theme-btn"        id="btn-light-if" onclick="setTheme('light')">☀️</button>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" class="theme-btn active" id="btn-dark-if" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn" id="btn-light-if" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
-      <span id="iframe-title" style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);"></span>
       <button class="nav-back" onclick="showMain()">← Back</button>
     </div>
   </nav>
+
+  <div class="iframe-title-bar">
+    <span id="iframe-title"></span>
+  </div>
 
   <div style="height:3px;background:var(--bg-2);overflow:hidden;flex-shrink:0;">
     <div id="iframe-progress" style="height:100%;width:0%;background:var(--orange);transition:width 0.4s ease;"></div>
@@ -779,11 +875,13 @@
 
 
 <script>
-  /* ── THEME ── */
+  /* ── THEME (system preference + localStorage) ── */
   const TOGGLES = ['main','pay','ca','z','if'];
+  const STORAGE_KEY = 'playbook-cube-theme';
 
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(STORAGE_KEY, t); } catch (e) {}
     TOGGLES.forEach(id => {
       const d = document.getElementById('btn-dark-'  + id);
       const l = document.getElementById('btn-light-' + id);
@@ -793,7 +891,23 @@
     });
   }
 
-  setTheme('dark'); // default
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') {
+      setTheme(saved);
+      return;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+      setTheme('light');
+    else
+      setTheme('dark');
+  }
+  initTheme();
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+    try { if (localStorage.getItem(STORAGE_KEY)) return; } catch (e) {}
+    setTheme(e.matches ? 'dark' : 'light');
+  });
 
   /* ── NAVIGATION ── */
   function hideAll() {
@@ -812,13 +926,32 @@
     document.getElementById('screen-payment').classList.add('active');
   }
 
+  var selectedPublication = { name: '2025 Playbook Football Newsletter', num: '#16' };
+
+  function selectPublication(el) {
+    var list = document.getElementById('pub-list');
+    if (list) list.querySelectorAll('.pub-item').forEach(function(item) { item.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedPublication = { name: el.getAttribute('data-pub-name') || '', num: el.getAttribute('data-pub-num') || '' };
+  }
+
+  function updateSelectedPubBanner(containerId) {
+    var el = document.getElementById(containerId);
+    if (!el) return;
+    if (!selectedPublication.name) { el.innerHTML = ''; el.classList.remove('has-content'); return; }
+    el.innerHTML = '<div class="selected-pub-label">Paying for</div><span class="selected-pub-name">' + (selectedPublication.name || '').replace(/</g, '&lt;') + '</span> <span class="selected-pub-num">' + (selectedPublication.num || '').replace(/</g, '&lt;') + '</span>';
+    el.classList.add('has-content');
+  }
+
   function showCashApp() {
     hideAll();
+    updateSelectedPubBanner('selected-pub-cashapp');
     document.getElementById('screen-cashapp').classList.add('active');
   }
 
   function showZelle() {
     hideAll();
+    updateSelectedPubBanner('selected-pub-zelle');
     document.getElementById('screen-zelle').classList.add('active');
   }
 
