@@ -420,6 +420,44 @@
       .pay-method-name { font-size: 0.75rem; }
       .pay-method-tag { font-size: 0.6rem; }
     }
+
+    /* ══════════════════════════════════════
+       DESKTOP / LAPTOP — same layout as mobile, contained and refined
+    ══════════════════════════════════════ */
+    @media (min-width: 769px) {
+      body {
+        background-image:
+          linear-gradient(180deg, rgba(224,116,0,0.03) 0%, transparent 50%),
+          linear-gradient(90deg, rgba(224,116,0,0.02) 0%, transparent 50%, rgba(224,116,0,0.02) 100%);
+      }
+      .screen {
+        max-width: 480px;
+        margin: 0 auto;
+        box-shadow: 0 24px 80px rgba(0,0,0,0.35), 0 0 0 1px var(--border);
+        min-height: 100vh;
+      }
+      .screen.active { box-shadow: 0 24px 80px rgba(0,0,0,0.35), 0 0 0 1px var(--border); }
+      .top-nav { border-radius: 0; }
+      .hero-banner { border-radius: 0; }
+      .app-grid-wrap { padding: 1.5rem 1.25rem 2.5rem; }
+      .app-tile { border-radius: 16px; }
+      .app-tile:hover { transform: scale(1.03) translateY(-3px); box-shadow: 0 20px 48px var(--shadow); }
+      .odds-logic-tile { border-radius: 16px; padding: 1.2rem 1.5rem; }
+      .app-footer { padding: 1.5rem 1.25rem; }
+    }
+    @media (min-width: 1024px) {
+      body { padding: 2rem 0; }
+      .screen {
+        max-width: 480px;
+        border-radius: 20px;
+        overflow: hidden;
+        min-height: calc(100vh - 4rem);
+      }
+      .screen.active { border-radius: 20px; }
+      .top-nav { border-radius: 20px 20px 0 0; }
+      .hero-banner { border-radius: 0; }
+      .app-footer { border-radius: 0 0 20px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -497,7 +535,7 @@
     </div>
 
     <div class="grid-section-label">Featured Partner</div>
-    <a class="odds-logic-tile fade-up d10" href="#" onclick="event.preventDefault();alert('OddsLogic Tool')">
+    <a class="odds-logic-tile fade-up d10" href="#" onclick="event.preventDefault();showIframe('https://oddslogic.com/playbook','OddsLogic Tool')">
       <div class="odds-text">
         <div class="odds-badge">⚡ Powered Tool</div>
         <div class="odds-title">OddsLogic</div>
@@ -610,7 +648,7 @@
       Tap the button below to open Cash App and send your payment directly to <strong style="color:var(--cashapp);">$CMPlaybookSports</strong>. Include your publication name in the note!
     </p>
 
-    <a class="cashapp-open-btn" href="https://cash.app/$CMPlaybookSports" target="_blank" rel="noopener noreferrer">
+    <a class="cashapp-open-btn" href="https://cash.app/{{ '$' }}CMPlaybookSports" onclick="event.preventDefault(); showIframe('https://cash.app/{{ '$' }}CMPlaybookSports', 'Cash App');">
       💵 Open Cash App &amp; Pay Now
     </a>
 
@@ -807,11 +845,18 @@
     setTimeout(function() {
       if (bar) { bar.style.opacity = '0'; setTimeout(function() { bar.style.width = '0%'; bar.style.opacity = '1'; }, 400); }
     }, 300);
-    // Keep iframe visible. Don't check contentDocument: cross-origin iframes throw when accessed,
-    // so we would wrongly show "Site Blocked" even when the page loaded (e.g. ipsports, cube-app).
-    document.getElementById('iframe-blocked').style.display = 'none';
     var iframe = document.getElementById('main-iframe');
-    if (iframe) iframe.style.display = 'block';
+    var blockedEl = document.getElementById('iframe-blocked');
+    try {
+      if (!iframe) return;
+      var doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+      if (!doc || !doc.body) throw new Error('blocked');
+      blockedEl.style.display = 'none';
+      iframe.style.display = 'block';
+    } catch (e) {
+      iframe.style.display = 'none';
+      blockedEl.style.display = 'flex';
+    }
   }
 
   /* ── PAYMENT METHOD ── */
