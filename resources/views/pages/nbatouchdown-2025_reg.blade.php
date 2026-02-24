@@ -967,14 +967,12 @@
 }
 
 .container-max-width-custom {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding-inline: 12px !important;
+    max-width: 1750px !important;
 }
 
 .bulk-various-color-table-wrapper {
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, 422px) !important;
     gap: 12px !important;
     width: 100% !important;
     max-width: 100% !important;
