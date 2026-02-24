@@ -596,7 +596,7 @@
   </nav>
 
   <div class="cashapp-screen-body">
-    <div class="cashapp-logo-big"><img src="{{ asset('img/cube/cashapp.webp') }}" alt="Cash App"></div>
+    <div class="cashapp-logo-big" style="background: #ffffff;"><img src="{{ asset('img/cube/cashapp.webp') }}" alt="Cash App"></div>
     <div class="cashapp-screen-title">Pay With <span>Cash App</span></div>
     <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;">Send payment to our official Cashtag:</p>
     <div class="cashapp-cashtag">$CMPlaybookSports</div>
