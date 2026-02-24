@@ -467,10 +467,10 @@
   <div class="app-grid-wrap">
     <div class="grid-section-label">Core Features</div>
     <div class="app-grid">
-      <div class="app-tile tile-orange fade-up d1" onclick="showIframe('https://www.picksite.com/picks','Expert Picks')">
+      <div class="app-tile tile-orange fade-up d1" onclick="showIframe('https://cube-app.com/picks-mobile','Expert Picks')">
         <div class="tile-icon">👥</div><div class="tile-label">Expert Picks</div>
       </div>
-      <div class="app-tile tile-purple fade-up d2" onclick="showIframe('https://www.ipsports.net/ecps/cube-content/lines/lines.php?sport=nfl&period=0', 'Scores & Lines')">
+      <div class="app-tile tile-purple fade-up d2" onclick="showIframe('{{ url('/cube/lines-proxy') }}?sport=nfl&period=0', 'Scores & Lines')">
         <div class="tile-icon">📊</div><div class="tile-label">Scores & Lines</div>
       </div>
       <div class="app-tile tile-blue fade-up d3" onclick="alert('Login / Register')">
