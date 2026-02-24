@@ -1013,6 +1013,6 @@
     btn.textContent = '✓ Copied!'; btn.classList.add('copied');
     setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2200);
   }
-</script>
+</script> 
 </body>
 </html>
