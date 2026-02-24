@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -8,8 +8,7 @@
     (function(){
       var s; try { s = localStorage.getItem('playbook-cube-theme'); } catch(e){}
       if (s === 'light' || s === 'dark') { document.documentElement.setAttribute('data-theme', s); return; }
-      if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.setAttribute('data-theme', 'light');
-      else document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.setAttribute('data-theme', 'light');
     })();
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -561,8 +560,8 @@
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
       <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" class="theme-btn active" id="btn-dark-main" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
-        <button type="button" class="theme-btn" id="btn-light-main" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
+        <button type="button" class="theme-btn" id="btn-dark-main" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn active" id="btn-light-main" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
     </div>
   </nav>
@@ -650,8 +649,8 @@
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
       <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" class="theme-btn active" id="btn-dark-pay" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
-        <button type="button" class="theme-btn" id="btn-light-pay" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
+        <button type="button" class="theme-btn" id="btn-dark-pay" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn active" id="btn-light-pay" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
       <button class="nav-back" onclick="showMain()">← Back</button>
     </div>
@@ -717,8 +716,8 @@
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
       <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" class="theme-btn active" id="btn-dark-ca" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
-        <button type="button" class="theme-btn" id="btn-light-ca" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
+        <button type="button" class="theme-btn" id="btn-dark-ca" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn active" id="btn-light-ca" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
       <button class="nav-back" onclick="showPayment()">← Back</button>
     </div>
@@ -780,8 +779,8 @@
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
       <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" class="theme-btn active" id="btn-dark-z" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
-        <button type="button" class="theme-btn" id="btn-light-z" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
+        <button type="button" class="theme-btn" id="btn-dark-z" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn active" id="btn-light-z" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
       <button class="nav-back" onclick="showPayment()">← Back</button>
     </div>
@@ -839,8 +838,8 @@
     <div class="nav-logo">Playbook<em>Cube</em></div>
     <div class="nav-right">
       <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" class="theme-btn active" id="btn-dark-if" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
-        <button type="button" class="theme-btn" id="btn-light-if" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
+        <button type="button" class="theme-btn" id="btn-dark-if" onclick="setTheme('dark')" title="Switch to Dark mode" aria-label="Switch to Dark mode">🌙</button>
+        <button type="button" class="theme-btn active" id="btn-light-if" onclick="setTheme('light')" title="Switch to Light mode" aria-label="Switch to Light mode">☀️</button>
       </div>
       <button class="nav-back" onclick="showMain()">← Back</button>
     </div>
@@ -898,16 +897,9 @@
       setTheme(saved);
       return;
     }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
-      setTheme('light');
-    else
-      setTheme('dark');
+    setTheme('light');
   }
   initTheme();
-  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-    try { if (localStorage.getItem(STORAGE_KEY)) return; } catch (e) {}
-    setTheme(e.matches ? 'dark' : 'light');
-  });
 
   /* ── NAVIGATION ── */
   function hideAll() {
