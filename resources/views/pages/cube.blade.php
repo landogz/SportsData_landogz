@@ -648,7 +648,7 @@
       Tap the button below to open Cash App and send your payment directly to <strong style="color:var(--cashapp);">$CMPlaybookSports</strong>. Include your publication name in the note!
     </p>
 
-    <a class="cashapp-open-btn" href="https://cash.app/{{ '$' }}CMPlaybookSports" onclick="event.preventDefault(); showIframe('https://cash.app/{{ '$' }}CMPlaybookSports', 'Cash App');">
+    <a class="cashapp-open-btn" href="https://cash.app/$CMPlaybookSports" target="_blank" rel="noopener noreferrer">
       💵 Open Cash App &amp; Pay Now
     </a>
 
@@ -845,18 +845,11 @@
     setTimeout(function() {
       if (bar) { bar.style.opacity = '0'; setTimeout(function() { bar.style.width = '0%'; bar.style.opacity = '1'; }, 400); }
     }, 300);
+    // Keep iframe visible. Don't check contentDocument: cross-origin iframes throw when accessed,
+    // so we would wrongly show "Site Blocked" even when the page loaded (e.g. ipsports, cube-app).
+    document.getElementById('iframe-blocked').style.display = 'none';
     var iframe = document.getElementById('main-iframe');
-    var blockedEl = document.getElementById('iframe-blocked');
-    try {
-      if (!iframe) return;
-      var doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
-      if (!doc || !doc.body) throw new Error('blocked');
-      blockedEl.style.display = 'none';
-      iframe.style.display = 'block';
-    } catch (e) {
-      iframe.style.display = 'none';
-      blockedEl.style.display = 'flex';
-    }
+    if (iframe) iframe.style.display = 'block';
   }
 
   /* ── PAYMENT METHOD ── */
