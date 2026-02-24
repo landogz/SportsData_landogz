@@ -879,8 +879,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div>
                         <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2022</div>
                         <div style="background: #EEE1C6; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
-                            <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
-                            <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord2020 }}</div>
+                            <div style="font-weight: 700; font-size: 12px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
+                            <div style="font-weight: 700; font-size: 14px; color: #000; font-family: Arial, sans-serif;">{{ $currentDayRecord2020 }}</div>
                         </div>
                     </div>
                 </div>
@@ -901,8 +901,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div style="text-align: right;">
                         <div style="font-weight: 700; font-size: 14px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif; text-align: center;">2025</div>
                         <div style="background: #EEE1C6; border: 2px solid #fff; border-radius: 4px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));">
-                            <div style="font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
-                            <div style="font-weight: 700; font-size: 14px; color: #fff; font-family: Arial, sans-serif;">{{ $currentDayRecord }}</div>
+                            <div style="font-weight: 700; font-size: 12px; color: #000; margin-bottom: 5px; font-family: Arial, sans-serif;">{{ $currentDayLabel }}</div>
+                            <div style="font-weight: 700; font-size: 14px; color: #000; font-family: Arial, sans-serif;">{{ $currentDayRecord }}</div>
                         </div>
                     </div>
                 </div>
@@ -927,7 +927,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @endphp
             <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <div style="flex: 1; min-width: 120px; padding: 10px; text-align: center;">
-                    <div style="font-weight: 700; font-size: 12px; color: #fff; font-family: Arial, sans-serif;">Eastern Conference</div>
+                    <div style="font-weight: 700; font-size: 12px; color: #000; font-family: Arial, sans-serif;">Eastern Conference</div>
                 </div>
                 @php
                     // Get division data from DaysOfWeek, fallback to defaults if not available
@@ -951,7 +951,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             $textColor = '#000';
                         } else {
                             $boxStyle = 'padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
-                            $textColor = '#fff';
+                            $textColor = '#000';
                         }
                     @endphp
                     <div style="flex: 1; min-width: 80px; {{ $boxStyle }}">
@@ -960,7 +960,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 @endforeach
                 <div style="flex: 1; min-width: 120px; padding: 10px; text-align: center;">
-                    <div style="font-weight: 700; font-size: 12px; color: #fff; font-family: Arial, sans-serif;">Western Conference</div>
+                    <div style="font-weight: 700; font-size: 12px; color: #000; font-family: Arial, sans-serif;">Western Conference</div>
                 </div>
                 @foreach($westernDivisions as $division)
                     @php
@@ -970,7 +970,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             $textColor = '#000';
                         } else {
                             $boxStyle = 'padding: 10px; text-align: center; filter: drop-shadow(0 0px 12px rgba(0, 0, 0, 1));';
-                            $textColor = '#fff';
+                            $textColor = '#000';
                         }
                     @endphp
                     <div style="flex: 1; min-width: 80px; {{ $boxStyle }}">
