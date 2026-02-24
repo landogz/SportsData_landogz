@@ -925,7 +925,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 $dowData = $daysOfWeekData['CHICAGO-BULLS'] ?? [];
                 $activeDivision = $dowData['active_division'] ?? $dowData['active_division_east'] ?? $dowData['active_division_west'] ?? '';
             @endphp
-            <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center;">
                 <div style="flex: 1; min-width: 120px; padding: 10px; text-align: center;">
                     <div style="font-weight: 700; font-size: 12px; color: #fff; font-family: Arial, sans-serif;">Eastern Conference</div>
                 </div>
@@ -1511,6 +1511,10 @@ document.addEventListener('DOMContentLoaded', function() {
         const insightsContent = document.getElementById('rightsidehere_bulls');
         const weatherToggle = document.querySelector('.bulls-toggle-bar .weather-toggle');
         const insightsToggle = document.querySelector('.bulls-toggle-bar .insights-toggle');
+
+        if (!weatherContent || !insightsContent || !weatherToggle || !insightsToggle) {
+            return;
+        }
         
         if (type === 'insights' && insightsToggle.getAttribute('data-has-data') === 'false') {
             return;
@@ -1637,6 +1641,10 @@ document.addEventListener('DOMContentLoaded', function() {
     function handleResizeBulls() {
         const weatherContent = document.getElementById('weather-content-bulls');
         const insightsContent = document.getElementById('rightsidehere_bulls');
+
+        if (!weatherContent || !insightsContent) {
+            return;
+        }
         
         if (window.innerWidth <= 768) {
             if (weatherContent && weatherContent.style.display === 'block') {
