@@ -1312,9 +1312,139 @@
             @include('pages.sub-title-division-nba-2025_reg.pacific-division')
         </div>
 
+        <!--GOLDEN STATE WARRIORS-->
+        @include('pages.sub-tables-nba-2025_reg.GOLDEN-STATE-WARRIORS', [
+            'data' => $weatherData['GOLDEN-STATE-WARRIORS'] ?? null,
+            'games' => $games['GOLDEN-STATE-WARRIORS'] ?? [],
+            'teamStats' => $teamStats['GOLDEN-STATE-WARRIORS'] ?? [],
+            'tendencies' => $tendenciesData['GOLDEN-STATE-WARRIORS'] ?? [],
+            'boxes' => $boxesData['GOLDEN-STATE-WARRIORS'] ?? [],
+            'injuries' => $injuriesData['GOLDEN-STATE-WARRIORS'] ?? null,
+            'margins' => $marginsData['GOLDEN-STATE-WARRIORS'] ?? [],
+            'rushingStats' => $rushingStatsData['GOLDEN-STATE-WARRIORS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--LOS ANGELES CLIPPERS-->
+        @include('pages.sub-tables-nba-2025_reg.LOS-ANGELES-CLIPPERS', [
+            'data' => $weatherData['LOS-ANGELES-CLIPPERS'] ?? null,
+            'games' => $games['LOS-ANGELES-CLIPPERS'] ?? [],
+            'teamStats' => $teamStats['LOS-ANGELES-CLIPPERS'] ?? [],
+            'tendencies' => $tendenciesData['LOS-ANGELES-CLIPPERS'] ?? [],
+            'boxes' => $boxesData['LOS-ANGELES-CLIPPERS'] ?? [],
+            'injuries' => $injuriesData['LOS-ANGELES-CLIPPERS'] ?? null,
+            'margins' => $marginsData['LOS-ANGELES-CLIPPERS'] ?? [],
+            'rushingStats' => $rushingStatsData['LOS-ANGELES-CLIPPERS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--LOS ANGELES LAKERS-->
+        @include('pages.sub-tables-nba-2025_reg.LOS-ANGELES-LAKERS', [
+            'data' => $weatherData['LOS-ANGELES-LAKERS'] ?? null,
+            'games' => $games['LOS-ANGELES-LAKERS'] ?? [],
+            'teamStats' => $teamStats['LOS-ANGELES-LAKERS'] ?? [],
+            'tendencies' => $tendenciesData['LOS-ANGELES-LAKERS'] ?? [],
+            'boxes' => $boxesData['LOS-ANGELES-LAKERS'] ?? [],
+            'injuries' => $injuriesData['LOS-ANGELES-LAKERS'] ?? null,
+            'margins' => $marginsData['LOS-ANGELES-LAKERS'] ?? [],
+            'rushingStats' => $rushingStatsData['LOS-ANGELES-LAKERS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--PHOENIX SUNS-->
+        @include('pages.sub-tables-nba-2025_reg.PHOENIX-SUNS', [
+            'data' => $weatherData['PHOENIX-SUNS'] ?? null,
+            'games' => $games['PHOENIX-SUNS'] ?? [],
+            'teamStats' => $teamStats['PHOENIX-SUNS'] ?? [],
+            'tendencies' => $tendenciesData['PHOENIX-SUNS'] ?? [],
+            'boxes' => $boxesData['PHOENIX-SUNS'] ?? [],
+            'injuries' => $injuriesData['PHOENIX-SUNS'] ?? null,
+            'margins' => $marginsData['PHOENIX-SUNS'] ?? [],
+            'rushingStats' => $rushingStatsData['PHOENIX-SUNS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--SACRAMENTO KINGS-->
+        @include('pages.sub-tables-nba-2025_reg.SACRAMENTO-KINGS', [
+            'data' => $weatherData['SACRAMENTO-KINGS'] ?? null,
+            'games' => $games['SACRAMENTO-KINGS'] ?? [],
+            'teamStats' => $teamStats['SACRAMENTO-KINGS'] ?? [],
+            'tendencies' => $tendenciesData['SACRAMENTO-KINGS'] ?? [],
+            'boxes' => $boxesData['SACRAMENTO-KINGS'] ?? [],
+            'injuries' => $injuriesData['SACRAMENTO-KINGS'] ?? null,
+            'margins' => $marginsData['SACRAMENTO-KINGS'] ?? [],
+            'rushingStats' => $rushingStatsData['SACRAMENTO-KINGS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.southwest-division')
         </div>
+
+        <!--DALLAS MAVERICKS-->
+        @include('pages.sub-tables-nba-2025_reg.DALLAS-MAVERICKS', [
+            'data' => $weatherData['DALLAS-MAVERICKS'] ?? null,
+            'games' => $games['DALLAS-MAVERICKS'] ?? [],
+            'teamStats' => $teamStats['DALLAS-MAVERICKS'] ?? [],
+            'tendencies' => $tendenciesData['DALLAS-MAVERICKS'] ?? [],
+            'boxes' => $boxesData['DALLAS-MAVERICKS'] ?? [],
+            'injuries' => $injuriesData['DALLAS-MAVERICKS'] ?? null,
+            'margins' => $marginsData['DALLAS-MAVERICKS'] ?? [],
+            'rushingStats' => $rushingStatsData['DALLAS-MAVERICKS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--HOUSTON ROCKETS-->
+        @include('pages.sub-tables-nba-2025_reg.HOUSTON-ROCKETS', [
+            'data' => $weatherData['HOUSTON-ROCKETS'] ?? null,
+            'games' => $games['HOUSTON-ROCKETS'] ?? [],
+            'teamStats' => $teamStats['HOUSTON-ROCKETS'] ?? [],
+            'tendencies' => $tendenciesData['HOUSTON-ROCKETS'] ?? [],
+            'boxes' => $boxesData['HOUSTON-ROCKETS'] ?? [],
+            'injuries' => $injuriesData['HOUSTON-ROCKETS'] ?? null,
+            'margins' => $marginsData['HOUSTON-ROCKETS'] ?? [],
+            'rushingStats' => $rushingStatsData['HOUSTON-ROCKETS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--MEMPHIS GRIZZLIES-->
+        @include('pages.sub-tables-nba-2025_reg.MEMPHIS-GRIZZLIES', [
+            'data' => $weatherData['MEMPHIS-GRIZZLIES'] ?? null,
+            'games' => $games['MEMPHIS-GRIZZLIES'] ?? [],
+            'teamStats' => $teamStats['MEMPHIS-GRIZZLIES'] ?? [],
+            'tendencies' => $tendenciesData['MEMPHIS-GRIZZLIES'] ?? [],
+            'boxes' => $boxesData['MEMPHIS-GRIZZLIES'] ?? [],
+            'injuries' => $injuriesData['MEMPHIS-GRIZZLIES'] ?? null,
+            'margins' => $marginsData['MEMPHIS-GRIZZLIES'] ?? [],
+            'rushingStats' => $rushingStatsData['MEMPHIS-GRIZZLIES'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--NEW ORLEANS PELICANS-->
+        @include('pages.sub-tables-nba-2025_reg.NEW-ORLEANS-PELICANS', [
+            'data' => $weatherData['NEW-ORLEANS-PELICANS'] ?? null,
+            'games' => $games['NEW-ORLEANS-PELICANS'] ?? [],
+            'teamStats' => $teamStats['NEW-ORLEANS-PELICANS'] ?? [],
+            'tendencies' => $tendenciesData['NEW-ORLEANS-PELICANS'] ?? [],
+            'boxes' => $boxesData['NEW-ORLEANS-PELICANS'] ?? [],
+            'injuries' => $injuriesData['NEW-ORLEANS-PELICANS'] ?? null,
+            'margins' => $marginsData['NEW-ORLEANS-PELICANS'] ?? [],
+            'rushingStats' => $rushingStatsData['NEW-ORLEANS-PELICANS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
+
+        <!--SAN ANTONIO SPURS-->
+        @include('pages.sub-tables-nba-2025_reg.SAN-ANTONIO-SPURS', [
+            'data' => $weatherData['SAN-ANTONIO-SPURS'] ?? null,
+            'games' => $games['SAN-ANTONIO-SPURS'] ?? [],
+            'teamStats' => $teamStats['SAN-ANTONIO-SPURS'] ?? [],
+            'tendencies' => $tendenciesData['SAN-ANTONIO-SPURS'] ?? [],
+            'boxes' => $boxesData['SAN-ANTONIO-SPURS'] ?? [],
+            'injuries' => $injuriesData['SAN-ANTONIO-SPURS'] ?? null,
+            'margins' => $marginsData['SAN-ANTONIO-SPURS'] ?? [],
+            'rushingStats' => $rushingStatsData['SAN-ANTONIO-SPURS'] ?? [],
+            'daysOfWeekData' => $daysOfWeekData
+        ])
 
     </div>
 
