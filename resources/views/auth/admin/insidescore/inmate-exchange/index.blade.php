@@ -9,9 +9,9 @@
         margin-bottom: 1.5rem;
         border-radius: 0 0 20px 20px;
         box-shadow: 0 10px 40px rgba(15, 23, 42, 0.4);
-        border-left: 4px solid #ea580c;
+        border-left: 5px solid #ea580c;
     }
-    .ie-page-header .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.8125rem; }
+    .ie-page-header .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.75rem; }
     .ie-page-header .breadcrumb-item a { color: rgba(255,255,255,0.85); text-decoration: none; }
     .ie-page-header .breadcrumb-item.active { color: rgba(255,255,255,0.95); }
     .ie-page-header h1 {
@@ -54,10 +54,10 @@
         transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
     }
     .script-option-btn:hover:not(.selected) {
-        background: #f1f5f9;
-        border-color: #e2e8f0;
+        background: #e2e8f0;
+        border-color: #cbd5e1;
         color: #334155;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .script-option-btn.selected {
         background: #0f172a;
@@ -66,7 +66,7 @@
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
     .script-options-wrap { display: flex; flex-wrap: wrap; gap: 0; align-items: center; }
-    .ie-league-group { margin-bottom: 0.9rem; }
+    .ie-league-group { margin-bottom: 1.1rem; }
     .ie-league-group:last-child { margin-bottom: 0; }
     .ie-league-group-label {
         font-size: 0.875rem;
@@ -124,6 +124,12 @@
         transition: background 0.2s, border-color 0.2s;
     }
     .ie-btn-quick-date:hover { background: #e2e8f0; border-color: #cbd5e1; color: #334155; }
+    .ie-btn-quick-date.active {
+        background: #fff7ed;
+        border-color: #ea580c;
+        color: #c2410c;
+    }
+    .ie-btn-quick-date.active:hover { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
     .ie-date-quick-sep {
         color: #cbd5e1;
         font-size: 0.5rem;
@@ -137,7 +143,7 @@
         gap: 0.75rem;
         margin-bottom: 1rem;
     }
-    .ie-chip { display: inline-flex; align-items: center; padding: 0.45rem 0.95rem; font-size: 0.875rem; font-weight: 500; border-radius: 9999px; }
+    .ie-chip { display: inline-flex; align-items: center; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500; border-radius: 9999px; overflow: hidden; }
     .ie-chip strong { margin-right: 0.4rem; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .ie-chip-league { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
     .ie-chip-league strong { color: #c2410c; }
@@ -166,6 +172,7 @@
     .ie-output-card-header .ie-card-title { margin-bottom: 0; }
     .ie-output-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
     .ie-output-actions .btn { font-weight: 600; padding: 0.5rem 1rem; }
+    .ie-output-card { border-top: 3px solid #ea580c; }
     .ie-output-pre {
         max-height: 70vh;
         font-size: 0.95rem;
@@ -180,6 +187,8 @@
         margin: 0;
         overflow: auto;
     }
+    .ie-output-pre .ie-output-line { display: block; }
+    .ie-output-pre .ie-output-header-line { font-weight: 600; color: #8b949e; }
 </style>
 
 <div class="ie-page-header">
@@ -255,7 +264,7 @@
         </form>
 
         @if(!empty($generatedText))
-            <div class="ie-card mt-4">
+            <div class="ie-card mt-4 ie-output-card">
                 <div class="ie-output-card-header">
                     <div class="ie-card-title">Output</div>
                     <div class="ie-output-actions">
@@ -302,7 +311,7 @@ $(function() {
         updateSummary();
     });
 
-    $('#run-date').on('change', updateSummary);
+    $('#run-date').on('change', function() { updateSummary(); updateQuickDateActive(); });
 
     $('.ie-btn-quick-date').on('click', function() {
         var offset = parseInt($(this).data('offset'), 10) || 0;
@@ -313,7 +322,27 @@ $(function() {
         var day = String(d.getDate()).padStart(2, '0');
         $('#run-date').val(y + '-' + m + '-' + day);
         updateSummary();
+        updateQuickDateActive();
     });
+
+    function getTodayYMD() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function updateQuickDateActive() {
+        var val = $('#run-date').val() || '';
+        var today = getTodayYMD();
+        var d = val ? new Date(val + 'T00:00:00') : null;
+        $('.ie-btn-quick-date').removeClass('active');
+        if (!val) return;
+        var oneDay = 24 * 60 * 60 * 1000;
+        var todayStart = new Date(today + 'T00:00:00').getTime();
+        var valStart = d.getTime();
+        var diff = Math.round((valStart - todayStart) / oneDay);
+        var $btn = $('.ie-btn-quick-date[data-offset="' + diff + '"]');
+        if ($btn.length) $btn.addClass('active');
+    }
 
     function updateSummary() {
         var league = selected.league || '—';
@@ -321,6 +350,7 @@ $(function() {
         var dateStr = dateVal ? (new Date(dateVal + 'T00:00:00')).toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' }) : '—';
         $('#summary-league').text(league);
         $('#summary-date').text(dateStr);
+        updateQuickDateActive();
     }
 
     $('#inmate-exchange-form').on('submit', function() {
@@ -335,7 +365,7 @@ $(function() {
     $('#btn-copy-output').on('click', function() {
         var pre = document.getElementById('inmate-exchange-output');
         if (!pre) return;
-        var text = pre.textContent || pre.innerText;
+        var text = pre.getAttribute('data-raw') || pre.textContent || pre.innerText;
         var btn = $('#btn-copy-output');
         navigator.clipboard.writeText(text).then(function() {
             btn.html('<i class="bi bi-clipboard-check me-1"></i> Copied!');
