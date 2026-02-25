@@ -2,63 +2,187 @@
 
 @section('content')
 <style>
-    .page-header {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    .ie-page-header {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #020617 100%);
         color: #fff;
-        padding: 1.75rem 0;
-        margin-bottom: 2rem;
-        border-radius: 0 0 24px 24px;
-        box-shadow: 0 8px 32px rgba(0, 86, 179, 0.25);
-    }
-    .page-header h1 { font-weight: 700; font-size: 1.75rem; margin: 0; }
-    .page-header .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.875rem; }
-    .page-header .breadcrumb-item a { color: rgba(255,255,255,0.9); text-decoration: none; }
-    .page-header .breadcrumb-item.active { color: #fff; }
-
-    .script-panel {
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-        border: 1px solid #dee2e6;
-        padding: 1.25rem 1.5rem;
+        padding: 2.35rem 0 2.6rem;
         margin-bottom: 1.5rem;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.4);
+        border-left: 4px solid #ea580c;
     }
-    .script-panel-title {
-        font-weight: 600;
-        font-size: 1rem;
-        color: #212529;
+    .ie-page-header .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.8125rem; }
+    .ie-page-header .breadcrumb-item a { color: rgba(255,255,255,0.85); text-decoration: none; }
+    .ie-page-header .breadcrumb-item.active { color: rgba(255,255,255,0.95); }
+    .ie-page-header h1 {
+        font-weight: 700;
+        font-size: 1.65rem;
+        margin: 0;
+        margin-top: 0.85rem;
+        letter-spacing: -0.02em;
+    }
+
+    .ie-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 14px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+        border: 1px solid #e5e7eb;
+        padding: 1.25rem 1.5rem;
         margin-bottom: 1rem;
+    }
+    .ie-card-title {
+        font-weight: 600;
+        font-size: 0.8125rem;
+        color: #475569;
+        margin-bottom: 0.75rem;
         text-transform: uppercase;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.06em;
     }
     .script-option-btn {
         display: inline-block;
-        padding: 0.5rem 1rem;
+        padding: 0.6rem 1.15rem;
         margin: 0.25rem;
-        font-size: 0.875rem;
-        font-weight: 500;
+        font-size: 0.8125rem;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
-        color: #212529;
-        background: #fff;
-        border: 1px solid #212529;
-        border-radius: 8px;
+        letter-spacing: 0.04em;
+        color: #475569;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
         cursor: pointer;
-        transition: border-color 0.2s, color 0.2s;
+        transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
     }
-    .script-option-btn:hover {
-        border-color: #495057;
-        color: #495057;
+    .script-option-btn:hover:not(.selected) {
+        background: #f1f5f9;
+        border-color: #e2e8f0;
+        color: #334155;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .script-option-btn.selected {
-        border: 2px solid #dc3545;
-        color: #dc3545;
-        padding: calc(0.5rem - 1px) calc(1rem - 1px);
+        background: #0f172a;
+        border-color: #0f172a;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
     .script-options-wrap { display: flex; flex-wrap: wrap; gap: 0; align-items: center; }
+    .ie-league-group { margin-bottom: 0.9rem; }
+    .ie-league-group:last-child { margin-bottom: 0; }
+    .ie-league-group-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #475569;
+        margin-bottom: 0.5rem;
+    }
+    .ie-date-card .ie-card-title { margin-bottom: 0.5rem; }
+    .ie-date-card .ie-date-hint {
+        font-size: 0.8125rem;
+        color: #64748b;
+        margin-bottom: 0.75rem;
+    }
+    .ie-date-input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.85rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        width: 100%;
+        min-height: 3.25rem;
+    }
+    .ie-date-input-wrap input[type="date"] {
+        border: none;
+        background: transparent;
+        font-size: 1.125rem;
+        font-weight: 500;
+        color: #1e293b;
+        padding: 0;
+        flex: 1;
+        min-width: 0;
+    }
+    .ie-date-input-wrap input[type="date"]:focus { outline: none; }
+    .ie-date-input-wrap .bi-calendar3 { color: #64748b; font-size: 1.35rem; flex-shrink: 0; }
+    .ie-date-quick-wrap {
+        margin-top: 0.65rem;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+    .ie-btn-quick-date {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: #475569;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+    }
+    .ie-btn-quick-date:hover { background: #e2e8f0; border-color: #cbd5e1; color: #334155; }
+    .ie-date-quick-sep {
+        color: #cbd5e1;
+        font-size: 0.5rem;
+        line-height: 1;
+        user-select: none;
+    }
+    .ie-summary-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    .ie-chip { display: inline-flex; align-items: center; padding: 0.45rem 0.95rem; font-size: 0.875rem; font-weight: 500; border-radius: 9999px; }
+    .ie-chip strong { margin-right: 0.4rem; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .ie-chip-league { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+    .ie-chip-league strong { color: #c2410c; }
+    .ie-chip-date { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .ie-chip-date strong { color: #2563eb; }
+    .ie-btn-generate {
+        padding: 0.75rem 1.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        background: #ea580c;
+        border: 1px solid #ea580c;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+        transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .ie-btn-generate:hover { background: #c2410c; border-color: #c2410c; color: #fff; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4); }
+    .ie-output-card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+    .ie-output-card-header .ie-card-title { margin-bottom: 0; }
+    .ie-output-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+    .ie-output-actions .btn { font-weight: 600; padding: 0.5rem 1rem; }
+    .ie-output-pre {
+        max-height: 70vh;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        white-space: pre;
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        background: #0d1117;
+        color: #e6edf3;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        margin: 0;
+        overflow: auto;
+    }
 </style>
 
-<div class="page-header">
+<div class="ie-page-header">
     <div class="container-fluid px-4">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -73,56 +197,82 @@
 
 <section class="section">
     <div class="container-fluid px-4">
-        <p class="text-muted mb-4">Select league and date, then generate the odds data as a text file (same data as on <a href="{{ url('/odds') }}" target="_blank">/odds</a>).</p>
-
         <form action="{{ route('inmate-exchange.preview') }}" method="POST" id="inmate-exchange-form">
             @csrf
             <input type="hidden" name="league" id="input-league" value="">
 
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="script-panel">
-                        <div class="script-panel-title">League</div>
+            <div class="row g-3">
+                <div class="col-lg-8">
+                    <div class="ie-card">
+                        <div class="ie-card-title">League</div>
                         <div class="script-options-wrap">
-                            <button type="button" class="script-option-btn" data-group="league" data-value="ALL">All</button>
-                            @foreach(['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'] as $opt)
-                                <button type="button" class="script-option-btn" data-group="league" data-value="{{ $opt }}">{{ $opt }}</button>
-                            @endforeach
+                            <div class="ie-league-group w-100">
+                                <div class="ie-league-group-label">All</div>
+                                <button type="button" class="script-option-btn" data-group="league" data-value="ALL">All</button>
+                            </div>
+                            <div class="ie-league-group w-100">
+                                <div class="ie-league-group-label">Major</div>
+                                @foreach(['NFL', 'NBA', 'MLB', 'NHL'] as $opt)
+                                    <button type="button" class="script-option-btn" data-group="league" data-value="{{ $opt }}">{{ $opt }}</button>
+                                @endforeach
+                            </div>
+                            <div class="ie-league-group w-100">
+                                <div class="ie-league-group-label">Other</div>
+                                @foreach(['NCAAB', 'NCAAFB', 'CFL', 'WNBA', 'SOCCER', 'GOLF'] as $opt)
+                                    <button type="button" class="script-option-btn" data-group="league" data-value="{{ $opt }}">{{ $opt }}</button>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="script-panel">
-                        <div class="script-panel-title">Date</div>
-                        <div class="align-items-center">
-                            <input type="date" class="form-control" id="run-date" name="date" value="{{ old('date', date('Y-m-d')) }}" style="max-width: 14rem;">
+                <div class="col-lg-4">
+                    <div class="ie-card h-100 ie-date-card">
+                        <div class="ie-card-title">Date</div>
+                        <p class="ie-date-hint">Choose the date for odds data (same as /odds).</p>
+                        <div class="ie-date-input-wrap">
+                            <i class="bi bi-calendar3"></i>
+                            <input type="date" id="run-date" name="date" value="{{ old('date', date('Y-m-d')) }}">
+                        </div>
+                        <div class="ie-date-quick-wrap">
+                            <button type="button" class="ie-btn-quick-date" data-offset="-1">Yesterday</button>
+                            <span class="ie-date-quick-sep">●</span>
+                            <button type="button" class="ie-btn-quick-date" data-offset="0">Today</button>
+                            <span class="ie-date-quick-sep">●</span>
+                            <button type="button" class="ie-btn-quick-date" data-offset="1">Tomorrow</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="script-panel">
-                <div class="script-panel-title mb-3">Summary</div>
-                <p class="text-muted mb-3" id="selection-summary">League: — | Date: {{ date('m/d/Y') }}</p>
-                <button type="submit" class="btn btn-primary" id="btn-generate"><i class="bi bi-eye me-1"></i> Generate</button>
+            <div class="ie-card">
+                <div class="ie-card-title">Summary</div>
+                <div class="ie-summary-row" id="selection-summary">
+                    <span class="ie-chip ie-chip-league"><strong>League</strong> <span id="summary-league">—</span></span>
+                    <span class="ie-chip ie-chip-date"><strong>Date</strong> <span id="summary-date">{{ date('m/d/Y') }}</span></span>
+                </div>
+                <button type="submit" class="btn ie-btn-generate" id="btn-generate"><i class="bi bi-eye me-2"></i>Preview &amp; Generate</button>
             </div>
         </form>
 
         @if(!empty($generatedText))
-            <div class="script-panel mt-4">
-                <div class="script-panel-title mb-3">Output</div>
-                <div class="position-relative">
-                    <pre id="inmate-exchange-output" class="bg-light border rounded p-3 mb-3 overflow-auto" style="max-height: 70vh; font-size: 0.8rem; white-space: pre;">{{ $generatedText }}</pre>
-                    <button type="button" class="btn btn-sm btn-outline-secondary position-absolute top-0 end-0 m-2" id="btn-copy-output" title="Copy to clipboard" style="z-index: 5;">
-                        <i class="bi bi-clipboard"></i> Copy
-                    </button>
+            <div class="ie-card mt-4">
+                <div class="ie-output-card-header">
+                    <div class="ie-card-title">Output</div>
+                    <div class="ie-output-actions">
+                        <button type="button" class="btn btn-light border" id="btn-copy-output" title="Copy to clipboard">
+                            <i class="bi bi-clipboard me-1"></i> Copy
+                        </button>
+                        <form action="{{ route('inmate-exchange.generate') }}" method="POST" target="_blank" class="d-inline" id="inmate-exchange-download-form">
+                            @csrf
+                            <input type="hidden" name="league" value="{{ $generatedLeague }}">
+                            <input type="hidden" name="date" value="{{ $generatedDate }}">
+                            <button type="submit" class="btn btn-success" title="Download text file">
+                                <i class="bi bi-download me-1"></i> Download
+                            </button>
+                        </form>
+                    </div>
                 </div>
-                <form action="{{ route('inmate-exchange.generate') }}" method="POST" target="_blank">
-                    @csrf
-                    <input type="hidden" name="league" value="{{ $generatedLeague }}">
-                    <input type="hidden" name="date" value="{{ $generatedDate }}">
-                    <button type="submit" class="btn btn-success"><i class="bi bi-download me-1"></i> Download text file</button>
-                </form>
+                <pre id="inmate-exchange-output" class="ie-output-pre">{{ $generatedText }}</pre>
             </div>
         @endif
     </div>
@@ -136,6 +286,10 @@ $(function() {
     if (selected.league) {
         $('.script-option-btn[data-group="league"][data-value="' + selected.league.replace(/"/g, '\\"') + '"]').addClass('selected');
         $('#input-league').val(selected.league);
+    } else {
+        selected.league = 'ALL';
+        $('.script-option-btn[data-group="league"][data-value="ALL"]').addClass('selected');
+        $('#input-league').val('ALL');
     }
 
     $('.script-option-btn').on('click', function() {
@@ -150,11 +304,23 @@ $(function() {
 
     $('#run-date').on('change', updateSummary);
 
+    $('.ie-btn-quick-date').on('click', function() {
+        var offset = parseInt($(this).data('offset'), 10) || 0;
+        var d = new Date();
+        d.setDate(d.getDate() + offset);
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        $('#run-date').val(y + '-' + m + '-' + day);
+        updateSummary();
+    });
+
     function updateSummary() {
         var league = selected.league || '—';
         var dateVal = $('#run-date').val();
         var dateStr = dateVal ? (new Date(dateVal + 'T00:00:00')).toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' }) : '—';
-        $('#selection-summary').text('League: ' + league + ' | Date: ' + dateStr);
+        $('#summary-league').text(league);
+        $('#summary-date').text(dateStr);
     }
 
     $('#inmate-exchange-form').on('submit', function() {
@@ -162,6 +328,8 @@ $(function() {
             alert('Please select a league.');
             return false;
         }
+        var $btn = $('#btn-generate');
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Loading...');
     });
 
     $('#btn-copy-output').on('click', function() {
@@ -170,9 +338,9 @@ $(function() {
         var text = pre.textContent || pre.innerText;
         var btn = $('#btn-copy-output');
         navigator.clipboard.writeText(text).then(function() {
-            btn.html('<i class="bi bi-clipboard-check"></i> Copied!');
+            btn.html('<i class="bi bi-clipboard-check me-1"></i> Copied!');
             setTimeout(function() {
-                btn.html('<i class="bi bi-clipboard"></i> Copy');
+                btn.html('<i class="bi bi-clipboard me-1"></i> Copy');
             }, 2000);
         }).catch(function() {
             alert('Copy failed.');
