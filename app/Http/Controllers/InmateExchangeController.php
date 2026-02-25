@@ -71,9 +71,11 @@ class InmateExchangeController extends Controller
         $oddsController = app(OddsController::class);
 
         $now = Carbon::now('America/New_York');
-        // Only 1:00 AM–6:00 AM: show previous day (with final score) + selected date; otherwise selected date only, no final score
+        $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
+        $today = $now->copy()->startOfDay();
+        // Include final scores when: 1–6 AM (early morning), or selected date is in the past (yesterday / historical)
         $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
-        $includeFinalScore = $isEarlyMorning;
+        $includeFinalScore = $isEarlyMorning || $selectedDate->lt($today);
         $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
         $nextDate = $date;
 
@@ -125,7 +127,9 @@ class InmateExchangeController extends Controller
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
         $now = Carbon::now('America/New_York');
-        $includeFinalScore = ($now->hour >= 1 && $now->hour < 6);
+        $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
+        $today = $now->copy()->startOfDay();
+        $includeFinalScore = ($now->hour >= 1 && $now->hour < 6) || $selectedDate->lt($today);
         if (strtoupper($league) === 'ALL') {
             $parts = [];
             foreach (self::allLeagues() as $l) {

@@ -702,7 +702,6 @@
         </ul>
       </li>
 
-      @if(auth()->user()->email === 'rolan.benavidez@gmail.com')
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-insidescore" data-bs-toggle="collapse" href="#" aria-expanded="false">
           <i class="bi bi-layout-text-window-reverse"></i><span>Insidescore</span><i class="bi bi-chevron-down ms-auto"></i>
@@ -735,6 +734,7 @@
         </ul>
       </li>
 
+      @if(auth()->user()->email === 'rolan.benavidez@gmail.com')
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-mailbox" data-bs-toggle="collapse" href="#" aria-expanded="false">
           <i class="bi bi-envelope"></i><span>Mailbox</span><i class="bi bi-chevron-down ms-auto"></i>
