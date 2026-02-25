@@ -209,27 +209,28 @@
     <div class="container-fluid px-4">
         <form action="{{ route('inmate-exchange.preview') }}" method="POST" id="inmate-exchange-form">
             @csrf
-            <input type="hidden" name="league" id="input-league" value="">
+            <div id="input-leagues-container"></div>
 
             <div class="row g-4 align-items-stretch ie-row-cards">
                 <div class="col-lg-8">
                     <div class="ie-card h-100">
                         <div class="ie-card-title">League</div>
+                        <p class="ie-date-hint mb-2">Select one or more leagues to include (click to toggle).</p>
                         <div class="script-options-wrap">
                             <div class="ie-league-group w-100">
                                 <div class="ie-league-group-label">All</div>
-                                <button type="button" class="script-option-btn" data-group="league" data-value="ALL">All</button>
+                                <button type="button" class="script-option-btn" id="league-btn-all" data-value="ALL">All</button>
                             </div>
                             <div class="ie-league-group w-100">
                                 <div class="ie-league-group-label">Major</div>
                                 @foreach(['NFL', 'NBA', 'MLB', 'NHL'] as $opt)
-                                    <button type="button" class="script-option-btn" data-group="league" data-value="{{ $opt }}">{{ $opt }}</button>
+                                    <button type="button" class="script-option-btn league-btn" data-value="{{ $opt }}">{{ $opt }}</button>
                                 @endforeach
                             </div>
                             <div class="ie-league-group w-100">
                                 <div class="ie-league-group-label">Other</div>
                                 @foreach(['NCAAB', 'NCAAFB', 'CFL', 'WNBA', 'SOCCER', 'GOLF'] as $opt)
-                                    <button type="button" class="script-option-btn" data-group="league" data-value="{{ $opt }}">{{ $opt }}</button>
+                                    <button type="button" class="script-option-btn league-btn" data-value="{{ $opt }}">{{ $opt }}</button>
                                 @endforeach
                             </div>
                         </div>
@@ -274,7 +275,9 @@
                         </button>
                         <form action="{{ route('inmate-exchange.generate') }}" method="POST" target="_blank" class="d-inline" id="inmate-exchange-download-form">
                             @csrf
-                            <input type="hidden" name="league" value="{{ $generatedLeague }}">
+                            @foreach($generatedLeagues ?? [] as $g)
+                            <input type="hidden" name="leagues[]" value="{{ $g }}">
+                            @endforeach
                             <input type="hidden" name="date" value="{{ $generatedDate }}">
                             <button type="submit" class="btn btn-success" title="Download text file">
                                 <i class="bi bi-download me-1"></i> Download
@@ -292,23 +295,51 @@
 @push('scripts')
 <script>
 $(function() {
-    var selected = { league: {!! json_encode($generatedLeague ?? '') !!} };
-    if (selected.league) {
-        $('.script-option-btn[data-group="league"][data-value="' + selected.league.replace(/"/g, '\\"') + '"]').addClass('selected');
-        $('#input-league').val(selected.league);
-    } else {
-        selected.league = 'ALL';
-        $('.script-option-btn[data-group="league"][data-value="ALL"]').addClass('selected');
-        $('#input-league').val('ALL');
+    var allLeagues = ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];
+    var selected = { leagues: {!! json_encode($generatedLeagues ?? []) !!} };
+    if (selected.leagues.length === 0) {
+        selected.leagues = allLeagues.slice();
     }
 
-    $('.script-option-btn').on('click', function() {
-        var group = $(this).data('group');
+    function syncLeagueButtons() {
+        $('.league-btn').removeClass('selected');
+        $(selected.leagues).each(function(_, v) {
+            $('.league-btn[data-value="' + v + '"]').addClass('selected');
+        });
+        $('#league-btn-all').toggleClass('selected', selected.leagues.length === allLeagues.length);
+    }
+    function syncHiddenInputs() {
+        var $c = $('#input-leagues-container').empty();
+        $(selected.leagues).each(function(_, v) {
+            $c.append($('<input type="hidden" name="leagues[]" value="' + v + '">'));
+        });
+    }
+    syncLeagueButtons();
+    syncHiddenInputs();
+
+    $('#league-btn-all').on('click', function() {
+        if (selected.leagues.length === allLeagues.length) {
+            selected.leagues = [];
+        } else {
+            selected.leagues = allLeagues.slice();
+        }
+        syncLeagueButtons();
+        syncHiddenInputs();
+        updateSummary();
+    });
+
+    $('.league-btn').on('click', function() {
         var value = $(this).data('value');
-        $('.script-option-btn[data-group="' + group + '"]').removeClass('selected');
-        $(this).addClass('selected');
-        selected[group] = value;
-        $('#input-' + group).val(value);
+        var i = selected.leagues.indexOf(value);
+        if (i === -1) {
+            selected.leagues.push(value);
+            selected.leagues.sort(function(a, b) { return allLeagues.indexOf(a) - allLeagues.indexOf(b); });
+        } else {
+            selected.leagues.splice(i, 1);
+        }
+        $(this).toggleClass('selected', selected.leagues.indexOf(value) !== -1);
+        $('#league-btn-all').toggleClass('selected', selected.leagues.length === allLeagues.length);
+        syncHiddenInputs();
         updateSummary();
     });
 
@@ -346,19 +377,20 @@ $(function() {
     }
 
     function updateSummary() {
-        var league = selected.league || '—';
+        var leagueStr = selected.leagues.length === 0 ? '—' : (selected.leagues.length === allLeagues.length ? 'All' : selected.leagues.join(', '));
         var dateVal = $('#run-date').val();
         var dateStr = dateVal ? (new Date(dateVal + 'T00:00:00')).toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' }) : '—';
-        $('#summary-league').text(league);
+        $('#summary-league').text(leagueStr);
         $('#summary-date').text(dateStr);
         updateQuickDateActive();
     }
 
     $('#inmate-exchange-form').on('submit', function() {
-        if (!selected.league) {
-            alert('Please select a league.');
+        if (selected.leagues.length === 0) {
+            alert('Please select at least one league.');
             return false;
         }
+        syncHiddenInputs();
         var $btn = $('#btn-generate');
         $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Loading...');
     });

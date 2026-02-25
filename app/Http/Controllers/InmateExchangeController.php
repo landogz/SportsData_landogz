@@ -13,8 +13,14 @@ class InmateExchangeController extends Controller
     {
         $generatedText = session('generated_text');
         $generatedLeague = session('generated_league');
+        $generatedLeagues = session('generated_leagues', []);
+        if (empty($generatedLeagues) && $generatedLeague !== null && $generatedLeague !== '') {
+            $generatedLeagues = strtoupper($generatedLeague) === 'ALL'
+                ? self::allLeagues()
+                : [strtoupper($generatedLeague)];
+        }
         $generatedDate = session('generated_date');
-        return view('auth.admin.insidescore.inmate-exchange.index', compact('generatedText', 'generatedLeague', 'generatedDate'));
+        return view('auth.admin.insidescore.inmate-exchange.index', compact('generatedText', 'generatedLeague', 'generatedLeagues', 'generatedDate'));
     }
 
     protected static function allLeagues(): array
@@ -57,92 +63,109 @@ class InmateExchangeController extends Controller
         return count($nonBlank) > 1;
     }
 
+    /** Resolve list of league keys from request (supports single league, ALL, or leagues[] array). */
+    protected function resolveLeagues(Request $request): array
+    {
+        $all = self::allLeagues();
+        $leaguesInput = $request->input('leagues');
+        if (is_array($leaguesInput) && count($leaguesInput) > 0) {
+            $list = array_values(array_intersect(array_map('strtoupper', $leaguesInput), $all));
+            return array_unique($list);
+        }
+        $league = $request->input('league', '');
+        if (strtoupper((string) $league) === 'ALL') {
+            return $all;
+        }
+        if ($league !== '' && in_array(strtoupper($league), $all, true)) {
+            return [strtoupper($league)];
+        }
+        return [];
+    }
+
     /**
      * Preview: generate text and show it on the page below Summary (then user can download).
      */
     public function preview(Request $request)
     {
         $validated = $request->validate([
-            'league' => 'required|string|max:50',
-            'date'   => 'required|date',
+            'league'  => 'nullable|string|max:50',
+            'leagues' => 'nullable|array',
+            'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
+            'date'    => 'required|date',
         ]);
-        $league = $validated['league'];
+        $leagues = $this->resolveLeagues($request);
+        if (count($leagues) === 0) {
+            return redirect()->route('inmate-exchange.index')->withInput()->withErrors(['league' => 'Please select at least one league.']);
+        }
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
 
         $now = Carbon::now('America/New_York');
         $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $today = $now->copy()->startOfDay();
-        // Include final scores when: 1–6 AM (early morning), or selected date is in the past (yesterday / historical)
         $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
         $includeFinalScore = $isEarlyMorning || $selectedDate->lt($today);
         $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
         $nextDate = $date;
 
-        if (strtoupper($league) === 'ALL') {
-            $parts = [];
-            if ($isEarlyMorning) {
-                foreach (self::allLeagues() as $l) {
-                    $t = $oddsController->generateOddsText($l, $lastDay, 158, true);
-                    if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
-                        $parts[] = self::stripThanksAndBeSafe($t);
-                    }
-                }
-                foreach (self::allLeagues() as $l) {
-                    $t = $oddsController->generateOddsText($l, $nextDate, 158, true);
-                    if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
-                        $parts[] = self::stripThanksAndBeSafe($t);
-                    }
-                }
-            } else {
-                foreach (self::allLeagues() as $l) {
-                    $t = $oddsController->generateOddsText($l, $date, 158, $includeFinalScore);
-                    if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
-                        $parts[] = self::stripThanksAndBeSafe($t);
-                    }
+        $parts = [];
+        if ($isEarlyMorning && count($leagues) === count(self::allLeagues())) {
+            foreach ($leagues as $l) {
+                $t = $oddsController->generateOddsText($l, $lastDay, 158, true);
+                if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
+                    $parts[] = self::stripThanksAndBeSafe($t);
                 }
             }
-            $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
-        } else {
-            // Single league: always selected date only (yesterday+today preview only for All)
-            $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore);
         }
+        foreach ($leagues as $l) {
+            $t = $oddsController->generateOddsText($l, $nextDate, 158, $includeFinalScore);
+            if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
+                $parts[] = self::stripThanksAndBeSafe($t);
+            }
+        }
+        $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
+
+        $displayLeague = count($leagues) === count(self::allLeagues()) ? 'ALL' : implode(', ', $leagues);
         return redirect()->route('inmate-exchange.index')->withInput()->with([
-            'generated_text'   => $text,
-            'generated_league' => $league,
-            'generated_date'   => $date,
+            'generated_text'    => $text,
+            'generated_league'  => $displayLeague,
+            'generated_leagues' => $leagues,
+            'generated_date'    => $date,
         ]);
     }
 
     /**
-     * Generate odds text file for selected league and date (like /odds).
+     * Generate odds text file for selected league(s) and date (like /odds).
      */
     public function generate(Request $request)
     {
         $validated = $request->validate([
-            'league' => 'required|string|max:50',
-            'date'   => 'required|date',
+            'league'  => 'nullable|string|max:50',
+            'leagues' => 'nullable|array',
+            'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
+            'date'    => 'required|date',
         ]);
-        $league = $validated['league'];
+        $leagues = $this->resolveLeagues($request);
+        if (count($leagues) === 0) {
+            return redirect()->route('inmate-exchange.index')->withErrors(['league' => 'Please select at least one league.']);
+        }
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
         $now = Carbon::now('America/New_York');
         $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $today = $now->copy()->startOfDay();
         $includeFinalScore = ($now->hour >= 1 && $now->hour < 6) || $selectedDate->lt($today);
-        if (strtoupper($league) === 'ALL') {
-            $parts = [];
-            foreach (self::allLeagues() as $l) {
-                $t = $oddsController->generateOddsText($l, $date, 158, $includeFinalScore);
-                if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
-                    $parts[] = self::stripThanksAndBeSafe($t);
-                }
+
+        $parts = [];
+        foreach ($leagues as $l) {
+            $t = $oddsController->generateOddsText($l, $date, 158, $includeFinalScore);
+            if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
+                $parts[] = self::stripThanksAndBeSafe($t);
             }
-            $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
-        } else {
-            $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore);
         }
-        $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $league) . '-' . str_replace(['-'], '', $date) . '.txt';
+        $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
+        $slug = count($leagues) === 1 ? $leagues[0] : 'multi';
+        $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $slug) . '-' . str_replace(['-'], '', $date) . '.txt';
         return Response::make($text, 200, [
             'Content-Type'        => 'text/plain; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
