@@ -627,7 +627,25 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
         $league_id = $config['league_id'];
         $sport_id = $config['sport_id'];
-        $odds = $this->displayOddsDetails($league_id, $sport_id, $sportsbook_id, false);
+        // NCAAB/CBB: merge odds from sportsbooks 52 and 158 so games from either book are included (dedupe by event_id)
+        if ($key === 'cbk') {
+            $odds52 = $this->displayOddsDetails($league_id, $sport_id, 52, false);
+            $odds158 = $this->displayOddsDetails($league_id, $sport_id, 158, false);
+            $eventIds = [];
+            $odds = [];
+            foreach (array_merge($odds52, $odds158) as $pair) {
+                $eid = $pair[0]->event_id ?? null;
+                if ($eid !== null && in_array($eid, $eventIds, true)) {
+                    continue;
+                }
+                $odds[] = $pair;
+                if ($eid !== null) {
+                    $eventIds[] = $eid;
+                }
+            }
+        } else {
+            $odds = $this->displayOddsDetails($league_id, $sport_id, $sportsbook_id, false);
+        }
         $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $filtered = array_filter($odds, function ($pair) use ($targetDate) {
             $raw = $pair[0]->event_datetime_input ?? null;
@@ -644,10 +662,16 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             $rotB = $b[0]->rot ?? 0;
             return $rotA <=> $rotB;
         });
-        // Only include games with 3-digit rot (e.g. 831, 832); exclude 6-digit etc. (e.g. 306579)
-        $filtered = array_values(array_filter($filtered, function ($pair) {
-            $rot = (string)($pair[0]->rot ?? '');
+        // Include games by rot length: CBB/NCAAB allow 2–4 digit rots; others 3-digit only. Exclude 6-digit etc. (e.g. 306579)
+        $rotLenOk = ($key === 'cbk') ? function ($rot) {
+            $len = strlen($rot);
+            return $len >= 2 && $len <= 4;
+        } : function ($rot) {
             return strlen($rot) === 3;
+        };
+        $filtered = array_values(array_filter($filtered, function ($pair) use ($rotLenOk) {
+            $rot = (string)($pair[0]->rot ?? '');
+            return $rot !== '' && $rotLenOk($rot);
         }));
         // When not including final score (outside 1–6 AM), remove games that are already done (have final score)
         if (!$includeFinalScore) {
@@ -1412,7 +1436,25 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         }
 
         
-        $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
+        // NCAAB: merge odds from sportsbooks 52 and 158 (same as inmate exchange)
+        if ($sport_id === '2' && $league === 'NCAAB') {
+            $odds52 = $this->displayOddsDetails(4, 2, 52, false);
+            $odds158 = $this->displayOddsDetails(4, 2, 158, false);
+            $eventIds = [];
+            $odds = [];
+            foreach (array_merge($odds52, $odds158) as $pair) {
+                $eid = $pair[0]->event_id ?? null;
+                if ($eid !== null && in_array($eid, $eventIds, true)) {
+                    continue;
+                }
+                $odds[] = $pair;
+                if ($eid !== null) {
+                    $eventIds[] = $eid;
+                }
+            }
+        } else {
+            $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
+        }
         if ($sport_id === '0'  && $league === null) {
             // dd($currentDate);
             return view('pages.odds.details', 

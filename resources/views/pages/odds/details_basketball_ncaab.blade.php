@@ -40,8 +40,8 @@ if($startOfWeek == null){
     $eventDateFormatted = $eventDate->format('l m/d');
   @endphp
 
-   {{-- @if ($odd[0]->sportsbook_id == 158   && $eventDateFormatted === $todayFormatted)   --}}
-   @if ($odd[0]->sportsbook_id == 158  )  
+   {{-- NCAAB shows merged odds from sportsbooks 52 and 158 --}}
+   @if (in_array((int)($odd[0]->sportsbook ?? $odd[0]->sportsbook_id ?? 0), [52, 158], true))  
       <!-- @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
