@@ -22,13 +22,14 @@
         letter-spacing: -0.02em;
     }
 
+    .ie-row-cards { margin-bottom: 26px; }
     .ie-card {
         background: #fff;
         border-radius: 14px;
         box-shadow: 0 2px 14px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
         border: 1px solid #e5e7eb;
-        padding: 1.25rem 1.5rem;
-        margin-bottom: 1rem;
+        padding: 1.5rem 1.75rem;
+        margin-bottom: 1.5rem;
     }
     .ie-card-title {
         font-weight: 600;
@@ -210,9 +211,9 @@
             @csrf
             <input type="hidden" name="league" id="input-league" value="">
 
-            <div class="row g-3">
+            <div class="row g-4 align-items-stretch ie-row-cards">
                 <div class="col-lg-8">
-                    <div class="ie-card">
+                    <div class="ie-card h-100">
                         <div class="ie-card-title">League</div>
                         <div class="script-options-wrap">
                             <div class="ie-league-group w-100">
