@@ -756,7 +756,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         };
 
         if ($format === 'nhl') {
-            $w = ['numName' => 12, 'open' => 5, 'current' => 7, 'line' => 10, 'f5l' => 8, 'f5sc' => 5, 'public' => 7, 'ats' => 12];
+            $w = ['numName' => 22, 'open' => 5, 'current' => 7, 'line' => 10, 'f5l' => 8, 'f5sc' => 5, 'public' => 7, 'ats' => 12];
             $lineLabel = 'Gline';
             $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
             $lines[] = sprintf(
