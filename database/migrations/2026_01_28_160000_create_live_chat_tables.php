@@ -12,10 +12,10 @@ return new class extends Migration
             $table->id();
             $table->string('title', 100)->default('SportsData Interactive');
             $table->string('host_name', 100)->default('Host');
-            $table->unsignedBigInteger('league_id')->nullable()->after('host_name');
-            $table->string('left_title', 200)->nullable()->after('league_id');
-            $table->text('left_description')->nullable()->after('left_title');
-            $table->string('youtube_embed', 500)->nullable()->after('left_description');
+            $table->unsignedBigInteger('league_id')->nullable();
+            $table->string('left_title', 200)->nullable();
+            $table->text('left_description')->nullable();
+            $table->string('youtube_embed', 500)->nullable();
             $table->boolean('is_live')->default(true);
             $table->timestamps();
         });
