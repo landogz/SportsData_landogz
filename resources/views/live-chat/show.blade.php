@@ -335,7 +335,6 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
                 messageInput.value = before + emoji + after;
                 messageInput.selectionStart = messageInput.selectionEnd = start + emoji.length;
                 messageInput.focus();
-                emojiPicker.classList.add('d-none');
             });
             grid.appendChild(btn);
         });
