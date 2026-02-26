@@ -28,7 +28,7 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
                                     @if($config->youtube_embed_url)
                                         <div class="lc-youtube-wrap mt-4 lc-youtube-sep">
                                             <div class="embed-responsive embed-responsive-16by9">
-                                                <iframe class="embed-responsive-item" src="{{ $config->youtube_embed_url }}?autoplay=1&mute=1&modestbranding=1&rel=0&controls=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube live"></iframe>
+                                                <iframe class="embed-responsive-item" src="{{ $config->youtube_embed_url }}?autoplay=1&mute=0&modestbranding=1&rel=0&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube live"></iframe>
                                             </div>
                                         </div>
                                     @endif
@@ -73,7 +73,16 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
                                                 @else
                                                     <input type="text" name="user_name" id="lc-user-name" placeholder="Your name" maxlength="100" class="lc-chat-input d-none d-md-inline-block lc-chat-name-input">
                                                 @endauth
-                                                <input type="text" name="message" id="lc-message" placeholder="Type a message…" maxlength="500" required autocomplete="off" class="lc-chat-input lc-chat-message-input">
+                                                <div class="lc-message-wrap flex-grow-1 d-flex flex-column position-relative">
+                                                    <div class="lc-input-row d-flex align-items-center flex-grow-1">
+                                                        <button type="button" class="lc-emoji-btn btn btn-link p-0 border-0 rounded-circle" id="lc-emoji-btn" aria-label="Insert emoji" title="Insert emoji">😀</button>
+                                                        <input type="text" name="message" id="lc-message" placeholder="Type a message…" maxlength="500" autocomplete="off" class="lc-chat-input lc-chat-message-input" aria-describedby="lc-message-hint">
+                                                    </div>
+                                                    <div id="lc-emoji-picker" class="lc-emoji-picker shadow rounded border bg-white p-2 d-none" role="listbox" aria-label="Emoji picker">
+                                                        <div class="lc-emoji-grid"></div>
+                                                    </div>
+                                                    <span id="lc-message-hint" class="lc-chat-hint text-danger small mt-1 d-none" role="alert"></span>
+                                                </div>
                                                 <button type="submit" class="btn btn-success lc-chat-send" id="lc-send"><i class="fas fa-paper-plane mr-2"></i> Send</button>
                                             </form>
                                         </div>
@@ -149,9 +158,17 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
 .lc-chat-form { display: flex; flex-wrap: nowrap; align-items: center; width: 100%; gap: 0.5rem; }
 .lc-chat-input { border-radius: 999px; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; font-size: 0.9rem; transition: box-shadow 0.2s, border-color 0.2s; }
 .lc-chat-input:focus { outline: none; border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+.lc-input-row { gap: 0.35rem; min-width: 0; flex: 1; }
+.lc-emoji-btn { width: 36px; height: 36px; font-size: 1.35rem; line-height: 1; color: #64748b; background: transparent; transition: color 0.2s, transform 0.15s; flex-shrink: 0; }
+.lc-emoji-btn:hover { color: #22c55e; transform: scale(1.08); }
+.lc-emoji-btn:focus { outline: none; color: #22c55e; }
 .lc-chat-message-input { flex: 1; min-width: 0; }
 .lc-chat-name-input { max-width: 160px; font-size: 0.875rem; }
 .lc-chat-name-input::placeholder { font-size: 0.8rem; }
+.lc-emoji-picker { position: absolute; bottom: 100%; left: 0; margin-bottom: 0.35rem; max-height: 200px; overflow-y: auto; z-index: 100; }
+.lc-emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+.lc-emoji-grid button { width: 32px; height: 32px; padding: 0; border: none; border-radius: 6px; font-size: 1.25rem; background: transparent; cursor: pointer; transition: background 0.15s; }
+.lc-emoji-grid button:hover { background: #f1f5f9; }
 .lc-chat-send { border-radius: 999px; padding: 0.5rem 1.25rem; font-weight: 700; min-width: 100px; }
 @media (max-width: 991px) {
     .lc-right-col { padding: 1rem; }
@@ -294,10 +311,67 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
         }).catch(function() { if (lastId === 0 && emptyEl) emptyEl.textContent = 'Could not load messages.'; }).finally(function() { fetchInProgress = false; });
     }
 
+    var messageHint = document.getElementById('lc-message-hint');
+    var emojiBtn = document.getElementById('lc-emoji-btn');
+    var emojiPicker = document.getElementById('lc-emoji-picker');
+    var lcEmojis = ['😀','😃','😄','😁','😅','😂','🤣','😊','😇','🙂','😉','😍','🥰','😘','😗','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕','👍','👎','👏','🙌','👋','🤝','🙏','❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💕','💞','💓','💗','💖','💘','💝','🔥','⭐','🌟','✨','💫','🎉','🎊','🏆','👍','👎','❤️','😂','😮','😢','😡','🤔'];
+    if (emojiPicker && emojiPicker.querySelector('.lc-emoji-grid')) {
+        var grid = emojiPicker.querySelector('.lc-emoji-grid');
+        lcEmojis.forEach(function(emoji) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'lc-emoji-item';
+            btn.textContent = emoji;
+            btn.setAttribute('role', 'option');
+            btn.addEventListener('click', function() {
+                if (!messageInput) return;
+                var start = messageInput.selectionStart || messageInput.value.length;
+                var end = messageInput.selectionEnd || start;
+                var text = messageInput.value;
+                var before = text.slice(0, start);
+                var after = text.slice(end);
+                var newLen = before.length + emoji.length + after.length;
+                if (newLen > 500) return;
+                messageInput.value = before + emoji + after;
+                messageInput.selectionStart = messageInput.selectionEnd = start + emoji.length;
+                messageInput.focus();
+                emojiPicker.classList.add('d-none');
+            });
+            grid.appendChild(btn);
+        });
+    }
+    if (emojiBtn && emojiPicker) {
+        emojiBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            emojiPicker.classList.toggle('d-none');
+        });
+        document.addEventListener('click', function(e) {
+            if (emojiPicker.classList.contains('d-none')) return;
+            if (emojiPicker.contains(e.target) || emojiBtn.contains(e.target)) return;
+            emojiPicker.classList.add('d-none');
+        });
+    }
+    function showMessageHint(text) {
+        if (!messageHint) return;
+        messageHint.textContent = text || '';
+        messageHint.classList.toggle('d-none', !text);
+        if (text && messageInput) messageInput.focus();
+    }
+    function isMessageRequiredError(msg) {
+        if (!msg || typeof msg !== 'string') return false;
+        var s = msg.toLowerCase();
+        return s.indexOf('message') !== -1 && (s.indexOf('required') !== -1 || s.indexOf('field') !== -1);
+    }
     if (form) {
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-            if (!messageInput || !messageInput.value.trim() || (sendBtn && sendBtn.disabled)) return;
+            showMessageHint('');
+            if (!messageInput || (sendBtn && sendBtn.disabled)) return;
+            var trimmed = messageInput.value.trim();
+            if (!trimmed) {
+                showMessageHint('Please type a message first.');
+                return;
+            }
             if (sendBtn) sendBtn.disabled = true;
             var fd = new FormData(form);
             fetch(form.action, { method: 'POST', body: fd, headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' } })
@@ -314,13 +388,17 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
                 .then(function(data) {
                     if (data.ok) {
                         messageInput.value = '';
+                        showMessageHint('');
                         fetchMessages();
                     } else {
-                        alert(data.message || 'Failed to send.');
+                        if (isMessageRequiredError(data.message)) showMessageHint(data.message || 'Please type a message first.');
+                        else alert(data.message || 'Failed to send.');
                     }
                 })
                 .catch(function(err) {
-                    alert(err.data && err.data.message ? err.data.message : (err.message || 'Failed to send.'));
+                    var msg = err.data && err.data.message ? err.data.message : (err.message || 'Failed to send.');
+                    if (isMessageRequiredError(msg)) showMessageHint(msg || 'Please type a message first.');
+                    else alert(msg);
                 })
                 .finally(function() { if (sendBtn) sendBtn.disabled = false; });
         });
