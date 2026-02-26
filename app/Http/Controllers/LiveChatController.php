@@ -31,7 +31,12 @@ class LiveChatController extends Controller
             $errors = $e->errors();
             $first = $errors ? reset($errors) : [];
             $message = is_array($first) ? ($first[0] ?? 'The given data was invalid.') : 'The given data was invalid.';
-            return response()->json(['ok' => false, 'message' => $message, 'errors' => $errors], 422);
+            return response()->json([
+                'ok'      => false,
+                'message' => $message,
+                'errors'  => $errors,
+                'debug'   => config('app.debug') ? ['received_message' => $request->has('message'), 'content_type' => $request->header('Content-Type')] : null,
+            ], 422);
         }
 
         $userIdentifier = 'user ' . (auth()->id() ?? rand(100, 999));
