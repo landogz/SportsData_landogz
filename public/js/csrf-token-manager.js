@@ -44,15 +44,28 @@ class CSRFTokenManager {
             });
         }
 
-        // Set up fetch defaults
+        // Set up fetch defaults: add CSRF only; do not force Content-Type so FormData (e.g. live-chat form) works
         const originalFetch = window.fetch;
         window.fetch = (url, options = {}) => {
             if (this.isCSRFTokenRequired(options.method || 'GET', url)) {
-                options.headers = {
-                    ...options.headers,
-                    'X-CSRF-TOKEN': this.csrfToken,
-                    'Content-Type': 'application/json'
-                };
+                const existing = options.headers || {};
+                const headers = existing instanceof Headers ? new Headers(existing) : { ...existing };
+                if (headers instanceof Headers) {
+                    headers.set('X-CSRF-TOKEN', this.csrfToken);
+                    if (!headers.has('Content-Type') && options.body instanceof FormData) {
+                        // Leave unset so browser sets multipart/form-data with boundary
+                    } else if (!headers.has('Content-Type')) {
+                        headers.set('Content-Type', 'application/json');
+                    }
+                } else {
+                    headers['X-CSRF-TOKEN'] = this.csrfToken;
+                    if (!headers['Content-Type'] && options.body instanceof FormData) {
+                        delete headers['Content-Type'];
+                    } else if (!headers['Content-Type']) {
+                        headers['Content-Type'] = 'application/json';
+                    }
+                }
+                options.headers = headers;
             }
             return originalFetch(url, options);
         };

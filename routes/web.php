@@ -21,6 +21,8 @@ use App\Http\Controllers\CorrlinksAccountsController;
 use App\Http\Controllers\InmateFacilitiesController;
 use App\Http\Controllers\InmateAccountsController;
 use App\Http\Controllers\InmateExchangeController;
+use App\Http\Controllers\LiveChatController;
+use App\Http\Controllers\LiveChatAdminController;
 use App\Http\Controllers\MailboxController;
 
 
@@ -686,6 +688,22 @@ Route::delete('/insidescore/inmate-accounts/{inmateAccount}', [InmateAccountsCon
 Route::get('/insidescore/inmate-exchange', [InmateExchangeController::class, 'index'])->name('inmate-exchange.index')->middleware('auth');
 Route::post('/insidescore/inmate-exchange/preview', [InmateExchangeController::class, 'preview'])->name('inmate-exchange.preview')->middleware('auth');
 Route::post('/insidescore/inmate-exchange/generate', [InmateExchangeController::class, 'generate'])->name('inmate-exchange.generate')->middleware('auth');
+
+// Live Chat (public frontend + API; embeddable in iframes on other sites)
+Route::middleware('embed')->group(function () {
+    Route::get('/live-chat', [LiveChatController::class, 'show'])->name('live-chat.show');
+    Route::post('/live-chat', [LiveChatController::class, 'store'])->name('live-chat.store');
+    Route::get('/live-chat/messages', [LiveChatController::class, 'messages'])->name('live-chat.messages');
+});
+
+// Live Chat admin
+Route::get('/live-chat/admin', [LiveChatAdminController::class, 'index'])->name('live-chat.admin.index')->middleware('auth');
+Route::post('/live-chat/admin/config', [LiveChatAdminController::class, 'updateConfig'])->name('live-chat.admin.config')->middleware('auth');
+Route::delete('/live-chat/admin/messages/{message}', [LiveChatAdminController::class, 'deleteMessage'])->name('live-chat.admin.delete')->middleware('auth');
+Route::post('/live-chat/admin/messages/{message}/pin', [LiveChatAdminController::class, 'togglePin'])->name('live-chat.admin.pin')->middleware('auth');
+Route::post('/live-chat/admin/messages/{message}/approve', [LiveChatAdminController::class, 'toggleApproved'])->name('live-chat.admin.toggle-approved')->middleware('auth');
+Route::post('/live-chat/admin/clear', [LiveChatAdminController::class, 'clearChat'])->name('live-chat.admin.clear')->middleware('auth');
+Route::post('/live-chat/admin/messages/bulk-delete', [LiveChatAdminController::class, 'bulkDeleteMessages'])->name('live-chat.admin.bulk-delete')->middleware('auth');
 
 // Mailbox (admin)
 Route::get('/mailbox', [MailboxController::class, 'index'])->name('mailbox.index')->middleware('auth');

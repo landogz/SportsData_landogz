@@ -731,6 +731,12 @@
               <span>Inmate Exchange</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('live-chat.admin.index') }}">
+              <i class="bi bi-chat-dots"></i>
+              <span>Live Chat</span>
+            </a>
+          </li>
         </ul>
       </li>
 
