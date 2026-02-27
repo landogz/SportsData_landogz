@@ -151,7 +151,7 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
 .lc-hint-text { color: #64748b; font-weight: 400; }
 
 /* Messages */
-.lc-chat-messages { flex: 1; min-height: 0; max-height: 538px; overflow: auto; padding: 0.75rem 1rem 2.5rem; background: #0f172a; background-image: radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 55%), radial-gradient(circle at bottom right, rgba(34,197,94,0.14), transparent 55%); }
+.lc-chat-messages { flex: 1; min-height: 0; max-height: 538px; overflow: auto; padding: 0.75rem 1rem 2.5rem; background: #0f172a; background-image: radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 55%), radial-gradient(circle at bottom right, rgba(34,197,94,0.14), transparent 55%); -webkit-overflow-scrolling: touch; }
 .lc-chat-msg { display: flex; align-items: flex-end; gap: 0.5rem; margin: 0.2rem 0; font-size: 0.9rem; }
 .lc-chat-msg.lc-msg-new-user { margin-top: 0.6rem; }
 .lc-chat-msg.lc-msg-continued { margin-top: 0.14rem; }
@@ -205,10 +205,34 @@ Warriors come Into this like -41-60 since 2022 off a Fav role- base</div>
 .lc-scroll-bottom-btn { position: absolute; right: 1.75rem; bottom: 4.3rem; z-index: 20; border-radius: 999px; padding: 0.2rem 0.9rem; font-size: 0.8rem; background: #0f172a; color: #e5e7eb; border-color: #4b5563; box-shadow: 0 6px 18px rgba(15,23,42,0.55); }
 .lc-scroll-bottom-btn:hover { background: #111827; color: #f9fafb; }
 @media (max-width: 991px) {
-    .lc-right-col { padding: 1rem; }
+    .lc-right-col { padding: 0.75rem; }
     .lc-chat-box { border-radius: 10px !important; }
     .lc-box-accent { border-left-width: 3px; }
-    .lc-chat-messages { min-height: 280px; }
+    .lc-chat-messages { min-height: 260px; max-height: calc(100vh - 260px); }
+}
+
+@media (max-width: 767px) {
+    .live-chat-page { padding: 1rem 0 2rem; }
+    .lc-left-col { padding-bottom: 0.5rem; border-right: none; }
+    .lc-left-inner { padding: 1.25rem !important; }
+    .lc-right-col { padding: 0.75rem; }
+    .lc-chat-header { padding: 0.75rem 1rem; }
+    .lc-chat-meta { padding: 0.5rem 1rem; }
+    .lc-chat-messages { padding: 0.6rem 0.75rem 2.2rem; max-height: calc(100vh - 240px); }
+    .lc-chat-input-wrap { padding: 0.55rem 0.75rem 0.7rem; }
+    .lc-chat-form { gap: 0.5rem; }
+    .lc-input-row { height: 40px; padding-left: 0.75rem; padding-right: 0.4rem; }
+    .lc-chat-message-input { font-size: 0.85rem; }
+    .lc-emoji-btn { width: 28px; height: 28px; }
+    .lc-send-icon-btn { width: 32px; height: 32px; box-shadow: 0 6px 14px rgba(22,163,74,0.5); }
+    .lc-scroll-bottom-btn { right: 1.1rem; bottom: 4.1rem; }
+}
+
+@media (max-width: 575px) {
+    .lc-chat-title { font-size: 1.05rem; }
+    .lc-chat-host { font-size: 0.8rem; }
+    .lc-chat-messages { max-height: calc(100vh - 230px); }
+    .lc-chat-input-wrap { padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 </style>
 @endsection
