@@ -39,7 +39,7 @@ class LiveChatController extends Controller
             ], 422);
         }
 
-        $userIdentifier = 'user ' . (auth()->id() ?? rand(100, 999));
+        $userIdentifier = 'Guest ' . (auth()->id() ?? rand(100, 999));
         $userName = $validated['user_name'] ?? $userIdentifier;
 
         // When logged in, always use the authenticated user's name (ignore request)
@@ -74,19 +74,31 @@ class LiveChatController extends Controller
             $messages = LiveChatMessage::approved()->orderByDesc('id')->take(100)->get()->sortBy('id')->values();
         }
 
+        $messagesArray = $messages->map(fn ($m) => [
+            'id'         => $m->id,
+            'user_name'  => $m->user_name ?? $m->user_identifier,
+            'message'    => $m->message,
+            'is_pinned'  => $m->is_pinned,
+            'created_at' => $m->created_at->toIso8601String(),
+        ])->values()->all();
+
+        if ($afterId === 0 && count($messagesArray) === 0 && $config->host_name) {
+            $messagesArray[] = [
+                'id'         => 0,
+                'user_name'  => $config->host_name,
+                'message'    => 'Welcome to ' . ($config->title ?: 'SportsData Interactive') . '! Ask your questions below. 🏀',
+                'is_pinned'  => false,
+                'created_at' => now()->toIso8601String(),
+            ];
+        }
+
         return response()->json([
             'config'   => [
                 'title'    => $config->title,
                 'host_name'=> $config->host_name,
                 'is_live'  => $config->is_live,
             ],
-            'messages' => $messages->map(fn ($m) => [
-                'id'         => $m->id,
-                'user_name'  => $m->user_name ?? $m->user_identifier,
-                'message'    => $m->message,
-                'is_pinned'  => $m->is_pinned,
-                'created_at' => $m->created_at->format('m/d/y H:i'),
-            ]),
+            'messages' => $messagesArray,
         ]);
     }
 }

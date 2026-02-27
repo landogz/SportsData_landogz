@@ -253,8 +253,29 @@
                 <div class="lc-card">
                     <div class="lc-card-header"><i class="bi bi-code-slash me-2"></i>Embed on other sites</div>
                     <div class="p-4">
-                        <p class="text-muted small mb-2">Use this iframe to embed the live chat on any website. Replace <code>{{ request()->getSchemeAndHttpHost() }}</code> with your domain if needed.</p>
-                        <pre class="bg-dark text-light p-3 rounded small mb-0" style="font-size: 0.8rem; overflow-x: auto;"><code>&lt;iframe src="{{ url('/live-chat') }}" title="Live Chat" width="420" height="500" style="border: 2px solid #22c55e; border-radius: 12px; max-width: 100%;"&gt;&lt;/iframe&gt;</code></pre>
+                        <p class="text-muted small mb-3">Use this iframe to embed the live chat on any website. Adjust size and theme, then copy the code.</p>
+                        <div class="row g-3 align-items-end mb-3">
+                            <div class="col-sm-3 col-md-2">
+                                <label class="form-label small mb-1" for="lc-embed-width">Width</label>
+                                <input type="number" id="lc-embed-width" class="form-control form-control-sm" value="420" min="260" max="1200">
+                            </div>
+                            <div class="col-sm-3 col-md-2">
+                                <label class="form-label small mb-1" for="lc-embed-height">Height</label>
+                                <input type="number" id="lc-embed-height" class="form-control form-control-sm" value="500" min="260" max="1200">
+                            </div>
+                            <div class="col-sm-4 col-md-3">
+                                <label class="form-label small mb-1" for="lc-embed-theme">Theme</label>
+                                <select id="lc-embed-theme" class="form-select form-select-sm">
+                                    <option value="light" selected>Light</option>
+                                    <option value="dark">Dark</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-2 col-md-3 text-sm-end">
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-3 mt-sm-0" id="lc-embed-copy"><i class="bi bi-clipboard me-1"></i>Copy code</button>
+                            </div>
+                        </div>
+                        <textarea id="lc-embed-code" class="form-control bg-dark text-light small" rows="4" readonly style="font-family: monospace;"></textarea>
+                        <small class="text-muted d-block mt-2">Tip: For dark theme embeds, you can optionally pass <code>?theme=dark</code> in the iframe URL.</small>
                     </div>
                 </div>
             </div>
@@ -468,6 +489,63 @@
     }
     fetchMessages();
     setInterval(fetchMessages, 4000);
+
+    // Embed tab: dynamic code + copy button
+    var embedWidthInput = document.getElementById('lc-embed-width');
+    var embedHeightInput = document.getElementById('lc-embed-height');
+    var embedThemeSelect = document.getElementById('lc-embed-theme');
+    var embedCodeEl = document.getElementById('lc-embed-code');
+    var embedCopyBtn = document.getElementById('lc-embed-copy');
+    var embedBaseUrl = '{{ url('/live-chat') }}';
+
+    function updateEmbedCode() {
+        if (!embedCodeEl) return;
+        var w = embedWidthInput && embedWidthInput.value ? parseInt(embedWidthInput.value, 10) : 420;
+        var h = embedHeightInput && embedHeightInput.value ? parseInt(embedHeightInput.value, 10) : 500;
+        if (!w || w < 260) w = 260;
+        if (w > 1600) w = 1600;
+        if (!h || h < 260) h = 260;
+        if (h > 1600) h = 1600;
+        if (embedWidthInput) embedWidthInput.value = w;
+        if (embedHeightInput) embedHeightInput.value = h;
+        var theme = embedThemeSelect ? embedThemeSelect.value : 'light';
+        var url = embedBaseUrl + (theme === 'dark' ? '?theme=dark' : '');
+        var borderColor = theme === 'dark' ? '#0f172a' : '#22c55e';
+        var code = '<iframe src=\"' + url + '\" title=\"Live Chat\" width=\"' + w + '\" height=\"' + h + '\" style=\"border: 2px solid ' + borderColor + '; border-radius: 12px; max-width: 100%;\"></iframe>';
+        embedCodeEl.value = code;
+    }
+
+    if (embedWidthInput) embedWidthInput.addEventListener('change', updateEmbedCode);
+    if (embedHeightInput) embedHeightInput.addEventListener('change', updateEmbedCode);
+    if (embedThemeSelect) embedThemeSelect.addEventListener('change', updateEmbedCode);
+    if (embedCodeEl) updateEmbedCode();
+
+    if (embedCopyBtn && embedCodeEl) {
+        embedCopyBtn.addEventListener('click', function() {
+            var code = embedCodeEl.value || '';
+            if (!code) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(function() {
+                    embedCopyBtn.textContent = 'Copied!';
+                    setTimeout(function() { embedCopyBtn.innerHTML = '<i class=\"bi bi-clipboard me-1\"></i>Copy code'; }, 1200);
+                }).catch(function() {
+                    try {
+                        embedCodeEl.select();
+                        document.execCommand('copy');
+                        embedCopyBtn.textContent = 'Copied!';
+                        setTimeout(function() { embedCopyBtn.innerHTML = '<i class=\"bi bi-clipboard me-1\"></i>Copy code'; }, 1200);
+                    } catch (e) {}
+                });
+            } else {
+                try {
+                    embedCodeEl.select();
+                    document.execCommand('copy');
+                    embedCopyBtn.textContent = 'Copied!';
+                    setTimeout(function() { embedCopyBtn.innerHTML = '<i class=\"bi bi-clipboard me-1\"></i>Copy code'; }, 1200);
+                } catch (e) {}
+            }
+        });
+    }
 })();
 </script>
 @endpush
