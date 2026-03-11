@@ -124,6 +124,10 @@ Route::get('/lobbyNfl', function () {
     return view('pages.lobbynfl');
 });
 
+Route::get('/insidescorepricing', function () {
+    return view('pages.insidescorepricing');
+})->name('insidescore.pricing');
+
 
 
 Route::post('/getLogo', [MatchupController::class, 'getLogo']);
