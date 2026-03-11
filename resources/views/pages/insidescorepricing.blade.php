@@ -75,7 +75,7 @@ a{text-decoration:none;}
 .hero{background:var(--dark);background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.03) 39px,rgba(255,255,255,0.03) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,0.03) 39px,rgba(255,255,255,0.03) 40px);border-bottom:3px solid var(--orange);padding:clamp(28px,5vw,48px) clamp(16px,4vw,36px) clamp(24px,4vw,40px);position:relative;overflow:hidden;}
 .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:380px;height:380px;background:radial-gradient(circle,rgba(232,93,4,0.18) 0%,transparent 70%);pointer-events:none;}
 .hero::after{content:'';position:absolute;bottom:-40px;left:10%;width:260px;height:260px;background:radial-gradient(circle,rgba(31,128,128,0.12) 0%,transparent 70%);pointer-events:none;}
-.hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1;}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,93,4,0.15);border:1px solid rgba(232,93,4,0.4);color:var(--orange);font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:2px;margin-bottom:14px;}
 .hero h1{font-family:'Oswald',sans-serif;font-size:clamp(22px,5.5vw,42px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:12px;}
 .hero h1 span{color:var(--orange);}
@@ -88,7 +88,7 @@ a{text-decoration:none;}
 .stat-pill .lbl{font-size:11px;color:#888;line-height:1.3;}
 
 /* ============================================================  PROMO BANNER  */
-.promo-banner{background:linear-gradient(90deg,var(--dark-orange),var(--orange) 60%,#ff8c3a);padding:clamp(9px,2vw,12px) clamp(14px,3vw,22px);display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:900px;margin:0 auto;}
+.promo-banner{background:linear-gradient(90deg,var(--dark-orange),var(--orange) 60%,#ff8c3a);padding:clamp(9px,2vw,12px) clamp(14px,3vw,22px);display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:1100px;margin:0 auto;}
 .promo-badge{background:rgba(0,0,0,0.35);color:#fff;font-family:'Oswald',sans-serif;font-style:italic;font-size:12px;padding:4px 12px;white-space:nowrap;flex-shrink:0;border-radius:1px;letter-spacing:0.5px;}
 .promo-text{color:#fff;font-weight:600;font-size:13px;line-height:1.4;}
 .promo-text strong{font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,0.3);}
