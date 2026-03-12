@@ -113,12 +113,12 @@ a{text-decoration:none;}
 
 /* CHEVRON */
 .plan-label{width:clamp(110px,19vw,170px);min-width:clamp(100px,17vw,160px);background:var(--mid);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2.5vw,18px) clamp(22px,4vw,30px) clamp(12px,2.5vw,18px) clamp(12px,2.5vw,20px);color:#fff;flex-shrink:0;transition:background 0.2s;}
-.plan-row.featured .plan-label{background:var(--dark);}
+.plan-row.featured .plan-label{background:var(--orange);box-shadow:0 0 0 2px #fff inset,0 0 0 3px var(--orange);}
 .plan-tier{font-family:'Oswald',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:700;line-height:1;color:#fff;}
-.plan-row.featured .plan-tier{color:var(--orange);text-shadow:0 0 20px rgba(232,93,4,0.4);}
-.plan-name{font-family:'Oswald',sans-serif;font-size:clamp(13px,2.5vw,16px);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#bbb;}
-.plan-sub{font-size:10px;color:#888;font-style:italic;margin-top:1px;}
-.badge-best{background:var(--orange);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px;display:inline-block;text-transform:uppercase;letter-spacing:0.5px;box-shadow:0 2px 8px rgba(232,93,4,0.4);}
+.plan-row.featured .plan-tier{color:#fff;text-shadow:0 0 18px rgba(0,0,0,0.6);}
+.plan-name{font-family:'Oswald',sans-serif;font-size:clamp(13px,2.5vw,16px);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#e5e5e5;}
+.plan-sub{font-size:10px;color:#f3f3f3;font-style:italic;margin-top:1px;}
+.badge-best{background:#fff;color:var(--orange);font-size:9px;font-weight:800;padding:2px 9px;border-radius:999px;margin-top:6px;display:inline-block;text-transform:uppercase;letter-spacing:0.6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.04);}
 
 /* BENEFITS */
 .plan-benefits{flex:1;padding:clamp(12px,2.5vw,18px) clamp(10px,2.5vw,20px);display:flex;flex-direction:column;justify-content:center;gap:5px;}
