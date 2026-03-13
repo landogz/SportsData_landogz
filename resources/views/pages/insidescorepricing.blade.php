@@ -328,7 +328,7 @@ a{text-decoration:none;}
       <div class="stat-pill"><div class="num">9+</div><div class="lbl">Sports<br>covered</div></div>
       <div class="stat-pill"><div class="num">5</div><div class="lbl">Emails<br>per day</div></div>
       <div class="stat-pill"><div class="num">50%</div><div class="lbl">Member<br>discount</div></div>
-      <div class="stat-pill"><div class="num">$5</div><div class="lbl">VIP data<br>rate/mo</div></div>
+      <div class="stat-pill"><div class="num">$5</div><div class="lbl">VIP data<br>annual rate</div></div>
     </div>
   </div>
 </section>
@@ -336,7 +336,7 @@ a{text-decoration:none;}
 <!-- PROMO BANNER -->
 <div class="promo-banner reveal">
   <div class="promo-badge">🎉 Limited Perk</div>
-  <div class="promo-text">VIP Members unlock the 9-sport daily data package for just <strong>$5/mo</strong> — save vs. standard $7/mo member rate!</div>
+  <div class="promo-text">VIP Members unlock the 9-sport daily data package for just <strong>$5 annually</strong> — save vs. standard $7 annual member rate!</div>
 </div>
 
 <div class="page-wrap">
@@ -346,7 +346,7 @@ a{text-decoration:none;}
     <div class="main-header">
       <div class="section-label">Choose Your Plan</div>
       <h2>Sportsdata Odds Membership Tiers</h2>
-      <p>Start at $14/mo — upgrade to VIP for referrals, free gifts &amp; bigger savings.</p>
+      <p>Start at $14 annually — upgrade to VIP for referrals, free gifts &amp; bigger savings.</p>
     </div>
 
     <!-- $14 Member -->
@@ -355,19 +355,19 @@ a{text-decoration:none;}
         <div class="plan-tier">$14</div>
         <div>
           <div class="plan-name">Member</div>
-          <div class="plan-sub">per month</div>
+          <div class="plan-sub">Annually</div>
         </div>
       </div>
       <div class="plan-benefits">
         <div class="benefit-item"><span class="icon">📋</span><span>1 fulfillment paperwork service <strong>(up to 1-hour time invested)</strong></span></div>
         <div class="benefit-item"><span class="icon">🏷️</span><span><strong>50% off</strong> 1 Sportsdata Odds item <em>(one time use)</em></span></div>
         <div class="benefit-item"><span class="icon">📦</span><span><strong>25% off</strong> any shipping after 1 full-price + shipping purchase</span></div>
-        <div class="benefit-item"><span class="icon">📊</span><span>Sports data add-on available: <strong>9 sports for $7/mo</strong></span></div>
+        <div class="benefit-item"><span class="icon">📊</span><span>Sports data add-on available: <strong>9 sports for $7 annually</strong></span></div>
       </div>
       <div class="plan-price">
         <div class="price-amount">$14</div>
-        <div class="price-per">/month</div>
-        <div class="price-note">Billed monthly</div>
+        <div class="price-per">annually</div>
+        <div class="price-note">Billed once per year</div>
       </div>
       <div class="plan-cta">
         <a href="#" class="btn-signup">Sign Up</a>
@@ -381,7 +381,7 @@ a{text-decoration:none;}
         <div class="plan-tier">$25</div>
         <div>
           <div class="plan-name">VIP</div>
-          <div class="plan-sub">per month</div>
+          <div class="plan-sub">Annually</div>
           <div class="badge-best">⭐ Best Value</div>
         </div>
       </div>
@@ -390,12 +390,12 @@ a{text-decoration:none;}
         <div class="benefit-item"><span class="icon">🚀</span><span>Upgrade to <strong>50% off any shipping</strong> from 2nd purchase onward</span></div>
         <div class="benefit-item"><span class="icon">🤝</span><span>Refer a new member (min $14) — <strong>they pay, you earn rewards</strong></span></div>
         <div class="benefit-item"><span class="icon">🧸</span><span>Receive <strong>1 free teddy bear</strong> ($28 value) — pay difference &amp; S&amp;H only</span></div>
-        <div class="benefit-item"><span class="icon">📊</span><span>Sports data add-on: <strong>9 sports for just $5/mo (VIP rate)</strong></span></div>
+        <div class="benefit-item"><span class="icon">📊</span><span>Sports data add-on: <strong>9 sports for just $5 annually (VIP rate)</strong></span></div>
       </div>
       <div class="plan-price">
         <div class="price-amount">$25</div>
-        <div class="price-per">/month</div>
-        <div class="price-note">Most popular</div>
+        <div class="price-per">annually</div>
+        <div class="price-note">Billed once per year</div>
       </div>
       <div class="plan-cta">
         <a href="#" class="btn-signup">Sign Up</a>
@@ -423,7 +423,7 @@ a{text-decoration:none;}
         <tr><td>50% off ANY shipping (2nd purchase onward)</td><td class="col-plan dash">—</td><td class="col-vip check-orange">✔</td></tr>
         <tr><td>Refer a new member &amp; earn rewards</td><td class="col-plan dash">—</td><td class="col-vip check-orange">✔</td></tr>
         <tr><td>Free teddy bear ($28 value, pay diff + S&amp;H)</td><td class="col-plan dash">—</td><td class="col-vip check-orange">✔</td></tr>
-        <tr><td>Sports data 9-pack add-on</td><td class="col-plan" style="font-size:12px;color:#888">$7/mo</td><td class="col-vip" style="font-size:12px;color:var(--orange);font-weight:700">$5/mo</td></tr>
+        <tr><td>Sports data 9-pack add-on</td><td class="col-plan" style="font-size:12px;color:#888">$7 annually</td><td class="col-vip" style="font-size:12px;color:var(--orange);font-weight:700">$5 annually</td></tr>
       </tbody>
     </table>
   </section>
@@ -439,8 +439,8 @@ a{text-decoration:none;}
       <div class="sports-card active reveal">
         <div class="card-label">✅ Available Now</div>
         <div class="card-title">9 Sports Package</div>
-        <div class="card-price">$7<span style="font-size:16px;font-weight:400">/mo</span></div>
-        <div class="card-price-note">Member rate &nbsp;|&nbsp; <strong style="color:var(--orange)">$5/mo</strong> VIP</div>
+        <div class="card-price">$7<span style="font-size:16px;font-weight:400"> annually</span></div>
+        <div class="card-price-note">Member rate &nbsp;|&nbsp; <strong style="color:var(--orange)">$5 annually</strong> VIP</div>
         <ul>
           <li>Daily scores &amp; match-ups</li>
           <li>Lines &amp; over/unders</li>
