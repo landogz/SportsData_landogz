@@ -72,25 +72,27 @@ a{text-decoration:none;}
 .mobile-nav a:hover{background:#1c1c1c;color:var(--orange);}
 
 /* ============================================================  HERO  */
-.hero{background:var(--dark);background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.03) 39px,rgba(255,255,255,0.03) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,0.03) 39px,rgba(255,255,255,0.03) 40px);border-bottom:3px solid var(--orange);padding:clamp(28px,5vw,48px) clamp(16px,4vw,36px) clamp(24px,4vw,40px);position:relative;overflow:hidden;}
+.hero{background:#ffffff;border-bottom:3px solid var(--orange);padding:clamp(34px,6vw,54px) clamp(16px,4vw,36px) clamp(26px,4vw,42px);position:relative;overflow:hidden;}
 .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:380px;height:380px;background:radial-gradient(circle,rgba(232,93,4,0.18) 0%,transparent 70%);pointer-events:none;}
-.hero::after{content:'';position:absolute;bottom:-40px;left:10%;width:260px;height:260px;background:radial-gradient(circle,rgba(31,128,128,0.12) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 10% 20%,rgba(248,250,252,0.7) 1px,transparent 1px),radial-gradient(circle at 40% 80%,rgba(251,165,89,0.35) 1.2px,transparent 1.2px),radial-gradient(circle at 80% 30%,rgba(209,250,229,0.4) 1px,transparent 1px);background-size:42px 42px,56px 56px,50px 50px;opacity:0.25;pointer-events:none;}
 .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,93,4,0.15);border:1px solid rgba(232,93,4,0.4);color:var(--orange);font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:2px;margin-bottom:14px;}
-.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(22px,5.5vw,42px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:12px;}
-.hero h1 span{color:var(--orange);}
-.hero p{color:#aaa;font-size:clamp(13px,2vw,15px);max-width:600px;line-height:1.7;margin-bottom:22px;}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(22px,5.5vw,42px);font-weight:700;color:#111;line-height:1.15;margin-bottom:10px;}
+.hero h1 span{color:var(--orange);font-size:1.05em;}
+.hero p{color:#555;font-size:clamp(13px,2vw,15px);max-width:600px;line-height:1.7;margin-bottom:14px;}
 .hero p a{color:var(--orange);font-weight:600;}
 .hero p a:hover{text-decoration:underline;}
-.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,28px);}
-.stat-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:2px;}
-.stat-pill .num{font-family:'Oswald',sans-serif;font-size:clamp(18px,3vw,22px);font-weight:700;color:var(--orange);line-height:1;}
-.stat-pill .lbl{font-size:11px;color:#888;line-height:1.3;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(12px,2.5vw,24px);}
+.hero-perks-label{font-size:11px;color:#777;margin-bottom:6px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;}
+.stat-pill{display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #e5e5e5;padding:10px 16px;border-radius:3px;color:#111;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.stat-pill .num{font-family:'Oswald',sans-serif;font-size:clamp(18px,3vw,22px);font-weight:700;color:#111;line-height:1;}
+.stat-pill .lbl{font-size:12px;color:#fff;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,0.3);}
 
 /* ============================================================  PROMO BANNER  */
-.promo-banner{background:linear-gradient(90deg,var(--dark-orange),var(--orange) 60%,#ff8c3a);padding:clamp(9px,2vw,12px) clamp(14px,3vw,22px);display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:1100px;margin:0 auto;}
-.promo-badge{background:rgba(0,0,0,0.35);color:#fff;font-family:'Oswald',sans-serif;font-style:italic;font-size:12px;padding:4px 12px;white-space:nowrap;flex-shrink:0;border-radius:1px;letter-spacing:0.5px;}
-.promo-text{color:#fff;font-weight:600;font-size:13px;line-height:1.4;}
+.promo-banner{position:relative;background:linear-gradient(90deg,var(--dark-orange),var(--orange) 60%,#ff8c3a);padding:clamp(9px,2vw,12px) clamp(14px,3vw,22px);display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:1100px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:2px solid #000;}
+.promo-banner::before{content:'';position:absolute;inset:3px;border:2px solid #000;pointer-events:none;}
+.promo-badge{background:rgba(0,0,0,0.35);color:#fff;font-family:'Oswald',sans-serif;font-style:italic;font-size:12px;padding:4px 12px;white-space:nowrap;flex-shrink:0;border-radius:1px;letter-spacing:1px;border:2px solid #000;text-transform:uppercase;}
+.promo-text{color:#fff;font-weight:600;font-size:15px;line-height:1.5;}
 .promo-text strong{font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,0.3);}
 
 /* ============================================================  SECTION LABELS  */
@@ -102,8 +104,22 @@ a{text-decoration:none;}
 .page-wrap{max-width:1100px;margin:0 auto;}
 .main{background:var(--white);box-shadow:var(--shadow);}
 .main-header{padding:clamp(16px,3vw,22px) clamp(16px,4vw,28px) 0;background:var(--white);}
-.main-header h2{font-family:'Oswald',sans-serif;font-size:clamp(18px,3.5vw,22px);font-weight:700;color:var(--dark);}
+.main-header-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:4px;}
+.main-header h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,4vw,26px);font-weight:700;color:var(--dark);margin-bottom:0;}
 .main-header p{font-size:13px;color:#777;margin-top:3px;}
+
+/* Civilians box + payments */
+.civilians-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 18px 0 18px;gap:18px;}
+.civilians-box{border:3px solid #f97316;border-radius:4px;background:#fffbe9;padding:6px 8px;max-width:170px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.civilians-box-inner{border:2px solid #333;padding:6px 8px;font-size:11px;line-height:1.35;font-weight:600;font-family:'Source Sans 3',sans-serif;color:#222;text-align:center;}
+.civilians-box-inner em{display:block;font-style:normal;font-weight:700;}
+.payments-box{text-align:right;font-size:11px;color:#555;flex:1;}
+.payments-box .label{font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;display:block;}
+.payments-logos{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;}
+.payments-pill{border-radius:3px;padding:3px 6px;background:#f1f5f9;color:#111;font-weight:600;}
+.card-networks{display:grid;grid-template-columns:repeat(2,auto);gap:4px;padding:4px 6px;border-radius:4px;background:#f1f5f9;align-items:center;}
+.payments-logos img{height:26px;width:auto;display:block;}
+.card-networks img{height:22px;width:auto;display:block;}
 
 .plan-row{display:flex;align-items:stretch;border-bottom:1px solid var(--border);transition:background 0.18s,box-shadow 0.18s;position:relative;}
 .plan-row:last-child{border-bottom:none;}
@@ -116,13 +132,16 @@ a{text-decoration:none;}
 .plan-row.featured .plan-label{background:var(--orange);box-shadow:0 0 0 2px #fff inset,0 0 0 3px var(--orange);}
 .plan-tier{font-family:'Oswald',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:700;line-height:1;color:#fff;}
 .plan-row.featured .plan-tier{color:#fff;text-shadow:0 0 18px rgba(0,0,0,0.6);}
-.plan-name{font-family:'Oswald',sans-serif;font-size:clamp(13px,2.5vw,16px);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#e5e5e5;}
-.plan-sub{font-size:10px;color:#f3f3f3;font-style:italic;margin-top:1px;}
-.badge-best{background:#fff;color:var(--orange);font-size:9px;font-weight:800;padding:2px 9px;border-radius:999px;margin-top:6px;display:inline-block;text-transform:uppercase;letter-spacing:0.6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.04);}
+.plan-name{font-family:'Oswald',sans-serif;font-size:clamp(14px,3vw,18px);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#e5e5e5;}
+.plan-sub{font-size:11px;color:#f3f3f3;font-style:italic;margin-top:2px;}
+.badge-best{background:#fff;color:var(--orange);font-size:10px;font-weight:800;padding:2px 10px;border-radius:999px;margin-top:6px;display:inline-block;text-transform:uppercase;letter-spacing:0.6px;box-shadow:0 2px 8px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.04);}
+.plan-note{font-size:11px;color:#bbb;margin-top:3px;font-style:italic;}
 
 /* BENEFITS */
-.plan-benefits{flex:1;padding:clamp(12px,2.5vw,18px) clamp(10px,2.5vw,20px);display:flex;flex-direction:column;justify-content:center;gap:5px;}
+.plan-benefits{flex:1;padding:clamp(12px,2.5vw,18px) clamp(10px,2.5vw,20px);display:flex;align-items:stretch;gap:12px;}
+.benefits-col{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;}
 .benefit-item{display:flex;align-items:flex-start;gap:8px;font-size:clamp(11px,2vw,13px);color:#555;line-height:1.4;}
+.benefits-highlight{border:2px solid #444;border-radius:3px;background:#f9fafb;padding:6px 10px;margin-top:6px;box-shadow:0 2px 6px rgba(0,0,0,0.06);}
 .benefit-item .icon{font-size:13px;flex-shrink:0;margin-top:1px;line-height:1;}
 .benefit-item strong{color:var(--dark);}
 
@@ -321,14 +340,21 @@ a{text-decoration:none;}
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner reveal">
-    <div class="hero-eyebrow">📊 Sportsdata Odds — Official Membership</div>
-    <h1>Sportsdata Odds <span>Membership</span> Plans</h1>
-    <p>Get exclusive member discounts, shipping perks, referral rewards, and daily sports data powered by <a href="https://sportsdata.com" target="_blank" rel="noopener">SportsData.com</a> — scores, lines, injury reports &amp; more delivered every day.</p>
+    <div class="hero-eyebrow">🏅 Inside Scores Magic Members Club</div>
+    <h1>Inside Scores <span>Magic</span> Members Club</h1>
     <div class="hero-stats">
-      <div class="stat-pill"><div class="num">9+</div><div class="lbl">Sports<br>covered</div></div>
-      <div class="stat-pill"><div class="num">5</div><div class="lbl">Emails<br>per day</div></div>
-      <div class="stat-pill"><div class="num">50%</div><div class="lbl">Member<br>discount</div></div>
-      <div class="stat-pill"><div class="num">$5</div><div class="lbl">VIP data<br>annual rate</div></div>
+      <div class="stat-pill" style="background:linear-gradient(180deg,#f97316,#ea580c);">
+        <div class="num" style="font-size:16px;">Steph’s</div>
+        <div class="lbl" style="font-size:13px;line-height:1.3;">Sunshine<br>Stand</div>
+      </div>
+      <div class="stat-pill" style="background:linear-gradient(180deg,#fbbf24,#f59e0b);">
+        <div class="num" style="font-size:16px;">Inside</div>
+        <div class="lbl" style="font-size:13px;line-height:1.3;">Scores<br>Sports</div>
+      </div>
+      <div class="stat-pill" style="background:linear-gradient(180deg,#fde68a,#facc15);">
+        <div class="num" style="font-size:16px;">1 One</div>
+        <div class="lbl" style="font-size:13px;line-height:1.3;">Book<br>Stamps</div>
+      </div>
     </div>
   </div>
 </section>
@@ -336,7 +362,7 @@ a{text-decoration:none;}
 <!-- PROMO BANNER -->
 <div class="promo-banner reveal">
   <div class="promo-badge">🎉 Limited Perk</div>
-  <div class="promo-text">VIP Members unlock the 9-sport daily data package for just <strong>$5 annually</strong> — save vs. standard $7 annual member rate!</div>
+  <div class="promo-text">VIP Members unlock exclusive rewards • Free Teddy Bear* • 33% Shipping Discounts • $5 Sports Services Perk</div>
 </div>
 
 <div class="page-wrap">
@@ -344,9 +370,23 @@ a{text-decoration:none;}
   <!-- MEMBERSHIP ROWS -->
   <section class="main" id="membership">
     <div class="main-header">
-      <div class="section-label">Choose Your Plan</div>
-      <h2>Sportsdata Odds Membership Tiers</h2>
-      <p>Start at $14 annually — upgrade to VIP for referrals, free gifts &amp; bigger savings.</p>
+      <div class="main-header-top">
+        <h2>Choose Your Membership 🏆</h2>
+        <div class="payments-box">
+          <span class="label">We Accept All Major Payments</span>
+          <div class="payments-logos">
+            <img src="{{ asset('img/payment-method/cashapp.webp') }}" alt="Cash App" style="height:26px;width:auto;">
+            <img src="{{ asset('img/payment-method/paypal.png') }}" alt="PayPal" style="height:26px;width:auto;">
+            <img src="{{ asset('img/payment-method/zelle.png') }}" alt="Zelle" style="height:26px;width:auto;">
+            <div class="card-networks">
+              <img src="{{ asset('img/payment-method/visa.png') }}" alt="Visa" style="height:20px;width:auto;">
+              <img src="{{ asset('img/payment-method/mastercard.png') }}" alt="Mastercard" style="height:20px;width:auto;">
+              <img src="{{ asset('img/payment-method/american.png') }}" alt="American Express" style="height:20px;width:auto;">
+              <img src="{{ asset('img/payment-method/discover.png') }}" alt="Discover" style="height:20px;width:auto;">
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- $14 Member -->
@@ -355,14 +395,27 @@ a{text-decoration:none;}
         <div class="plan-tier">$14</div>
         <div>
           <div class="plan-name">Member</div>
-          <div class="plan-sub">Annually</div>
+          <div class="plan-sub">All Year Long</div>
+          <div class="plan-note">Monthly Scores $7</div>
         </div>
       </div>
       <div class="plan-benefits">
-        <div class="benefit-item"><span class="icon">📋</span><span>1 fulfillment paperwork service <strong>(up to 1-hour time invested)</strong></span></div>
-        <div class="benefit-item"><span class="icon">🏷️</span><span><strong>50% off</strong> 1 Sportsdata Odds item <em>(one time use)</em></span></div>
-        <div class="benefit-item"><span class="icon">📦</span><span><strong>25% off</strong> any shipping after 1 full-price + shipping purchase</span></div>
-        <div class="benefit-item"><span class="icon">📊</span><span>Sports data add-on available: <strong>9 sports for $7 annually</strong></span></div>
+        <div class="benefits-col">
+          <div class="benefit-item"><span class="icon">📋</span><span>1 fulfillment paperwork service <strong>(up to 1-hour time invested)</strong></span></div>
+          <div class="benefit-item"><span class="icon">📦</span><span><strong>25% off</strong> any shipping after 1 full-price + shipping purchase</span></div>
+        </div>
+        <div class="civilians-box">
+          <div class="civilians-box-inner">
+            Civilians<br>
+            make a<br>
+            Purchase<br>
+            and enjoy<br>
+            <em>50% off</em><br>
+            SportsData.com<br>
+            Special Bonus<br>
+            Member Offer!
+          </div>
+        </div>
       </div>
       <div class="plan-price">
         <div class="price-amount">$14</div>
@@ -381,16 +434,19 @@ a{text-decoration:none;}
         <div class="plan-tier">$25</div>
         <div>
           <div class="plan-name">VIP</div>
-          <div class="plan-sub">Annually</div>
+          <div class="plan-sub">Monthly Scores $5</div>
           <div class="badge-best">⭐ Best Value</div>
         </div>
       </div>
       <div class="plan-benefits">
-        <div class="benefit-item"><span class="icon">✅</span><span>Everything in <strong>$14 Member</strong>, plus all below:</span></div>
-        <div class="benefit-item"><span class="icon">🚀</span><span>Upgrade to <strong>50% off any shipping</strong> from 2nd purchase onward</span></div>
-        <div class="benefit-item"><span class="icon">🤝</span><span>Refer a new member (min $14) — <strong>they pay, you earn rewards</strong></span></div>
-        <div class="benefit-item"><span class="icon">🧸</span><span>Receive <strong>1 free teddy bear</strong> ($28 value) — pay difference &amp; S&amp;H only</span></div>
-        <div class="benefit-item"><span class="icon">📊</span><span>Sports data add-on: <strong>9 sports for just $5 annually (VIP rate)</strong></span></div>
+        <div class="benefits-col">
+          <div class="benefit-item"><span class="icon">✅</span><span>Everything in <strong>$14 Member</strong>, plus all below:</span></div>
+          <div class="benefit-item"><span class="icon">🚀</span><span>Upgrade to <strong>33% off any shipping</strong> from 2nd purchase onward</span></div>
+          <div class="benefits-highlight">
+            <div class="benefit-item"><span class="icon">🤝</span><span>Refer a new member (min $14) — <strong>they pay, you earn rewards</strong></span></div>
+            <div class="benefit-item"><span class="icon">🧸</span><span>Receive <strong>1 free teddy bear</strong> ($28 value) — pay difference &amp; S&amp;H only</span></div>
+          </div>
+        </div>
       </div>
       <div class="plan-price">
         <div class="price-amount">$25</div>
