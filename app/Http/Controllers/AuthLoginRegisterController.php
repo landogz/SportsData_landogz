@@ -156,6 +156,10 @@ class AuthLoginRegisterController extends Controller
                 }
                 return redirect()->route('login')->with('error', 'Please log in first.');
             }
+
+            // Store latest login IP address
+            $user->ip_address = $request->ip();
+            $user->save();
             
             // Determine redirect URL (use provided redirect or fallback)
             $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('home') : route('dashboard'));
