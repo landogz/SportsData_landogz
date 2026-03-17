@@ -81,7 +81,7 @@
           <div class="marquee-img" style="width:100%;display:block;text-align:center;padding:10px 0;">
               <img src="/img/headshots/jf_sm.png" alt="Capper" class="ec-marquee-photo" style="width:70px;height:70px;border-radius:4px;object-fit:cover;display:block;margin:0 auto;">
             </div>
-            <div class="marquee-stats" style="display:flex;justify-content:space-around;background:rgba(0,0,0,0.4);padding:6px 4px;">
+            <div class="marquee-stats" style="border: 1px solid white;display:flex;justify-content:space-around;background:rgba(0,0,0,0.4);padding:6px 4px;">
               <div class="marquee-stat" style="text-align:center;border-right:1px solid rgba(255,255,255,0.35);padding-right:4px;margin-right:4px;">
                 <div class="marquee-stat-label" style="color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;">PAW</div>
                 <div class="marquee-stat-val ec-marquee-par" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:2px;">
