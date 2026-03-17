@@ -92,6 +92,12 @@ class AuthLoginRegisterController extends Controller
         // If user is already logged in, redirect to dashboard
         if (Auth::check()) {
             $user = Auth::user();
+
+            // Store latest login IP address
+            if ($user) {
+                $user->ip_address = $request->ip();
+                $user->save();
+            }
             $redirectUrl = $user->privilege === 'User' ? route('home') : route('dashboard');
             return redirect()->to($redirectUrl);
         }
