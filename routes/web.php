@@ -667,6 +667,11 @@ Route::delete('/email-list/{id}', [EmailListController::class, 'destroy'])->name
 Route::get('/email-sender', [EmailSenderController::class, 'index'])->name('email-sender.index')->middleware('auth');
 Route::post('/email-sender/send', [EmailSenderController::class, 'send'])->name('email-sender.send')->middleware('auth');
 
+// Custom email template live preview (admin)
+Route::get('/email-custom', function () {
+    return view('auth.admin.email-sender.custom');
+})->name('email-custom')->middleware('auth');
+
 // Insidescore (admin)
 Route::get('/insidescore/corrlinks-accounts', [CorrlinksAccountsController::class, 'index'])->name('corrlinks-accounts.index')->middleware('auth');
 Route::get('/insidescore/corrlinks-accounts/create', [CorrlinksAccountsController::class, 'create'])->name('corrlinks-accounts.create')->middleware('auth');
