@@ -171,11 +171,16 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
             document.querySelectorAll('.ec-marquee-record').forEach(el => el.textContent = streak);
           }
           if (photo) {
-            document.querySelectorAll('.ec-marquee-photo').forEach(el => {
-              if (el && el.tagName === 'IMG') {
-                el.src = photo;
-              }
-            });
+            // Convert absolute URL to local headshot path, using the filename only
+            let filename = photo.split('/').pop();
+            if (filename) {
+              const localSrc = '/img/headshots/' + filename;
+              document.querySelectorAll('.ec-marquee-photo').forEach(el => {
+                if (el && el.tagName === 'IMG') {
+                  el.src = localSrc;
+                }
+              });
+            }
           }
 
           // Result-based money icon (win/loss/rain/push) like home page

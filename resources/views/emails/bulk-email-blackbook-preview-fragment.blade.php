@@ -79,24 +79,24 @@
               <div class="marquee-title" style="font-family:'Oswald',Arial,sans-serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:0.03em;white-space:nowrap;">SportsData Marquee</div>
             </div>
           <div class="marquee-img" style="width:100%;display:block;text-align:center;padding:10px 0;">
-              <img src="{{ asset('img/newsletter-img.png') }}" alt="Capper" class="ec-marquee-photo" style="width:70px;height:70px;border-radius:4px;object-fit:cover;display:block;margin:0 auto;">
+              <img src="/img/headshots/jf_sm.png" alt="Capper" class="ec-marquee-photo" style="width:70px;height:70px;border-radius:4px;object-fit:cover;display:block;margin:0 auto;">
             </div>
             <div class="marquee-stats" style="display:flex;justify-content:space-around;background:rgba(0,0,0,0.4);padding:6px 4px;">
-              <div class="marquee-stat" style="text-align:center;">
+              <div class="marquee-stat" style="text-align:center;border-right:1px solid rgba(255,255,255,0.35);padding-right:4px;margin-right:4px;">
                 <div class="marquee-stat-label" style="color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;">PAW</div>
                 <div class="marquee-stat-val ec-marquee-par" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:2px;">
                   <img src="/img/adds/money.png" alt="" class="ec-marquee-money" style="width:10px;height:10px;display:inline-block;vertical-align:middle;">
                   <span>$35</span>
                 </div>
               </div>
-              <div class="marquee-stat" style="text-align:center;">
+              <div class="marquee-stat" style="text-align:center;border-right:1px solid rgba(255,255,255,0.35);padding-right:4px;margin-right:4px;">
                 <div class="marquee-stat-label" style="color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;">Pre-Paid</div>
                 <div class="marquee-stat-val ec-marquee-prepost" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:2px;">
                   <img src="/img/adds/money.png" alt="" class="ec-marquee-money" style="width:10px;height:10px;display:inline-block;vertical-align:middle;">
                   <span>$25</span>
                 </div>
               </div>
-              <div class="marquee-stat" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;">
+              <div class="marquee-stat" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;border-right:1px solid rgba(255,255,255,0.35);padding-right:4px;margin-right:4px;">
                 <div class="marquee-stat-label" style="font-size:7px;visibility:hidden;height:0;overflow:hidden;">&nbsp;</div>
                 <div class="marquee-stat-val" style="color:#FF9800;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;">
                   <img src="/img/adds/money.png" alt="" class="ec-marquee-result-icon" style="width:26px;height:26px;display:block;">
