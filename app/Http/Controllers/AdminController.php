@@ -257,33 +257,19 @@ public function setyesterday_nba4(Request $request)
         ->where(function ($q) {
             $q->where('nba4s.team_id', 0)->orWhere('teams.league_id', 3);
         })
-        ->select('nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.dup_line', 'nba4s.series', 'nba4s.Gtendy', 'nba4s.Gdata', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames')
+        ->select('nba4s.*')
         ->get()
         ->each(function ($record) {
-            // Prepare data for insertion
-            $newData = [
-                'team_id' => $record->team_id,  // Copy the team_id
-                'Active' => $record->Active ?? 'no',  // Copy Active (default 'no')
-                'line' => ($record->team_id == 0) ? $record->line : null,  // Copy line if team_id is 0
-                'home' => ($record->team_id == 0) ? $record->home : null,  // Copy home if team_id is 0
-                'away' => $record->away ?? null,  // Copy away
-                'day' => $record->day ?? null,  // Copy day
-                'favs' => $record->favs ?? null,  // Copy favs
-                'dogs' => $record->dogs ?? null,  // Copy dogs
-                'dup_line' => $record->dup_line ?? null,  // Copy dup_line
-                'series' => $record->series ?? null,  // Copy series
-                'Gtendy' => $record->Gtendy ?? null,  // Copy Gtendy
-                'Gdata' => $record->Gdata ?? null,  // Copy Gdata
-                'BoxesData' => $record->BoxesData ?? null,  // Copy BoxesData
-                'RushingStats' => $record->RushingStats ?? null,  // Copy RushingStats
-                'DaysOfWeek' => $record->DaysOfWeek ?? null,  // Copy DaysOfWeek
-                'scheduled_games' => $record->scheduled_games ?? null,  // Copy scheduled_games
-                'nextSingleGame' => $record->nextSingleGame ?? null,  // Copy nextSingleGame
-                'scheduled_nextgames' => $record->scheduled_nextgames ?? null,  // Copy scheduled_nextgames
-                'game' => 'today',  // Set the game column to 'today' for the new record
-            ];
+            // Copy all existing columns from the original record
+            $newData = (array) $record;
 
-            // Insert a new record with the specified data
+            // Ensure we create a fresh record
+            unset($newData['id']);
+
+            // Set the game column to 'today' for the new record
+            $newData['game'] = 'today';
+
+            // Insert a new record with the copied data
             DB::table('nba4s')->insert($newData);
         });
 
@@ -1035,36 +1021,22 @@ public function setyesterday_cbb4(Request $request)
             'game' => 'yesterday',  // Set the game column to 'yesterday' for all records
         ]);
 
-    // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
+    // Step 3: Copy existing records to create fresh 'today' records with all data
     $copied = DB::table('cbb4s')
-        ->select('team_id', 'Active', 'line', 'home', 'away', 'day', 'favs', 'dogs', 'dup_line', 'series', 'Gtendy', 'Gdata', 'BoxesData', 'RushingStats', 'DaysOfWeek', 'scheduled_games', 'nextSingleGame', 'scheduled_nextgames')  // Select all fields to copy
         ->where('team_id', '!=', -1) // Exclude team_id = -1
+        ->select('cbb4s.*')
         ->get()
         ->each(function ($record) {
-            // Prepare data for insertion
-            $newData = [
-                'team_id' => $record->team_id,  // Copy the team_id
-                'Active' => $record->Active ?? 'no',  // Copy Active (default 'no')
-                'line' => ($record->team_id == 0) ? $record->line : null,  // Copy line if team_id is 0
-                'home' => ($record->team_id == 0) ? $record->home : null,  // Copy home if team_id is 0
-                'away' => $record->away ?? null,  // Copy away
-                'day' => $record->day ?? null,  // Copy day
-                'favs' => $record->favs ?? null,  // Copy favs
-                'dogs' => $record->dogs ?? null,  // Copy dogs
-                'dup_line' => $record->dup_line ?? null,  // Copy dup_line
-                'series' => $record->series ?? null,  // Copy series
-                'Gtendy' => $record->Gtendy ?? null,  // Copy Gtendy
-                'Gdata' => $record->Gdata ?? null,  // Copy Gdata
-                'BoxesData' => $record->BoxesData ?? null,  // Copy BoxesData
-                'RushingStats' => $record->RushingStats ?? null,  // Copy RushingStats
-                'DaysOfWeek' => $record->DaysOfWeek ?? null,  // Copy DaysOfWeek
-                'scheduled_games' => $record->scheduled_games ?? null,  // Copy scheduled_games
-                'nextSingleGame' => $record->nextSingleGame ?? null,  // Copy nextSingleGame
-                'scheduled_nextgames' => $record->scheduled_nextgames ?? null,  // Copy scheduled_nextgames
-                'game' => 'today',  // Set the game column to 'today' for the new record
-            ];
+            // Copy all existing columns from the original record
+            $newData = (array) $record;
 
-            // Insert a new record with the specified data
+            // Ensure we create a fresh record
+            unset($newData['id']);
+
+            // Set the game column to 'today' for the new record
+            $newData['game'] = 'today';
+
+            // Insert a new record with the copied data
             DB::table('cbb4s')->insert($newData);
         });
 
@@ -2018,54 +1990,47 @@ public function setyesterday_nfl4(Request $request)
             ->where('game', 'yesterday')
             ->delete();
 
-        // Step 2: Copy all current 'today' records to 'yesterday'
-        $todayRecords = DB::table('nfl4s')
-            ->where('game', 'today')
-            ->get();
-
-        foreach ($todayRecords as $record) {
-            $yesterdayData = [
-                'team_id' => $record->team_id,
-                'Active' => $record->Active ?? 'no',
-                'line' => $record->line ?? null,
-                'home' => $record->home ?? null,
-                'away' => $record->away ?? null,
-                'day' => $record->day ?? null,
-                'favs' => $record->favs ?? null,
-                'dogs' => $record->dogs ?? null,
-                'foe' => $record->foe ?? null,
-                'foe_play' => $record->foe_play ?? null,
-                'dup_line' => $record->dup_line ?? null,
-                'game' => 'yesterday',
-                'status' => $record->status ?? null,
-                'series' => $record->series ?? null,
-                'Gtendy' => $record->Gtendy ?? null,
-                'Gdata' => $record->Gdata ?? null,
-                'BoxesData' => $record->BoxesData ?? null,
-                'RushingStats' => $record->RushingStats ?? null,
-            ];
-            
-            DB::table('nfl4s')->insert($yesterdayData);
-        }
-
-        // Step 3: Reset only Active, Series, and Status fields for 'today' records
+        // Step 2: Update all existing records to set their game to 'yesterday'
         $updated = DB::table('nfl4s')
-            ->where('game', 'today')
             ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
             ->update([
-                'status' => null,
-                'series' => null,
-                'Active' => 'no',
+                'game' => 'yesterday',
             ]);
 
+        // Step 3: Copy all existing records to create fresh 'today' records with all data
+        $copied = DB::table('nfl4s')
+            ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
+            ->select('nfl4s.*')
+            ->get()
+            ->each(function ($record) {
+                // Copy all existing columns from the original record
+                $newData = (array) $record;
+
+                // Ensure we create a fresh record
+                unset($newData['id']);
+
+                // Set the game column to 'today' for the new record
+                $newData['game'] = 'today';
+
+                // Insert a new record with the copied data
+                DB::table('nfl4s')->insert($newData);
+            });
+
+        if ($updated && $copied) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Successfully moved data to yesterday and created fresh today records with all data'
+            ]);
+        }
+
         return response()->json([
-            'success' => true, 
-            'message' => 'Successfully moved today\'s data to yesterday and reset today\'s data'
+            'success' => false,
+            'message' => 'No records were updated or copied'
         ]);
 
     } catch (\Exception $e) {
         return response()->json([
-            'success' => false, 
+            'success' => false,
             'message' => 'Error: ' . $e->getMessage()
         ]);
     }
@@ -2709,54 +2674,47 @@ public function setyesterday_cfb4(Request $request)
             ->where('game', 'yesterday')
             ->delete();
 
-        // Step 2: Copy all current 'today' records to 'yesterday'
-        $todayRecords = DB::table('cfb4s')
-            ->where('game', 'today')
-            ->get();
-
-        foreach ($todayRecords as $record) {
-            $yesterdayData = [
-                'team_id' => $record->team_id,
-                'Active' => $record->Active ?? 'no',
-                'line' => $record->line ?? null,
-                'home' => $record->home ?? null,
-                'away' => $record->away ?? null,
-                'day' => $record->day ?? null,
-                'favs' => $record->favs ?? null,
-                'dogs' => $record->dogs ?? null,
-                'foe' => $record->foe ?? null,
-                'foe_play' => $record->foe_play ?? null,
-                'dup_line' => $record->dup_line ?? null,
-                'game' => 'yesterday',
-                'status' => $record->status ?? null,
-                'series' => $record->series ?? null,
-                'Gtendy' => $record->Gtendy ?? null,
-                'Gdata' => $record->Gdata ?? null,
-                'BoxesData' => $record->BoxesData ?? null,
-                'RushingStats' => $record->RushingStats ?? null,
-            ];
-            
-            DB::table('cfb4s')->insert($yesterdayData);
-        }
-
-        // Step 3: Reset only Active, Series, and Status fields for 'today' records
+        // Step 2: Update all existing records to set their game to 'yesterday'
         $updated = DB::table('cfb4s')
-            ->where('game', 'today')
             ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
             ->update([
-                'status' => null,
-                'series' => null,
-                'Active' => 'no',
+                'game' => 'yesterday',
             ]);
 
+        // Step 3: Copy all existing records to create fresh 'today' records with all data
+        $copied = DB::table('cfb4s')
+            ->where('team_id', '!=', -1) // Exclude team_id = -1 (total row)
+            ->select('cfb4s.*')
+            ->get()
+            ->each(function ($record) {
+                // Copy all existing columns from the original record
+                $newData = (array) $record;
+
+                // Ensure we create a fresh record
+                unset($newData['id']);
+
+                // Set the game column to 'today' for the new record
+                $newData['game'] = 'today';
+
+                // Insert a new record with the copied data
+                DB::table('cfb4s')->insert($newData);
+            });
+
+        if ($updated && $copied) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Successfully moved data to yesterday and created fresh today records with all data'
+            ]);
+        }
+
         return response()->json([
-            'success' => true, 
-            'message' => 'Successfully moved today\'s data to yesterday and reset today\'s data'
+            'success' => false,
+            'message' => 'No records were updated or copied'
         ]);
 
     } catch (\Exception $e) {
         return response()->json([
-            'success' => false, 
+            'success' => false,
             'message' => 'Error: ' . $e->getMessage()
         ]);
     }
