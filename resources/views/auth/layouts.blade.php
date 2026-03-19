@@ -699,6 +699,12 @@
               <span>Email Sender</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('email-custom') }}">
+              <i class="bi bi-envelope-paper-heart"></i>
+              <span>Custom Email Preview</span>
+            </a>
+          </li>
         </ul>
       </li>
 

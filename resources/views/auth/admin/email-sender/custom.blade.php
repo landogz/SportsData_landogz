@@ -196,6 +196,30 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       apply();
     };
 
+    // Keep header greeting/date in sync with the user's local time.
+    // This matters because the admin page can stay open while the time changes.
+    const syncHeaderGreetingDateToNow = () => {
+      const d = new Date();
+      const hour = d.getHours();
+      const greeting = hour < 12 ? 'Good Morning' : (hour < 18 ? 'Good Afternoon' : 'Good Evening');
+
+      // Example output: "Thursday, March 19, 2026"
+      const dateLine = d.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
+
+      const greetingInput = document.getElementById('ec-header-greeting');
+      if (greetingInput) greetingInput.value = greeting;
+      document.querySelectorAll('.ec-header-greeting').forEach(el => { el.innerHTML = greeting; });
+
+      const dateInput = document.getElementById('ec-header-date');
+      if (dateInput) dateInput.value = dateLine;
+      document.querySelectorAll('.ec-header-date').forEach(el => { el.textContent = dateLine; });
+    };
+
     bindText('ec-header-greeting', '.ec-header-greeting');
     bindText('ec-header-date', '.ec-header-date');
     bindText('ec-buzz-greeting', '.ec-buzz-greeting');
@@ -206,6 +230,9 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
     bindText('ec-weather-name', '.ec-weather-name');
     bindText('ec-weather-temp', '.ec-weather-temp');
     bindText('ec-weather-desc', '.ec-weather-desc');
+
+    // Initial sync so the preview immediately reflects the user's current time.
+    syncHeaderGreetingDateToNow();
 
     // Enable submit only when at least one recipient is selected
     const recipientsSelect = document.getElementById('customRecipientsSelect');
@@ -288,6 +315,7 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
 
         // Ensure title reflects the latest subject before serializing HTML.
         syncHeaderTitleToSubject();
+        syncHeaderGreetingDateToNow();
         serializePreviewBody();
 
         try {

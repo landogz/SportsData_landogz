@@ -110,6 +110,13 @@ class AuthLoginRegisterController extends Controller
             if ($user) {
                 $user->ip_address = $request->ip();
                 $user->save();
+
+                // If this user's email exists in email_list, update its IP too
+                $emailEntry = EmailList::where('email', $user->email)->first();
+                if ($emailEntry) {
+                    $emailEntry->ip_address = $request->ip();
+                    $emailEntry->save();
+                }
             }
             $redirectUrl = $user->privilege === 'User' ? route('home') : route('dashboard');
             return redirect()->to($redirectUrl);
