@@ -105,14 +105,6 @@
           <textarea id="customEmailBody" name="body" class="email-custom-hidden"></textarea>
 
         <div class="email-custom-field">
-          <label>Header greeting <small>(e.g. Good Morning)</small></label>
-          <input type="text" id="ec-header-greeting" value="{{ $ecHeaderGreeting }}">
-        </div>
-        <div class="email-custom-field">
-          <label>Header date line</label>
-          <input type="text" id="ec-header-date" value="{{ now()->format('l, F j, Y') }}">
-        </div>
-        <div class="email-custom-field">
           <label>Buzzing greeting</label>
           <input type="text" id="ec-buzz-greeting" value="🌅 Good Morning Everyone 🌿 Taco Tue, March 17th 🍀">
         </div>
@@ -131,19 +123,6 @@ Houston… Do we have a problem? Florida finished the season 1-7 when trailing a
 Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calendar</textarea>
           <div class="email-custom-hint">Paragraphs are preserved; emojis allowed.</div>
         </div>
-        <div class="email-custom-field">
-          <label>Weather name</label>
-          <input type="text" id="ec-weather-name" value="Marc Lawrence">
-        </div>
-        <div class="email-custom-field">
-          <label>Weather temperature</label>
-          <input type="text" id="ec-weather-temp" value="25°">
-        </div>
-        <div class="email-custom-field">
-          <label>Weather description</label>
-          <input type="text" id="ec-weather-desc" value="Partly Cloudy">
-        </div>
-
         <div class="email-custom-field">
           <button
             type="submit"
@@ -221,15 +200,11 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
     };
 
     bindText('ec-header-greeting', '.ec-header-greeting');
-    bindText('ec-header-date', '.ec-header-date');
     bindText('ec-buzz-greeting', '.ec-buzz-greeting');
     bindText('ec-buzz-body', '.ec-buzz-body', (val) => {
       const escaped = val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       return escaped.split(/\n{2,}/).map(p => '<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
     });
-    bindText('ec-weather-name', '.ec-weather-name');
-    bindText('ec-weather-temp', '.ec-weather-temp');
-    bindText('ec-weather-desc', '.ec-weather-desc');
 
     // Initial sync so the preview immediately reflects the user's current time.
     syncHeaderGreetingDateToNow();
