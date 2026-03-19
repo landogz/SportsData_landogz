@@ -15,8 +15,12 @@
         </div>
       </div>
       <div class="header-date" style="color:#aaa;font-size:11px;font-family:'Barlow',Arial,sans-serif;text-align:right;">
-        <strong class="ec-header-greeting" style="color:#FF9800;display:block;font-size:13px;">Good Morning</strong>
-        <span class="ec-header-date">Tuesday, March 17, 2026</span>
+        @php
+          $hour = now()->hour;
+          $ecHeaderGreeting = $hour < 12 ? 'Good Morning' : ($hour < 18 ? 'Good Afternoon' : 'Good Evening');
+        @endphp
+        <strong class="ec-header-greeting" style="color:#FF9800;display:block;font-size:13px;">{{ $ecHeaderGreeting }}</strong>
+        <span class="ec-header-date">{{ now()->format('l, F j, Y') }}</span>
       </div>
     </div>
 
@@ -116,13 +120,20 @@
           <div class="weather-card" style="background:linear-gradient(135deg,#74c0fc 0%,#4dabf7 40%,#4263eb 100%);border-radius:18px;padding:10px 12px;position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,0.35);">
             <div style="position:absolute;top:-18px;left:-18px;width:80px;height:80px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.95),rgba(255,255,255,0.1));border-radius:40px;"></div>
             <div style="position:absolute;bottom:-10px;right:-20px;width:120px;height:120px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0.12),transparent 60%);opacity:0.8;"></div>
-            <div class="weather-top" style="position:relative;display:flex;align-items:center;justify-content:space-between;z-index:1;">
-              <div>
-                <div class="weather-greeting" style="background:rgba(15,23,42,0.25);color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:0.08em;text-transform:uppercase;">Good Morning</div>
-                <div class="weather-temp ec-weather-temp" style="font-family:'Oswald',Arial,sans-serif;font-size:26px;font-weight:700;color:#ffffff;margin-top:4px;">25°</div>
-                <div class="weather-desc ec-weather-desc" style="font-size:10px;color:#e0f2fe;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Partly Cloudy</div>
-              </div>
-              <div style="font-size:30px;filter:drop-shadow(0 2px 4px rgba(15,23,42,0.4));">⛅</div>
+            <div class="weather-top" style="position:relative;z-index:1;">
+              <!-- Table layout is more reliable in email clients than flexbox -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+                <tr>
+                  <td valign="top" style="width:72%;padding-right:10px;">
+                    <div class="weather-greeting" style="background:rgba(15,23,42,0.25);color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:0.08em;text-transform:uppercase;max-width:100%;word-break:break-word;">Good Morning</div>
+                    <div class="weather-temp ec-weather-temp" style="font-family:'Oswald',Arial,sans-serif;font-size:26px;font-weight:700;color:#ffffff;margin-top:4px;line-height:1;">25°</div>
+                    <div class="weather-desc ec-weather-desc" style="font-size:10px;color:#e0f2fe;font-weight:600;letter-spacing:0.04em;line-height:1.2;max-width:100%;word-break:break-word;">Partly Cloudy</div>
+                  </td>
+                  <td valign="top" align="right" style="width:28%;">
+                    <div style="font-size:30px;filter:drop-shadow(0 2px 4px rgba(15,23,42,0.4));line-height:1;">⛅</div>
+                  </td>
+                </tr>
+              </table>
             </div>
             <div class="weather-name ec-weather-name" style="position:relative;z-index:1;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:700;color:#ffffff;text-align:left;margin-top:6px;letter-spacing:0.06em;">Marc Lawrence</div>
           </div>
@@ -166,16 +177,20 @@
             </div>
           </div>
           <div style="height:6px;"></div>
+          @php
+            $nbaMini = $miniScores['nba'] ?? ['date' => '3/16', 'status' => '✓'];
+            $nflMini = $miniScores['nfl'] ?? ['date' => '3/16', 'status' => '✓'];
+          @endphp
           <div class="scores-mini" style="background:#fff;border-radius:6px;padding:6px 8px;">
             <div class="scores-mini-row" style="display:flex;align-items:center;justify-content:space-between;padding:3px 0;border-bottom:0.5px solid #eee;">
               <span class="score-league-tag nba" style="font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#1d428a;">NBA</span>
-              <span class="score-date ec-scores-date" style="font-size:8px;color:#333;font-weight:600;">3/16</span>
-              <span class="score-live" style="font-size:8px;color:#c0392b;font-weight:700;">✓ 3/16</span>
+              <span class="score-date" style="font-size:8px;color:#333;font-weight:600;">{{ $nbaMini['date'] }}</span>
+              <span class="score-live" style="font-size:8px;color:#c0392b;font-weight:700;">{{ $nbaMini['status'] }} {{ $nbaMini['date'] }}</span>
             </div>
             <div class="scores-mini-row" style="display:flex;align-items:center;justify-content:space-between;padding:3px 0;">
               <span class="score-league-tag nfl" style="font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#013369;">NFL</span>
-              <span class="score-date ec-scores-date" style="font-size:8px;color:#333;font-weight:600;">3/16</span>
-              <span class="score-live" style="font-size:8px;color:#c0392b;font-weight:700;">✓ 3/16</span>
+              <span class="score-date" style="font-size:8px;color:#333;font-weight:600;">{{ $nflMini['date'] }}</span>
+              <span class="score-live" style="font-size:8px;color:#c0392b;font-weight:700;">{{ $nflMini['status'] }} {{ $nflMini['date'] }}</span>
             </div>
           </div>
           <div style="height:6px;"></div>

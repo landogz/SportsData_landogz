@@ -11,5 +11,5 @@ class EmailList extends Model
 
     protected $table = 'email_list';
 
-    protected $fillable = ['email', 'name'];
+    protected $fillable = ['email', 'name', 'ip_address'];
 }

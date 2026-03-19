@@ -29,7 +29,11 @@ class EmailSenderController extends Controller
             'attachments.*' => 'nullable|file|max:10240', // 10MB per file
         ]);
 
-        $toEmails = EmailList::whereIn('id', $validated['to_ids'])->pluck('email')->toArray();
+        $recipientRows = EmailList::whereIn('id', $validated['to_ids'])
+            ->select(['id', 'email', 'ip_address'])
+            ->get();
+
+        $toEmails = $recipientRows->pluck('email')->toArray();
         if (empty($toEmails)) {
             $msg = 'Select at least one recipient.';
             if ($request->expectsJson()) {
@@ -132,16 +136,102 @@ class EmailSenderController extends Controller
             ? (string) ($validated['body'] ?? '')
             : $validated['body'];
 
+        // Ensure email HTML uses absolute asset URLs (many email clients don't load relative /img/... paths).
+        // Also fix local dev base URL so images work when sent to real inboxes.
+        $targetBase = 'https://sportsdata.com';
+        if (is_string($emailBody) && $emailBody !== '') {
+            $emailBody = str_replace(
+                ['http://127.0.0.1:8000', 'http://localhost:8000'],
+                $targetBase,
+                $emailBody
+            );
+
+            // Convert common relative image URLs to absolute.
+            $emailBody = str_replace('src="/img/', 'src="' . $targetBase . '/img/', $emailBody);
+            $emailBody = str_replace("src='/img/", "src='" . $targetBase . "/img/", $emailBody);
+            $emailBody = str_replace('href="/img/', 'href="' . $targetBase . '/img/', $emailBody);
+            $emailBody = str_replace("href='/img/", "href='" . $targetBase . "/img/", $emailBody);
+            $emailBody = str_replace("url('/img/", "url('" . $targetBase . "/img/", $emailBody);
+            $emailBody = str_replace('url("/img/', 'url("' . $targetBase . '/img/', $emailBody);
+            $emailBody = str_replace('url(/img/', 'url(' . $targetBase . '/img/', $emailBody);
+
+            // Email clients are sensitive to spaces in image URLs; percent-encode spaces inside /img/... tokens only.
+            // Important: stop at quote/apostrophe/closing parenthesis so we don't encode unrelated style text.
+            $emailBody = preg_replace_callback(
+                '/(https?:\/\/sportsdata\.com\/img\/)([^"\'\)]+)/',
+                function ($m) {
+                    return $m[1] . str_replace(' ', '%20', $m[2]);
+                },
+                $emailBody
+            );
+        }
+
+        $loginUrl = 'https://sportsdata.com/login';
+        $injectWeatherLogin = function (string $html) use ($loginUrl): string {
+            // Replace weather card content with a login call-to-action.
+            $newGreeting = '<div class="weather-greeting" style="background:rgba(15,23,42,0.25);color:#fff;font-family:\'Oswald\',Arial,sans-serif;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:0.08em;text-transform:uppercase;">'
+                . '<a href="' . $loginUrl . '" style="color:#fff;text-decoration:none;">Login for Weather Checkup</a>'
+                . '</div>';
+            $newTemp = '<div class="weather-temp ec-weather-temp" style="font-family:\'Oswald\',Arial,sans-serif;font-size:24px;font-weight:700;color:#ffffff;margin-top:4px;line-height:1;">--°</div>';
+            $newDesc = '<div class="weather-desc ec-weather-desc" style="font-size:10px;color:#e0f2fe;font-weight:600;letter-spacing:0.04em;line-height:1.2;max-width:100%;word-break:break-word;">'
+                . 'Sign in to view local weather.<br>'
+                . '<a href="' . $loginUrl . '" style="color:#e0f2fe;text-decoration:underline;">Weather Checkup</a>'
+                . '</div>';
+
+            $html = preg_replace('/<div class="weather-greeting"[^>]*>.*?<\\/div>/s', $newGreeting, $html, 1) ?? $html;
+            $html = preg_replace('/<div class="weather-temp ec-weather-temp"[^>]*>.*?<\\/div>/s', $newTemp, $html, 1) ?? $html;
+            $html = preg_replace('/<div class="weather-desc ec-weather-desc"[^>]*>.*?<\\/div>/s', $newDesc, $html, 1) ?? $html;
+
+            return $html;
+        };
+
         try {
-            Mail::send(new BulkEmail(
-                $toEmails,
-                array_values($ccEmails),
-                $validated['subject'],
-                $emailBody,
-                $tempFiles,
-                $templateView,
-                $viewData
-            ));
+            // For custom/blank emails, we can alter the weather card per-recipient.
+            // Split recipients based on whether they have ip_address in `email_list`.
+            if ($validated['template'] === 'blank') {
+                $withIp = $recipientRows->filter(function ($r) {
+                    return !empty($r->ip_address);
+                })->pluck('email')->toArray();
+
+                $withoutIp = $recipientRows->filter(function ($r) {
+                    return empty($r->ip_address);
+                })->pluck('email')->toArray();
+
+                if (!empty($withIp)) {
+                    Mail::send(new BulkEmail(
+                        $withIp,
+                        array_values($ccEmails),
+                        $validated['subject'],
+                        $emailBody,
+                        $tempFiles,
+                        $templateView,
+                        $viewData
+                    ));
+                }
+
+                if (!empty($withoutIp)) {
+                    $emailBodyNoWeather = $injectWeatherLogin((string) $emailBody);
+                    Mail::send(new BulkEmail(
+                        $withoutIp,
+                        array_values($ccEmails),
+                        $validated['subject'],
+                        $emailBodyNoWeather,
+                        $tempFiles,
+                        $templateView,
+                        $viewData
+                    ));
+                }
+            } else {
+                Mail::send(new BulkEmail(
+                    $toEmails,
+                    array_values($ccEmails),
+                    $validated['subject'],
+                    $emailBody,
+                    $tempFiles,
+                    $templateView,
+                    $viewData
+                ));
+            }
         } catch (\Throwable $e) {
             foreach ($tempFiles as $f) {
                 if (is_file($f['path'])) @unlink($f['path']);

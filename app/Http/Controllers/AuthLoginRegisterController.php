@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\nbamins;
 use App\Models\mlbmins;
+use App\Models\EmailList;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 
 class AuthLoginRegisterController extends Controller
@@ -64,8 +65,19 @@ class AuthLoginRegisterController extends Controller
         User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password)
+            'password' => Hash::make($request->password),
+            'ip_address' => $request->ip(),
         ]);
+
+        // Also add the registered email to the public email list
+        // (avoids duplicates by using the email as the unique key)
+        EmailList::updateOrCreate(
+            ['email' => $request->email],
+            [
+                'name' => $request->name,
+                'ip_address' => $request->ip(),
+            ]
+        );
     
         // Log the user in
         // $credentials = $request->only('email', 'password');
@@ -87,10 +99,11 @@ class AuthLoginRegisterController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function login()
+    public function login(Request $request)
     {
         // If user is already logged in, redirect to dashboard
         if (Auth::check()) {
+            /** @var \App\Models\User|null $user */
             $user = Auth::user();
 
             // Store latest login IP address
@@ -148,6 +161,7 @@ class AuthLoginRegisterController extends Controller
                 config(['session.lifetime' => 43200]); // 30 days in minutes
             }
     
+            /** @var \App\Models\User|null $user */
             $user = Auth::user();
 
             if (!$user) {
@@ -650,6 +664,7 @@ $teamsData = DB::table('teams')
             'password' => 'required|min:8|confirmed',
         ]);
 
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         // Check if current password is correct

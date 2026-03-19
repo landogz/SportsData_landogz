@@ -80,7 +80,7 @@
 
             <!-- Right column: 2026 YTD — Core Performance -->
             <td valign="top" width="45%" style="width:45%; padding:24px 24px 24px 20px; background-color:#fafafa;">
-              <h2 style="margin:0 0 20px 0; font-size:20px; font-weight:700; color:#111827; text-transform:uppercase;">{{ date('Y') }} YTD — Core Performance</h2>
+              <h2 style="margin:0 0 20px 0; font-size:20px; font-weight:700; color:#111827; text-transform:uppercase;">{{ date('Y') }} YTD — CORE PERFORMANCE</h2>
 
               @php $nba = $nba4core ?? null; @endphp
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px; border-radius:10px; overflow:hidden; border:2px solid #ea580c; background-color:#fff7ed;">

@@ -36,7 +36,8 @@ class EmailListController extends Controller
             'email.unique' => 'This email is already in the list.',
         ]);
 
-        EmailList::create($validated);
+        // Save admin-added entry IP for audit trail
+        EmailList::create($validated + ['ip_address' => $request->ip()]);
 
         return redirect()->route('email-list.index')
             ->with('success', 'Entry added successfully.');

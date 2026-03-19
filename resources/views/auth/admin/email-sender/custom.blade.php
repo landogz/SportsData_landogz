@@ -18,10 +18,49 @@
   .email-custom-hint{font-size:0.75rem;color:#6b7280;margin-top:0.25rem;}
   .email-preview-frame{background:#e5e7eb;padding:0.75rem;}
   .email-preview-inner{background:#e8e4de;border-radius:8px;overflow:hidden;max-height:80vh;overflow:auto;}
+  .email-custom-hidden{display:none;}
+  .email-custom-send-btn{width:100%; margin-top:1rem;}
+  .email-custom-loading-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    padding:1rem;
+  }
+  .email-custom-loading-box{
+    width:min(520px, 100%);
+    background:#0f172a;
+    color:#fff;
+    border-radius:12px;
+    padding:1rem 1.25rem;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    display:flex;
+    gap:0.75rem;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .email-custom-loading-spinner{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.35);
+    border-top-color:#fff;
+    animation: email-custom-spin 0.8s linear infinite;
+    flex-shrink:0;
+  }
+  @keyframes email-custom-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @media(max-width:992px){
     .email-custom-grid{grid-template-columns:1fr;}
   }
 </style>
+
+@php
+  $hour = now()->hour;
+  $ecHeaderGreeting = $hour < 12 ? 'Good Morning' : ($hour < 18 ? 'Good Afternoon' : 'Good Evening');
+@endphp
 
 <div class="pagetitle">
   <h1>Custom Email Template Preview</h1>
@@ -43,13 +82,35 @@
         <span>Update fields to see live preview</span>
       </div>
       <div class="email-custom-card-body">
+        <form action="{{ route('email-sender.send') }}" method="POST" enctype="multipart/form-data" id="customEmailSendForm">
+          @csrf
+          <input type="hidden" name="template" value="blank">
+          <div class="email-custom-field">
+            <label>Recipients <small>(select email(s))</small></label>
+            <select id="customRecipientsSelect" name="to_ids[]" class="form-select" multiple>
+              @foreach($contacts as $c)
+                <option value="{{ $c->id }}">
+                  {{ $c->email ? ($c->name ? $c->name . ' - ' . $c->email : $c->email) : 'ID: ' . $c->id }}
+                </option>
+              @endforeach
+            </select>
+            <div class="email-custom-hint" id="customRecipientsHint" hidden>Select at least one recipient.</div>
+          </div>
+
+          <div class="email-custom-field">
+            <label>Subject <small>(required)</small></label>
+            <input type="text" name="subject" id="customEmailSubject" value="SportsData ODDS Daily Digest" required>
+          </div>
+
+          <textarea id="customEmailBody" name="body" class="email-custom-hidden"></textarea>
+
         <div class="email-custom-field">
           <label>Header greeting <small>(e.g. Good Morning)</small></label>
-          <input type="text" id="ec-header-greeting" value="Good Morning">
+          <input type="text" id="ec-header-greeting" value="{{ $ecHeaderGreeting }}">
         </div>
         <div class="email-custom-field">
           <label>Header date line</label>
-          <input type="text" id="ec-header-date" value="Tuesday, March 17, 2026">
+          <input type="text" id="ec-header-date" value="{{ now()->format('l, F j, Y') }}">
         </div>
         <div class="email-custom-field">
           <label>Buzzing greeting</label>
@@ -82,10 +143,18 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
           <label>Weather description</label>
           <input type="text" id="ec-weather-desc" value="Partly Cloudy">
         </div>
+
         <div class="email-custom-field">
-          <label>Mini-scores date (e.g. 3/16)</label>
-          <input type="text" id="ec-scores-date" value="3/16">
+          <button
+            type="submit"
+            id="customSendBtn"
+            class="btn btn-primary email-custom-send-btn"
+            disabled
+          >
+            Send Email
+          </button>
         </div>
+        </form>
       </div>
     </div>
 
@@ -98,12 +167,19 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       <div class="email-custom-card-body email-preview-frame">
         <div class="email-preview-inner">
           {{-- Inline preview HTML --}}
-          {!! view()->make('emails.bulk-email-blackbook-preview-fragment')->render() !!}
+          {!! view('emails.bulk-email-blackbook-preview-fragment', ['miniScores' => $miniScores ?? []])->render() !!}
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<div id="emailCustomLoadingOverlay" class="email-custom-loading-overlay" aria-hidden="true">
+  <div id="emailCustomLoadingBox" class="email-custom-loading-box">
+    <div class="email-custom-loading-spinner" aria-hidden="true"></div>
+    <div class="email-custom-loading-text">Sending email... please wait</div>
+  </div>
+</div>
 
 <script>
   (function(){
@@ -130,7 +206,163 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
     bindText('ec-weather-name', '.ec-weather-name');
     bindText('ec-weather-temp', '.ec-weather-temp');
     bindText('ec-weather-desc', '.ec-weather-desc');
-    bindText('ec-scores-date', '.ec-scores-date');
+
+    // Enable submit only when at least one recipient is selected
+    const recipientsSelect = document.getElementById('customRecipientsSelect');
+    const sendBtn = document.getElementById('customSendBtn');
+    const recipientsHint = document.getElementById('customRecipientsHint');
+
+    const sendForm = document.getElementById('customEmailSendForm');
+    const loadingOverlay = document.getElementById('emailCustomLoadingOverlay');
+    const loadingBox = document.getElementById('emailCustomLoadingBox');
+    const updateRecipientsUI = () => {
+      if (!recipientsSelect || !sendBtn) return;
+      const selected = Array.from(recipientsSelect.selectedOptions || []).map(o => o.value);
+      const hasAny = selected.length > 0;
+      sendBtn.disabled = !hasAny;
+      if (recipientsHint) recipientsHint.hidden = hasAny;
+    };
+    if (recipientsSelect) {
+      recipientsSelect.addEventListener('change', updateRecipientsUI);
+      updateRecipientsUI();
+    }
+
+    const serializePreviewBody = () => {
+      const previewInner = document.querySelector('.email-preview-inner');
+      const bodyField = document.getElementById('customEmailBody');
+      if (!previewInner || !bodyField) return;
+      bodyField.value = previewInner.innerHTML;
+    };
+
+    const escapeHtml = (unsafe) => {
+      return String(unsafe)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    };
+
+    // Keep the header title in sync with the Subject field.
+    const syncHeaderTitleToSubject = () => {
+      const subjectInput = document.getElementById('customEmailSubject');
+      if (!subjectInput) return;
+      const headerEl = document.querySelector('.header-title');
+      if (!headerEl) return;
+
+      const raw = subjectInput.value || '';
+      const safe = escapeHtml(raw);
+
+      // Color only the "Data" word when present to match existing template styling.
+      // (We escape first, then inject a controlled span.)
+      if (safe.includes('Data')) {
+        const parts = safe.split('Data');
+        headerEl.innerHTML =
+          parts[0] + "<span style=\"color:#FF9800;\">Data</span>" + parts.slice(1).join('Data');
+      } else {
+        headerEl.textContent = raw;
+      }
+    };
+
+    const showLoading = (msg) => {
+      if (loadingOverlay) {
+        loadingOverlay.style.display = 'flex';
+        if (loadingBox && msg) {
+          const t = loadingBox.querySelector('.email-custom-loading-text');
+          if (t) t.textContent = msg;
+        }
+      }
+    };
+
+    const hideLoading = () => {
+      if (loadingOverlay) loadingOverlay.style.display = 'none';
+    };
+
+    // AJAX send (no redirect)
+    if (sendForm) {
+      sendForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        if (!sendBtn) return;
+        if (sendBtn.disabled) return;
+
+        // Ensure title reflects the latest subject before serializing HTML.
+        syncHeaderTitleToSubject();
+        serializePreviewBody();
+
+        try {
+          sendBtn.disabled = true;
+          updateRecipientsUI();
+
+          showLoading('Sending email... please wait');
+
+          const actionUrl = sendForm.getAttribute('action');
+          const formData = new FormData(sendForm);
+
+          const res = await fetch(actionUrl, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'X-Requested-With': 'XMLHttpRequest',
+              'Accept': 'application/json'
+            }
+          });
+
+          const data = await res.json().catch(() => ({}));
+
+          hideLoading();
+          sendBtn.disabled = false;
+          updateRecipientsUI();
+
+          if (res.ok && data && data.success) {
+            if (window.Swal) {
+              Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: data.message || 'Email sent successfully!',
+                showConfirmButton: false,
+                timer: 3000
+              });
+            }
+          } else {
+            const msg = (data && (data.message || data.error)) ? (data.message || data.error) : 'Email sending failed.';
+            if (window.Swal) {
+              Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'error',
+                title: msg,
+                showConfirmButton: false,
+                timer: 4000
+              });
+            }
+          }
+        } catch (err) {
+          hideLoading();
+          sendBtn.disabled = false;
+          updateRecipientsUI();
+
+          if (window.Swal) {
+            Swal.fire({
+              toast: true,
+              position: 'top-end',
+              icon: 'error',
+              title: 'Network error while sending email.',
+              showConfirmButton: false,
+              timer: 4000
+            });
+          }
+        }
+      });
+    }
+
+    // Update title live while user types.
+    const subjectInput = document.getElementById('customEmailSubject');
+    if (subjectInput) {
+      subjectInput.addEventListener('input', syncHeaderTitleToSubject);
+      syncHeaderTitleToSubject();
+    }
 
     // Auto-fill marquee from /fetch-data when available
     try {

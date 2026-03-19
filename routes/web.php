@@ -669,7 +669,36 @@ Route::post('/email-sender/send', [EmailSenderController::class, 'send'])->name(
 
 // Custom email template live preview (admin)
 Route::get('/email-custom', function () {
-    return view('auth.admin.email-sender.custom');
+    // Build simple NBA/NFL mini score dates based on 4-core tables
+    $miniScores = [
+        'nba' => ['date' => '', 'status' => '✓'],
+        'nfl' => ['date' => '', 'status' => '✓'],
+    ];
+
+    // Pull recipients from email_list for the dropdown
+    $contacts = \App\Models\EmailList::select('id', 'email', 'name')
+        ->orderBy('id', 'asc')
+        ->get();
+
+    $nbaRow = \Illuminate\Support\Facades\DB::table('nba4s')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->orderByDesc('id')
+        ->first();
+    if ($nbaRow) {
+        $miniScores['nba']['date'] = $nbaRow->home ?? '';
+    }
+
+    $nflRow = \Illuminate\Support\Facades\DB::table('nfl4s')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->orderByDesc('id')
+        ->first();
+    if ($nflRow) {
+        $miniScores['nfl']['date'] = $nflRow->home ?? '';
+    }
+
+    return view('auth.admin.email-sender.custom', compact('miniScores', 'contacts'));
 })->name('email-custom')->middleware('auth');
 
 // Insidescore (admin)
