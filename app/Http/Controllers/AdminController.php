@@ -34,21 +34,28 @@ class AdminController extends Controller
          ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
          ->get();
 
-          // Perform the INNER JOIN between nba4 and teams based on team_id and id
-          $teamsWithNba4_yesterday = DB::table('nba4s')
+         // Perform the INNER JOIN between nba4 and teams based on team_id and id
+         $teamsWithNba4_yesterday = DB::table('nba4s')
           ->join('teams', 'nba4s.team_id', '=', 'teams.id')
           ->where('teams.league_id', 3)
           ->select('nba4s.id as nba4s_id', 'nba4s.team_id', 'nba4s.Active', 'nba4s.line', 'nba4s.home', 'nba4s.away', 'nba4s.day', 'nba4s.favs', 'nba4s.dogs', 'nba4s.foe', 'nba4s.foe_play', 'nba4s.series', 'nba4s.status', 'nba4s.dup_line', 'nba4s.game', 'nba4s.Gtendy', 'nba4s.GData', 'nba4s.BoxesData', 'nba4s.RushingStats', 'nba4s.DaysOfWeek', 'nba4s.scheduled_games', 'nba4s.nextSingleGame', 'nba4s.scheduled_nextgames', 'teams.team_name', 'teams.logo', 'teams.id') // Select specific columns to avoid conflicts
-          ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
-          ->get();
+         ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
+         ->get();
 
-          // Get all teams for Play On dropdown (NBA teams - league_id = 3, sport_id = 2)
-          $allTeamsWithNba4 = DB::table('teams')
-              ->where('league_id', 3)
-              ->where('sport_id', 2)
-              ->select('id', 'team_id', 'team_name', 'logo')
-              ->orderBy('team_name', 'asc')
-              ->get();
+         // Get all teams for Play On / FOE dropdown (filter by NBA team name fragments)
+         $nbaTeamIds = [
+             314, 311, 313, 316, 323, 322, 324, 318, 319, 320, 321,
+             2884, 317, 315, 332, 328, 3877, 333, 330, 338, 339,
+             337, 336, 334, 327, 326, 331, 325, 329,
+         ];
+
+         $allTeamsWithNba4 = DB::table('teams')
+             ->where('league_id', 3)
+             ->where('sport_id', 2)
+             ->whereIn('team_id', $nbaTeamIds)
+             ->select('id', 'team_id', 'team_name', 'logo')
+             ->orderBy('team_name', 'asc')
+             ->get();
 
           // Perform the INNER JOIN between nba4 and teams based on team_id and id
           $total = DB::table('nba4s')
