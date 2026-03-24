@@ -15,7 +15,7 @@
       .email-wrapper{padding-left:8px !important;padding-right:8px !important;}
     }
   </style>
-  <div class="email-container" style="max-width:760px;width:100%;margin:0 auto;">
+  <div class="email-container" style="max-width:900px;width:100%;margin:0 auto;">
 
     <!-- HEADER -->
     <div class="email-header" style="background:#383838;padding:14px 20px;border-radius:6px 6px 0 0;position:relative;overflow:hidden;">
