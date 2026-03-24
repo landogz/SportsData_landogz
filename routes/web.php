@@ -17,6 +17,8 @@ use App\Http\Controllers\ExpertsController;
 use App\Http\Controllers\TeamsController;
 use App\Http\Controllers\EmailListController;
 use App\Http\Controllers\EmailSenderController;
+use App\Http\Controllers\AuthLoginRegisterController;
+use App\Http\Controllers\TestAdminController;
 use App\Http\Controllers\CorrlinksAccountsController;
 use App\Http\Controllers\InmateFacilitiesController;
 use App\Http\Controllers\InmateAccountsController;
@@ -207,7 +209,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 
 	
-	Route::controller(AuthLoginRegisterController::class)->group(function() {
+	Route::controller('AuthLoginRegisterController')->group(function() {
 	Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
@@ -280,7 +282,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 	//NBA TEST
 
-	Route::get('/nba/{id}/get-Schedulled', [TestAdminController::class, 'getNbaSchedule'])->name('nba.getNbaSchedule')->middleware('auth');
+	Route::get('/nba/{id}/get-Schedulled', 'TestAdminController@getNbaSchedule')->name('nba.getNbaSchedule')->middleware('auth');
 	Route::get('/testnbafetch', 'ExpertsController@nbafetchtest');
 	Route::get('/testnbafetch2', 'ExpertsController@nbafetchtestupcoming');
 	
@@ -669,10 +671,12 @@ Route::post('/email-sender/send', [EmailSenderController::class, 'send'])->name(
 
 // Custom email template live preview (admin)
 Route::get('/email-custom', function () {
-    // Build simple NBA/NFL mini score dates based on 4-core tables
+    // Build simple NBA/NFL/CFB/CBB mini score dates based on 4-core tables
     $miniScores = [
         'nba' => ['date' => '', 'status' => '✓'],
         'nfl' => ['date' => '', 'status' => '✓'],
+        'cbb' => ['date' => '', 'status' => '✓'],
+        'cfb' => ['date' => '', 'status' => '✓'],
     ];
 
     // Pull recipients from email_list for the dropdown
@@ -696,6 +700,24 @@ Route::get('/email-custom', function () {
         ->first();
     if ($nflRow) {
         $miniScores['nfl']['date'] = $nflRow->home ?? '';
+    }
+
+    $cbbRow = \Illuminate\Support\Facades\DB::table('cbb4s')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->orderByDesc('id')
+        ->first();
+    if ($cbbRow) {
+        $miniScores['cbb']['date'] = $cbbRow->home ?? '';
+    }
+
+    $cfbRow = \Illuminate\Support\Facades\DB::table('cfb4s')
+        ->where('team_id', 0)
+        ->where('game', 'today')
+        ->orderByDesc('id')
+        ->first();
+    if ($cfbRow) {
+        $miniScores['cfb']['date'] = $cfbRow->home ?? '';
     }
 
     return view('auth.admin.email-sender.custom', compact('miniScores', 'contacts'));

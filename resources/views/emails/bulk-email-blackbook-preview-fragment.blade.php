@@ -1,5 +1,21 @@
 <div class="email-wrapper" style="margin:0;padding:20px 10px;background:#e8e4de;">
-  <div class="email-container" style="max-width:760px;margin:0 auto;">
+  <style>
+    /* Mobile/tablet responsive (email clients) */
+    @media only screen and (max-width: 1024px) {
+      .email-container{width:100% !important;max-width:100% !important;}
+      table.four-col{width:100% !important;display:block !important;table-layout:fixed !important;}
+      table.four-col tr{display:block !important;}
+      table.four-col td{display:block !important;width:100% !important;padding-left:0 !important;padding-right:0 !important;}
+      img{max-width:100% !important;height:auto !important;}
+    }
+    @media only screen and (max-width: 680px) {
+      table.four-col td{padding-left:0 !important;padding-right:0 !important;}
+    }
+    @media only screen and (max-width: 420px) {
+      .email-wrapper{padding-left:8px !important;padding-right:8px !important;}
+    }
+  </style>
+  <div class="email-container" style="max-width:760px;width:100%;margin:0 auto;">
 
     <!-- HEADER -->
     <div class="email-header" style="background:#383838;padding:14px 20px;border-radius:6px 6px 0 0;position:relative;overflow:hidden;">
@@ -179,21 +195,23 @@
           @php
             $nbaMini = $miniScores['nba'] ?? ['date' => '3/16', 'status' => '✓'];
             $nflMini = $miniScores['nfl'] ?? ['date' => '3/16', 'status' => '✓'];
+            $cbbMini = $miniScores['cbb'] ?? ['date' => '3/16', 'status' => '✓'];
+            $cfbMini = $miniScores['cfb'] ?? ['date' => '3/16', 'status' => '✓'];
           @endphp
           <div class="scores-mini" style="background:#fff;border-radius:6px;padding:6px 8px;text-align:center;">
             <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
               <tr>
                 <td align="center" style="padding:3px 0;border-bottom:0.5px solid #eee;">
                   <span class="score-league-tag nba" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#1d428a; margin-right:6px;">NBA</span>
-                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:6px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
+                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
                     {{ $nbaMini['date'] }}
                   </span>
                   @if(($nbaMini['status'] ?? '') === '✓')
-                    <span style="display:inline-block; min-width:70px; padding:4px 8px; border-radius:6px; background-color:#dcfce7; border:1px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
                       {{ $nbaMini['status'] }} {{ $nbaMini['date'] }}
                     </span>
                   @else
-                    <span style="display:inline-block; min-width:70px; padding:4px 8px; border-radius:6px; background-color:#fee2e2; border:1px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
                       {{ $nbaMini['status'] }} {{ $nbaMini['date'] }}
                     </span>
                   @endif
@@ -202,16 +220,50 @@
               <tr>
                 <td align="center" style="padding:3px 0;">
                   <span class="score-league-tag nfl" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#013369; margin-right:6px;">NFL</span>
-                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:6px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
+                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
                     {{ $nflMini['date'] }}
                   </span>
                   @if(($nflMini['status'] ?? '') === '✓')
-                    <span style="display:inline-block; min-width:70px; padding:4px 8px; border-radius:6px; background-color:#dcfce7; border:1px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
                       {{ $nflMini['status'] }} {{ $nflMini['date'] }}
                     </span>
                   @else
-                    <span style="display:inline-block; min-width:70px; padding:4px 8px; border-radius:6px; background-color:#fee2e2; border:1px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
                       {{ $nflMini['status'] }} {{ $nflMini['date'] }}
+                    </span>
+                  @endif
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:3px 0;">
+                  <span class="score-league-tag cbb" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#ff6900; margin-right:6px;">CBB</span>
+                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
+                    {{ $cbbMini['date'] }}
+                  </span>
+                  @if(($cbbMini['status'] ?? '') === '✓')
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                      {{ $cbbMini['status'] }} {{ $cbbMini['date'] }}
+                    </span>
+                  @else
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                      {{ $cbbMini['status'] }} {{ $cbbMini['date'] }}
+                    </span>
+                  @endif
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:3px 0;">
+                  <span class="score-league-tag cfb" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#059669; margin-right:6px;">CFB</span>
+                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
+                    {{ $cfbMini['date'] }}
+                  </span>
+                  @if(($cfbMini['status'] ?? '') === '✓')
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                      {{ $cfbMini['status'] }} {{ $cfbMini['date'] }}
+                    </span>
+                  @else
+                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                      {{ $cfbMini['status'] }} {{ $cfbMini['date'] }}
                     </span>
                   @endif
                 </td>
@@ -220,7 +272,7 @@
           </div>
           <div style="height:6px;"></div>
           <div class="fourcore-card" style="background:#383838;border-radius:10px;overflow:hidden;text-align:center;min-height:80px;border:2px solid #d4d4d4;box-shadow:0 2px 6px rgba(0,0,0,0.06);padding:4px;">
-            <img src="{{ asset('img/4core.png') }}" alt="4CORE Sports Network" style="width:100%;height:auto;display:block;border-radius:6px;">
+            <img src="{{ asset('img/4core.png') }}" alt="" style="width:100%;height:auto;display:block;border-radius:6px;">
           </div>
         </td>
       </tr>
@@ -228,17 +280,12 @@
 
     <!-- FOOTER -->
     <div class="email-footer" style="background:#383838;padding:14px 20px;border-radius:0 0 6px 6px;text-align:center;">
-      <div class="footer-links" style="margin-bottom:8px;">
-        <a href="#" style="color:#FF9800;font-size:10px;text-decoration:none;margin:0 8px;font-family:'Oswald',Arial,sans-serif;letter-spacing:0.06em;">Unsubscribe</a>
-        <a href="#" style="color:#FF9800;font-size:10px;text-decoration:none;margin:0 8px;font-family:'Oswald',Arial,sans-serif;letter-spacing:0.06em;">Privacy Policy</a>
-        <a href="#" style="color:#FF9800;font-size:10px;text-decoration:none;margin:0 8px;font-family:'Oswald',Arial,sans-serif;letter-spacing:0.06em;">View in Browser</a>
-        <a href="#" style="color:#FF9800;font-size:10px;text-decoration:none;margin:0 8px;font-family:'Oswald',Arial,sans-serif;letter-spacing:0.06em;">Contact Us</a>
-      </div>
       <div class="footer-legal" style="color:#ffffff;font-size:9px;line-height:1.5;">
-        © 2026 SportsData · All Rights Reserved<br>
-        You are receiving this email because you subscribed to SportsData Daily Digest.<br>
-        <a href="#" style="color:#ffffff;text-decoration:underline;">Manage Preferences</a> ·
-        <a href="#" style="color:#ffffff;text-decoration:underline;">Unsubscribe</a>
+        This notification was sent by SportsData Odds. Questions? Contact the administrator.<br>
+        <br>
+        © 2026 SportsData Odds. All rights reserved.<br>
+        <br>
+        Automated email &mdash; please do not reply. Unsubscribe or update preferences
       </div>
     </div>
 
