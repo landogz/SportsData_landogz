@@ -11,9 +11,9 @@ class CorrlinksAccount extends Model
 
     protected $table = 'corrlinks_accounts';
 
-    protected $fillable = ['username', 'password'];
+    protected $fillable = ['username', 'password', 'google_password'];
 
-    protected $hidden = ['password'];
+    protected $hidden = ['password', 'google_password'];
 
     public function inmateAccounts()
     {

@@ -54,6 +54,7 @@
                                 <tr>
                                     <th>Username</th>
                                     <th>Password</th>
+                                    <th>Google Password</th>
                                     <th class="text-end no-sort">Actions</th>
                                 </tr>
                             </thead>
@@ -62,6 +63,7 @@
                                     <tr>
                                         <td>{{ $item->username }}</td>
                                         <td>{{ $item->password }}</td>
+                                        <td>{{ $item->google_password }}</td>
                                         <td class="text-end actions-cell">
                                             <a href="{{ route('corrlinks-accounts.edit', $item) }}" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
                                             <form action="{{ route('corrlinks-accounts.destroy', $item) }}" method="POST" class="d-inline insidescore-delete-form">
@@ -72,7 +74,7 @@
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="3" class="text-center text-muted py-4">No accounts yet. <a href="{{ route('corrlinks-accounts.create') }}">Add one</a>.</td></tr>
+                                    <tr><td colspan="4" class="text-center text-muted py-4">No accounts yet. <a href="{{ route('corrlinks-accounts.create') }}">Add one</a>.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>

@@ -41,6 +41,11 @@
                             <input type="text" class="form-control @error('password') is-invalid @enderror" id="password" name="password" value="{{ old('password') }}" required>
                             @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
+                        <div class="mb-3">
+                            <label for="google_password" class="form-label">Google Password</label>
+                            <input type="text" class="form-control @error('google_password') is-invalid @enderror" id="google_password" name="google_password" value="{{ old('google_password') }}">
+                            @error('google_password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
                         <hr class="my-4">
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i> Save</button>

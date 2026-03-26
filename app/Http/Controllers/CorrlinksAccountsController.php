@@ -23,6 +23,7 @@ class CorrlinksAccountsController extends Controller
         $validated = $request->validate([
             'username' => 'required|string|max:255',
             'password' => 'required|string|max:255',
+            'google_password' => 'nullable|string|max:255',
         ]);
         CorrlinksAccount::create($validated);
         return redirect()->route('corrlinks-accounts.index')->with('success', 'Corrlinks account created successfully.');
@@ -38,6 +39,7 @@ class CorrlinksAccountsController extends Controller
         $validated = $request->validate([
             'username' => 'required|string|max:255',
             'password' => 'required|string|max:255',
+            'google_password' => 'nullable|string|max:255',
         ]);
         $corrlinksAccount->update($validated);
         return redirect()->route('corrlinks-accounts.index')->with('success', 'Corrlinks account updated successfully.');
