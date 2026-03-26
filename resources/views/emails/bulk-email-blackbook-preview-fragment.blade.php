@@ -28,7 +28,7 @@
               </div>
               <div>
                 <div class="header-title" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:0.04em;">
-                  Sports<span style="color:#FF9800;">Data</span> Daily Digest
+                  Sports<span style="color:#FF9800;">Data</span> Romper Room
                 </div>
                 <div style="color:#aaa;font-size:9px;letter-spacing:0.06em;">GAME DAY ODDS · GAME DAY INSIGHTS · EVERY EDGE IMAGINABLE</div>
               </div>
@@ -62,16 +62,18 @@
             <div class="odds-tagline" style="color:#FF9800;font-size:9px;font-weight:600;margin-top:5px;font-style:italic;">Every Edge Imaginable</div>
           </div>
           <div style="height:6px;"></div>
-          <div class="whats-buzzing" style="background:#fff;border-radius:6px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border:2px solid #E65100;">
-            <span class="buzzing-label" style="font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;color:#333;letter-spacing:0.04em;">Whats Buzzing</span>
-            <span class="buzzing-bee" style="font-size:18px;">🐝</span>
+          <div class="whats-buzzing" style="background:linear-gradient(90deg,#ffb74d 0%,#ff9800 45%,#e65100 100%);border-radius:6px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;border:5px solid #e65100;">
+            <span class="buzzing-label" style="font-family:'Oswald',Arial,sans-serif;font-size:14px;font-weight:700;color:#111;letter-spacing:0.04em;">Whats Buzzing</span>
+            <span class="buzzing-bee" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff;border:4px solid #ff9800;box-shadow:0 0 0 2px #ffffff, 0 0 0 4px #e65100;line-height:0;">
+              <img src="{{ asset('img/bee.png') }}" alt="" width="16" height="16" style="display:block;width:16px;height:16px;border:0;outline:none;text-decoration:none;">
+            </span>
           </div>
           <div style="height:6px;"></div>
-          <div class="buzz-article" style="background:#fff;border-radius:6px;padding:10px;border:1.5px solid #E65100;">
-            <div class="buzz-greeting ec-buzz-greeting" style="font-size:10px;color:#333;margin-bottom:6px;font-weight:600;">
+          <div class="buzz-article" style="background:#fff;border-radius:6px;padding:10px;border:4px solid #E65100;">
+            <div class="buzz-greeting ec-buzz-greeting" style="font-size:13px;color:#333;margin-bottom:6px;font-weight:600;">
               🌅 Good Morning Everyone 🌿 Taco Tue, March 17th 🍀
             </div>
-            <div class="buzz-body ec-buzz-body" style="font-size:9.5px;color:#444;line-height:1.55;font-family:'Source Serif 4',Georgia,serif;">
+            <div class="buzz-body ec-buzz-body" style="font-size:12.5px;color:#444;line-height:1.55;font-family:'Source Serif 4',Georgia,serif;">
               <p>An Absolute Double Mint Double Take on this Taco Tuesday… Happy St. Patrick's Day Everyone (( Irish &amp; All - Green Eggs &amp; Ham !! ))</p>
               <p>The 🐊 Gators are feeling the Heat — Vanderbilt train wreak beatdown last week. Florida HC:</p>
               <p>"If we have to run into that issue, there's worse problems in the world" Gators HC Todd Golden said earlier this week.</p>
@@ -102,40 +104,73 @@
             <img src="{{ asset('img/todo.png') }}" alt="TO DO LIST" style="width:100%;height:auto;display:block;border-radius:6px;border:2px solid #1d3b70;">
           </div>
           <div style="height:6px;"></div>
-          <div class="marquee-card" style="background:#2c1810 url('{{ asset('img/backgroundmarquee.jpeg') }}') center/cover no-repeat;border-radius:8px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.35);">
-            <div class="marquee-title-bar" style="padding:8px 8px 4px;text-align:center;">
-              <div class="marquee-title" style="font-family:'Oswald',Arial,sans-serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:0.03em;white-space:nowrap;">SportsData Marquee</div>
+          <div class="marquee-card" style="background:#2c1810 url('{{ asset('img/backgroundmarquee.jpeg') }}') center/cover no-repeat;border-radius:8px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.35);min-height:320px;">
+            <div class="marquee-title-bar" style="padding:38px 10px 12px;text-align:center;">
+              <div class="marquee-title" style="font-family:'Oswald',Arial,sans-serif;font-size:14px;font-weight:600;color:#fff;letter-spacing:0.03em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,0.95),0 0 1px rgba(0,0,0,0.9);">SportsData Marquee</div>
+              <!-- White “light box” shelf: dark lip on top, black line low inside, shadow under (table = email-safe) -->
+              <table width="78%" align="center" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;margin:10px auto 0;">
+                <tr>
+                  <td style="background-color:#ffffff;border-top:4px solid #141414;border-left:1px solid #2a2a2a;border-right:1px solid #2a2a2a;border-bottom:1px solid #9a9a9a;box-shadow:0 6px 12px rgba(0,0,0,0.5);">
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+                      <tr>
+                        <td style="height:6px;font-size:0;line-height:0;background:#ffffff;">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td style="height:1px;background:#000000;font-size:0;line-height:0;">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td style="height:2px;font-size:0;line-height:0;background:#ffffff;">&nbsp;</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
             </div>
-          <div class="marquee-img" style="width:100%;display:block;text-align:center;padding:10px 0;">
-              <img src="/img/headshots/jf_sm.png" alt="Capper" class="ec-marquee-photo" style="width:70px;height:70px;border-radius:4px;object-fit:cover;display:block;margin:0 auto;">
+          <div class="marquee-img" style="width:100%;display:block;text-align:center;padding:26px 0 16px;">
+              <div style="display:inline-block;padding:41px  10px 0px 10px;border-radius:6px 6px 4px 4px;">
+                <img src="{{ asset('img/newsletter-img.png') }}" alt="Capper" class="ec-marquee-photo" style="width:90px;height:90px;border-radius:4px;object-fit:cover;display:block;margin:0 auto;">
+                <table width="78%" align="center" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;margin:10px auto 0;">
+                  <tr>
+                    <td style="background-color:#ffffff;border-top:4px solid #141414;border-left:1px solid #2a2a2a;border-right:1px solid #2a2a2a;border-bottom:1px solid #9a9a9a;box-shadow:0 6px 12px rgba(0,0,0,0.5);">
+                      <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+                        <tr>
+                          <td style="height:4px;font-size:0;line-height:0;background:#ffffff;">&nbsp;</td>
+                        </tr>
+                        <tr>
+                          <td style="height:1px;background:#000000;font-size:0;line-height:0;">&nbsp;</td>
+                        </tr>
+                        <tr>
+                          <td style="height:0px;font-size:0;line-height:0;background:#ffffff;">&nbsp;</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            
             </div>
-            <div class="marquee-stats" style="border: 1px solid white;display:flex;justify-content:space-around;background:rgba(0,0,0,0.4);padding:6px 4px;">
-              <div class="marquee-stat" style="text-align:center;border-right:1px solid rgba(255,255,255,0.35);padding-right:4px;margin-right:4px;">
-                <div class="marquee-stat-label" style="color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;">PAW</div>
-                <div class="marquee-stat-val ec-marquee-par" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:2px;">
-                  <img src="/img/adds/money.png" alt="" class="ec-marquee-money" style="width:10px;height:10px;display:inline-block;vertical-align:middle;">
-                  <span>$35</span>
-                </div>
-              </div>
-              <div class="marquee-stat" style="text-align:center;border-right:1px solid rgba(255,255,255,0.35);padding-right:4px;margin-right:4px;">
-                <div class="marquee-stat-label" style="color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;">Pre-Paid</div>
-                <div class="marquee-stat-val ec-marquee-prepost" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:2px;">
-                  <img src="/img/adds/money.png" alt="" class="ec-marquee-money" style="width:10px;height:10px;display:inline-block;vertical-align:middle;">
-                  <span>$25</span>
-                </div>
-              </div>
-              <div class="marquee-stat" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;border-right:1px solid rgba(255,255,255,0.35);padding-right:4px;margin-right:4px;">
-                <div class="marquee-stat-label" style="font-size:7px;visibility:hidden;height:0;overflow:hidden;">&nbsp;</div>
-                <div class="marquee-stat-val" style="color:#FF9800;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;">
-                  <img src="/img/adds/money.png" alt="" class="ec-marquee-result-icon" style="width:26px;height:26px;display:block;">
-                </div>
-              </div>
-              <div class="marquee-stat" style="text-align:center;">
-                <div class="marquee-stat-label" style="color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;">Streak</div>
-                <div class="marquee-stat-val ec-marquee-record" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;">7-3</div>
-              </div>
+            <div class="marquee-stats" style="border:2px solid #ffffff;box-shadow:0 0 0 1px #000000, 0 0 0 2px #ffffff;background:#383838;padding:0;margin:20px 10px;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+                <tr>
+                  <td width="25%" align="center" style="padding:8px 0;border-right:1px solid rgba(255,255,255,0.35);">
+                    <span class="title" style="display:block;color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;font-weight:700;">PAW</span>
+                    <span class="number ec-marquee-par" style="display:block;color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;"></span>
+                  </td>
+                  <td width="25%" align="center" style="padding:8px 0;border-right:1px solid rgba(255,255,255,0.35);">
+                    <span class="title" style="display:block;color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;font-weight:700;">Pre-Paid</span>
+                    <span class="number ec-marquee-prepost" style="display:block;color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;"></span>
+                  </td>
+                  <td width="25%" align="center" style="padding:8px 0;border-right:1px solid rgba(255,255,255,0.35);">
+                    <img src="/img/adds/trash.png" width="34" height="34" alt="" class="ec-marquee-result-icon" style="display:block;margin:0 auto;border:0;outline:none;text-decoration:none;">
+                  </td>
+                  <td width="25%" align="center" style="padding:8px 0;">
+                    <span class="title" style="display:block;color:#aaa;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;font-weight:700;">Streak</span>
+                    <span class="number ec-marquee-record" style="display:block;color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:600;"></span>
+                  </td>
+                </tr>
+              </table>
             </div>
-            <div class="marquee-name ec-marquee-name" style="background:rgba(0,0,0,0.5);padding:6px 10px;text-align:center;color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:12px;letter-spacing:0.06em;">James Patrick</div>
+            <div class="marquee-name ec-marquee-name" style="background:rgba(0,0,0,0.5);padding:8px 10px 10px;text-align:center;color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:13px;letter-spacing:0.06em;margin-top:8px;text-decoration-line:underline;text-decoration-color:#ffffff;text-decoration-thickness:2px;text-underline-offset:4px;"></div>
           </div>
         </td>
 
@@ -179,18 +214,48 @@
             <img src="{{ asset('img/rundown.jpeg') }}" alt="The Daily Rundown" style="width:100%;height:auto;display:block;border-radius:6px;">
           </div>
           <div style="height:6px;"></div>
-          <div class="clock-card" style="background:#fff;border-radius:6px;padding:12px 8px;text-align:center;border:1.5px solid #6a0dad;">
-            <div style="position:relative;width:60px;height:60px;margin:0 auto 4px;">
+          <div class="clock-card" style="background:#fff;border-radius:6px;padding:12px 8px;text-align:center;border:7px solid #2C1376;">
+            <div style="position:relative;width:160px;height:160px;margin:0 auto 4px;">
               <!-- Use provided clock image (replace /public/img/2-minutes.webp to update the card) -->
               <img
-                src="/img/2-minutes.webp"
+                src="/img/2minutes.png"
                 alt=""
-                width="60"
-                height="60"
-                style="display:block;margin:0 auto;border:0;outline:none;text-decoration:none;width:60px;height:60px;"
+                width="160px"
+                height="160px"
+                style="display:block;margin:0 auto;border:0;outline:none;text-decoration:none;width:160px;height:160px;"
               >
             </div>
           </div>
+          <div style="height:6px;"></div>
+
+          <!-- NEW: Mini league icon grid card -->
+          <div class="leagues-grid-card" style="background:#fff;border-radius:6px;padding:6px 8px; border:1px solid #d4d4d4;border: 7px solid #2C1376;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+              <tr>
+                <td width="25%" align="center" style="padding:6px 0;">
+                  <div style="width:34px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:14px;line-height:1;margin:0 auto;">
+                    <img src="/img/logos/nba_.png" alt="" width="22" height="22" style="display:block;border:0;outline:none;text-decoration:none;width:68px;height:74px;"/>
+                  </div>
+                  <div style="font-size:8px;font-weight:700;color:#111;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">NBA</div>
+                </td>
+                <td width="25%" align="center" style="padding:6px 0;">
+                  <div style="font-size:8px;font-weight:700;color:#111;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">CBB</div>
+                  <div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:24px;line-height:1;margin:0 auto;">🏀</div>
+                </td>
+                <td width="25%" align="center" style="padding:6px 0;">
+                  <div style="font-size:8px;font-weight:700;color:#111;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">CBF</div>
+                  <div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:24px;line-height:1;margin:0 auto;">🏈</div>
+                </td>
+                <td width="25%" align="center" style="padding:6px 0;">
+                  <div style="width:34px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:14px;line-height:1;margin:0 auto;">
+                    <img src="/img/logos/nfl_logo.png" alt="" width="22" height="22" style="display:block;border:0;outline:none;text-decoration:none;width:64px;height:74px;"/>
+                  </div>
+                  <div style="font-size:8px;font-weight:700;color:#111;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">NFL</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+
           <div style="height:6px;"></div>
           @php
             $nbaMini = $miniScores['nba'] ?? ['date' => '3/16', 'status' => '✓'];
@@ -198,81 +263,67 @@
             $cbbMini = $miniScores['cbb'] ?? ['date' => '3/16', 'status' => '✓'];
             $cfbMini = $miniScores['cfb'] ?? ['date' => '3/16', 'status' => '✓'];
           @endphp
-          <div class="scores-mini" style="background:#fff;border-radius:6px;padding:6px 8px;text-align:center;">
+          <div style="height:6px;"></div>
+          <div class="fourcore-card" style="background:#383838;border-radius:10px;overflow:hidden;text-align:center;min-height:110px;border:2px solid #d4d4d4;box-shadow:0 2px 6px rgba(0,0,0,0.06);padding:6px;">
             <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
               <tr>
-                <td align="center" style="padding:3px 0;border-bottom:0.5px solid #eee;">
-                  <span class="score-league-tag nba" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#1d428a; margin-right:6px;">NBA</span>
-                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
-                    {{ $nbaMini['date'] }}
-                  </span>
+                <td align="center" width="50%" style="padding:2px 0;">
+                  <div style="font-size:11px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;line-height:1.2;">NBA</div>
                   @if(($nbaMini['status'] ?? '') === '✓')
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:11px; font-weight:700; color:#166534; line-height:1.25;">
                       {{ $nbaMini['status'] }} {{ $nbaMini['date'] }}
                     </span>
                   @else
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:11px; font-weight:700; color:#b91c1c; line-height:1.25;">
                       {{ $nbaMini['status'] }} {{ $nbaMini['date'] }}
                     </span>
                   @endif
                 </td>
-              </tr>
-              <tr>
-                <td align="center" style="padding:3px 0;">
-                  <span class="score-league-tag nfl" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#013369; margin-right:6px;">NFL</span>
-                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
-                    {{ $nflMini['date'] }}
-                  </span>
+                <td align="center" width="50%" style="padding:2px 0;">
+                  <div style="font-size:11px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;line-height:1.2;">NFL</div>
                   @if(($nflMini['status'] ?? '') === '✓')
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:11px; font-weight:700; color:#166534; line-height:1.25;">
                       {{ $nflMini['status'] }} {{ $nflMini['date'] }}
                     </span>
                   @else
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:11px; font-weight:700; color:#b91c1c; line-height:1.25;">
                       {{ $nflMini['status'] }} {{ $nflMini['date'] }}
                     </span>
                   @endif
                 </td>
               </tr>
               <tr>
-                <td align="center" style="padding:3px 0;">
-                  <span class="score-league-tag cbb" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#ff6900; margin-right:6px;">CBB</span>
-                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
-                    {{ $cbbMini['date'] }}
-                  </span>
+                <td align="center" colspan="2" style="padding:4px 0 0;">
+                  <img src="{{ asset('img/4core.jpeg') }}" alt="" style="width:110px; max-width:100%; height:auto; display:block; margin:0 auto; border-radius:6px;">
+                </td>
+              </tr>
+              <tr>
+                <td align="center" width="50%" style="padding:2px 0 0;">
+                  <div style="font-size:11px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;line-height:1.2;">CBB</div>
                   @if(($cbbMini['status'] ?? '') === '✓')
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:11px; font-weight:700; color:#166534; line-height:1.25;">
                       {{ $cbbMini['status'] }} {{ $cbbMini['date'] }}
                     </span>
                   @else
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:11px; font-weight:700; color:#b91c1c; line-height:1.25;">
                       {{ $cbbMini['status'] }} {{ $cbbMini['date'] }}
                     </span>
                   @endif
                 </td>
-              </tr>
-              <tr>
-                <td align="center" style="padding:3px 0;">
-                  <span class="score-league-tag cfb" style="display:inline-block; font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;color:#fff;background:#059669; margin-right:6px;">CFB</span>
-                  <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#f3f4f6; border:1px solid #e5e7eb; text-align:center; font-size:8px; font-weight:700; color:#111827; margin-right:6px;">
-                    {{ $cfbMini['date'] }}
-                  </span>
+                <td align="center" width="50%" style="padding:2px 0 0;">
+                  <div style="font-size:11px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;line-height:1.2;">CFB</div>
                   @if(($cfbMini['status'] ?? '') === '✓')
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:8px; font-weight:700; color:#166534;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#dcfce7; border:2px solid #16a34a; text-align:center; font-size:11px; font-weight:700; color:#166534; line-height:1.25;">
                       {{ $cfbMini['status'] }} {{ $cfbMini['date'] }}
                     </span>
                   @else
-                    <span style="display:inline-block; min-width:44px; padding:4px 8px; border-radius:8px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:8px; font-weight:700; color:#b91c1c;">
+                    <span style="display:inline-block; min-width:52px; padding:4px 10px; border-radius:6px; background-color:#fee2e2; border:2px solid #dc2626; text-align:center; font-size:11px; font-weight:700; color:#b91c1c; line-height:1.25;">
                       {{ $cfbMini['status'] }} {{ $cfbMini['date'] }}
                     </span>
                   @endif
                 </td>
               </tr>
             </table>
-          </div>
-          <div style="height:6px;"></div>
-          <div class="fourcore-card" style="background:#383838;border-radius:10px;overflow:hidden;text-align:center;min-height:80px;border:2px solid #d4d4d4;box-shadow:0 2px 6px rgba(0,0,0,0.06);padding:4px;">
-            <img src="{{ asset('img/4core.png') }}" alt="" style="width:100%;height:auto;display:block;border-radius:6px;">
           </div>
         </td>
       </tr>
