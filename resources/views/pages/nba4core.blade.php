@@ -261,9 +261,13 @@ a:hover{
     }
 
     /* Hide Play On text on mobile, show only logo */
-    .nba-container22 .nba-text048 {
+    .nba-container22 .nba-text048, .nba-container20 .nba-text044 {
         display: none !important;
     }
+    .foe-column {
+        padding-left: 0px !important;
+    }
+    
 
     .nba-text051 {
         margin-top: 0;
@@ -1002,7 +1006,7 @@ a:hover{
                          }
                      @endphp
                      @if($foeTeam)
-                         <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                         <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                              <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
                              <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
                          </div>
@@ -1033,7 +1037,7 @@ a:hover{
                          }
                      @endphp
                      @if($foePlayTeam)
-                         <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                         <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                              <img alt="Play On" src="{{ asset($foePlayTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
                              <span class="nba-text048" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</span>
                          </div>
@@ -1158,7 +1162,7 @@ a:hover{
                              }
                          @endphp
                          @if($foeTeam)
-                             <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                             <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                                  <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
                                  <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
                              </div>
@@ -1309,7 +1313,7 @@ a:hover{
                              }
                          @endphp
                          @if($foeTeam)
-                             <div style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
+                             <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                                  <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
                                  <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
                              </div>
