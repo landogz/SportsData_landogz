@@ -728,7 +728,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
 
     /**
      * Build league-specific plain-text output for Inmate Exchange.
-     * Formats: ncaab (header only at top), ncaafb (same + "!\n" after each block), nba (header row per block), nfl (same as ncaab), nhl (Gline), mlb (Pitcher, Rline, 1st5L, F5Sc), soccer (Open, Match, OU, Draw, Goal, Public%, ATS), wnba (NCAAB-style + ATS, tighter widths), golf (Golfer, 1HRnds, 1HSc, Final).
+     * Formats: ncaab (header only at top), ncaafb (same + "!\n" after each block), nba (header row per block), nfl (same as ncaab), nhl (Gline), mlb (header row per game: time + Pitcher/Open/…; rot + 3-letter team + pitcher name), soccer (Open, Match, OU, Draw, Goal, Public%, ATS), wnba (NCAAB-style + ATS, tighter widths), golf (Golfer, 1HRnds, 1HSc, Final).
      */
     protected function buildInmateExchangeOutput(array $filtered, array $lines, callable $na, string $format, bool $includeFinalScore = true): string
     {
@@ -875,29 +875,106 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
 
         if ($format === 'mlb') {
-            $w = ['numName' => 11, 'pitcher' => 7, 'open' => 5, 'current' => 7, 'line' => 9, 'f5l' => 6, 'f5sc' => 7, 'public' => 8, 'ats' => 10];
-            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
-            $lines[] = sprintf(
-                "%-{$w['numName']}s %-{$w['pitcher']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                $firstTimeStr, 'Pitcher', 'Open', 'Current', 'Rline', '1st5L', 'F5Sc', 'FScore', ''
-            );
-            $index = 0;
-            foreach ($filtered as $pair) {
-                $timeStr = $getTime($pair);
-                if ($index > 0) {
-                    $lines[] = $timeStr;
+            $getMlbTime = function ($pair) {
+                $raw = $pair[0]->event_datetime_input ?? null;
+                if ($raw) {
+                    return Carbon::parse($raw, 'America/New_York')->format('h:iA') . ' EST';
                 }
+                $t = $pair[0]->time_input ?? '';
+                $t = preg_replace('/\s+([AP]M)\b/i', '$1', $t);
+                if ($t !== '' && !preg_match('/\bE[SD]T\b/i', $t)) {
+                    $t .= ' EST';
+                }
+
+                return $t;
+            };
+            $getMlbRotAbbr = function ($row) {
+                $abbr = trim((string)($row->team_abbreviation ?? ''));
+                if ($abbr === '') {
+                    $lettersOnly = preg_replace('/[^A-Za-z]/', '', (string)($row->team_name ?? ''));
+                    $abbr = strtoupper(substr($lettersOnly, 0, 3));
+                } else {
+                    $abbr = strtoupper(substr($abbr, 0, 3));
+                }
+
+                return trim((string)($row->rot ?? '')) . ' ' . $abbr;
+            };
+            // Fixed widths: col1 fits game time OR "901 WAS" (same width → Open/Current/Rline align).
+            // %-W.Ws truncates long strings so pitcher names cannot push odds columns.
+            $w = ['timeOrRot' => 14, 'pitcher' => 20, 'open' => 6, 'current' => 8, 'line' => 12, 'f5l' => 8, 'f5sc' => 6, 'ats' => 8];
+            $wFscore = 7;
+            $tW = $w['timeOrRot'];
+            $pW = $w['pitcher'];
+            $oW = $w['open'];
+            $cW = $w['current'];
+            $lW = $w['line'];
+            $f5lW = $w['f5l'];
+            $f5sW = $w['f5sc'];
+            $aW = $w['ats'];
+            $mlbRow = function (
+                string $c1,
+                string $pitcher,
+                string $open,
+                string $current,
+                string $line,
+                string $f5l,
+                string $f5sc,
+                string $fscore,
+                string $ats
+            ) use ($tW, $pW, $oW, $cW, $lW, $f5lW, $f5sW, $wFscore, $aW) {
+                return sprintf(
+                    "%-{$tW}.{$tW}s %-{$pW}.{$pW}s %-{$oW}.{$oW}s %-{$cW}.{$cW}s %-{$lW}.{$lW}s %-{$f5lW}.{$f5lW}s %-{$f5sW}.{$f5sW}s %-{$wFscore}.{$wFscore}s %-{$aW}.{$aW}s",
+                    $c1,
+                    $pitcher,
+                    $open,
+                    $current,
+                    $line,
+                    $f5l,
+                    $f5sc,
+                    $fscore,
+                    $ats
+                );
+            };
+            $index = 0;
+            $total = count($filtered);
+            foreach ($filtered as $pair) {
+                $timeStr = $getMlbTime($pair);
+                $lines[] = $mlbRow(
+                    $timeStr,
+                    'Pitcher',
+                    'Open',
+                    'Current',
+                    'Rline',
+                    '1st5L',
+                    'F5Sc',
+                    'FScore',
+                    'ATS'
+                );
                 foreach ($pair as $row) {
                     $d = $getRowData($row);
-                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                    $pitcher = '';
-                    $lines[] = sprintf(
-                        "%-{$w['numName']}s %-{$w['pitcher']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                        $d['numName'], $pitcher, $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $na($row->final_score ?? ''), $d['ats']
+                    $rotAbbr = $getMlbRotAbbr($row);
+                    $pitcher = $na($row->pitcher_full_name ?? $row->pitcher_name ?? '');
+                    $fscore = '';
+                    if ($includeFinalScore) {
+                        $fscore = $na($row->final_score ?? '');
+                    }
+                    $lines[] = $mlbRow(
+                        $rotAbbr,
+                        $pitcher,
+                        $d['open'],
+                        $d['current'],
+                        $d['mline'],
+                        $d['firstH'],
+                        $d['f5sc'],
+                        $fscore,
+                        $d['ats']
                     );
                 }
+                $isLast = ($index === $total - 1);
                 $lines[] = '';
-                $lines[] = '';
+                if (!$isLast) {
+                    $lines[] = '';
+                }
                 $index++;
             }
             $lines[] = 'thanks and be safe';

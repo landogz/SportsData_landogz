@@ -59,6 +59,8 @@ Implementation: `App\Http\Controllers\OddsController::generateOddsText()`, `buil
 
 ## MLB
 
-- **Header:** First game time, then `Pitcher`, `Open`, `Current`, `Rline`, `1st5L`, `F5Sc`, `FScore`, ATS. (Pitcher column present; we do not have pitcher data so it is blank.)
-- **Column widths:** numName 11, pitcher 7, open 5, current 7, line 9, f5l 6, f5sc 7, public 8, ats 10.
-- Block structure like NCAAB (header only at top, two blank lines between games). FScore from `final_score` when available.
+- **Header:** One header row **per game** (same pattern as NBA): first column = game time (`h:iA EST` from `event_datetime_input` in America/New_York), then `Pitcher`, `Open`, `Current`, `Rline`, `1st5L`, `F5Sc`, `FScore`, `ATS`. (`FScore` is blank in data rows when `includeFinalScore` is false or no score.)
+- **Team column:** Rotation + space + 3-letter team (`team_abbreviation`, or first three letters of `team_name` if missing), e.g. `907 SFG`.
+- **Pitcher:** `pitcher_full_name`, else `pitcher_name`.
+- **Column widths (fixed):** timeOrRot 14 (game time or `901 WAS`), pitcher 30, open 6, current 8, line 12, f5l 8, f5sc 6, fscore 7, ats 8. All values truncated/padded with `sprintf` so odds columns stay aligned.
+- **Blocks:** Two team rows per game; two blank lines between games; last block has one blank line before `thanks and be safe`.
