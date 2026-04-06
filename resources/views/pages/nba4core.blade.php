@@ -260,8 +260,12 @@ a:hover{
         padding-bottom: 0 !important;
     }
 
-    /* Hide Play On text on mobile, show only logo */
-    .nba-container22 .nba-text048, .nba-container20 .nba-text044 {
+    /* Hide Play On opponent name on mobile, show only logo (do not use .nba-container20 — same class wraps Line/Foe/Home) */
+    .nba-container22 .nba-text048 {
+        display: none !important;
+    }
+    /* Foe column only: hide team name span, keep logo (Line/Home use h1.nba-text044 without .foe-column) */
+    .nba-container20 .foe-column .nba-text044 {
         display: none !important;
     }
     .foe-column {

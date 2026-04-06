@@ -807,12 +807,13 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
                 if ($hasFinalScore) {
+                    // Match NCAAB when finals exist: Open, Current, Mline, 1HSc, FScore, ATS — no (1st HL) so 1HSc column aligns and half-time scores show.
                     $header = $index === 0
-                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'FScore', 'ATS')
-                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '', '');
+                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '1HSc', 'FScore', 'ATS')
+                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '');
                 } else {
                     $header = $index === 0
-                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', '')
+                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'ATS')
                         : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '');
                 }
                 $lines[] = rtrim($header);
@@ -822,8 +823,8 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     if ($hasFinalScore) {
                         $fscore = $na($row->final_score ?? '');
                         $lines[] = sprintf(
-                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
-                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $fscore, $d['ats']
+                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
+                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['f5sc'], $fscore, $d['ats']
                         );
                     } else {
                         $lines[] = sprintf(
