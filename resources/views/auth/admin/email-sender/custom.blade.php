@@ -3,7 +3,7 @@
 @section('content')
 <style>
   .email-custom-wrap{padding:1rem;}
-  .email-custom-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:1.5rem;align-items:flex-start;}
+  .email-custom-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:1.5rem;align-items:flex-start;max-width:100%;}
   .email-custom-card{background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.06);border:1px solid #e5e7eb;overflow:hidden;}
   .email-custom-card-header{padding:0.85rem 1.1rem;border-bottom:1px solid #e5e7eb;background:linear-gradient(90deg,#0f172a,#1e293b);color:#f9fafb;display:flex;align-items:center;justify-content:space-between;}
   .email-custom-card-header h2{margin:0;font-size:1rem;font-weight:600;}
@@ -16,8 +16,9 @@
   .email-custom-field textarea{width:100%;border-radius:8px;border:1px solid #d1d5db;padding:0.4rem 0.55rem;font-size:0.84rem;}
   .email-custom-field textarea{min-height:80px;resize:vertical;}
   .email-custom-hint{font-size:0.75rem;color:#6b7280;margin-top:0.25rem;}
-  .email-preview-frame{background:#e5e7eb;padding:0.75rem;}
-  .email-preview-inner{background:#e8e4de;border-radius:8px;overflow:hidden;max-height:80vh;overflow:auto;}
+  .email-preview-frame{background:#e5e7eb;padding:0.75rem;overflow-x:auto;min-width:0;}
+  .email-preview-inner{background:#e8e4de;border-radius:8px;overflow-x:auto;overflow-y:auto;max-height:80vh;min-width:0;}
+  .email-preview-inner .email-container{max-width:1200px;}
   .email-custom-hidden{display:none;}
   .email-custom-send-btn{width:100%; margin-top:1rem;}
   .email-custom-loading-overlay{
@@ -57,11 +58,6 @@
   }
 </style>
 
-@php
-  $hour = now()->hour;
-  $ecHeaderGreeting = $hour < 12 ? 'Good Morning' : ($hour < 18 ? 'Good Afternoon' : 'Good Evening');
-@endphp
-
 <div class="pagetitle">
   <h1>Custom Email Template Preview</h1>
   <nav>
@@ -99,7 +95,7 @@
 
           <div class="email-custom-field">
             <label>Subject <small>(required)</small></label>
-            <input type="text" name="subject" id="customEmailSubject" value="SportsData ODDS Daily Digest" required>
+            <input type="text" name="subject" id="customEmailSubject" value="SportsData" required>
           </div>
 
           <textarea id="customEmailBody" name="body" class="email-custom-hidden"></textarea>
@@ -146,7 +142,7 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       <div class="email-custom-card-body email-preview-frame">
         <div class="email-preview-inner">
           {{-- Inline preview HTML --}}
-          {!! view('emails.bulk-email-blackbook-preview-fragment', ['miniScores' => $miniScores ?? []])->render() !!}
+          {!! view('emails.bulk-email-blackbook-preview-fragment')->render() !!}
         </div>
       </div>
     </div>
@@ -175,31 +171,14 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       apply();
     };
 
-    // Keep header greeting/date in sync with the user's local time.
-    // This matters because the admin page can stay open while the time changes.
+    // SDXperts header short date (MM/DD) in sync with the user's local time.
     const syncHeaderGreetingDateToNow = () => {
       const d = new Date();
-      const hour = d.getHours();
-      const greeting = hour < 12 ? 'Good Morning' : (hour < 18 ? 'Good Afternoon' : 'Good Evening');
-
-      // Example output: "Thursday, March 19, 2026"
-      const dateLine = d.toLocaleDateString('en-US', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      });
-
-      const greetingInput = document.getElementById('ec-header-greeting');
-      if (greetingInput) greetingInput.value = greeting;
-      document.querySelectorAll('.ec-header-greeting').forEach(el => { el.innerHTML = greeting; });
-
-      const dateInput = document.getElementById('ec-header-date');
-      if (dateInput) dateInput.value = dateLine;
-      document.querySelectorAll('.ec-header-date').forEach(el => { el.textContent = dateLine; });
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const sdxShort = mm + '/' + dd;
+      document.querySelectorAll('.ec-sdxperts-header-date').forEach(el => { el.textContent = sdxShort; });
     };
-
-    bindText('ec-header-greeting', '.ec-header-greeting');
     bindText('ec-buzz-greeting', '.ec-buzz-greeting');
     bindText('ec-buzz-body', '.ec-buzz-body', (val) => {
       const escaped = val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -367,7 +346,104 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       syncHeaderTitleToSubject();
     }
 
-    // Auto-fill marquee from /fetch-data when available
+    /** Same featured-match slots as homepage (home.blade.php /fetch-data handler). */
+    function applyEmailFeaturedMatches(d) {
+      if (!d) return;
+      const $ = (id) => document.getElementById(id);
+      const safe = (v) => (v === null || v === undefined) ? '' : String(v);
+
+      const locs = [null, d.loc1, d.loc2, d.loc3, d.loc4];
+      const awayImages = [null, d.team1awayImage, d.team2awayImage, d.team3awayImage, d.team4awayImage];
+      const homeImages = [null, d.team1homeImage, d.team2homeImage, d.team3homeImage, d.team4homeImage];
+      const avatars = [null, d.EcapersName1Avatar, d.EcapersName2Avatar, d.EcapersName3Avatar, d.EcapersName4Avatar];
+      const capperUrls = [null, d.CapperUrl1, d.CapperUrl2, d.CapperUrl3, d.CapperUrl4];
+      const adsKeys = ['ADS1', 'ADS2', 'ADS3', 'ADS4', 'ADS5'];
+
+      for (let n = 1; n <= 4; n++) {
+        const setText = (id, v) => { const el = $(id); if (el) el.textContent = safe(v); };
+
+        setText('ec-away' + n + 'location', d['away' + n + 'location']);
+        setText('ec-away' + n + 'nickname', d['away' + n + 'nickname']);
+        setText('ec-home' + n + 'location', d['home' + n + 'location']);
+        setText('ec-home' + n + 'nickname', d['home' + n + 'nickname']);
+        setText('ec-sdx' + n + '_position', d['sdx' + n + '_position']);
+        setText('ec-sdx' + n + 'FirstName', d['sdx' + n + 'FirstName']);
+        setText('ec-sdx' + n + 'LastName', d['sdx' + n + 'LastName']);
+        setText('ec-sdx' + n + 'streak', d['sdx' + n + 'streak']);
+
+        const awayImg = $('ec-teamaway' + (n + 1));
+        const homeImg = $('ec-teamhome' + (n + 1));
+        if (awayImg && locs[n]) {
+          awayImg.setAttribute('src', '/img/' + locs[n] + awayImages[n]);
+        }
+        if (homeImg && locs[n]) {
+          homeImg.setAttribute('src', '/img/' + locs[n] + homeImages[n]);
+        }
+
+        const capImg = $('ec-maincapper-image' + (n + 1));
+        if (capImg && avatars[n]) {
+          capImg.setAttribute('src', '/img/headshots/' + avatars[n]);
+        }
+
+        const capUrl = $('ec-CapperUrl' + n);
+        if (capUrl && capperUrls[n]) {
+          capUrl.setAttribute('href', capperUrls[n]);
+        }
+
+        const rk = 'result' + n;
+        const resVal = d[rk];
+        const hasResult = resVal !== null && resVal !== undefined && String(resVal).trim() !== '';
+
+        const imgEl = $('ec-result' + n);
+        const textWrap = $('ec-result' + n + '_text');
+        const pawEl = $('ec-sdx' + n + 'paw');
+
+        if (hasResult) {
+          let resultImage = '';
+          if (resVal === 'win') resultImage = 'money.png';
+          else if (resVal === 'loss') resultImage = 'trash.png';
+          else if (resVal === 'rain') resultImage = 'rain.png';
+          else if (resVal === 'rain1') resultImage = 'rain1.png';
+          else if (resVal === 'push') resultImage = 'push.png';
+          if (imgEl && resultImage) {
+            imgEl.setAttribute('src', '/img/adds/' + resultImage);
+            imgEl.style.display = 'block';
+          }
+          if (textWrap) textWrap.style.display = 'none';
+        } else {
+          if (imgEl) imgEl.style.display = 'none';
+          if (textWrap) textWrap.style.display = 'block';
+          if (pawEl) pawEl.textContent = '$' + safe(d['sdx' + n + 'paw']);
+        }
+
+        const fn = d['sdx' + n + 'FirstName'];
+        const displayEl = $('ec-display' + n);
+        const adsEl = $('ec-ads' + n);
+        const adsImg = $('ec-ads' + n + '_image');
+
+        if (adsKeys.indexOf(fn) !== -1) {
+          if (adsImg) adsImg.setAttribute('src', '/img/adds/' + fn + '.png');
+          if (adsEl) adsEl.style.display = 'block';
+          if (displayEl) displayEl.style.display = 'none';
+        } else {
+          if (adsEl) adsEl.style.display = 'none';
+          if (displayEl) displayEl.style.display = 'table';
+        }
+
+        const goUrl = capperUrls[n];
+        if (goUrl) {
+          ['ec-display' + n, 'ec-ads' + n].forEach((bid) => {
+            const el = $(bid);
+            if (el) {
+              el.style.cursor = 'pointer';
+              el.onclick = function () { window.location.href = goUrl; };
+            }
+          });
+        }
+      }
+    }
+
+    // Auto-fill marquee + featured matches from /fetch-data when available
     try {
       fetch("{{ url('/fetch-data') }}")
         .then(r => r.ok ? r.json() : Promise.reject(r))
@@ -448,9 +524,78 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
               });
             }
           }
+
+          applyEmailFeaturedMatches(first);
         })
         .catch(() => {});
     } catch(e) {}
+
+    /** 4 Core score column (homepage container_score1 + handleSelection_sport → get_sport_data). */
+    function applyEmailCoreScore(sport) {
+      if (!sport || sport === 'alltime') return;
+      const url = "{{ url('/get_sport_data') }}?sport=" + encodeURIComponent(sport);
+      fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(r => r.ok ? r.json() : Promise.reject(r))
+        .then((resp) => {
+          if (resp.status !== 200 || !resp.data) return;
+          const d = resp.data;
+          const winEl = document.getElementById('ec-core-win');
+          const lossEl = document.getElementById('ec-core-loss');
+          const profitEl = document.getElementById('ec-core-profit');
+          const dateEl = document.getElementById('ec-core-date');
+          if (winEl) winEl.textContent = d.win != null ? String(d.win) : '';
+          if (lossEl) lossEl.textContent = d.loss != null ? String(d.loss) : '';
+          if (profitEl) profitEl.textContent = d.profit != null ? String(d.profit) : '';
+          if (dateEl && d.sport === '4core') dateEl.textContent = '4 Square FB 2025';
+        })
+        .catch(() => {});
+    }
+
+    const coreSelect = document.getElementById('ec-core-format');
+    if (coreSelect) {
+      coreSelect.addEventListener('change', function () {
+        if (this.value === 'alltime') {
+          window.location.href = "{{ url('/alltime') }}";
+          return;
+        }
+        applyEmailCoreScore(this.value);
+      });
+      applyEmailCoreScore(coreSelect.value || '4core');
+    }
+
+    /** 2 Mins Reports (homepage minutes_* + handleSelection_sport else-branch → get_sport_data). */
+    function applyEmail2MinsScore(sport) {
+      if (!sport || sport === 'alltime') return;
+      const url = "{{ url('/get_sport_data') }}?sport=" + encodeURIComponent(sport);
+      fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(r => r.ok ? r.json() : Promise.reject(r))
+        .then((resp) => {
+          if (resp.status !== 200 || !resp.data) return;
+          const d = resp.data;
+          if (d.sport === '4core') return;
+          const winEl = document.getElementById('ec-minutes-win');
+          const lossEl = document.getElementById('ec-minutes-loss');
+          const profitEl = document.getElementById('ec-minutes-profit');
+          const dateEl = document.getElementById('ec-minutes-date');
+          if (winEl) winEl.textContent = d.win != null ? String(d.win) : '';
+          if (lossEl) lossEl.textContent = d.loss != null ? String(d.loss) : '';
+          if (profitEl) profitEl.textContent = d.profit != null ? String(d.profit) : '';
+          if (dateEl && d.date) dateEl.textContent = '2 Mins Reports ' + d.date;
+        })
+        .catch(() => {});
+    }
+
+    const twoMinsSelect = document.getElementById('ec-2mins-format');
+    if (twoMinsSelect) {
+      twoMinsSelect.addEventListener('change', function () {
+        if (this.value === 'alltime') {
+          window.location.href = "{{ url('/alltime') }}";
+          return;
+        }
+        applyEmail2MinsScore(this.value);
+      });
+      applyEmail2MinsScore(twoMinsSelect.value || 'NBA');
+    }
   })();
 </script>
 @endsection
