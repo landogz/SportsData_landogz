@@ -98,6 +98,29 @@
                                 @error('corrlinks_account_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
                         </div>
+                        <div class="card-head mt-2 mb-3" style="border-radius:8px;"><i class="bi bi-credit-card me-2"></i>Payment</div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="payment_date" class="form-label">Payment date</label>
+                                <input type="date" class="form-control @error('payment_date') is-invalid @enderror" id="payment_date" name="payment_date" value="{{ old('payment_date', $inmateAccount->payment_date?->format('Y-m-d')) }}">
+                                @error('payment_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="payment_method" class="form-label">Payment method</label>
+                                <select class="form-select @error('payment_method') is-invalid @enderror" id="payment_method" name="payment_method">
+                                    <option value="">— Select —</option>
+                                    @foreach($paymentMethodChoices as $value => $label)
+                                        <option value="{{ $value }}" {{ old('payment_method', $inmateAccount->payment_method) === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                                @error('payment_method')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="payment_amount" class="form-label">Amount</label>
+                                <input type="number" step="0.01" min="0" class="form-control @error('payment_amount') is-invalid @enderror" id="payment_amount" name="payment_amount" value="{{ old('payment_amount', $inmateAccount->payment_amount !== null ? number_format((float) $inmateAccount->payment_amount, 2, '.', '') : '') }}" placeholder="0.00">
+                                @error('payment_amount')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                        </div>
                         <div class="mb-3">
                             <label for="remarks" class="form-label">Remarks</label>
                             <textarea class="form-control @error('remarks') is-invalid @enderror" id="remarks" name="remarks" rows="3">{{ old('remarks', $inmateAccount->remarks) }}</textarea>

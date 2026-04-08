@@ -21,11 +21,16 @@ class InmateAccount extends Model
         'inmate_facility_id',
         'corrlinks_account_id',
         'remarks',
+        'payment_date',
+        'payment_method',
+        'payment_amount',
     ];
 
     protected $casts = [
         'sub_exp_date' => 'date',
         'sms_exp_date' => 'date',
+        'payment_date' => 'date',
+        'payment_amount' => 'decimal:2',
     ];
 
     public function inmateFacility()

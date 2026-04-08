@@ -10,6 +10,22 @@ use Illuminate\Http\Request;
 class InmateAccountsController extends Controller
 {
     /** Sub option choices for the multi-select (stored as comma-separated string). */
+    /** Payment method keys stored in DB; labels for UI. */
+    public static function paymentMethodChoices(): array
+    {
+        return [
+            'visa' => 'Visa',
+            'mcard' => 'Mastercard',
+            'disc' => 'Discover',
+            'amex' => 'Amex',
+            'check' => 'Check',
+            'cashapp' => 'Cash App',
+            'zelle' => 'Zelle',
+            'venmo' => 'Venmo',
+            'applepay' => 'Apple Pay',
+        ];
+    }
+
     public static function subOptionChoices(): array
     {
         return [
@@ -32,7 +48,9 @@ class InmateAccountsController extends Controller
     public function index()
     {
         $items = InmateAccount::with(['inmateFacility', 'corrlinksAccount'])->orderBy('name')->get();
-        return view('auth.admin.insidescore.inmate-accounts.index', compact('items'));
+        $paymentMethodChoices = static::paymentMethodChoices();
+
+        return view('auth.admin.insidescore.inmate-accounts.index', compact('items', 'paymentMethodChoices'));
     }
 
     public function create()
@@ -40,11 +58,20 @@ class InmateAccountsController extends Controller
         $inmateFacilities = InmateFacility::orderBy('name')->get();
         $corrlinksAccounts = CorrlinksAccount::orderBy('username')->get();
         $subOptionChoices = static::subOptionChoices();
-        return view('auth.admin.insidescore.inmate-accounts.create', compact('inmateFacilities', 'corrlinksAccounts', 'subOptionChoices'));
+        $paymentMethodChoices = static::paymentMethodChoices();
+
+        return view('auth.admin.insidescore.inmate-accounts.create', compact('inmateFacilities', 'corrlinksAccounts', 'subOptionChoices', 'paymentMethodChoices'));
     }
 
     public function store(Request $request)
     {
+        $request->merge([
+            'payment_date' => $request->filled('payment_date') ? $request->input('payment_date') : null,
+            'payment_amount' => $request->input('payment_amount') === '' || $request->input('payment_amount') === null
+                ? null
+                : $request->input('payment_amount'),
+        ]);
+
         $validated = $request->validate([
             'name'                  => 'required|string|max:255',
             'inmate_id'             => 'nullable|string|max:255',
@@ -56,11 +83,18 @@ class InmateAccountsController extends Controller
             'inmate_facility_id'    => 'nullable|exists:inmate_facilities,id',
             'corrlinks_account_id'  => 'nullable|exists:corrlinks_accounts,id',
             'remarks'               => 'nullable|string',
+            'payment_date'          => 'nullable|date',
+            'payment_method'        => 'nullable|string|in:' . implode(',', array_keys(static::paymentMethodChoices())),
+            'payment_amount'        => 'nullable|numeric|min:0|max:99999999.99',
         ]);
         if (isset($validated['sub_options']) && is_array($validated['sub_options'])) {
             $validated['sub_options'] = implode(', ', $validated['sub_options']);
         } else {
             $validated['sub_options'] = null;
+        }
+        $validated['payment_method'] = $validated['payment_method'] ?? null;
+        if ($validated['payment_method'] === '') {
+            $validated['payment_method'] = null;
         }
         InmateAccount::create($validated);
         return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account created successfully.');
@@ -71,11 +105,20 @@ class InmateAccountsController extends Controller
         $inmateFacilities = InmateFacility::orderBy('name')->get();
         $corrlinksAccounts = CorrlinksAccount::orderBy('username')->get();
         $subOptionChoices = static::subOptionChoices();
-        return view('auth.admin.insidescore.inmate-accounts.edit', compact('inmateAccount', 'inmateFacilities', 'corrlinksAccounts', 'subOptionChoices'));
+        $paymentMethodChoices = static::paymentMethodChoices();
+
+        return view('auth.admin.insidescore.inmate-accounts.edit', compact('inmateAccount', 'inmateFacilities', 'corrlinksAccounts', 'subOptionChoices', 'paymentMethodChoices'));
     }
 
     public function update(Request $request, InmateAccount $inmateAccount)
     {
+        $request->merge([
+            'payment_date' => $request->filled('payment_date') ? $request->input('payment_date') : null,
+            'payment_amount' => $request->input('payment_amount') === '' || $request->input('payment_amount') === null
+                ? null
+                : $request->input('payment_amount'),
+        ]);
+
         $validated = $request->validate([
             'name'                  => 'required|string|max:255',
             'inmate_id'             => 'nullable|string|max:255',
@@ -87,11 +130,18 @@ class InmateAccountsController extends Controller
             'inmate_facility_id'    => 'nullable|exists:inmate_facilities,id',
             'corrlinks_account_id'  => 'nullable|exists:corrlinks_accounts,id',
             'remarks'               => 'nullable|string',
+            'payment_date'          => 'nullable|date',
+            'payment_method'        => 'nullable|string|in:' . implode(',', array_keys(static::paymentMethodChoices())),
+            'payment_amount'        => 'nullable|numeric|min:0|max:99999999.99',
         ]);
         if (isset($validated['sub_options']) && is_array($validated['sub_options'])) {
             $validated['sub_options'] = implode(', ', $validated['sub_options']);
         } else {
             $validated['sub_options'] = null;
+        }
+        $validated['payment_method'] = $validated['payment_method'] ?? null;
+        if ($validated['payment_method'] === '') {
+            $validated['payment_method'] = null;
         }
         $inmateAccount->update($validated);
         return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account updated successfully.');

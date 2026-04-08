@@ -61,6 +61,9 @@
                                     <th>SMS Exp</th>
                                     <th>Facility</th>
                                     <th>Corrlinks Account</th>
+                                    <th>Pay date</th>
+                                    <th>Pay method</th>
+                                    <th class="text-end">Amount</th>
                                     <th class="text-end no-sort">Actions</th>
                                 </tr>
                             </thead>
@@ -75,6 +78,9 @@
                                         <td>{{ $item->sms_exp_date ? $item->sms_exp_date->format('Y-m-d') : '—' }}</td>
                                         <td>{{ $item->inmateFacility?->name ?? '—' }}</td>
                                         <td>{{ $item->corrlinksAccount?->username ?? '—' }}</td>
+                                        <td>{{ $item->payment_date ? $item->payment_date->format('Y-m-d') : '—' }}</td>
+                                        <td>{{ $item->payment_method ? ($paymentMethodChoices[$item->payment_method] ?? $item->payment_method) : '—' }}</td>
+                                        <td class="text-end">{{ $item->payment_amount !== null ? number_format((float) $item->payment_amount, 2) : '—' }}</td>
                                         <td class="text-end actions-cell">
                                             <a href="{{ route('inmate-accounts.edit', $item) }}" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
                                             <form action="{{ route('inmate-accounts.destroy', $item) }}" method="POST" class="d-inline insidescore-delete-form">
@@ -85,7 +91,7 @@
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="9" class="text-center text-muted py-4">No inmate accounts yet. <a href="{{ route('inmate-accounts.create') }}">Add one</a>.</td></tr>
+                                    <tr><td colspan="12" class="text-center text-muted py-4">No inmate accounts yet. <a href="{{ route('inmate-accounts.create') }}">Add one</a>.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
