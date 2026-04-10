@@ -994,7 +994,7 @@ a:hover{
                  <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
                      {{-- <span class="team-name team-name-custom-font-size" style="padding-left: 12px !important;">{{ $data->team_nickname }}</span> --}}
-                     <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
+                     <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left" title="{{ $data->team_nickname }}">{{ nba4core_team_abbr($data) }}</h1>
                  </div>
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{!! $data->line !!}</h1>
@@ -1012,7 +1012,7 @@ a:hover{
                      @if($foeTeam)
                          <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                              <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
-                             <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                             <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;" title="{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}">{{ nba4core_team_abbr($foeTeam) }}</span>
                          </div>
                      @else
                          <h1 class="nba-text044"></h1>
@@ -1043,7 +1043,7 @@ a:hover{
                      @if($foePlayTeam)
                          <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                              <img alt="Play On" src="{{ asset($foePlayTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
-                             <span class="nba-text048" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</span>
+                             <span class="nba-text048" style="font-size: 11px; font-weight: 900; padding-left: 12px;" title="{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}">{{ nba4core_team_abbr($foePlayTeam) }}</span>
                          </div>
                      @else
                          <h1 class="nba-text048"></h1>
@@ -1150,7 +1150,7 @@ a:hover{
                  <div class="nba-container18" data-active="yes">
                      <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
-                         <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
+                         <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left" title="{{ $data->team_nickname }}">{{ nba4core_team_abbr($data) }}</h1>
                      </div>
                      <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <h1 class="nba-text044">{!! $data->line !!}</h1>
@@ -1168,7 +1168,7 @@ a:hover{
                          @if($foeTeam)
                              <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                                  <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
-                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;" title="{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}">{{ nba4core_team_abbr($foeTeam) }}</span>
                              </div>
                          @else
                              <h1 class="nba-text044"></h1>
@@ -1199,7 +1199,7 @@ a:hover{
                          @if($foePlayTeam)
                              <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
                                  <img alt="Play On" src="{{ asset($foePlayTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
-                                 <span class="nba-text048" style="font-size: 11px; font-weight: 900;">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</span>
+                                 <span class="nba-text048" style="font-size: 11px; font-weight: 900;" title="{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}">{{ nba4core_team_abbr($foePlayTeam) }}</span>
                              </div>
                          @else
                              <h1 class="nba-text048"></h1>
@@ -1301,7 +1301,7 @@ a:hover{
                  <div class="nba-container18" data-active="yes">
                      <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
-                         <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
+                         <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left" title="{{ $data->team_nickname }}">{{ nba4core_team_abbr($data) }}</h1>
                      </div>
                      <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                          <h1 class="nba-text044">{!! $data->line !!}</h1>
@@ -1319,7 +1319,7 @@ a:hover{
                          @if($foeTeam)
                              <div class="foe-column" style="display: flex; align-items: center; justify-content: left; gap: 6px; padding-left: 12px;">
                                  <img alt="Foe" src="{{ asset($foeTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
-                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</span>
+                                 <span class="nba-text044" style="font-size: 11px; font-weight: 900; padding-left: 12px;" title="{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}">{{ nba4core_team_abbr($foeTeam) }}</span>
                              </div>
                          @else
                              <h1 class="nba-text044"></h1>
@@ -1350,7 +1350,7 @@ a:hover{
                          @if($foePlayTeam)
                              <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
                                  <img alt="Play On" src="{{ asset($foePlayTeam->logo) }}" style="width: 26px; height: 26px; object-fit: contain;">
-                                 <span class="nba-text048" style="font-size: 11px; font-weight: 900;">{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}</span>
+                                 <span class="nba-text048" style="font-size: 11px; font-weight: 900;" title="{{ $foePlayTeam->team_name ?? $foePlayTeam->team_nickname }}">{{ nba4core_team_abbr($foePlayTeam) }}</span>
                              </div>
                          @else
                              <h1 class="nba-text048"></h1>

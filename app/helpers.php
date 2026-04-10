@@ -18,3 +18,30 @@ if (!function_exists('customFunction')) {
         return $result;
     }
 }
+
+if (!function_exists('nba4core_team_abbr')) {
+    /**
+     * 3-letter team code for NBA 4 Core (uses teams.team_abbreviation when set, e.g. NYK, SAS).
+     */
+    function nba4core_team_abbr($team): string
+    {
+        if (!$team) {
+            return '';
+        }
+        $abbr = trim((string) ($team->team_abbreviation ?? ''));
+        if ($abbr !== '') {
+            $abbr = strtoupper($abbr);
+
+            return strlen($abbr) <= 3 ? $abbr : substr($abbr, 0, 3);
+        }
+        $nick = trim((string) ($team->team_nickname ?? ''));
+        $name = trim((string) ($team->team_name ?? ''));
+        $fallback = $nick !== '' ? $nick : $name;
+        if ($fallback === '') {
+            return '';
+        }
+        $letters = preg_replace('/[^a-zA-Z]/', '', $fallback);
+
+        return strtoupper(substr($letters, 0, 3));
+    }
+}
