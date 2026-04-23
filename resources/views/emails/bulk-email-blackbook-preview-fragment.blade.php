@@ -7,6 +7,9 @@
     table.four-col > tbody > tr > td:nth-child(2){width:30%;min-width:0;}
     table.four-col > tbody > tr > td:nth-child(3){width:30%;min-width:0;}
     table.four-col > tbody > tr > td:nth-child(4){width:20%;min-width:0;}
+    /* Sent email only: outer columns stripped server-side; two middle columns fill width */
+    table.four-col.email-send-middle-only > tbody > tr > td:nth-child(1),
+    table.four-col.email-send-middle-only > tbody > tr > td:nth-child(2){width:50% !important;min-width:0;}
     /* SDXperts cards: keep rows inside orange frame (no horizontal bleed) */
     .ec-sdxperts-section-wrap{box-sizing:border-box;max-width:100%;overflow:hidden;}
     .ec-upcoming-match-list{max-width:100%;overflow:hidden;}
@@ -126,15 +129,6 @@
       <tr>
         <!-- COLUMN 1 -->
         <td width="20%" style="width:20%;vertical-align:top;padding:4px;box-sizing:border-box;">
-          <div class="odds-card" style="background:#383838;border-radius:6px;padding:14px 10px 12px;text-align:center;">
-          <div class="odds-shield" style="width:38px;height:38px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#111827;">
-            <img src="{{ asset('img/newsletter-img.png') }}" alt="SportsData" style="width:100%;height:100%;object-fit:cover;display:block;">
-          </div>
-            <div class="odds-title" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:0.05em;line-height:1.2;">SportsData ODDS</div>
-            <div class="odds-subtitle" style="color:#aaa;font-size:9px;margin-top:4px;line-height:1.4;">Game Day Odds · Game Day Insights</div>
-            <div class="odds-tagline" style="color:#FF9800;font-size:9px;font-weight:600;margin-top:5px;font-style:italic;">Every Edge Imaginable</div>
-          </div>
-          <div style="height:6px;"></div>
           <div class="whats-buzzing" style="background:linear-gradient(90deg,#ffb74d 0%,#ff9800 45%,#e65100 100%);border-radius:6px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;border:5px solid #e65100;">
             <span class="buzzing-label" style="font-family:'Oswald',Arial,sans-serif;font-size:14px;font-weight:700;color:#111;letter-spacing:0.04em;">Whats Buzzing</span>
             <span class="buzzing-bee" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff;border:4px solid #ff9800;box-shadow:0 0 0 2px #ffffff, 0 0 0 4px #e65100;line-height:0;">

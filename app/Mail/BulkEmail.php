@@ -17,11 +17,13 @@ class BulkEmail extends Mailable
         public string $emailBody,
         public array $attachmentFiles = [],
         public string $templateView = 'emails.bulk-email',
-        public array $templateData = []
+        public array $templateData = [],
+        public array $inlineImageMap = []
     ) {}
 
     public function build()
     {
+        // Inline images are resolved in the Blade view using $message->embed() (Laravel 8 / SwiftMailer).
         $mail = $this->subject($this->emailSubject)
             ->view($this->templateView, array_merge(
                 ['emailBody' => $this->emailBody],

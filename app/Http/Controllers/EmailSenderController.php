@@ -8,6 +8,7 @@ use App\Models\BlogPost;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 use App\Services\Weather\WeatherApiService;
 
 class EmailSenderController extends Controller
@@ -20,15 +21,85 @@ class EmailSenderController extends Controller
 
     public function send(Request $request, WeatherApiService $weatherApiService)
     {
-        $validated = $request->validate([
+        $inlineImageMap = [];
+        $rules = [
             'to_ids'   => 'required|array',
             'to_ids.*' => 'integer|exists:email_list,id',
             'cc'       => 'nullable|string|max:2000',
             'subject'  => 'required|string|max:255',
-            'body'     => $request->input('template') === 'blackbook' ? 'nullable|string' : 'required|string',
-            'template' => 'required|string|in:dark,blank,blackbook',
+            'template' => 'required|string|in:dark,blank,blackbook,google',
+            'buzz_greeting' => 'nullable|string|max:4000',
+            'buzz_body' => 'nullable|string|max:50000',
             'attachments.*' => 'nullable|file|max:10240', // 10MB per file
-        ]);
+            'body' => [
+                'nullable',
+                'string',
+                Rule::requiredIf(function () use ($request) {
+                    return ! in_array($request->input('template'), ['blackbook', 'google'], true);
+                }),
+            ],
+        ];
+        for ($gi = 1; $gi <= 3; $gi++) {
+            $rules["google_{$gi}_label"] = 'nullable|string|max:10000';
+            $rules["google_{$gi}_sublabel"] = 'nullable|string|max:2000';
+            $rules["google_{$gi}_label_right"] = 'nullable|string|max:2000';
+            $rules["google_{$gi}_headline"] = 'nullable|string|max:4000';
+            $rules["google_{$gi}_body"] = 'nullable|string|max:50000';
+            $rules["google_{$gi}_format"] = 'nullable|string|max:100';
+            $rules["google_{$gi}_cta_text"] = 'nullable|string|max:500';
+            $rules["google_{$gi}_cta_url"] = 'nullable|string|max:2000';
+            $rules["google_{$gi}_image"] = 'nullable|image|max:10240';
+        }
+        $rules['google_3_win'] = 'nullable|string|max:20';
+        $rules['google_3_loss'] = 'nullable|string|max:20';
+        $rules['google_2_duration_pill'] = 'nullable|string|in:2mins,5mins,off';
+        $rules['google_2_show_core_pill'] = 'nullable|string|in:0,1';
+        $rules['google_2_show_phone_stats'] = 'nullable|string|in:0,1';
+        $rules['google_2_phone_stat_yday'] = 'nullable|string|max:40';
+        $rules['google_2_phone_stat_ytd'] = 'nullable|string|max:40';
+        $rules['google_2_manual_yday_left'] = 'nullable|string|max:20';
+        $rules['google_2_manual_yday_right'] = 'nullable|string|max:20';
+        $rules['google_2_manual_ytd_left'] = 'nullable|string|max:20';
+        $rules['google_2_manual_ytd_right'] = 'nullable|string|max:20';
+        $rules['google_2_phone_band'] = 'nullable|string|max:80';
+        $rules['google_2_phone_row1_team'] = 'nullable|string|max:20';
+        $rules['google_2_phone_row1_foe'] = 'nullable|string|max:20';
+        $rules['google_2_phone_row2_team'] = 'nullable|string|max:20';
+        $rules['google_2_phone_row2_foe'] = 'nullable|string|max:20';
+        foreach ([
+            'google_2_phone_r1_line', 'google_2_phone_r1_home', 'google_2_phone_r1_favs', 'google_2_phone_r1_away', 'google_2_phone_r1_dogs',
+            'google_2_phone_r1_play', 'google_2_phone_r1_st',
+            'google_2_phone_r2_line', 'google_2_phone_r2_home', 'google_2_phone_r2_favs', 'google_2_phone_r2_away', 'google_2_phone_r2_dogs',
+            'google_2_phone_r2_play', 'google_2_phone_r2_st',
+            'google_2_phone_row3_team', 'google_2_phone_row3_foe', 'google_2_phone_r3_line',
+            'google_2_phone_r3_home', 'google_2_phone_r3_favs', 'google_2_phone_r3_away', 'google_2_phone_r3_dogs',
+            'google_2_phone_r3_play', 'google_2_phone_r3_st',
+            'google_2_phone_row4_team', 'google_2_phone_row4_foe', 'google_2_phone_r4_line',
+            'google_2_phone_r4_home', 'google_2_phone_r4_favs', 'google_2_phone_r4_away', 'google_2_phone_r4_dogs',
+            'google_2_phone_r4_play', 'google_2_phone_r4_st',
+        ] as $k) {
+            $rules[$k] = 'nullable|string|max:40';
+        }
+        foreach ([
+            'google_2_phone_row1_team_logo', 'google_2_phone_row1_foe_logo',
+            'google_2_phone_row2_team_logo', 'google_2_phone_row2_foe_logo',
+            'google_2_phone_row3_team_logo', 'google_2_phone_row3_foe_logo',
+            'google_2_phone_row4_team_logo', 'google_2_phone_row4_foe_logo',
+            'google_2_phone_r1_play_logo', 'google_2_phone_r2_play_logo',
+            'google_2_phone_r3_play_logo', 'google_2_phone_r4_play_logo',
+        ] as $lk) {
+            $rules[$lk] = 'nullable|string|max:500';
+        }
+        $rules['google_2_phone_extra'] = 'nullable|array';
+        foreach ([
+            'team', 'foe', 'line', 'home', 'favs', 'away', 'dogs', 'play', 'st',
+        ] as $ek) {
+            $rules['google_2_phone_extra.*.'.$ek] = 'nullable|string|max:80';
+        }
+        foreach (['team_logo', 'foe_logo', 'play_logo'] as $lk) {
+            $rules['google_2_phone_extra.*.'.$lk] = 'nullable|string|max:500';
+        }
+        $validated = $request->validate($rules);
 
         $recipientRows = EmailList::whereIn('id', $validated['to_ids'])
             ->select(['id', 'email', 'name', 'ip_address'])
@@ -66,6 +137,8 @@ class EmailSenderController extends Controller
 
         if ($validated['template'] === 'blank') {
             $templateView = 'emails.bulk-email-blank';
+        } elseif ($validated['template'] === 'google') {
+            $templateView = 'emails.bulk-email-google';
         } elseif ($validated['template'] === 'blackbook') {
             $templateView = 'emails.bulk-email-blackbook';
         } else {
@@ -133,14 +206,22 @@ class EmailSenderController extends Controller
             }
         }
 
-        $emailBody = $validated['template'] === 'blackbook'
-            ? (string) ($validated['body'] ?? '')
-            : $validated['body'];
+        if ($validated['template'] === 'google') {
+            [$emailBody, $inlineImageMap] = $this->buildGoogleStyleEmailBody($request);
+        } elseif ($validated['template'] === 'blackbook') {
+            $emailBody = (string) ($validated['body'] ?? '');
+        } else {
+            $emailBody = $validated['body'];
+        }
 
         // Ensure email HTML uses absolute asset URLs (many email clients don't load relative /img/... paths).
         // Also fix local dev base URL so images work when sent to real inboxes.
         $targetBase = 'https://sportsdata.com';
         if (is_string($emailBody) && $emailBody !== '') {
+            $appUrl = rtrim((string) config('app.url'), '/');
+            if ($appUrl !== '' && str_starts_with($appUrl, 'http')) {
+                $emailBody = str_replace($appUrl, $targetBase, $emailBody);
+            }
             $emailBody = str_replace(
                 ['http://127.0.0.1:8000', 'http://localhost:8000'],
                 $targetBase,
@@ -226,9 +307,10 @@ class EmailSenderController extends Controller
         };
 
         try {
-            // For custom/blank emails, we can alter the weather card per-recipient.
+            // For custom blank / Google-style emails, we alter the weather card per-recipient.
             // Split recipients based on whether they have ip_address in `email_list`.
-            if ($validated['template'] === 'blank') {
+            $isCustomWeatherTemplate = in_array($validated['template'], ['blank', 'google'], true);
+            if ($isCustomWeatherTemplate) {
                 $withIpRows = $recipientRows->filter(function ($r) {
                     return !empty($r->ip_address);
                 })->pluck('email')->toArray();
@@ -373,14 +455,19 @@ class EmailSenderController extends Controller
                         $nameToUse = $uniqueNames[0] ?? '';
                         $emailBodyWithWeather = $injectWeatherName($emailBodyWithWeather, (string) $nameToUse);
 
+                        $bodyToSend = $validated['template'] === 'blank'
+                            ? $this->stripBlackbookPreviewOuterColumns($emailBodyWithWeather)
+                            : $emailBodyWithWeather;
+
                         Mail::send(new BulkEmail(
                             $withIpEmails,
                             array_values($ccEmails),
                             $validated['subject'],
-                            $emailBodyWithWeather,
+                            $bodyToSend,
                             $tempFiles,
                             $templateView,
-                            $viewData
+                            $viewData,
+                            $inlineImageMap
                         ));
                         $sentAny = true;
                     } else {
@@ -392,14 +479,19 @@ class EmailSenderController extends Controller
                                 (string) ($row->name ?? '')
                             );
 
+                            $bodyToSend = $validated['template'] === 'blank'
+                                ? $this->stripBlackbookPreviewOuterColumns($emailBodyPersonalized)
+                                : $emailBodyPersonalized;
+
                             Mail::send(new BulkEmail(
                                 [(string) $row->email],
                                 array_values($ccEmails),
                                 $validated['subject'],
-                                $emailBodyPersonalized,
+                                $bodyToSend,
                                 $tempFiles,
                                 $templateView,
-                                $viewData
+                                $viewData,
+                                $inlineImageMap
                             ));
                             $sentAny = true;
                         }
@@ -408,6 +500,9 @@ class EmailSenderController extends Controller
 
                 if (!empty($withoutIpEmails)) {
                     $emailBodyNoWeather = $injectWeatherLogin((string) $emailBody);
+                    if ($validated['template'] === 'blank') {
+                        $emailBodyNoWeather = $this->stripBlackbookPreviewOuterColumns($emailBodyNoWeather);
+                    }
                     Mail::send(new BulkEmail(
                         $withoutIpEmails,
                         array_values($ccEmails),
@@ -415,7 +510,8 @@ class EmailSenderController extends Controller
                         $emailBodyNoWeather,
                         $tempFiles,
                         $templateView,
-                        $viewData
+                        $viewData,
+                        $inlineImageMap
                     ));
                     $sentAny = true;
                 }
@@ -434,7 +530,8 @@ class EmailSenderController extends Controller
                     $emailBody,
                     $tempFiles,
                     $templateView,
-                    $viewData
+                    $viewData,
+                    $inlineImageMap
                 ));
             }
         } catch (\Throwable $e) {
@@ -453,5 +550,292 @@ class EmailSenderController extends Controller
             return response()->json(['success' => true, 'message' => $message]);
         }
         return redirect()->route('email-sender.index')->with('success', $message);
+    }
+
+    /**
+     * Google-style template: three marketing sections with optional image upload per section.
+     */
+    private function buildGoogleStyleEmailBody(Request $request): array
+    {
+        $defaults = config('email_google_style.sections');
+        $buzzGreeting = (string) $request->input('buzz_greeting', '');
+        $buzzBody = (string) $request->input('buzz_body', '');
+        $sections = [];
+        $inlineImageMap = [];
+        for ($i = 0; $i < 3; $i++) {
+            $n = $i + 1;
+            $base = $defaults[$i] ?? [];
+            $imageUrl = $base['image_url'] ?? '';
+            $imageLocalPath = null;
+            if ($request->hasFile("google_{$n}_image")) {
+                $f = $request->file("google_{$n}_image");
+                if ($f && $f->isValid()) {
+                    $path = $f->store('email-google-sections', 'public');
+                    $imageLocalPath = storage_path('app/public/' . $path);
+                    $imageUrl = asset('storage/' . $path);
+                }
+            }
+            if ($imageLocalPath === null) {
+                $resolved = $this->resolveGoogleEmailImageUrl((string) $imageUrl);
+                $imageUrl = $resolved['url'];
+                $imageLocalPath = $resolved['localPath'];
+            }
+            if (is_string($imageLocalPath) && is_file($imageLocalPath)) {
+                $placeholder = '__EC_INLINE_IMG_' . $n . '__';
+                $inlineImageMap[$placeholder] = $imageLocalPath;
+                $imageUrl = $placeholder;
+            }
+
+            $row = array_merge($base, [
+                'label' => $request->input("google_{$n}_label", $base['label'] ?? ''),
+                'sublabel' => $request->input("google_{$n}_sublabel", $base['sublabel'] ?? ''),
+                'label_right' => $request->input("google_{$n}_label_right", $base['label_right'] ?? ''),
+                'headline' => $request->input("google_{$n}_headline", $base['headline'] ?? ''),
+                'body' => $request->input("google_{$n}_body", $base['body'] ?? ''),
+                'phone_greeting' => $n === 1 ? $buzzGreeting : $request->input("google_{$n}_headline", $base['headline'] ?? ''),
+                'phone_body' => $n === 1 ? $buzzBody : $request->input("google_{$n}_body", $base['body'] ?? ''),
+                'format' => $request->input("google_{$n}_format", $base['format'] ?? 'NBA4core'),
+                'cta_text' => $request->input("google_{$n}_cta_text", $base['cta_text'] ?? ''),
+                'cta_url' => $request->input("google_{$n}_cta_url", $base['cta_url'] ?? 'https://sportsdata.com/lobby'),
+                'image_url' => $imageUrl,
+            ]);
+            if ($n === 3) {
+                $row['s3_win'] = $request->input('google_3_win', $base['s3_win'] ?? '0');
+                $row['s3_loss'] = $request->input('google_3_loss', $base['s3_loss'] ?? '0');
+            }
+            if ($n === 2) {
+                $row['duration_pill'] = $request->input('google_2_duration_pill', $base['duration_pill'] ?? '2mins');
+                $row['show_core_pill'] = $request->input('google_2_show_core_pill', $base['show_core_pill'] ?? '1');
+                $row['show_phone_stats'] = $request->input('google_2_show_phone_stats', $base['show_phone_stats'] ?? '1');
+                $row['phone_stat_yday'] = $request->input('google_2_phone_stat_yday', $base['phone_stat_yday'] ?? 'Y');
+                $row['phone_stat_ytd'] = $request->input('google_2_phone_stat_ytd', $base['phone_stat_ytd'] ?? 'Y');
+                $row['manual_yday_left'] = $request->input('google_2_manual_yday_left', $base['manual_yday_left'] ?? '');
+                $row['manual_yday_right'] = $request->input('google_2_manual_yday_right', $base['manual_yday_right'] ?? '');
+                $row['manual_ytd_left'] = $request->input('google_2_manual_ytd_left', $base['manual_ytd_left'] ?? '');
+                $row['manual_ytd_right'] = $request->input('google_2_manual_ytd_right', $base['manual_ytd_right'] ?? '');
+                $row['s2_phone_band'] = $request->input('google_2_phone_band', $base['s2_phone_band'] ?? '');
+                $row['s2_phone_row1_team'] = $request->input('google_2_phone_row1_team', $base['s2_phone_row1_team'] ?? '');
+                $row['s2_phone_row1_team_logo'] = $request->input('google_2_phone_row1_team_logo', $base['s2_phone_row1_team_logo'] ?? '');
+                $row['s2_phone_row1_foe'] = $request->input('google_2_phone_row1_foe', $base['s2_phone_row1_foe'] ?? '');
+                $row['s2_phone_row1_foe_logo'] = $request->input('google_2_phone_row1_foe_logo', $base['s2_phone_row1_foe_logo'] ?? '');
+                $row['s2_phone_row2_team'] = $request->input('google_2_phone_row2_team', $base['s2_phone_row2_team'] ?? '');
+                $row['s2_phone_row2_team_logo'] = $request->input('google_2_phone_row2_team_logo', $base['s2_phone_row2_team_logo'] ?? '');
+                $row['s2_phone_row2_foe'] = $request->input('google_2_phone_row2_foe', $base['s2_phone_row2_foe'] ?? '');
+                $row['s2_phone_row2_foe_logo'] = $request->input('google_2_phone_row2_foe_logo', $base['s2_phone_row2_foe_logo'] ?? '');
+                $row['s2_phone_r1_line'] = $request->input('google_2_phone_r1_line', $base['s2_phone_r1_line'] ?? '');
+                $row['s2_phone_r1_home'] = $request->input('google_2_phone_r1_home', $base['s2_phone_r1_home'] ?? '');
+                $row['s2_phone_r1_favs'] = $request->input('google_2_phone_r1_favs', $base['s2_phone_r1_favs'] ?? '');
+                $row['s2_phone_r1_away'] = $request->input('google_2_phone_r1_away', $base['s2_phone_r1_away'] ?? '');
+                $row['s2_phone_r1_dogs'] = $request->input('google_2_phone_r1_dogs', $base['s2_phone_r1_dogs'] ?? '');
+                $row['s2_phone_r1_play'] = $request->input('google_2_phone_r1_play', $base['s2_phone_r1_play'] ?? '');
+                $row['s2_phone_r1_play_logo'] = $request->input('google_2_phone_r1_play_logo', $base['s2_phone_r1_play_logo'] ?? '');
+                $row['s2_phone_r1_st'] = $request->input('google_2_phone_r1_st', $base['s2_phone_r1_st'] ?? '');
+                $row['s2_phone_r2_line'] = $request->input('google_2_phone_r2_line', $base['s2_phone_r2_line'] ?? '');
+                $row['s2_phone_r2_home'] = $request->input('google_2_phone_r2_home', $base['s2_phone_r2_home'] ?? '');
+                $row['s2_phone_r2_favs'] = $request->input('google_2_phone_r2_favs', $base['s2_phone_r2_favs'] ?? '');
+                $row['s2_phone_r2_away'] = $request->input('google_2_phone_r2_away', $base['s2_phone_r2_away'] ?? '');
+                $row['s2_phone_r2_dogs'] = $request->input('google_2_phone_r2_dogs', $base['s2_phone_r2_dogs'] ?? '');
+                $row['s2_phone_r2_play'] = $request->input('google_2_phone_r2_play', $base['s2_phone_r2_play'] ?? '');
+                $row['s2_phone_r2_play_logo'] = $request->input('google_2_phone_r2_play_logo', $base['s2_phone_r2_play_logo'] ?? '');
+                $row['s2_phone_r2_st'] = $request->input('google_2_phone_r2_st', $base['s2_phone_r2_st'] ?? '');
+                $row['s2_phone_row3_team'] = $request->input('google_2_phone_row3_team', $base['s2_phone_row3_team'] ?? '');
+                $row['s2_phone_row3_team_logo'] = $request->input('google_2_phone_row3_team_logo', $base['s2_phone_row3_team_logo'] ?? '');
+                $row['s2_phone_row3_foe'] = $request->input('google_2_phone_row3_foe', $base['s2_phone_row3_foe'] ?? '');
+                $row['s2_phone_row3_foe_logo'] = $request->input('google_2_phone_row3_foe_logo', $base['s2_phone_row3_foe_logo'] ?? '');
+                $row['s2_phone_r3_line'] = $request->input('google_2_phone_r3_line', $base['s2_phone_r3_line'] ?? '');
+                $row['s2_phone_r3_home'] = $request->input('google_2_phone_r3_home', $base['s2_phone_r3_home'] ?? '');
+                $row['s2_phone_r3_favs'] = $request->input('google_2_phone_r3_favs', $base['s2_phone_r3_favs'] ?? '');
+                $row['s2_phone_r3_away'] = $request->input('google_2_phone_r3_away', $base['s2_phone_r3_away'] ?? '');
+                $row['s2_phone_r3_dogs'] = $request->input('google_2_phone_r3_dogs', $base['s2_phone_r3_dogs'] ?? '');
+                $row['s2_phone_r3_play'] = $request->input('google_2_phone_r3_play', $base['s2_phone_r3_play'] ?? '');
+                $row['s2_phone_r3_play_logo'] = $request->input('google_2_phone_r3_play_logo', $base['s2_phone_r3_play_logo'] ?? '');
+                $row['s2_phone_r3_st'] = $request->input('google_2_phone_r3_st', $base['s2_phone_r3_st'] ?? '');
+                $row['s2_phone_row4_team'] = $request->input('google_2_phone_row4_team', $base['s2_phone_row4_team'] ?? '');
+                $row['s2_phone_row4_team_logo'] = $request->input('google_2_phone_row4_team_logo', $base['s2_phone_row4_team_logo'] ?? '');
+                $row['s2_phone_row4_foe'] = $request->input('google_2_phone_row4_foe', $base['s2_phone_row4_foe'] ?? '');
+                $row['s2_phone_row4_foe_logo'] = $request->input('google_2_phone_row4_foe_logo', $base['s2_phone_row4_foe_logo'] ?? '');
+                $row['s2_phone_r4_line'] = $request->input('google_2_phone_r4_line', $base['s2_phone_r4_line'] ?? '');
+                $row['s2_phone_r4_home'] = $request->input('google_2_phone_r4_home', $base['s2_phone_r4_home'] ?? '');
+                $row['s2_phone_r4_favs'] = $request->input('google_2_phone_r4_favs', $base['s2_phone_r4_favs'] ?? '');
+                $row['s2_phone_r4_away'] = $request->input('google_2_phone_r4_away', $base['s2_phone_r4_away'] ?? '');
+                $row['s2_phone_r4_dogs'] = $request->input('google_2_phone_r4_dogs', $base['s2_phone_r4_dogs'] ?? '');
+                $row['s2_phone_r4_play'] = $request->input('google_2_phone_r4_play', $base['s2_phone_r4_play'] ?? '');
+                $row['s2_phone_r4_play_logo'] = $request->input('google_2_phone_r4_play_logo', $base['s2_phone_r4_play_logo'] ?? '');
+                $row['s2_phone_r4_st'] = $request->input('google_2_phone_r4_st', $base['s2_phone_r4_st'] ?? '');
+                $extraIn = $request->input('google_2_phone_extra', $base['s2_phone_extra'] ?? []);
+                $s2PhoneExtra = [];
+                if (is_array($extraIn)) {
+                    foreach ($extraIn as $er) {
+                        if (! is_array($er)) {
+                            continue;
+                        }
+                        $s2PhoneExtra[] = [
+                            'team' => (string) ($er['team'] ?? ''),
+                            'team_logo' => (string) ($er['team_logo'] ?? ''),
+                            'foe' => (string) ($er['foe'] ?? ''),
+                            'foe_logo' => (string) ($er['foe_logo'] ?? ''),
+                            'line' => (string) ($er['line'] ?? ''),
+                            'home' => (string) ($er['home'] ?? ''),
+                            'favs' => (string) ($er['favs'] ?? ''),
+                            'away' => (string) ($er['away'] ?? ''),
+                            'dogs' => (string) ($er['dogs'] ?? ''),
+                            'play' => (string) ($er['play'] ?? ''),
+                            'play_logo' => (string) ($er['play_logo'] ?? ''),
+                            'st' => (string) ($er['st'] ?? ''),
+                        ];
+                    }
+                }
+                $row['s2_phone_extra'] = $s2PhoneExtra;
+                $snapshot = $this->buildGoogleSection2Snapshot((string) $row['format']);
+                $row['s2_date'] = $snapshot['date'];
+                $row['s2_middle'] = $snapshot['middle'];
+                $row['s2_wins'] = $snapshot['wins'];
+                $row['s2_loss'] = $snapshot['loss'];
+                $row['s2_year'] = $snapshot['year'];
+            }
+            $sections[] = $row;
+        }
+
+        return [view('emails.google-style.sections', ['sections' => $sections])->render(), $inlineImageMap];
+    }
+
+    private function buildGoogleSection2Snapshot(string $format): array
+    {
+        $tableByFormat = [
+            'NBA4core' => 'nba4s',
+            'CFB4core' => 'cfb4s',
+            'NFL4core' => 'nfl4s',
+            'CBB4core' => 'cbb4s',
+        ];
+        $table = $tableByFormat[$format] ?? $tableByFormat['NBA4core'];
+
+        $fallback = [
+            'date' => '--',
+            'middle' => 'Q1 • Games 1-10',
+            'wins' => '--',
+            'loss' => '--',
+            'year' => date('Y'),
+        ];
+
+        try {
+            $row = DB::table($table)
+                ->where('team_id', 0)
+                ->where('game', 'today')
+                ->orderByDesc('id')
+                ->first();
+        } catch (\Throwable $e) {
+            return $fallback;
+        }
+
+        if (!$row) {
+            return $fallback;
+        }
+
+        $clean = function ($value): string {
+            $text = trim((string) $value);
+            if ($text === '') {
+                return '';
+            }
+            $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $text = str_replace("\xc2\xa0", ' ', $text);
+            return trim(strip_tags($text));
+        };
+
+        $date = $clean($row->home ?? '');
+        $middle = $clean($row->line ?? '');
+        $wins = $clean($row->away ?? '');
+        $loss = $clean($row->day ?? '');
+
+        return [
+            'date' => $date !== '' ? $date : $fallback['date'],
+            'middle' => $middle !== '' ? $middle : $fallback['middle'],
+            'wins' => $wins !== '' ? $wins : $fallback['wins'],
+            'loss' => $loss !== '' ? $loss : $fallback['loss'],
+            'year' => date('Y'),
+        ];
+    }
+
+    /**
+     * Resolve Google-style section image URL to absolute URL.
+     */
+    private function resolveGoogleEmailImageUrl(string $url): array
+    {
+        $url = trim($url);
+        if ($url === '') {
+            return ['url' => $url, 'localPath' => null];
+        }
+
+        if (str_starts_with($url, '/img/')) {
+            $localPath = public_path(ltrim($url, '/'));
+            return [
+                'url' => asset(ltrim($url, '/')),
+                'localPath' => is_file($localPath) ? $localPath : null,
+            ];
+        }
+
+        return ['url' => $url, 'localPath' => null];
+    }
+
+    /**
+     * Sent mail: keep only the 2nd and 3rd columns of the main four-col grid.
+     * Admin web preview still shows all four columns; stripping runs server-side after personalization.
+     */
+    private function stripBlackbookPreviewOuterColumns(string $html): string
+    {
+        if ($html === '' || stripos($html, 'four-col') === false) {
+            return $html;
+        }
+
+        libxml_use_internal_errors(true);
+        $dom = new \DOMDocument();
+        $dom->encoding = 'UTF-8';
+        $wrapped = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>' . $html . '</body></html>';
+        $loaded = @$dom->loadHTML($wrapped);
+        libxml_clear_errors();
+        if (!$loaded) {
+            return $html;
+        }
+
+        $xpath = new \DOMXPath($dom);
+        $tables = $xpath->query("//table[contains(concat(' ', normalize-space(@class), ' '), ' four-col ')]");
+        if (!$tables || $tables->length === 0) {
+            return $html;
+        }
+
+        foreach ($tables as $table) {
+            $tr = $xpath->query('tbody/tr[1]', $table)->item(0);
+            if (!$tr) {
+                $tr = $xpath->query('tr[1]', $table)->item(0);
+            }
+            if (!$tr) {
+                continue;
+            }
+            $tds = $xpath->query('./td', $tr);
+            if ($tds->length < 4) {
+                continue;
+            }
+            $tr->removeChild($tds->item(3));
+            $tds = $xpath->query('./td', $tr);
+            if ($tds->length < 3) {
+                continue;
+            }
+            $tr->removeChild($tds->item(0));
+
+            $class = $table->getAttribute('class');
+            if (stripos($class, 'email-send-middle-only') === false) {
+                $table->setAttribute('class', trim($class . ' email-send-middle-only'));
+            }
+        }
+
+        $body = $dom->getElementsByTagName('body')->item(0);
+        if (!$body) {
+            return $html;
+        }
+        $inner = '';
+        foreach ($body->childNodes as $child) {
+            $inner .= $dom->saveHTML($child);
+        }
+
+        return $inner;
     }
 }
