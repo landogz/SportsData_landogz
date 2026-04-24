@@ -1,11 +1,26 @@
 (function () {
     'use strict';
 
+    var cfg = window.mlb2026;
+    if (!cfg || !cfg.viewDate) {
+        return;
+    }
+
     var lastTimestamp = 0;
     var statusEl = document.getElementById('mlb-status');
-    var pollUrl  = '/api/mlb/poll';
+    var dateLabelEl = document.getElementById('mlb-date-label');
+    var dayToggleEl = document.getElementById('mlb-day-toggle');
+    var pollUrl = '/api/mlb/poll';
     var snapshotUrl = '/api/mlb/snapshot';
     var snapshotMs = 45000;
+
+    var currentViewDate = cfg.viewDate;
+    var calendarToday = cfg.calendarToday;
+    var calendarYesterday = cfg.calendarYesterday;
+
+    function isViewingToday() {
+        return currentViewDate === calendarToday;
+    }
 
     function setStatus(text) {
         if (statusEl) statusEl.textContent = text;
@@ -48,8 +63,8 @@
             '<div class="nba-container18">' +
                 '<div class="nba-container19">' +
                     '<img alt="' + escapeHtml(q.team_id) + '" src="' + escapeHtml(logo) + '" ' +
-                         'class="nba-image1 image-left" ' +
-                         'onerror="this.src=\'/img/logos/mlb.png\'">' +
+                        'class="nba-image1 image-left" ' +
+                        'onerror="this.src=\'/img/logos/mlb.png\'">' +
                     '<span class="team-name team-name-custom-font-size desktop">' +
                         escapeHtml(q.team_name || q.team_id) +
                     '</span>' +
@@ -89,17 +104,60 @@
         });
     }
 
+    function updateChromeFromData(data) {
+        if (data.date_label && dateLabelEl) {
+            dateLabelEl.textContent = data.date_label;
+        }
+        if (data.toggle_label && dayToggleEl) {
+            dayToggleEl.textContent = data.toggle_label;
+        }
+    }
+
+    function snapshotQuery() {
+        return snapshotUrl + '?date=' + encodeURIComponent(currentViewDate);
+    }
+
+    function pollQuery() {
+        return pollUrl + '?last_ts=' + lastTimestamp + '&date=' + encodeURIComponent(currentViewDate);
+    }
+
+    function setUrlForView(ymd) {
+        var u = new URL(window.location.href);
+        if (ymd === calendarToday) {
+            u.searchParams.delete('date');
+        } else {
+            u.searchParams.set('date', ymd);
+        }
+        history.pushState({ mlb2minsView: ymd }, '', u);
+    }
+
+    function parseViewFromUrl() {
+        var p = new URL(window.location.href).searchParams.get('date');
+        if (p === calendarYesterday || p === 'yesterday') {
+            return calendarYesterday;
+        }
+        return calendarToday;
+    }
+
     async function fetchSnapshot() {
         try {
-            var res = await fetch(snapshotUrl, {
+            var res = await fetch(snapshotQuery(), {
                 headers: { 'Accept': 'application/json' },
                 credentials: 'same-origin'
             });
             if (!res.ok) return;
             var data = await res.json();
+            if (data.view_date) {
+                currentViewDate = data.view_date;
+            }
             if (data.qualifiers) {
                 renderQualifiers(data.qualifiers);
+            }
+            updateChromeFromData(data);
+            if (isViewingToday()) {
                 setStatus('Live — lines synced ' + new Date().toLocaleTimeString());
+            } else {
+                setStatus('Showing ' + (data.date_label || currentViewDate) + ' (snapshot). Tap Today for live board.');
             }
         } catch (err) {
             console.error('[mlb2mins] snapshot error:', err);
@@ -108,9 +166,13 @@
 
     async function pollLoop() {
         while (true) {
+            if (!isViewingToday()) {
+                await sleep(12000);
+                continue;
+            }
             try {
                 setStatus('Live — last update ' + new Date().toLocaleTimeString());
-                var res = await fetch(pollUrl + '?last_ts=' + lastTimestamp, {
+                var res = await fetch(pollQuery(), {
                     headers: { 'Accept': 'application/json' },
                     credentials: 'same-origin'
                 });
@@ -134,13 +196,44 @@
         setInterval(fetchSnapshot, snapshotMs);
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-            pollLoop();
-            startSnapshotTimer();
-        });
-    } else {
+    function applyView(ymd) {
+        lastTimestamp = 0;
+        currentViewDate = ymd;
+        setUrlForView(ymd);
+        fetchSnapshot();
+    }
+
+    function onDayToggle(e) {
+        e.preventDefault();
+        var next = isViewingToday() ? calendarYesterday : calendarToday;
+        applyView(next);
+    }
+
+    if (dayToggleEl) {
+        dayToggleEl.addEventListener('click', onDayToggle);
+    }
+
+    window.addEventListener('popstate', function () {
+        var v = parseViewFromUrl();
+        if (v !== currentViewDate) {
+            lastTimestamp = 0;
+            currentViewDate = v;
+            fetchSnapshot();
+        }
+    });
+
+    function boot() {
+        if (!isViewingToday()) {
+            fetchSnapshot();
+        }
         pollLoop();
         startSnapshotTimer();
     }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
 })();
+

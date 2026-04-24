@@ -17,6 +17,7 @@
         padding: 3.5rem 0;
     }
     a:hover { color: #f28500; }
+    a.mlb2026-day-toggle { cursor: pointer; text-decoration: none; }
 
     .nba-container08 { width: 8.75% !important; }
     .nba-container20 {
@@ -82,7 +83,7 @@
     $badRows  = $qualifiers->get('bad',  collect());
     $miscRows = $qualifiers->get('misc', collect());
 
-    $dateLabel = \Carbon\Carbon::parse($today)->format('m/d');
+    $dateLabel = \Carbon\Carbon::parse($viewDate)->format('m/d');
 
     // Prepare a uniform row array used both server-side and by the JS template.
     $prepare = function ($rows) {
@@ -133,7 +134,7 @@
                 <div class="nba-container03">
                     <span class="nba-text">
                         <span>&nbsp;</span><br>
-                        <span><a href="{{ url('mlb2mins') }}">2Mins</a></span><br>
+                        <span><a href="#" id="mlb-day-toggle" class="mlb2026-day-toggle" role="button">{{ $dayToggleLabel }}</a></span><br>
                         <span>&nbsp;</span>
                     </span>
                 </div>
@@ -141,7 +142,7 @@
                 <div class="nba-container05">
                     <span class="nba-text009">
                         <span>&nbsp;</span><br>
-                        <span>{{ $dateLabel }}</span><br>
+                        <span id="mlb-date-label">{{ $dateLabel }}</span><br>
                         <span>&nbsp;</span>
                     </span>
                 </div>
@@ -204,8 +205,6 @@
             <!-- Navigation Links -->
             <div class="nba-container18" style="margin-top: 0px; margin-bottom: 0px;">
                 <p><a href="{{ url('mlb2mins') }}">Classic 2Mins</a></p>
-                <p style="padding: 0px 20px;">|</p>
-                <p><a href="{{ url('mlb2minsy') }}">Yesterday</a></p>
             </div>
 
             <div class="" style="text-align: center; width: 100%;">
@@ -221,5 +220,13 @@
     </div>
 </div>
 
+<script>
+window.mlb2026 = @json([
+    'viewDate' => $viewDate,
+    'calendarToday' => $calendarToday,
+    'calendarYesterday' => $calendarYesterday,
+    'isViewingToday' => $isViewingToday,
+]);
+</script>
 <script src="{{ asset('js/mlb2mins.js') }}?v={{ time() }}"></script>
 @endsection

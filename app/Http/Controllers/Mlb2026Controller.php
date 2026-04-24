@@ -17,24 +17,36 @@ class Mlb2026Controller extends Controller
 {
     /**
      * Main mlb2mins 2026 dashboard.
+     * Optional query: ?date=Y-m-d (only calendar today or yesterday are allowed).
      */
-    public function index()
+    public function index(Request $request)
     {
-        $today = now()->format('Y-m-d');
+        $ctx = $this->mlb2minsViewContext($request);
+
+        $viewDate   = $ctx['view_date'];
+        $dayToggle  = $ctx['is_viewing_today'] ? "Y'Day" : 'Today';
 
         $qualifiers = MlbQualifier::with(['team', 'game'])
-            ->where('game_date', $today)
+            ->where('game_date', $viewDate)
             ->where('qualifies', true)
             ->orderByDesc('conviction_score')
             ->get()
             ->groupBy('direction');
 
         $games = MlbGame::with(['homeTeam', 'awayTeam'])
-            ->whereDate('game_date', $today)
+            ->whereDate('game_date', $viewDate)
             ->orderBy('game_time')
             ->get();
 
-        return view('pages.mlb2026', compact('qualifiers', 'games', 'today'));
+        return view('pages.mlb2026', [
+            'qualifiers'         => $qualifiers,
+            'games'              => $games,
+            'viewDate'           => $viewDate,
+            'calendarToday'      => $ctx['today'],
+            'calendarYesterday'  => $ctx['yesterday'],
+            'isViewingToday'     => $ctx['is_viewing_today'],
+            'dayToggleLabel'     => $dayToggle,
+        ]);
     }
 
     /**
@@ -42,14 +54,24 @@ class Mlb2026Controller extends Controller
      */
     public function poll(Request $request)
     {
+        $ctx = $this->mlb2minsViewContext($request);
+        if (! $ctx['is_viewing_today']) {
+            return response()->json([
+                'timestamp'  => time(),
+                'qualifiers' => null,
+                'view_date'  => $ctx['view_date'],
+            ]);
+        }
+
         $lastTs   = (int) $request->get('last_ts', 0);
         $timeout  = 25;
         $start    = time();
         $lastDate = $lastTs ? date('Y-m-d H:i:s', $lastTs) : '1970-01-01 00:00:00';
+        $viewDate = $ctx['view_date'];
 
         while ((time() - $start) < $timeout) {
             $qualifiers = MlbQualifier::with(['team', 'game'])
-                ->where('game_date', now()->format('Y-m-d'))
+                ->where('game_date', $viewDate)
                 ->where('qualifies', true)
                 ->where('updated_at', '>', $lastDate)
                 ->orderByDesc('conviction_score')
@@ -59,6 +81,7 @@ class Mlb2026Controller extends Controller
                 return response()->json([
                     'timestamp'  => time(),
                     'qualifiers' => $this->formatForFrontend($qualifiers),
+                    'view_date'  => $viewDate,
                 ]);
             }
 
@@ -68,6 +91,7 @@ class Mlb2026Controller extends Controller
         return response()->json([
             'timestamp'  => time(),
             'qualifiers' => null,
+            'view_date'  => $viewDate,
         ]);
     }
 
@@ -319,22 +343,57 @@ class Mlb2026Controller extends Controller
     }
 
     /**
-     * Public snapshot of today's board (lines read from mlb_games when present).
+     * Public snapshot of the board for the requested calendar day (lines from mlb_games when present).
+     * Optional query: ?date=Y-m-d (today or yesterday only).
      */
-    public function snapshot()
+    public function snapshot(Request $request)
     {
-        $today = now()->format('Y-m-d');
+        $ctx = $this->mlb2minsViewContext($request);
+        $viewDate   = $ctx['view_date'];
+        $isToday    = $ctx['is_viewing_today'];
+        $dateLabel  = Carbon::parse($viewDate)->format('m/d');
 
         $qualifiers = MlbQualifier::with(['team', 'game'])
-            ->where('game_date', $today)
+            ->where('game_date', $viewDate)
             ->where('qualifies', true)
             ->orderByDesc('conviction_score')
             ->get();
 
         return response()->json([
-            'timestamp'  => time(),
-            'qualifiers' => $this->formatForFrontend($qualifiers),
+            'timestamp'    => time(),
+            'view_date'    => $viewDate,
+            'is_today'     => $isToday,
+            'date_label'   => $dateLabel,
+            'toggle_label' => $isToday ? "Y'Day" : 'Today',
+            'qualifiers'   => $this->formatForFrontend($qualifiers),
         ]);
+    }
+
+    /**
+     * Resolves which calendar day the MLB 2Mins page/API should use (today vs yesterday only).
+     *
+     * @return array{today: string, yesterday: string, view_date: string, is_viewing_today: bool}
+     */
+    private function mlb2minsViewContext(?Request $request = null): array
+    {
+        $today     = now()->format('Y-m-d');
+        $yesterday = now()->subDay()->format('Y-m-d');
+        $viewDate  = $today;
+        if ($request) {
+            $d = $request->get('date');
+            if ($d === $yesterday || $d === 'yesterday') {
+                $viewDate = $yesterday;
+            } else {
+                $viewDate = $today;
+            }
+        }
+
+        return [
+            'today'              => $today,
+            'yesterday'          => $yesterday,
+            'view_date'          => $viewDate,
+            'is_viewing_today'   => $viewDate === $today,
+        ];
     }
 
     /**
