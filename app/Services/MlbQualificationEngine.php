@@ -191,9 +191,14 @@ class MlbQualificationEngine
         return ['', 'One', 'Two', 'Three'][$n] ?? (string) $n;
     }
 
-    private function getRecordLabel(int $w, int $l, string $suffix = ''): string
+    /**
+     * Stat columns on mlb_team_stats can be null when unset; coalesce to 0 for labels and ratios.
+     */
+    private function getRecordLabel(mixed $w, mixed $l, string $suffix = ''): string
     {
-        $label = "{$w}-{$l}";
+        $wi   = (int) ($w ?? 0);
+        $li   = (int) ($l ?? 0);
+        $label = "{$wi}-{$li}";
         return $suffix ? "{$label} {$suffix}" : $label;
     }
 
