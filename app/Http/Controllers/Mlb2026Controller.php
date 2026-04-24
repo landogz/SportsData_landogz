@@ -22,7 +22,7 @@ class Mlb2026Controller extends Controller
     {
         $today = now()->format('Y-m-d');
 
-        $qualifiers = MlbQualifier::with('team')
+        $qualifiers = MlbQualifier::with(['team', 'game'])
             ->where('game_date', $today)
             ->where('qualifies', true)
             ->orderByDesc('conviction_score')
@@ -48,7 +48,7 @@ class Mlb2026Controller extends Controller
         $lastDate = $lastTs ? date('Y-m-d H:i:s', $lastTs) : '1970-01-01 00:00:00';
 
         while ((time() - $start) < $timeout) {
-            $qualifiers = MlbQualifier::with('team')
+            $qualifiers = MlbQualifier::with(['team', 'game'])
                 ->where('game_date', now()->format('Y-m-d'))
                 ->where('qualifies', true)
                 ->where('updated_at', '>', $lastDate)
@@ -318,11 +318,48 @@ class Mlb2026Controller extends Controller
         }, 200, $headers);
     }
 
+    /**
+     * Public snapshot of today's board (lines read from mlb_games when present).
+     */
+    public function snapshot()
+    {
+        $today = now()->format('Y-m-d');
+
+        $qualifiers = MlbQualifier::with(['team', 'game'])
+            ->where('game_date', $today)
+            ->where('qualifies', true)
+            ->orderByDesc('conviction_score')
+            ->get();
+
+        return response()->json([
+            'timestamp'  => time(),
+            'qualifiers' => $this->formatForFrontend($qualifiers),
+        ]);
+    }
+
+    /**
+     * Prefer live mlb_games.moneyline_* (DonBest / internal odds) over stored mlb_qualifiers.moneyline.
+     */
+    private function resolveDisplayMoneyline(MlbQualifier $q): ?int
+    {
+        if ($q->relationLoaded('game') && $q->game) {
+            if ($q->site === 'home' && $q->game->moneyline_home !== null) {
+                return (int) $q->game->moneyline_home;
+            }
+            if ($q->site === 'away' && $q->game->moneyline_away !== null) {
+                return (int) $q->game->moneyline_away;
+            }
+        }
+
+        return $q->moneyline !== null ? (int) $q->moneyline : null;
+    }
+
     private function formatForFrontend($qualifiers)
     {
         return $qualifiers->groupBy('direction')->map(function ($group) {
             return $group->map(function (MlbQualifier $q) {
                 $team = $q->team;
+                $ml   = $this->resolveDisplayMoneyline($q);
                 return [
                     'team_id'             => $q->team_id,
                     'team_name'           => $team->team_nickname ?? $team->name ?? $q->team_id,
@@ -330,7 +367,7 @@ class Mlb2026Controller extends Controller
                         ? $team->logo_path
                         : '/img/mlblogo/' . $q->team_id . '.png',
                     'site'                => $q->site,
-                    'moneyline'           => $q->moneyline,
+                    'moneyline'           => $ml,
                     'day_record'          => $q->day_record,
                     'day_site_record'     => $q->day_site_record,
                     'game_number_record'  => $q->game_number_record,

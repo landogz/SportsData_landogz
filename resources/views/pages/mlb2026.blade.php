@@ -92,7 +92,13 @@
             $logo     = $team && $team->logo_path
                 ? (str_starts_with($team->logo_path, '/') ? $team->logo_path : '/' . $team->logo_path)
                 : '/img/mlblogo/' . $q->team_id . '.png';
-            $ml       = $q->moneyline;
+            $ml = $q->moneyline;
+            if ($q->game) {
+                $line = $q->site === 'home' ? $q->game->moneyline_home : $q->game->moneyline_away;
+                if ($line !== null) {
+                    $ml = $line;
+                }
+            }
             $mlDisplay = $ml === null ? '—' : (($ml > 0 ? '+' : '') . $ml);
             $cs       = (int) $q->conviction_score;
             $csClass  = $cs >= 4 ? 'score-strong' : ($cs > 0 ? 'score-pos' : ($cs < 0 ? 'score-neg' : ''));

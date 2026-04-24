@@ -4,6 +4,8 @@
     var lastTimestamp = 0;
     var statusEl = document.getElementById('mlb-status');
     var pollUrl  = '/api/mlb/poll';
+    var snapshotUrl = '/api/mlb/snapshot';
+    var snapshotMs = 45000;
 
     function setStatus(text) {
         if (statusEl) statusEl.textContent = text;
@@ -87,6 +89,23 @@
         });
     }
 
+    async function fetchSnapshot() {
+        try {
+            var res = await fetch(snapshotUrl, {
+                headers: { 'Accept': 'application/json' },
+                credentials: 'same-origin'
+            });
+            if (!res.ok) return;
+            var data = await res.json();
+            if (data.qualifiers) {
+                renderQualifiers(data.qualifiers);
+                setStatus('Live — lines synced ' + new Date().toLocaleTimeString());
+            }
+        } catch (err) {
+            console.error('[mlb2mins] snapshot error:', err);
+        }
+    }
+
     async function pollLoop() {
         while (true) {
             try {
@@ -111,9 +130,17 @@
         }
     }
 
+    function startSnapshotTimer() {
+        setInterval(fetchSnapshot, snapshotMs);
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', pollLoop);
+        document.addEventListener('DOMContentLoaded', function () {
+            pollLoop();
+            startSnapshotTimer();
+        });
     } else {
         pollLoop();
+        startSnapshotTimer();
     }
 })();

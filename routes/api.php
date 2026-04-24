@@ -23,3 +23,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 // MLB 2026 long-poll feed for the mlb2mins frontend
 Route::get('/mlb/poll', [App\Http\Controllers\Mlb2026Controller::class, 'poll']);
+Route::get('/mlb/snapshot', [App\Http\Controllers\Mlb2026Controller::class, 'snapshot']);
