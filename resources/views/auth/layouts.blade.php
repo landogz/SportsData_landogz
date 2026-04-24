@@ -521,10 +521,23 @@
       </li>
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('mlbsettings') }}">
-          <i class="bi bi-card-list"></i>
-          <span>MLB2Mins</span>
+        <a class="nav-link collapsed" data-bs-target="#tables-MLB" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-layout-text-window-reverse"></i><span>MLB</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
+        <ul id="tables-MLB" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('mlbsettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>MLB2Mins</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('mlb2026.admin') }}">
+              <i class="bi bi-graph-up"></i>
+              <span>MLB 2026 Dashboard</span>
+            </a>
+          </li>
+        </ul>
       </li>
 
       
