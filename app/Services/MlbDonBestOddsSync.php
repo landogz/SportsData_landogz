@@ -73,14 +73,87 @@ class MlbDonBestOddsSync
             return;
         }
 
-        foreach ($xml->sport ?? [] as $sport) {
-            $sportName = (string) ($sport['name'] ?? '');
-            $sportId   = (string) ($sport['id'] ?? '');
-            if (! $this->isMlbSport($sportName) && ! $this->isMlbSport($sportId)) {
-                continue;
+        // path_token: URL is /v2/odds/{token} (all sports) — we must pick MLB. query mode: /v2/odds/{sportId}?token= is already one sport; do not filter by name.
+        $pathTokenMode = (string) config('services.donbest.odds_url_mode', 'query') === 'path_token';
+        $sports         = $this->listSportElements($xml);
+        if ($sports === []) {
+            if (isset($xml->event)) {
+                foreach ($xml->event as $event) {
+                    $this->processEvent($event);
+                }
+            } elseif (isset($xml->lines) && isset($xml->lines->event)) {
+                foreach ($xml->lines->event as $event) {
+                    $this->processEvent($event);
+                }
             }
-            foreach ($sport->event ?? [] as $event) {
-                $this->processEvent($event);
+        } else {
+            foreach ($sports as $sport) {
+                $sportName = (string) ($sport['name'] ?? '');
+                $sportId   = (string) ($sport['id'] ?? '');
+                if ($pathTokenMode && ! $this->isMlbSport($sportName) && ! $this->isMlbSport($sportId)) {
+                    continue;
+                }
+                foreach ($this->listEventElements($sport) as $event) {
+                    $this->processEvent($event);
+                }
+            }
+        }
+    }
+
+    /**
+     * DonBest wraps nodes as <lines><sport>… or puts <sport> at root; sometimes only <event> exists.
+     *
+     * @return list<SimpleXMLElement>
+     */
+    private function listSportElements(SimpleXMLElement $xml): array
+    {
+        $out = [];
+        if (isset($xml->odds) && isset($xml->odds->lines) && isset($xml->odds->lines->sport)) {
+            foreach ($xml->odds->lines->sport as $s) {
+                $out[] = $s;
+            }
+        }
+        if ($out === [] && isset($xml->lines) && isset($xml->lines->sport)) {
+            foreach ($xml->lines->sport as $s) {
+                $out[] = $s;
+            }
+        }
+        if ($out === [] && isset($xml->sports) && isset($xml->sports->sport)) {
+            foreach ($xml->sports->sport as $s) {
+                $out[] = $s;
+            }
+        }
+        if ($out === [] && isset($xml->sport)) {
+            foreach ($xml->sport as $s) {
+                $out[] = $s;
+            }
+        }
+        if ($out === [] && $xml->getName() === 'sport') {
+            $out[] = $xml;
+        }
+
+        return $out;
+    }
+
+    /**
+     * @return \Generator<SimpleXMLElement>
+     */
+    private function listEventElements(SimpleXMLElement $sport): \Generator
+    {
+        if (isset($sport->event)) {
+            foreach ($sport->event as $e) {
+                yield $e;
+            }
+        }
+        if (isset($sport->line)) {
+            foreach ($sport->line as $line) {
+                if (isset($line->event)) {
+                    foreach ($line->event as $e) {
+                        yield $e;
+                    }
+                } else {
+                    yield $line;
+                }
             }
         }
     }
@@ -158,7 +231,9 @@ class MlbDonBestOddsSync
 
     private function processEvent(SimpleXMLElement $event): bool
     {
-        $donbestId = (string) ($event['id'] ?? '');
+        $donbestId = (string) (
+            $event['id'] ?? $event['eid'] ?? $event['event_id'] ?? $event['e_id'] ?? $event['game_id'] ?? ''
+        );
         if ($donbestId === '') {
             return false;
         }
@@ -187,8 +262,20 @@ class MlbDonBestOddsSync
 
     private function extractMoneylines(SimpleXMLElement $event): ?array
     {
-        if (($h = $this->readMl($event, 'ml_home', 'ml_hom', 'home_ml')) !== null
-            && ($a = $this->readMl($event, 'ml_away', 'ml_aw', 'ml_vis', 'away_ml')) !== null) {
+        if (($pair = $this->readMlPair($event)) !== null) {
+            return $pair;
+        }
+
+        if (isset($event->ml)) {
+            foreach ($event->ml as $ml) {
+                if (($pair = $this->readMlPair($ml)) !== null) {
+                    return $pair;
+                }
+            }
+        }
+
+        if (($h = $this->readMl($event, 'ml_home', 'ml_hom', 'home_ml', 'line_home', 'h')) !== null
+            && ($a = $this->readMl($event, 'ml_away', 'ml_aw', 'ml_vis', 'away_ml', 'line_away', 'a')) !== null) {
             return $this->packLines($h, $a);
         }
 
@@ -207,6 +294,16 @@ class MlbDonBestOddsSync
         }
 
         foreach ($oddsNodes as $odds) {
+            if (($pair = $this->readMlPair($odds)) !== null) {
+                return $pair;
+            }
+            if (isset($odds->ml)) {
+                foreach ($odds->ml as $ml) {
+                    if (($pair = $this->readMlPair($ml)) !== null) {
+                        return $pair;
+                    }
+                }
+            }
             $home = $this->readMl($odds, 'ml_home', 'ml_hom', 'home_price', 'ml_hom');
             $away = $this->readMl($odds, 'ml_away', 'ml_aw', 'ml_vis', 'away_price', 'ml_awa');
             if ($home !== null && $away !== null) {
@@ -216,12 +313,36 @@ class MlbDonBestOddsSync
 
         if (isset($event->line)) {
             foreach ($event->line as $line) {
+                if (($pair = $this->readMlPair($line)) !== null) {
+                    return $pair;
+                }
+                if (isset($line->ml)) {
+                    foreach ($line->ml as $ml) {
+                        if (($pair = $this->readMlPair($ml)) !== null) {
+                            return $pair;
+                        }
+                    }
+                }
                 $home = $this->readMl($line, 'ml_home', 'ml_hom', 'home_price', 'line_home');
                 $away = $this->readMl($line, 'ml_away', 'ml_aw', 'away_price', 'line_away');
                 if ($home !== null && $away !== null) {
                     return $this->packLines($home, $away);
                 }
             }
+        }
+
+        return null;
+    }
+
+    /**
+     * DonBest commonly uses <ml home_price="…" away_price="…" /> (see integration examples).
+     */
+    private function readMlPair(SimpleXMLElement $el): ?array
+    {
+        $h = $this->readMl($el, 'home_price', 'line_home', 'hprice', 'ml_home', 'ml_hom', 'hom', 'h');
+        $a = $this->readMl($el, 'away_price', 'line_away', 'aprice', 'ml_away', 'ml_aw', 'ml_vis', 'away_ml', 'awy', 'a', 'v');
+        if ($h !== null && $a !== null) {
+            return $this->packLines($h, $a);
         }
 
         return null;
@@ -274,16 +395,22 @@ class MlbDonBestOddsSync
         $date = $this->parseEventDate($event);
         $home = $this->normalizeAbbr($this->parseTeamCode($event, 'home'));
         $away = $this->normalizeAbbr($this->parseTeamCode($event, 'away'));
-        if (!$date || !$home || !$away) {
+        if (! $date || ! $home || ! $away) {
             return null;
         }
 
-        return MlbGame::query()
-            ->whereDate('game_date', $date)
-            ->where('home_team_id', $home)
-            ->where('away_team_id', $away)
-            ->orderBy('game_time')
-            ->first();
+        $base = MlbGame::query()
+            ->whereDate('game_date', $date);
+
+        if ($g = (clone $base)->where('home_team_id', $home)->where('away_team_id', $away)->orderBy('game_time')->first()) {
+            return $g;
+        }
+
+        if ($g = (clone $base)->where('home_team_id', $away)->where('away_team_id', $home)->orderBy('game_time')->first()) {
+            return $g;
+        }
+
+        return null;
     }
 
     private function parseEventDate(SimpleXMLElement $event): ?string
@@ -321,6 +448,10 @@ class MlbDonBestOddsSync
         $attrs = [
             $side === 'home' ? 'home' : 'away',
             $side === 'home' ? 'h' : 'v',
+            $side === 'home' ? 'home_team' : 'visiting',
+            $side === 'home' ? 'hometeam' : 'visitingteam',
+            $side === 'home' ? 'home_alias' : 'away_alias',
+            $side === 'home' ? 'home_team_abbr' : 'away_team_abbr',
             $prefix . '_alias',
             $prefix . '_abbr',
             $prefix . '_code',
@@ -344,6 +475,27 @@ class MlbDonBestOddsSync
                 $v = trim((string) ($n[$a] ?? ''));
                 if ($v !== '') {
                     return $v;
+                }
+            }
+        }
+
+        if (isset($event->contestant)) {
+            $wantHome = $side === 'home';
+            foreach ($event->contestant as $c) {
+                $t = strtoupper(trim((string) ($c['type'] ?? $c['side'] ?? $c['position'] ?? '')));
+                $isHome = in_array($t, ['H', 'HOME', '1', 'H1', 'HOME_TEAM'], true) || (is_numeric($t) && (int) $t === 1);
+                $isAway = in_array($t, ['A', 'AWAY', 'V', 'VIS', '2', 'H2', 'AWAY_TEAM', 'ROAD', 'R'], true) || (is_numeric($t) && (int) $t === 2);
+                if (! $isHome && ! $isAway) {
+                    continue;
+                }
+                if (($wantHome && ! $isHome) || (! $wantHome && ! $isAway)) {
+                    continue;
+                }
+                foreach (['alias', 'abbr', 'code', 'id', 'name'] as $a) {
+                    $v = trim((string) ($c[$a] ?? ''));
+                    if ($v !== '' && $v !== '0') {
+                        return $v;
+                    }
                 }
             }
         }
