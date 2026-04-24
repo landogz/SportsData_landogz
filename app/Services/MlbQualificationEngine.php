@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Services\Mlb2026\MlbOddsTableLineSync;
 use App\Models\MlbGame;
 use App\Models\MlbMrt;
 use App\Models\MlbQualifier;
@@ -192,5 +193,13 @@ class MlbQualificationEngine
     public function syncDonBestLines(): void
     {
         app(MlbDonBestOddsSync::class)->sync();
+    }
+
+    /**
+     * SportsData `odds` + `teams` → mlb_games moneyline_home / moneyline_away.
+     */
+    public function syncOddsTableLines(): int
+    {
+        return app(MlbOddsTableLineSync::class)->sync();
     }
 }

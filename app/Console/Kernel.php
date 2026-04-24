@@ -21,6 +21,7 @@ class Kernel extends ConsoleKernel
     Commands\MlbUpdateResults::class,
     Commands\MlbQualify::class,
     Commands\MlbSyncDonbest::class,
+    Commands\MlbSyncOddsTableLines::class,
     // Commands\NbaFetchGames::class,
 ];
     //dsfsdfs
@@ -49,6 +50,9 @@ class Kernel extends ConsoleKernel
             ->runInBackground();
         $schedule->command('mlb:sync-donbest')
             ->everyFifteenMinutes()
+            ->runInBackground();
+        $schedule->command('mlb:sync-odds-table-lines')
+            ->everyTenMinutes()
             ->runInBackground();
         //testsss
         //

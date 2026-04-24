@@ -38,4 +38,15 @@ return [
         'odds_url_mode' => env('DONBEST_ODDS_URL_MODE', 'query'),
     ],
 
+    /*
+    | mlb_games moneylines from internal `odds` + `teams` (SportsData), league_id 5 / sport_id 3.
+    */
+    'mlb' => [
+        'internal_odds' => [
+            'league_id' => (int) env('MLB_INTERNAL_ODDS_LEAGUE_ID', 5),
+            'sport_id'  => (int) env('MLB_INTERNAL_ODDS_SPORT_ID', 3),
+            'type'      => env('MLB_INTERNAL_ODDS_TYPE', 'current'),
+        ],
+    ],
+
 ];
