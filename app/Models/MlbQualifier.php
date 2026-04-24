@@ -44,4 +44,40 @@ class MlbQualifier extends Model
     {
         return $this->belongsTo(MlbTeam::class, 'team_id', 'team_id');
     }
+
+    /**
+     * W / L / P for this team in the linked game when final, for last-column result icons.
+     * Prefers final scores; falls back to result_home/result_away. Null if the game is not final.
+     */
+    public function teamResultCode(): ?string
+    {
+        if (! $this->relationLoaded('game')) {
+            $this->load('game');
+        }
+        $game = $this->game;
+        if (! $game || ! $game->is_final) {
+            return null;
+        }
+
+        $h = $game->score_home;
+        $a = $game->score_away;
+        if ($h !== null && $a !== null) {
+            $ih = (int) $h;
+            $ia = (int) $a;
+            if ($ih === $ia) {
+                return 'P';
+            }
+            if ($this->site === 'home') {
+                return $ih > $ia ? 'W' : 'L';
+            }
+            return $ia > $ih ? 'W' : 'L';
+        }
+
+        $r = $this->site === 'home' ? $game->result_home : $game->result_away;
+        if ($r === null || $r === '') {
+            return null;
+        }
+
+        return strtoupper((string) $r);
+    }
 }

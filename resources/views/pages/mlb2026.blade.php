@@ -103,19 +103,21 @@
             $mlDisplay = $ml === null ? '—' : (($ml > 0 ? '+' : '') . $ml);
             $cs       = (int) $q->conviction_score;
             $csClass  = $cs >= 4 ? 'score-strong' : ($cs > 0 ? 'score-pos' : ($cs < 0 ? 'score-neg' : ''));
+            $result   = $q->teamResultCode();
 
             return (object) [
-                'team_id'    => $q->team_id,
-                'team_name'  => $teamName,
-                'logo'       => $logo,
-                'line'       => $mlDisplay,
-                'day'        => $q->day_record,
-                'day_site'   => $q->day_site_record,
-                'middle'     => $q->game_number_record,
-                'mrt'        => $q->series_mrt_record,
-                'site'       => $q->series_site_record,
-                'cs'         => $cs,
-                'cs_class'   => $csClass,
+                'team_id'      => $q->team_id,
+                'team_name'    => $teamName,
+                'logo'         => $logo,
+                'line'         => $mlDisplay,
+                'day'          => $q->day_record,
+                'day_site'     => $q->day_site_record,
+                'middle'       => $q->game_number_record,
+                'mrt'          => $q->series_mrt_record,
+                'site'         => $q->series_site_record,
+                'cs'           => $cs,
+                'cs_class'     => $csClass,
+                'game_result'  => $result,
             ];
         });
     };
@@ -193,9 +195,19 @@
                             <div class="nba-container20"><h1 class="nba-text044">{{ $r->site }}</h1></div>
                             <div class="nba-container20"><h1 class="nba-text044">{{ $r->line }}</h1></div>
                             <div class="nba-container19 dupimage">
-                                <span class="conviction-badge {{ $r->cs_class }}">
-                                    {{ $r->cs > 0 ? '+' : '' }}{{ $r->cs }}
-                                </span>
+                                @if (!empty($r->game_result))
+                                    @if ($r->game_result === 'W')
+                                        <img alt="Win" src="{{ asset('img/adds/money.png') }}" class="nba-image1 image-right">
+                                    @elseif ($r->game_result === 'L')
+                                        <img alt="Loss" src="{{ asset('img/adds/trash.png') }}" class="nba-image1 image-right">
+                                    @else
+                                        <img height="50" src="https://sportsdata.com/img/adds/push.png" alt="Push" class="nba-image1 image-right">
+                                    @endif
+                                @else
+                                    <span class="conviction-badge {{ $r->cs_class }}">
+                                        {{ $r->cs > 0 ? '+' : '' }}{{ $r->cs }}
+                                    </span>
+                                @endif
                             </div>
                         </div>
                     @endforeach

@@ -447,6 +447,7 @@ class Mlb2026Controller extends Controller
                     'core_ratio'          => $q->core_ratio,
                     'mrt_ratio'           => $q->mrt_ratio,
                     'conviction_score'    => $q->conviction_score,
+                    'game_result'         => $q->teamResultCode(),
                 ];
             })->values();
         });

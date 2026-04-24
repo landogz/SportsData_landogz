@@ -52,11 +52,34 @@
             .replace(/'/g, '&#39;');
     }
 
-    function renderRow(q) {
-        var ml = formatMoneyline(q.moneyline);
+    function renderLastColHtml(q) {
+        var r = q.game_result;
+        if (r === 'W') {
+            return (
+                '<img alt="Win" src="/img/adds/money.png" ' +
+                'class="nba-image1 image-right" onerror="this.style.display=\'none\'">'
+            );
+        }
+        if (r === 'L') {
+            return (
+                '<img alt="Loss" src="/img/adds/trash.png" ' +
+                'class="nba-image1 image-right" onerror="this.style.display=\'none\'">'
+            );
+        }
+        if (r === 'P') {
+            return (
+                '<img height="50" src="https://sportsdata.com/img/adds/push.png" ' +
+                'alt="Push" class="nba-image1 image-right" onerror="this.style.display=\'none\'">'
+            );
+        }
         var cs = q.conviction_score != null ? q.conviction_score : 0;
         var csDisplay = (cs > 0 ? '+' : '') + cs;
         var csClass = convictionClass(cs);
+        return '<span class="conviction-badge ' + csClass + '">' + escapeHtml(csDisplay) + '</span>';
+    }
+
+    function renderRow(q) {
+        var ml = formatMoneyline(q.moneyline);
         var logo = q.logo_path || ('/img/mlblogo/' + q.team_id + '.png');
 
         return (
@@ -76,9 +99,7 @@
                 '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(q.series_mrt_record || '') + '</h1></div>' +
                 '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(q.series_site_record || '') + '</h1></div>' +
                 '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(ml) + '</h1></div>' +
-                '<div class="nba-container19 dupimage">' +
-                    '<span class="conviction-badge ' + csClass + '">' + csDisplay + '</span>' +
-                '</div>' +
+                '<div class="nba-container19 dupimage">' + renderLastColHtml(q) + '</div>' +
             '</div>'
         );
     }
