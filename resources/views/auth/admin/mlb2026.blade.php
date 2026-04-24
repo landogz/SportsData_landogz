@@ -159,12 +159,9 @@
             <small class="text-muted">Schedule, stats, and qualifier health for the 2026 season.</small>
         </div>
         <div class="mlb-actions">
-            <form action="{{ route('mlb2026.scrape') }}" method="POST" class="d-inline" onsubmit="return confirm('Pull the full 2026 schedule from MLB Stats API? This may take ~30s.');">
-                @csrf
-                <button class="btn btn-outline-primary btn-sm">
-                    <i class="fas fa-cloud-download-alt me-1"></i> Scrape Schedule
-                </button>
-            </form>
+            <button type="button" id="mlb2026-scrape-btn" class="btn btn-outline-primary btn-sm" title="Pulls the 2026 schedule from the MLB Stats API (can take 30+ seconds)">
+                <i class="fas fa-cloud-download-alt me-1"></i> Scrape Schedule
+            </button>
             <form action="{{ route('mlb2026.requalify') }}" method="POST" class="d-inline">
                 @csrf
                 <button class="btn btn-outline-success btn-sm">
@@ -595,3 +592,72 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 @endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+<script>
+(function () {
+    const tokenEl = document.querySelector('meta[name="csrf-token"]');
+    const token = tokenEl ? tokenEl.getAttribute('content') : '';
+    if (token) {
+        axios.defaults.headers.common['X-CSRF-TOKEN'] = token;
+        axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+        axios.defaults.headers.common['Accept'] = 'application/json';
+    }
+    const scrapeUrl = @json(route('mlb2026.scrape'));
+    const btn = document.getElementById('mlb2026-scrape-btn');
+    if (!btn) {
+        return;
+    }
+    btn.addEventListener('click', function () {
+        Swal.fire({
+            title: 'Scrape full schedule?',
+            text: 'Pulls the 2026 schedule from the MLB Stats API. This can take 30+ seconds (large seasons may need longer).',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, start scrape',
+            cancelButtonText: 'Cancel',
+        }).then(function (r) {
+            if (!r.isConfirmed) {
+                return;
+            }
+            Swal.fire({
+                title: 'Scraping…',
+                html: 'Please wait. Do not close this page.',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                },
+            });
+            axios
+                .post(scrapeUrl, {}, { timeout: 300000 })
+                .then(function (res) {
+                    const n = res.data && res.data.games_processed != null ? res.data.games_processed : '—';
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Schedule updated',
+                        html: '<p>Games processed: <strong>' + n + '</strong></p>',
+                        confirmButtonText: 'OK',
+                    });
+                })
+                .catch(function (e) {
+                    var msg = 'Scrape failed.';
+                    if (e.response && e.response.data) {
+                        if (typeof e.response.data.message === 'string') {
+                            msg = e.response.data.message;
+                        } else if (e.response.data.errors && e.response.data.message) {
+                            msg = e.response.data.message;
+                        } else if (typeof e.response.data === 'string') {
+                            msg = e.response.data;
+                        }
+                    } else if (e.message) {
+                        msg = e.message;
+                    }
+                    Swal.fire({ icon: 'error', title: 'Scrape failed', text: msg });
+                });
+        });
+    });
+})();
+</script>
+@endpush
