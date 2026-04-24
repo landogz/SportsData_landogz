@@ -45,14 +45,16 @@ class MlbDonBestOddsSync
             ->get($url);
 
         if (!$response->successful()) {
-            Log::warning('[MlbDonBestOddsSync] HTTP ' . $response->status() . ' from DonBest odds URL');
+            $this->logWarning('[MlbDonBestOddsSync] HTTP ' . $response->status() . ' from DonBest odds URL');
 
             return;
         }
 
         $xml = @simplexml_load_string($response->body());
         if ($xml === false) {
-            Log::warning('[MlbDonBestOddsSync] invalid XML from DonBest');
+            $this->logWarning(
+                '[MlbDonBestOddsSync] invalid XML from DonBest (body length: ' . strlen($response->body()) . ')',
+            );
 
             return;
         }
@@ -66,6 +68,23 @@ class MlbDonBestOddsSync
             foreach ($sport->event ?? [] as $event) {
                 $this->processEvent($event);
             }
+        }
+    }
+
+    /**
+     * File logging can throw if the worker user (e.g. ec2-user) cannot append to storage/logs
+     * while the directory is owned by php-fpm. Never let that abort the sync.
+     */
+    private function logWarning(string $message, array $context = []): void
+    {
+        try {
+            if ($context === []) {
+                Log::warning($message);
+            } else {
+                Log::warning($message, $context);
+            }
+        } catch (\Throwable $e) {
+            error_log($message);
         }
     }
 
