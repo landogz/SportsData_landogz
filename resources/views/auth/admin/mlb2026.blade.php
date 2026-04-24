@@ -162,12 +162,9 @@
             <button type="button" id="mlb2026-scrape-btn" class="btn btn-outline-primary btn-sm" title="Pulls the 2026 schedule from the MLB Stats API (can take 30+ seconds)">
                 <i class="fas fa-cloud-download-alt me-1"></i> Scrape Schedule
             </button>
-            <form action="{{ route('mlb2026.requalify') }}" method="POST" class="d-inline">
-                @csrf
-                <button class="btn btn-outline-success btn-sm">
-                    <i class="fas fa-sync me-1"></i> Requalify Today
-                </button>
-            </form>
+            <button type="button" id="mlb2026-requalify-btn" class="btn btn-outline-success btn-sm" title="Re-runs the qualification engine for today’s games">
+                <i class="fas fa-sync me-1"></i> Requalify Today
+            </button>
             <a href="{{ route('mlb2026.index') }}" target="_blank" class="btn btn-outline-dark btn-sm">
                 <i class="fas fa-external-link-alt me-1"></i> View Public Page
             </a>
@@ -597,6 +594,23 @@
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
 <script>
 (function () {
+    function mlbErrorMessage(e, fallback) {
+        if (e.response && e.response.data) {
+            if (typeof e.response.data.message === 'string') {
+                return e.response.data.message;
+            }
+            if (e.response.data.errors && e.response.data.message) {
+                return e.response.data.message;
+            }
+            if (typeof e.response.data === 'string') {
+                return e.response.data;
+            }
+        }
+        if (e.message) {
+            return e.message;
+        }
+        return fallback;
+    }
     const tokenEl = document.querySelector('meta[name="csrf-token"]');
     const token = tokenEl ? tokenEl.getAttribute('content') : '';
     if (token) {
@@ -605,59 +619,89 @@
         axios.defaults.headers.common['Accept'] = 'application/json';
     }
     const scrapeUrl = @json(route('mlb2026.scrape'));
-    const btn = document.getElementById('mlb2026-scrape-btn');
-    if (!btn) {
-        return;
-    }
-    btn.addEventListener('click', function () {
-        Swal.fire({
-            title: 'Scrape full schedule?',
-            text: 'Pulls the 2026 schedule from the MLB Stats API. This can take 30+ seconds (large seasons may need longer).',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Yes, start scrape',
-            cancelButtonText: 'Cancel',
-        }).then(function (r) {
-            if (!r.isConfirmed) {
-                return;
-            }
+    const requalifyUrl = @json(route('mlb2026.requalify'));
+
+    const scrapeBtn = document.getElementById('mlb2026-scrape-btn');
+    if (scrapeBtn) {
+        scrapeBtn.addEventListener('click', function () {
             Swal.fire({
-                title: 'Scraping…',
-                html: 'Please wait. Do not close this page.',
-                allowOutsideClick: false,
-                allowEscapeKey: false,
-                didOpen: function () {
-                    Swal.showLoading();
-                },
-            });
-            axios
-                .post(scrapeUrl, {}, { timeout: 300000 })
-                .then(function (res) {
-                    const n = res.data && res.data.games_processed != null ? res.data.games_processed : '—';
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Schedule updated',
-                        html: '<p>Games processed: <strong>' + n + '</strong></p>',
-                        confirmButtonText: 'OK',
-                    });
-                })
-                .catch(function (e) {
-                    var msg = 'Scrape failed.';
-                    if (e.response && e.response.data) {
-                        if (typeof e.response.data.message === 'string') {
-                            msg = e.response.data.message;
-                        } else if (e.response.data.errors && e.response.data.message) {
-                            msg = e.response.data.message;
-                        } else if (typeof e.response.data === 'string') {
-                            msg = e.response.data;
-                        }
-                    } else if (e.message) {
-                        msg = e.message;
-                    }
-                    Swal.fire({ icon: 'error', title: 'Scrape failed', text: msg });
+                title: 'Scrape full schedule?',
+                text: 'Pulls the 2026 schedule from the MLB Stats API. This can take 30+ seconds (large seasons may need longer).',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, start scrape',
+                cancelButtonText: 'Cancel',
+            }).then(function (r) {
+                if (!r.isConfirmed) {
+                    return;
+                }
+                Swal.fire({
+                    title: 'Scraping…',
+                    html: 'Please wait. Do not close this page.',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    },
                 });
+                axios
+                    .post(scrapeUrl, {}, { timeout: 300000 })
+                    .then(function (res) {
+                        const n = res.data && res.data.games_processed != null ? res.data.games_processed : '—';
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Schedule updated',
+                            html: '<p>Games processed: <strong>' + n + '</strong></p>',
+                            confirmButtonText: 'OK',
+                        });
+                    })
+                    .catch(function (e) {
+                        Swal.fire({ icon: 'error', title: 'Scrape failed', text: mlbErrorMessage(e, 'Scrape failed.') });
+                    });
+            });
         });
-    });
+    }
+
+    const requalifyBtn = document.getElementById('mlb2026-requalify-btn');
+    if (requalifyBtn) {
+        requalifyBtn.addEventListener('click', function () {
+            Swal.fire({
+                title: 'Requalify today\'s games?',
+                text: 'Re-runs the 2.5:1 + congruence engine for the current day.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, requalify',
+                cancelButtonText: 'Cancel',
+            }).then(function (r) {
+                if (!r.isConfirmed) {
+                    return;
+                }
+                Swal.fire({
+                    title: 'Requalifying…',
+                    html: 'Please wait.',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    },
+                });
+                axios
+                    .post(requalifyUrl, {}, { timeout: 120000 })
+                    .then(function (res) {
+                        const n = res.data && res.data.evaluated != null ? res.data.evaluated : '—';
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Requalify complete',
+                            html: '<p>Team-games evaluated: <strong>' + n + '</strong></p>',
+                            confirmButtonText: 'OK',
+                        });
+                    })
+                    .catch(function (e) {
+                        Swal.fire({ icon: 'error', title: 'Requalify failed', text: mlbErrorMessage(e, 'Requalify failed.') });
+                    });
+            });
+        });
+    }
 })();
 </script>
 @endpush
