@@ -220,13 +220,16 @@
     </div>
 </div>
 
+@php
+    $mlb2026Client = [
+        'viewDate' => $viewDate,
+        'calendarToday' => $calendarToday,
+        'calendarYesterday' => $calendarYesterday,
+        'isViewingToday' => $isViewingToday,
+    ];
+@endphp
 <script>
-window.mlb2026 = @json([
-    'viewDate' => $viewDate,
-    'calendarToday' => $calendarToday,
-    'calendarYesterday' => $calendarYesterday,
-    'isViewingToday' => $isViewingToday,
-]);
+window.mlb2026 = @json($mlb2026Client);
 </script>
 <script src="{{ asset('js/mlb2mins.js') }}?v={{ time() }}"></script>
 @endsection
