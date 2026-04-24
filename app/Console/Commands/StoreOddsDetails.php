@@ -76,7 +76,8 @@ class StoreOddsDetails extends Command
         $currentTime = now();
         $currentHour = $currentTime->hour;
         $currentMinute = $currentTime->minute;
-        $this->storeScoresDetails($this->getSportsScores()->data);
+        $scores = $this->getSportsScores();
+        $this->storeScoresDetails(is_object($scores) && isset($scores->data) ? $scores->data : []);
         // Execute tasks based on time
         if ($this->shouldRunTask($currentHour, $currentMinute)) {
             $this->storeOddsDetails($current_odds_data);
@@ -89,7 +90,8 @@ class StoreOddsDetails extends Command
         // Additional scores task for specific time range and minutes
         if ($this->isAllowedScoreTime($currentTime)) {
             $this->info("Storing scores details...");
-            $this->storeScoresDetails($this->getSportsScores()->data);
+            $scoresRetry = $this->getSportsScores();
+            $this->storeScoresDetails(is_object($scoresRetry) && isset($scoresRetry->data) ? $scoresRetry->data : []);
             \Log::info("Scores stored at {$currentTime->format('H:i')}");
         }
     
@@ -218,11 +220,16 @@ class StoreOddsDetails extends Command
                         )
                     );
         $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
-        
-        if(gettype($get_sport_score) === "boolean"):
-            return json_encode(array());
-        endif;
-        return json_decode($get_sport_score->getBody());
+
+        if (gettype($get_sport_score) === 'boolean') {
+            return (object) ['data' => []];
+        }
+        $decoded = json_decode($get_sport_score->getBody());
+        if (! is_object($decoded) || ! isset($decoded->data)) {
+            return (object) ['data' => []];
+        }
+
+        return $decoded;
     }
 
     /**
