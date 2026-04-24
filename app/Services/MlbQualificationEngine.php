@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Services\Mlb2026\MlbOddsTableLineSync;
 use App\Models\MlbGame;
+use Carbon\Carbon;
 use App\Models\MlbMrt;
 use App\Models\MlbQualifier;
 use App\Models\MlbTeamStats;
@@ -12,14 +13,24 @@ class MlbQualificationEngine
 {
     const RATIO_THRESHOLD = 2.5;
 
+    /**
+     * Run the qualification model for a calendar day. For the current (or any future) day,
+     * only non-final games are evaluated (live 2Mins board). For any past day, all games
+     * on that date are included so backfills (yesterday, exports, admin) have rows.
+     */
     public function qualifyTodaysGames(?string $date = null): int
     {
-        $target = $date ?: now()->format('Y-m-d');
-        $count  = 0;
+        $target        = $date
+            ? Carbon::parse($date)->format('Y-m-d')
+            : now()->format('Y-m-d');
+        $calendarToday = now()->format('Y-m-d');
+        $count         = 0;
 
-        $games = MlbGame::whereDate('game_date', $target)
-            ->where('is_final', false)
-            ->get();
+        $q = MlbGame::query()->whereDate('game_date', $target);
+        if ($target >= $calendarToday) {
+            $q->where('is_final', false);
+        }
+        $games = $q->get();
 
         foreach ($games as $game) {
             foreach (['home', 'away'] as $site) {

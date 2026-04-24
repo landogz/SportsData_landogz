@@ -105,12 +105,24 @@ class Mlb2026Controller extends Controller
     }
 
     /**
-     * Manual trigger — admin regenerates today's qualifiers.
+     * Manual trigger — admin runs the qualification engine. Optional body/json: { "date": "Y-m-d" }.
+     * Omitted or null: calendar today (non-final games only). Past date: all games on that day (including final).
      */
-    public function requalify()
+    public function requalify(Request $request)
     {
-        $count = app(MlbQualificationEngine::class)->qualifyTodaysGames();
-        return response()->json(['evaluated' => $count]);
+        $date = $request->input('date');
+        if (is_string($date) && $date !== '') {
+            $date = Carbon::parse($date)->format('Y-m-d');
+        } else {
+            $date = null;
+        }
+        $count     = app(MlbQualificationEngine::class)->qualifyTodaysGames($date);
+        $effective = $date ?: now()->format('Y-m-d');
+
+        return response()->json([
+            'evaluated' => $count,
+            'date'      => $effective,
+        ]);
     }
 
     /**

@@ -43,7 +43,16 @@ class Kernel extends ConsoleKernel
 
         // MLB 2026 pipeline
         $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
-        $schedule->command('mlb:qualify')->dailyAt('08:00')->runInBackground();
+        // Persist qualifiers to mlb_qualifiers for today’s board (non-final games only, automatic refresh)
+        $schedule->command('mlb:qualify')
+            ->everyTenMinutes()
+            ->withoutOverlapping(8)
+            ->runInBackground();
+        // One full pass on the previous calendar day (including finals) for history, Y’Day, admin
+        $schedule->command('mlb:qualify', ['--yesterday' => true])
+            ->dailyAt('10:00')
+            ->withoutOverlapping(60)
+            ->runInBackground();
         $schedule->command('mlb:update-results')
             ->everyFiveMinutes()
             ->between('19:00', '02:00')

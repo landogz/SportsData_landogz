@@ -162,8 +162,8 @@
             <button type="button" id="mlb2026-scrape-btn" class="btn btn-outline-primary btn-sm" title="Pulls the 2026 schedule from the MLB Stats API (can take 30+ seconds)">
                 <i class="fas fa-cloud-download-alt me-1"></i> Scrape Schedule
             </button>
-            <button type="button" id="mlb2026-requalify-btn" class="btn btn-outline-success btn-sm" title="Re-runs the qualification engine for today’s games">
-                <i class="fas fa-sync me-1"></i> Requalify Today
+            <button type="button" id="mlb2026-requalify-btn" class="btn btn-outline-success btn-sm" title="Re-runs the engine for the selected day when the date range is a single day; past days include final games. Otherwise requalifies calendar today.">
+                <i class="fas fa-sync me-1"></i> {{ $from === $to ? 'Requalify this day' : 'Requalify today' }}
             </button>
             <a href="{{ route('mlb2026.index') }}" target="_blank" class="btn btn-outline-dark btn-sm">
                 <i class="fas fa-external-link-alt me-1"></i> View Public Page
@@ -620,6 +620,9 @@
     }
     const scrapeUrl = @json(route('mlb2026.scrape'));
     const requalifyUrl = @json(route('mlb2026.requalify'));
+    const mlbFrom = @json($from);
+    const mlbTo = @json($to);
+    const mlbSingleDay = mlbFrom && mlbTo && mlbFrom === mlbTo;
 
     const scrapeBtn = document.getElementById('mlb2026-scrape-btn');
     if (scrapeBtn) {
@@ -665,9 +668,15 @@
     const requalifyBtn = document.getElementById('mlb2026-requalify-btn');
     if (requalifyBtn) {
         requalifyBtn.addEventListener('click', function () {
+            const title = mlbSingleDay
+                ? 'Requalify ' + mlbFrom + '?'
+                : 'Requalify today\'s games?';
+            const text = mlbSingleDay
+                ? 'Runs the 2.5:1 + congruence engine for that calendar day. Past days include final games (needed for history / Y\'Day view).'
+                : 'Re-runs the 2.5:1 + congruence engine for calendar today only. To requalify a past day, set From and To to the same date, then use this again.';
             Swal.fire({
-                title: 'Requalify today\'s games?',
-                text: 'Re-runs the 2.5:1 + congruence engine for the current day.',
+                title: title,
+                text: text,
                 icon: 'question',
                 showCancelButton: true,
                 confirmButtonText: 'Yes, requalify',
@@ -685,14 +694,16 @@
                         Swal.showLoading();
                     },
                 });
+                const payload = mlbSingleDay ? { date: mlbFrom } : {};
                 axios
-                    .post(requalifyUrl, {}, { timeout: 120000 })
+                    .post(requalifyUrl, payload, { timeout: 120000 })
                     .then(function (res) {
                         const n = res.data && res.data.evaluated != null ? res.data.evaluated : '—';
+                        const d = res.data && res.data.date != null ? res.data.date : '—';
                         Swal.fire({
                             icon: 'success',
                             title: 'Requalify complete',
-                            html: '<p>Team-games evaluated: <strong>' + n + '</strong></p>',
+                            html: '<p>Date: <strong>' + d + '</strong></p><p>Team-games evaluated: <strong>' + n + '</strong></p>',
                             confirmButtonText: 'OK',
                         });
                     })
