@@ -32,6 +32,10 @@ return [
 
     'donbest' => [
         'token' => env('DONBEST_TOKEN'),
+        // DonBest v2: https://xml.donbest.com/v2/odds/{SPORT_ID}?token=... (not /v2/odds/{token})
+        'mlb_sport_id' => env('DONBEST_MLB_SPORT_ID', '5'),
+        // path_token = legacy: /v2/odds/{token}; query = default, token as ?token= (correct v2)
+        'odds_url_mode' => env('DONBEST_ODDS_URL_MODE', 'query'),
     ],
 
 ];

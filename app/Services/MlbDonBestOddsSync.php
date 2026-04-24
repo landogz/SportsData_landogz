@@ -39,10 +39,22 @@ class MlbDonBestOddsSync
             return;
         }
 
-        $url = 'https://xml.donbest.com/v2/odds/' . $token;
+        $base = 'https://xml.donbest.com/v2/odds';
+        $mode = (string) config('services.donbest.odds_url_mode', 'query');
+        if ($mode === 'path_token') {
+            $url = $base . '/' . rawurlencode($token);
+            $query = [];
+        } else {
+            $sportId = (string) config('services.donbest.mlb_sport_id', '5');
+            $url = $base . '/' . rawurlencode($sportId);
+            $query = ['token' => $token];
+        }
         $response = Http::timeout(45)
-            ->withHeaders(['User-Agent' => 'SportsData-MLB2026/1.0'])
-            ->get($url);
+            ->withHeaders([
+                'User-Agent' => 'SportsData-MLB2026/1.0',
+                'Accept'     => 'application/xml, text/xml, application/xhtml+xml, */*',
+            ])
+            ->get($url, $query);
 
         if (!$response->successful()) {
             $this->logWarning('[MlbDonBestOddsSync] HTTP ' . $response->status() . ' from DonBest odds URL');
@@ -50,10 +62,12 @@ class MlbDonBestOddsSync
             return;
         }
 
-        $xml = @simplexml_load_string($response->body());
-        if ($xml === false) {
+        $body = $response->body();
+        $xml  = $this->parseOddsResponseXml($body);
+        if ($xml === null) {
+            $preview = $this->bodyPreview($body, 200);
             $this->logWarning(
-                '[MlbDonBestOddsSync] invalid XML from DonBest (body length: ' . strlen($response->body()) . ')',
+                '[MlbDonBestOddsSync] could not parse DonBest odds as XML (length ' . strlen($body) . '): ' . $preview
             );
 
             return;
@@ -86,6 +100,43 @@ class MlbDonBestOddsSync
         } catch (\Throwable $e) {
             error_log($message);
         }
+    }
+
+    /**
+     * v2 expected URL is /v2/odds/{SPORT_ID}?token= not /v2/odds/{token}; wrong URL often returns ~4KB HTML.
+     */
+    private function parseOddsResponseXml(string $body): ?SimpleXMLElement
+    {
+        $body = preg_replace("/^\xEF\xBB\xBF/", '', $body);
+        $body = trim((string) $body);
+        if ($body === '') {
+            return null;
+        }
+        if ($body[0] === '{' || $body[0] === '[') {
+            return null;
+        }
+        if (preg_match('/^\s*<(!DOCTYPE|html|HTML)\b/i', $body) === 1) {
+            return null;
+        }
+
+        $oldUse = libxml_use_internal_errors(true);
+        libxml_clear_errors();
+        $xml = simplexml_load_string(
+            $body,
+            'SimpleXMLElement',
+            LIBXML_NOCDATA | LIBXML_NOBLANKS
+        );
+        libxml_clear_errors();
+        libxml_use_internal_errors($oldUse);
+
+        return $xml === false ? null : $xml;
+    }
+
+    private function bodyPreview(string $body, int $max = 200): string
+    {
+        $s = trim(preg_replace('/\s+/', ' ', $body));
+
+        return strlen($s) > $max ? (substr($s, 0, $max) . '…') : $s;
     }
 
     private function isMlbSport(string $nameOrId): bool
