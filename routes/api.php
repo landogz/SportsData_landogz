@@ -20,3 +20,6 @@ Route::get('/weather/{id}', [WeatherForecast::class, 'weather']);
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// MLB 2026 long-poll feed for the mlb2mins frontend
+Route::get('/mlb/poll', [App\Http\Controllers\Mlb2026Controller::class, 'poll']);

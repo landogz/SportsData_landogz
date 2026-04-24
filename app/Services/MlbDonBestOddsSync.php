@@ -1,0 +1,299 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\MlbGame;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use SimpleXMLElement;
+
+/**
+ * Pulls moneylines from DonBest v2 odds XML and updates mlb_games.
+ *
+ * Matching (in order):
+ * 1) mlb_games.event_id = DonBest id (MLB gamePk — rarely matches; kept for safety)
+ * 2) mlb_games.donbest_event_id = DonBest id (after first match we persist the id)
+ * 3) game_date + home_team_id + away_team_id (team codes normalized like MlbScheduleScraper)
+ */
+class MlbDonBestOddsSync
+{
+    /** Same mapping as MlbScheduleScraper — DonBest/MLB API → sportsdata team_id. */
+    private const ABBR_MAP = [
+        'CHC' => 'CUB',
+        'CHW' => 'CWS',
+        'KC'  => 'KAN',
+        'SD'  => 'SDG',
+        'SF'  => 'SFO',
+        'TB'  => 'TAM',
+        'WSH' => 'WAS',
+        'AZ'  => 'ARI',
+        'ATH' => 'OAK',
+    ];
+
+    public function sync(): void
+    {
+        // config() works when `php artisan config:cache` is used; env() alone can be null in app code.
+        $token = (string) config('services.donbest.token', '');
+        if ($token === '') {
+            return;
+        }
+
+        $url = 'https://xml.donbest.com/v2/odds/' . $token;
+        $response = Http::timeout(45)
+            ->withHeaders(['User-Agent' => 'SportsData-MLB2026/1.0'])
+            ->get($url);
+
+        if (!$response->successful()) {
+            Log::warning('[MlbDonBestOddsSync] HTTP ' . $response->status() . ' from DonBest odds URL');
+
+            return;
+        }
+
+        $xml = @simplexml_load_string($response->body());
+        if ($xml === false) {
+            Log::warning('[MlbDonBestOddsSync] invalid XML from DonBest');
+
+            return;
+        }
+
+        foreach ($xml->sport ?? [] as $sport) {
+            $sportName = (string) ($sport['name'] ?? '');
+            $sportId   = (string) ($sport['id'] ?? '');
+            if (! $this->isMlbSport($sportName) && ! $this->isMlbSport($sportId)) {
+                continue;
+            }
+            foreach ($sport->event ?? [] as $event) {
+                $this->processEvent($event);
+            }
+        }
+    }
+
+    private function isMlbSport(string $nameOrId): bool
+    {
+        $n = strtolower(trim($nameOrId));
+        if ($n === '') {
+            return false;
+        }
+        if (in_array($n, ['baseball', 'mlb'], true)) {
+            return true;
+        }
+        // Some feeds use numeric sport_id for MLB (often 5 in v2 examples).
+        if (in_array($n, ['5'], true)) {
+            return true;
+        }
+
+        return str_contains($n, 'baseball') || str_contains($n, 'mlb');
+    }
+
+    private function processEvent(SimpleXMLElement $event): bool
+    {
+        $donbestId = (string) ($event['id'] ?? '');
+        if ($donbestId === '') {
+            return false;
+        }
+
+        $lines = $this->extractMoneylines($event);
+        $game  = $this->resolveGame($donbestId, $event);
+        if (!$game) {
+            return false;
+        }
+
+        $payload = ['donbest_event_id' => $donbestId];
+        if ($lines !== null) {
+            if ($lines['suspended'] ?? false) {
+                $payload['moneyline_home'] = null;
+                $payload['moneyline_away'] = null;
+            } else {
+                $payload['moneyline_home'] = $lines['home'];
+                $payload['moneyline_away'] = $lines['away'];
+            }
+        }
+
+        $game->update($payload);
+
+        return true;
+    }
+
+    private function extractMoneylines(SimpleXMLElement $event): ?array
+    {
+        if (($h = $this->readMl($event, 'ml_home', 'ml_hom', 'home_ml')) !== null
+            && ($a = $this->readMl($event, 'ml_away', 'ml_aw', 'ml_vis', 'away_ml')) !== null) {
+            return $this->packLines($h, $a);
+        }
+
+        $oddsNodes = [];
+        if (isset($event->odds)) {
+            foreach ($event->odds as $n) {
+                $oddsNodes[] = $n;
+            }
+        }
+        if ($oddsNodes === []) {
+            foreach ($event->children() as $ch) {
+                if (strtolower($ch->getName()) === 'odds') {
+                    $oddsNodes[] = $ch;
+                }
+            }
+        }
+
+        foreach ($oddsNodes as $odds) {
+            $home = $this->readMl($odds, 'ml_home', 'ml_hom', 'home_price', 'ml_hom');
+            $away = $this->readMl($odds, 'ml_away', 'ml_aw', 'ml_vis', 'away_price', 'ml_awa');
+            if ($home !== null && $away !== null) {
+                return $this->packLines($home, $away);
+            }
+        }
+
+        if (isset($event->line)) {
+            foreach ($event->line as $line) {
+                $home = $this->readMl($line, 'ml_home', 'ml_hom', 'home_price', 'line_home');
+                $away = $this->readMl($line, 'ml_away', 'ml_aw', 'away_price', 'line_away');
+                if ($home !== null && $away !== null) {
+                    return $this->packLines($home, $away);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private function packLines(int $home, int $away): array
+    {
+        $suspended = ($home === 0 && $away === 0);
+
+        return [
+            'home'        => $suspended ? null : $home,
+            'away'        => $suspended ? null : $away,
+            'suspended'   => $suspended,
+        ];
+    }
+
+    private function readMl(SimpleXMLElement $odds, string ...$names): ?int
+    {
+        foreach ($names as $name) {
+            if (isset($odds[$name])) {
+                $v = trim((string) $odds[$name]);
+                if ($v !== '' && is_numeric($v)) {
+                    return (int) $v;
+                }
+            }
+        }
+        foreach ($names as $name) {
+            if (isset($odds->{$name})) {
+                $v = trim((string) $odds->{$name});
+                if ($v !== '' && is_numeric($v)) {
+                    return (int) $v;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private function resolveGame(string $donbestId, SimpleXMLElement $event): ?MlbGame
+    {
+        $q = MlbGame::query();
+
+        if ($g = (clone $q)->where('event_id', $donbestId)->first()) {
+            return $g;
+        }
+        if ($g = (clone $q)->where('donbest_event_id', $donbestId)->first()) {
+            return $g;
+        }
+
+        $date = $this->parseEventDate($event);
+        $home = $this->normalizeAbbr($this->parseTeamCode($event, 'home'));
+        $away = $this->normalizeAbbr($this->parseTeamCode($event, 'away'));
+        if (!$date || !$home || !$away) {
+            return null;
+        }
+
+        return MlbGame::query()
+            ->whereDate('game_date', $date)
+            ->where('home_team_id', $home)
+            ->where('away_team_id', $away)
+            ->orderBy('game_time')
+            ->first();
+    }
+
+    private function parseEventDate(SimpleXMLElement $event): ?string
+    {
+        $candidates = [
+            (string) ($event['date'] ?? ''),
+            (string) ($event['event_date'] ?? ''),
+            (string) ($event['game_date'] ?? ''),
+            (string) ($event['str_date'] ?? ''),
+            (string) ($event['gamedate'] ?? ''),
+            (string) ($event['event_time'] ?? ''),
+            (string) ($event['start_time'] ?? ''),
+        ];
+        if (isset($event->date)) {
+            $candidates[] = trim((string) $event->date);
+        }
+
+        foreach ($candidates as $raw) {
+            if ($raw === '') {
+                continue;
+            }
+            try {
+                return Carbon::parse($raw)->format('Y-m-d');
+            } catch (\Throwable $e) {
+                continue;
+            }
+        }
+
+        return null;
+    }
+
+    private function parseTeamCode(SimpleXMLElement $event, string $side): ?string
+    {
+        $prefix = $side === 'home' ? 'home' : 'away';
+        $attrs = [
+            $side === 'home' ? 'home' : 'away',
+            $side === 'home' ? 'h' : 'v',
+            $prefix . '_alias',
+            $prefix . '_abbr',
+            $prefix . '_code',
+            $prefix . '_id',
+            $prefix . '_team',
+            $side === 'home' ? 'h_team' : 'a_team',
+            $side === 'home' ? 'hteam' : 'vteam',
+            'i' . ($side === 'home' ? 'h' : 'a'),
+        ];
+        foreach ($attrs as $attr) {
+            $v = trim((string) ($event[$attr] ?? ''));
+            if ($v !== '' && $v !== '0') {
+                return $v;
+            }
+        }
+
+        $child = $side === 'home' ? 'home_team' : 'away_team';
+        if (isset($event->{$child})) {
+            $n = $event->{$child};
+            foreach (['alias', 'abbr', 'code', 'id'] as $a) {
+                $v = trim((string) ($n[$a] ?? ''));
+                if ($v !== '') {
+                    return $v;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private function normalizeAbbr(?string $abbr): ?string
+    {
+        if ($abbr === null) {
+            return null;
+        }
+        $abbr = strtoupper(preg_replace('/\s+/', '', $abbr)) ?: '';
+        if ($abbr === '') {
+            return null;
+        }
+        if (array_key_exists($abbr, self::ABBR_MAP)) {
+            $abbr = self::ABBR_MAP[$abbr];
+        }
+
+        return $abbr;
+    }
+}

@@ -17,6 +17,10 @@ class Kernel extends ConsoleKernel
     Commands\ClearOldRecords::class,
     Commands\StoreUpcomingEvents::class,
     Commands\TestSUNFL::class,
+    Commands\MlbScrapeSchedule::class,
+    Commands\MlbUpdateResults::class,
+    Commands\MlbQualify::class,
+    Commands\MlbSyncDonbest::class,
     // Commands\NbaFetchGames::class,
 ];
     //dsfsdfs
@@ -35,6 +39,17 @@ class Kernel extends ConsoleKernel
         $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
+
+        // MLB 2026 pipeline
+        $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
+        $schedule->command('mlb:qualify')->dailyAt('08:00')->runInBackground();
+        $schedule->command('mlb:update-results')
+            ->everyFiveMinutes()
+            ->between('19:00', '02:00')
+            ->runInBackground();
+        $schedule->command('mlb:sync-donbest')
+            ->everyFifteenMinutes()
+            ->runInBackground();
         //testsss
         //
     }
