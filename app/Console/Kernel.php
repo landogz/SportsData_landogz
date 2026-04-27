@@ -34,13 +34,13 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        // $schedule->command('oddsscores:store')->everyMinute()->runInBackground();
-        // $schedule->command('clear:old_records')->daily()->runInBackground();
-        // $schedule->command('cache:clear')->hourly()->runInBackground();
-        // $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
-        // $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
-        // $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
-        $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping();
+        $schedule->command('oddsscores:store')->everyMinute()->runInBackground();
+        $schedule->command('clear:old_records')->daily()->runInBackground();
+        $schedule->command('cache:clear')->hourly()->runInBackground();
+        $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
+        $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
+        $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
+
 
         // MLB 2026 pipeline
         $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
