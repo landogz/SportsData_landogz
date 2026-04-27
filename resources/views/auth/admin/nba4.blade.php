@@ -2329,8 +2329,14 @@ function hide_load(){
             }
             
             // Get scheduled games data
-            const scheduledGames = team.scheduled_games || [];
-            
+            let scheduledGames = team.scheduled_games || [];
+            if (typeof scheduledGames === 'string') {
+                try { scheduledGames = JSON.parse(scheduledGames); } catch (e) { scheduledGames = []; }
+            }
+            if (!Array.isArray(scheduledGames)) {
+                scheduledGames = scheduledGames && typeof scheduledGames === 'object' ? Object.values(scheduledGames) : [];
+            }
+
             // Generate table rows for scheduled games
             let gamesRowsHTML = '';
             scheduledGames.forEach(function(game, gameIndex) {

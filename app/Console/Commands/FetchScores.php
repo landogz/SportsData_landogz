@@ -21,13 +21,16 @@ class FetchScores extends Command
      */
     protected $description = 'Fetch scores every 8 minutes';
 
+    protected $requestResponse;
+
     /**
      * Create a new command instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(RequestResponse $requestResponse)
     {
+        $this->requestResponse = $requestResponse;
         parent::__construct();
     }
 
