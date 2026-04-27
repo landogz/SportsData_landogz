@@ -15,6 +15,7 @@ use GuzzleHttp\Exception\BadResponseException;
 // use Goutte\Client as CrawlerClient;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 use App\Models\ApiDetails;
 class RequestResponse 
@@ -41,6 +42,8 @@ class RequestResponse
             $response = $this->client->get($url, $headers);
 
         } catch(\Exception $e) {
+            // Log and return response
+            Log::error('Failed to connect: '.$url.' : '.$e);
             return false;
         }
         
@@ -64,6 +67,8 @@ class RequestResponse
             $response = $this->client->post($url, $headers);
 
         } catch(\Exception $e) {
+            // Log and return response
+            Log::error('Failed to connect: '.$url.' : '.$e);
             return false;
         }
         
@@ -81,7 +86,6 @@ class RequestResponse
      */
     public function get_access_token()
     {
-        $get_token_response = null;
         $api_details = ApiDetails::find(1);
         $host = 'http://'.$api_details->hostname.'/';
         $params['headers']     = array('headers' => array(
@@ -110,7 +114,7 @@ class RequestResponse
                     $get_token_response->status_code = $get_token->getStatusCode();
                     break;
                 endif;
-                if ($get_token && $get_token->getStatusCode() == 200):
+                if($get_token->getStatusCode() == 200):
                     $get_token_response = json_decode($get_token->getBody());
                     $get_token_response->host = $host;
                     $get_token_response->status_code = 200;
@@ -176,12 +180,6 @@ class RequestResponse
                 endfor;
             endif;
         endif;
-
-        if ($get_token_response === null) {
-            throw new \RuntimeException(
-                'Unable to obtain API access token. Check api_details, AUTH_TOKEN_URI in .env, and that the auth endpoint accepts POST.'
-            );
-        }
 
         return $get_token_response;
     }
