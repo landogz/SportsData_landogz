@@ -13,21 +13,6 @@ use App\Models\LastHour;
 class StoreOddsDetails extends Command
 {
     /**
-     * @var RequestResponse
-     */
-    protected $requestResponse;
-
-    /**
-     * @var array<string, mixed>
-     */
-    protected $sports_list = [];
-
-    /**
-     * @var array<int, mixed>
-     */
-    protected $last_hour_details = [];
-
-    /**
      * The name and signature of the console command.
      *
      * @var string
@@ -91,15 +76,23 @@ class StoreOddsDetails extends Command
         $currentTime = now();
         $currentHour = $currentTime->hour;
         $currentMinute = $currentTime->minute;
-        $scoresList = $this->normalizeScoresList($this->getSportsScores());
-        $this->info('Scores payload rows: '.count($scoresList));
-        $this->storeScoresDetails($scoresList);
+        $scores = $this->getSportsScores();
+        $this->storeScoresDetails(is_object($scores) && isset($scores->data) ? $scores->data : []);
         // Execute tasks based on time
         if ($this->shouldRunTask($currentHour, $currentMinute)) {
             $this->storeOddsDetails($current_odds_data);
             $this->storeOpenOddsDetails($open_odds_data);
             $this->info("Storing last hour details into database...");
             $this->storeLastHourValue($this->last_hour_details);
+            \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
+        }
+    
+        // Additional scores task for specific time range and minutes
+        if ($this->isAllowedScoreTime($currentTime)) {
+            $this->info("Storing scores details...");
+            $scoresRetry = $this->getSportsScores();
+            $this->storeScoresDetails(is_object($scoresRetry) && isset($scoresRetry->data) ? $scoresRetry->data : []);
+            \Log::info("Scores stored at {$currentTime->format('H:i')}");
         }
     
         $this->info("Process completed successfully.");
@@ -122,20 +115,21 @@ class StoreOddsDetails extends Command
     }
     
     /**
-     * @return array<int, mixed> list of score rows from the API
+     * Determine if the task should run for scores.
      */
-    protected function normalizeScoresList($apiResponse): array
+    protected function isAllowedScoreTime($currentTime)
     {
-        if (!is_object($apiResponse) || !isset($apiResponse->data)) {
-            return [];
-        }
-        if (!is_array($apiResponse->data)) {
-            return [];
-        }
-
-        return $apiResponse->data;
+        // Define the time range (9:00 AM to 3:00 AM)
+        $startTime = now()->setTime(9, 0);
+        $endTime = now()->addDay()->setTime(3, 0);
+    
+        // Define allowed minutes
+        $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
+    
+        // Check if the current time is within the allowed range and minutes
+        return $currentTime->between($startTime, $endTime) &&
+               in_array($currentTime->format('i'), $allowedMinutes);
     }
-
     
     public function getCurrentSportsLines($sport = null, $event_id = null)
     {
@@ -145,7 +139,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_current_lines').'/'.$sport, $headers);
+        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_CURRENT_LINES').'/'.$sport, $headers);
         if(gettype($get_current_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -165,7 +159,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_current_lines_all_books').'/'.$sport, $headers);
+        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_CURRENT_LINES_ALL_BOOKS').'/'.$sport, $headers);
         if(gettype($get_current_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -185,7 +179,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_open_lines').'/'.$sport, $headers);
+        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_OPEN_LINES').'/'.$sport, $headers);
         if(gettype($get_open_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -205,7 +199,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_open_lines_all_books').'/'.$sport, $headers);
+        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_OPEN_LINES_ALL_BOOKS').'/'.$sport, $headers);
         if(gettype($get_open_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -225,13 +219,17 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_sport_score = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_sport_score'), $headers);
+        $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
 
-        if (gettype($get_sport_score) === 'boolean' || $get_sport_score === false) {
+        if (gettype($get_sport_score) === 'boolean') {
+            return (object) ['data' => []];
+        }
+        $decoded = json_decode($get_sport_score->getBody());
+        if (! is_object($decoded) || ! isset($decoded->data)) {
             return (object) ['data' => []];
         }
 
-        return $this->requestResponse->decodeSportsScoresBody((string) $get_sport_score->getBody());
+        return $decoded;
     }
 
     /**
@@ -539,24 +537,16 @@ class StoreOddsDetails extends Command
     public function storeScoresDetails($scores = array())
     {
         $scores_details = array();
-        if ($scores === null) {
-            return;
-        }
-        if (!is_array($scores)) {
-            return;
-        }
-
-        if (count($scores) > 0):
+        
+        if(count($scores) > 0):
             foreach($scores as $score_data):
-                if (is_array($score_data)) {
-                    $score_data = (object) $score_data;
-                }
-                if (!is_object($score_data)) {
-                    continue;
-                }
-
+                // Skip if both scores are null
+                // if (is_null($score_data->home_score) && is_null($score_data->away_score)) {
+                //     continue;
+                // }
+    
                 $data = array();
-                $data['event_id'] = $score_data->id ?? $score_data->event_id ?? null;
+                $data['event_id'] = $score_data->id ?? null;
                 $data['league_id'] = $score_data->league_id ?? null;
                 $data['away_rot'] = $score_data->away_rot ?? null;
                 $data['home_rot'] = $score_data->home_rot ?? null;
