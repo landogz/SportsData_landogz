@@ -15,7 +15,6 @@ use GuzzleHttp\Exception\BadResponseException;
 // use Goutte\Client as CrawlerClient;
 
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 
 use App\Models\ApiDetails;
 class RequestResponse 
@@ -42,8 +41,6 @@ class RequestResponse
             $response = $this->client->get($url, $headers);
 
         } catch(\Exception $e) {
-            // Log and return response
-            Log::error('Failed to connect: '.$url.' : '.$e);
             return false;
         }
         
@@ -67,8 +64,6 @@ class RequestResponse
             $response = $this->client->post($url, $headers);
 
         } catch(\Exception $e) {
-            // Log and return response
-            Log::error('Failed to connect: '.$url.' : '.$e);
             return false;
         }
         

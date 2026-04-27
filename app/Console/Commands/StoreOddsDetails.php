@@ -83,14 +83,12 @@ class StoreOddsDetails extends Command
             $this->storeOpenOddsDetails($open_odds_data);
             $this->info("Storing last hour details into database...");
             $this->storeLastHourValue($this->last_hour_details);
-            \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
         }
     
         // Additional scores task for specific time range and minutes
         if ($this->isAllowedScoreTime($currentTime)) {
             $this->info("Storing scores details...");
             $this->storeScoresDetails($this->getSportsScores()->data);
-            \Log::info("Scores stored at {$currentTime->format('H:i')}");
         }
     
         $this->info("Process completed successfully.");
