@@ -22,6 +22,7 @@ class Kernel extends ConsoleKernel
     Commands\MlbQualify::class,
     Commands\MlbSyncDonbest::class,
     Commands\MlbSyncOddsTableLines::class,
+    Commands\FetchScores::class,
     // Commands\NbaFetchGames::class,
 ];
     //dsfsdfs
@@ -35,6 +36,11 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         $schedule->command('oddsscores:store')->everyMinute()->runInBackground();
+        // Backup scores sync (primary path: oddsscores:store)
+        $schedule->command('fetch:scores')
+            ->everyFiveMinutes()
+            ->withoutOverlapping(4)
+            ->runInBackground();
         $schedule->command('clear:old_records')->daily()->runInBackground();
         $schedule->command('cache:clear')->hourly()->runInBackground();
         $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();

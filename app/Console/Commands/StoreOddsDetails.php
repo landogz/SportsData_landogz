@@ -91,19 +91,15 @@ class StoreOddsDetails extends Command
         $currentTime = now();
         $currentHour = $currentTime->hour;
         $currentMinute = $currentTime->minute;
-        $this->storeScoresDetails($this->getSportsScores()->data);
+        $scoresList = $this->normalizeScoresList($this->getSportsScores());
+        $this->info('Scores payload rows: '.count($scoresList));
+        $this->storeScoresDetails($scoresList);
         // Execute tasks based on time
         if ($this->shouldRunTask($currentHour, $currentMinute)) {
             $this->storeOddsDetails($current_odds_data);
             $this->storeOpenOddsDetails($open_odds_data);
             $this->info("Storing last hour details into database...");
             $this->storeLastHourValue($this->last_hour_details);
-        }
-    
-        // Additional scores task for specific time range and minutes
-        if ($this->isAllowedScoreTime($currentTime)) {
-            $this->info("Storing scores details...");
-            $this->storeScoresDetails($this->getSportsScores()->data);
         }
     
         $this->info("Process completed successfully.");
@@ -126,21 +122,20 @@ class StoreOddsDetails extends Command
     }
     
     /**
-     * Determine if the task should run for scores.
+     * @return array<int, mixed> list of score rows from the API
      */
-    protected function isAllowedScoreTime($currentTime)
+    protected function normalizeScoresList($apiResponse): array
     {
-        // Define the time range (9:00 AM to 3:00 AM)
-        $startTime = now()->setTime(9, 0);
-        $endTime = now()->addDay()->setTime(3, 0);
-    
-        // Define allowed minutes
-        $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
-    
-        // Check if the current time is within the allowed range and minutes
-        return $currentTime->between($startTime, $endTime) &&
-               in_array($currentTime->format('i'), $allowedMinutes);
+        if (!is_object($apiResponse) || !isset($apiResponse->data)) {
+            return [];
+        }
+        if (!is_array($apiResponse->data)) {
+            return [];
+        }
+
+        return $apiResponse->data;
     }
+
     
     public function getCurrentSportsLines($sport = null, $event_id = null)
     {
@@ -231,11 +226,12 @@ class StoreOddsDetails extends Command
                         )
                     );
         $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
-        
-        if(gettype($get_sport_score) === "boolean"):
-            return json_encode(array());
-        endif;
-        return json_decode($get_sport_score->getBody());
+
+        if (gettype($get_sport_score) === 'boolean' || $get_sport_score === false) {
+            return (object) ['data' => []];
+        }
+
+        return $this->requestResponse->decodeSportsScoresBody((string) $get_sport_score->getBody());
     }
 
     /**
@@ -543,16 +539,24 @@ class StoreOddsDetails extends Command
     public function storeScoresDetails($scores = array())
     {
         $scores_details = array();
-        
-        if(count($scores) > 0):
+        if ($scores === null) {
+            return;
+        }
+        if (!is_array($scores)) {
+            return;
+        }
+
+        if (count($scores) > 0):
             foreach($scores as $score_data):
-                // Skip if both scores are null
-                // if (is_null($score_data->home_score) && is_null($score_data->away_score)) {
-                //     continue;
-                // }
-    
+                if (is_array($score_data)) {
+                    $score_data = (object) $score_data;
+                }
+                if (!is_object($score_data)) {
+                    continue;
+                }
+
                 $data = array();
-                $data['event_id'] = $score_data->id ?? null;
+                $data['event_id'] = $score_data->id ?? $score_data->event_id ?? null;
                 $data['league_id'] = $score_data->league_id ?? null;
                 $data['away_rot'] = $score_data->away_rot ?? null;
                 $data['home_rot'] = $score_data->home_rot ?? null;

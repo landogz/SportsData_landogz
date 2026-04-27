@@ -86,7 +86,11 @@ class RequestResponse
      */
     public function get_access_token()
     {
+        $get_token_response = null;
         $api_details = ApiDetails::find(1);
+        if ($api_details === null) {
+            throw new \RuntimeException('api_details row (id=1) is missing. Configure the OAuth client in the database.');
+        }
         $host = 'http://'.$api_details->hostname.'/';
         $params['headers']     = array('headers' => array(
                             'Accept'     => 'application/json',)
@@ -181,6 +185,37 @@ class RequestResponse
             endif;
         endif;
 
+        if ($get_token_response === null) {
+            throw new \RuntimeException('OAuth token could not be obtained. Check api_details, AUTH_TOKEN_URI, and that the token endpoint returns HTTP 200.');
+        }
+
         return $get_token_response;
+    }
+
+    /**
+     * Normalize JSON from GET_SPORT_SCORE: always an object with `data` as a list of games.
+     * Top-level JSON arrays and missing `data` were leaving the scores table empty.
+     */
+    public function decodeSportsScoresBody(string $body): \stdClass
+    {
+        $decoded = json_decode($body);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            return (object) ['data' => []];
+        }
+        if (is_array($decoded)) {
+            return (object) ['data' => $decoded];
+        }
+        if (!is_object($decoded)) {
+            return (object) ['data' => []];
+        }
+        if (!property_exists($decoded, 'data') || $decoded->data === null) {
+            $decoded->data = [];
+        } elseif (is_object($decoded->data)) {
+            $decoded->data = [$decoded->data];
+        } elseif (!is_array($decoded->data)) {
+            $decoded->data = [];
+        }
+
+        return $decoded;
     }
 }

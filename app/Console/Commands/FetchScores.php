@@ -8,6 +8,11 @@ use App\Models\Scores;
 class FetchScores extends Command
 {
     /**
+     * @var RequestResponse
+     */
+    protected $requestResponse;
+
+    /**
      * The name and signature of the console command.
      *
      * @var string
@@ -26,9 +31,10 @@ class FetchScores extends Command
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(RequestResponse $requestResponse)
     {
         parent::__construct();
+        $this->requestResponse = $requestResponse;
     }
 
     /**
@@ -38,7 +44,11 @@ class FetchScores extends Command
      */
     public function handle()
     {
-        $this->storeScoresDetails($this->getSportsScores()->data);
+        $response = $this->getSportsScores();
+        $list = (is_object($response) && isset($response->data) && is_array($response->data)) ? $response->data : [];
+        $this->info('Scores payload rows: '.count($list));
+        $this->storeScoresDetails($list);
+
         return 0;
     }
     public function getSportsScores($sport = null, $event_id = null)
@@ -50,11 +60,12 @@ class FetchScores extends Command
                         )
                     );
         $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
-        
-        if(gettype($get_sport_score) === "boolean"):
-            return json_encode(array());
-        endif;
-        return json_decode($get_sport_score->getBody());
+
+        if (gettype($get_sport_score) === 'boolean' || $get_sport_score === false) {
+            return (object) ['data' => []];
+        }
+
+        return $this->requestResponse->decodeSportsScoresBody((string) $get_sport_score->getBody());
     }
 
     /**
@@ -65,11 +76,20 @@ class FetchScores extends Command
     public function storeScoresDetails($scores = array())
     {
         $scores_details = array();
-        
+        if ($scores === null || !is_array($scores)) {
+            return;
+        }
+
         if(count($scores) > 0):
             foreach($scores as $score_data):
+                if (is_array($score_data)) {
+                    $score_data = (object) $score_data;
+                }
+                if (!is_object($score_data)) {
+                    continue;
+                }
                 $data = array();
-                $data['event_id'] = $score_data->id ?? null;
+                $data['event_id'] = $score_data->id ?? $score_data->event_id ?? null;
                 $data['league_id'] = $score_data->league_id ?? null;
                 $data['away_rot'] = $score_data->away_rot ?? null;
                 $data['home_rot'] = $score_data->home_rot ?? null;
