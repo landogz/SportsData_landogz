@@ -225,6 +225,30 @@
     td:has(select.gtendy-select) {
         display: none !important;
     }
+    
+    /* Force hide inactive tab panes to prevent white space */
+    #boxesModalTabsContent .tab-pane:not(.show) {
+        display: none !important;
+    }
+    
+    #boxesModalTabsContent .tab-pane.show {
+        display: flex !important;
+    }
+    
+    /* Make tab icons smaller */
+    #boxesModalTabs .nav-link i {
+        font-size: 0.875rem;
+    }
+    
+    /* Ensure G Default selector and related elements are always visible in Tendency tab */
+    #tendency-pane #tendency_gtendy,
+    #tendency-pane .team-tendency-gtendy {
+        display: block !important;
+    }
+    
+    #tendency-pane .ats-section-body .ats-form-group {
+        display: block !important;
+    }
 </style>
 
 <div class="container-fluid">
@@ -273,6 +297,9 @@
                               <div>
                                   <button type="button" class="btn btn-warning me-2 btn-clear-all">
                                       <i class="fas fa-trash-alt me-2"></i>Clear All Today's Data
+                                  </button>
+                                  <button type="button" class="btn btn-success me-2" id="btnBoxesAll">
+                                      <i class="fas fa-box me-2"></i>Boxes
                                   </button>
                                   <button type="button" class="btn btn-primary set_yesterday">
                                       <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
@@ -2585,6 +2612,8 @@ function hide_load(){
         $('#q3_title, #q3_home, #q3_away, #q3_favs, #q3_dogs').val('');
         $('#rushing_home_rush, #rushing_home_oypr, #rushing_home_pass, #rushing_year_record, #rushing_away_rush, #rushing_away_dypr, #rushing_away_pass').val('');
         $('#q3_title_display').text('Q3 • ATS RESULTS GAMES 9-12 • 2022');
+        $('#tendency_gtendy').val('');
+        $('#tendency_tbody').empty();
         
         // Set default Q3 title
         $('#q3_title').val('Q3 • ATS RESULTS GAMES 9-12 • 2022');
@@ -2668,12 +2697,34 @@ function hide_load(){
                         if (data.rushing_stats.away_dypr != null && data.rushing_stats.away_dypr !== '') $('#rushing_away_dypr').val(data.rushing_stats.away_dypr);
                         if (data.rushing_stats.away_pass != null && data.rushing_stats.away_pass !== '') $('#rushing_away_pass').val(data.rushing_stats.away_pass);
                     }
+                    
+                    // Load tendency data (Gtendy and GData)
+                    if (data.gtendy) {
+                        $('#tendency_gtendy').val(data.gtendy || '');
+                    }
+                    
+                    if (data.gdata) {
+                        populateTendencyTable(data.gdata);
+                    } else {
+                        // Initialize empty table with 4 rows
+                        populateTendencyTable({
+                            g1: [{sequence: '', description: '', image_url: '', active: false}],
+                            g2: [{sequence: '', description: '', image_url: '', active: false}],
+                            g3: [{sequence: '', description: '', image_url: '', active: false}]
+                        });
+                    }
                 }
             },
             error: function() {
                 // Hide loading overlay on error too
                 $('#boxesModalLoading').css('display', 'none');
                 // Fields already cleared, just keep defaults
+                // Initialize empty tendency table
+                populateTendencyTable({
+                    g1: [{sequence: '', description: '', image_url: '', active: false}],
+                    g2: [{sequence: '', description: '', image_url: '', active: false}],
+                    g3: [{sequence: '', description: '', image_url: '', active: false}]
+                });
             }
         });
         
@@ -2681,7 +2732,939 @@ function hide_load(){
         $('#q3_title').off('input').on('input', function() {
             $('#q3_title_display').text($(this).val() || 'Q3 • ATS RESULTS GAMES 9-12 • 2022');
         });
+        
+        // Show single team content, hide accordion
+        $('#stats-pane #allTeamsAccordion').hide();
+        $('#tendency-pane #allTeamsTendencyAccordion').hide();
+        $('#stats-pane #singleTeamContent').show();
+        $('#tendency-pane #singleTeamTendencyContent').show();
     });
+    
+    // Boxes button handler for "All Teams" mode
+    $(document).on('click', '#btnBoxesAll', function() {
+        // Set modal title
+        $('#boxesModalLabel').text('Edit ATS Results - All Teams');
+        $('#boxes_team_name_badge').text('All Teams');
+        $('#boxes_team_id').val('all');
+        
+        // Hide single team content, show accordion container with loading
+        $('#stats-pane #singleTeamContent').hide();
+        $('#tendency-pane #singleTeamTendencyContent').hide();
+        $('#stats-pane #allTeamsAccordion').show().html('<div class="text-center p-4"><i class="fas fa-spinner fa-spin"></i> Loading teams...</div>');
+        $('#tendency-pane #allTeamsTendencyAccordion').show().html('<div class="text-center p-4"><i class="fas fa-spinner fa-spin"></i> Loading teams...</div>');
+        
+        // Show modal
+        const modalElement = document.getElementById('boxesModal');
+        const modal = new bootstrap.Modal(modalElement);
+        
+        // Load data immediately when modal is shown
+        modalElement.addEventListener('shown.bs.modal', function loadOnShow() {
+            console.log('Modal shown event fired');
+            loadAllTeamsData();
+            // Remove listener after first use
+            modalElement.removeEventListener('shown.bs.modal', loadOnShow);
+        }, { once: true });
+        
+        modal.show();
+        
+        // Fallback: Load data after a short delay if event doesn't fire
+        setTimeout(function() {
+            const teamId = $('#boxes_team_id').val();
+            if (teamId === 'all' && $('#allTeamsAccordion').html().includes('Loading teams')) {
+                console.log('Fallback: Loading data directly');
+                loadAllTeamsData();
+            }
+        }, 500);
+    });
+    
+    // Auto-load all teams when modal opens (backup handler)
+    let allTeamsLoaded = false;
+    $('#boxesModal').on('shown.bs.modal', function() {
+        // Ensure correct tab visibility on modal open
+        // Hide tendency-pane and show stats-pane (default active tab)
+        // CSS will handle display property based on .show class
+        $('#tendency-pane').removeClass('show active');
+        $('#stats-pane').addClass('show active');
+        
+        // Check if we're in "all teams" mode
+        const teamId = $('#boxes_team_id').val();
+        if (teamId === 'all') {
+            // Small delay to ensure modal is fully rendered
+            setTimeout(function() {
+                if (!allTeamsLoaded) {
+                    console.log('Loading from shown.bs.modal event');
+                    loadAllTeamsData();
+                    allTeamsLoaded = true;
+                }
+            }, 100);
+        } else {
+            // Reset flag when opening individual team modal
+            allTeamsLoaded = false;
+        }
+    });
+    
+    // Reset flag when modal is hidden
+    $('#boxesModal').on('hidden.bs.modal', function() {
+        allTeamsLoaded = false;
+        $('#boxes_team_id').val('');
+    });
+    
+    // Function to load all teams data
+    function loadAllTeamsData() {
+        console.log('loadAllTeamsData called');
+        // Ensure accordion is visible and show loading
+        $('#stats-pane #singleTeamContent').hide();
+        $('#tendency-pane #singleTeamTendencyContent').hide();
+        $('#stats-pane #allTeamsAccordion').show().html('<div class="text-center p-4"><i class="fas fa-spinner fa-spin fa-2x"></i><br><br>Loading teams...</div>');
+        $('#tendency-pane #allTeamsTendencyAccordion').show().html('<div class="text-center p-4"><i class="fas fa-spinner fa-spin fa-2x"></i><br><br>Loading teams...</div>');
+        
+        $.ajax({
+            url: '{{ route("nfl4.getAllBoxes") }}',
+            method: 'GET',
+            timeout: 30000, // 30 second timeout
+            success: function(response) {
+                console.log('Response received:', response);
+                if (response.success && response.teams) {
+                    console.log('Teams count:', response.teams.length);
+                    if (response.teams.length > 0) {
+                        renderAllTeams(response.teams);
+                    } else {
+                        $('#stats-pane #allTeamsAccordion').html('<div class="alert alert-warning">No teams found. Make sure you have teams in the nfl4s table with game = "today".</div>');
+                        $('#tendency-pane #allTeamsTendencyAccordion').html('<div class="alert alert-warning">No teams found. Make sure you have teams in the nfl4s table with game = "today".</div>');
+                    }
+                } else {
+                    console.error('No teams in response or error:', response);
+                    $('#stats-pane #allTeamsAccordion').html('<div class="alert alert-danger">Error loading teams data: ' + (response.message || 'No teams found') + '</div>');
+                    $('#tendency-pane #allTeamsTendencyAccordion').html('<div class="alert alert-danger">Error loading teams data: ' + (response.message || 'No teams found') + '</div>');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX Error:', error, status, xhr);
+                let errorMsg = 'Error loading teams data: ' + error;
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                } else if (xhr.status === 0) {
+                    errorMsg = 'Network error. Please check your connection.';
+                } else if (xhr.status === 404) {
+                    errorMsg = 'Route not found. Please check the route configuration.';
+                } else if (xhr.status === 500) {
+                    errorMsg = 'Server error. Please check the server logs.';
+                }
+                $('#stats-pane #allTeamsAccordion').html('<div class="alert alert-danger">' + errorMsg + '</div>');
+                $('#tendency-pane #allTeamsTendencyAccordion').html('<div class="alert alert-danger">' + errorMsg + '</div>');
+            }
+        });
+    }
+    
+    // Handle tab switching to show/hide correct content
+    $('#boxesModalTabs button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+        const targetId = $(e.target).attr('data-bs-target');
+        const teamId = $('#boxes_team_id').val();
+        const isAllTeamsMode = teamId === 'all';
+        
+        // Bootstrap handles show/hide via classes, CSS will handle display property
+        // Just ensure classes are correct
+        $('#stats-pane, #tendency-pane').removeClass('show active');
+        $(targetId).addClass('show active');
+        
+        // Hide all content in both tabs first - use full selectors to ensure we target the correct elements
+        $('#stats-pane #allTeamsAccordion, #stats-pane #singleTeamContent').hide();
+        $('#tendency-pane #allTeamsTendencyAccordion, #tendency-pane #singleTeamTendencyContent').hide();
+        
+        if (targetId === '#stats-pane') {
+            // On Stats tab - hide tendency accordion, show stats content based on mode
+            $('#tendency-pane #allTeamsTendencyAccordion').hide();
+            if (isAllTeamsMode) {
+                $('#stats-pane #allTeamsAccordion').show();
+            } else {
+                $('#stats-pane #singleTeamContent').show();
+            }
+        } else if (targetId === '#tendency-pane') {
+            // On Tendency tab - hide stats accordion, show tendency content based on mode
+            $('#stats-pane #allTeamsAccordion').hide();
+            if (isAllTeamsMode) {
+                $('#tendency-pane #allTeamsTendencyAccordion').show();
+            } else {
+                $('#tendency-pane #singleTeamTendencyContent').show();
+            }
+        }
+    });
+    
+    // Store teams data globally
+    let nflTeams = [];
+    
+    // Load teams when modal opens
+    function loadNflTeams() {
+        return $.ajax({
+            url: '{{ route("nfl4.getTeams") }}',
+            method: 'GET',
+            success: function(response) {
+                if (response.success && response.teams) {
+                    nflTeams = response.teams;
+                }
+            }
+        });
+    }
+    
+    // Generate image options for tendency selects (must be defined before renderAllTeamsTendency)
+    @php
+        $imageDir = public_path('img/adds');
+        $imageOptions = '';
+        if (is_dir($imageDir)) {
+            $images = array_diff(scandir($imageDir), array('.', '..'));
+            foreach ($images as $img) {
+                if (in_array(strtolower(pathinfo($img, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'gif'])) {
+                    $imageOptions .= '<option value="' . htmlspecialchars($img, ENT_QUOTES) . '">' . htmlspecialchars($img) . '</option>';
+                }
+            }
+        }
+    @endphp
+    const imageOptionsHtml = `{!! $imageOptions !!}`;
+    
+    // Function to render all teams in accordion
+    function renderAllTeams(teams) {
+        console.log('Rendering teams:', teams.length);
+        if (!teams || teams.length === 0) {
+            $('#stats-pane #allTeamsAccordion').html('<div class="alert alert-warning">No teams found</div>');
+            return;
+        }
+        
+        let accordionHTML = '';
+        const baseUrl = '{{ url("/") }}';
+        
+        teams.forEach(function(team, index) {
+            const teamId = team.team_id || team.nfl4s_id;
+            const teamName = team.team_fullname || team.team_name || 'Team ' + teamId;
+            const collapseId = 'teamCollapse' + teamId;
+            const headingId = 'teamHeading' + teamId;
+            const isFirst = index === 0;
+            
+            // Get logo path
+            let logoPath = '';
+            if (team.logo) {
+                if (team.logo.startsWith('http')) {
+                    logoPath = team.logo;
+                } else {
+                    logoPath = baseUrl + '/' + team.logo.replace(/^\//, '');
+                }
+            }
+            
+            // Get team data with defaults
+            const rushing = team.rushing_stats || {};
+            const q3 = team.q3 || {};
+            const allFoes = team.all_foes || {};
+            const divisionData = team.division_data || {};
+            
+            accordionHTML += `
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="${headingId}">
+                        <button class="accordion-button ${isFirst ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="${collapseId}">
+                            ${logoPath ? `<img src="${logoPath}" alt="${teamName}" style="width: 30px; height: 30px; margin-right: 10px; object-fit: contain;">` : ''}
+                            <strong>${teamName}</strong>
+                        </button>
+                    </h2>
+                    <div id="${collapseId}" class="accordion-collapse collapse ${isFirst ? 'show' : ''}" aria-labelledby="${headingId}" data-bs-parent="#allTeamsAccordion">
+                        <div class="accordion-body">
+                            <input type="hidden" class="team-id-field" value="${teamId}">
+                            <input type="hidden" class="team-nfl4s-id" value="${team.nfl4s_id || teamId}">
+                            
+                            <!-- RUSHING STATS Section -->
+                            <div class="card ats-section-card mb-3">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                    <i class="fas fa-running me-2"></i> RUSHING STATS
+                                </div>
+                                <div class="ats-section-body">
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <div class="ats-subsection-title"><i class="fas fa-home me-2 text-primary"></i>Home Team Stats</div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">RUSH</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-home-rush" data-team-id="${teamId}" value="${rushing.home_rush || ''}" placeholder="123">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">OYPR</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-home-oypr" data-team-id="${teamId}" value="${rushing.home_oypr || ''}" placeholder="5.1">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">PASS</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-home-pass" data-team-id="${teamId}" value="${rushing.home_pass || ''}" placeholder="281">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="ats-subsection-title"><i class="fas fa-plane me-2 text-info"></i>Away Team Stats</div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">RUSH</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-away-rush" data-team-id="${teamId}" value="${rushing.away_rush || ''}" placeholder="123">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">DYPR</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-away-dypr" data-team-id="${teamId}" value="${rushing.away_dypr || ''}" placeholder="4.0">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">PASS</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-away-pass" data-team-id="${teamId}" value="${rushing.away_pass || ''}" placeholder="297">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ats-divider"></div>
+                                    <div class="row g-4">
+                                        <div class="col-md-12">
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">Year, Record & Win Total</label>
+                                                <input type="text" class="form-control ats-form-input team-rushing-year-record" data-team-id="${teamId}" value="${rushing.year_record || ''}" placeholder="2024 • 7-10 | 3rd • Win Total: 7.5">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Q3 Section -->
+                            <div class="card ats-section-card mb-3">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    <span class="team-q3-title-display" data-team-id="${teamId}">${q3.title || 'Q3 • ATS RESULTS GAMES 9-12 • 2022'}</span>
+                                </div>
+                                <div class="ats-section-body">
+                                    <div class="ats-form-group mb-3">
+                                        <label class="ats-form-label">Section Title</label>
+                                        <input type="text" class="form-control ats-form-input team-q3-title" data-team-id="${teamId}" value="${q3.title || 'Q3 • ATS RESULTS GAMES 9-12 • 2022'}">
+                                    </div>
+                                    <div class="ats-stats-grid">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">HOME</label>
+                                            <input type="text" class="form-control ats-form-input team-q3-home" data-team-id="${teamId}" value="${q3.home || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">AWAY</label>
+                                            <input type="text" class="form-control ats-form-input team-q3-away" data-team-id="${teamId}" value="${q3.away || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">FAVS</label>
+                                            <input type="text" class="form-control ats-form-input team-q3-favs" data-team-id="${teamId}" value="${q3.favs || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">DOGS</label>
+                                            <input type="text" class="form-control ats-form-input team-q3-dogs" data-team-id="${teamId}" value="${q3.dogs || ''}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- ALL FOES Section -->
+                            <div class="card ats-section-card mb-3">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                    <i class="fas fa-globe me-2"></i> ATS RESULTS vs ALL FOES SINCE 2021
+                                </div>
+                                <div class="ats-section-body">
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <div class="ats-subsection-title"><i class="fas fa-home me-2 text-primary"></i>Home Section</div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">Home</label>
+                                                <input type="text" class="form-control ats-form-input team-all-home" data-team-id="${teamId}" value="${allFoes.home || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">H Fav</label>
+                                                <input type="text" class="form-control ats-form-input team-all-h-fav" data-team-id="${teamId}" value="${allFoes.h_fav || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">H Dog</label>
+                                                <input type="text" class="form-control ats-form-input team-all-h-dog" data-team-id="${teamId}" value="${allFoes.h_dog || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">H Conf</label>
+                                                <input type="text" class="form-control ats-form-input team-all-h-conf" data-team-id="${teamId}" value="${allFoes.h_conf || ''}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="ats-subsection-title"><i class="fas fa-plane me-2 text-info"></i>Away Section</div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">Away</label>
+                                                <input type="text" class="form-control ats-form-input team-all-away" data-team-id="${teamId}" value="${allFoes.away || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">A Fav</label>
+                                                <input type="text" class="form-control ats-form-input team-all-a-fav" data-team-id="${teamId}" value="${allFoes.a_fav || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">A Dog</label>
+                                                <input type="text" class="form-control ats-form-input team-all-a-dog" data-team-id="${teamId}" value="${allFoes.a_dog || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">A Conf</label>
+                                                <input type="text" class="form-control ats-form-input team-all-a-conf" data-team-id="${teamId}" value="${allFoes.a_conf || ''}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ats-divider"></div>
+                                    <div class="ats-stats-grid">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Hm off Away</label>
+                                            <input type="text" class="form-control ats-form-input team-all-hm-off-away" data-team-id="${teamId}" value="${allFoes.hm_off_away || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">2nd BB Home</label>
+                                            <input type="text" class="form-control ats-form-input team-all-2nd-bb-home" data-team-id="${teamId}" value="${allFoes.second_bb_home || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Aw off Home</label>
+                                            <input type="text" class="form-control ats-form-input team-all-aw-off-home" data-team-id="${teamId}" value="${allFoes.aw_off_home || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">2nd BB Away</label>
+                                            <input type="text" class="form-control ats-form-input team-all-2nd-bb-away" data-team-id="${teamId}" value="${allFoes.second_bb_away || ''}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- DIVISION DATA Section -->
+                            <div class="card ats-section-card mb-3">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <i class="fas fa-shield-alt me-2"></i> DIVISION DATA SINCE 2021
+                                </div>
+                                <div class="ats-section-body">
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <div class="ats-subsection-title"><i class="fas fa-home me-2 text-primary"></i>Home Section</div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">H Favs</label>
+                                                <input type="text" class="form-control ats-form-input team-div-h-favs" data-team-id="${teamId}" value="${divisionData.h_favs || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">H Dogs</label>
+                                                <input type="text" class="form-control ats-form-input team-div-h-dogs" data-team-id="${teamId}" value="${divisionData.h_dogs || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">H vRvg</label>
+                                                <input type="text" class="form-control ats-form-input team-div-h-vrvg" data-team-id="${teamId}" value="${divisionData.h_vrvg || ''}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="ats-subsection-title"><i class="fas fa-plane me-2 text-info"></i>Away Section</div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">A Favs</label>
+                                                <input type="text" class="form-control ats-form-input team-div-a-favs" data-team-id="${teamId}" value="${divisionData.a_favs || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">A Dogs</label>
+                                                <input type="text" class="form-control ats-form-input team-div-a-dogs" data-team-id="${teamId}" value="${divisionData.a_dogs || ''}">
+                                            </div>
+                                            <div class="ats-form-group">
+                                                <label class="ats-form-label">A wRvg</label>
+                                                <input type="text" class="form-control ats-form-input team-div-a-wrvg" data-team-id="${teamId}" value="${divisionData.a_wrvg || ''}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ats-divider"></div>
+                                    <div class="ats-stats-grid">
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">Before Div</label>
+                                            <input type="text" class="form-control ats-form-input team-div-before-div" data-team-id="${teamId}" value="${divisionData.before_div || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">2nd BB Div</label>
+                                            <input type="text" class="form-control ats-form-input team-div-2nd-bb-div" data-team-id="${teamId}" value="${divisionData.second_bb_div || ''}">
+                                        </div>
+                                        <div class="ats-form-group">
+                                            <label class="ats-form-label">After Div</label>
+                                            <input type="text" class="form-control ats-form-input team-div-after-div" data-team-id="${teamId}" value="${divisionData.after_div || ''}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        console.log('Accordion HTML generated, length:', accordionHTML.length);
+        $('#stats-pane #allTeamsAccordion').html(accordionHTML);
+        // Only show if we're on the Stats tab (the tab switching handler will manage visibility)
+        // But we'll show it here as a fallback if the Stats tab is active
+        if ($('#stats-tab').hasClass('active')) {
+            $('#stats-pane #allTeamsAccordion').show();
+        }
+        $('#stats-pane #singleTeamContent').hide();
+        
+        // Update Q3 title display when input changes
+        $('.team-q3-title').off('input').on('input', function() {
+            const teamId = $(this).data('team-id');
+            const value = $(this).val() || 'Q3 • ATS RESULTS GAMES 9-12 • 2022';
+            $(`.team-q3-title-display[data-team-id="${teamId}"]`).text(value);
+        });
+        
+        // Also render tendency accordion
+        renderAllTeamsTendency(teams);
+    }
+    
+    // Function to render all teams tendency in accordion
+    function renderAllTeamsTendency(teams) {
+        console.log('Rendering teams tendency:', teams.length);
+        if (!teams || teams.length === 0) {
+            $('#tendency-pane #allTeamsTendencyAccordion').html('<div class="alert alert-warning">No teams found</div>');
+            return;
+        }
+        
+        let accordionHTML = '';
+        const baseUrl = '{{ url("/") }}';
+        
+        teams.forEach(function(team, index) {
+            const teamId = team.team_id || team.nfl4s_id;
+            const teamName = team.team_fullname || team.team_name || 'Team ' + teamId;
+            const collapseId = 'teamTendencyCollapse' + teamId;
+            const headingId = 'teamTendencyHeading' + teamId;
+            const isFirst = index === 0;
+            
+            // Get logo path
+            let logoPath = '';
+            if (team.logo) {
+                if (team.logo.startsWith('http')) {
+                    logoPath = team.logo;
+                } else {
+                    logoPath = baseUrl + '/' + team.logo.replace(/^\//, '');
+                }
+            }
+            
+            // Get tendency data
+            const gtendy = team.gtendy || '';
+            const gdata = team.gdata || { g1: [], g2: [], g3: [] };
+            
+            // Ensure we have at least 4 rows
+            const maxRows = Math.max(
+                gdata.g1 ? gdata.g1.length : 0,
+                gdata.g2 ? gdata.g2.length : 0,
+                gdata.g3 ? gdata.g3.length : 0,
+                4
+            );
+            
+            // Build tendency table rows
+            let tendencyRowsHTML = '';
+            for (let i = 0; i < maxRows; i++) {
+                const g1Item = gdata.g1 && gdata.g1[i] ? gdata.g1[i] : {sequence: '', description: '', image_url: '', active: false};
+                const g2Item = gdata.g2 && gdata.g2[i] ? gdata.g2[i] : {sequence: '', description: '', image_url: '', active: false};
+                const g3Item = gdata.g3 && gdata.g3[i] ? gdata.g3[i] : {sequence: '', description: '', image_url: '', active: false};
+                
+                // Parse description (may contain <br>)
+                const desc1 = g1Item.description ? g1Item.description.split('<br>')[0] : '';
+                const desc2 = g1Item.description && g1Item.description.includes('<br>') ? g1Item.description.split('<br>')[1] : '';
+                
+                tendencyRowsHTML += `
+                    <tr>
+                        <td>
+                            <input type="text" class="form-control form-control-sm team-tendency-desc-1" data-team-id="${teamId}" data-row="${i}" placeholder="Description 1" value="${desc1 || ''}">
+                            <input type="text" class="form-control form-control-sm mt-1 team-tendency-desc-2" data-team-id="${teamId}" data-row="${i}" placeholder="Description 2" value="${desc2 || ''}">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <select class="form-select form-select-sm team-tendency-image" data-team-id="${teamId}" data-row="${i}" data-group="g1">
+                                    <option value="">-- Select Image --</option>
+                                    ${imageOptionsHtml}
+                                </select>
+                                <input type="checkbox" class="form-check-input ms-2 team-tendency-active" data-team-id="${teamId}" data-row="${i}" ${g1Item.active ? 'checked' : ''}>
+                            </div>
+                            <img src="" class="team-tendency-preview-img mt-1" data-team-id="${teamId}" data-row="${i}" data-group="g1" style="max-width: 100px; display: none;">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <select class="form-select form-select-sm team-tendency-image" data-team-id="${teamId}" data-row="${i}" data-group="g2">
+                                    <option value="">-- Select Image --</option>
+                                    ${imageOptionsHtml}
+                                </select>
+                                <input type="checkbox" class="form-check-input ms-2 team-tendency-active" data-team-id="${teamId}" data-row="${i}" ${g2Item.active ? 'checked' : ''}>
+                            </div>
+                            <img src="" class="team-tendency-preview-img mt-1" data-team-id="${teamId}" data-row="${i}" data-group="g2" style="max-width: 100px; display: none;">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <select class="form-select form-select-sm team-tendency-image" data-team-id="${teamId}" data-row="${i}" data-group="g3">
+                                    <option value="">-- Select Image --</option>
+                                    ${imageOptionsHtml}
+                                </select>
+                                <input type="checkbox" class="form-check-input ms-2 team-tendency-active" data-team-id="${teamId}" data-row="${i}" ${g3Item.active ? 'checked' : ''}>
+                            </div>
+                            <img src="" class="team-tendency-preview-img mt-1" data-team-id="${teamId}" data-row="${i}" data-group="g3" style="max-width: 100px; display: none;">
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            accordionHTML += `
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="${headingId}">
+                        <button class="accordion-button ${isFirst ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="${collapseId}">
+                            ${logoPath ? `<img src="${logoPath}" alt="${teamName}" style="width: 30px; height: 30px; margin-right: 10px; object-fit: contain;">` : ''}
+                            <strong>${teamName}</strong>
+                        </button>
+                    </h2>
+                    <div id="${collapseId}" class="accordion-collapse collapse ${isFirst ? 'show' : ''}" aria-labelledby="${headingId}" data-bs-parent="#allTeamsTendencyAccordion">
+                        <div class="accordion-body">
+                            <input type="hidden" class="team-id-field-tendency" value="${teamId}">
+                            <input type="hidden" class="team-nfl4s-id-tendency" value="${team.nfl4s_id || teamId}">
+                            
+                            <!-- TENDENCY Section -->
+                            <div class="card ats-section-card">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <i class="fas fa-edit me-2"></i> TENDENCY
+                                </div>
+                                <div class="ats-section-body">
+                                    <!-- G Default Selection -->
+                                    <div class="ats-subsection-title mb-3">
+                                        <i class="fas fa-cog me-2 text-primary"></i>G Default Selection
+                                    </div>
+                                    <div class="ats-form-group mb-4">
+                                        <label class="ats-form-label">G Default</label>
+                                        <select class="form-select ats-form-input team-tendency-gtendy" data-team-id="${teamId}">
+                                            <option value="">-- Select G --</option>
+                                            <option value="G1" ${gtendy === 'G1' ? 'selected' : ''}>G1</option>
+                                            <option value="G2" ${gtendy === 'G2' ? 'selected' : ''}>G2</option>
+                                            <option value="G3" ${gtendy === 'G3' ? 'selected' : ''}>G3</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="ats-divider"></div>
+                                    
+                                    <!-- Tendencies Data Table -->
+                                    <div class="ats-subsection-title mb-3">
+                                        <i class="fas fa-list-ul me-2 text-primary"></i>Tendencies Data
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-sm">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th style="width: 30%;">Description</th>
+                                                    <th style="width: 23.33%;">G1</th>
+                                                    <th style="width: 23.33%;">G2</th>
+                                                    <th style="width: 23.33%;">G3</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="team-tendency-tbody" data-team-id="${teamId}">
+                                                ${tendencyRowsHTML}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        $('#tendency-pane #allTeamsTendencyAccordion').html(accordionHTML);
+        
+        // Only show if we're on the Tendency tab (the tab switching handler will manage visibility)
+        // But we'll show it here as a fallback if the Tendency tab is active
+        if ($('#tendency-tab').hasClass('active')) {
+            $('#tendency-pane #allTeamsTendencyAccordion').show();
+        }
+        
+        // Set selected image values and show previews
+        teams.forEach(function(team) {
+            const teamId = team.team_id || team.nfl4s_id;
+            const gdata = team.gdata || { g1: [], g2: [], g3: [] };
+            
+            const maxRows = Math.max(
+                gdata.g1 ? gdata.g1.length : 0,
+                gdata.g2 ? gdata.g2.length : 0,
+                gdata.g3 ? gdata.g3.length : 0,
+                4
+            );
+            
+            for (let i = 0; i < maxRows; i++) {
+                const g1Item = gdata.g1 && gdata.g1[i] ? gdata.g1[i] : {image_url: ''};
+                const g2Item = gdata.g2 && gdata.g2[i] ? gdata.g2[i] : {image_url: ''};
+                const g3Item = gdata.g3 && gdata.g3[i] ? gdata.g3[i] : {image_url: ''};
+                
+                // Set selected image values
+                $(`select.team-tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g1"]`).val(g1Item.image_url || '');
+                $(`select.team-tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g2"]`).val(g2Item.image_url || '');
+                $(`select.team-tendency-image[data-team-id="${teamId}"][data-row="${i}"][data-group="g3"]`).val(g3Item.image_url || '');
+                
+                // Show preview images
+                if (g1Item.image_url) {
+                    $(`.team-tendency-preview-img[data-team-id="${teamId}"][data-row="${i}"][data-group="g1"]`).attr('src', baseUrl + '/img/adds/' + g1Item.image_url).show();
+                }
+                if (g2Item.image_url) {
+                    $(`.team-tendency-preview-img[data-team-id="${teamId}"][data-row="${i}"][data-group="g2"]`).attr('src', baseUrl + '/img/adds/' + g2Item.image_url).show();
+                }
+                if (g3Item.image_url) {
+                    $(`.team-tendency-preview-img[data-team-id="${teamId}"][data-row="${i}"][data-group="g3"]`).attr('src', baseUrl + '/img/adds/' + g3Item.image_url).show();
+                }
+            }
+        });
+        
+        // Image preview handler for tendency images
+        $('.team-tendency-image').off('change').on('change', function() {
+            const teamId = $(this).data('team-id');
+            const row = $(this).data('row');
+            const group = $(this).data('group');
+            const selectedValue = $(this).val();
+            const previewImg = $(`.team-tendency-preview-img[data-team-id="${teamId}"][data-row="${row}"][data-group="${group}"]`);
+            
+            if (selectedValue) {
+                previewImg.attr('src', baseUrl + '/img/adds/' + selectedValue).show();
+            } else {
+                previewImg.hide();
+            }
+        });
+    }
+    
+    // Function to save all teams data
+    function saveAllTeamsData() {
+        const saveBtn = $('#saveBoxesBtn');
+        const originalText = saveBtn.html();
+        saveBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Saving...');
+        
+        // Collect data for all teams
+        const allTeamsData = {};
+        
+        $('.team-id-field').each(function() {
+            const teamId = $(this).val();
+            if (!teamId) return;
+            
+            // Get nfl4s_id from the accordion item (stored as data attribute)
+            const accordionItem = $(this).closest('.accordion-item');
+            const nfl4sId = accordionItem.find('.team-nfl4s-id').val() || teamId;
+            
+            // Collect tendency data
+            const gtendy = $(`.team-tendency-gtendy[data-team-id="${teamId}"]`).val() || '';
+            const gdata = {
+                g1: [],
+                g2: [],
+                g3: []
+            };
+            
+            // Collect tendency rows for this team
+            const tendencyRows = $(`.team-tendency-tbody[data-team-id="${teamId}"] tr`);
+            tendencyRows.each(function(index) {
+                const row = $(this);
+                const desc1 = row.find(`.team-tendency-desc-1[data-team-id="${teamId}"][data-row="${index}"]`).val() || '';
+                const desc2 = row.find(`.team-tendency-desc-2[data-team-id="${teamId}"][data-row="${index}"]`).val() || '';
+                let description = '';
+                if (desc1 && desc2) {
+                    description = desc1 + '<br>' + desc2;
+                } else if (desc1) {
+                    description = desc1;
+                } else if (desc2) {
+                    description = desc2;
+                }
+                
+                const isActive = row.find(`.team-tendency-active[data-team-id="${teamId}"][data-row="${index}"]`).is(':checked');
+                const sequence = index === 0 ? '1st' : (index === 1 ? '2nd' : (index === 2 ? '3rd' : '4th'));
+                
+                const g1Img = row.find(`select.team-tendency-image[data-team-id="${teamId}"][data-row="${index}"][data-group="g1"]`).val() || '';
+                const g2Img = row.find(`select.team-tendency-image[data-team-id="${teamId}"][data-row="${index}"][data-group="g2"]`).val() || '';
+                const g3Img = row.find(`select.team-tendency-image[data-team-id="${teamId}"][data-row="${index}"][data-group="g3"]`).val() || '';
+                
+                gdata.g1.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g1Img,
+                    active: isActive
+                });
+                gdata.g2.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g2Img,
+                    active: isActive
+                });
+                gdata.g3.push({
+                    sequence: sequence,
+                    description: description,
+                    image_url: g3Img,
+                    active: isActive
+                });
+            });
+            
+            const teamData = {
+                rushing_stats: {
+                    home_rush: $(`.team-rushing-home-rush[data-team-id="${teamId}"]`).val() || '',
+                    home_oypr: $(`.team-rushing-home-oypr[data-team-id="${teamId}"]`).val() || '',
+                    home_pass: $(`.team-rushing-home-pass[data-team-id="${teamId}"]`).val() || '',
+                    year_record: $(`.team-rushing-year-record[data-team-id="${teamId}"]`).val() || '',
+                    away_rush: $(`.team-rushing-away-rush[data-team-id="${teamId}"]`).val() || '',
+                    away_dypr: $(`.team-rushing-away-dypr[data-team-id="${teamId}"]`).val() || '',
+                    away_pass: $(`.team-rushing-away-pass[data-team-id="${teamId}"]`).val() || ''
+                },
+                q3: {
+                    title: $(`.team-q3-title[data-team-id="${teamId}"]`).val() || 'Q3 • ATS RESULTS GAMES 9-12 • 2022',
+                    home: $(`.team-q3-home[data-team-id="${teamId}"]`).val() || '',
+                    away: $(`.team-q3-away[data-team-id="${teamId}"]`).val() || '',
+                    favs: $(`.team-q3-favs[data-team-id="${teamId}"]`).val() || '',
+                    dogs: $(`.team-q3-dogs[data-team-id="${teamId}"]`).val() || ''
+                },
+                all_foes: {
+                    home: $(`.team-all-home[data-team-id="${teamId}"]`).val() || '',
+                    h_fav: $(`.team-all-h-fav[data-team-id="${teamId}"]`).val() || '',
+                    h_dog: $(`.team-all-h-dog[data-team-id="${teamId}"]`).val() || '',
+                    h_conf: $(`.team-all-h-conf[data-team-id="${teamId}"]`).val() || '',
+                    away: $(`.team-all-away[data-team-id="${teamId}"]`).val() || '',
+                    a_fav: $(`.team-all-a-fav[data-team-id="${teamId}"]`).val() || '',
+                    a_dog: $(`.team-all-a-dog[data-team-id="${teamId}"]`).val() || '',
+                    a_conf: $(`.team-all-a-conf[data-team-id="${teamId}"]`).val() || '',
+                    hm_off_away: $(`.team-all-hm-off-away[data-team-id="${teamId}"]`).val() || '',
+                    second_bb_home: $(`.team-all-2nd-bb-home[data-team-id="${teamId}"]`).val() || '',
+                    aw_off_home: $(`.team-all-aw-off-home[data-team-id="${teamId}"]`).val() || '',
+                    second_bb_away: $(`.team-all-2nd-bb-away[data-team-id="${teamId}"]`).val() || ''
+                },
+                division_data: {
+                    h_favs: $(`.team-div-h-favs[data-team-id="${teamId}"]`).val() || '',
+                    h_dogs: $(`.team-div-h-dogs[data-team-id="${teamId}"]`).val() || '',
+                    h_vrvg: $(`.team-div-h-vrvg[data-team-id="${teamId}"]`).val() || '',
+                    a_favs: $(`.team-div-a-favs[data-team-id="${teamId}"]`).val() || '',
+                    a_dogs: $(`.team-div-a-dogs[data-team-id="${teamId}"]`).val() || '',
+                    a_wrvg: $(`.team-div-a-wrvg[data-team-id="${teamId}"]`).val() || '',
+                    before_div: $(`.team-div-before-div[data-team-id="${teamId}"]`).val() || '',
+                    second_bb_div: $(`.team-div-2nd-bb-div[data-team-id="${teamId}"]`).val() || '',
+                    after_div: $(`.team-div-after-div[data-team-id="${teamId}"]`).val() || ''
+                },
+                gtendy: gtendy,
+                gdata: gdata
+            };
+            
+            allTeamsData[nfl4sId] = teamData;
+        });
+        
+        // Save all teams - send as JSON to avoid max_input_vars limit
+        $.ajax({
+            url: '{{ route("nfl4.saveAllBoxes") }}',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                _token: '{{ csrf_token() }}',
+                teams_data: allTeamsData
+            }),
+            success: function(response) {
+                saveBtn.prop('disabled', false).html(originalText);
+                
+                if (response.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'All teams data saved successfully!',
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response.message || 'Failed to save data.',
+                        icon: 'error'
+                    });
+                }
+            },
+            error: function(xhr) {
+                saveBtn.prop('disabled', false).html(originalText);
+                
+                let errorMessage = 'Failed to save data.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                
+                Swal.fire({
+                    title: 'Error!',
+                    text: errorMessage,
+                    icon: 'error'
+                });
+            }
+        });
+    }
+    
+    // Function to populate tendency table
+    function populateTendencyTable(gdata) {
+        const tbody = $('#tendency_tbody');
+        tbody.empty();
+        
+        // Ensure we have at least 4 rows (NFL uses 4 items per group)
+        const maxRows = Math.max(
+            gdata.g1 ? gdata.g1.length : 0,
+            gdata.g2 ? gdata.g2.length : 0,
+            gdata.g3 ? gdata.g3.length : 0,
+            4
+        );
+        
+        for (let i = 0; i < maxRows; i++) {
+            const g1Item = gdata.g1 && gdata.g1[i] ? gdata.g1[i] : {sequence: '', description: '', image_url: '', active: false};
+            const g2Item = gdata.g2 && gdata.g2[i] ? gdata.g2[i] : {sequence: '', description: '', image_url: '', active: false};
+            const g3Item = gdata.g3 && gdata.g3[i] ? gdata.g3[i] : {sequence: '', description: '', image_url: '', active: false};
+            
+            // Parse description (may contain <br>)
+            const desc1 = g1Item.description ? g1Item.description.split('<br>')[0] : '';
+            const desc2 = g1Item.description && g1Item.description.includes('<br>') ? g1Item.description.split('<br>')[1] : '';
+            
+            const row = `
+                <tr>
+                    <td>
+                        <input type="text" class="form-control form-control-sm tendency-desc-1" data-row="${i}" placeholder="Description 1" value="${desc1 || ''}">
+                        <input type="text" class="form-control form-control-sm mt-1 tendency-desc-2" data-row="${i}" placeholder="Description 2" value="${desc2 || ''}">
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <select class="form-select form-select-sm tendency-image" data-row="${i}" data-group="g1">
+                                <option value="">-- Select Image --</option>
+                                ${imageOptionsHtml}
+                            </select>
+                            <input type="checkbox" class="form-check-input ms-2 tendency-active" data-row="${i}" ${g1Item.active ? 'checked' : ''}>
+                        </div>
+                        <img src="" class="tendency-preview-img mt-1" data-row="${i}" data-group="g1" style="max-width: 100px; display: none;">
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <select class="form-select form-select-sm tendency-image" data-row="${i}" data-group="g2">
+                                <option value="">-- Select Image --</option>
+                                ${imageOptionsHtml}
+                            </select>
+                            <input type="checkbox" class="form-check-input ms-2 tendency-active" data-row="${i}" ${g2Item.active ? 'checked' : ''}>
+                        </div>
+                        <img src="" class="tendency-preview-img mt-1" data-row="${i}" data-group="g2" style="max-width: 100px; display: none;">
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <select class="form-select form-select-sm tendency-image" data-row="${i}" data-group="g3">
+                                <option value="">-- Select Image --</option>
+                                ${imageOptionsHtml}
+                            </select>
+                            <input type="checkbox" class="form-check-input ms-2 tendency-active" data-row="${i}" ${g3Item.active ? 'checked' : ''}>
+                        </div>
+                        <img src="" class="tendency-preview-img mt-1" data-row="${i}" data-group="g3" style="max-width: 100px; display: none;">
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+            
+            // Set selected image values
+            $(`select.tendency-image[data-row="${i}"][data-group="g1"]`).val(g1Item.image_url || '');
+            $(`select.tendency-image[data-row="${i}"][data-group="g2"]`).val(g2Item.image_url || '');
+            $(`select.tendency-image[data-row="${i}"][data-group="g3"]`).val(g3Item.image_url || '');
+            
+            // Show preview images
+            if (g1Item.image_url) {
+                $(`.tendency-preview-img[data-row="${i}"][data-group="g1"]`).attr('src', '{{ url("/") }}/img/adds/' + g1Item.image_url).show();
+            }
+            if (g2Item.image_url) {
+                $(`.tendency-preview-img[data-row="${i}"][data-group="g2"]`).attr('src', '{{ url("/") }}/img/adds/' + g2Item.image_url).show();
+            }
+            if (g3Item.image_url) {
+                $(`.tendency-preview-img[data-row="${i}"][data-group="g3"]`).attr('src', '{{ url("/") }}/img/adds/' + g3Item.image_url).show();
+            }
+        }
+        
+        // Image preview handler
+        $('.tendency-image').off('change').on('change', function() {
+            const row = $(this).data('row');
+            const group = $(this).data('group');
+            const selectedValue = $(this).val();
+            const previewImg = $(`.tendency-preview-img[data-row="${row}"][data-group="${group}"]`);
+            
+            if (selectedValue) {
+                previewImg.attr('src', '{{ url("/") }}/img/adds/' + selectedValue).show();
+            } else {
+                previewImg.hide();
+            }
+        });
+    }
     
     // Save boxes data
     $(document).on('click', '#saveBoxesBtn', function() {
@@ -2693,6 +3676,14 @@ function hide_load(){
                 text: 'Team ID is missing. Please try again.',
                 icon: 'error'
             });
+            return;
+        }
+        
+        // Check if we're in "all teams" mode (check team ID instead of accordion visibility)
+        const isAllTeamsMode = teamId === 'all';
+        
+        if (isAllTeamsMode) {
+            saveAllTeamsData();
             return;
         }
         
@@ -2737,8 +3728,56 @@ function hide_load(){
                 away_rush: $('#rushing_away_rush').val(),
                 away_dypr: $('#rushing_away_dypr').val(),
                 away_pass: $('#rushing_away_pass').val()
+            },
+            gtendy: $('#tendency_gtendy').val() || '',
+            gdata: {
+                g1: [],
+                g2: [],
+                g3: []
             }
         };
+        
+        // Collect tendency data
+        const tendencyRows = $('#tendency_tbody tr');
+        tendencyRows.each(function(index) {
+            const row = $(this);
+            const desc1 = row.find(`.tendency-desc-1[data-row="${index}"]`).val() || '';
+            const desc2 = row.find(`.tendency-desc-2[data-row="${index}"]`).val() || '';
+            let description = '';
+            if (desc1 && desc2) {
+                description = desc1 + '<br>' + desc2;
+            } else if (desc1) {
+                description = desc1;
+            } else if (desc2) {
+                description = desc2;
+            }
+            
+            const isActive = row.find(`.tendency-active[data-row="${index}"]`).is(':checked');
+            const sequence = index === 0 ? '1st' : (index === 1 ? '2nd' : (index === 2 ? '3rd' : '4th'));
+            
+            const g1Img = row.find(`select.tendency-image[data-row="${index}"][data-group="g1"]`).val() || '';
+            const g2Img = row.find(`select.tendency-image[data-row="${index}"][data-group="g2"]`).val() || '';
+            const g3Img = row.find(`select.tendency-image[data-row="${index}"][data-group="g3"]`).val() || '';
+            
+            formData.gdata.g1.push({
+                sequence: sequence,
+                description: description,
+                image_url: g1Img,
+                active: isActive
+            });
+            formData.gdata.g2.push({
+                sequence: sequence,
+                description: description,
+                image_url: g2Img,
+                active: isActive
+            });
+            formData.gdata.g3.push({
+                sequence: sequence,
+                description: description,
+                image_url: g3Img,
+                active: isActive
+            });
+        });
         
         // Show loading
         const saveBtn = $(this);
@@ -2794,9 +3833,9 @@ function hide_load(){
 
 <!-- Boxes Modal -->
 <div class="modal fade" id="boxesModal" tabindex="-1" aria-labelledby="boxesModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
-        <div class="modal-content shadow-lg border-0">
-            <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="modal-dialog modal-dialog-scrollable" style="max-width: 95%; width: 95%; height: 95vh; max-height: 95vh; margin: 2.5vh auto;">
+        <div class="modal-content shadow-lg border-0" style="height: 100%; display: flex; flex-direction: column;">
+            <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-shrink: 0;">
                 <div class="d-flex align-items-center">
                     <i class="fas fa-chart-line me-2 fs-5"></i>
                     <h5 class="modal-title mb-0 fw-bold" id="boxesModalLabel">Edit ATS Results</h5>
@@ -2804,7 +3843,7 @@ function hide_load(){
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body bg-light" style="max-height: 75vh; overflow-y: auto; position: relative;">
+            <div class="modal-body bg-light" style="flex: 1; overflow-y: auto; position: relative; min-height: 0; padding-top: 0px;">
                 <input type="hidden" id="boxes_team_id" value="">
                 
                 <!-- Loading Overlay with Skeleton Cards -->
@@ -2998,6 +4037,44 @@ function hide_load(){
                     }
                 </style>
 
+                <style>
+                    #boxesModalTabs {
+                        position: sticky;
+                        top: 0;
+                        z-index: 1000;
+                        background-color: #fff;
+                        padding-top: 10px;
+                        padding-bottom: 10px;
+                        margin-bottom: 15px !important;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                    }
+                </style>
+
+                <!-- Tabs Navigation -->
+                <ul class="nav nav-tabs mb-3" id="boxesModalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats-pane" type="button" role="tab" aria-controls="stats-pane" aria-selected="true">
+                            <i class="fas fa-chart-bar me-2"></i>Stats & Results
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tendency-tab" data-bs-toggle="tab" data-bs-target="#tendency-pane" type="button" role="tab" aria-controls="tendency-pane" aria-selected="false">
+                            <i class="fas fa-edit me-2"></i>Tendency
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tabs Content -->
+                <div class="tab-content" id="boxesModalTabsContent" style="flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative;">
+                    <!-- Tab 1: Stats & Results -->
+                    <div class="tab-pane fade show active" id="stats-pane" role="tabpanel" aria-labelledby="stats-tab" style="height: 100%; flex-direction: column; overflow-y: auto;">
+                        <!-- All Teams Accordion Container -->
+                        <div class="accordion" id="allTeamsAccordion" style="padding: 0; display: none;">
+                            <!-- Teams will be dynamically added here -->
+                        </div>
+                        
+                        <!-- Single Team Content (shown when editing individual team) -->
+                        <div id="singleTeamContent" style="display: block;">
                     <!-- RUSHING STATS Section -->
                 <div class="card ats-section-card">
                     <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
@@ -3219,10 +4296,73 @@ function hide_load(){
                         </div>
                     </div>
                 </div>
-                
-            
+                        </div>
+                        <!-- End of Single Team Content -->
+                    </div>
+                    <!-- End of Tab 1: Stats & Results -->
+                    
+                    <!-- Tab 2: Tendency -->
+                    <div class="tab-pane fade" id="tendency-pane" role="tabpanel" aria-labelledby="tendency-tab" style="height: 100%; flex-direction: column; overflow-y: auto; display: none;">
+                        <!-- All Teams Accordion Container for Tendency -->
+                        <div class="accordion" id="allTeamsTendencyAccordion" style="padding: 0; display: none;">
+                            <!-- Teams will be dynamically added here -->
+                        </div>
+                        
+                        <!-- Single Team Content (shown when editing individual team) -->
+                        <div id="singleTeamTendencyContent" style="display: block;">
+                            <!-- TENDENCY Section -->
+                            <div class="card ats-section-card">
+                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <i class="fas fa-edit me-2"></i>
+                                    TENDENCY
             </div>
-            <div class="modal-footer bg-white border-top border-2">
+                                <div class="ats-section-body">
+                                    <!-- G Default Selection -->
+                                    <div class="ats-subsection-title mb-3">
+                                        <i class="fas fa-cog me-2 text-primary"></i>G Default Selection
+                                    </div>
+                                    <div class="ats-form-group mb-4">
+                                        <label class="ats-form-label">G Default</label>
+                                        <select class="form-select ats-form-input" id="tendency_gtendy">
+                                            <option value="">-- Select G --</option>
+                                            <option value="G1">G1</option>
+                                            <option value="G2">G2</option>
+                                            <option value="G3">G3</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="ats-divider"></div>
+                                    
+                                    <!-- Tendencies Data Table -->
+                                    <div class="ats-subsection-title mb-3">
+                                        <i class="fas fa-list-ul me-2 text-primary"></i>Tendencies Data
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-sm">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th style="width: 30%;">Description</th>
+                                                    <th style="width: 23.33%;">G1</th>
+                                                    <th style="width: 23.33%;">G2</th>
+                                                    <th style="width: 23.33%;">G3</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tendency_tbody">
+                                                <!-- Rows will be added dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End of Single Team Tendency Content -->
+                    </div>
+                    <!-- End of Tab 2: Tendency -->
+                </div>
+                <!-- End of Tabs Content -->
+                
+            </div>
+            <div class="modal-footer bg-white border-top border-2" style="flex-shrink: 0;">
                 <button type="button" class="btn btn-light border" data-bs-dismiss="modal">
                     <i class="fas fa-times me-2"></i>Cancel
                 </button>

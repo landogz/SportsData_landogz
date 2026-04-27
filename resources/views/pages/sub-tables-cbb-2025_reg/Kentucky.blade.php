@@ -264,9 +264,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             @php
-                $teamNameFull = $rushingStats['team_name'] ?? 'KENTUCKY WILDCATS • SEC';
+                $teamNameFull = $rushingStats['team_name'] ?? 'KENTUCKY • SEC';
                 $teamNameParts = explode(' • ', $teamNameFull);
-                $teamName = $teamNameParts[0] ?? 'KENTUCKY WILDCATS';
+                $teamName = $teamNameParts[0] ?? 'KENTUCKY';
                 $division = isset($teamNameParts[1]) ? $teamNameParts[1] . ' DIV' : 'BIG TEN DIV';
             @endphp
             <div style="background-color: white; border: 1px solid #0033a0; padding: 8px; border-radius: 4px;">
