@@ -7,18 +7,12 @@
 
 namespace App\Libraries;
 
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\RequestException;
-use Guzzle\Http\Exception\ClientErrorResponseException;
-use GuzzleHttp\Exception\ServerException;
-use GuzzleHttp\Exception\BadResponseException;
-// use Goutte\Client as CrawlerClient;
-
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
-
 use App\Models\ApiDetails;
-class RequestResponse 
+
+/**
+ * @property \GuzzleHttp\Client $client
+ */
+class RequestResponse
 {
     public function __construct()
     {
@@ -42,12 +36,9 @@ class RequestResponse
             $response = $this->client->get($url, $headers);
 
         } catch(\Exception $e) {
-            // Log and return response
-            Log::error('Failed to connect: '.$url.' : '.$e);
             return false;
         }
-        
-        // Return response if we've connected
+
         return $response;
     }
 
@@ -67,12 +58,9 @@ class RequestResponse
             $response = $this->client->post($url, $headers);
 
         } catch(\Exception $e) {
-            // Log and return response
-            Log::error('Failed to connect: '.$url.' : '.$e);
             return false;
         }
-        
-        // Return response if we've connected
+
         return $response;
     }
 
@@ -86,8 +74,17 @@ class RequestResponse
      */
     public function get_access_token()
     {
+        $get_token_response = null;
+        $authTokenUri = (string) config('odds_api.auth_token_uri');
+        if ($authTokenUri === '') {
+            throw new \RuntimeException(
+                'odds_api.auth_token_uri is empty. Set AUTH_TOKEN_URI in .env and run: php artisan config:clear (or config:cache after setting .env).'
+            );
+        }
+
         $api_details = ApiDetails::find(1);
         $host = 'http://'.$api_details->hostname.'/';
+        $authUrl = $host.$authTokenUri;
         $params['headers']     = array('headers' => array(
                             'Accept'     => 'application/json',)
                         );
@@ -108,7 +105,7 @@ class RequestResponse
 
         if(is_null($api_details->access_token) OR is_null($api_details->refresh_token)):
             for ($i=0; $i < 4; $i++):
-                $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params);
+                $get_token = $this->post_request($authUrl, $params);
                 if($i > 4):
                     $get_token_response = json_decode($get_token->getBody());
                     $get_token_response->status_code = $get_token->getStatusCode();
@@ -133,7 +130,7 @@ class RequestResponse
                 $get_token_response->status_code = 200;
             else:
                 for ($i=0; $i < 4; $i++):
-                    $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params_refresh_token);
+                    $get_token = $this->post_request($authUrl, $params_refresh_token);
                     if($i > 4):
                         $get_token_response = json_decode($get_token->getBody());
                         $get_token_response->status_code = $get_token->getStatusCode();
@@ -142,7 +139,7 @@ class RequestResponse
 
                     if(!$get_token):
                         for ($i=0; $i < 4; $i++):
-                            $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params);
+                            $get_token = $this->post_request($authUrl, $params);
                             if($i > 4):
                                 $get_token_response = json_decode($get_token->getBody());
                                 $get_token_response->status_code = $get_token->getStatusCode();
@@ -180,6 +177,10 @@ class RequestResponse
                 endfor;
             endif;
         endif;
+
+        if ($get_token_response === null) {
+            throw new \RuntimeException('OAuth token could not be obtained. Check api_details, auth URL: '.$authUrl.' , and credentials.');
+        }
 
         return $get_token_response;
     }
