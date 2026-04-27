@@ -13,6 +13,21 @@ use App\Models\LastHour;
 class StoreOddsDetails extends Command
 {
     /**
+     * @var RequestResponse
+     */
+    protected $requestResponse;
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $sports_list = [];
+
+    /**
+     * @var array<int, mixed>
+     */
+    protected $last_hour_details = [];
+
+    /**
      * The name and signature of the console command.
      *
      * @var string
