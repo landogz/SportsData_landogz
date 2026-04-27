@@ -1236,7 +1236,7 @@ a:hover{
                              }
                          @endphp
                          @if($is_image)
-                             <img alt="Status" src="{{ asset($image_display) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                             <img alt="Status" src="{{ asset($image_display) }}" style="width: 50px; height: 50px; object-fit: contain;">
                          @else
                              <h1 class="nba-text053"></h1>
                          @endif
@@ -1387,7 +1387,7 @@ a:hover{
                              }
                          @endphp
                          @if($is_image)
-                             <img alt="Status" src="{{ asset($image_display) }}" style="width: 26px; height: 26px; object-fit: contain;">
+                             <img alt="Status" src="{{ asset($image_display) }}" style="width: 50px; height: 50px; object-fit: contain;">
                          @else
                              <h1 class="nba-text053"></h1>
                          @endif
