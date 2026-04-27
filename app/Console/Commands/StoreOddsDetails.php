@@ -26,6 +26,10 @@ class StoreOddsDetails extends Command
      */
     protected $description = 'Fetch latest odds and scores details and store it in internal database';
 
+    protected $requestResponse;
+    protected $sports_list;
+    protected $last_hour_details;
+
     /**
      * Create a new command instance.
      *
@@ -84,7 +88,7 @@ class StoreOddsDetails extends Command
             $this->storeOpenOddsDetails($open_odds_data);
             $this->info("Storing last hour details into database...");
             $this->storeLastHourValue($this->last_hour_details);
-            \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
+            // \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
         }
     
         // Additional scores task for specific time range and minutes
@@ -92,7 +96,7 @@ class StoreOddsDetails extends Command
             $this->info("Storing scores details...");
             $scoresRetry = $this->getSportsScores();
             $this->storeScoresDetails(is_object($scoresRetry) && isset($scoresRetry->data) ? $scoresRetry->data : []);
-            \Log::info("Scores stored at {$currentTime->format('H:i')}");
+            // \Log::info("Scores stored at {$currentTime->format('H:i')}");
         }
     
         $this->info("Process completed successfully.");
