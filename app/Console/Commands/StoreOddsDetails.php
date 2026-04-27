@@ -145,7 +145,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_CURRENT_LINES').'/'.$sport, $headers);
+        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_current_lines').'/'.$sport, $headers);
         if(gettype($get_current_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -165,7 +165,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_CURRENT_LINES_ALL_BOOKS').'/'.$sport, $headers);
+        $get_current_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_current_lines_all_books').'/'.$sport, $headers);
         if(gettype($get_current_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -185,7 +185,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_OPEN_LINES').'/'.$sport, $headers);
+        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_open_lines').'/'.$sport, $headers);
         if(gettype($get_open_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -205,7 +205,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_OPEN_LINES_ALL_BOOKS').'/'.$sport, $headers);
+        $get_open_lines = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_open_lines_all_books').'/'.$sport, $headers);
         if(gettype($get_open_lines) === "boolean"):
             return json_encode(array());
         endif;
@@ -225,7 +225,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
+        $get_sport_score = $this->requestResponse->get_request($get_token_details->host.config('sportsdata.get_sport_score'), $headers);
 
         if (gettype($get_sport_score) === 'boolean' || $get_sport_score === false) {
             return (object) ['data' => []];
