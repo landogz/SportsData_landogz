@@ -1327,6 +1327,32 @@ public function getCbb4Teams()
     }
 }
 
+/**
+ * CFB teams for email phone board / admin pickers (same pool as cfb4 Play On: sport_id=1, league_id=2).
+ */
+public function getCfb4Teams()
+{
+    try {
+        $teams = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->select('id', 'team_id', 'team_name', 'team_fullname', 'team_abbreviation', 'logo')
+            ->orderBy('team_name')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'teams' => $teams,
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading teams: '.$e->getMessage(),
+            'teams' => [],
+        ], 500);
+    }
+}
+
 public function getCbb4Boxes($id)
 {
     try {
@@ -3380,7 +3406,7 @@ public function getNfl4Teams()
         $teams = DB::table('teams')
             ->where('league_id', 1) // NFL league_id
             ->where('sport_id', 1) // Football sport_id
-            ->select('id', 'team_id', 'team_name', 'team_fullname', 'logo')
+            ->select('id', 'team_id', 'team_name', 'team_fullname', 'team_abbreviation', 'logo')
             ->get();
         
         return response()->json([
