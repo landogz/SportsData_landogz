@@ -22,7 +22,10 @@ class nbamins extends Model
         'avg_ldiff',
         'ytd',
         'status',
-        'Game_Number'
+        'Game_Number',
+        'ytd_date',
+        'ytd_win',
+        'ytd_loss',
 
     ];
 }
