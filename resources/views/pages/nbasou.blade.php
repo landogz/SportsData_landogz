@@ -146,10 +146,17 @@ a:hover{
     $uglyCount = 0; // Initialize counter variable
     $miscCount = 0; // Initialize counter variable
     $date_database = '';
-    // Calculate the count of items where the category is 'The Good'
+    $ytd_date = '';
+    $ytd_win  = '';
+    $ytd_loss = '';
     foreach ($combinedData as $data) {
       if ($data->team_id  == '507'  && $data->game  == 'today') {
             $date_database = $data->type;
+        }
+      if ($data->team_id  == '506'  && $data->game  == 'today') {
+            $ytd_date = $data->ytd_date ?? '';
+            $ytd_win  = $data->ytd_win  ?? '0';
+            $ytd_loss = $data->ytd_loss ?? '0';
         }
         if ($data->category == 'The Overs') {
             $goodCount++;
@@ -186,11 +193,11 @@ a:hover{
             <span class="sdh-metric"><a href="{{url('nba2minsou')}}" style="color:#FF6600;">OU</a></span>
          </div>
          <div class="sdh-section sdh-ytd">
-            <span class="sdh-ytd-year">{{ $data->ytd_date ?? '2025 YTD' }}</span>
+            <span class="sdh-ytd-year">{{ $ytd_date ?: '2025 YTD' }}</span>
             <span class="sdh-ytd-wl">Wins Loss</span>
             <div class="sdh-ytd-boxes">
-               <div class="sdh-ytd-box">{{ $data->ytd_win ?? '0' }}</div>
-               <div class="sdh-ytd-box">{{ $data->ytd_loss ?? '0' }}</div>
+               <div class="sdh-ytd-box">{{ $ytd_win }}</div>
+               <div class="sdh-ytd-box">{{ $ytd_loss }}</div>
             </div>
          </div>
       </div>
