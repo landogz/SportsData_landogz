@@ -427,7 +427,7 @@ public function fourcore() {
     $output = '';
     if ($employee->count() > 0) {
         $output .= '<table class="table table-hover" id="settings">
-        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
         <tr>
             <th>Date</th>
             <th>Win</th>
@@ -438,7 +438,7 @@ public function fourcore() {
         </tr>
         </thead>
         <tbody>';
-        foreach ($employee as $rs) { 
+        foreach ($employee as $rs) {
             $output .= '<tr>
             <td>' . $rs->date_week .'</td>
             <td>' . $rs->win .'</td>
@@ -447,6 +447,7 @@ public function fourcore() {
             <td>' . $rs->sport . ($rs->default == 1 ? ' (Default Sport)' : '') . '</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+            <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
             </td>
         </tr>';
         }
@@ -457,6 +458,79 @@ public function fourcore() {
             No record in the database!
         </div>';
     }
+}
+
+public function deletefourcore(Request $request)
+{
+    $emp = alltime::find($request->id);
+    if ($emp) {
+        $emp->delete();
+    }
+
+    return response()->json(['status' => 200]);
+}
+
+private function renderFourcoreTable($employee)
+{
+    if ($employee->count() > 0) {
+        $output = '<table class="table table-hover" id="settings">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <tr>
+            <th>Date</th>
+            <th>Win</th>
+            <th>Loss</th>
+            <th>Profit</th>
+            <th>For</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>';
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+            <td>' . $rs->date_week .'</td>
+            <td>' . $rs->win .'</td>
+            <td>' . $rs->loss .'</td>
+            <td>' . $rs->profit .'</td>
+            <td>' . $rs->sport . ($rs->default == 1 ? ' (Default Sport)' : '') . '</td>
+            <td>
+            <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+            <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+            </td>
+        </tr>';
+        }
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+}
+
+public function fourcore_nba() {
+    $employee = DB::table('alltimes')
+        ->where('alltimes.category', '4core')
+        ->where(function ($q) {
+            $q->where('alltimes.sport', 'like', '4core NBA%')
+              ->orWhere('alltimes.sport', 'like', 'LYear NBA%');
+        })
+        ->orderBy('id', 'desc')
+        ->get();
+
+    $this->renderFourcoreTable($employee);
+}
+
+public function fourcore_cbb() {
+    $employee = DB::table('alltimes')
+        ->where('alltimes.category', '4core')
+        ->where(function ($q) {
+            $q->where('alltimes.sport', 'like', '4core CBB%')
+              ->orWhere('alltimes.sport', 'like', 'LYear CBB%');
+        })
+        ->orderBy('id', 'desc')
+        ->get();
+
+    $this->renderFourcoreTable($employee);
 }
 
 public function display(){
@@ -585,7 +659,7 @@ public function get_sport_data(Request $request)
 
 
     }
-    else if($sport == '4core' || $sport == 'NFL_core' || $sport == 'CFB_core'){
+    else if($sport == '4core' || $sport == 'NFL_core' || $sport == 'CFB_core' || $sport == 'NBA_core' || $sport == 'CBB_core'){
        
         $fourcore = collect(); // Initialize as an empty collection
 

@@ -21,7 +21,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'nba4','dashboard_v2','logintest','login','register', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','cbbsettings','cbbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee','showChangePasswordForm','updatePassword'
+            'nba4','dashboard_v2','logintest','login','register', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','cbbsettings','cbbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','fourcore_nba','fourcore_cbb','sdxperts','marquee','showChangePasswordForm','updatePassword'
         ]);
     }
 
@@ -427,15 +427,53 @@ $teamsData = DB::table('teams')
             ->where('league_id', 2)
             ->orderBy('team_fullname', 'asc')
             ->get();
-           
+
         return view('pages.4cores', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
+
+    public function fourcore_nba()
+    {
+        if(Auth::check())
+        {
+            $teamsData = DB::table('teams')
+                ->where('sport_id', 1)
+                ->where('league_id', 2)
+                ->orderBy('team_fullname', 'asc')
+                ->get();
+
+            return view('pages.4cores_nba', compact('teamsData'));
+        }
+
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    }
+
+    public function fourcore_cbb()
+    {
+        if(Auth::check())
+        {
+            $teamsData = DB::table('teams')
+                ->where('sport_id', 1)
+                ->where('league_id', 2)
+                ->orderBy('team_fullname', 'asc')
+                ->get();
+
+            return view('pages.4cores_cbb', compact('teamsData'));
+        }
+
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    }
 
     public function sdxperts()
     {

@@ -232,6 +232,8 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
     Route::get('/spotlight_alltime', 'spotlight_alltime')->name('spotlight_alltime');
     Route::get('/twominutes_overall', 'twominutes_overall')->name('twominutes_overall');
     Route::get('/fourcore_football', 'fourcore_football')->name('fourcore_football');
+    Route::get('/fourcore_nba', 'fourcore_nba')->name('fourcore_nba');
+    Route::get('/fourcore_cbb', 'fourcore_cbb')->name('fourcore_cbb');
     Route::get('/sdxperts', 'sdxperts')->name('sdxperts');
     Route::get('/alltime_nba', 'alltime_nba')->name('alltime_nba');
     Route::get('/alltime_mlb', 'alltime_mlb')->name('alltime_mlb');
@@ -545,9 +547,12 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	// 4core
 	
 	Route::get('/fourcore', [AllTimeController::class, 'fourcore'])->name('fourcore');
+	Route::get('/fourcore_nba_table', [AllTimeController::class, 'fourcore_nba'])->name('fourcore_nba_table');
+	Route::get('/fourcore_cbb_table', [AllTimeController::class, 'fourcore_cbb'])->name('fourcore_cbb_table');
 	Route::post('/store_fourcore', [AllTimeController::class, 'store_fourcore'])->name('store_fourcore');
 	Route::get('/editfourcore', [AllTimeController::class, 'editfourcore'])->name('editfourcore');
 	Route::post('/updateSettings_fourcore', [AllTimeController::class, 'updateSettings_fourcore'])->name('updateSettings_fourcore');
+	Route::delete('/deletefourcore', [AllTimeController::class, 'deletefourcore'])->name('deletefourcore');
 
 	// sdxperts
 	

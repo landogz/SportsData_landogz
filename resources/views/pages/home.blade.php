@@ -983,6 +983,8 @@
 									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
 									<option value="NFL_core" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
 									<option value="CFB_core" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
+									<option value="NBA_core" {{ $twominsport == 'NBA_core' ? 'selected' : '' }}>NBA</option>
+									<option value="CBB_core" {{ $twominsport == 'CBB_core' ? 'selected' : '' }}>CBB</option>
 									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
@@ -1151,6 +1153,8 @@
 									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
 									<option value="NFL_core" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
 									<option value="CFB_core" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
+									<option value="NBA_core" {{ $twominsport == 'NBA_core' ? 'selected' : '' }}>NBA</option>
+									<option value="CBB_core" {{ $twominsport == 'CBB_core' ? 'selected' : '' }}>CBB</option>
 									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
