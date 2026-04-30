@@ -11468,16 +11468,19 @@ public function store(Request $request) {
     // update an header ajax request
     public function updateSettings(Request $request) {
         $emp = nbamins::find($request->header_id);
- 
-        $empDatas =[
-        'category' => $request->yesterday_1_settings,
-        'mrt' => $request->yesterday_2_settings,
-        'one_loss' => $request->thisweek_1_settings,
-        'two_loss' => $request->thisweek_2_settings,
-        'type' => $request->date_settings,
-        'the_category' => $request->week_text,
-    ];
- 
+
+        $empDatas = [
+            'category'     => $request->yesterday_1_settings,
+            'mrt'          => $request->yesterday_2_settings,
+            'one_loss'     => $request->thisweek_1_settings,
+            'two_loss'     => $request->thisweek_2_settings,
+            'type'         => $request->date_settings,
+            'the_category' => $request->week_text,
+            'ytd_date'     => $request->new_date,
+            'ytd_win'      => $request->new_win,
+            'ytd_loss'     => $request->new_loss,
+        ];
+
         $emp->update($empDatas);
         return response()->json([
             'status' => 200,

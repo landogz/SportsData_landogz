@@ -601,7 +601,27 @@
                       </div>
                     </div>
                   </div>
-          
+
+                  <div class="row mt-3">
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label>Date</label>
+                        <input type="text" name="new_date" id="new_date" class="form-control" placeholder="Date">
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label>Win</label>
+                        <input type="text" name="new_win" id="new_win" class="form-control" placeholder="Win">
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label>Loss</label>
+                        <input type="text" name="new_loss" id="new_loss" class="form-control" placeholder="Loss">
+                      </div>
+                    </div>
+                  </div>
 
         </div>
         <div class="modal-footer">
@@ -1224,6 +1244,9 @@ $(document).on('click', '.set_ghost', function(e) {
             $("#date_settings").val(response.type);
             $("#week_text").val(response.the_category);
             $("#header_id").val(response.id);
+            $("#new_date").val(response.ytd_date);
+            $("#new_win").val(response.ytd_win);
+            $("#new_loss").val(response.ytd_loss);
             hide_load()
           }
         });
