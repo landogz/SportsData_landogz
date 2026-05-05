@@ -23,7 +23,10 @@ class RequestResponse
     public function __construct()
     {
         set_time_limit(0);
-        $this->client = new \GuzzleHttp\Client();
+        $this->client = new \GuzzleHttp\Client([
+            'connect_timeout' => 8,
+            'timeout'         => 30,
+        ]);
     }
 
     /**
@@ -87,7 +90,8 @@ class RequestResponse
     public function get_access_token()
     {
         $api_details = ApiDetails::find(1);
-        $host = 'http://'.$api_details->hostname.'/';
+        $host = 'https://'.$api_details->hostname.'/';
+        $get_token_response = null;
         $params['headers']     = array('headers' => array(
                             'Accept'     => 'application/json',)
                         );
@@ -109,10 +113,8 @@ class RequestResponse
         if(is_null($api_details->access_token) OR is_null($api_details->refresh_token)):
             for ($i=0; $i < 4; $i++):
                 $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params);
-                if($i > 4):
-                    $get_token_response = json_decode($get_token->getBody());
-                    $get_token_response->status_code = $get_token->getStatusCode();
-                    break;
+                if(!$get_token):
+                    continue;
                 endif;
                 if($get_token->getStatusCode() == 200):
                     $get_token_response = json_decode($get_token->getBody());
@@ -134,20 +136,10 @@ class RequestResponse
             else:
                 for ($i=0; $i < 4; $i++):
                     $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params_refresh_token);
-                    if($i > 4):
-                        $get_token_response = json_decode($get_token->getBody());
-                        $get_token_response->status_code = $get_token->getStatusCode();
-                        break;
-                    endif;
 
                     if(!$get_token):
                         for ($i=0; $i < 4; $i++):
                             $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params);
-                            if($i > 4):
-                                $get_token_response = json_decode($get_token->getBody());
-                                $get_token_response->status_code = $get_token->getStatusCode();
-                                break;
-                            endif;
                             if(!$get_token):
                                 continue;
                             else:

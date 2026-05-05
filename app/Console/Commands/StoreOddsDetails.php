@@ -138,6 +138,9 @@ class StoreOddsDetails extends Command
     public function getCurrentSportsLines($sport = null, $event_id = null)
     {
         $get_token_details = $this->requestResponse->get_access_token();
+        if (! is_object($get_token_details) || empty($get_token_details->access_token)) {
+            return (object) ['data' => []];
+        }
         $headers    = array('headers' => array(
                             'Accept'     => 'application/json',
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
@@ -158,6 +161,9 @@ class StoreOddsDetails extends Command
     public function getCurrentSportsLinesAllBooks($sport = null, $event_id = null)
     {
         $get_token_details = $this->requestResponse->get_access_token();
+        if (! is_object($get_token_details) || empty($get_token_details->access_token)) {
+            return (object) ['data' => []];
+        }
         $headers    = array('headers' => array(
                             'Accept'     => 'application/json',
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
@@ -178,6 +184,9 @@ class StoreOddsDetails extends Command
     public function getOpenSportsLines($sport = null, $event_id = null)
     {
         $get_token_details = $this->requestResponse->get_access_token();
+        if (! is_object($get_token_details) || empty($get_token_details->access_token)) {
+            return (object) ['data' => []];
+        }
         $headers    = array('headers' => array(
                             'Accept'     => 'application/json',
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
@@ -198,6 +207,9 @@ class StoreOddsDetails extends Command
     public function getOpenSportsLinesAllBooks($sport = null, $event_id = null)
     {
         $get_token_details = $this->requestResponse->get_access_token();
+        if (! is_object($get_token_details) || empty($get_token_details->access_token)) {
+            return (object) ['data' => []];
+        }
         $headers    = array('headers' => array(
                             'Accept'     => 'application/json',
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
@@ -218,6 +230,10 @@ class StoreOddsDetails extends Command
     public function getSportsScores($sport = null, $event_id = null)
     {
         $get_token_details = $this->requestResponse->get_access_token();
+        if (! is_object($get_token_details) || empty($get_token_details->access_token)) {
+            $this->warn('Scores fetch skipped: could not obtain access token (API unreachable or auth rejected).');
+            return (object) ['data' => []];
+        }
         $headers    = array('headers' => array(
                             'Accept'     => 'application/json',
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
@@ -582,11 +598,10 @@ class StoreOddsDetails extends Command
 
     private function upsertScores($scores_details)
     {
-        // Upsert the scores based on event_id and league_id
         Scores::upsert(
-            $scores_details, // Data to insert or update
-            ['event_id', 'league_id'], // Unique columns to determine if an update is needed
-            ['away_rot', 'home_rot', 'away_score', 'home_score', 'away_score_ext', 'home_score_ext', 'description', 'time', 'period', 'period_id', 'period_summary', 'created_at'] // Columns to update if the record exists
+            $scores_details,
+            ['event_id'],
+            ['league_id', 'away_rot', 'home_rot', 'away_score', 'home_score', 'away_score_ext', 'home_score_ext', 'description', 'time', 'period', 'period_id', 'period_summary', 'created_at']
         );
     }
 

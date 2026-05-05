@@ -48,7 +48,7 @@
 .sdh-yday a, .sdh-yday-label, .sdh-yday-date {
     color: #fff;
     font-weight: 700;
-    font-size: 22px;
+    font-size: 24px;
     text-decoration: none;
 }
 .sdh-yday-sep {
@@ -59,7 +59,7 @@
 }
 .sdh-title h2 {
     color: #fff;
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     margin: 0;
     line-height: 1.2;
@@ -70,16 +70,23 @@
     object-fit: contain;
 }
 .sdh-metrics {
-    flex-direction: row;
-    gap: 24px;
+    flex-direction: column;
+    gap: 6px;
 }
 .sdh-metric a {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     text-decoration: none;
 }
+.sdh-metric-ats {
+    border-bottom: 2px solid #fff;
+    padding-bottom: 2px;
+}
+.sdh-metric-separator {
+    display: none;
+}
 .sdh-ytd-year, .sdh-ytd-wl {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     line-height: 1.3;
 }
@@ -102,20 +109,20 @@
 }
 @media (max-width: 1024px) {
     .sdh-header { padding: 10px 16px; gap: 10px; }
-    .sdh-title h2 { font-size: 20px; }
+    .sdh-title h2 { font-size: 24px; }
     .sdh-logo img { height: 80px; }
-    .sdh-metric a { font-size: 20px; }
-    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 16px; }
+    .sdh-metric a { font-size: 22px; }
+    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 18px; }
     .sdh-ytd-box { width: 30px; height: 30px; font-size: 16px; }
 }
 @media (max-width: 768px) {
     .sdh-header { padding: 8px; gap: 6px; flex-wrap: wrap; }
-    .sdh-title h2 { font-size: 13px; }
+    .sdh-title h2 { font-size: 18px; }
     .sdh-logo img { height: 50px; }
-    .sdh-metric a { font-size: 14px; }
-    .sdh-metrics { gap: 10px; }
-    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 12px; }
-    .sdh-ytd-year, .sdh-ytd-wl { font-size: 10px; }
+    .sdh-metric a { font-size: 16px; }
+    .sdh-metrics { gap: 4px; }
+    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 14px; }
+    .sdh-ytd-year, .sdh-ytd-wl { font-size: 12px; }
     .sdh-ytd-box { width: 22px; height: 22px; font-size: 12px; }
 }
 a:hover{
@@ -131,8 +138,56 @@ a:hover{
     background-repeat: no-repeat;
     padding: 3.5rem 0;
 }
+.playon-header {
+   flex: 0 0 auto;
+   width: 8% !important;
+   height: 40px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+.playon-cell {
+   flex: 0 0 auto;
+   width: 8% !important;
+   height: 60px;
+   display: flex;
+   align-items: center;
+   padding-top: 30px;
+   padding-bottom: 30px;
+   justify-content: center;
+}
+.category-header,
+.category-cell {
+   width: 17% !important;
+}
+.nba-container07 {
+   height: 70px;
+   display: flex;
+   position: relative;
+}
+.nba-container07::after {
+   content: '';
+   position: absolute;
+   top: 2px;
+   left: 2px;
+   right: 2px;
+   bottom: 2px;
+   border: 3px solid #ffffff;
+   pointer-events: none;
+}
 
 @media (max-width: 767px) {
+   .playon-header,
+   .playon-cell {
+      width: 9% !important;
+   }
+   .category-header,
+   .category-cell {
+      width: 21% !important;
+   }
+   .playon-header .nba-text025 {
+      font-size: 10px;
+   }
    .team-name-custom-font-size{
       font-size: 9px;
    }
@@ -197,7 +252,7 @@ a:hover{
             <span class="sdh-yday-date">{{ $date_database }}</span>
          </div>
          <div class="sdh-section sdh-title">
-            <h2>2 Minutes<br>Daily Report</h2>
+            <h2>2 Mins<br>Team Report</h2>
          </div>
          <div class="sdh-section sdh-metrics">
             <span class="sdh-metric sdh-metric-ats"><a href="{{url('nba2mins')}}" style="color:#FF6600;">ATS</a></span>
@@ -246,7 +301,7 @@ a:hover{
       <div class="nba-container12">
          <h1 class="nba-text025">Type</h1>
       </div>
-      <div class="nba-container13">
+      <div class="nba-container13 category-header">
          <h1 class="nba-text025">The Good</h1>
       </div>
       <div class="nba-container14">
@@ -270,6 +325,9 @@ a:hover{
       </div>
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
+      </div>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play On</h1>
       </div>
       <div class="nba-container08 dupimage">
          <h1 class="nba-text025"></h1>
@@ -305,6 +363,15 @@ a:hover{
                   break;
           }
         @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
+                    ->where('id', $data->play_on)
+                    ->first();
+            }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
       {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
@@ -332,7 +399,7 @@ a:hover{
       <div class="nba-container23">
          <h1 class="nba-text051">{{ $data->type }}</h1>
       </div>
-      <div class="nba-container24">
+      <div class="nba-container24 category-cell">
          <h1 class="nba-text052">{!! $data->the_category !!}
          </h1>
       </div>
@@ -357,6 +424,18 @@ a:hover{
       <div class="nba-container28">
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
+      </div>
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div>
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
       <div class="nba-container19 dupimage">
       <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
@@ -399,7 +478,7 @@ a:hover{
       <div class="nba-container12">
          <h1 class="nba-text025">Type</h1>
       </div>
-      <div class="nba-container13">
+      <div class="nba-container13 category-header">
          <h1 class="nba-text025">The Bad</h1>
       </div>
       <div class="nba-container14">
@@ -423,6 +502,9 @@ a:hover{
       </div>
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
+      </div>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play On</h1>
       </div>
       <div class="nba-container08 dupimage">
          <h1 class="nba-text025"></h1>
@@ -458,6 +540,15 @@ a:hover{
                   break;
           }
         @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
+                    ->where('id', $data->play_on)
+                    ->first();
+            }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
       {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
@@ -485,7 +576,7 @@ a:hover{
       <div class="nba-container23">
          <h1 class="nba-text051">{{ $data->type }}</h1>
       </div>
-      <div class="nba-container24">
+      <div class="nba-container24 category-cell">
          <h1 class="nba-text052">{!! $data->the_category !!}
          </h1>
       </div>
@@ -510,6 +601,18 @@ a:hover{
       <div class="nba-container28">
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
+      </div>
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div class="nba-container19 dupimage">
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
       <div class="nba-container19 dupimage">
       <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
@@ -554,7 +657,7 @@ a:hover{
       <div class="nba-container12">
          <h1 class="nba-text025">Type</h1>
       </div>
-      <div class="nba-container13">
+      <div class="nba-container13 category-header">
          <h1 class="nba-text025">The Ugly</h1>
       </div>
       <div class="nba-container14">
@@ -578,6 +681,9 @@ a:hover{
       </div>
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
+      </div>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play On</h1>
       </div>
       <div class="nba-container08 dupimage">
          <h1 class="nba-text025"></h1>
@@ -613,6 +719,15 @@ a:hover{
                   break;
           }
         @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
+                    ->where('id', $data->play_on)
+                    ->first();
+            }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
       {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
@@ -640,7 +755,7 @@ a:hover{
       <div class="nba-container23">
          <h1 class="nba-text051">{{ $data->type }}</h1>
       </div>
-      <div class="nba-container24">
+      <div class="nba-container24 category-cell">
          <h1 class="nba-text052">{!! $data->the_category !!}
          </h1>
       </div>
@@ -665,6 +780,18 @@ a:hover{
       <div class="nba-container28">
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
+      </div>
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div class="nba-container19 dupimage">
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
       <div class="nba-container19 dupimage">
       <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
@@ -708,7 +835,7 @@ a:hover{
       <div class="nba-container12">
          <h1 class="nba-text025">Type</h1>
       </div>
-      <div class="nba-container13">
+      <div class="nba-container13 category-header">
          <h1 class="nba-text025">Misc</h1>
       </div>
       <div class="nba-container14">
@@ -732,6 +859,9 @@ a:hover{
       </div>
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
+      </div>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play On</h1>
       </div>
       <div class="nba-container08 dupimage">
          <h1 class="nba-text025"></h1>
@@ -767,6 +897,15 @@ a:hover{
                   break;
           }
         @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
+                    ->where('id', $data->play_on)
+                    ->first();
+            }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
       {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
@@ -794,7 +933,7 @@ a:hover{
       <div class="nba-container23">
          <h1 class="nba-text051">{{ $data->type }}</h1>
       </div>
-      <div class="nba-container24">
+      <div class="nba-container24 category-cell">
          <h1 class="nba-text052">{!! $data->the_category !!}
          </h1>
       </div>
@@ -819,6 +958,18 @@ a:hover{
       <div class="nba-container28">
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
+      </div>
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div class="nba-container19 dupimage">
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
       <div class="nba-container19 dupimage">
       <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">

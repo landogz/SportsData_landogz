@@ -45,7 +45,7 @@
 .sdh-yday a, .sdh-yday-label, .sdh-yday-date {
     color: #fff;
     font-weight: 700;
-    font-size: 22px;
+    font-size: 24px;
     text-decoration: none;
 }
 .sdh-yday-sep {
@@ -56,22 +56,29 @@
 }
 .sdh-title h2 {
     color: #fff;
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     margin: 0;
     line-height: 1.2;
 }
 .sdh-metrics {
-    flex-direction: row;
-    gap: 24px;
+    flex-direction: column;
+    gap: 6px;
 }
 .sdh-metric a {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     text-decoration: none;
 }
+.sdh-metric-ats {
+    border-bottom: 2px solid #fff;
+    padding-bottom: 2px;
+}
+.sdh-metric-separator {
+    display: none;
+}
 .sdh-ytd-year, .sdh-ytd-wl {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     line-height: 1.3;
 }
@@ -94,18 +101,18 @@
 }
 @media (max-width: 1024px) {
     .sdh-header { padding: 10px 16px; gap: 10px; }
-    .sdh-title h2 { font-size: 20px; }
-    .sdh-metric a { font-size: 20px; }
-    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 16px; }
+    .sdh-title h2 { font-size: 24px; }
+    .sdh-metric a { font-size: 22px; }
+    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 18px; }
     .sdh-ytd-box { width: 30px; height: 30px; font-size: 16px; }
 }
 @media (max-width: 768px) {
     .sdh-header { padding: 8px; gap: 6px; flex-wrap: wrap; }
-    .sdh-title h2 { font-size: 13px; }
-    .sdh-metric a { font-size: 14px; }
-    .sdh-metrics { gap: 10px; }
-    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 12px; }
-    .sdh-ytd-year, .sdh-ytd-wl { font-size: 10px; }
+    .sdh-title h2 { font-size: 18px; }
+    .sdh-metric a { font-size: 16px; }
+    .sdh-metrics { gap: 4px; }
+    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 14px; }
+    .sdh-ytd-year, .sdh-ytd-wl { font-size: 12px; }
     .sdh-ytd-box { width: 22px; height: 22px; font-size: 12px; }
 }
 a:hover{
@@ -116,6 +123,24 @@ a:hover{
     background-size: contain;
     background-repeat: no-repeat;
     padding: 3.5rem 0;
+}
+.nba-container07 {
+   height: 70px;
+   display: flex;
+   position: relative;
+}
+.nba-container07::after {
+   content: '';
+   position: absolute;
+   top: 2px;
+   left: 2px;
+   right: 2px;
+   bottom: 2px;
+   border: 3px solid #ffffff;
+   pointer-events: none;
+}
+.overs-indicator-image {
+   object-fit: contain;
 }
 @media (max-width: 767px) {
    .team-name-custom-font-size{
@@ -186,10 +211,10 @@ a:hover{
             <span class="sdh-yday-date">{{ $date_database }}</span>
          </div>
          <div class="sdh-section sdh-title">
-            <h2>2 Minutes<br>Daily Report</h2>
+            <h2>2 Mins<br>Team Report</h2>
          </div>
          <div class="sdh-section sdh-metrics">
-            <span class="sdh-metric"><a href="{{url('nba2mins')}}" style="color:#fff;">ATS</a></span>
+            <span class="sdh-metric sdh-metric-ats"><a href="{{url('nba2mins')}}" style="color:#fff;">ATS</a></span>
             <span class="sdh-metric"><a href="{{url('nba2minsou')}}" style="color:#FF6600;">OU</a></span>
          </div>
          <div class="sdh-section sdh-ytd">
@@ -348,9 +373,9 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+      <img alt="over indicator" src="https://sportsdata.com/img/adds/up_.png" class="nba-image1 image-right overs-indicator-image">
       @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+            {{-- <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span> --}}
       @endif
       </div>
    </div>
@@ -502,9 +527,9 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+      <img alt="over indicator" src="https://sportsdata.com/img/adds/down_.png" class="nba-image1 image-right overs-indicator-image">
       @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+            {{-- <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span> --}}
       @endif
       </div>
    </div>

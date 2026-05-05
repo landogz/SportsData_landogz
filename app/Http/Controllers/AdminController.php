@@ -3976,6 +3976,7 @@ public function fetchAll() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4023,6 +4024,7 @@ public function fetchAll() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4072,6 +4074,7 @@ public function fetchAll_bad() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4119,6 +4122,7 @@ public function fetchAll_bad() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4168,6 +4172,7 @@ public function fetchAll_ugly() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4215,6 +4220,7 @@ public function fetchAll_ugly() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4266,6 +4272,7 @@ public function fetchAll_misc() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4313,6 +4320,7 @@ public function fetchAll_misc() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4362,6 +4370,7 @@ public function fetchAll_misc_ou() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4409,6 +4418,7 @@ public function fetchAll_misc_ou() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4459,6 +4469,7 @@ public function fetchAll_yday() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4507,6 +4518,7 @@ public function fetchAll_yday() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4556,6 +4568,7 @@ public function fetchAll_bad_yday() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4604,6 +4617,7 @@ public function fetchAll_bad_yday() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4653,6 +4667,7 @@ public function fetchAll_ugly_yday() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4702,6 +4717,7 @@ public function fetchAll_ugly_yday() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4753,6 +4769,7 @@ public function fetchAll_misc_yday() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4802,6 +4819,7 @@ public function fetchAll_misc_yday() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -4851,6 +4869,7 @@ public function fetchAll_misc_yday_ou() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -4900,6 +4919,7 @@ public function fetchAll_misc_yday_ou() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -10401,6 +10421,7 @@ public function fetchAll_overs() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -10449,6 +10470,7 @@ public function fetchAll_overs() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -10596,6 +10618,7 @@ public function fetchAll_overs_yday() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -10645,6 +10668,7 @@ public function fetchAll_overs_yday() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -10792,6 +10816,7 @@ public function fetchAll_unders() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -10842,6 +10867,7 @@ public function fetchAll_unders() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -10991,6 +11017,7 @@ public function fetchAll_unders_yday() {
                     <th>1 Loss</th>
                     <th>2 Loss</th>
                     <th>Type</th>
+                    <th>Play On</th>
                     <th>The Category</th>
                     <th>Line</th>
                     <th>Avg Line</th>
@@ -11039,6 +11066,7 @@ public function fetchAll_unders_yday() {
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
                 <td>' . $rs->type . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td>' . $rs->the_category . '</td>
                 <td>' . $rs->line . '</td>
                 <td>' . $rs->avg_line . '</td>
@@ -11409,6 +11437,7 @@ public function store(Request $request) {
         'type' => $request->type,
         'the_category' => $request->the_category,
         'line' => $request->line,
+        'play_on' => $request->play_on,
         'avg_line' => $request->avg_line,
         'avg_ldiff' => $request->avg_ldiff,
         'Game_Number' => $request->game,
@@ -11451,6 +11480,7 @@ public function store(Request $request) {
         'type' => $request->type_update,
         'the_category' => $request->the_category_update,
         'line' => $request->line_update,
+        'play_on' => $request->play_on_update,
         'avg_line' => $request->avg_line_update,
         'avg_ldiff' => $request->avg_ldiff_update,
         'ytd' => $request->ytd_update,

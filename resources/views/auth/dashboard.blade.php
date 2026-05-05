@@ -505,6 +505,17 @@
                <input type="text" name="line" class="form-control" placeholder="LINE" >
             </div>
             <div class="col-lg">
+              <label for="play_on">Play On</label>
+               <select name="play_on" class="form-control foe-play-select">
+                <option value="">Select Opponent</option>
+                @foreach($teamsData as $teamName)
+                    <option value="{{ $teamName->id }}" data-logo="{{ asset($teamName->logo) }}">
+                        {{ $teamName->team_name }}
+                    </option>
+                @endforeach
+               </select>
+            </div>
+            <div class="col-lg">
               <label for="avg_line">AVG LINE</label>
                <input type="text" name="avg_line" class="form-control" placeholder="One Loss" >
             </div>
@@ -704,6 +715,17 @@
                <input type="text" name="line_update" id="line_update" class="form-control" placeholder="LINE" >
             </div>
             <div class="col-lg">
+              <label for="play_on_update">Play On</label>
+               <select name="play_on_update" id="play_on_update" class="form-control foe-play-select">
+                <option value="">Select Opponent</option>
+                @foreach($teamsData as $teamName)
+                    <option value="{{ $teamName->id }}" data-logo="{{ asset($teamName->logo) }}">
+                        {{ $teamName->team_name }}
+                    </option>
+                @endforeach
+               </select>
+            </div>
+            <div class="col-lg">
               <label for="avg_line">AVG LINE</label>
                <input type="text" name="avg_line_update" id="avg_line_update" class="form-control" placeholder="One Loss" >
             </div>
@@ -826,6 +848,7 @@
             $("#type_update").val(response.type);
             $("#the_category_update").val(response.the_category);
             $("#line_update").val(response.line);
+            $("#play_on_update").val(response.play_on);
             $("#avg_line_update").val(response.avg_line);
             $("#avg_ldiff_update").val(response.avg_ldiff);
             $("#ytd_update").val(response.ytd);
