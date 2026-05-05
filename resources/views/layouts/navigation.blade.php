@@ -297,7 +297,7 @@ select option:disabled {
         if (selectedValue === 'NBA') {
             window.location.href = "{{url('nba2mins')}}";
         }else if (selectedValue === 'MLB') {
-            window.location.href = "{{url('mlb2mins')}}";
+            window.location.href = "{{url('mlb2026')}}";
         }else if (selectedValue === 'NFL') {
             window.location.href = "{{url('nfl2mins')}}";
         }else if (selectedValue === 'NCAAF') {
