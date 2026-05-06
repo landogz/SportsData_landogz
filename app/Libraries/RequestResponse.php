@@ -90,7 +90,7 @@ class RequestResponse
     public function get_access_token()
     {
         $api_details = ApiDetails::find(1);
-        $host = 'https://'.$api_details->hostname.'/';
+        $host = 'http://'.$api_details->hostname.'/';
         $get_token_response = null;
         $params['headers']     = array('headers' => array(
                             'Accept'     => 'application/json',)
