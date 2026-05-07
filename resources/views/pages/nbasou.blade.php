@@ -142,6 +142,35 @@ a:hover{
 .overs-indicator-image {
    object-fit: contain;
 }
+.ou-indicator-wrap {
+   width: 82px;
+   height: 82px;
+   border: 2px solid #f2a451;
+   border-radius: 50%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   background: #fff;
+   line-height: 1;
+}
+.ou-indicator-line {
+   font-size: 20px;
+   font-weight: 700;
+   color: #d77a11;
+   margin-bottom: 4px;
+}
+.ou-indicator-icon {
+   width: 32px;
+   height: 32px;
+   object-fit: contain;
+   margin-bottom: 4px;
+}
+.ou-indicator-label {
+   font-size: 13px;
+   font-weight: 700;
+   color: #d77a11;
+}
 @media (max-width: 767px) {
    .team-name-custom-font-size{
       font-size: 9px;
@@ -162,6 +191,20 @@ a:hover{
    .nba-container04 {
         width: 56% !important;
     }
+   .ou-indicator-wrap {
+      width: 62px;
+      height: 62px;
+   }
+   .ou-indicator-line {
+      font-size: 16px;
+   }
+   .ou-indicator-icon {
+      width: 24px;
+      height: 24px;
+   }
+   .ou-indicator-label {
+      font-size: 10px;
+   }
 }
 </style>
 
@@ -373,10 +416,11 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="over indicator" src="https://sportsdata.com/img/adds/up_.png" class="nba-image1 image-right overs-indicator-image">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            {{-- <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span> --}}
-      @endif
+         <div class="ou-indicator-wrap">
+            <span class="ou-indicator-line">{{ $data->line }}</span>
+            <img alt="over indicator" src="https://sportsdata.com/img/adds/up_.png" class="ou-indicator-icon">
+            <span class="ou-indicator-label">Over</span>
+         </div>
       </div>
    </div>
         @endif
@@ -527,10 +571,11 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="over indicator" src="https://sportsdata.com/img/adds/down_.png" class="nba-image1 image-right overs-indicator-image">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            {{-- <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span> --}}
-      @endif
+         <div class="ou-indicator-wrap">
+            <span class="ou-indicator-line">{{ $data->line }}</span>
+            <img alt="under indicator" src="https://sportsdata.com/img/adds/down_.png" class="ou-indicator-icon">
+            <span class="ou-indicator-label">Under</span>
+         </div>
       </div>
    </div>
         @endif
