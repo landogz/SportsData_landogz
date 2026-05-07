@@ -364,8 +364,9 @@ a:hover{
             $playOnTeam = null;
             if (!empty($data->play_on)) {
                 $playOnTeam = DB::table('teams')
-                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
-                    ->where('id', $data->play_on)
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
                     ->first();
             }
         @endphp
@@ -430,7 +431,7 @@ a:hover{
             <div >
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
@@ -546,8 +547,9 @@ a:hover{
             $playOnTeam = null;
             if (!empty($data->play_on)) {
                 $playOnTeam = DB::table('teams')
-                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
-                    ->where('id', $data->play_on)
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
                     ->first();
             }
         @endphp
@@ -610,7 +612,7 @@ a:hover{
             <div >
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
@@ -727,8 +729,9 @@ a:hover{
             $playOnTeam = null;
             if (!empty($data->play_on)) {
                 $playOnTeam = DB::table('teams')
-                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
-                    ->where('id', $data->play_on)
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
                     ->first();
             }
         @endphp
@@ -791,7 +794,7 @@ a:hover{
             <div >
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
@@ -906,8 +909,9 @@ a:hover{
             $playOnTeam = null;
             if (!empty($data->play_on)) {
                 $playOnTeam = DB::table('teams')
-                    ->select('id', 'team_name', 'team_abbreviation', 'logo')
-                    ->where('id', $data->play_on)
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
                     ->first();
             }
         @endphp
@@ -970,7 +974,7 @@ a:hover{
             <div >
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
