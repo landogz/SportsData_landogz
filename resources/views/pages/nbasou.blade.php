@@ -143,8 +143,9 @@ a:hover{
    object-fit: contain;
 }
 .ou-indicator-wrap {
-   width: 82px;
-   height: 82px;
+   width: 92px;
+   height: 92px;
+   padding: 10px 0;
    border: 2px solid #f2a451;
    border-radius: 50%;
    display: flex;
@@ -158,16 +159,16 @@ a:hover{
    font-size: 20px;
    font-weight: 700;
    color: #d77a11;
-   margin-bottom: 4px;
+   margin-bottom: 6px;
 }
 .ou-indicator-icon {
    width: 32px;
    height: 32px;
    object-fit: contain;
-   margin-bottom: 4px;
+   margin-bottom: 6px;
 }
 .ou-indicator-label {
-   font-size: 13px;
+   font-size: 20px;
    font-weight: 700;
    color: #d77a11;
 }
@@ -192,18 +193,21 @@ a:hover{
         width: 56% !important;
     }
    .ou-indicator-wrap {
-      width: 62px;
-      height: 62px;
+      width: 80px;
+      height: 80px;
+      padding: 8px 0;
    }
    .ou-indicator-line {
       font-size: 16px;
+      margin-bottom: 4px;
    }
    .ou-indicator-icon {
       width: 24px;
       height: 24px;
+      margin-bottom: 4px;
    }
    .ou-indicator-label {
-      font-size: 10px;
+      font-size: 16px;
    }
 }
 </style>
