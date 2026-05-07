@@ -427,7 +427,7 @@ a:hover{
             <div>
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
@@ -595,7 +595,7 @@ a:hover{
             <div>
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
@@ -765,7 +765,7 @@ a:hover{
             <div>
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
@@ -934,7 +934,7 @@ a:hover{
             <div>
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
-                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
                </div>
             </div>
          @else
