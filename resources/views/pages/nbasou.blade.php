@@ -143,10 +143,10 @@ a:hover{
    object-fit: contain;
 }
 .ou-indicator-wrap {
-   width: 92px;
-   height: 92px;
+   width: 108px;
+   height: 108px;
    padding: 10px 0;
-   border: 2px solid #f2a451;
+   border: 3px solid #7b3fc8;
    border-radius: 50%;
    display: flex;
    flex-direction: column;
@@ -193,8 +193,8 @@ a:hover{
         width: 56% !important;
     }
    .ou-indicator-wrap {
-      width: 80px;
-      height: 80px;
+      width: 92px;
+      height: 92px;
       padding: 8px 0;
    }
    .ou-indicator-line {
@@ -578,7 +578,7 @@ a:hover{
          <div class="ou-indicator-wrap">
             <span class="ou-indicator-line">{{ $data->line }}</span>
             <img alt="under indicator" src="https://sportsdata.com/img/adds/down_.png" class="ou-indicator-icon">
-            <span class="ou-indicator-label">Under</span>
+            <span class="ou-indicator-label">Und</span>
          </div>
       </div>
    </div>

@@ -327,7 +327,7 @@ a:hover{
          <h1 class="nba-text025">YTD</h1>
       </div>
       <div class="nba-container22 playon-header">
-         <h1 class="nba-text025">Play On</h1>
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
@@ -496,7 +496,7 @@ a:hover{
          <h1 class="nba-text025">YTD</h1>
       </div>
       <div class="nba-container22 playon-header">
-         <h1 class="nba-text025">Play On</h1>
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
@@ -667,7 +667,7 @@ a:hover{
          <h1 class="nba-text025">YTD</h1>
       </div>
       <div class="nba-container22 playon-header">
-         <h1 class="nba-text025">Play On</h1>
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
@@ -837,7 +837,7 @@ a:hover{
          <h1 class="nba-text025">YTD</h1>
       </div>
       <div class="nba-container22 playon-header">
-         <h1 class="nba-text025">Play On</h1>
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
