@@ -329,9 +329,6 @@ a:hover{
       <div class="nba-container22 playon-header">
          <h1 class="nba-text025">Play On</h1>
       </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
-      </div>
    </div>
 @endif 
 @foreach ($combinedData as $data)
@@ -437,12 +434,6 @@ a:hover{
             <h1 class="nba-text048"></h1>
          @endif
       </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
-      </div>
    </div>
         @endif
 
@@ -505,9 +496,6 @@ a:hover{
       </div>
       <div class="nba-container22 playon-header">
          <h1 class="nba-text025">Play On</h1>
-      </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
       </div>
    </div>
 @endif 
@@ -604,7 +592,7 @@ a:hover{
       </div>
       <div class="nba-container19 playon-cell">
          @if($playOnTeam)
-            <div class="nba-container19 dupimage">
+            <div>
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
                   <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
@@ -613,12 +601,6 @@ a:hover{
          @else
             <h1 class="nba-text048"></h1>
          @endif
-      </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
       </div>
    </div>
         @endif
@@ -684,9 +666,6 @@ a:hover{
       </div>
       <div class="nba-container22 playon-header">
          <h1 class="nba-text025">Play On</h1>
-      </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
       </div>
    </div>
 @endif 
@@ -783,7 +762,7 @@ a:hover{
       </div>
       <div class="nba-container19 playon-cell">
          @if($playOnTeam)
-            <div class="nba-container19 dupimage">
+            <div>
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
                   <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
@@ -792,12 +771,6 @@ a:hover{
          @else
             <h1 class="nba-text048"></h1>
          @endif
-      </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
       </div>
    </div>
         @endif
@@ -862,9 +835,6 @@ a:hover{
       </div>
       <div class="nba-container22 playon-header">
          <h1 class="nba-text025">Play On</h1>
-      </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
       </div>
    </div>
 @endif 
@@ -961,7 +931,7 @@ a:hover{
       </div>
       <div class="nba-container19 playon-cell">
          @if($playOnTeam)
-            <div class="nba-container19 dupimage">
+            <div>
                <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
                   <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
                   <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_name }}">{{ $playOnTeam->team_name }}</span>
@@ -970,12 +940,6 @@ a:hover{
          @else
             <h1 class="nba-text048"></h1>
          @endif
-      </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
       </div>
    </div>
         @endif
