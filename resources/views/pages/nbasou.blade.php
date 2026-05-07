@@ -147,6 +147,7 @@ a:hover{
    height: 108px;
    padding: 10px 0;
    border: 3px solid #7b3fc8;
+   box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 3px #f2a451;
    border-radius: 50%;
    display: flex;
    flex-direction: column;
