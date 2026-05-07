@@ -277,7 +277,7 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text025"></h1>
+         <h1 class="nba-text025">Team</h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text025">MRT</h1>
@@ -446,7 +446,7 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text025"></h1>
+         <h1 class="nba-text025">Team</h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text025">MRT</h1>
@@ -617,7 +617,7 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text025"></h1>
+         <h1 class="nba-text025">Team</h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text025">MRT</h1>
@@ -787,7 +787,7 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text025"></h1>
+         <h1 class="nba-text025">Team</h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text025">MRT</h1>
