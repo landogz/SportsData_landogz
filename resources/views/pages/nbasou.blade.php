@@ -31,7 +31,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 77px 90px;
+    padding: 67px 90px;
     width: 100%;
     color: #fff;
 }
@@ -41,6 +41,20 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+.sdh-yday,
+.sdh-ytd {
+    flex: 0 0 6%;
+}
+.sdh-title {
+    flex: 0 0 24%;
+    align-items: flex-start;
+    padding-left: 24px;
+}
+.sdh-metrics {
+    flex: 0 0 25%;
+    align-items: flex-end;
+    padding-right: 30px;
 }
 .sdh-yday a, .sdh-yday-label, .sdh-yday-date {
     color: #fff;
@@ -66,7 +80,7 @@
     gap: 6px;
 }
 .sdh-metric a {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -101,19 +115,43 @@
 }
 @media (max-width: 1024px) {
     .sdh-header { padding: 10px 16px; gap: 10px; }
+    .sdh-yday,
+    .sdh-ytd,
+    .sdh-title,
+    .sdh-metrics { flex: 1 1 auto; }
+    .sdh-title,
+    .sdh-metrics {
+        align-items: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
     .sdh-title h2 { font-size: 24px; }
-    .sdh-metric a { font-size: 22px; }
+    .sdh-metric a { font-size: 24px; }
     .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 18px; }
     .sdh-ytd-box { width: 30px; height: 30px; font-size: 16px; }
 }
 @media (max-width: 768px) {
-    .sdh-header { padding: 8px; gap: 6px; flex-wrap: wrap; }
-    .sdh-title h2 { font-size: 18px; }
-    .sdh-metric a { font-size: 16px; }
+    .sdh-header { padding: 6px 10px; gap: 4px; flex-wrap: nowrap; height: 97px; }
+    .sdh-yday,
+    .sdh-ytd { flex: 0 0 14%; }
+    .sdh-title {
+        flex: 0 0 40%;
+        align-items: flex-start;
+        padding-left: 8px;
+        margin-right: 18px;
+    }
+    .sdh-metrics {
+        flex: 0 0 3%;
+        align-items: flex-end;
+        padding-right: 30px;
+        margin-left: 7px;
+    }
+    .sdh-title h2 { font-size: 12px; line-height: 1.05; }
+    .sdh-metric a { font-size: 12px; line-height: 1; }
     .sdh-metrics { gap: 4px; }
-    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 14px; }
-    .sdh-ytd-year, .sdh-ytd-wl { font-size: 12px; }
-    .sdh-ytd-box { width: 22px; height: 22px; font-size: 12px; }
+    .sdh-yday a, .sdh-yday-label, .sdh-yday-date { font-size: 12px; }
+    .sdh-ytd-year, .sdh-ytd-wl { font-size: 9px; }
+    .sdh-ytd-box { width: 20px; height: 20px; font-size: 11px; }
 }
 a:hover{
    color:#f28500;
@@ -194,21 +232,23 @@ a:hover{
         width: 56% !important;
     }
    .ou-indicator-wrap {
-      width: 92px;
-      height: 92px;
-      padding: 8px 0;
+      width: 60px;
+      height: 60px;
+      padding: 4px 0;
+      border-width: 2px;
+      box-shadow: inset 0 0 0 1px #ffffff, inset 0 0 0 2px #f2a451;
    }
    .ou-indicator-line {
-      font-size: 16px;
-      margin-bottom: 4px;
+      font-size: 11px;
+      margin-bottom: 2px;
    }
    .ou-indicator-icon {
-      width: 24px;
-      height: 24px;
-      margin-bottom: 4px;
+      width: 14px;
+      height: 14px;
+      margin-bottom: 2px;
    }
    .ou-indicator-label {
-      font-size: 16px;
+      font-size: 11px;
    }
 }
 </style>
