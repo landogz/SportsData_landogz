@@ -756,16 +756,55 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         };
 
         if ($format === 'nhl') {
-            $w = ['numName' => 22, 'open' => 5, 'current' => 7, 'line' => 10, 'f5l' => 8, 'f5sc' => 5, 'public' => 7, 'ats' => 12];
+            // Time: NY wall clock with leading zero + EST (inmate format); Gline: same as details.blade.php league 7 — puck spread + game_price.
+            $getNhlTime = function ($pair) {
+                $raw = $pair[0]->event_datetime_input ?? null;
+                if ($raw) {
+                    return Carbon::parse($raw, 'America/New_York')->format('h:iA') . ' EST';
+                }
+                $t = $pair[0]->time_input ?? '';
+                $t = preg_replace('/\s+([AP]M)\b/i', '$1', $t);
+                $t = preg_replace('/\bEDT\b/i', 'EST', $t);
+                if ($t !== '' && !preg_match('/\bE[SD]T\b/i', $t)) {
+                    $t .= ' EST';
+                }
+
+                return $t;
+            };
+            $getNhlPuckSpread = function ($row, array $pair) {
+                $side = strtoupper((string) ($row->side ?? ''));
+                if ($side === 'AWAY') {
+                    return 1.5;
+                }
+                if ($side === 'HOME') {
+                    return -1.5;
+                }
+                $sorted = array_values($pair);
+                usort($sorted, function ($a, $b) {
+                    return ((int) ($a->rot ?? 0)) <=> ((int) ($b->rot ?? 0));
+                });
+                if (count($sorted) >= 2 && (int) ($row->rot ?? 0) === (int) ($sorted[0]->rot ?? 0)) {
+                    return 1.5;
+                }
+
+                return -1.5;
+            };
+            $formatNhlGline = function ($row, array $pair) use ($na, $getNhlPuckSpread) {
+                $s = $getNhlPuckSpread($row, $pair);
+                $spreadStr = $s > 0 ? '+1.5' : '-1.5';
+
+                return trim($spreadStr . ' ' . $na($row->game_price ?? ''));
+            };
+            $w = ['numName' => 26, 'open' => 6, 'current' => 7, 'line' => 12, 'f5l' => 8, 'f5sc' => 5, 'public' => 7, 'ats' => 12];
             $lineLabel = 'Gline';
-            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
+            $firstTimeStr = !empty($filtered) ? $getNhlTime($filtered[0]) : '';
             $lines[] = sprintf(
                 "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
                 $firstTimeStr, 'Open', 'Current', $lineLabel, '(1st HL)', '1HSc', 'Public%', ''
             );
             $index = 0;
             foreach ($filtered as $pair) {
-                $timeStr = $getTime($pair);
+                $timeStr = $getNhlTime($pair);
                 if ($index > 0) {
                     $lines[] = $timeStr;
                 }
@@ -773,9 +812,10 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     $d = $getRowData($row);
                     $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
                     $public = '';
+                    $gline = $formatNhlGline($row, $pair);
                     $lines[] = sprintf(
                         "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
+                        $d['numName'], $d['open'], $d['current'], $gline, $d['firstH'], $d['f5sc'], $public, $d['ats']
                     );
                 }
                 $lines[] = '';
