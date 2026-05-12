@@ -739,7 +739,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         $stripO = function ($v) {
             return is_string($v) ? preg_replace('/^[ou]/i', '', $v) : $v;
         };
-        $getRowData = function ($row) use ($na, $stripO) {
+            $getRowData = function ($row) use ($na, $stripO) {
             $open = $na($row->open_view ?? ($row->game > 0 ? ($row->open_ov_un ?? '') : ($row->open_game ?? 'pk')));
             $current = $na($row->game > 0 ? ($row->ov_un ?? '') : ($row->game ?? ''));
             $mline = $na($row->money_line ?? '');
@@ -900,10 +900,60 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
 
                 return trim((string)($row->rot ?? '')) . ' ' . $abbr;
             };
-            // R Line (MLB): run-line price only (game_price), no ±1.5 suffix in inmate text output.
+            // MLB columns align with resources/views/pages/odds/details.blade.php consensus (league_id 5):
+            // Open / Current / F5-ish "1st5L" / Rline = spread (+/-1.5) then game_price (e.g. +1.5 -155).
+            $getMlbRowFields = function ($row) use ($na, $stripO) {
+                $gameGt0 = (float) ($row->game ?? 0) > 0;
+                // Open (same as desktop-text31 @else branch for MLB)
+                if ($gameGt0 && !empty($row->open_ov_un)) {
+                    $open = $stripO($na($row->open_ov_un));
+                } else {
+                    $og = $row->open_game ?? '';
+                    if ($og === '+0' || $og === '-0') {
+                        $open = '0';
+                    } elseif ($og === '' || $og === null) {
+                        $open = '';
+                    } else {
+                        $open = $na($og);
+                    }
+                }
+                // Current (text33): total uses ov_un; otherwise first-half money line (not full-game `game`)
+                $current = $gameGt0
+                    ? $stripO($na($row->ov_un ?? ''))
+                    : $na($row->first_half_money_line ?? '');
+                // 1st5L (text34): F5 total tail when game is total; else first_half_ov_un_price
+                if ($gameGt0) {
+                    $fhOu = $row->first_half_ov_un ?? '';
+                    $first5l = is_string($fhOu) && strlen($fhOu) > 0 ? substr($fhOu, 1) : '';
+                    $first5l = $stripO($na($first5l));
+                } else {
+                    $fhMl = $row->first_half_money_line ?? '';
+                    if ($fhMl === '+0' || $fhMl === '-0') {
+                        $first5l = '0';
+                    } else {
+                        $first5l = $na($row->first_half_ov_un_price ?? '');
+                    }
+                }
+                // Rline: run spread then price (inverse order vs blade text35, matches product example)
+                $gpRaw = $row->game_price ?? '';
+                $gpStr = $na($gpRaw);
+                $isFlagged = (int) ($row->is_flagged ?? 0) === 1;
+                if ($isFlagged) {
+                    $g = abs((float) ($row->game ?? 0));
+                    $spreadStr = $g > 199 ? '+1.5' : '-1.5';
+                } else {
+                    $gpNum = is_numeric($gpRaw) ? (float) $gpRaw : (float) preg_replace('/[^0-9.+-]/', '', (string) $gpRaw);
+                    $spreadStr = $gpNum > 0 ? '-1.5' : '+1.5';
+                }
+                $rline = trim($spreadStr . ' ' . $gpStr);
+                $f5sc = $na($row->half_time_score ?? '');
+                $ats = $na($row->ats ?? '');
+
+                return compact('open', 'current', 'rline', 'first5l', 'f5sc', 'ats');
+            };
             // Fixed widths: col1 fits game time OR "901 WAS" (same width → Open/Current/Rline align).
             // %-W.Ws truncates long strings so pitcher names cannot push odds columns.
-            $w = ['timeOrRot' => 14, 'pitcher' => 20, 'open' => 6, 'current' => 8, 'line' => 10, 'f5l' => 8, 'f5sc' => 6, 'ats' => 8];
+            $w = ['timeOrRot' => 15, 'pitcher' => 20, 'open' => 6, 'current' => 7, 'line' => 12, 'f5l' => 8, 'f5sc' => 6, 'ats' => 8];
             $wFscore = 7;
             $tW = $w['timeOrRot'];
             $pW = $w['pitcher'];
@@ -953,7 +1003,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     'ATS'
                 );
                 foreach ($pair as $row) {
-                    $d = $getRowData($row);
+                    $m = $getMlbRowFields($row);
                     $rotAbbr = $getMlbRotAbbr($row);
                     $pitcher = $na($row->pitcher_full_name ?? $row->pitcher_name ?? '');
                     $fscore = '';
@@ -963,13 +1013,13 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     $lines[] = $mlbRow(
                         $rotAbbr,
                         $pitcher,
-                        $d['open'],
-                        $d['current'],
-                        $na($row->game_price ?? ''),
-                        $d['firstH'],
-                        $d['f5sc'],
+                        $m['open'],
+                        $m['current'],
+                        $m['rline'],
+                        $m['first5l'],
+                        $m['f5sc'],
                         $fscore,
-                        $d['ats']
+                        $m['ats']
                     );
                 }
                 $isLast = ($index === $total - 1);
