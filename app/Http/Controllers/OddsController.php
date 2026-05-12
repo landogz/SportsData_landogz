@@ -900,9 +900,10 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
 
                 return trim((string)($row->rot ?? '')) . ' ' . $abbr;
             };
+            // R Line (MLB): run-line price only (game_price), no ±1.5 suffix in inmate text output.
             // Fixed widths: col1 fits game time OR "901 WAS" (same width → Open/Current/Rline align).
             // %-W.Ws truncates long strings so pitcher names cannot push odds columns.
-            $w = ['timeOrRot' => 14, 'pitcher' => 20, 'open' => 6, 'current' => 8, 'line' => 12, 'f5l' => 8, 'f5sc' => 6, 'ats' => 8];
+            $w = ['timeOrRot' => 14, 'pitcher' => 20, 'open' => 6, 'current' => 8, 'line' => 10, 'f5l' => 8, 'f5sc' => 6, 'ats' => 8];
             $wFscore = 7;
             $tW = $w['timeOrRot'];
             $pW = $w['pitcher'];
@@ -964,7 +965,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                         $pitcher,
                         $d['open'],
                         $d['current'],
-                        $d['mline'],
+                        $na($row->game_price ?? ''),
                         $d['firstH'],
                         $d['f5sc'],
                         $fscore,
