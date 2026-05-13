@@ -36,6 +36,7 @@
     }
 
     function convictionClass(score) {
+        if (score === null || score === undefined) return '';
         if (score >= 4) return 'score-strong';
         if (score > 0) return 'score-pos';
         if (score < 0) return 'score-neg';
@@ -52,8 +53,24 @@
             .replace(/'/g, '&#39;');
     }
 
-    function renderLastColHtml(q) {
-        var r = q.game_result;
+    function laneDot(lane) {
+        if (lane === 'good') {
+            return '<span class="mlb-lane" title="Good" style="font-size:10px;color:#2b8a3e;font-weight:800;margin-right:4px;">●</span>';
+        }
+        if (lane === 'bad') {
+            return '<span class="mlb-lane" title="Bad" style="font-size:10px;color:#c92a2a;font-weight:800;margin-right:4px;">●</span>';
+        }
+        if (lane === 'misc') {
+            return '<span class="mlb-lane" title="Misc" style="font-size:10px;color:#868e96;font-weight:800;margin-right:4px;">●</span>';
+        }
+        if (lane === 'recertify') {
+            return '<span class="mlb-lane" title="Recertify" style="font-size:10px;color:#f08c00;font-weight:800;margin-right:4px;">!</span>';
+        }
+        return '';
+    }
+
+    function renderLastColHtml(t) {
+        var r = t.game_result;
         if (r === 'W') {
             return (
                 '<img alt="Win" src="/img/adds/money.png" ' +
@@ -72,41 +89,67 @@
                 'alt="Push" class="nba-image1 image-right" onerror="this.style.display=\'none\'">'
             );
         }
-        var cs = q.conviction_score != null ? q.conviction_score : 0;
+        if (t.off_day) {
+            return '<span class="conviction-badge" style="background:#dee2e6;color:#495057;font-size:14px;">Off</span>';
+        }
+        var cs = t.conviction_score;
+        if (cs === null || cs === undefined) {
+            return '<span class="conviction-badge" style="background:#868e96;">—</span>';
+        }
         var csDisplay = (cs > 0 ? '+' : '') + cs;
         var csClass = convictionClass(cs);
         return '<span class="conviction-badge ' + csClass + '">' + escapeHtml(csDisplay) + '</span>';
     }
 
-    function renderRow(q) {
-        var ml = formatMoneyline(q.moneyline);
-        var logo = q.logo_path || ('/img/mlblogo/' + q.team_id + '.png');
+    function rowDataAttrs(t) {
+        function n(v) {
+            if (v === null || v === undefined || v === '') return '';
+            return String(v);
+        }
+        return (
+            ' data-sort-line="' + n(t.sort_line) + '"' +
+            ' data-sort-day="' + n(t.sort_day) + '"' +
+            ' data-sort-day_site="' + n(t.sort_day_site) + '"' +
+            ' data-sort-good="' + n(t.sort_good) + '"' +
+            ' data-sort-mrt="' + n(t.sort_mrt) + '"' +
+            ' data-sort-site="' + n(t.sort_site) + '"' +
+            ' data-sort-line2="' + n(t.sort_line) + '"' +
+            ' data-sort-conviction="' + n(t.sort_conviction) + '"' +
+            ' data-lane="' + escapeHtml(t.lane || '') + '"'
+        );
+    }
+
+    function renderRowApi(t) {
+        var ml = formatMoneyline(t.moneyline);
+        var logo = t.logo_path || ('/img/mlblogo/' + t.team_id + '.png');
+        var middle = t.game_number_record || '';
 
         return (
-            '<div class="nba-container18">' +
+            '<div class="nba-container18 mlb2026-board-row"' + rowDataAttrs(t) + '>' +
                 '<div class="nba-container19">' +
-                    '<img alt="' + escapeHtml(q.team_id) + '" src="' + escapeHtml(logo) + '" ' +
+                    laneDot(t.lane) +
+                    '<img alt="' + escapeHtml(t.team_id) + '" src="' + escapeHtml(logo) + '" ' +
                         'class="nba-image1 image-left" ' +
                         'onerror="this.src=\'/img/logos/mlb.png\'">' +
                     '<span class="team-name team-name-custom-font-size desktop">' +
-                        escapeHtml(q.team_name || q.team_id) +
+                        escapeHtml(t.team_name || t.team_id) +
                     '</span>' +
                 '</div>' +
                 '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(ml) + '</h1></div>' +
-                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(q.day_record || '') + '</h1></div>' +
-                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(q.day_site_record || '') + '</h1></div>' +
-                '<div class="nba-container24"><h1 class="nba-text052">' + (q.game_number_record || '') + '</h1></div>' +
-                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(q.series_mrt_record || '') + '</h1></div>' +
-                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(q.series_site_record || '') + '</h1></div>' +
+                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(t.day_record || '') + '</h1></div>' +
+                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(t.day_site_record || '') + '</h1></div>' +
+                '<div class="nba-container24"><h1 class="nba-text052">' + middle + '</h1></div>' +
+                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(t.series_mrt_display || '') + '</h1></div>' +
+                '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(t.series_site_record || '') + '</h1></div>' +
                 '<div class="nba-container20"><h1 class="nba-text044">' + escapeHtml(ml) + '</h1></div>' +
-                '<div class="nba-container19 dupimage">' + renderLastColHtml(q) + '</div>' +
+                '<div class="nba-container19 dupimage">' + renderLastColHtml(t) + '</div>' +
             '</div>'
         );
     }
 
-    function renderSection(key, teams) {
-        var header = document.getElementById('mlb-' + key + '-header');
-        var body   = document.getElementById('mlb-' + key + '-rows');
+    function renderLeague(league, teams) {
+        var header = document.querySelector('.mlb2026-board-head[data-league="' + league + '"]');
+        var body = document.getElementById('mlb-' + league + '-rows');
         if (!body) return;
 
         if (!teams || !teams.length) {
@@ -116,12 +159,81 @@
         }
 
         if (header) header.style.display = '';
-        body.innerHTML = teams.map(renderRow).join('');
+        body.innerHTML = teams.map(renderRowApi).join('');
+        applyDefaultConvictionSort(league);
     }
 
-    function renderQualifiers(qualifiers) {
-        ['good', 'bad', 'misc'].forEach(function (key) {
-            renderSection(key, qualifiers[key] || []);
+    function renderMainBoard(mb) {
+        if (!mb) return;
+        renderLeague('nl', mb.nl || []);
+        renderLeague('al', mb.al || []);
+    }
+
+    function parseSortCell(row, key) {
+        var v = row.getAttribute('data-sort-' + key);
+        if (v === null || v === '' || v === 'undefined') return null;
+        var n = parseFloat(v);
+        return isNaN(n) ? null : n;
+    }
+
+    function applyDefaultConvictionSort(league) {
+        sortLeagueRows(league, 'conviction', 'desc', false);
+        var head = document.querySelector('.mlb2026-board-head[data-league="' + league + '"]');
+        if (!head) return;
+        head.querySelectorAll('.mlb2026-th-sortable').forEach(function (th) {
+            th.classList.remove('sorted-asc', 'sorted-desc');
+        });
+        var th = head.querySelector('.mlb2026-th-sortable[data-sort="conviction"]');
+        if (th) th.classList.add('sorted-desc');
+    }
+
+    function sortLeagueRows(league, key, dir, updateHeaderClasses) {
+        var body = document.getElementById('mlb-' + league + '-rows');
+        if (!body) return;
+        var rows = Array.from(body.querySelectorAll('.mlb2026-board-row'));
+        var mult = dir === 'asc' ? 1 : -1;
+        rows.sort(function (a, b) {
+            var av = parseSortCell(a, key);
+            var bv = parseSortCell(b, key);
+            if (av === null && bv === null) return 0;
+            if (av === null) return 1;
+            if (bv === null) return -1;
+            if (av === bv) return 0;
+            return av < bv ? -mult : mult;
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+
+        if (updateHeaderClasses) {
+            var head = document.querySelector('.mlb2026-board-head[data-league="' + league + '"]');
+            if (head) {
+                head.querySelectorAll('.mlb2026-th-sortable').forEach(function (th) {
+                    th.classList.remove('sorted-asc', 'sorted-desc');
+                });
+                var active = head.querySelector('.mlb2026-th-sortable[data-sort="' + key + '"]');
+                if (active) {
+                    active.classList.add(dir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+                }
+            }
+        }
+    }
+
+    function bindBoardSortDelegation() {
+        document.querySelectorAll('.mlb2026-board-head').forEach(function (head) {
+            head.addEventListener('click', function (e) {
+                var th = e.target.closest('.mlb2026-th-sortable[data-sort]');
+                if (!th || !head.contains(th)) return;
+                var league = head.getAttribute('data-league');
+                if (!league) return;
+                var key = th.getAttribute('data-sort');
+                if (!key) return;
+                var nextDir = 'asc';
+                if (th.classList.contains('sorted-asc')) {
+                    nextDir = 'desc';
+                } else if (th.classList.contains('sorted-desc')) {
+                    nextDir = 'asc';
+                }
+                sortLeagueRows(league, key, nextDir, true);
+            });
         });
     }
 
@@ -171,8 +283,8 @@
             if (data.view_date) {
                 currentViewDate = data.view_date;
             }
-            if (data.qualifiers) {
-                renderQualifiers(data.qualifiers);
+            if (data.main_board) {
+                renderMainBoard(data.main_board);
             }
             updateChromeFromData(data);
             if (isViewingToday()) {
@@ -201,9 +313,9 @@
                 if (!res.ok) throw new Error('poll HTTP ' + res.status);
 
                 var data = await res.json();
-                if (data.qualifiers) {
+                if (data.main_board) {
                     lastTimestamp = data.timestamp || Math.floor(Date.now() / 1000);
-                    renderQualifiers(data.qualifiers);
+                    renderMainBoard(data.main_board);
                 }
             } catch (err) {
                 console.error('[mlb2mins] poll error:', err);
@@ -244,6 +356,7 @@
     });
 
     function boot() {
+        bindBoardSortDelegation();
         if (!isViewingToday()) {
             fetchSnapshot();
         }
@@ -257,4 +370,3 @@
         boot();
     }
 })();
-

@@ -27,17 +27,11 @@
     .nba-container24 { border-color: #975737; }
     .nba-container07 { background-color: #975737; }
 
-    /* Section wrappers must stretch full width so .nba-container18 rows
-       inherit 100% from a parent that is itself 100% of the flex column. */
     .mlb2026-rows {
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: stretch;
-    }
-
-    #mlb-good-rows {
-        width: 100%;
     }
 
     .conviction-badge {
@@ -67,6 +61,14 @@
         margin-top: 20px;
     }
 
+    .mlb2026-th-sortable {
+        cursor: pointer;
+        user-select: none;
+    }
+    .mlb2026-th-sortable:hover { opacity: 0.92; }
+    .mlb2026-th-sortable.sorted-asc::after { content: ' ▲'; font-size: 10px; }
+    .mlb2026-th-sortable.sorted-desc::after { content: ' ▼'; font-size: 10px; }
+
     @media (max-width: 991px) {
         .nba-container13, .nba-container24 { width: 25%; }
     }
@@ -79,59 +81,13 @@
 </style>
 
 @php
-    $goodRows = $qualifiers->get('good', collect());
-    $badRows  = $qualifiers->get('bad',  collect());
-    $miscRows = $qualifiers->get('misc', collect());
-
     $dateLabel = \Carbon\Carbon::parse($viewDate)->format('m/d');
-
-    // Prepare a uniform row array used both server-side and by the JS template.
-    $prepare = function ($rows) {
-        return $rows->map(function ($q) {
-            $team     = $q->team;
-            $teamName = $team->team_nickname ?? $team->name ?? $q->team_id;
-            $logo     = $team && $team->logo_path
-                ? (str_starts_with($team->logo_path, '/') ? $team->logo_path : '/' . $team->logo_path)
-                : '/img/mlblogo/' . $q->team_id . '.png';
-            $ml = $q->moneyline;
-            if ($q->game) {
-                $line = $q->site === 'home' ? $q->game->moneyline_home : $q->game->moneyline_away;
-                if ($line !== null) {
-                    $ml = $line;
-                }
-            }
-            $mlDisplay = $ml === null ? '—' : (($ml > 0 ? '+' : '') . $ml);
-            $cs       = (int) $q->conviction_score;
-            $csClass  = $cs >= 4 ? 'score-strong' : ($cs > 0 ? 'score-pos' : ($cs < 0 ? 'score-neg' : ''));
-            $result   = $q->teamResultCode();
-
-            return (object) [
-                'team_id'      => $q->team_id,
-                'team_name'    => $teamName,
-                'logo'         => $logo,
-                'line'         => $mlDisplay,
-                'day'          => $q->day_record,
-                'day_site'     => $q->day_site_record,
-                'middle'       => $q->game_number_record,
-                'mrt'          => $q->series_mrt_record,
-                'site'         => $q->series_site_record,
-                'cs'           => $cs,
-                'cs_class'     => $csClass,
-                'game_result'  => $result,
-            ];
-        });
-    };
-
-    $good = $prepare($goodRows);
-    $bad  = $prepare($badRows);
-    $misc = $prepare($miscRows);
 @endphp
 
 <div>
     <div class="nba-container">
         <div class="nba-container01" style="padding:0px !important;">
 
-            <!-- Top banner -->
             <div class="nba-container02">
                 <div class="nba-container03">
                     <span class="nba-text">
@@ -152,71 +108,32 @@
 
             <div class="mlb2026-status-bar" id="mlb-status">Connecting…</div>
 
-            @php
-                $sections = [
-                    ['key' => 'good', 'label' => 'The Good', 'rows' => $good],
-                    ['key' => 'bad',  'label' => 'The Bad',  'rows' => $bad],
-                    ['key' => 'misc', 'label' => 'Misc',     'rows' => $misc],
-                ];
-            @endphp
+            @if (!empty($scoreboard))
+            <div class="mlb2026-status-bar" style="margin-top:8px;background:#fff;border-color:#e5e7eb;">
+                <strong>P&amp;L</strong> ($100 base, lays capped −240) ·
+                Yesterday: {{ (int) $scoreboard->yesterday_w }}-{{ (int) $scoreboard->yesterday_l }}
+                ({{ number_format((float) $scoreboard->yesterday_units, 2) }} u) ·
+                Season: {{ (int) $scoreboard->season_w }}-{{ (int) $scoreboard->season_l }}
+                ({{ number_format((float) $scoreboard->season_units, 2) }} u)
+                @if ($scoreboard->season_win_pct !== null)
+                    · Win% {{ number_format((float) $scoreboard->season_win_pct * 100, 1) }}%
+                @endif
+            </div>
+            @endif
 
-            @foreach ($sections as $section)
-                <!-- {{ $section['label'] }} header -->
-                <div class="nba-container06" id="mlb-{{ $section['key'] }}-header"
-                     style="{{ $section['rows']->isEmpty() ? 'display:none;' : '' }}">
-                    <div class="nba-container07">
-                        <div class="nba-container08"><h1 class="nba-text025"></h1></div>
-                        <div class="nba-container08"><h1 class="nba-text025">Line</h1></div>
-                        <div class="nba-container08"><h1 class="nba-text025"><span>Day Week</span></h1></div>
-                        <div class="nba-container08"><h1 class="nba-text025"><span>Site Day</span></h1></div>
-                        <div class="nba-container13"><h1 class="nba-text025"><span>{{ $section['label'] }}</span></h1></div>
-                        <div class="nba-container08"><h1 class="nba-text025">Series MRT</h1></div>
-                        <div class="nba-container08"><h1 class="nba-text025">Series Site</h1></div>
-                        <div class="nba-container08"><h1 class="nba-text025"><span>Line</span></h1></div>
-                        <div class="nba-container08 dupimage"><h1 class="nba-text018"></h1></div>
-                    </div>
-                </div>
+            @include('pages.mlb2026.board-league', ['leagueKey' => 'nl', 'title' => 'National League', 'rows' => $boardNl])
+            @include('pages.mlb2026.board-league', ['leagueKey' => 'al', 'title' => 'American League', 'rows' => $boardAl])
 
-                <!-- {{ $section['label'] }} rows -->
-                <div id="mlb-{{ $section['key'] }}-rows" class="mlb2026-rows">
-                    @foreach ($section['rows'] as $r)
-                        <div class="nba-container18">
-                            <div class="nba-container19">
-                                <img alt="{{ $r->team_id }}" src="{{ $r->logo }}"
-                                     class="nba-image1 image-left"
-                                     onerror="this.src='/img/logos/mlb.png'">
-                                <span class="team-name team-name-custom-font-size desktop">{{ $r->team_name }}</span>
-                            </div>
-                            <div class="nba-container20"><h1 class="nba-text044">{{ $r->line }}</h1></div>
-                            <div class="nba-container20"><h1 class="nba-text044">{{ $r->day }}</h1></div>
-                            <div class="nba-container20"><h1 class="nba-text044">{{ $r->day_site }}</h1></div>
-                            <div class="nba-container24"><h1 class="nba-text052">{!! $r->middle !!}</h1></div>
-                            <div class="nba-container20"><h1 class="nba-text044">{{ $r->mrt }}</h1></div>
-                            <div class="nba-container20"><h1 class="nba-text044">{{ $r->site }}</h1></div>
-                            <div class="nba-container20"><h1 class="nba-text044">{{ $r->line }}</h1></div>
-                            <div class="nba-container19 dupimage">
-                                @if (!empty($r->game_result))
-                                    @if ($r->game_result === 'W')
-                                        <img alt="Win" src="{{ asset('img/adds/money.png') }}" class="nba-image1 image-right">
-                                    @elseif ($r->game_result === 'L')
-                                        <img alt="Loss" src="{{ asset('img/adds/trash.png') }}" class="nba-image1 image-right">
-                                    @else
-                                        <img height="50" src="https://sportsdata.com/img/adds/push.png" alt="Push" class="nba-image1 image-right">
-                                    @endif
-                                @else
-                                    <span class="conviction-badge {{ $r->cs_class }}">
-                                        {{ $r->cs > 0 ? '+' : '' }}{{ $r->cs }}
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @endforeach
-
-            <!-- Navigation Links -->
             <div class="nba-container18" style="margin-top: 0px; margin-bottom: 0px;">
                 <p><a href="{{ url('mlb2mins') }}">Classic 2Mins</a></p>
+            </div>
+
+            <div class="" style="text-align: center; width: 100%;">
+                <p style="padding: 10px 20px;">
+                    <a href="{{ route('mlb2026.qualifications') }}">Qualifications spotlight</a>
+                    &nbsp;|&nbsp;
+                    <a href="{{ route('mlb2026.teams') }}">All 30 teams</a>
+                </p>
             </div>
 
             <div class="" style="text-align: center; width: 100%;">

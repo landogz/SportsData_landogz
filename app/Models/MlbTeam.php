@@ -18,7 +18,14 @@ class MlbTeam extends Model
         'team_nickname',
         'abbreviation',
         'logo_path',
+        'audit_public',
+        'public_board_visible',
         'division',
         'conference',
+    ];
+
+    protected $casts = [
+        'audit_public' => 'boolean',
+        'public_board_visible' => 'boolean',
     ];
 }

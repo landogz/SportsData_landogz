@@ -57,7 +57,15 @@ class RouteServiceProvider extends ServiceProvider
     protected function configureRateLimiting()
     {
         RateLimiter::for('api', function (Request $request) {
-            return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
+            $userOrIp = optional($request->user())->id ?: $request->ip();
+
+            // MLB 2026 board: long-poll hits /mlb/poll in a tight loop while viewing today;
+            // keep a separate generous bucket so snapshot + poll do not exhaust the default API limit.
+            if ($request->is('api/mlb/*')) {
+                return Limit::perMinute(600)->by('mlb-board:'.$userOrIp);
+            }
+
+            return Limit::perMinute(60)->by($userOrIp);
         });
     }
 }

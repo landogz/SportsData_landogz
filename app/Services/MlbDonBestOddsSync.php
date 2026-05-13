@@ -33,6 +33,19 @@ class MlbDonBestOddsSync
 
     public function sync(): void
     {
+        try {
+            $this->syncInternal();
+        } catch (\Throwable $e) {
+            Log::error('[MlbDonBestOddsSync] sync aborted: ' . $e->getMessage(), ['exception' => $e]);
+        }
+    }
+
+    private function syncInternal(): void
+    {
+        if (! config('odds_api.enabled', true)) {
+            return;
+        }
+
         // config() works when `php artisan config:cache` is used; env() alone can be null in app code.
         $token = (string) config('services.donbest.token', '');
         if ($token === '') {

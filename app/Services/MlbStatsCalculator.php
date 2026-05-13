@@ -94,13 +94,20 @@ class MlbStatsCalculator
                 ? 'g' . $gn . '_' . $siteCode
                 : 'site_' . $siteCode;
 
-            if (!isset($metrics[$bucket])) {
-                $metrics[$bucket] = ['w' => 0, 'l' => 0, 'count' => 0, 'last' => $won ? 'W' : 'L'];
+            if (! isset($metrics[$bucket])) {
+                $metrics[$bucket] = [
+                    'w' => 0,
+                    'l' => 0,
+                    'count' => 0,
+                    'sequence' => [],
+                ];
             }
 
             if ($metrics[$bucket]['count'] < self::MRT_WINDOW) {
                 $metrics[$bucket][$won ? 'w' : 'l']++;
                 $metrics[$bucket]['count']++;
+                // Newest-first: reverse() iteration starts at most recent final.
+                $metrics[$bucket]['sequence'][] = $won ? 'W' : 'L';
             }
         }
 
@@ -108,12 +115,35 @@ class MlbStatsCalculator
             MlbMrt::where('team_id', $teamId)->delete();
 
             foreach ($metrics as $metric => $data) {
+                $seq = $data['sequence'] ?? [];
+                $head = $seq[0] ?? null;
+                $streakW = 0;
+                $streakL = 0;
+                if ($head === 'W') {
+                    foreach ($seq as $ch) {
+                        if ($ch !== 'W') {
+                            break;
+                        }
+                        $streakW++;
+                    }
+                } elseif ($head === 'L') {
+                    foreach ($seq as $ch) {
+                        if ($ch !== 'L') {
+                            break;
+                        }
+                        $streakL++;
+                    }
+                }
+                $streakDirection = $head;
+
                 MlbMrt::create([
                     'team_id'          => $teamId,
                     'metric'           => $metric,
                     'wins'             => $data['w'],
                     'losses'           => $data['l'],
-                    'streak_direction' => $data['last'] ?? null,
+                    'streak_w'         => $streakW,
+                    'streak_l'         => $streakL,
+                    'streak_direction' => $streakDirection,
                 ]);
             }
         });

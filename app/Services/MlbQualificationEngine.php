@@ -2,12 +2,14 @@
 
 namespace App\Services;
 
-use App\Services\Mlb2026\MlbOddsTableLineSync;
 use App\Models\MlbGame;
-use Carbon\Carbon;
 use App\Models\MlbMrt;
 use App\Models\MlbQualifier;
 use App\Models\MlbTeamStats;
+use App\Services\Mlb2026\Mlb2026PnLBoard;
+use App\Services\Mlb2026\Mlb2026StatOverrides;
+use App\Services\Mlb2026\MlbOddsTableLineSync;
+use Carbon\Carbon;
 
 class MlbQualificationEngine
 {
@@ -40,15 +42,19 @@ class MlbQualificationEngine
             }
         }
 
+        Mlb2026PnLBoard::safeRefresh(2026);
+
         return $count;
     }
 
     private function evaluateTeam(MlbGame $game, string $teamId, string $site): void
     {
         $stats = MlbTeamStats::where('team_id', $teamId)->first();
-        if (!$stats) {
+        if (! $stats) {
             return;
         }
+        $stats = clone $stats;
+        Mlb2026StatOverrides::applyToTeamStats($stats);
 
         $dayKey   = $this->getDayKey($game->day_of_week);
         $siteCode = $site === 'home' ? 'hm' : 'aw';
@@ -90,17 +96,34 @@ class MlbQualificationEngine
             ],
         ];
 
-        $mrt = MlbMrt::where('team_id', $teamId)
+        $mrtModel = MlbMrt::where('team_id', $teamId)
             ->where('metric', $gnKey . '_' . $siteCode)
             ->first();
 
-        $mrtRecord = $mrt
-            ? ['w' => (int) $mrt->wins, 'l' => (int) $mrt->losses]
-            : ['w' => 0, 'l' => 0];
+        $mrtRecord = ['w' => 0, 'l' => 0];
+        $streakW = 0;
+        $streakL = 0;
+        if ($mrtModel) {
+            $mrtWork = clone $mrtModel;
+            Mlb2026StatOverrides::patchMrtRow($mrtWork);
+            $mrtRecord = ['w' => (int) $mrtWork->wins, 'l' => (int) $mrtWork->losses];
+            $streakW = (int) ($mrtWork->streak_w ?? 0);
+            $streakL = (int) ($mrtWork->streak_l ?? 0);
+        }
 
         $result = $this->checkCongruence($components, $mrtRecord);
 
         $moneyline = $site === 'home' ? $game->moneyline_home : $game->moneyline_away;
+
+        $recertifyFlag = $result['direction'] === 'good'
+            && $result['qualifies']
+            && $result['core_ratio'] < self::RATIO_THRESHOLD;
+
+        $coreW = (int) $components['game_number']['w'];
+        $coreL = (int) $components['game_number']['l'];
+        $tabulationDisplay = $coreW . '-' . $coreL . ' | ' . $streakW . '-' . $streakL;
+
+        $mrtDualDisplay = $mrtRecord['w'] . '-' . $mrtRecord['l'] . ' | ' . $streakW . '-' . $streakL;
 
         MlbQualifier::updateOrCreate(
             ['game_id' => $game->id, 'team_id' => $teamId],
@@ -111,16 +134,29 @@ class MlbQualificationEngine
                 'day_site_record'      => $components['day_site']['label'],
                 'game_number_record'   => $components['game_number']['label'],
                 'series_mrt_record'    => $mrtRecord['w'] . '-' . $mrtRecord['l'],
+                'mrt_dual_display'     => $mrtDualDisplay,
                 'series_site_record'   => $components['game_number_site']['label'],
                 'core_ratio'           => $result['core_ratio'],
                 'mrt_ratio'            => $result['mrt_ratio'],
                 'congruence_score'     => $result['congruence_score'],
                 'conviction_score'     => $result['conviction_score'],
                 'qualifies'            => $result['qualifies'],
+                'recertify_flag'       => $recertifyFlag,
+                'ratio_trend'          => null,
+                'ratio_trend_delta'    => null,
+                'tabulation_display'   => $tabulationDisplay,
                 'direction'            => $result['direction'],
                 'moneyline'            => $moneyline,
             ]
         );
+
+        if ($recertifyFlag) {
+            \Illuminate\Support\Facades\Log::warning('[MLB2026] Recertify flag set', [
+                'team_id' => $teamId,
+                'game_id' => $game->id,
+                'core_ratio' => $result['core_ratio'],
+            ]);
+        }
     }
 
     private function checkCongruence(array $components, array $mrt): array

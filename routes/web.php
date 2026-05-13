@@ -162,11 +162,14 @@ Route::get('/mlb2minsy', 'MLBmins@index1');
 
 // MLB 2026 — scraper-driven dashboard
 Route::get('/mlb2026', [App\Http\Controllers\Mlb2026Controller::class, 'index'])->name('mlb2026.index');
+Route::get('/mlb2026/teams', [App\Http\Controllers\Mlb2026Controller::class, 'teamsAudit'])->name('mlb2026.teams');
+Route::get('/mlb2026/qualifications', [App\Http\Controllers\Mlb2026Controller::class, 'qualifications'])->name('mlb2026.qualifications');
 Route::middleware('auth')->group(function () {
     Route::get('/mlb2026/admin', [App\Http\Controllers\Mlb2026Controller::class, 'admin'])->name('mlb2026.admin');
     Route::get('/mlb2026/admin/export', [App\Http\Controllers\Mlb2026Controller::class, 'export'])->name('mlb2026.export');
     Route::post('/mlb2026/scrape', [App\Http\Controllers\Mlb2026Controller::class, 'scrape'])->name('mlb2026.scrape');
     Route::post('/mlb2026/requalify', [App\Http\Controllers\Mlb2026Controller::class, 'requalify'])->name('mlb2026.requalify');
+    Route::post('/mlb2026/recertify-clear', [App\Http\Controllers\Mlb2026Controller::class, 'clearRecertify'])->name('mlb2026.recertify_clear');
 });
 
 

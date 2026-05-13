@@ -28,11 +28,18 @@ class MlbQualifier extends Model
         'direction',
         'conviction_score',
         'moneyline',
+        'recertify_flag',
+        'ratio_trend',
+        'ratio_trend_delta',
+        'tabulation_display',
+        'mrt_dual_display',
     ];
 
     protected $casts = [
         'game_date' => 'date',
         'qualifies' => 'boolean',
+        'recertify_flag' => 'boolean',
+        'ratio_trend_delta' => 'decimal:2',
     ];
 
     public function game()

@@ -17,6 +17,8 @@ class MlbMrt extends Model
         'metric',
         'wins',
         'losses',
+        'streak_w',
+        'streak_l',
         'streak_direction',
     ];
 }

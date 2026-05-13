@@ -1,6 +1,12 @@
 @extends('auth.layouts')
 
 @section('content')
+@if (session('status'))
+    <div class="alert alert-success alert-dismissible fade show mx-3 mt-2" role="alert">
+        {{ session('status') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+@endif
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
@@ -167,6 +173,12 @@
             </button>
             <a href="{{ route('mlb2026.index') }}" target="_blank" class="btn btn-outline-dark btn-sm">
                 <i class="fas fa-external-link-alt me-1"></i> View Public Page
+            </a>
+            <a href="{{ route('mlb2026.teams') }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-users me-1"></i> 30-team audit
+            </a>
+            <a href="{{ route('mlb2026.qualifications') }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-id-card me-1"></i> Qualifications
             </a>
         </div>
     </div>
@@ -440,6 +452,8 @@
                             <th>Metric</th>
                             <th>W</th>
                             <th>L</th>
+                            <th>Streak W</th>
+                            <th>Streak L</th>
                             <th>Streak</th>
                             <th>Updated</th>
                         </tr>
@@ -455,6 +469,8 @@
                                 <td><code>{{ $m->metric }}</code></td>
                                 <td>{{ $m->wins }}</td>
                                 <td>{{ $m->losses }}</td>
+                                <td>{{ $m->streak_w ?? 0 }}</td>
+                                <td>{{ $m->streak_l ?? 0 }}</td>
                                 <td>{{ $m->streak_direction ?? '—' }}</td>
                                 <td>{{ $m->updated_at ? \Carbon\Carbon::parse($m->updated_at)->format('M j, g:i A') : '—' }}</td>
                             </tr>
@@ -542,9 +558,12 @@
                             <th>Site Day</th>
                             <th>Good/Bad/Misc</th>
                             <th>Series MRT</th>
+                            <th>MRT dual</th>
                             <th>Series Site</th>
+                            <th>Tabulation</th>
                             <th>Core Ratio</th>
                             <th>Conviction</th>
+                            <th>Recertify</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -554,8 +573,17 @@
                                 $csClass = $cs >= 4 ? 'strong' : ($cs > 0 ? 'pos' : ($cs < 0 ? 'neg' : ''));
                                 $ml = $q->moneyline;
                                 $mlStr = $ml === null ? '—' : (($ml > 0 ? '+' : '') . $ml);
+                                $cr = (float) ($q->core_ratio ?? 0);
+                                $rowClass = '';
+                                if ($q->recertify_flag ?? false) {
+                                    $rowClass = 'table-danger';
+                                } elseif ($cr >= 2.5) {
+                                    $rowClass = 'table-success';
+                                } elseif ($cr >= 2.0) {
+                                    $rowClass = 'table-warning';
+                                }
                             @endphp
-                            <tr>
+                            <tr class="{{ $rowClass }}">
                                 <td>{{ \Carbon\Carbon::parse($q->game_date)->format('D M j') }}</td>
                                 <td class="team">
                                     <img src="/img/mlblogo/{{ $q->team_id }}.png" onerror="this.src='/img/logos/mlb.png'">
@@ -567,12 +595,26 @@
                                 <td>{{ $q->day_site_record }}</td>
                                 <td>{{ $q->game_number_record }}</td>
                                 <td>{{ $q->series_mrt_record }}</td>
+                                <td>{{ $q->mrt_dual_display }}</td>
                                 <td>{{ $q->series_site_record }}</td>
+                                <td>{{ $q->tabulation_display }}</td>
                                 <td>{{ number_format($q->core_ratio, 2) }}</td>
                                 <td>
                                     <span class="conv-badge {{ $csClass }}">
                                         {{ $cs > 0 ? '+' : '' }}{{ $cs }}
                                     </span>
+                                </td>
+                                <td>
+                                    @if ($q->recertify_flag ?? false)
+                                        <span class="badge bg-danger">FLAG</span>
+                                        <form method="post" action="{{ route('mlb2026.recertify_clear') }}" class="d-inline">
+                                            @csrf
+                                            <input type="hidden" name="qualifier_id" value="{{ $q->id }}">
+                                            <button type="submit" class="btn btn-link btn-sm p-0">Clear</button>
+                                        </form>
+                                    @else
+                                        —
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
@@ -582,6 +624,58 @@
             @endif
         </div>
     @endforeach
+
+    <div class="mlb-card">
+        <div class="mlb-card-header">
+            <h5><i class="fas fa-list-ol me-2"></i> Qualifier ledger (finals, −240 cap)</h5>
+            <span class="mlb-pill">{{ count($qualifierLedger) }} rows</span>
+        </div>
+        @if (empty($qualifierLedger))
+            <div class="mlb-empty">No settled qualifiers in this range (or all games still pending / skipped).</div>
+        @else
+            <div class="mlb-table-scroll" style="max-height: 360px;">
+                <table class="mlb-table">
+                    <thead style="position: sticky; top: 0; z-index: 1;">
+                        <tr>
+                            <th>Date</th>
+                            <th>Team</th>
+                            <th>Line</th>
+                            <th>Result</th>
+                            <th>Run W</th>
+                            <th>Run L</th>
+                            <th>Δ u</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($qualifierLedger as $row)
+                            <tr>
+                                <td>{{ $row['date'] }}</td>
+                                <td class="team">{{ $row['team'] }}</td>
+                                <td>{{ $row['ml_display'] }}</td>
+                                <td>{{ $row['result'] }}</td>
+                                <td>{{ $row['run_w'] }}</td>
+                                <td>{{ $row['run_l'] }}</td>
+                                <td>@if ($row['profit_units'] !== null){{ number_format($row['profit_units'], 2) }}@else — @endif</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                    <tfoot>
+                        <tr style="font-weight:700;background:#f8f9fa;">
+                            <td colspan="4">TOTAL</td>
+                            <td>{{ $qualifierLedger[count($qualifierLedger)-1]['run_w'] ?? 0 }}</td>
+                            <td>{{ $qualifierLedger[count($qualifierLedger)-1]['run_l'] ?? 0 }}</td>
+                            <td>
+                                @php
+                                    $su = array_sum(array_map(fn ($r) => (float) ($r['profit_units'] ?? 0), $qualifierLedger));
+                                echo number_format($su, 2);
+                                @endphp
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        @endif
+    </div>
     </div>{{-- mlb-pane-qualifiers --}}
     </div>{{-- mlb2026AdminTabContent --}}
     </div>{{-- mlb-tab-content-wrap --}}

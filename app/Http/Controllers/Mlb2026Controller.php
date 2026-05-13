@@ -7,10 +7,12 @@ use App\Models\MlbMrt;
 use App\Models\MlbQualifier;
 use App\Models\MlbTeam;
 use App\Models\MlbTeamStats;
+use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
 use App\Services\MlbQualificationEngine;
 use App\Services\MlbScheduleScraper;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class Mlb2026Controller extends Controller
@@ -26,26 +28,27 @@ class Mlb2026Controller extends Controller
         $viewDate   = $ctx['view_date'];
         $dayToggle  = $ctx['is_viewing_today'] ? "Y'Day" : 'Today';
 
-        $qualifiers = MlbQualifier::with(['team', 'game'])
-            ->where('game_date', $viewDate)
-            ->where('qualifies', true)
-            ->orderByDesc('conviction_score')
-            ->get()
-            ->groupBy('direction');
-
         $games = MlbGame::with(['homeTeam', 'awayTeam'])
             ->whereDate('game_date', $viewDate)
             ->orderBy('game_time')
             ->get();
 
+        $scoreboard = \Illuminate\Support\Facades\DB::table('mlb2026_scoreboard')
+            ->where('season_year', 2026)
+            ->first();
+
+        $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
+
         return view('pages.mlb2026', [
-            'qualifiers'         => $qualifiers,
+            'boardNl'            => $boards['nl'],
+            'boardAl'            => $boards['al'],
             'games'              => $games,
             'viewDate'           => $viewDate,
             'calendarToday'      => $ctx['today'],
             'calendarYesterday'  => $ctx['yesterday'],
             'isViewingToday'     => $ctx['is_viewing_today'],
             'dayToggleLabel'     => $dayToggle,
+            'scoreboard'         => $scoreboard,
         ]);
     }
 
@@ -73,15 +76,21 @@ class Mlb2026Controller extends Controller
             $qualifiers = MlbQualifier::with(['team', 'game'])
                 ->where('game_date', $viewDate)
                 ->where('qualifies', true)
+                ->where('recertify_flag', false)
                 ->where('updated_at', '>', $lastDate)
                 ->orderByDesc('conviction_score')
                 ->get();
 
             if ($qualifiers->isNotEmpty()) {
+                $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
+
                 return response()->json([
-                    'timestamp'  => time(),
-                    'qualifiers' => $this->formatForFrontend($qualifiers),
-                    'view_date'  => $viewDate,
+                    'timestamp'   => time(),
+                    'main_board'  => [
+                        'nl' => Mlb2026MainBoardPresenter::rowsToApi($boards['nl']),
+                        'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
+                    ],
+                    'view_date'   => $viewDate,
                 ]);
             }
 
@@ -160,6 +169,7 @@ class Mlb2026Controller extends Controller
             'misc' => $qualifiers->get('misc', collect())->count(),
         ];
 
+        $qualifierLedger = $this->buildQualifierLedger($from, $to);
         $statsSeason = 2026;
         $mrtRows = MlbMrt::query()
             ->orderBy('team_id')
@@ -178,7 +188,7 @@ class Mlb2026Controller extends Controller
         return view('auth.admin.mlb2026', compact(
             'from', 'to', 'teamCount', 'totalGames', 'finalGames', 'pendingGames',
             'withLines', 'firstDate', 'lastDate', 'rangeGames',
-            'qualifiers', 'qualifierTotals',
+            'qualifiers', 'qualifierTotals', 'qualifierLedger',
             'mrtRows', 'mlbTeamStatsRows', 'mlbTeamLabels', 'mlbTeamNicknames',
             'mlbStatsDataColumns', 'statsSeason'
         ));
@@ -231,7 +241,12 @@ class Mlb2026Controller extends Controller
                         'day_site_record'     => $q->day_site_record,
                         'game_number_record'  => $q->game_number_record,
                         'series_mrt_record'   => $q->series_mrt_record,
+                        'mrt_dual_display'    => $q->mrt_dual_display,
                         'series_site_record'  => $q->series_site_record,
+                        'tabulation_display'  => $q->tabulation_display,
+                        'recertify_flag'      => $q->recertify_flag ? 1 : 0,
+                        'ratio_trend'         => $q->ratio_trend,
+                        'ratio_trend_delta'   => $q->ratio_trend_delta,
                         'core_ratio'          => $q->core_ratio,
                         'mrt_ratio'           => $q->mrt_ratio,
                         'conviction_score'    => $q->conviction_score,
@@ -365,11 +380,7 @@ class Mlb2026Controller extends Controller
         $isToday    = $ctx['is_viewing_today'];
         $dateLabel  = Carbon::parse($viewDate)->format('m/d');
 
-        $qualifiers = MlbQualifier::with(['team', 'game'])
-            ->where('game_date', $viewDate)
-            ->where('qualifies', true)
-            ->orderByDesc('conviction_score')
-            ->get();
+        $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
 
         return response()->json([
             'timestamp'    => time(),
@@ -377,8 +388,101 @@ class Mlb2026Controller extends Controller
             'is_today'     => $isToday,
             'date_label'   => $dateLabel,
             'toggle_label' => $isToday ? "Y'Day" : 'Today',
-            'qualifiers'   => $this->formatForFrontend($qualifiers),
+            'main_board'   => [
+                'nl' => Mlb2026MainBoardPresenter::rowsToApi($boards['nl']),
+                'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
+            ],
+            'scoreboard'   => DB::table('mlb2026_scoreboard')->where('season_year', 2026)->first(),
         ]);
+    }
+
+    /**
+     * All 30 teams audit (v1.1 Tweak 1) — no qualification filter; optional ?date= for context.
+     */
+    public function teamsAudit(Request $request)
+    {
+        $ctx = $this->mlb2minsViewContext($request);
+        $viewDate = $ctx['view_date'];
+        $teams = MlbTeam::query()->orderBy('name')->get()->filter(function (MlbTeam $t) {
+            return $t->audit_public !== false;
+        });
+        $statsByTeam = MlbTeamStats::query()->where('season_year', 2026)->get()->keyBy('team_id');
+        $quals = MlbQualifier::with(['team', 'game'])
+            ->where('game_date', $viewDate)
+            ->get()
+            ->keyBy('team_id');
+
+        return view('pages.mlb2026.teams-audit', [
+            'teams'       => $teams,
+            'statsByTeam' => $statsByTeam,
+            'qualsByTeam' => $quals,
+            'viewDate'    => $viewDate,
+            'statColumns' => array_slice($this->mlbTeamStatsDataColumns(), 0, 24),
+        ]);
+    }
+
+    /**
+     * Qualifications spotlight (v1.1 Tweak 5).
+     */
+    public function qualifications(Request $request)
+    {
+        $ctx = $this->mlb2minsViewContext($request);
+        $viewDate = $ctx['view_date'];
+
+        $with = ['team', 'game.homeTeam', 'game.awayTeam'];
+
+        $good = MlbQualifier::with($with)
+            ->where('game_date', $viewDate)
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->where('direction', 'good')
+            ->orderByDesc('conviction_score')
+            ->get();
+        $bad = MlbQualifier::with($with)
+            ->where('game_date', $viewDate)
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->where('direction', 'bad')
+            ->orderByDesc('conviction_score')
+            ->get();
+        $misc = MlbQualifier::with($with)
+            ->where('game_date', $viewDate)
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->where('direction', 'misc')
+            ->orderByDesc('conviction_score')
+            ->get();
+
+        $isUgly = fn (MlbQualifier $q) => $this->qualifierHasUglyPattern($q);
+        $ugly = $good->filter($isUgly)
+            ->merge($bad->filter($isUgly))
+            ->merge($misc->filter($isUgly))
+            ->unique('id')
+            ->values();
+        $good = $good->reject($isUgly)->values();
+        $bad  = $bad->reject($isUgly)->values();
+        $misc = $misc->reject($isUgly)->values();
+
+        return view('pages.mlb2026.qualifications', [
+            'good'     => $good,
+            'bad'      => $bad,
+            'misc'     => $misc,
+            'ugly'     => $ugly,
+            'viewDate' => $viewDate,
+        ]);
+    }
+
+    /**
+     * Admin: clear recertify flag after manual review (v1.1 Tweak 3).
+     */
+    public function clearRecertify(Request $request)
+    {
+        $data = $request->validate([
+            'qualifier_id' => 'required|integer|exists:mlb_qualifiers,id',
+        ]);
+        MlbQualifier::where('id', $data['qualifier_id'])->update(['recertify_flag' => false]);
+
+        return redirect()->back()->with('status', 'Recertify flag cleared for qualifier #' . $data['qualifier_id']);
     }
 
     /**
@@ -409,6 +513,66 @@ class Mlb2026Controller extends Controller
     }
 
     /**
+     * @return list<array{date:string,team:string,ml:?int,ml_display:string,result:?string,run_w:int,run_l:int,profit_units:?float}>
+     */
+    private function buildQualifierLedger(string $from, string $to): array
+    {
+        $ledger = MlbQualifier::with(['team', 'game'])
+            ->whereBetween('game_date', [$from, $to])
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->orderBy('game_date')
+            ->orderBy('id')
+            ->get();
+
+        $rw   = 0;
+        $rl   = 0;
+        $rows = [];
+        foreach ($ledger as $q) {
+            $ml = $this->resolveDisplayMoneyline($q);
+            if ($ml !== null && $ml < \App\Services\Mlb2026\Mlb2026PnLBoard::LINE_CAP) {
+                continue;
+            }
+            $code = $q->teamResultCode();
+            if ($code !== 'W' && $code !== 'L') {
+                continue;
+            }
+            if ($code === 'W') {
+                $rw++;
+            } else {
+                $rl++;
+            }
+            $profit = \App\Services\Mlb2026\Mlb2026PnLBoard::profitDollars($ml, $code);
+            $rows[] = [
+                'date'         => Carbon::parse($q->game_date)->format('Y-m-d'),
+                'team'         => $q->team->name ?? $q->team_id,
+                'ml'           => $ml,
+                'ml_display'   => $ml === null ? '—' : (($ml > 0 ? '+' : '') . $ml),
+                'result'       => $code,
+                'run_w'        => $rw,
+                'run_l'        => $rl,
+                'profit_units' => $profit !== null ? round($profit / 100.0, 4) : null,
+            ];
+        }
+
+        return $rows;
+    }
+
+    private function qualifierHasUglyPattern(MlbQualifier $q): bool
+    {
+        $blob = implode(' ', array_filter([
+            strip_tags((string) $q->day_record),
+            strip_tags((string) $q->day_site_record),
+            strip_tags((string) $q->game_number_record),
+            strip_tags((string) $q->series_mrt_record),
+            strip_tags((string) $q->series_site_record),
+            strip_tags((string) $q->mrt_dual_display),
+        ]));
+
+        return (bool) preg_match('/\b(20-\d{1,2}|\d{1,2}-20)\b/', $blob);
+    }
+
+    /**
      * Prefer live mlb_games.moneyline_* (DonBest / internal odds) over stored mlb_qualifiers.moneyline.
      */
     private function resolveDisplayMoneyline(MlbQualifier $q): ?int
@@ -423,33 +587,5 @@ class Mlb2026Controller extends Controller
         }
 
         return $q->moneyline !== null ? (int) $q->moneyline : null;
-    }
-
-    private function formatForFrontend($qualifiers)
-    {
-        return $qualifiers->groupBy('direction')->map(function ($group) {
-            return $group->map(function (MlbQualifier $q) {
-                $team = $q->team;
-                $ml   = $this->resolveDisplayMoneyline($q);
-                return [
-                    'team_id'             => $q->team_id,
-                    'team_name'           => $team->team_nickname ?? $team->name ?? $q->team_id,
-                    'logo_path'           => $team && $team->logo_path
-                        ? $team->logo_path
-                        : '/img/mlblogo/' . $q->team_id . '.png',
-                    'site'                => $q->site,
-                    'moneyline'           => $ml,
-                    'day_record'          => $q->day_record,
-                    'day_site_record'     => $q->day_site_record,
-                    'game_number_record'  => $q->game_number_record,
-                    'series_mrt_record'   => $q->series_mrt_record,
-                    'series_site_record'  => $q->series_site_record,
-                    'core_ratio'          => $q->core_ratio,
-                    'mrt_ratio'           => $q->mrt_ratio,
-                    'conviction_score'    => $q->conviction_score,
-                    'game_result'         => $q->teamResultCode(),
-                ];
-            })->values();
-        });
     }
 }
