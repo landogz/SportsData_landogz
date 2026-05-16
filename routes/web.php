@@ -28,7 +28,7 @@ use App\Http\Controllers\LiveChatAdminController;
 use App\Http\Controllers\MailboxController;
 use App\Http\Controllers\Wnba4CoreController;
 use App\Http\Controllers\Wnba4CoreAdminController;
-use App\Http\Controllers\API\WnbaRawGameController;
+use App\Http\Controllers\Api\WnbaRawGameController;
 
 
 /*
