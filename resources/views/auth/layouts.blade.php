@@ -511,12 +511,6 @@
             </a>
           </li>
           <li>
-            <a class="nav-link collapsed" href="{{ url('wnba4core') }}" target="_blank" rel="noopener">
-              <i class="bi bi-box-arrow-up-right"></i>
-              <span>WNBA 4 Core (Public)</span>
-            </a>
-          </li>
-          <li>
             <a class="nav-link collapsed" href="{{ route('cbb4') }}">
               <i class="bi bi-card-list"></i>
               <span>CBB 4 Core</span>
