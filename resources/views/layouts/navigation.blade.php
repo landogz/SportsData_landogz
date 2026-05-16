@@ -279,6 +279,7 @@ select option:disabled {
                                           <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 CORE</option>
                                           <option value="CFB4core" onclick="{{url('cfb4core')}}">CFB 4 CORE</option>
                                           <option value="NFL4core" onclick="{{url('nfl4core')}}">NFL 4 CORE</option>
+                                          <option value="WNBA4core" onclick="{{url('wnba4core')}}">WNBA 4 CORE</option>
                                        </select>
                                     </div>
                                 </li>  
@@ -310,6 +311,8 @@ select option:disabled {
             window.location.href = "{{url('nfltouchdown2025')}}";
         }else if (selectedValue === 'NBA4core') {
             window.location.href = "{{url('nba4core')}}";
+        }else if (selectedValue === 'WNBA4core') {
+            window.location.href = "{{url('wnba4core')}}";
         }else if (selectedValue === 'NFL4core') {
             window.location.href = "{{url('nfl4core')}}";
         }else if (selectedValue === 'CFB4core') {
