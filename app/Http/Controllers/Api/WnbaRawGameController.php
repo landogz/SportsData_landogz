@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\WnbaRawGame\StoreWnbaRawGameRequest;
 use App\Http\Requests\WnbaRawGame\UpdateWnbaRawGameRequest;
 use App\Models\WnbaRawGame;
+use App\Services\WnbaInmateExchange\WnbaInmateExchangeSyncService;
 use App\Services\WnbaRawGameService;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
@@ -120,6 +122,32 @@ class WnbaRawGameController extends Controller
             'status' => true,
             'message' => 'Game updated successfully.',
             'data' => $game->toFrontendArray() + ['id' => $game->id],
+        ]);
+    }
+
+    public function syncFromOdds(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'date' => ['required', 'date'],
+        ]);
+
+        $date = $validated['date'];
+        $now = Carbon::now('America/New_York');
+        $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
+        $today = $now->copy()->startOfDay();
+        $includeFinalScore = ($now->hour >= 1 && $now->hour < 6) || $selectedDate->lt($today);
+
+        $stats = app(WnbaInmateExchangeSyncService::class)->syncForDate($date, $includeFinalScore);
+
+        return response()->json([
+            'status' => true,
+            'message' => sprintf(
+                'WNBA 4 Core sync complete: %d added, %d updated, %d skipped.',
+                $stats['inserted'],
+                $stats['updated'],
+                $stats['skipped']
+            ),
+            'data' => $stats,
         ]);
     }
 

@@ -190,7 +190,18 @@
     }
     .ie-output-pre .ie-output-line { display: block; }
     .ie-output-pre .ie-output-header-line { font-weight: 600; color: #8b949e; }
+    .ie-wnba-sync-wrap {
+        margin-top: 1rem;
+        padding: 0.85rem 1rem;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        border-radius: 10px;
+        display: none;
+    }
+    .ie-wnba-sync-wrap.is-visible { display: block; }
+    .ie-wnba-sync-wrap .form-check-label { font-size: 0.9rem; color: #9a3412; }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
 <div class="ie-page-header">
     <div class="container-fluid px-4">
@@ -261,6 +272,15 @@
                     <span class="ie-chip ie-chip-league"><strong>League</strong> <span id="summary-league">—</span></span>
                     <span class="ie-chip ie-chip-date"><strong>Date</strong> <span id="summary-date">{{ date('m/d/Y') }}</span></span>
                 </div>
+                <div class="ie-wnba-sync-wrap" id="wnba4core-sync-wrap">
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" name="feed_wnba4core" value="1" id="feed_wnba4core"
+                            {{ old('feed_wnba4core', session('feed_wnba4core')) ? 'checked' : '' }}>
+                        <label class="form-check-label" for="feed_wnba4core">
+                            Feed WNBA 4 Core — import completed WNBA games into <code>/wnba4core</code> for this date
+                        </label>
+                    </div>
+                </div>
                 <button type="submit" class="btn ie-btn-generate" id="btn-generate"><i class="bi bi-eye me-2"></i>Preview &amp; Generate</button>
             </div>
         </form>
@@ -293,8 +313,19 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script>
 $(function() {
+    if (typeof toastr !== 'undefined') {
+        toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
+        @if(session('wnba4core_sync'))
+        var syncStats = @json(session('wnba4core_sync'));
+        toastr.success(
+            'WNBA 4 Core: ' + syncStats.inserted + ' added, ' + syncStats.updated + ' updated, ' + syncStats.skipped + ' skipped.',
+            'Sync complete'
+        );
+        @endif
+    }
     var allLeagues = ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];
     var selected = { leagues: {!! json_encode($generatedLeagues ?? []) !!} };
     if (selected.leagues.length === 0) {
@@ -376,6 +407,14 @@ $(function() {
         if ($btn.length) $btn.addClass('active');
     }
 
+    function updateWnbaSyncVisibility() {
+        var show = selected.leagues.indexOf('WNBA') !== -1;
+        $('#wnba4core-sync-wrap').toggleClass('is-visible', show);
+        if (!show) {
+            $('#feed_wnba4core').prop('checked', false);
+        }
+    }
+
     function updateSummary() {
         var leagueStr = selected.leagues.length === 0 ? '—' : (selected.leagues.length === allLeagues.length ? 'All' : selected.leagues.join(', '));
         var dateVal = $('#run-date').val();
@@ -383,6 +422,7 @@ $(function() {
         $('#summary-league').text(leagueStr);
         $('#summary-date').text(dateStr);
         updateQuickDateActive();
+        updateWnbaSyncVisibility();
     }
 
     $('#inmate-exchange-form').on('submit', function() {

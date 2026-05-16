@@ -24,6 +24,9 @@
               <a href="{{ route('wnba4core') }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">
                 <i class="bi bi-box-arrow-up-right me-1"></i>View public page
               </a>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="btn-sync-odds" title="Import completed games from odds for a date">
+                <i class="bi bi-arrow-repeat me-1"></i>Sync from odds
+              </button>
               <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#wnbaGameModal" id="btn-add-game">
                 <i class="bi bi-plus-circle me-1"></i>Add game
               </button>
@@ -189,9 +192,10 @@
       show: @json(url('/api/v1/wnba4core/games')),
       update: @json(url('/api/v1/wnba4core/games')),
       destroy: @json(url('/api/v1/wnba4core/games')),
+      syncFromOdds: @json(route('api.v1.wnba4core.sync-from-odds')),
     },
     csrf: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/wnba-raw-games.js') }}?v=3"></script>
+<script src="{{ asset('js/modules/wnba-raw-games.js') }}?v=4"></script>
 @endpush

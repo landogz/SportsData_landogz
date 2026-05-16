@@ -613,7 +613,12 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * - Last line: "thanks and be safe"
      * - Sort: by rot. No "N/A"; use empty string. Column widths: numName 22, open 8, current 8, line 8, f5l 8, f5sc 6, public 8.
      */
-    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true)
+    /**
+     * Filtered odds pairs for Inmate Exchange / WNBA 4 Core sync (same rules as generateOddsText).
+     *
+     * @return array{0: array, 1: string} [filtered pairs, league abbrev]
+     */
+    public function getFilteredOddsPairsForInmateExchange(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true): array
     {
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
@@ -622,12 +627,11 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         ];
         $key = $leagueMap[strtoupper($leagueKey)] ?? strtolower($leagueKey);
         $config = $this->sports_list[$key] ?? null;
-        if (!$config) {
-            return "Unknown league: {$leagueKey}\n";
+        if (! $config) {
+            return [[], strtoupper($leagueKey)];
         }
         $league_id = $config['league_id'];
         $sport_id = $config['sport_id'];
-        // NCAAB/CBB: merge odds from sportsbooks 52 and 158 so games from either book are included (dedupe by event_id)
         if ($key === 'cbk') {
             $odds52 = $this->displayOddsDetails($league_id, $sport_id, 52, false);
             $odds158 = $this->displayOddsDetails($league_id, $sport_id, 158, false);
@@ -649,46 +653,64 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $filtered = array_filter($odds, function ($pair) use ($targetDate) {
             $raw = $pair[0]->event_datetime_input ?? null;
-            if (!$raw) {
+            if (! $raw) {
                 return false;
             }
-            $eventDate = Carbon::parse($raw, 'America/New_York');
-            return $eventDate->isSameDay($targetDate);
+
+            return Carbon::parse($raw, 'America/New_York')->isSameDay($targetDate);
         });
         $filtered = array_values($filtered);
-        // Sort by rot (same as details_basketball_ncaab.blade.php)
         usort($filtered, function ($a, $b) {
-            $rotA = $a[0]->rot ?? 0;
-            $rotB = $b[0]->rot ?? 0;
-            return $rotA <=> $rotB;
+            return ($a[0]->rot ?? 0) <=> ($b[0]->rot ?? 0);
         });
-        // Include games by rot length: CBB/NCAAB allow 2–4 digit rots; others 3-digit only. Exclude 6-digit etc. (e.g. 306579)
         $rotLenOk = ($key === 'cbk') ? function ($rot) {
             $len = strlen($rot);
+
             return $len >= 2 && $len <= 4;
         } : function ($rot) {
             return strlen($rot) === 3;
         };
         $filtered = array_values(array_filter($filtered, function ($pair) use ($rotLenOk) {
-            $rot = (string)($pair[0]->rot ?? '');
+            $rot = (string) ($pair[0]->rot ?? '');
+
             return $rot !== '' && $rotLenOk($rot);
         }));
-        // When not including final score (outside 1–6 AM), remove games that are already done (have final score)
-        if (!$includeFinalScore) {
+        if (! $includeFinalScore) {
             $filtered = array_values(array_filter($filtered, function ($pair) {
                 foreach ($pair as $row) {
                     $fs = $row->final_score ?? null;
-                    if ($fs !== null && $fs !== '' && (string)$fs !== 'N/A') {
+                    if ($fs !== null && $fs !== '' && (string) $fs !== 'N/A') {
                         return false;
                     }
                 }
+
                 return true;
             }));
         }
-        $leagueAbbrev = !empty($filtered) ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey)) : strtoupper($leagueKey);
+        $leagueAbbrev = ! empty($filtered)
+            ? ($filtered[0][0]->league_abbreviation ?? strtoupper($leagueKey))
+            : strtoupper($leagueKey);
         if ($leagueAbbrev === 'CBK') {
             $leagueAbbrev = 'CBB';
         }
+
+        return [$filtered, $leagueAbbrev];
+    }
+
+    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true)
+    {
+        $leagueMap = [
+            'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
+            'NCAAFB' => 'cfb', 'CFB' => 'cfb', 'MLB' => 'mlb', 'NHL' => 'nhl',
+            'CFL' => 'cfl', 'WNBA' => 'wnba', 'SOCCER' => 'soc', 'GOLF' => 'golf',
+        ];
+        $key = $leagueMap[strtoupper($leagueKey)] ?? strtolower($leagueKey);
+        if (! ($this->sports_list[$key] ?? null)) {
+            return "Unknown league: {$leagueKey}\n";
+        }
+
+        [$filtered, $leagueAbbrev] = $this->getFilteredOddsPairsForInmateExchange($leagueKey, $date, $sportsbook_id, $includeFinalScore);
+        $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
         if ($formatLeague === 'CBB') {

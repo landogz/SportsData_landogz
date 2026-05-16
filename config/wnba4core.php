@@ -22,4 +22,21 @@ return [
     'months' => ['May', 'Jun', 'Jul', 'Aug', 'Sep'],
 
     'ats_results' => ['W', 'L', 'P'],
+
+    /** Map 4 Core team keys to common abbreviations (opponent column). */
+    'abbrev' => [
+        'Atlanta' => 'ATL',
+        'Chicago' => 'CHI',
+        'Connecticut' => 'CON',
+        'Indiana' => 'IND',
+        'NewYork' => 'NYL',
+        'Washington' => 'WAS',
+        'Dallas' => 'DAL',
+        'GoldenState' => 'GSV',
+        'LasVegas' => 'LVA',
+        'LosAngeles' => 'LAS',
+        'Minnesota' => 'MIN',
+        'Phoenix' => 'PHO',
+        'Seattle' => 'SEA',
+    ],
 ];

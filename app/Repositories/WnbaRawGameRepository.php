@@ -74,6 +74,18 @@ class WnbaRawGameRepository
         $game->delete();
     }
 
+    public function upsertByIdentity(array $attributes): WnbaRawGame
+    {
+        return WnbaRawGame::query()->updateOrCreate(
+            [
+                'team' => $attributes['team'],
+                'game_date' => $attributes['game_date'],
+                'opponent' => $attributes['opponent'],
+            ],
+            $attributes
+        );
+    }
+
     protected function applyOrder(Builder $query, string $column, string $direction): Builder
     {
         $map = [

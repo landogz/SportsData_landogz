@@ -169,6 +169,28 @@
     dt.ajax.reload();
   });
 
+  $('#btn-sync-odds').on('click', function () {
+    const defaultDate = new Date().toISOString().slice(0, 10);
+    const date = window.prompt('Sync WNBA games for date (YYYY-MM-DD):', defaultDate);
+    if (!date || !routes.syncFromOdds) {
+      return;
+    }
+    const $btn = $('#btn-sync-odds');
+    $btn.prop('disabled', true);
+    axios
+      .post(routes.syncFromOdds, { date: date })
+      .then(function (res) {
+        toastSuccess(res.data.message || 'Sync complete.');
+        dt.ajax.reload(null, false);
+      })
+      .catch(function (err) {
+        toastError(err.response?.data?.message || 'Sync failed.');
+      })
+      .finally(function () {
+        $btn.prop('disabled', false);
+      });
+  });
+
   $('#btn-add-game').on('click', function () {
     resetForm();
   });

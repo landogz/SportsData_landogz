@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\OddsController;
+use App\Services\WnbaInmateExchange\WnbaInmateExchangeSyncService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
@@ -92,6 +93,7 @@ class InmateExchangeController extends Controller
             'leagues' => 'nullable|array',
             'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
             'date'    => 'required|date',
+            'feed_wnba4core' => 'nullable|boolean',
         ]);
         $leagues = $this->resolveLeagues($request);
         if (count($leagues) === 0) {
@@ -99,6 +101,7 @@ class InmateExchangeController extends Controller
         }
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
+        $feedWnba4Core = $request->boolean('feed_wnba4core');
 
         $now = Carbon::now('America/New_York');
         $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
@@ -125,12 +128,20 @@ class InmateExchangeController extends Controller
         }
         $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
 
+        $wnbaSyncStats = null;
+        if ($feedWnba4Core && in_array('WNBA', $leagues, true)) {
+            $wnbaSyncStats = $this->syncWnba4Core($date, $isEarlyMorning, $includeFinalScore);
+        }
+
         $displayLeague = count($leagues) === count(self::allLeagues()) ? 'ALL' : implode(', ', $leagues);
+
         return redirect()->route('inmate-exchange.index')->withInput()->with([
             'generated_text'    => $text,
             'generated_league'  => $displayLeague,
             'generated_leagues' => $leagues,
             'generated_date'    => $date,
+            'wnba4core_sync'    => $wnbaSyncStats,
+            'feed_wnba4core'    => $feedWnba4Core,
         ]);
     }
 
@@ -170,5 +181,21 @@ class InmateExchangeController extends Controller
             'Content-Type'        => 'text/plain; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
         ]);
+    }
+
+    /**
+     * @return array{inserted: int, updated: int, skipped: int, dates: array<string>}
+     */
+    protected function syncWnba4Core(string $date, bool $isEarlyMorning, bool $includeFinalScore): array
+    {
+        $sync = app(WnbaInmateExchangeSyncService::class);
+        $stats = ['inserted' => 0, 'updated' => 0, 'skipped' => 0, 'dates' => []];
+
+        if ($isEarlyMorning) {
+            $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
+            $stats = $sync->mergeStats($stats, $sync->syncForDate($lastDay, true));
+        }
+
+        return $sync->mergeStats($stats, $sync->syncForDate($date, $includeFinalScore));
     }
 }
