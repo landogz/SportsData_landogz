@@ -276,6 +276,7 @@ select option:disabled {
                                     <div class="select">
                                        <select name="format" id="format" onchange="handleSelection(this)">
                                           <option selected disabled>4 Core</option>
+                                          <option value="CBB4core">CBB 4 CORE</option>
                                           <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 CORE</option>
                                           <option value="CFB4core" onclick="{{url('cfb4core')}}">CFB 4 CORE</option>
                                           <option value="NFL4core" onclick="{{url('nfl4core')}}">NFL 4 CORE</option>
@@ -317,6 +318,8 @@ select option:disabled {
             window.location.href = "{{url('nfl4core')}}";
         }else if (selectedValue === 'CFB4core') {
             window.location.href = "{{url('cfb4core')}}";
+        }else if (selectedValue === 'CBB4core') {
+            selectElement.selectedIndex = 0;
         }
     }
 
