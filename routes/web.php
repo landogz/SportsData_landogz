@@ -26,6 +26,7 @@ use App\Http\Controllers\InmateExchangeController;
 use App\Http\Controllers\LiveChatController;
 use App\Http\Controllers\LiveChatAdminController;
 use App\Http\Controllers\MailboxController;
+use App\Http\Controllers\Wnba4CoreController;
 
 
 /*
@@ -156,6 +157,7 @@ Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
 Route::get('/nba4core', 'NBAmins@nba4core');
 Route::get('/nba4corey', 'NBAmins@nba4corey');
 
+Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core');
 
 Route::get('/mlb2mins', 'MLBmins@index');
 Route::get('/mlb2minsy', 'MLBmins@index1');
