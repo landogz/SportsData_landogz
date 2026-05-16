@@ -27,6 +27,8 @@ use App\Http\Controllers\LiveChatController;
 use App\Http\Controllers\LiveChatAdminController;
 use App\Http\Controllers\MailboxController;
 use App\Http\Controllers\Wnba4CoreController;
+use App\Http\Controllers\Wnba4CoreAdminController;
+use App\Http\Controllers\API\WnbaRawGameController;
 
 
 /*
@@ -158,6 +160,15 @@ Route::get('/nba4core', 'NBAmins@nba4core');
 Route::get('/nba4corey', 'NBAmins@nba4corey');
 
 Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core');
+Route::get('/wnba4', [Wnba4CoreAdminController::class, 'index'])->name('wnba4')->middleware('auth');
+
+Route::prefix('api/v1/wnba4core')->middleware('auth')->name('api.v1.wnba4core.')->group(function () {
+    Route::get('games', [WnbaRawGameController::class, 'index'])->name('games.index');
+    Route::post('games', [WnbaRawGameController::class, 'store'])->name('games.store');
+    Route::get('games/{id}', [WnbaRawGameController::class, 'show'])->name('games.show');
+    Route::put('games/{id}', [WnbaRawGameController::class, 'update'])->name('games.update');
+    Route::delete('games/{id}', [WnbaRawGameController::class, 'destroy'])->name('games.destroy');
+});
 
 Route::get('/mlb2mins', 'MLBmins@index');
 Route::get('/mlb2minsy', 'MLBmins@index1');
