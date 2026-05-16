@@ -1,0 +1,7 @@
+#!/bin/sh
+# Strip Cursor co-author trailer before commit message is finalized
+FILE="$1"
+[ ! -f "$FILE" ] && exit 0
+grep -viE '^co-authored-by:[[:space:]]*cursor[[:space:]]*<cursoragent@cursor\.com>[[:space:]]*$' "$FILE" > "$FILE.tmp" || true
+mv "$FILE.tmp" "$FILE"
+exit 0
