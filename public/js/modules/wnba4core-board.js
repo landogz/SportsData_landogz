@@ -1,0 +1,270 @@
+(function () {
+  'use strict';
+
+  const BOARD = window.__WNBA4CORE__ || {};
+  const TEAMS = BOARD.franchises || { eastern: [], western: [] };
+  const RAW_GAMES = BOARD.rawGames || [];
+  const ODDS_BY_KEY = BOARD.oddsByKey || {};
+  const STATUS_IMAGES = BOARD.statusImages || {};
+  const CONFERENCE_LOGOS = BOARD.conferenceLogos || {};
+
+  const FRANCHISE_BY_KEY = {};
+  [...(TEAMS.eastern || []), ...(TEAMS.western || [])].forEach(function (t) {
+    FRANCHISE_BY_KEY[t.key] = t;
+  });
+
+  let currentMonth = 'May';
+  let currentSeason = 'all';
+  let currentView = 'division';
+
+  function buildMonthlyRecord(teamKey, month, season) {
+    const games = RAW_GAMES.filter(function (g) {
+      return g.team === teamKey && g.month === month && (season === 'all' || g.season === season);
+    });
+    let W = 0, L = 0, P = 0;
+    games.forEach(function (g) {
+      if (g.ats_result === 'W') W++;
+      else if (g.ats_result === 'L') L++;
+      else if (g.ats_result === 'P') P++;
+    });
+    return { W: W, L: L, P: P, total: W + L + P };
+  }
+
+  function buildSplitRecord(teamKey, month, season, splitType) {
+    const games = RAW_GAMES.filter(function (g) {
+      if (g.team !== teamKey) return false;
+      if (g.month !== month) return false;
+      if (season !== 'all' && g.season !== season) return false;
+      if (splitType === 'Home') return g.home === true;
+      if (splitType === 'Away') return g.home === false;
+      if (splitType === 'Fav') return g.fav === true;
+      if (splitType === 'Dog') return g.fav === false;
+      return true;
+    });
+    let W = 0, L = 0, P = 0;
+    games.forEach(function (g) {
+      if (g.ats_result === 'W') W++;
+      else if (g.ats_result === 'L') L++;
+      else if (g.ats_result === 'P') P++;
+    });
+    return { W: W, L: L, P: P, total: W + L + P };
+  }
+
+  function qualifies(rec) {
+    if (rec.total === 0) return 'none';
+    if (rec.W >= 5 && rec.L * 2.5 < rec.W) return '5series';
+    if ((rec.W === 4 && rec.L <= 1) || (rec.L === 4 && rec.W <= 1)) return '4series';
+    return 'none';
+  }
+
+  function recordStr(rec) {
+    if (rec.total === 0) return '—';
+    if (rec.P > 0) return rec.W + '-' + rec.L + '-' + rec.P;
+    return rec.W + '-' + rec.L;
+  }
+
+  function logoHtml(franchise, alt) {
+    if (!franchise || !franchise.logo) return '';
+    return '<img class="team-logo" src="' + franchise.logo + '" alt="' + (alt || '') + '" onerror="this.style.display=\'none\'">';
+  }
+
+  function foePlayCell(franchiseKey, abbr) {
+    const f = franchiseKey ? FRANCHISE_BY_KEY[franchiseKey] : null;
+    const a = abbr || (f ? f.abbr : '');
+    if (!f && !a) return '<div class="record-cell">—</div>';
+    return '<div class="foe-cell">' + logoHtml(f, a) + '<span class="mini-abbr">' + a + '</span></div>';
+  }
+
+  function lineCell(teamKey) {
+    const o = ODDS_BY_KEY[teamKey];
+    const line = o && o.line ? o.line : '—';
+    return '<div class="line-cell">' + line + '</div>';
+  }
+
+  function playOnTarget(teamKey) {
+    const splits = ['Home', 'Away', 'Fav', 'Dog'];
+    if (!splits.some(function (s) {
+      return qualifies(buildSplitRecord(teamKey, currentMonth, currentSeason, s)) === '5series';
+    })) {
+      return null;
+    }
+    const o = ODDS_BY_KEY[teamKey];
+    return o && o.foe_key ? { key: o.foe_key, abbr: o.foe_abbr } : null;
+  }
+
+  function renderRecordCell(teamKey, splitType) {
+    const rec = buildSplitRecord(teamKey, currentMonth, currentSeason, splitType);
+    const q = qualifies(rec);
+    const str = recordStr(rec);
+    if (rec.total === 0) return '<div class="record-cell">—</div>';
+    if (q === '5series') return '<div class="record-cell hot">' + str + '</div>';
+    if (q === '4series') return '<div class="record-cell has-record" style="color:var(--gold)">' + str + '</div>';
+    return '<div class="record-cell has-record">' + str + '</div>';
+  }
+
+  function renderStatusCell(teamKey) {
+    const odds = ODDS_BY_KEY[teamKey];
+    if (odds && odds.status_image) {
+      return '<div class="status-cell"><img class="status-img" src="' + odds.status_image + '" alt="' + (odds.status || '') + '"></div>';
+    }
+    if (odds && odds.status && STATUS_IMAGES[odds.status]) {
+      return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES[odds.status] + '" alt="' + odds.status + '"></div>';
+    }
+    const home = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Home');
+    const away = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Away');
+    const fav = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Fav');
+    const dog = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Dog');
+    const hasPlay = [home, away, fav, dog].some(function (r) { return qualifies(r) === '5series'; });
+    const onDeck = !hasPlay && [home, away, fav, dog].some(function (r) { return qualifies(r) === '4series'; });
+    const hasData = [home, away, fav, dog].some(function (r) { return r.total > 0; });
+    if (!hasData && STATUS_IMAGES.Ghost) {
+      return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES.Ghost + '" alt="Ghost"></div>';
+    }
+    if (hasPlay) return '<div class="status-cell"><span class="play-badge">Play On</span></div>';
+    if (onDeck) return '<div class="status-cell"><span class="on-deck-badge">On Deck</span></div>';
+    if (STATUS_IMAGES.Ghost) {
+      return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES.Ghost + '" alt="Ghost"></div>';
+    }
+    return '<div class="status-cell"><span class="ghost-icon">👻</span></div>';
+  }
+
+  function renderTeamRow(team) {
+    const homeRec = buildSplitRecord(team.key, currentMonth, currentSeason, 'Home');
+    const awayRec = buildSplitRecord(team.key, currentMonth, currentSeason, 'Away');
+    const hasAny = homeRec.total > 0 || awayRec.total > 0;
+    const ghostClass = hasAny ? '' : ' ghost';
+    const odds = ODDS_BY_KEY[team.key] || {};
+    const playOn = playOnTarget(team.key);
+    const displayName = team.label || team.name || '';
+    let playOnHtml = '<div class="record-cell">—</div>';
+    if (playOn) {
+      playOnHtml = '<div class="playon-cell">' + logoHtml(FRANCHISE_BY_KEY[playOn.key], playOn.abbr) +
+        '<span class="mini-abbr">' + (playOn.abbr || '') + '</span></div>';
+    }
+
+    return (
+      '<div class="team-row' + ghostClass + '">' +
+        '<div class="team-cell">' + logoHtml(team, team.abbr) +
+          '<span class="team-abbr">' + team.abbr + '</span>' +
+          '<div><div style="font-size:12px;font-weight:600;color:var(--gray-600);line-height:1.2">' + displayName + '</div>' +
+          '<div class="team-links"><a class="team-link" href="#">Stats</a> ' +
+          '<a class="team-link" href="#">Schedule</a> <a class="team-link" href="#">Roster</a></div></div></div>' +
+        lineCell(team.key) +
+        foePlayCell(odds.foe_key, odds.foe_abbr) +
+        renderRecordCell(team.key, 'Home') +
+        renderRecordCell(team.key, 'Fav') +
+        renderRecordCell(team.key, 'Away') +
+        renderRecordCell(team.key, 'Dog') +
+        playOnHtml +
+        renderStatusCell(team.key) +
+      '</div>'
+    );
+  }
+
+  function renderConference(confName, teams, isOnDeck, confLogo) {
+    const headerClass = isOnDeck ? 'conf-header on-deck-header' : 'conf-header';
+    const logoImg = confLogo ? '<img class="conf-logo" src="' + confLogo + '" alt="">' : '';
+    return (
+      '<div class="conf-block"><div class="' + headerClass + '">' +
+        '<div class="conf-name">' + logoImg + '<span>' + confName + '</span></div>' +
+        '<div class="col-label">Line</div><div class="col-label">Foe</div>' +
+        '<div class="col-label">Home</div><div class="col-label">Favs</div>' +
+        '<div class="col-label">Away</div><div class="col-label">Dogs</div>' +
+        '<div class="col-label">Play On</div><div class="col-label">Status</div></div>' +
+      teams.map(renderTeamRow).join('') + '</div>'
+    );
+  }
+
+  function updateYtdDisplay() {
+    let wins = 0, losses = 0;
+    RAW_GAMES.forEach(function (g) {
+      if (currentSeason !== 'all' && g.season !== currentSeason) return;
+      if (g.ats_result === 'W') wins++;
+      if (g.ats_result === 'L') losses++;
+    });
+    const label = document.getElementById('ytd-label');
+    const wEl = document.getElementById('ytd-wins');
+    const lEl = document.getElementById('ytd-losses');
+    const seasonLabel = currentSeason === 'all' ? String(new Date().getFullYear()) : currentSeason;
+    if (label) label.textContent = seasonLabel + ' YTD';
+    if (wEl) wEl.textContent = wins;
+    if (lEl) lEl.textContent = losses;
+  }
+
+  function renderTable() {
+    const area = document.getElementById('table-area');
+    if (!area) return;
+
+    const all5 = [], all4 = [], allOther = [];
+    const allTeams = [...(TEAMS.eastern || []), ...(TEAMS.western || [])];
+    allTeams.forEach(function (t) {
+      const splits = ['Home', 'Away', 'Fav', 'Dog'];
+      const has5 = splits.some(function (s) {
+        return qualifies(buildSplitRecord(t.key, currentMonth, currentSeason, s)) === '5series';
+      });
+      const has4 = splits.some(function (s) {
+        return qualifies(buildSplitRecord(t.key, currentMonth, currentSeason, s)) === '4series';
+      });
+      if (has5) all5.push(t);
+      else if (has4) all4.push(t);
+      else allOther.push(t);
+    });
+
+    let html = '';
+    if (currentView === 'league') {
+      if (all5.length) {
+        html += '<div class="section-badge">⚡ 5 Series — Meat &amp; Potatoes</div>';
+        html += renderConference('Active Qualifiers', all5, false, null);
+      }
+      if (all4.length) {
+        html += '<div class="section-badge on-deck">👁 4 Series — On Deck Circle</div>';
+        html += renderConference('On Deck', all4, true, null);
+      }
+      if (allOther.length) {
+        html += '<div class="section-badge on-deck">— No Current Edge</div>';
+        html += renderConference('All Other Teams', allOther, true, null);
+      }
+    } else {
+      html += '<div class="section-badge">🏀 Eastern Conference</div>';
+      html += renderConference('Eastern', TEAMS.eastern || [], false, CONFERENCE_LOGOS.eastern);
+      html += '<div class="section-badge">🌐 Western Conference</div>';
+      html += renderConference('Western', TEAMS.western || [], false, CONFERENCE_LOGOS.western);
+    }
+    area.innerHTML = html;
+  }
+
+  window.setMonth = function (month, btn) {
+    currentMonth = month;
+    document.querySelectorAll('.month-btn').forEach(function (b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    const sub = document.getElementById('header-subtitle');
+    if (sub) sub.textContent = month + ' Games';
+    renderTable();
+  };
+
+  window.setSeason = function (season, btn) {
+    currentSeason = season;
+    document.querySelectorAll('.season-btn').forEach(function (b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    updateYtdDisplay();
+    renderTable();
+  };
+
+  window.setView = function (view, btn) {
+    currentView = view;
+    document.querySelectorAll('.view-btn').forEach(function (b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    renderTable();
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const hd = document.getElementById('header-date');
+    if (hd && BOARD.headerDate) {
+      hd.textContent = BOARD.headerDate;
+    } else if (hd) {
+      hd.textContent = new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit' });
+    }
+    updateYtdDisplay();
+    renderTable();
+  });
+})();

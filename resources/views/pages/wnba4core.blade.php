@@ -1,7 +1,17 @@
 @extends('layouts.default')
 
 @section('content')
-<script>window.__WNBA4CORE_RAW_GAMES__ = @json($rawGames ?? []);</script>
+<script>
+window.__WNBA4CORE__ = {
+  rawGames: @json($rawGames ?? []),
+  franchises: @json($franchises ?? ['eastern' => [], 'western' => []]),
+  oddsByKey: @json($oddsByKey ?? []),
+  ytd: @json($ytd ?? ['wins' => 0, 'losses' => 0, 'season' => date('Y')]),
+  statusImages: @json($statusImages ?? []),
+  conferenceLogos: @json($conferenceLogos ?? []),
+  headerDate: @json($headerDate ?? now()->format('m/d')),
+};
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -227,6 +237,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 15px;
     font-weight: 700;
@@ -266,6 +277,48 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .team-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .conf-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  .foe-cell, .playon-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+  }
+
+  .foe-cell .mini-abbr, .playon-cell .mini-abbr {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gray-600);
+  }
+
+  .line-cell {
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .status-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
   }
 
   .team-abbr {
@@ -478,10 +531,10 @@
       <div class="header-sub" id="header-subtitle">Monthly Directory</div>
     </div>
     <div class="header-ytd">
-      <div class="ytd-label">2025 YTD</div>
+      <div class="ytd-label" id="ytd-label">{{ ($ytd['season'] ?? date('Y')) }} YTD</div>
       <div class="ytd-record">
-        <div class="ytd-box" id="ytd-wins">—</div>
-        <div class="ytd-box" id="ytd-losses">—</div>
+        <div class="ytd-box" id="ytd-wins">{{ $ytd['wins'] ?? 0 }}</div>
+        <div class="ytd-box" id="ytd-losses">{{ $ytd['losses'] ?? 0 }}</div>
       </div>
     </div>
   </div>
@@ -504,10 +557,10 @@
   <!-- CONTROLS -->
   <div class="controls">
     <span class="season-label">Season:</span>
-    <button class="season-btn active" data-season="all" onclick="setSeason('all', this)">All (3yr)</button>
-    <button class="season-btn" data-season="2025" onclick="setSeason('2025', this)">2025</button>
-    <button class="season-btn" data-season="2024" onclick="setSeason('2024', this)">2024</button>
-    <button class="season-btn" data-season="2023" onclick="setSeason('2023', this)">2023</button>
+    <button class="season-btn active" data-season="all" onclick="setSeason('all', this)">All</button>
+    @foreach($seasons ?? ['2026','2025','2024','2023'] as $season)
+    <button class="season-btn" data-season="{{ $season }}" onclick="setSeason('{{ $season }}', this)">{{ $season }}</button>
+    @endforeach
     <div class="spacer"></div>
     <button class="view-btn active" onclick="setView('division', this)">Division View</button>
     <button class="view-btn" onclick="setView('league', this)">League View</button>
@@ -537,243 +590,5 @@
 
 </div>
 
-<script>
-const TEAMS = {
-  eastern: [
-    { abbr: 'ATL', name: 'Atlanta Dream',     key: 'Atlanta' },
-    { abbr: 'CHI', name: 'Chicago Sky',       key: 'Chicago' },
-    { abbr: 'CON', name: 'Connecticut Sun',   key: 'Connecticut' },
-    { abbr: 'IND', name: 'Indiana Fever',     key: 'Indiana' },
-    { abbr: 'NYL', name: 'New York Liberty',  key: 'NewYork' },
-    { abbr: 'WAS', name: 'Washington Mystics',key: 'Washington' },
-  ],
-  western: [
-    { abbr: 'DAL', name: 'Dallas Wings',      key: 'Dallas' },
-    { abbr: 'GSV', name: 'Golden State Valkyries', key: 'GoldenState' },
-    { abbr: 'LVA', name: 'Las Vegas Aces',    key: 'LasVegas' },
-    { abbr: 'LAS', name: 'Los Angeles Sparks',key: 'LosAngeles' },
-    { abbr: 'MIN', name: 'Minnesota Lynx',    key: 'Minnesota' },
-    { abbr: 'PHX', name: 'Phoenix Mercury',   key: 'Phoenix' },
-    { abbr: 'SEA', name: 'Seattle Storm',     key: 'Seattle' },
-  ]
-};
-
-// ── RAW DATA embedded from WNBA_logs.xlsx ──
-const RAW_GAMES = window.__WNBA4CORE_RAW_GAMES__ || [];
-
-// Build full dataset from parsed seasons  
-// (Abbreviated above — full dataset computed inline)
-
-function buildMonthlyRecord(teamKey, month, season) {
-  const games = RAW_GAMES.filter(g =>
-    g.team === teamKey &&
-    g.month === month &&
-    (season === 'all' || g.season === season)
-  );
-  let W = 0, L = 0, P = 0;
-  games.forEach(g => {
-    if (g.ats_result === 'W') W++;
-    else if (g.ats_result === 'L') L++;
-    else if (g.ats_result === 'P') P++;
-  });
-  return { W, L, P, total: W + L + P };
-}
-
-function buildSplitRecord(teamKey, month, season, splitType) {
-  const games = RAW_GAMES.filter(g => {
-    if (g.team !== teamKey) return false;
-    if (g.month !== month) return false;
-    if (season !== 'all' && g.season !== season) return false;
-    if (splitType === 'Home') return g.home === true;
-    if (splitType === 'Away') return g.home === false;
-    if (splitType === 'Fav')  return g.fav === true;
-    if (splitType === 'Dog')  return g.fav === false;
-    return true;
-  });
-  let W = 0, L = 0, P = 0;
-  games.forEach(g => {
-    if (g.ats_result === 'W') W++;
-    else if (g.ats_result === 'L') L++;
-    else if (g.ats_result === 'P') P++;
-  });
-  return { W, L, P, total: W + L + P };
-}
-
-function qualifies(rec) {
-  if (rec.total === 0) return 'none';
-  if (rec.W >= 5 && rec.L * 2.5 < rec.W) return '5series';
-  if ((rec.W === 4 && rec.L <= 1) || (rec.L === 4 && rec.W <= 1)) return '4series';
-  return 'none';
-}
-
-function recordStr(rec) {
-  if (rec.total === 0) return '—';
-  if (rec.P > 0) return `${rec.W}-${rec.L}-${rec.P}`;
-  return `${rec.W}-${rec.L}`;
-}
-
-function isConflict(teamKey, foeKey, month, season) {
-  // Both teams qualify in same month/split = conflict
-  const r1 = buildMonthlyRecord(teamKey, month, season);
-  const r2 = buildMonthlyRecord(foeKey, month, season);
-  return qualifies(r1) !== 'none' && qualifies(r2) !== 'none';
-}
-
-let currentMonth = 'May';
-let currentSeason = 'all';
-let currentView = 'division';
-
-function setMonth(month, btn) {
-  currentMonth = month;
-  document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('header-subtitle').textContent = month + ' Games';
-  renderTable();
-}
-
-function setSeason(season, btn) {
-  currentSeason = season;
-  document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderTable();
-}
-
-function setView(view, btn) {
-  currentView = view;
-  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderTable();
-}
-
-function renderRecordCell(teamKey, splitType) {
-  const rec = buildSplitRecord(teamKey, currentMonth, currentSeason, splitType);
-  const q = qualifies(rec);
-  const str = recordStr(rec);
-
-  if (rec.total === 0) {
-    return `<div class="record-cell">—</div>`;
-  }
-  if (q === '5series') {
-    return `<div class="record-cell hot">${str}</div>`;
-  }
-  if (q === '4series') {
-    return `<div class="record-cell has-record" style="color:var(--gold)">${str}</div>`;
-  }
-  return `<div class="record-cell has-record">${str}</div>`;
-}
-
-function renderStatusCell(teamKey) {
-  const home = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Home');
-  const away = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Away');
-  const fav  = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Fav');
-  const dog  = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Dog');
-
-  const hasPlay = [home, away, fav, dog].some(r => qualifies(r) === '5series');
-  const onDeck  = !hasPlay && [home, away, fav, dog].some(r => qualifies(r) === '4series');
-  const hasData = [home, away, fav, dog].some(r => r.total > 0);
-
-  if (!hasData) return `<div class="status-cell"><span class="ghost-icon">👻</span></div>`;
-  if (hasPlay)  return `<div class="status-cell"><span class="play-badge">Play On</span></div>`;
-  if (onDeck)   return `<div class="status-cell"><span class="on-deck-badge">On Deck</span></div>`;
-  return `<div class="status-cell"><span class="ghost-icon">👻</span></div>`;
-}
-
-function renderTeamRow(team) {
-  const homeRec = buildSplitRecord(team.key, currentMonth, currentSeason, 'Home');
-  const hasAny = homeRec.total > 0 || buildSplitRecord(team.key, currentMonth, currentSeason, 'Away').total > 0;
-  const ghostClass = !hasAny ? ' ghost' : '';
-
-  return `
-    <div class="team-row${ghostClass}">
-      <div class="team-cell">
-        <span class="team-abbr">${team.abbr}</span>
-        <div>
-          <div style="font-size:12px;font-weight:600;color:var(--gray-600);line-height:1.2">${team.name}</div>
-          <div class="team-links">
-            <a class="team-link" href="#">Stats</a>
-            <a class="team-link" href="#">Schedule</a>
-            <a class="team-link" href="#">Roster</a>
-          </div>
-        </div>
-      </div>
-      ${renderRecordCell(team.key, 'Home')}
-      ${renderRecordCell(team.key, 'Fav')}
-      ${renderRecordCell(team.key, 'Away')}
-      ${renderRecordCell(team.key, 'Dog')}
-      <div class="record-cell" style="font-size:12px;color:var(--gray-400)">—</div>
-      <div class="record-cell" style="font-size:12px;color:var(--gray-400)">—</div>
-      ${renderStatusCell(team.key)}
-    </div>
-  `;
-}
-
-function renderConference(confName, teams, isOnDeck) {
-  const headerClass = isOnDeck ? 'conf-header on-deck-header' : 'conf-header';
-  return `
-    <div class="conf-block">
-      <div class="${headerClass}">
-        <div class="conf-name">${confName}</div>
-        <div class="col-label">Line</div>
-        <div class="col-label">Home</div>
-        <div class="col-label">Favs</div>
-        <div class="col-label">Away</div>
-        <div class="col-label">Dogs</div>
-        <div class="col-label">Play On</div>
-        <div class="col-label">Foe</div>
-        <div class="col-label">Status</div>
-      </div>
-      ${teams.map(t => renderTeamRow(t)).join('')}
-    </div>
-  `;
-}
-
-function renderTable() {
-  const area = document.getElementById('table-area');
-
-  // Compute 5-series and 4-series teams
-  const all5 = [], all4 = [], allOther = [];
-  const allTeams = [...TEAMS.eastern, ...TEAMS.western];
-
-  allTeams.forEach(t => {
-    const splits = ['Home','Away','Fav','Dog'];
-    const has5 = splits.some(s => qualifies(buildSplitRecord(t.key, currentMonth, currentSeason, s)) === '5series');
-    const has4 = splits.some(s => qualifies(buildSplitRecord(t.key, currentMonth, currentSeason, s)) === '4series');
-    if (has5) all5.push(t);
-    else if (has4) all4.push(t);
-    else allOther.push(t);
-  });
-
-  let html = '';
-
-  if (currentView === 'league') {
-    if (all5.length > 0) {
-      html += `<div class="section-badge">⚡ 5 Series — Meat &amp; Potatoes</div>`;
-      html += renderConference('Active Qualifiers', all5, false);
-    }
-    if (all4.length > 0) {
-      html += `<div class="section-badge on-deck">👁 4 Series — On Deck Circle</div>`;
-      html += renderConference('On Deck', all4, true);
-    }
-    if (allOther.length > 0) {
-      html += `<div class="section-badge on-deck">— No Current Edge</div>`;
-      html += renderConference('All Other Teams', allOther, true);
-    }
-  } else {
-    // Division view
-    html += `<div class="section-badge">🏀 Eastern Conference</div>`;
-    html += renderConference('Eastern', TEAMS.eastern, false);
-    html += `<div class="section-badge">🌐 Western Conference</div>`;
-    html += renderConference('Western', TEAMS.western, false);
-  }
-
-  area.innerHTML = html;
-}
-
-// Init
-document.getElementById('header-date').textContent =
-  new Date().toLocaleDateString('en-US', {month:'2-digit', day:'2-digit'});
-renderTable();
-</script>
-
-</div>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=1"></script>
 @endsection

@@ -1,4 +1,4 @@
-﻿@extends('auth.layouts')
+@extends('auth.layouts')
 
 @section('content')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
@@ -38,8 +38,8 @@
               <label class="form-label small text-muted mb-0">Team</label>
               <select id="filter-team" class="form-select form-select-sm">
                 <option value="">All teams</option>
-                @foreach($teams as $key => $label)
-                  <option value="{{ $key }}">{{ $label }}</option>
+                @foreach($franchises as $franchise)
+                  <option value="{{ $franchise['key'] }}">{{ $franchise['label'] }}</option>
                 @endforeach
               </select>
             </div>
@@ -105,8 +105,8 @@
               <label for="team" class="form-label">Team</label>
               <select id="team" name="team" class="form-select" required>
                 <option value="" disabled selected>Select team</option>
-                @foreach($teams as $key => $label)
-                  <option value="{{ $key }}">{{ $label }}</option>
+                @foreach($franchises as $franchise)
+                  <option value="{{ $franchise['key'] }}">{{ $franchise['label'] }}</option>
                 @endforeach
               </select>
             </div>
@@ -132,8 +132,14 @@
               </select>
             </div>
             <div class="col-md-5">
-              <label for="opponent" class="form-label">Opponent (vs)</label>
-              <input type="text" id="opponent" name="opponent" class="form-control" placeholder="DAL or @ WAS" required maxlength="32">
+              <label for="opponent" class="form-label">Opponent</label>
+              <select id="opponent" class="form-select" required>
+                <option value="" disabled selected>Select opponent</option>
+                @foreach($franchises as $franchise)
+                  <option value="{{ $franchise['abbr'] }}">{{ $franchise['abbr'] }} — {{ $franchise['label'] }}</option>
+                @endforeach
+              </select>
+              <p class="form-text small text-muted mb-0 mt-1">Away games add <code>@</code> when Home is unchecked.</p>
             </div>
             <div class="col-md-4">
               <label for="score" class="form-label">Score</label>
@@ -186,6 +192,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script>
   window.WNBA_RAW_GAMES_ADMIN = {
+    franchises: @json($franchises),
     routes: {
       list: @json(route('api.v1.wnba4core.games.index')),
       store: @json(route('api.v1.wnba4core.games.store')),
@@ -197,5 +204,5 @@
     csrf: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/wnba-raw-games.js') }}?v=4"></script>
+<script src="{{ asset('js/modules/wnba-raw-games.js') }}?v=5"></script>
 @endpush

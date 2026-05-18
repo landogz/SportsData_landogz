@@ -50,10 +50,28 @@
     };
   }
 
+  function parseOpponent(vs) {
+    const raw = (vs || '').trim();
+    const isAway = raw.startsWith('@');
+    const abbr = raw.replace(/^@\s*/, '').trim();
+
+    return { abbr: abbr, isAway: isAway };
+  }
+
+  function formatOpponent(abbr, isHome) {
+    const code = (abbr || '').trim();
+    if (!code) {
+      return '';
+    }
+
+    return isHome ? code : '@ ' + code;
+  }
+
   function resetForm() {
     $form[0].reset();
     $('#game-id').val('');
     $('#is_home, #is_favorite').prop('checked', false);
+    $('#opponent').val('');
     $modalTitle.text('Add WNBA game');
     $submit.text('Save game');
   }
@@ -64,12 +82,13 @@
     $('#season').val(row.season);
     $('#game_date').val(row.date);
     $('#month').val(row.month);
-    $('#opponent').val(row.vs);
+    const opp = parseOpponent(row.vs);
+    $('#opponent').val(opp.abbr);
     $('#score').val(row.score || '');
     $('#ats').val(row.ats || '');
     $('#ats_result').val(row.ats_result || '');
     $('#ou').val(row.ou || '');
-    $('#is_home').prop('checked', !!row.home);
+    $('#is_home').prop('checked', row.home !== undefined ? !!row.home : !opp.isAway);
     $('#is_favorite').prop('checked', !!row.fav);
     $modalTitle.text('Edit WNBA game');
     $submit.text('Update game');
@@ -81,7 +100,7 @@
       season: $('#season').val(),
       game_date: $('#game_date').val(),
       month: $('#month').val() || undefined,
-      opponent: $('#opponent').val(),
+      opponent: formatOpponent($('#opponent').val(), $('#is_home').is(':checked')),
       score: $('#score').val() || null,
       ats: $('#ats').val() || null,
       ats_result: $('#ats_result').val() || null,

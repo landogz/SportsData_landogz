@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\WnbaRawGame;
 
+use App\Services\WnbaTeamService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +23,7 @@ class StoreWnbaRawGameRequest extends FormRequest
 
     public function rules(): array
     {
-        $teams = array_keys(config('wnba4core.teams', []));
+        $teams = app(WnbaTeamService::class)->franchiseKeys();
         $seasons = config('wnba4core.seasons', []);
         $atsResults = config('wnba4core.ats_results', []);
 

@@ -2,22 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\WnbaRawGame;
+use App\Services\Wnba4Core\Wnba4CoreBoardService;
 use Illuminate\Contracts\View\View;
 
 class Wnba4CoreController extends Controller
 {
+    public function __construct(
+        protected Wnba4CoreBoardService $boardService
+    ) {
+    }
+
     public function index(): View
     {
-        $rawGames = WnbaRawGame::query()
-            ->orderByDesc('game_date')
-            ->get()
-            ->map(fn (WnbaRawGame $g) => $g->toFrontendArray())
-            ->values()
-            ->all();
+        $board = $this->boardService->build();
 
-        return view('pages.wnba4core', [
-            'rawGames' => $rawGames,
-        ]);
+        return view('pages.wnba4core', $board);
     }
 }
