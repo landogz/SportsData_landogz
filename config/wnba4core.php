@@ -52,8 +52,8 @@ return [
     ],
 
     'logos' => [
-        'eastern' => 'img/eastern_logo.png',
-        'western' => 'img/western_logo.png',
+        'eastern' => 'img/eastern_logo_wnba.png',
+        'western' => 'img/western_logo_wnba.png',
     ],
 
     'status_images' => [
