@@ -589,9 +589,6 @@ window.__WNBA4CORE__ = {
       <div class="legend-dot" style="background: var(--ghost-text);"></div>
       <span>👻 Ghost — No Edge / Conflict</span>
     </div>
-    <div class="legend-item" style="margin-left:auto; font-size:11px; color:var(--gray-400);">
-      Qualifier: Losses × 2.5 &lt; Wins
-    </div>
   </div>
 
   <!-- TABLE AREA -->
@@ -599,5 +596,5 @@ window.__WNBA4CORE__ = {
 
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=3"></script>
 @endsection

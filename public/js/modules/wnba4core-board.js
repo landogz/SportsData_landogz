@@ -81,15 +81,71 @@
     return '<div class="line-cell">' + line + '</div>';
   }
 
-  function playOnTarget(teamKey) {
-    const splits = ['Home', 'Away', 'Fav', 'Dog'];
-    if (!splits.some(function (s) {
-      return qualifies(buildSplitRecord(teamKey, currentMonth, currentSeason, s)) === '5series';
-    })) {
-      return null;
-    }
+  function winPct(rec) {
+    const decided = rec.W + rec.L;
+    if (decided === 0) return null;
+    return (rec.W / decided) * 100;
+  }
+
+  function hasUsableLine(teamKey) {
     const o = ODDS_BY_KEY[teamKey];
-    return o && o.foe_key ? { key: o.foe_key, abbr: o.foe_abbr } : null;
+    if (!o || o.line == null) return false;
+    const line = String(o.line).trim();
+    return line !== '' && line !== '—' && line !== '-';
+  }
+
+  /** Negative spread / ML = favorite; positive = dog. */
+  function isFavoriteFromLine(lineStr) {
+    const s = String(lineStr).trim();
+    const m = s.match(/^([+-]?\d+(?:\.\d+)?)/);
+    if (!m) return null;
+    const n = parseFloat(m[1]);
+    if (isNaN(n) || n === 0) return null;
+    return n < 0;
+  }
+
+  function playDirectionFromPct(pct) {
+    if (pct === null) return null;
+    if (pct > 50) return 'on';
+    if (pct < 50) return 'against';
+    return null;
+  }
+
+  /**
+   * Play On (>50%): row team logo. Play Against (<50%): foe logo.
+   * Home/Away: static situational (no line). Fav/Dog: need line + fav/dog match.
+   */
+  function playOnTarget(teamKey) {
+    const odds = ODDS_BY_KEY[teamKey] || {};
+    const franchise = FRANCHISE_BY_KEY[teamKey];
+    const candidates = [
+      { split: 'Home', needsLine: false },
+      { split: 'Away', needsLine: false },
+      { split: 'Fav', needsLine: true, requireFavorite: true },
+      { split: 'Dog', needsLine: true, requireFavorite: false }
+    ];
+
+    for (let i = 0; i < candidates.length; i++) {
+      const c = candidates[i];
+      const rec = buildSplitRecord(teamKey, currentMonth, currentSeason, c.split);
+      if (qualifies(rec) !== '5series') continue;
+
+      if (c.needsLine) {
+        if (!hasUsableLine(teamKey)) continue;
+        const isFav = isFavoriteFromLine(odds.line);
+        if (isFav === null || isFav !== c.requireFavorite) continue;
+      }
+
+      const dir = playDirectionFromPct(winPct(rec));
+      if (dir === 'on' && franchise) {
+        return { key: teamKey, abbr: franchise.abbr };
+      }
+      if (dir === 'against' && odds.foe_key) {
+        return { key: odds.foe_key, abbr: odds.foe_abbr };
+      }
+    }
+
+    return null;
   }
 
   function renderRecordCell(teamKey, splitType) {
