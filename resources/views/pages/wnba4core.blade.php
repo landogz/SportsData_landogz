@@ -241,9 +241,18 @@ window.__WNBA4CORE__ = {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 15px;
     font-weight: 700;
-    color: var(--white);
+    color: var(--black);
     letter-spacing: 1px;
     text-transform: uppercase;
+    background: var(--white);
+    padding: 6px 10px;
+    border-radius: 4px;
+    align-self: stretch;
+    min-height: 100%;
+  }
+
+  .conf-name span {
+    color: var(--black);
   }
 
   .col-label {
