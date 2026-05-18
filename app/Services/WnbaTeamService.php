@@ -64,13 +64,20 @@ class WnbaTeamService
     {
         $dbTeams = $this->repository->forWnbaLeague()->keyBy('id');
 
-        return array_map(function (array $team) use ($dbTeams) {
+        $logoOverrides = config('wnba4core.team_logos', []);
+
+        return array_map(function (array $team) use ($dbTeams, $logoOverrides) {
             $logo = null;
-            $dbId = $team['team_id'] ?? null;
-            if ($dbId && $dbTeams->has($dbId)) {
-                $path = $dbTeams->get($dbId)->logo ?? null;
-                if (! empty($path)) {
-                    $logo = asset($path);
+            $override = $logoOverrides[$team['key']] ?? null;
+            if (! empty($override)) {
+                $logo = asset($override);
+            } else {
+                $dbId = $team['team_id'] ?? null;
+                if ($dbId && $dbTeams->has($dbId)) {
+                    $path = $dbTeams->get($dbId)->logo ?? null;
+                    if (! empty($path)) {
+                        $logo = asset($path);
+                    }
                 }
             }
 
