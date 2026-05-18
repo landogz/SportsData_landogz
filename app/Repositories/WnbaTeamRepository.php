@@ -21,6 +21,7 @@ class WnbaTeamRepository
                 'team_name',
                 'team_fullname',
                 'team_abbreviation',
+                'logo',
             ]);
     }
 }

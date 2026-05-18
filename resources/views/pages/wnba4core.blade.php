@@ -316,6 +316,19 @@ window.__WNBA4CORE__ = {
     color: var(--gray-600);
   }
 
+  .playon-cell {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .playon-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray-600);
+    line-height: 1;
+  }
+
   .line-cell {
     text-align: center;
     font-family: 'Barlow Condensed', sans-serif;
@@ -596,5 +609,5 @@ window.__WNBA4CORE__ = {
 
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=3"></script>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=4"></script>
 @endsection

@@ -63,16 +63,28 @@
     return rec.W + '-' + rec.L;
   }
 
-  function logoHtml(franchise, alt) {
-    if (!franchise || !franchise.logo) return '';
-    return '<img class="team-logo" src="' + franchise.logo + '" alt="' + (alt || '') + '" onerror="this.style.display=\'none\'">';
+  function logoHtml(franchise, alt, logoUrl) {
+    const src = logoUrl || (franchise && franchise.logo);
+    if (!src) return '';
+    return '<img class="team-logo" src="' + src + '" alt="' + (alt || '') + '" onerror="this.style.display=\'none\'">';
   }
 
-  function foePlayCell(franchiseKey, abbr) {
+  function foePlayCell(franchiseKey, abbr, logoUrl) {
     const f = franchiseKey ? FRANCHISE_BY_KEY[franchiseKey] : null;
     const a = abbr || (f ? f.abbr : '');
-    if (!f && !a) return '<div class="record-cell">—</div>';
-    return '<div class="foe-cell">' + logoHtml(f, a) + '<span class="mini-abbr">' + a + '</span></div>';
+    const logo = logoUrl || (f && f.logo);
+    if (!logo && !a) return '<div class="record-cell">—</div>';
+    return '<div class="foe-cell">' + logoHtml(f, a, logo) + '<span class="mini-abbr">' + a + '</span></div>';
+  }
+
+  function playOnCellHtml(target) {
+    if (!target) return '<div class="record-cell">—</div>';
+    const franchise = FRANCHISE_BY_KEY[target.key];
+    const logo = target.logo || (franchise && franchise.logo);
+    const date = BOARD.headerDate || '';
+    if (!logo) return '<div class="record-cell">—</div>';
+    return '<div class="playon-cell">' + logoHtml(franchise, target.abbr, logo) +
+      (date ? '<span class="playon-date">' + date + '</span>' : '') + '</div>';
   }
 
   function lineCell(teamKey) {
@@ -138,10 +150,15 @@
 
       const dir = playDirectionFromPct(winPct(rec));
       if (dir === 'on' && franchise) {
-        return { key: teamKey, abbr: franchise.abbr };
+        return { key: teamKey, abbr: franchise.abbr, logo: franchise.logo };
       }
       if (dir === 'against' && odds.foe_key) {
-        return { key: odds.foe_key, abbr: odds.foe_abbr };
+        const foe = FRANCHISE_BY_KEY[odds.foe_key];
+        return {
+          key: odds.foe_key,
+          abbr: odds.foe_abbr || (foe && foe.abbr),
+          logo: odds.foe_logo || (foe && foe.logo)
+        };
       }
     }
 
@@ -192,11 +209,7 @@
     const odds = ODDS_BY_KEY[team.key] || {};
     const playOn = playOnTarget(team.key);
     const displayName = team.label || team.name || '';
-    let playOnHtml = '<div class="record-cell">—</div>';
-    if (playOn) {
-      playOnHtml = '<div class="playon-cell">' + logoHtml(FRANCHISE_BY_KEY[playOn.key], playOn.abbr) +
-        '<span class="mini-abbr">' + (playOn.abbr || '') + '</span></div>';
-    }
+    const playOnHtml = playOnCellHtml(playOn);
 
     return (
       '<div class="team-row' + ghostClass + '">' +
@@ -206,7 +219,7 @@
           '<div class="team-links"><a class="team-link" href="#">Stats</a> ' +
           '<a class="team-link" href="#">Schedule</a> <a class="team-link" href="#">Roster</a></div></div></div>' +
         lineCell(team.key) +
-        foePlayCell(odds.foe_key, odds.foe_abbr) +
+        foePlayCell(odds.foe_key, odds.foe_abbr, odds.foe_logo) +
         renderRecordCell(team.key, 'Home') +
         renderRecordCell(team.key, 'Fav') +
         renderRecordCell(team.key, 'Away') +
