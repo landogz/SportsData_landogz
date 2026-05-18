@@ -225,9 +225,7 @@
         html += renderConference('All Other Teams', allOther, true, null);
       }
     } else {
-      html += '<div class="section-badge">🏀 Eastern Conference</div>';
       html += renderConference('Eastern', TEAMS.eastern || [], false, CONFERENCE_LOGOS.eastern);
-      html += '<div class="section-badge">🌐 Western Conference</div>';
       html += renderConference('Western', TEAMS.western || [], false, CONFERENCE_LOGOS.western);
     }
     area.innerHTML = html;
