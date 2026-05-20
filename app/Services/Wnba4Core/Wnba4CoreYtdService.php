@@ -3,7 +3,7 @@
 namespace App\Services\Wnba4Core;
 
 /**
- * YTD scoreboard: wins/losses from Active "Meat & Potatoes" (positive Play On) results only.
+ * YTD scoreboard: wins/losses from Active "Meat & Potatoes" (positive Play On + negative fade foe) only.
  */
 class Wnba4CoreYtdService
 {
@@ -22,6 +22,8 @@ class Wnba4CoreYtdService
         $wins = 0;
         $losses = 0;
         $ytdSeason = $seasonFilter === 'all' ? (string) date('Y') : $seasonFilter;
+        $teamKeys = array_keys($oddsByKey);
+        $month = $this->currentMonthName();
 
         foreach ($rawGames as $game) {
             if (($game['season'] ?? '') !== $ytdSeason) {
@@ -34,32 +36,37 @@ class Wnba4CoreYtdService
             }
 
             $team = (string) ($game['team'] ?? '');
-            $month = (string) ($game['month'] ?? '');
+            $gameMonth = (string) ($game['month'] ?? '');
             $season = (string) ($game['season'] ?? '');
 
-            if (! $this->qualification->hadPositivePlayOn($team, $month, $season, $rawGames, $oddsByKey, true)) {
+            if ($this->qualification->hadPositivePlayOn($team, $gameMonth, $season, $rawGames, $oddsByKey, true)) {
+                $splits = $this->qualification->positiveSplits($team, $gameMonth, $season, $rawGames, $oddsByKey, true);
+                if ($this->qualification->gameMatchesSplits($game, $splits)) {
+                    if ($ats === 'W') {
+                        $wins++;
+                    } else {
+                        $losses++;
+                    }
+                }
+
                 continue;
             }
 
-            $splits = $this->qualification->positiveSplits($team, $month, $season, $rawGames, $oddsByKey, true);
-            if (! $this->qualification->gameMatchesSplits($game, $splits)) {
-                continue;
-            }
-
-            if ($ats === 'W') {
-                $wins++;
-            } else {
-                $losses++;
+            if ($this->qualification->hadNegativePlayOn($team, $gameMonth, $season, $rawGames, $oddsByKey, true)) {
+                $splits = $this->qualification->negativeSplits($team, $gameMonth, $season, $rawGames, $oddsByKey, true);
+                if ($this->qualification->gameMatchesSplits($game, $splits)) {
+                    if ($ats === 'W') {
+                        $losses++;
+                    } else {
+                        $wins++;
+                    }
+                }
             }
         }
 
         $seasonForToday = $ytdSeason;
 
         foreach ($oddsByKey as $teamKey => $odds) {
-            if (! $this->qualification->hadPositivePlayOn($teamKey, $this->currentMonthName(), $seasonForToday, $rawGames, $oddsByKey, false)) {
-                continue;
-            }
-
             $status = $odds['status'] ?? null;
             if ($status !== 'Win' && $status !== 'Loss') {
                 continue;
@@ -80,10 +87,42 @@ class Wnba4CoreYtdService
                 continue;
             }
 
-            if ($status === 'Win') {
-                $wins++;
-            } else {
-                $losses++;
+            if ($this->qualification->hadPositivePlayOn($teamKey, $month, $seasonForToday, $rawGames, $oddsByKey, false)) {
+                if ($status === 'Win') {
+                    $wins++;
+                } else {
+                    $losses++;
+                }
+
+                continue;
+            }
+
+            if (! $this->qualification->isFoePromotedActive($teamKey, $teamKeys, $month, $seasonForToday, $rawGames, $oddsByKey)) {
+                continue;
+            }
+
+            foreach ($teamKeys as $fadeKey) {
+                $fadeOdds = $oddsByKey[$fadeKey] ?? [];
+                if (($fadeOdds['foe_key'] ?? null) !== $teamKey) {
+                    continue;
+                }
+
+                if (! $this->qualification->hadNegativePlayOn($fadeKey, $month, $seasonForToday, $rawGames, $oddsByKey, false)) {
+                    continue;
+                }
+
+                $fadeStatus = $fadeOdds['status'] ?? null;
+                if ($fadeStatus !== 'Win' && $fadeStatus !== 'Loss') {
+                    continue;
+                }
+
+                if ($fadeStatus === 'Win') {
+                    $losses++;
+                } else {
+                    $wins++;
+                }
+
+                break;
             }
         }
 

@@ -14,6 +14,10 @@ class Wnba4CoreQualificationHelper
             return '5series';
         }
 
+        if ($l >= 5 && $w * 2.5 < $l) {
+            return '5series';
+        }
+
         if (($w === 4 && $l <= 1) || ($l === 4 && $w <= 1)) {
             return '4series';
         }
@@ -132,6 +136,80 @@ class Wnba4CoreQualificationHelper
     ): bool {
         foreach ($this->qualifyingFiveSeries($teamKey, $month, $season, $rawGames, $oddsByKey, $skipLineCheck) as $q) {
             if ($q['dir'] === 'on') {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $rawGames
+     * @param  array<string, array<string, mixed>>  $oddsByKey
+     */
+    public function hadNegativePlayOn(
+        string $teamKey,
+        string $month,
+        string $season,
+        array $rawGames,
+        array $oddsByKey,
+        bool $skipLineCheck
+    ): bool {
+        foreach ($this->qualifyingFiveSeries($teamKey, $month, $season, $rawGames, $oddsByKey, $skipLineCheck) as $q) {
+            if ($q['dir'] === 'against') {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $rawGames
+     * @param  array<string, array<string, mixed>>  $oddsByKey
+     * @return array<int, string>
+     */
+    public function negativeSplits(
+        string $teamKey,
+        string $month,
+        string $season,
+        array $rawGames,
+        array $oddsByKey,
+        bool $skipLineCheck
+    ): array {
+        $splits = [];
+        foreach ($this->qualifyingFiveSeries($teamKey, $month, $season, $rawGames, $oddsByKey, $skipLineCheck) as $q) {
+            if ($q['dir'] === 'against') {
+                $splits[] = $q['split'];
+            }
+        }
+
+        return $splits;
+    }
+
+    /**
+     * @param  array<int, string>  $teamKeys
+     * @param  array<string, array<string, mixed>>  $oddsByKey
+     */
+    public function isFoePromotedActive(
+        string $playOnKey,
+        array $teamKeys,
+        string $month,
+        string $season,
+        array $rawGames,
+        array $oddsByKey
+    ): bool {
+        foreach ($teamKeys as $key) {
+            if ($key === $playOnKey) {
+                continue;
+            }
+
+            $odds = $oddsByKey[$key] ?? [];
+            if (($odds['foe_key'] ?? null) !== $playOnKey) {
+                continue;
+            }
+
+            if ($this->hadNegativePlayOn($key, $month, $season, $rawGames, $oddsByKey, false)) {
                 return true;
             }
         }

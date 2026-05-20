@@ -54,6 +54,7 @@
   function qualifies(rec) {
     if (rec.total === 0) return 'none';
     if (rec.W >= 5 && rec.L * 2.5 < rec.W) return '5series';
+    if (rec.L >= 5 && rec.W * 2.5 < rec.L) return '5series';
     if ((rec.W === 4 && rec.L <= 1) || (rec.L === 4 && rec.W <= 1)) return '4series';
     return 'none';
   }
@@ -145,15 +146,44 @@
       .some(function (q) { return q.dir === 'on'; });
   }
 
-  /** Marc: Active Qualifiers = positive Play On only (not reverse). */
+  function hadNegativePlayOnFor(teamKey, month, season, skipLineCheck) {
+    return qualifyingFiveSeries(teamKey, month, season, skipLineCheck)
+      .some(function (q) { return q.dir === 'against'; });
+  }
+
+  function negativeSplitsFor(teamKey, month, season, skipLineCheck) {
+    return qualifyingFiveSeries(teamKey, month, season, skipLineCheck)
+      .filter(function (q) { return q.dir === 'against'; })
+      .map(function (q) { return q.split; });
+  }
+
   function hasPositivePlayOn(teamKey) {
     return hadPositivePlayOnFor(teamKey, currentMonth, currentSeason, false);
   }
 
-  /** Reverse qualifier: 5-series but win % below 50% (play against — not shown in Play column). */
+  /** Foe appears in Actives when a negative qualifier's opponent is today's foe (e.g. Portland vs Indiana 3-9). */
+  function isFoePromotedActive(playOnKey) {
+    const allTeams = [...(TEAMS.eastern || []), ...(TEAMS.western || [])];
+    return allTeams.some(function (t) {
+      if (t.key === playOnKey) return false;
+      const odds = ODDS_BY_KEY[t.key];
+      if (!odds || odds.foe_key !== playOnKey) return false;
+      return hadNegativePlayOnFor(t.key, currentMonth, currentSeason, false);
+    });
+  }
+
+  /** Active Qualifiers: positive Play On on self, or Play On foe when negative qualifier faces them today. */
+  function hasActivePlayOn(teamKey) {
+    return hasPositivePlayOn(teamKey) || isFoePromotedActive(teamKey);
+  }
+
+  /** Negative 5-series only (fade this team — opponent is the play). */
+  function hasNegativePlayOnOnly(teamKey) {
+    return hadNegativePlayOnFor(teamKey, currentMonth, currentSeason, false) && !hasPositivePlayOn(teamKey);
+  }
+
   function hasReverseOnly(teamKey) {
-    const qs = qualifyingFiveSeries(teamKey);
-    return qs.length > 0 && !qs.some(function (q) { return q.dir === 'on'; });
+    return hasNegativePlayOnOnly(teamKey);
   }
 
   function shouldShowPlayOnDate(odds) {
@@ -161,9 +191,9 @@
     return odds.game_date <= BOARD_TODAY;
   }
 
-  /** Positive Play On only: team logo; hide date on future games. */
+  /** Play On cell: own logo (positive or foe-promoted); hide date on future games. */
   function playOnTarget(teamKey) {
-    if (!hasPositivePlayOn(teamKey)) return null;
+    if (!hasActivePlayOn(teamKey)) return null;
 
     const franchise = FRANCHISE_BY_KEY[teamKey];
     if (!franchise) return null;
@@ -230,7 +260,7 @@
       return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES[odds.status] + '" alt="' + odds.status + '"></div>';
     }
 
-    if (hasPositivePlayOn(teamKey)) {
+    if (hasActivePlayOn(teamKey)) {
       return '<div class="status-cell"><span class="play-badge">Play On</span></div>';
     }
 
@@ -377,18 +407,28 @@
       if (g.season !== ytdSeason) return;
       if (g.ats_result !== 'W' && g.ats_result !== 'L') return;
 
-      const splits = positiveSplitsFor(g.team, g.month, g.season, true);
-      if (!hadPositivePlayOnFor(g.team, g.month, g.season, true)) return;
-      if (!gameMatchesPositiveSplits(g, splits)) return;
+      if (hadPositivePlayOnFor(g.team, g.month, g.season, true)) {
+        const splits = positiveSplitsFor(g.team, g.month, g.season, true);
+        if (gameMatchesPositiveSplits(g, splits)) {
+          if (g.ats_result === 'W') wins++;
+          else losses++;
+        }
+        return;
+      }
 
-      if (g.ats_result === 'W') wins++;
-      else losses++;
+      if (hadNegativePlayOnFor(g.team, g.month, g.season, true)) {
+        const negSplits = negativeSplitsFor(g.team, g.month, g.season, true);
+        if (gameMatchesPositiveSplits(g, negSplits)) {
+          if (g.ats_result === 'W') losses++;
+          else wins++;
+        }
+      }
     });
 
     const seasonForToday = ytdSeason;
-    Object.keys(ODDS_BY_KEY).forEach(function (teamKey) {
-      if (!hadPositivePlayOnFor(teamKey, currentMonth, seasonForToday, false)) return;
+    const allTeams = [...(TEAMS.eastern || []), ...(TEAMS.western || [])];
 
+    Object.keys(ODDS_BY_KEY).forEach(function (teamKey) {
       const odds = ODDS_BY_KEY[teamKey];
       const status = odds.status;
       if (status !== 'Win' && status !== 'Loss') return;
@@ -399,8 +439,24 @@
       });
       if (alreadyLogged) return;
 
-      if (status === 'Win') wins++;
-      else losses++;
+      if (hadPositivePlayOnFor(teamKey, currentMonth, seasonForToday, false)) {
+        if (status === 'Win') wins++;
+        else losses++;
+        return;
+      }
+
+      if (isFoePromotedActive(teamKey)) {
+        const fading = allTeams.find(function (t) {
+          const o = ODDS_BY_KEY[t.key];
+          return o && o.foe_key === teamKey && hadNegativePlayOnFor(t.key, currentMonth, seasonForToday, false);
+        });
+        if (!fading) return;
+        const fadeOdds = ODDS_BY_KEY[fading.key];
+        const fadeStatus = fadeOdds && fadeOdds.status;
+        if (fadeStatus !== 'Win' && fadeStatus !== 'Loss') return;
+        if (fadeStatus === 'Win') losses++;
+        else wins++;
+      }
     });
 
     return { wins: wins, losses: losses };
@@ -429,7 +485,7 @@
         return qualifies(buildSplitRecord(t.key, currentMonth, currentSeason, s)) === '4series';
       });
 
-      if (hasPositivePlayOn(t.key)) {
+      if (hasActivePlayOn(t.key)) {
         all5.push(t);
       } else if (has4) {
         all4.push(t);
