@@ -38,7 +38,6 @@ window.__WNBA4CORE__ = {
     color: var(--black);
     min-height: 60vh;
     padding-bottom: 24px;
-    overflow-x: hidden;
   }
 
   .wnba4core-directory,
@@ -317,19 +316,6 @@ window.__WNBA4CORE__ = {
     color: var(--gray-600);
   }
 
-  .playon-cell {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .playon-date {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--gray-600);
-    line-height: 1;
-  }
-
   .line-cell {
     text-align: center;
     font-family: 'Barlow Condensed', sans-serif;
@@ -527,199 +513,16 @@ window.__WNBA4CORE__ = {
 
   .spacer { flex: 1; }
 
-  .view-toggle-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  /* ── TABLE HORIZONTAL SCROLL (mobile) ── */
-  .table-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    margin: 0 -4px;
-  }
-
-  .table-scroll .conf-block {
-    min-width: 820px;
-  }
-
   /* ── RESPONSIVE ── */
-  @@media (max-width: 768px) {
-    .wnba4core-topbar {
-      position: sticky;
-      top: 0;
+  @@media (max-width: 900px) {
+    .conf-header, .team-row {
+      grid-template-columns: 160px 1fr 1fr 1fr 1fr 80px;
     }
-
-    .header-inner {
-      grid-template-columns: 1fr auto;
-      grid-template-areas:
-        "center center"
-        "date ytd";
-      height: auto;
-      padding: 10px 12px;
-      gap: 8px 12px;
+    .col-label:nth-child(n+6):not(:nth-child(7)):not(:last-child),
+    .record-cell:nth-child(n+6):not(:nth-child(7)):not(:last-child) {
+      display: none;
     }
-
-    .header-date { grid-area: date; }
-    .header-center { grid-area: center; }
-    .header-ytd { grid-area: ytd; }
-
-    .header-logo { font-size: 22px; }
-    .header-sub {
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-top: 0;
-    }
-
-    .date-num { font-size: 18px; }
-    .ytd-box {
-      width: 32px;
-      height: 32px;
-      font-size: 18px;
-    }
-
-    .month-nav { padding: 0; }
-    .month-nav-inner {
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      padding: 0 8px 2px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .month-nav-inner::-webkit-scrollbar { display: none; }
-
-    .month-btn {
-      flex-shrink: 0;
-      padding: 10px 14px;
-      font-size: 15px;
-      min-height: 44px;
-    }
-
-    .main { padding: 12px; }
-
-    .controls {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-    }
-
-    .controls .spacer { display: none; }
-
-    .season-selector {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .season-label {
-      width: 100%;
-      margin-right: 0;
-      margin-bottom: 2px;
-    }
-
-    .season-btn {
-      flex: 1 1 auto;
-      min-width: calc(33% - 6px);
-      text-align: center;
-      padding: 8px 10px;
-    }
-
-    .view-toggle-row {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .view-toggle-row .view-btn {
-      flex: 1;
-      min-height: 44px;
-      text-align: center;
-    }
-
-    .legend {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 12px;
-    }
-
-    .legend-item { font-size: 11px; }
-
-    .section-badge {
-      font-size: 12px;
-      padding: 5px 12px;
-      margin: 16px 0 6px;
-    }
-
-    .table-scroll .conf-block { min-width: 700px; }
-
-    .conf-header,
-    .team-row {
-      grid-template-columns: 148px 46px 46px 46px 46px 46px 46px 50px 76px;
-      gap: 4px;
-      padding: 8px 10px;
-    }
-
-    .conf-name {
-      font-size: 12px;
-      padding: 4px 8px;
-    }
-
-    .col-label { font-size: 11px; }
-
-    .team-links { display: none; }
-
-    .team-cell > div > div:first-child {
-      font-size: 11px !important;
-      line-height: 1.15 !important;
-    }
-
-    .team-abbr { font-size: 14px; min-width: 32px; }
-
-    .team-logo {
-      width: 24px;
-      height: 24px;
-    }
-
-    .record-cell { font-size: 13px; }
-    .record-cell.has-record { font-size: 14px; }
-    .record-cell.hot { font-size: 15px; }
-
-    .line-cell { font-size: 13px; }
-
-    .play-badge,
-    .on-deck-badge {
-      font-size: 9px;
-      padding: 2px 5px;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .status-img {
-      width: 30px;
-      height: 30px;
-    }
-
-    .foe-cell .mini-abbr,
-    .playon-cell .mini-abbr {
-      font-size: 10px;
-    }
-
-    .playon-date { font-size: 10px; }
-  }
-
-  @@media (max-width: 400px) {
-    .header-logo { font-size: 20px; }
-    .table-scroll .conf-block { min-width: 640px; }
-
-    .conf-header,
-    .team-row {
-      grid-template-columns: 132px 42px 42px 42px 42px 42px 42px 46px 68px;
-    }
+    .header-inner { grid-template-columns: 100px 1fr 120px; }
   }
 </style>
 
@@ -768,10 +571,8 @@ window.__WNBA4CORE__ = {
     <button class="season-btn" data-season="{{ $season }}" onclick="setSeason('{{ $season }}', this)">{{ $season }}</button>
     @endforeach
     <div class="spacer"></div>
-    <div class="view-toggle-row">
-      <button class="view-btn active" onclick="setView('division', this)">Division View</button>
-      <button class="view-btn" onclick="setView('league', this)">League View</button>
-    </div>
+    <button class="view-btn active" onclick="setView('division', this)">Division View</button>
+    <button class="view-btn" onclick="setView('league', this)">League View</button>
   </div>
 
   <!-- LEGEND -->
@@ -788,14 +589,15 @@ window.__WNBA4CORE__ = {
       <div class="legend-dot" style="background: var(--ghost-text);"></div>
       <span>👻 Ghost — No Edge / Conflict</span>
     </div>
+    <div class="legend-item" style="margin-left:auto; font-size:11px; color:var(--gray-400);">
+      Qualifier: Losses × 2.5 &lt; Wins
+    </div>
   </div>
 
   <!-- TABLE AREA -->
-  <div class="table-scroll" aria-label="WNBA 4 Core standings">
-    <div id="table-area"></div>
-  </div>
+  <div id="table-area"></div>
 
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=5"></script>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=1"></script>
 @endsection

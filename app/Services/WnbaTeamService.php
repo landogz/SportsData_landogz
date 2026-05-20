@@ -62,22 +62,12 @@ class WnbaTeamService
      */
     public function franchisesForBoard(): array
     {
-        $dbTeams = $this->repository->forWnbaLeague()->keyBy('id');
-
-        $logoOverrides = config('wnba4core.team_logos', []);
-
-        return array_map(function (array $team) use ($dbTeams, $logoOverrides) {
+        return array_map(function (array $team) {
             $logo = null;
-            $override = $logoOverrides[$team['key']] ?? null;
-            if (! empty($override)) {
-                $logo = asset($override);
-            } else {
-                $dbId = $team['team_id'] ?? null;
-                if ($dbId && $dbTeams->has($dbId)) {
-                    $path = $dbTeams->get($dbId)->logo ?? null;
-                    if (! empty($path)) {
-                        $logo = asset($path);
-                    }
+            if (! empty($team['team_id'])) {
+                $row = $this->repository->forWnbaLeague()->firstWhere('id', $team['team_id']);
+                if ($row && ! empty($row->logo)) {
+                    $logo = asset($row->logo);
                 }
             }
 

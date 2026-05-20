@@ -63,28 +63,16 @@
     return rec.W + '-' + rec.L;
   }
 
-  function logoHtml(franchise, alt, logoUrl) {
-    const src = logoUrl || (franchise && franchise.logo);
-    if (!src) return '';
-    return '<img class="team-logo" src="' + src + '" alt="' + (alt || '') + '" onerror="this.style.display=\'none\'">';
+  function logoHtml(franchise, alt) {
+    if (!franchise || !franchise.logo) return '';
+    return '<img class="team-logo" src="' + franchise.logo + '" alt="' + (alt || '') + '" onerror="this.style.display=\'none\'">';
   }
 
-  function foePlayCell(franchiseKey, abbr, logoUrl) {
+  function foePlayCell(franchiseKey, abbr) {
     const f = franchiseKey ? FRANCHISE_BY_KEY[franchiseKey] : null;
     const a = abbr || (f ? f.abbr : '');
-    const logo = logoUrl || (f && f.logo);
-    if (!logo && !a) return '<div class="record-cell">—</div>';
-    return '<div class="foe-cell">' + logoHtml(f, a, logo) + '<span class="mini-abbr">' + a + '</span></div>';
-  }
-
-  function playOnCellHtml(target) {
-    if (!target) return '<div class="record-cell">—</div>';
-    const franchise = FRANCHISE_BY_KEY[target.key];
-    const logo = target.logo || (franchise && franchise.logo);
-    const date = BOARD.headerDate || '';
-    if (!logo) return '<div class="record-cell">—</div>';
-    return '<div class="playon-cell">' + logoHtml(franchise, target.abbr, logo) +
-      (date ? '<span class="playon-date">' + date + '</span>' : '') + '</div>';
+    if (!f && !a) return '<div class="record-cell">—</div>';
+    return '<div class="foe-cell">' + logoHtml(f, a) + '<span class="mini-abbr">' + a + '</span></div>';
   }
 
   function lineCell(teamKey) {
@@ -93,76 +81,15 @@
     return '<div class="line-cell">' + line + '</div>';
   }
 
-  function winPct(rec) {
-    const decided = rec.W + rec.L;
-    if (decided === 0) return null;
-    return (rec.W / decided) * 100;
-  }
-
-  function hasUsableLine(teamKey) {
-    const o = ODDS_BY_KEY[teamKey];
-    if (!o || o.line == null) return false;
-    const line = String(o.line).trim();
-    return line !== '' && line !== '—' && line !== '-';
-  }
-
-  /** Negative spread / ML = favorite; positive = dog. */
-  function isFavoriteFromLine(lineStr) {
-    const s = String(lineStr).trim();
-    const m = s.match(/^([+-]?\d+(?:\.\d+)?)/);
-    if (!m) return null;
-    const n = parseFloat(m[1]);
-    if (isNaN(n) || n === 0) return null;
-    return n < 0;
-  }
-
-  function playDirectionFromPct(pct) {
-    if (pct === null) return null;
-    if (pct > 50) return 'on';
-    if (pct < 50) return 'against';
-    return null;
-  }
-
-  /**
-   * Play On (>50%): row team logo. Play Against (<50%): foe logo.
-   * Home/Away: static situational (no line). Fav/Dog: need line + fav/dog match.
-   */
   function playOnTarget(teamKey) {
-    const odds = ODDS_BY_KEY[teamKey] || {};
-    const franchise = FRANCHISE_BY_KEY[teamKey];
-    const candidates = [
-      { split: 'Home', needsLine: false },
-      { split: 'Away', needsLine: false },
-      { split: 'Fav', needsLine: true, requireFavorite: true },
-      { split: 'Dog', needsLine: true, requireFavorite: false }
-    ];
-
-    for (let i = 0; i < candidates.length; i++) {
-      const c = candidates[i];
-      const rec = buildSplitRecord(teamKey, currentMonth, currentSeason, c.split);
-      if (qualifies(rec) !== '5series') continue;
-
-      if (c.needsLine) {
-        if (!hasUsableLine(teamKey)) continue;
-        const isFav = isFavoriteFromLine(odds.line);
-        if (isFav === null || isFav !== c.requireFavorite) continue;
-      }
-
-      const dir = playDirectionFromPct(winPct(rec));
-      if (dir === 'on' && franchise) {
-        return { key: teamKey, abbr: franchise.abbr, logo: franchise.logo };
-      }
-      if (dir === 'against' && odds.foe_key) {
-        const foe = FRANCHISE_BY_KEY[odds.foe_key];
-        return {
-          key: odds.foe_key,
-          abbr: odds.foe_abbr || (foe && foe.abbr),
-          logo: odds.foe_logo || (foe && foe.logo)
-        };
-      }
+    const splits = ['Home', 'Away', 'Fav', 'Dog'];
+    if (!splits.some(function (s) {
+      return qualifies(buildSplitRecord(teamKey, currentMonth, currentSeason, s)) === '5series';
+    })) {
+      return null;
     }
-
-    return null;
+    const o = ODDS_BY_KEY[teamKey];
+    return o && o.foe_key ? { key: o.foe_key, abbr: o.foe_abbr } : null;
   }
 
   function renderRecordCell(teamKey, splitType) {
@@ -209,7 +136,11 @@
     const odds = ODDS_BY_KEY[team.key] || {};
     const playOn = playOnTarget(team.key);
     const displayName = team.label || team.name || '';
-    const playOnHtml = playOnCellHtml(playOn);
+    let playOnHtml = '<div class="record-cell">—</div>';
+    if (playOn) {
+      playOnHtml = '<div class="playon-cell">' + logoHtml(FRANCHISE_BY_KEY[playOn.key], playOn.abbr) +
+        '<span class="mini-abbr">' + (playOn.abbr || '') + '</span></div>';
+    }
 
     return (
       '<div class="team-row' + ghostClass + '">' +
@@ -219,7 +150,7 @@
           '<div class="team-links"><a class="team-link" href="#">Stats</a> ' +
           '<a class="team-link" href="#">Schedule</a> <a class="team-link" href="#">Roster</a></div></div></div>' +
         lineCell(team.key) +
-        foePlayCell(odds.foe_key, odds.foe_abbr, odds.foe_logo) +
+        foePlayCell(odds.foe_key, odds.foe_abbr) +
         renderRecordCell(team.key, 'Home') +
         renderRecordCell(team.key, 'Fav') +
         renderRecordCell(team.key, 'Away') +

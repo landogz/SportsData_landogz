@@ -56,12 +56,6 @@ return [
         'western' => 'img/western_logo_wnba.png',
     ],
 
-    /** 4 Core team key => public path (overrides teams.logo when set). */
-    'team_logos' => [
-        'Portland' => 'img/WNBA/PORT.png',
-        'Toronto' => 'img/WNBA/TOR.png',
-    ],
-
     'status_images' => [
         'Win' => 'img/adds/money.png',
         'Loss' => 'img/adds/trash.png',

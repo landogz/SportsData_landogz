@@ -18,7 +18,7 @@ class Wnba4CoreOddsService
     /**
      * WNBA odds rows keyed by 4 Core team key (today / selected date).
      *
-     * @return array<string, array{line: string, foe_key: ?string, foe_abbr: ?string, foe_logo: ?string, status: ?string, status_image: ?string}>
+     * @return array<string, array{line: string, foe_key: ?string, foe_abbr: ?string, status: ?string, status_image: ?string}>
      */
     public function linesForDate(?string $date = null): array
     {
@@ -36,10 +36,6 @@ class Wnba4CoreOddsService
         );
 
         $byKey = [];
-        $logoByKey = [];
-        foreach ($this->teamService->franchisesForBoard() as $franchise) {
-            $logoByKey[$franchise['key']] = $franchise['logo'] ?? null;
-        }
 
         foreach ($pairs as $pair) {
             if (count($pair) < 2) {
@@ -64,7 +60,6 @@ class Wnba4CoreOddsService
                     'line' => $this->formatCurrentLine($row),
                     'foe_key' => $foeKey,
                     'foe_abbr' => $foeAbbr,
-                    'foe_logo' => $foeKey ? ($logoByKey[$foeKey] ?? null) : null,
                     'status' => $status,
                     'status_image' => $this->grading->statusImage($status),
                 ];
