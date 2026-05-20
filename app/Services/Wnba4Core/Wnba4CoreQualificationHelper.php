@@ -188,36 +188,6 @@ class Wnba4CoreQualificationHelper
     }
 
     /**
-     * @param  array<int, string>  $teamKeys
-     * @param  array<string, array<string, mixed>>  $oddsByKey
-     */
-    public function isFoePromotedActive(
-        string $playOnKey,
-        array $teamKeys,
-        string $month,
-        string $season,
-        array $rawGames,
-        array $oddsByKey
-    ): bool {
-        foreach ($teamKeys as $key) {
-            if ($key === $playOnKey) {
-                continue;
-            }
-
-            $odds = $oddsByKey[$key] ?? [];
-            if (($odds['foe_key'] ?? null) !== $playOnKey) {
-                continue;
-            }
-
-            if ($this->hadNegativePlayOn($key, $month, $season, $rawGames, $oddsByKey, false)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
      * @param  array<int, array<string, mixed>>  $rawGames
      * @param  array<string, array<string, mixed>>  $oddsByKey
      * @return array<int, string>

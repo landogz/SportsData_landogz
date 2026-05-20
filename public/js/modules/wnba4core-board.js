@@ -161,29 +161,23 @@
     return hadPositivePlayOnFor(teamKey, currentMonth, currentSeason, false);
   }
 
-  /** Foe appears in Actives when a negative qualifier's opponent is today's foe (e.g. Portland vs Indiana 3-9). */
-  function isFoePromotedActive(playOnKey) {
-    const allTeams = [...(TEAMS.eastern || []), ...(TEAMS.western || [])];
-    return allTeams.some(function (t) {
-      if (t.key === playOnKey) return false;
-      const odds = ODDS_BY_KEY[t.key];
-      if (!odds || odds.foe_key !== playOnKey) return false;
-      return hadNegativePlayOnFor(t.key, currentMonth, currentSeason, false);
-    });
-  }
-
-  /** Active Qualifiers: positive Play On on self, or Play On foe when negative qualifier faces them today. */
-  function hasActivePlayOn(teamKey) {
-    return hasPositivePlayOn(teamKey) || isFoePromotedActive(teamKey);
-  }
-
-  /** Negative 5-series only (fade this team — opponent is the play). */
+  /** Negative 5-series only (fade this team — Play On column shows today's foe). */
   function hasNegativePlayOnOnly(teamKey) {
     return hadNegativePlayOnFor(teamKey, currentMonth, currentSeason, false) && !hasPositivePlayOn(teamKey);
   }
 
+  /**
+   * Active Qualifiers row: positive Play On (own logo) or negative Play Against (foe logo on fading team's row).
+   */
+  function hasActivePlayOn(teamKey) {
+    if (hasPositivePlayOn(teamKey)) return true;
+    if (!hasNegativePlayOnOnly(teamKey)) return false;
+    const odds = ODDS_BY_KEY[teamKey] || {};
+    return !!odds.foe_key;
+  }
+
   function hasReverseOnly(teamKey) {
-    return hasNegativePlayOnOnly(teamKey);
+    return hadNegativePlayOnFor(teamKey, currentMonth, currentSeason, false) && !hasActivePlayOn(teamKey);
   }
 
   function shouldShowPlayOnDate(odds) {
@@ -191,14 +185,25 @@
     return odds.game_date <= BOARD_TODAY;
   }
 
-  /** Play On cell: own logo (positive or foe-promoted); hide date on future games. */
+  /** Play On cell: own logo (positive) or foe logo (negative); hide date on future games. */
   function playOnTarget(teamKey) {
     if (!hasActivePlayOn(teamKey)) return null;
+
+    const odds = ODDS_BY_KEY[teamKey] || {};
+
+    if (hasNegativePlayOnOnly(teamKey) && odds.foe_key) {
+      const foe = FRANCHISE_BY_KEY[odds.foe_key];
+      return {
+        key: odds.foe_key,
+        abbr: odds.foe_abbr || (foe && foe.abbr),
+        logo: odds.foe_logo || (foe && foe.logo),
+        showDate: shouldShowPlayOnDate(odds)
+      };
+    }
 
     const franchise = FRANCHISE_BY_KEY[teamKey];
     if (!franchise) return null;
 
-    const odds = ODDS_BY_KEY[teamKey] || {};
     return {
       key: teamKey,
       abbr: franchise.abbr,
@@ -426,7 +431,6 @@
     });
 
     const seasonForToday = ytdSeason;
-    const allTeams = [...(TEAMS.eastern || []), ...(TEAMS.western || [])];
 
     Object.keys(ODDS_BY_KEY).forEach(function (teamKey) {
       const odds = ODDS_BY_KEY[teamKey];
@@ -445,16 +449,8 @@
         return;
       }
 
-      if (isFoePromotedActive(teamKey)) {
-        const fading = allTeams.find(function (t) {
-          const o = ODDS_BY_KEY[t.key];
-          return o && o.foe_key === teamKey && hadNegativePlayOnFor(t.key, currentMonth, seasonForToday, false);
-        });
-        if (!fading) return;
-        const fadeOdds = ODDS_BY_KEY[fading.key];
-        const fadeStatus = fadeOdds && fadeOdds.status;
-        if (fadeStatus !== 'Win' && fadeStatus !== 'Loss') return;
-        if (fadeStatus === 'Win') losses++;
+      if (hadNegativePlayOnFor(teamKey, currentMonth, seasonForToday, false) && odds.foe_key) {
+        if (status === 'Win') losses++;
         else wins++;
       }
     });

@@ -22,7 +22,6 @@ class Wnba4CoreYtdService
         $wins = 0;
         $losses = 0;
         $ytdSeason = $seasonFilter === 'all' ? (string) date('Y') : $seasonFilter;
-        $teamKeys = array_keys($oddsByKey);
         $month = $this->currentMonthName();
 
         foreach ($rawGames as $game) {
@@ -97,32 +96,16 @@ class Wnba4CoreYtdService
                 continue;
             }
 
-            if (! $this->qualification->isFoePromotedActive($teamKey, $teamKeys, $month, $seasonForToday, $rawGames, $oddsByKey)) {
-                continue;
-            }
-
-            foreach ($teamKeys as $fadeKey) {
-                $fadeOdds = $oddsByKey[$fadeKey] ?? [];
-                if (($fadeOdds['foe_key'] ?? null) !== $teamKey) {
-                    continue;
-                }
-
-                if (! $this->qualification->hadNegativePlayOn($fadeKey, $month, $seasonForToday, $rawGames, $oddsByKey, false)) {
-                    continue;
-                }
-
-                $fadeStatus = $fadeOdds['status'] ?? null;
-                if ($fadeStatus !== 'Win' && $fadeStatus !== 'Loss') {
-                    continue;
-                }
-
-                if ($fadeStatus === 'Win') {
+            if (
+                $this->qualification->hadNegativePlayOn($teamKey, $month, $seasonForToday, $rawGames, $oddsByKey, false)
+                && ! $this->qualification->hadPositivePlayOn($teamKey, $month, $seasonForToday, $rawGames, $oddsByKey, false)
+                && ! empty($odds['foe_key'])
+            ) {
+                if ($status === 'Win') {
                     $losses++;
                 } else {
                     $wins++;
                 }
-
-                break;
             }
         }
 

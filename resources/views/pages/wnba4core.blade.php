@@ -750,5 +750,5 @@ window.__WNBA4CORE__ = {
   </div>
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=9"></script>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=10"></script>
 @endsection
