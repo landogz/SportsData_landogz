@@ -7,6 +7,7 @@
   const ODDS_BY_KEY = BOARD.oddsByKey || {};
   const STATUS_IMAGES = BOARD.statusImages || {};
   const CONFERENCE_LOGOS = BOARD.conferenceLogos || {};
+  const BOARD_TODAY = BOARD.boardDateToday || '';
 
   const FRANCHISE_BY_KEY = {};
   [...(TEAMS.eastern || []), ...(TEAMS.western || [])].forEach(function (t) {
@@ -63,33 +64,151 @@
     return rec.W + '-' + rec.L;
   }
 
-  function logoHtml(franchise, alt) {
-    if (!franchise || !franchise.logo) return '';
-    return '<img class="team-logo" src="' + franchise.logo + '" alt="' + (alt || '') + '" onerror="this.style.display=\'none\'">';
+  function winPct(rec) {
+    const decided = rec.W + rec.L;
+    if (decided === 0) return null;
+    return (rec.W / decided) * 100;
   }
 
-  function foePlayCell(franchiseKey, abbr) {
+  function hasUsableLine(teamKey) {
+    const o = ODDS_BY_KEY[teamKey];
+    if (!o || o.line == null) return false;
+    const line = String(o.line).trim();
+    return line !== '' && line !== '—' && line !== '-';
+  }
+
+  function isFavoriteFromLine(lineStr) {
+    const s = String(lineStr).trim();
+    const m = s.match(/^([+-]?\d+(?:\.\d+)?)/);
+    if (!m) return null;
+    const n = parseFloat(m[1]);
+    if (isNaN(n) || n === 0) return null;
+    return n < 0;
+  }
+
+  function playDirectionFromPct(pct) {
+    if (pct === null) return null;
+    if (pct > 50) return 'on';
+    if (pct < 50) return 'against';
+    return null;
+  }
+
+  /** All 5-series splits with direction (Home/Away static; Fav/Dog need line unless skipLineCheck). */
+  function qualifyingFiveSeries(teamKey, month, season, skipLineCheck) {
+    const m = month !== undefined ? month : currentMonth;
+    const s = season !== undefined ? season : currentSeason;
+    const odds = ODDS_BY_KEY[teamKey] || {};
+    const candidates = [
+      { split: 'Home', needsLine: false },
+      { split: 'Away', needsLine: false },
+      { split: 'Fav', needsLine: true, requireFavorite: true },
+      { split: 'Dog', needsLine: true, requireFavorite: false }
+    ];
+    const out = [];
+
+    candidates.forEach(function (c) {
+      const rec = buildSplitRecord(teamKey, m, s, c.split);
+      if (qualifies(rec) !== '5series') return;
+
+      if (c.needsLine && !skipLineCheck) {
+        if (!hasUsableLine(teamKey)) return;
+        const isFav = isFavoriteFromLine(odds.line);
+        if (isFav === null || isFav !== c.requireFavorite) return;
+      }
+
+      const dir = playDirectionFromPct(winPct(rec));
+      if (dir) out.push({ split: c.split, dir: dir, rec: rec });
+    });
+
+    return out;
+  }
+
+  function positiveSplitsFor(teamKey, month, season, skipLineCheck) {
+    return qualifyingFiveSeries(teamKey, month, season, skipLineCheck)
+      .filter(function (q) { return q.dir === 'on'; })
+      .map(function (q) { return q.split; });
+  }
+
+  function gameMatchesPositiveSplits(game, splits) {
+    if (!splits || !splits.length) return false;
+    return splits.some(function (split) {
+      if (split === 'Home') return game.home === true;
+      if (split === 'Away') return game.home === false;
+      if (split === 'Fav') return game.fav === true;
+      if (split === 'Dog') return game.fav === false;
+      return false;
+    });
+  }
+
+  function hadPositivePlayOnFor(teamKey, month, season, skipLineCheck) {
+    return qualifyingFiveSeries(teamKey, month, season, skipLineCheck)
+      .some(function (q) { return q.dir === 'on'; });
+  }
+
+  /** Marc: Active Qualifiers = positive Play On only (not reverse). */
+  function hasPositivePlayOn(teamKey) {
+    return hadPositivePlayOnFor(teamKey, currentMonth, currentSeason, false);
+  }
+
+  /** Reverse qualifier: 5-series but win % below 50% (play against — not shown in Play column). */
+  function hasReverseOnly(teamKey) {
+    const qs = qualifyingFiveSeries(teamKey);
+    return qs.length > 0 && !qs.some(function (q) { return q.dir === 'on'; });
+  }
+
+  function shouldShowPlayOnDate(odds) {
+    if (!odds || !odds.game_date || !BOARD_TODAY) return false;
+    return odds.game_date <= BOARD_TODAY;
+  }
+
+  /** Positive Play On only: team logo; hide date on future games. */
+  function playOnTarget(teamKey) {
+    if (!hasPositivePlayOn(teamKey)) return null;
+
+    const franchise = FRANCHISE_BY_KEY[teamKey];
+    if (!franchise) return null;
+
+    const odds = ODDS_BY_KEY[teamKey] || {};
+    return {
+      key: teamKey,
+      abbr: franchise.abbr,
+      logo: franchise.logo,
+      showDate: shouldShowPlayOnDate(odds)
+    };
+  }
+
+  function logoHtml(franchise, alt, logoUrl) {
+    const src = logoUrl || (franchise && franchise.logo);
+    if (!src) return '';
+    return '<img class="team-logo" src="' + src + '" alt="' + (alt || '') + '" onerror="this.style.display=\'none\'">';
+  }
+
+  function foePlayCell(franchiseKey, abbr, logoUrl) {
     const f = franchiseKey ? FRANCHISE_BY_KEY[franchiseKey] : null;
     const a = abbr || (f ? f.abbr : '');
-    if (!f && !a) return '<div class="record-cell">—</div>';
-    return '<div class="foe-cell">' + logoHtml(f, a) + '<span class="mini-abbr">' + a + '</span></div>';
+    const logo = logoUrl || (f && f.logo);
+    if (!logo && !a) return '<div class="record-cell">—</div>';
+    return '<div class="foe-cell">' + logoHtml(f, a, logo) + '<span class="mini-abbr">' + a + '</span></div>';
+  }
+
+  function playOnCellHtml(target) {
+    if (!target) return '<div class="record-cell">—</div>';
+    const franchise = FRANCHISE_BY_KEY[target.key];
+    const logo = target.logo || (franchise && franchise.logo);
+    if (!logo) return '<div class="record-cell">—</div>';
+
+    let dateHtml = '';
+    if (target.showDate && BOARD.headerDate) {
+      dateHtml = '<span class="playon-date">' + BOARD.headerDate + '</span>';
+    }
+
+    return '<div class="playon-cell">' + logoHtml(franchise, target.abbr, logo) + dateHtml + '</div>';
   }
 
   function lineCell(teamKey) {
     const o = ODDS_BY_KEY[teamKey];
     const line = o && o.line ? o.line : '—';
     return '<div class="line-cell">' + line + '</div>';
-  }
-
-  function playOnTarget(teamKey) {
-    const splits = ['Home', 'Away', 'Fav', 'Dog'];
-    if (!splits.some(function (s) {
-      return qualifies(buildSplitRecord(teamKey, currentMonth, currentSeason, s)) === '5series';
-    })) {
-      return null;
-    }
-    const o = ODDS_BY_KEY[teamKey];
-    return o && o.foe_key ? { key: o.foe_key, abbr: o.foe_abbr } : null;
   }
 
   function renderRecordCell(teamKey, splitType) {
@@ -110,22 +229,95 @@
     if (odds && odds.status && STATUS_IMAGES[odds.status]) {
       return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES[odds.status] + '" alt="' + odds.status + '"></div>';
     }
-    const home = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Home');
-    const away = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Away');
-    const fav = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Fav');
-    const dog = buildSplitRecord(teamKey, currentMonth, currentSeason, 'Dog');
-    const hasPlay = [home, away, fav, dog].some(function (r) { return qualifies(r) === '5series'; });
-    const onDeck = !hasPlay && [home, away, fav, dog].some(function (r) { return qualifies(r) === '4series'; });
-    const hasData = [home, away, fav, dog].some(function (r) { return r.total > 0; });
+
+    if (hasPositivePlayOn(teamKey)) {
+      return '<div class="status-cell"><span class="play-badge">Play On</span></div>';
+    }
+
+    const splits = ['Home', 'Away', 'Fav', 'Dog'];
+    const has4 = splits.some(function (s) {
+      return qualifies(buildSplitRecord(teamKey, currentMonth, currentSeason, s)) === '4series';
+    });
+    const hasData = splits.some(function (s) {
+      return buildSplitRecord(teamKey, currentMonth, currentSeason, s).total > 0;
+    });
+
+    if (hasReverseOnly(teamKey)) {
+      if (STATUS_IMAGES.Ghost) {
+        return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES.Ghost + '" alt="Ghost"></div>';
+      }
+      return '<div class="status-cell"><span class="ghost-icon">👻</span></div>';
+    }
+
     if (!hasData && STATUS_IMAGES.Ghost) {
       return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES.Ghost + '" alt="Ghost"></div>';
     }
-    if (hasPlay) return '<div class="status-cell"><span class="play-badge">Play On</span></div>';
-    if (onDeck) return '<div class="status-cell"><span class="on-deck-badge">On Deck</span></div>';
+    if (has4) return '<div class="status-cell"><span class="on-deck-badge">On Deck</span></div>';
     if (STATUS_IMAGES.Ghost) {
       return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES.Ghost + '" alt="Ghost"></div>';
     }
     return '<div class="status-cell"><span class="ghost-icon">👻</span></div>';
+  }
+
+  function formatGameDate(iso) {
+    if (!iso) return '—';
+    const p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    return p[1] + '/' + p[2];
+  }
+
+  function seasonScheduleRows(teamKey) {
+    return RAW_GAMES.filter(function (g) {
+      if (g.team !== teamKey) return false;
+      if (currentSeason !== 'all' && g.season !== currentSeason) return false;
+      return true;
+    }).sort(function (a, b) {
+      return String(a.date).localeCompare(String(b.date));
+    });
+  }
+
+  function openScheduleModal(team) {
+    const modal = document.getElementById('wnba-schedule-modal');
+    const title = document.getElementById('wnba-schedule-title');
+    const body = document.getElementById('wnba-schedule-body');
+    if (!modal || !title || !body) return;
+
+    const seasonLabel = currentSeason === 'all' ? 'All seasons' : currentSeason;
+    title.textContent = (team.label || team.key) + ' — ' + seasonLabel + ' Schedule';
+
+    const rows = seasonScheduleRows(team.key);
+    if (!rows.length) {
+      body.innerHTML = '<p class="wnba-schedule-empty">No games logged for this season yet.</p>';
+    } else {
+      let html = '<table class="wnba-schedule-table"><thead><tr>' +
+        '<th>Date</th><th>Foe</th><th>Score</th><th>ATS</th><th>H/A</th><th>F/D</th></tr></thead><tbody>';
+      rows.forEach(function (g) {
+        const isFuture = BOARD_TODAY && g.date > BOARD_TODAY;
+        const dateCell = isFuture
+          ? '<span class="wnba-schedule-future-date">TBD</span>'
+          : formatGameDate(g.date);
+        html += '<tr>' +
+          '<td>' + dateCell + '</td>' +
+          '<td>' + (g.vs || '—') + '</td>' +
+          '<td>' + (g.score || '—') + '</td>' +
+          '<td>' + (g.ats_result || '—') + '</td>' +
+          '<td>' + (g.home ? 'Home' : 'Away') + '</td>' +
+          '<td>' + (g.fav ? 'Fav' : 'Dog') + '</td>' +
+          '</tr>';
+      });
+      html += '</tbody></table>';
+      body.innerHTML = html;
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeScheduleModal() {
+    const modal = document.getElementById('wnba-schedule-modal');
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
   }
 
   function renderTeamRow(team) {
@@ -136,11 +328,7 @@
     const odds = ODDS_BY_KEY[team.key] || {};
     const playOn = playOnTarget(team.key);
     const displayName = team.label || team.name || '';
-    let playOnHtml = '<div class="record-cell">—</div>';
-    if (playOn) {
-      playOnHtml = '<div class="playon-cell">' + logoHtml(FRANCHISE_BY_KEY[playOn.key], playOn.abbr) +
-        '<span class="mini-abbr">' + (playOn.abbr || '') + '</span></div>';
-    }
+    const playOnHtml = playOnCellHtml(playOn);
 
     return (
       '<div class="team-row' + ghostClass + '">' +
@@ -148,9 +336,10 @@
           '<span class="team-abbr">' + team.abbr + '</span>' +
           '<div><div style="font-size:12px;font-weight:600;color:var(--gray-600);line-height:1.2">' + displayName + '</div>' +
           '<div class="team-links"><a class="team-link" href="#">Stats</a> ' +
-          '<a class="team-link" href="#">Schedule</a> <a class="team-link" href="#">Roster</a></div></div></div>' +
+          '<a class="team-link team-link-schedule" href="#" data-team-key="' + team.key + '">Schedule</a> ' +
+          '<a class="team-link" href="#">Roster</a></div></div></div>' +
         lineCell(team.key) +
-        foePlayCell(odds.foe_key, odds.foe_abbr) +
+        foePlayCell(odds.foe_key, odds.foe_abbr, odds.foe_logo) +
         renderRecordCell(team.key, 'Home') +
         renderRecordCell(team.key, 'Fav') +
         renderRecordCell(team.key, 'Away') +
@@ -175,20 +364,57 @@
     );
   }
 
-  function updateYtdDisplay() {
-    let wins = 0, losses = 0;
+  /**
+   * YTD scoreboard: +1 left box per W, +1 right box per L from Active Meat & Potatoes only.
+   */
+  function computeActiveMeatPotatoesYtd() {
+    let wins = 0;
+    let losses = 0;
+    const seasonFilter = currentSeason;
+    const ytdSeason = seasonFilter === 'all' ? String(new Date().getFullYear()) : seasonFilter;
+
     RAW_GAMES.forEach(function (g) {
-      if (currentSeason !== 'all' && g.season !== currentSeason) return;
+      if (g.season !== ytdSeason) return;
+      if (g.ats_result !== 'W' && g.ats_result !== 'L') return;
+
+      const splits = positiveSplitsFor(g.team, g.month, g.season, true);
+      if (!hadPositivePlayOnFor(g.team, g.month, g.season, true)) return;
+      if (!gameMatchesPositiveSplits(g, splits)) return;
+
       if (g.ats_result === 'W') wins++;
-      if (g.ats_result === 'L') losses++;
+      else losses++;
     });
+
+    const seasonForToday = ytdSeason;
+    Object.keys(ODDS_BY_KEY).forEach(function (teamKey) {
+      if (!hadPositivePlayOnFor(teamKey, currentMonth, seasonForToday, false)) return;
+
+      const odds = ODDS_BY_KEY[teamKey];
+      const status = odds.status;
+      if (status !== 'Win' && status !== 'Loss') return;
+
+      const gameDate = odds.game_date || '';
+      const alreadyLogged = RAW_GAMES.some(function (g) {
+        return g.team === teamKey && g.date === gameDate && (g.ats_result === 'W' || g.ats_result === 'L');
+      });
+      if (alreadyLogged) return;
+
+      if (status === 'Win') wins++;
+      else losses++;
+    });
+
+    return { wins: wins, losses: losses };
+  }
+
+  function updateYtdDisplay() {
+    const ytd = computeActiveMeatPotatoesYtd();
     const label = document.getElementById('ytd-label');
     const wEl = document.getElementById('ytd-wins');
     const lEl = document.getElementById('ytd-losses');
     const seasonLabel = currentSeason === 'all' ? String(new Date().getFullYear()) : currentSeason;
     if (label) label.textContent = seasonLabel + ' YTD';
-    if (wEl) wEl.textContent = wins;
-    if (lEl) lEl.textContent = losses;
+    if (wEl) wEl.textContent = ytd.wins;
+    if (lEl) lEl.textContent = ytd.losses;
   }
 
   function renderTable() {
@@ -199,15 +425,17 @@
     const allTeams = [...(TEAMS.eastern || []), ...(TEAMS.western || [])];
     allTeams.forEach(function (t) {
       const splits = ['Home', 'Away', 'Fav', 'Dog'];
-      const has5 = splits.some(function (s) {
-        return qualifies(buildSplitRecord(t.key, currentMonth, currentSeason, s)) === '5series';
-      });
       const has4 = splits.some(function (s) {
         return qualifies(buildSplitRecord(t.key, currentMonth, currentSeason, s)) === '4series';
       });
-      if (has5) all5.push(t);
-      else if (has4) all4.push(t);
-      else allOther.push(t);
+
+      if (hasPositivePlayOn(t.key)) {
+        all5.push(t);
+      } else if (has4) {
+        all4.push(t);
+      } else {
+        allOther.push(t);
+      }
     });
 
     let html = '';
@@ -229,6 +457,17 @@
       html += renderConference('Western', TEAMS.western || [], false, CONFERENCE_LOGOS.western);
     }
     area.innerHTML = html;
+
+    area.querySelectorAll('.team-link-schedule').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const key = link.getAttribute('data-team-key');
+        const franchise = FRANCHISE_BY_KEY[key];
+        if (franchise) openScheduleModal(franchise);
+      });
+    });
+
+    updateYtdDisplay();
   }
 
   window.setMonth = function (month, btn) {
@@ -262,6 +501,12 @@
     } else if (hd) {
       hd.textContent = new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit' });
     }
+
+    const scheduleClose = document.getElementById('wnba-schedule-close');
+    const scheduleBackdrop = document.getElementById('wnba-schedule-backdrop');
+    if (scheduleClose) scheduleClose.addEventListener('click', closeScheduleModal);
+    if (scheduleBackdrop) scheduleBackdrop.addEventListener('click', closeScheduleModal);
+
     updateYtdDisplay();
     renderTable();
   });

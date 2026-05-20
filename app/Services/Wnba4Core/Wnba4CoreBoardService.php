@@ -11,7 +11,8 @@ class Wnba4CoreBoardService
     public function __construct(
         protected WnbaTeamService $teamService,
         protected Wnba4CoreOddsService $oddsService,
-        protected Wnba4CoreGradingService $grading
+        protected Wnba4CoreGradingService $grading,
+        protected Wnba4CoreYtdService $ytdService
     ) {
     }
 
@@ -49,7 +50,6 @@ class Wnba4CoreBoardService
 
         $boardDate = Carbon::now('America/New_York')->toDateString();
         $ytdSeason = (string) Carbon::now('America/New_York')->year;
-        $ytd = $this->grading->ytdFromRawGames($ytdSeason);
 
         $rawGames = WnbaRawGame::query()
             ->orderByDesc('game_date')
@@ -57,6 +57,9 @@ class Wnba4CoreBoardService
             ->map(fn (WnbaRawGame $g) => $g->toFrontendArray())
             ->values()
             ->all();
+
+        $oddsByKey = $this->oddsService->linesForDate($boardDate);
+        $ytd = $this->ytdService->fromActiveMeatAndPotatoes($rawGames, $oddsByKey, $ytdSeason);
 
         $logoConfig = config('wnba4core.logos', []);
         $statusImages = [];
@@ -70,7 +73,7 @@ class Wnba4CoreBoardService
                 'western' => $western,
             ],
             'rawGames' => $rawGames,
-            'oddsByKey' => $this->oddsService->linesForDate($boardDate),
+            'oddsByKey' => $oddsByKey,
             'ytd' => [
                 'wins' => $ytd['wins'],
                 'losses' => $ytd['losses'],
@@ -83,6 +86,7 @@ class Wnba4CoreBoardService
             ],
             'statusImages' => $statusImages,
             'boardDate' => $boardDate,
+            'boardDateToday' => Carbon::now('America/New_York')->toDateString(),
             'headerDate' => Carbon::now('America/New_York')->format('m/d'),
         ];
     }

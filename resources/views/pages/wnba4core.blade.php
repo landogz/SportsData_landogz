@@ -10,6 +10,7 @@ window.__WNBA4CORE__ = {
   statusImages: @json($statusImages ?? []),
   conferenceLogos: @json($conferenceLogos ?? []),
   headerDate: @json($headerDate ?? now()->format('m/d')),
+  boardDateToday: @json($boardDateToday ?? now('America/New_York')->toDateString()),
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -309,6 +310,129 @@ window.__WNBA4CORE__ = {
     min-height: 28px;
   }
 
+  .playon-cell {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .playon-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray-600);
+    line-height: 1;
+  }
+
+  .team-link-schedule {
+    cursor: pointer;
+  }
+
+  .wnba-schedule-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .wnba-schedule-modal.is-open {
+    display: flex;
+  }
+
+  .wnba-schedule-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .wnba-schedule-panel {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    border: 2px solid var(--orange);
+    max-width: 520px;
+    width: 100%;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wnba-schedule-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .wnba-schedule-head h3 {
+    margin: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .wnba-schedule-close {
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  .wnba-schedule-body {
+    padding: 12px 16px;
+    overflow-y: auto;
+  }
+
+  .wnba-schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .wnba-schedule-table th,
+  .wnba-schedule-table td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .wnba-schedule-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+
+  .wnba-schedule-future-date {
+    color: var(--gray-400);
+    font-style: italic;
+  }
+
+  .wnba-schedule-empty {
+    margin: 0;
+    color: var(--gray-600);
+    font-size: 14px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll .conf-block {
+    min-width: 820px;
+  }
+
   .foe-cell .mini-abbr, .playon-cell .mini-abbr {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 12px;
@@ -514,15 +638,31 @@ window.__WNBA4CORE__ = {
   .spacer { flex: 1; }
 
   /* ── RESPONSIVE ── */
-  @@media (max-width: 900px) {
+  @@media (max-width: 768px) {
+    .header-inner {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "center center" "date ytd";
+      height: auto;
+      padding: 10px 12px;
+    }
+    .header-date { grid-area: date; }
+    .header-center { grid-area: center; }
+    .header-ytd { grid-area: ytd; }
+    .month-nav-inner {
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+    .month-btn { flex-shrink: 0; min-height: 44px; }
+    .controls { flex-direction: column; align-items: stretch; }
+    .controls .spacer { display: none; }
+    .legend { flex-direction: column; align-items: flex-start; }
+    .team-links .team-link:not(.team-link-schedule) { display: none; }
+    .table-scroll .conf-block { min-width: 700px; }
     .conf-header, .team-row {
-      grid-template-columns: 160px 1fr 1fr 1fr 1fr 80px;
+      grid-template-columns: 148px 46px 46px 46px 46px 46px 46px 50px 76px;
+      gap: 4px;
     }
-    .col-label:nth-child(n+6):not(:nth-child(7)):not(:last-child),
-    .record-cell:nth-child(n+6):not(:nth-child(7)):not(:last-child) {
-      display: none;
-    }
-    .header-inner { grid-template-columns: 100px 1fr 120px; }
   }
 </style>
 
@@ -589,15 +729,26 @@ window.__WNBA4CORE__ = {
       <div class="legend-dot" style="background: var(--ghost-text);"></div>
       <span>👻 Ghost — No Edge / Conflict</span>
     </div>
-    <div class="legend-item" style="margin-left:auto; font-size:11px; color:var(--gray-400);">
-      Qualifier: Losses × 2.5 &lt; Wins
-    </div>
   </div>
 
   <!-- TABLE AREA -->
-  <div id="table-area"></div>
+  <div class="table-scroll" aria-label="WNBA 4 Core standings">
+    <div id="table-area"></div>
+  </div>
 
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=1"></script>
+<!-- Season schedule modal -->
+<div id="wnba-schedule-modal" class="wnba-schedule-modal" aria-hidden="true" role="dialog" aria-labelledby="wnba-schedule-title">
+  <div id="wnba-schedule-backdrop" class="wnba-schedule-backdrop"></div>
+  <div class="wnba-schedule-panel">
+    <div class="wnba-schedule-head">
+      <h3 id="wnba-schedule-title">Schedule</h3>
+      <button type="button" id="wnba-schedule-close" class="wnba-schedule-close" aria-label="Close">&times;</button>
+    </div>
+    <div id="wnba-schedule-body" class="wnba-schedule-body"></div>
+  </div>
+</div>
+
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=8"></script>
 @endsection
