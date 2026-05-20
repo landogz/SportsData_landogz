@@ -529,6 +529,18 @@ window.__WNBA4CORE__ = {
     text-transform: uppercase;
   }
 
+  .play-against-badge {
+    background: var(--orange-dark);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
   .on-deck-badge {
     background: var(--gold);
     color: var(--black);
@@ -750,5 +762,5 @@ window.__WNBA4CORE__ = {
   </div>
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=10"></script>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=11"></script>
 @endsection

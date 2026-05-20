@@ -180,6 +180,17 @@
     return hadNegativePlayOnFor(teamKey, currentMonth, currentSeason, false) && !hasActivePlayOn(teamKey);
   }
 
+  /** Division view: today's foe of a negative fade (e.g. Portland when Indiana is Play Against). */
+  function isPlayOnFoeOfNegativeFade(playOnKey) {
+    const allTeams = [...(TEAMS.eastern || []), ...(TEAMS.western || [])];
+    return allTeams.some(function (t) {
+      if (t.key === playOnKey) return false;
+      const o = ODDS_BY_KEY[t.key];
+      if (!o || o.foe_key !== playOnKey) return false;
+      return hasNegativePlayOnOnly(t.key);
+    });
+  }
+
   function shouldShowPlayOnDate(odds) {
     if (!odds || !odds.game_date || !BOARD_TODAY) return false;
     return odds.game_date <= BOARD_TODAY;
@@ -265,7 +276,18 @@
       return '<div class="status-cell"><img class="status-img" src="' + STATUS_IMAGES[odds.status] + '" alt="' + odds.status + '"></div>';
     }
 
-    if (hasActivePlayOn(teamKey)) {
+    if (currentView === 'division') {
+      const oddsRow = ODDS_BY_KEY[teamKey] || {};
+      if (hasNegativePlayOnOnly(teamKey) && oddsRow.foe_key) {
+        return '<div class="status-cell"><span class="play-against-badge">Play Against</span></div>';
+      }
+      if (isPlayOnFoeOfNegativeFade(teamKey)) {
+        return '<div class="status-cell"><span class="play-badge">Play On</span></div>';
+      }
+      if (hasPositivePlayOn(teamKey)) {
+        return '<div class="status-cell"><span class="play-badge">Play On</span></div>';
+      }
+    } else if (hasActivePlayOn(teamKey)) {
       return '<div class="status-cell"><span class="play-badge">Play On</span></div>';
     }
 
