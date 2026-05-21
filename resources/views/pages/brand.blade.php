@@ -484,72 +484,127 @@
     font-weight: 700;
   }
 
-  /* ── 4 Core cards ── */
+  /* ── 4 Core (email-sender style) ── */
+  .sd-section--core {
+    background: var(--light);
+  }
+
   .sd-core-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    align-items: stretch;
   }
 
   .sd-core-card {
-    background: var(--white);
-    border: 1px solid #e5e5e5;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 2px solid #ea580c;
+    background-color: #fff7ed;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   }
 
-  .sd-core-card-head {
-    background: var(--charcoal);
-    color: var(--white);
-    padding: 16px 18px;
-    border-bottom: 3px solid var(--orange);
+  .sd-core-card--nba {
+    border-color: #ea580c;
+    background-color: #fff7ed;
   }
 
-  .sd-core-card-head h3 {
-    margin: 0;
-    font-size: 1.1rem;
-    color: var(--orange);
+  .sd-core-card--cfb {
+    border-color: #059669;
+    background-color: #ecfdf5;
   }
 
-  .sd-core-card-meta {
-    font-size: 11px;
-    color: var(--silver);
-    margin: 6px 0 0;
+  .sd-core-card--nfl {
+    border-color: #1e3a5f;
+    background-color: #f0f4f8;
+  }
+
+  .sd-core-card-banner {
+    background-color: #1f2937;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    padding: 12px 10px;
+    font-size: clamp(0.85rem, 1.6vw, 1rem);
+    font-weight: 700;
+    text-align: center;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   }
 
   .sd-core-card-body {
-    padding: 20px 18px;
+    padding: 14px 12px 16px;
+    font-size: 14px;
+    color: #111827;
     text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
-  .sd-core-scores {
+  .sd-core-date {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .sd-core-middle {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #111827;
+    padding: 8px 10px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    border: 1px dashed #e5e7eb;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .sd-core-ytd-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .sd-core-badges {
     display: flex;
     justify-content: center;
-    gap: 24px;
-    margin-top: 8px;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
-  .sd-core-score {
+  .sd-core-badge {
+    display: inline-block;
+    min-width: 40px;
+    padding: 8px 12px;
+    border-radius: 8px;
     text-align: center;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-weight: 700;
+    line-height: 1.2;
   }
 
-  .sd-core-score-num {
-    font-family: Georgia, serif;
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1;
+  .sd-core-badge--w {
+    background-color: #dcfce7;
+    border: 2px solid #16a34a;
+    color: #166534;
   }
 
-  .sd-core-score-num--w { color: #27AE60; }
-  .sd-core-score-num--l { color: #E74C3C; }
-
-  .sd-core-score-lbl {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin-top: 4px;
+  .sd-core-badge--l {
+    background-color: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #b91c1c;
   }
 
   .sd-core-footnote {
@@ -557,7 +612,10 @@
     margin-top: 28px;
     font-size: 13px;
     font-style: italic;
-    color: #666;
+    color: #6b7280;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   /* ── Site platform (deck) ── */
@@ -944,7 +1002,7 @@
     </div>
   </section>
 
-  <section class="sd-section sd-section--light" id="core">
+  <section class="sd-section sd-section--light sd-section--core" id="core">
     <div class="sd-wrap">
       <div class="sd-section-head">
         <p class="sd-section-label">The 4 Core Framework</p>
@@ -952,26 +1010,23 @@
       </div>
       <div class="sd-core-grid">
         @foreach($coreProducts as $product)
-        <article class="sd-core-card">
-          <div class="sd-core-card-head">
-            <h3>{{ $product['sport'] }}</h3>
-            <p class="sd-core-card-meta">{{ $product['meta'] }}</p>
-          </div>
+        <article class="sd-core-card sd-core-card--{{ $product['theme'] ?? 'nba' }}">
+          <div
+            class="sd-core-card-banner"
+            style="background-image:url('{{ asset($product['header_image'] ?? 'img/helmets/matchup.png') }}');"
+          >{{ $product['sport'] }}</div>
           <div class="sd-core-card-body">
-            <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#999;margin:0;">2026 YTD &bull; Wins / Loss</p>
-            <div class="sd-core-scores">
-              <div class="sd-core-score">
-                <div class="sd-core-score-num sd-core-score-num--w">{{ $product['wins'] }}</div>
-                <div class="sd-core-score-lbl">Wins</div>
-              </div>
-              <div class="sd-core-score">
-                <div class="sd-core-score-num sd-core-score-num--l">{{ $product['losses'] }}</div>
-                <div class="sd-core-score-lbl">Loss</div>
-              </div>
-            </div>
-            @if(!empty($product['note']))
-            <p style="margin-top:12px;font-size:13px;color:#666;">{{ $product['note'] }}</p>
+            @if(!empty($product['date']))
+            <p class="sd-core-date"><strong>Date:</strong> {{ $product['date'] }}</p>
             @endif
+            @if(!empty($product['middle']))
+            <p class="sd-core-middle">{!! $product['middle'] !!}</p>
+            @endif
+            <p class="sd-core-ytd-label">2026 YTD &middot; Wins / Loss</p>
+            <div class="sd-core-badges">
+              <span class="sd-core-badge sd-core-badge--w">{{ $product['wins'] }}</span>
+              <span class="sd-core-badge sd-core-badge--l">{{ $product['losses'] }}</span>
+            </div>
           </div>
         </article>
         @endforeach
