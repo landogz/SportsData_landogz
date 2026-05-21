@@ -11,6 +11,7 @@
   $voice = $b['voice'] ?? [];
   $contact = $b['contact'] ?? [];
   $mission = $b['mission'] ?? [];
+  $typography = $b['typography'] ?? [];
 @endphp
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Georgia&display=swap" rel="stylesheet">
@@ -135,27 +136,29 @@
   }
 
   .sd-hero-asset--knockout .sd-hero-asset-visual {
-    background: var(--white);
-    min-height: 110px;
-    padding: 16px;
-    border-radius: 2px;
+    background: transparent;
+    min-height: 100px;
+    padding: 0;
   }
 
   .sd-hero-asset--knockout .sd-hero-asset-visual img {
-    filter: none;
-    max-height: 88px;
+    max-height: 120px;
+    width: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
   }
 
   .sd-hero-asset--bar .sd-hero-asset-visual {
-    background: var(--white);
-    padding: 14px 20px;
-    border-radius: 2px;
-    min-height: auto;
+    background: transparent;
+    padding: 0;
+    min-height: 100px;
   }
 
   .sd-hero-asset--bar .sd-hero-asset-visual img {
-    max-height: 72px;
-    filter: none;
+    max-height: 120px;
+    width: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
   }
 
   .sd-hero-asset-tagline {
@@ -165,6 +168,17 @@
     color: var(--silver);
     margin: 0;
     line-height: 1.4;
+  }
+
+  .sd-hero-asset-subline {
+    font-family: Georgia, serif;
+    font-style: normal;
+    font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+    font-weight: 600;
+    color: var(--orange);
+    margin: 6px 0 0;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
   }
 
   @media (max-width: 768px) {
@@ -559,50 +573,69 @@
     font-size: clamp(1.5rem, 3.5vw, 2rem);
   }
 
+  .sd-section--site .sd-section-head {
+    border-bottom-color: var(--orange);
+  }
+
+  .sd-section--site .sd-section-title {
+    color: var(--white);
+  }
+
   .sd-features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 20px;
   }
 
-  .sd-feature {
-    background: var(--charcoal);
-    border: 2px solid var(--orange);
-    padding: clamp(18px, 3vw, 22px);
+  .sd-section--site .sd-feature {
+    background: var(--white);
+    border: 1px solid #e2e2e2;
+    border-top: 4px solid var(--orange);
+    padding: clamp(22px, 3vw, 28px);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    gap: 14px;
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.14);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
 
-  .sd-feature h3 {
+  .sd-section--site .sd-feature:hover {
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.18);
+    transform: translateY(-2px);
+  }
+
+  .sd-section--site .sd-feature h3 {
     margin: 0;
     font-family: Georgia, serif;
-    font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+    font-size: clamp(0.92rem, 1.8vw, 1.08rem);
     font-weight: 700;
     color: var(--orange);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    line-height: 1.3;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(242, 101, 34, 0.2);
   }
 
-  .sd-feature-desc {
+  .sd-section--site .sd-feature-desc {
     margin: 0;
     font-size: 14px;
-    color: var(--white);
-    line-height: 1.55;
+    color: var(--charcoal);
+    line-height: 1.6;
     flex: 1;
   }
 
-  .sd-feature-footnote {
+  .sd-section--site .sd-feature-footnote {
     margin: 0;
     font-family: Georgia, serif;
     font-size: 12px;
     font-style: italic;
-    color: var(--orange);
-    line-height: 1.5;
-    padding-top: 8px;
-    border-top: 1px solid rgba(242, 101, 34, 0.35);
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.55;
+    padding-top: 12px;
+    border-top: 1px solid #e8e8e8;
+    opacity: 0.92;
   }
 
   .sd-eco-grid {
@@ -828,6 +861,9 @@
             @endif
           </div>
           <p class="sd-hero-asset-tagline">&ldquo;{{ $asset['tagline'] }}&rdquo;</p>
+          @if(!empty($asset['subline']))
+          <p class="sd-hero-asset-subline">{{ $asset['subline'] }}</p>
+          @endif
         </div>
         @endforeach
       </aside>
@@ -898,11 +934,11 @@
       <div class="sd-type-grid">
         <div class="sd-type-card">
           <p class="sd-type-label">Georgia — Headlines &amp; Titles</p>
-          <p class="sd-type-sample-head">&ldquo;Every Edge Imaginable&rdquo;</p>
+          <p class="sd-type-sample-head">&ldquo;{{ $typography['headline_sample'] ?? 'May The Ball Bounce Our Way' }}&rdquo;</p>
         </div>
         <div class="sd-type-card">
           <p class="sd-type-label">Times New Roman — Body &amp; Descriptions</p>
-          <p class="sd-type-sample-body">Real-Time Odds &middot; Core Analytics &middot; Win Data</p>
+          <p class="sd-type-sample-body">{{ $typography['body_sample'] ?? 'Real-Time Odds · Core Analytics · Win Data' }}</p>
         </div>
       </div>
     </div>

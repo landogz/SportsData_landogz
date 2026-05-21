@@ -5,18 +5,26 @@ return [
         [
             'logo' => 'img/SportsData_NFL.png',
             'tagline' => 'Every Edge Imaginable',
+            'subline' => 'September thru December',
             'variant' => 'default',
         ],
         [
-            'logo' => 'img/SportsData_NFL.png',
+            'logo' => 'img/banner-img-2.png',
             'tagline' => 'Making Winning a Daily Habit',
+            'subline' => 'September thru December',
             'variant' => 'knockout',
         ],
         [
-            'logo' => 'img/SportsData_NFL.png',
+            'logo' => 'img/MLBGroupOrange.png',
             'tagline' => 'May The Ball Bounce Our Way',
+            'subline' => 'May thru August',
             'variant' => 'bar',
         ],
+    ],
+
+    'typography' => [
+        'headline_sample' => 'May The Ball Bounce Our Way',
+        'body_sample' => 'Real-Time Odds · Core Analytics · Win Data',
     ],
 
     'colors' => [
