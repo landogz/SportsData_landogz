@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('inmate_accounts', function (Blueprint $table) {
+            $table->string('payee_name')->nullable()->after('payment_amount');
+            $table->string('payee_email')->nullable()->after('payee_name');
+            $table->string('payee_mobile', 50)->nullable()->after('payee_email');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('inmate_accounts', function (Blueprint $table) {
+            $table->dropColumn(['payee_name', 'payee_email', 'payee_mobile']);
+        });
+    }
+};

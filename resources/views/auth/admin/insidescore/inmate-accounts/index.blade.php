@@ -61,6 +61,7 @@
                                     <th>SMS Exp</th>
                                     <th>Facility</th>
                                     <th>Corrlinks Account</th>
+                                    <th>2nd Corrlinks Account</th>
                                     <th>Pay date</th>
                                     <th>Pay method</th>
                                     <th class="text-end">Amount</th>
@@ -78,10 +79,18 @@
                                         <td>{{ $item->sms_exp_date ? $item->sms_exp_date->format('Y-m-d') : '—' }}</td>
                                         <td>{{ $item->inmateFacility?->name ?? '—' }}</td>
                                         <td>{{ $item->corrlinksAccount?->username ?? '—' }}</td>
+                                        <td>{{ $item->secondCorrlinksAccount?->username ?? '—' }}</td>
                                         <td>{{ $item->payment_date ? $item->payment_date->format('Y-m-d') : '—' }}</td>
                                         <td>{{ $item->payment_method ? ($paymentMethodChoices[$item->payment_method] ?? $item->payment_method) : '—' }}</td>
                                         <td class="text-end">{{ $item->payment_amount !== null ? number_format((float) $item->payment_amount, 2) : '—' }}</td>
                                         <td class="text-end actions-cell">
+                                            <button type="button"
+                                                class="btn btn-sm btn-outline-secondary btn-payment-history"
+                                                title="Payment history"
+                                                data-url="{{ route('inmate-accounts.payment-history', $item) }}"
+                                                data-name="{{ $item->name }}">
+                                                <i class="bi bi-clock-history me-1"></i> Payment history
+                                            </button>
                                             <a href="{{ route('inmate-accounts.edit', $item) }}" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
                                             <form action="{{ route('inmate-accounts.destroy', $item) }}" method="POST" class="d-inline insidescore-delete-form">
                                                 @csrf
@@ -91,7 +100,7 @@
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="12" class="text-center text-muted py-4">No inmate accounts yet. <a href="{{ route('inmate-accounts.create') }}">Add one</a>.</td></tr>
+                                    <tr><td colspan="13" class="text-center text-muted py-4">No inmate accounts yet. <a href="{{ route('inmate-accounts.create') }}">Add one</a>.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -102,9 +111,44 @@
     </div>
 </section>
 
+<div class="modal fade" id="paymentHistoryModal" tabindex="-1" aria-labelledby="paymentHistoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paymentHistoryModalLabel">Payment history</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="paymentHistoryModalBody">
+                <div class="text-center text-muted py-4">Loading…</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @push('scripts')
 <script>
 $(function() {
+    var paymentHistoryModalEl = document.getElementById('paymentHistoryModal');
+    var paymentHistoryModal = paymentHistoryModalEl ? new bootstrap.Modal(paymentHistoryModalEl) : null;
+
+    $(document).on('click', '.btn-payment-history', function() {
+        if (!paymentHistoryModal) return;
+        var $btn = $(this);
+        var url = $btn.data('url');
+        var name = $btn.data('name') || 'Account';
+        $('#paymentHistoryModalLabel').text('Payment history — ' + name);
+        $('#paymentHistoryModalBody').html('<div class="text-center py-4"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading…</span></div></div>');
+        paymentHistoryModal.show();
+        $.get(url).done(function(html) {
+            $('#paymentHistoryModalBody').html(html);
+        }).fail(function() {
+            $('#paymentHistoryModalBody').html('<p class="text-danger mb-0">Could not load payment history.</p>');
+        });
+    });
+
     $(document).on('submit', 'form.insidescore-delete-form', function(e) {
         e.preventDefault();
         var form = this;

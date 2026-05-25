@@ -731,6 +731,7 @@ Route::delete('/insidescore/inmate-facilities/{inmateFacility}', [InmateFaciliti
 Route::get('/insidescore/inmate-accounts', [InmateAccountsController::class, 'index'])->name('inmate-accounts.index')->middleware('auth');
 Route::get('/insidescore/inmate-accounts/create', [InmateAccountsController::class, 'create'])->name('inmate-accounts.create')->middleware('auth');
 Route::post('/insidescore/inmate-accounts', [InmateAccountsController::class, 'store'])->name('inmate-accounts.store')->middleware('auth');
+Route::get('/insidescore/inmate-accounts/{inmateAccount}/payment-history', [InmateAccountsController::class, 'paymentHistory'])->name('inmate-accounts.payment-history')->middleware('auth');
 Route::get('/insidescore/inmate-accounts/{inmateAccount}/edit', [InmateAccountsController::class, 'edit'])->name('inmate-accounts.edit')->middleware('auth');
 Route::put('/insidescore/inmate-accounts/{inmateAccount}', [InmateAccountsController::class, 'update'])->name('inmate-accounts.update')->middleware('auth');
 Route::delete('/insidescore/inmate-accounts/{inmateAccount}', [InmateAccountsController::class, 'destroy'])->name('inmate-accounts.destroy')->middleware('auth');

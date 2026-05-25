@@ -71,7 +71,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-3">
                                 <label for="inmate_facility_id" class="form-label">Inmate Facility</label>
                                 <select class="form-select @error('inmate_facility_id') is-invalid @enderror" id="inmate_facility_id" name="inmate_facility_id">
                                     <option value="">— Select —</option>
@@ -81,7 +81,7 @@
                                 </select>
                                 @error('inmate_facility_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-3">
                                 <label for="corrlinks_account_id" class="form-label">Corrlinks Account</label>
                                 <select class="form-select @error('corrlinks_account_id') is-invalid @enderror" id="corrlinks_account_id" name="corrlinks_account_id">
                                     <option value="">— Select —</option>
@@ -90,6 +90,16 @@
                                     @endforeach
                                 </select>
                                 @error('corrlinks_account_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="second_corrlinks_account_id" class="form-label">2nd Corrlinks Account</label>
+                                <select class="form-select @error('second_corrlinks_account_id') is-invalid @enderror" id="second_corrlinks_account_id" name="second_corrlinks_account_id">
+                                    <option value="">— Select —</option>
+                                    @foreach($corrlinksAccounts as $c)
+                                        <option value="{{ $c->id }}" {{ old('second_corrlinks_account_id') == $c->id ? 'selected' : '' }}>{{ $c->username }}</option>
+                                    @endforeach
+                                </select>
+                                @error('second_corrlinks_account_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
                         </div>
                         <div class="card-head mt-2 mb-3" style="border-radius:8px;"><i class="bi bi-credit-card me-2"></i>Payment</div>
@@ -113,6 +123,23 @@
                                 <label for="payment_amount" class="form-label">Amount</label>
                                 <input type="number" step="0.01" min="0" class="form-control @error('payment_amount') is-invalid @enderror" id="payment_amount" name="payment_amount" value="{{ old('payment_amount') }}" placeholder="0.00">
                                 @error('payment_amount')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="payee_name" class="form-label">Payee name</label>
+                                <input type="text" class="form-control @error('payee_name') is-invalid @enderror" id="payee_name" name="payee_name" value="{{ old('payee_name') }}">
+                                @error('payee_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="payee_email" class="form-label">Payee email</label>
+                                <input type="email" class="form-control @error('payee_email') is-invalid @enderror" id="payee_email" name="payee_email" value="{{ old('payee_email') }}">
+                                @error('payee_email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="payee_mobile" class="form-label">Payee mobile</label>
+                                <input type="text" class="form-control @error('payee_mobile') is-invalid @enderror" id="payee_mobile" name="payee_mobile" value="{{ old('payee_mobile') }}">
+                                @error('payee_mobile')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
                         </div>
                         <div class="mb-3">
@@ -139,6 +166,7 @@ $(function() {
     $('#sub_options').select2({ theme: 'bootstrap-5', placeholder: 'Select options...', allowClear: true, width: '100%' });
     $('#inmate_facility_id').select2({ theme: 'bootstrap-5', placeholder: '— Select —', allowClear: true, width: '100%' });
     $('#corrlinks_account_id').select2({ theme: 'bootstrap-5', placeholder: '— Select —', allowClear: true, width: '100%' });
+    $('#second_corrlinks_account_id').select2({ theme: 'bootstrap-5', placeholder: '— Select —', allowClear: true, width: '100%' });
 });
 </script>
 @endpush

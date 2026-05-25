@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\InmateAccount;
 use App\Models\InmateFacility;
 use App\Models\CorrlinksAccount;
+use App\Services\InmateAccounts\InmateAccountPaymentHistoryService;
 use Illuminate\Http\Request;
 
 class InmateAccountsController extends Controller
@@ -47,7 +48,7 @@ class InmateAccountsController extends Controller
 
     public function index()
     {
-        $items = InmateAccount::with(['inmateFacility', 'corrlinksAccount'])->orderBy('name')->get();
+        $items = InmateAccount::with(['inmateFacility', 'corrlinksAccount', 'secondCorrlinksAccount'])->orderBy('name')->get();
         $paymentMethodChoices = static::paymentMethodChoices();
 
         return view('auth.admin.insidescore.inmate-accounts.index', compact('items', 'paymentMethodChoices'));
@@ -81,11 +82,15 @@ class InmateAccountsController extends Controller
             'sms_number'            => 'nullable|string|max:50',
             'sms_exp_date'          => 'nullable|date',
             'inmate_facility_id'    => 'nullable|exists:inmate_facilities,id',
-            'corrlinks_account_id'  => 'nullable|exists:corrlinks_accounts,id',
+            'corrlinks_account_id'         => 'nullable|exists:corrlinks_accounts,id',
+            'second_corrlinks_account_id'  => 'nullable|exists:corrlinks_accounts,id|different:corrlinks_account_id',
             'remarks'               => 'nullable|string',
             'payment_date'          => 'nullable|date',
             'payment_method'        => 'nullable|string|in:' . implode(',', array_keys(static::paymentMethodChoices())),
             'payment_amount'        => 'nullable|numeric|min:0|max:99999999.99',
+            'payee_name'            => 'nullable|string|max:255',
+            'payee_email'           => 'nullable|email|max:255',
+            'payee_mobile'          => 'nullable|string|max:50',
         ]);
         if (isset($validated['sub_options']) && is_array($validated['sub_options'])) {
             $validated['sub_options'] = implode(', ', $validated['sub_options']);
@@ -96,7 +101,15 @@ class InmateAccountsController extends Controller
         if ($validated['payment_method'] === '') {
             $validated['payment_method'] = null;
         }
-        InmateAccount::create($validated);
+        if (empty($validated['corrlinks_account_id'])) {
+            $validated['corrlinks_account_id'] = null;
+        }
+        if (empty($validated['second_corrlinks_account_id'])) {
+            $validated['second_corrlinks_account_id'] = null;
+        }
+        $account = InmateAccount::create($validated);
+        app(InmateAccountPaymentHistoryService::class)->recordAfterCreate($account);
+
         return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account created successfully.');
     }
 
@@ -107,7 +120,17 @@ class InmateAccountsController extends Controller
         $subOptionChoices = static::subOptionChoices();
         $paymentMethodChoices = static::paymentMethodChoices();
 
-        return view('auth.admin.insidescore.inmate-accounts.edit', compact('inmateAccount', 'inmateFacilities', 'corrlinksAccounts', 'subOptionChoices', 'paymentMethodChoices'));
+        $inmateAccount->load(['paymentHistories.user']);
+        $paymentHistories = $inmateAccount->paymentHistories;
+
+        return view('auth.admin.insidescore.inmate-accounts.edit', compact(
+            'inmateAccount',
+            'inmateFacilities',
+            'corrlinksAccounts',
+            'subOptionChoices',
+            'paymentMethodChoices',
+            'paymentHistories'
+        ));
     }
 
     public function update(Request $request, InmateAccount $inmateAccount)
@@ -128,11 +151,15 @@ class InmateAccountsController extends Controller
             'sms_number'            => 'nullable|string|max:50',
             'sms_exp_date'          => 'nullable|date',
             'inmate_facility_id'    => 'nullable|exists:inmate_facilities,id',
-            'corrlinks_account_id'  => 'nullable|exists:corrlinks_accounts,id',
+            'corrlinks_account_id'         => 'nullable|exists:corrlinks_accounts,id',
+            'second_corrlinks_account_id'  => 'nullable|exists:corrlinks_accounts,id|different:corrlinks_account_id',
             'remarks'               => 'nullable|string',
             'payment_date'          => 'nullable|date',
             'payment_method'        => 'nullable|string|in:' . implode(',', array_keys(static::paymentMethodChoices())),
             'payment_amount'        => 'nullable|numeric|min:0|max:99999999.99',
+            'payee_name'            => 'nullable|string|max:255',
+            'payee_email'           => 'nullable|email|max:255',
+            'payee_mobile'          => 'nullable|string|max:50',
         ]);
         if (isset($validated['sub_options']) && is_array($validated['sub_options'])) {
             $validated['sub_options'] = implode(', ', $validated['sub_options']);
@@ -143,8 +170,31 @@ class InmateAccountsController extends Controller
         if ($validated['payment_method'] === '') {
             $validated['payment_method'] = null;
         }
+        if (empty($validated['corrlinks_account_id'])) {
+            $validated['corrlinks_account_id'] = null;
+        }
+        if (empty($validated['second_corrlinks_account_id'])) {
+            $validated['second_corrlinks_account_id'] = null;
+        }
+        $historyService = app(InmateAccountPaymentHistoryService::class);
+        $previousPayment = $inmateAccount->only(InmateAccountPaymentHistoryService::TRACKED_FIELDS);
+
         $inmateAccount->update($validated);
-        return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account updated successfully.');
+        $inmateAccount->refresh();
+        $historyService->recordAfterUpdate($inmateAccount, $previousPayment);
+
+        return redirect()->route('inmate-accounts.edit', $inmateAccount)->with('success', 'Inmate account updated successfully.');
+    }
+
+    public function paymentHistory(InmateAccount $inmateAccount)
+    {
+        $paymentHistories = $inmateAccount->paymentHistories()->with('user')->get();
+        $paymentMethodChoices = static::paymentMethodChoices();
+
+        return view('auth.admin.insidescore.inmate-accounts.partials.payment-history-table', compact(
+            'paymentHistories',
+            'paymentMethodChoices'
+        ));
     }
 
     public function destroy(InmateAccount $inmateAccount)

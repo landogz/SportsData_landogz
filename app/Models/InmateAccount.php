@@ -20,10 +20,14 @@ class InmateAccount extends Model
         'sms_exp_date',
         'inmate_facility_id',
         'corrlinks_account_id',
+        'second_corrlinks_account_id',
         'remarks',
         'payment_date',
         'payment_method',
         'payment_amount',
+        'payee_name',
+        'payee_email',
+        'payee_mobile',
     ];
 
     protected $casts = [
@@ -43,9 +47,19 @@ class InmateAccount extends Model
         return $this->belongsTo(CorrlinksAccount::class, 'corrlinks_account_id');
     }
 
+    public function secondCorrlinksAccount()
+    {
+        return $this->belongsTo(CorrlinksAccount::class, 'second_corrlinks_account_id');
+    }
+
     public function mailMessages()
     {
         return $this->belongsToMany(MailMessage::class, 'mail_message_recipients', 'inmate_account_id', 'mail_message_id')
             ->withTimestamps();
+    }
+
+    public function paymentHistories()
+    {
+        return $this->hasMany(InmateAccountPaymentHistory::class, 'inmate_account_id')->orderByDesc('created_at');
     }
 }
