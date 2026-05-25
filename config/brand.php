@@ -11,7 +11,7 @@ return [
         [
             'logo' => 'img/banner-img-2.png',
             'tagline' => 'Making Winning a Daily Habit',
-            'subline' => 'September thru December',
+            'subline' => 'January thru April',
             'variant' => 'knockout',
         ],
         [
