@@ -58,6 +58,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Force HTTPS for generated URLs (asset(), route(), url())
+    |--------------------------------------------------------------------------
+    |
+    | Set false when the site runs without a valid SSL certificate.
+    | Use APP_URL=http://your-domain.com and access the site over HTTP.
+    |
+    */
+    'force_https' => (bool) env('FORCE_HTTPS', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |
