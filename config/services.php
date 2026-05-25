@@ -30,10 +30,6 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
-    'experts' => [
-        'base_url' => env('EXPERTS_BASE_URL', 'http://18.235.249.51/sportsdata-experts'),
-    ],
-
     'donbest' => [
         'token' => env('DONBEST_TOKEN'),
         // DonBest v2: https://xml.donbest.com/v2/odds/{SPORT_ID}?token=... (not /v2/odds/{token})

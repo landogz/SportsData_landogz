@@ -389,7 +389,7 @@
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-3">
-										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ url('/expert-asset/assets/images/user-avatar/kthomas-sm.jpg') }}" alt="" style="width: 90px !important;" id="maincapper-image4">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
 									</div>
 									<div class="col-md-3">
 										<a href="#" id="CapperUrl3"><span class="team-name"><b  id="sdx3FirstName"></b><br><b  id="sdx3LastName"></b></span></a>
@@ -1414,9 +1414,9 @@
 						<img src="{{ asset('img/adds/magnifier.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
 					</li><br><br>
 					<li style="width: 80%; display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
-						<img src="{{ asset('img/adds/money.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;"> 
 						<strong style="text-align: center;">Spotlight Feature Not Off Losing Day</strong> 
-						<img src="{{ asset('img/adds/money.png') }}" alt="Money Icon" style="width: 45px; height: 45px;">
+						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;">
 					</li><br><br>
 					
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
@@ -1431,7 +1431,7 @@
 					</li><br><br>
 				</ul>
 				<div style="text-align:center;    margin-bottom: 20px;">
-					<a href="{{ url('/alltime') }}" target="_blank" style="text-decoration: none; color: #007bff;text-align:center;">{{ url('/alltime') }}</a>
+					<a href="https://sportsdata.com/alltime" target="_blank" style="text-decoration: none; color: #007bff;text-align:center;">https://sportsdata.com/alltime</a>
 				</div>
 			</div>
 			<!-- Modal Footer with Centered Content -->
@@ -1445,8 +1445,26 @@
     </div>
 </div>
 
-		   {{-- Layout already loads jQuery, clock, bootstrap, etc. — only extras not in default.blade.php --}}
+	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
+		   <!-- jQuery js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
+		   <!-- bootstrap js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/bootstrap.bundle.min.js"></script>
+		   <!-- owl carousel js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/owl.carousel.min.js"></script>
+		   <!-- live clock js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/clock.min.js"></script>
+		   <!-- appear js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery.appear.min.js"></script>
+		   <!-- odometer js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/odometer.min.js"></script>
+		   <!-- overlayScrollbars js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery.overlayScrollbars.min.js"></script>
+		   <!-- main script js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/main.js"></script>
+		   <!-- aos js -->
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/aos.js"></script>
+		   <!-- placing bet js -->
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/placing-bet.js"></script>
 
     <script>

@@ -451,28 +451,4 @@ class ProxyController extends Controller
                 ->header('Content-Type', 'text/html; charset=UTF-8');
         }
     }
-
-    /**
-     * Serve expert CDN images from the same origin (avoids mixed content on HTTPS pages).
-     */
-    public function expertAsset(string $path)
-    {
-        $path = ltrim(str_replace(['..', '\\'], '', $path), '/');
-        if ($path === '') {
-            abort(404);
-        }
-
-        $base = rtrim(config('services.experts.base_url', 'http://18.235.249.51/sportsdata-experts'), '/');
-        $response = Http::timeout(15)->get($base . '/' . $path);
-
-        if (!$response->successful()) {
-            abort(404);
-        }
-
-        $contentType = $response->header('Content-Type') ?: 'application/octet-stream';
-
-        return response($response->body(), 200)
-            ->header('Content-Type', $contentType)
-            ->header('Cache-Control', 'public, max-age=86400');
-    }
 }
