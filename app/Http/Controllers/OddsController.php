@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 
 
 use Carbon\Carbon;
+use App\Services\WnbaTeamService;
 
 class OddsController extends Controller
 {
@@ -54,9 +55,16 @@ class OddsController extends Controller
         $count = 0;
         $odd_arr = array();
         $odds = $this->getCompleteOddsDetails($league_id = $league_id, $sport_id = $sport_id, $sportsbook_id = $sportsbook_id, $default);
+        $wnbaTeamService = app(WnbaTeamService::class);
 
         // Loop Odds details
         foreach( $odds as $odd):
+            if ((int) $odd->league_id === 8) {
+                $wnbaLogo = $wnbaTeamService->logoPathForTeamName($odd->team_name ?? '');
+                if ($wnbaLogo !== null) {
+                    $odd['logo'] = $wnbaLogo;
+                }
+            }
             // Added event date formatted for display
             $event_date_formatted           = new Carbon($odd->event_datetime_input);
             $odd['event_date_formatted']    = $event_date_formatted->format('l m/j');

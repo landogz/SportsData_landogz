@@ -84,6 +84,21 @@ class WnbaTeamService
         }, $this->franchisesForDropdown());
     }
 
+    /**
+     * Public img path for WNBA teams with configured overrides (e.g. Portland Fire, Toronto).
+     */
+    public function logoPathForTeamName(?string $teamName): ?string
+    {
+        $key = $this->keyFromTeamName(trim((string) $teamName));
+        if ($key === null) {
+            return null;
+        }
+
+        $path = config('wnba4core.team_logos.' . $key);
+
+        return is_string($path) && $path !== '' ? $path : null;
+    }
+
     public function keyFromTeamName(string $teamName): ?string
     {
         $teamName = trim($teamName);

@@ -173,7 +173,7 @@ $highestCount++;
                             <span class="desktop-text14">{{ $odd_team_data->rot }}</span>
                         </div>
                         <div class="desktop-container19">
-                            <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
+                            <img src="{{ !empty($odd_team_data->logo) ? asset($odd_team_data->logo) : asset('img/noimage.png') }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
                             <span class="desktop-text15">
                                 <span>{{ $odd_team_data->team_name }}</span>
                                 @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))
@@ -509,7 +509,7 @@ $imageSrc = asset('/img/image.png');
                 </div>
                 @forelse ($odd as $odd_team_data)
                 <div class="page-container06">
-                    <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" class="page-image2" />
+                    <img src="{{ !empty($odd_team_data->logo) ? asset($odd_team_data->logo) : asset('img/noimage.png') }}" alt="{{ $odd_team_data->team_abbreviation }}" class="page-image2" />
                     <div class="page-container07">
                         <h1 class="page-text04">{{ $odd_team_data->team_name }}</h1>
                         <span class="page-text05">{{ $odd_team_data->rot }}
