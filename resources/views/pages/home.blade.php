@@ -1287,7 +1287,7 @@
                     <div class="col-xl-3 col-lg-6">
                         <div class="single-promotion">
                             <div class="single-promotion-img">
-                                <img src="{{ asset('img/last2.jpg') }}" alt="">
+                                <img src="{{ asset('img/last2_0526.png') }}" alt="">
                             </div>
                             <div class="part-text">
                                 <span class="sub-title">Print Publications</span>
