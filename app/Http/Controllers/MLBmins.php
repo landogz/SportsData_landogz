@@ -134,12 +134,10 @@ if (!Auth::check()) {
 }
 
 return view('pages.mlby', compact('combinedData'));
+}
+
+    public function indexTest()
+    {
+        return view('pages.mlb2mins-test');
     }
-
-
-
-
-
-
-    
 }
