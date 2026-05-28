@@ -175,7 +175,7 @@ Route::prefix('api/v1/wnba4core')->middleware('auth')->name('api.v1.wnba4core.')
 });
 
 Route::get('/mlb2mins', 'MLBmins@index');
-Route::get('/mlb2mins-test', 'MLBmins@indexTest');
+Route::get('/mlb2mins-test', 'MLBmins@indexTest')->name('mlb2mins-test.index');
 Route::get('/mlb2minsy', 'MLBmins@index1');
 
 // MLB 2026 — scraper-driven dashboard

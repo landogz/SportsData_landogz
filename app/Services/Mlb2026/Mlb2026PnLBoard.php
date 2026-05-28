@@ -51,11 +51,29 @@ class Mlb2026PnLBoard
         ]);
     }
 
+    public static function statsForDate(string $date): array
+    {
+        return self::aggregateForDate($date);
+    }
+
+    public static function statsForWeekContaining(string $date): array
+    {
+        $start = Carbon::parse($date)->startOfWeek(Carbon::MONDAY)->format('Y-m-d');
+        $end   = Carbon::parse($date)->endOfWeek(Carbon::SUNDAY)->format('Y-m-d');
+
+        return self::aggregateForRange($start, $end);
+    }
+
     private static function aggregateForDate(string $date): array
+    {
+        return self::aggregateForRange($date, $date);
+    }
+
+    private static function aggregateForRange(string $from, string $to): array
     {
         return self::aggregate(
             MlbQualifier::with('game')
-                ->whereDate('game_date', $date)
+                ->whereBetween('game_date', [$from, $to])
                 ->where('qualifies', true)
                 ->where('recertify_flag', false)
                 ->get()

@@ -1,0 +1,367 @@
+<?php
+
+namespace App\Services\Mlb2minsTest;
+
+use App\Models\MlbGame;
+use App\Models\MlbQualifier;
+use App\Models\MlbTeam;
+use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
+use App\Services\Mlb2026\Mlb2026PnLBoard;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+
+class Mlb2minsTestDataService
+{
+    private const DIVISION_ORDER = [
+        'AL East', 'AL Central', 'AL West',
+        'NL East', 'NL Central', 'NL West',
+    ];
+
+    private const TEAM_COLORS = [
+        'BAL' => '#DF4601', 'BOS' => '#BD3039', 'NYY' => '#0C2340', 'TB' => '#092C5C', 'TOR' => '#134A8E',
+        'CWS' => '#27251F', 'CLE' => '#00385D', 'DET' => '#0C2340', 'KC' => '#004687', 'MIN' => '#002B5C',
+        'HOU' => '#002D62', 'LAA' => '#BA0021', 'OAK' => '#003831', 'SEA' => '#0C2C56', 'TEX' => '#003278',
+        'ATL' => '#CE1141', 'MIA' => '#00A3E0', 'NYM' => '#002D72', 'PHI' => '#E81828', 'WSH' => '#AB0003',
+        'CHC' => '#0E3386', 'CIN' => '#C6011F', 'MIL' => '#12284B', 'PIT' => '#27251F', 'STL' => '#C41E3A',
+        'ARI' => '#A71930', 'COL' => '#333366', 'LAD' => '#005A9C', 'SD' => '#2F241D', 'SF' => '#FD5A1E',
+    ];
+
+    public function build(Request $request): array
+    {
+        $ctx = $this->viewContext($request);
+        $viewDate = $ctx['view_date'];
+        $isViewingToday = $ctx['is_viewing_today'];
+
+        $scoreboard = DB::table('mlb2026_scoreboard')
+            ->where('season_year', 2026)
+            ->first();
+
+        $teams = $this->buildTeamsMap();
+        $games = $this->buildGames($viewDate);
+        $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
+        $qualifications = $this->buildQualifications($viewDate);
+
+        $dailyStats = Mlb2026PnLBoard::statsForDate($viewDate);
+        $weeklyStats = Mlb2026PnLBoard::statsForWeekContaining($viewDate);
+
+        $seasonUnits = (float) ($scoreboard->season_units ?? 0);
+        $yesterdayUnits = (float) ($scoreboard->yesterday_units ?? 0);
+
+        return [
+            'games' => $games,
+            'teams' => $teams,
+            'divisionsOrder' => $this->divisionOrder($teams),
+            'mainBoard' => [
+                'nl' => Mlb2026MainBoardPresenter::rowsToApi($boards['nl']),
+                'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
+            ],
+            'qualifications' => $qualifications,
+            'viewDate' => $viewDate,
+            'calendarToday' => $ctx['today'],
+            'calendarYesterday' => $ctx['yesterday'],
+            'isViewingToday' => $isViewingToday,
+            'dayToggleLabel' => $isViewingToday ? "Y'Day" : 'Today',
+            'dateLabel' => Carbon::parse($viewDate)->format('m/d'),
+            'yesterdayDateLabel' => Carbon::parse($ctx['yesterday'])->format('m/d'),
+            'scoreboard' => $scoreboard,
+            'pnl' => [
+                'daily' => $dailyStats,
+                'weekly' => $weeklyStats,
+                'seasonUnits' => $seasonUnits,
+                'seasonDollars' => (int) round($seasonUnits * 100),
+                'yesterdayUnits' => $yesterdayUnits,
+                'yesterdayDollars' => (int) round($yesterdayUnits * 100),
+            ],
+            'routes' => [
+                'today' => route('mlb2mins-test.index'),
+                'yesterday' => route('mlb2mins-test.index', ['date' => 'yesterday']),
+                'mlb2026Today' => route('mlb2026.index'),
+                'mlb2026Yesterday' => route('mlb2026.index', ['date' => 'yesterday']),
+                'qualToday' => route('mlb2026.qualifications'),
+                'qualYesterday' => route('mlb2026.qualifications', ['date' => 'yesterday']),
+            ],
+        ];
+    }
+
+    /**
+     * @return array{today: string, yesterday: string, view_date: string, is_viewing_today: bool}
+     */
+    private function viewContext(Request $request): array
+    {
+        $today = Carbon::today()->format('Y-m-d');
+        $yesterday = Carbon::yesterday()->format('Y-m-d');
+        $d = $request->get('date');
+        $viewDate = ($d === $yesterday || $d === 'yesterday') ? $yesterday : $today;
+
+        return [
+            'today' => $today,
+            'yesterday' => $yesterday,
+            'view_date' => $viewDate,
+            'is_viewing_today' => $viewDate === $today,
+        ];
+    }
+
+    /**
+     * @return array<string, array{name: string, div: string, abbr: string, color: string, logo: string, logoUrl: string}>
+     */
+    private function buildTeamsMap(): array
+    {
+        $map = [];
+        $teams = MlbTeam::query()
+            ->where(function ($q) {
+                $q->whereNull('public_board_visible')->orWhere('public_board_visible', true);
+            })
+            ->orderBy('name')
+            ->get();
+
+        foreach ($teams as $team) {
+            $abbr = $this->normalizeAbbr($team->abbreviation ?: $team->team_id, $team->name);
+            $logoPath = $team->logo_path
+                ? (str_starts_with((string) $team->logo_path, '/') ? $team->logo_path : '/' . $team->logo_path)
+                : '/img/mlblogo/' . $abbr . '.png';
+            $name = $team->team_nickname ?: $team->name ?: $abbr;
+            $map[$abbr] = [
+                'name' => $name,
+                'div' => $team->division ?: 'Other',
+                'abbr' => $abbr,
+                'color' => self::TEAM_COLORS[$abbr] ?? '#4a5568',
+                'logo' => $this->logoInitials($name, $abbr),
+                'logoUrl' => $logoPath,
+            ];
+        }
+
+        return $map;
+    }
+
+    /**
+     * @param array<string, array{name: string, div: string}> $teams
+     * @return list<string>
+     */
+    private function divisionOrder(array $teams): array
+    {
+        $present = collect($teams)->pluck('div')->unique()->filter()->values()->all();
+        $ordered = array_values(array_intersect(self::DIVISION_ORDER, $present));
+        $extra = array_diff($present, $ordered);
+
+        return array_merge($ordered, array_values($extra));
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function buildGames(string $viewDate): array
+    {
+        $games = MlbGame::with(['homeTeam', 'awayTeam'])
+            ->whereDate('game_date', $viewDate)
+            ->orderBy('game_time')
+            ->get();
+
+        $qualifiers = MlbQualifier::query()
+            ->whereDate('game_date', $viewDate)
+            ->get()
+            ->groupBy('game_id');
+
+        return $games->map(function (MlbGame $game) use ($qualifiers) {
+            $gameQualifiers = $qualifiers->get($game->id, collect());
+            $awayQ = $gameQualifiers->firstWhere('team_id', $game->away_team_id);
+            $homeQ = $gameQualifiers->firstWhere('team_id', $game->home_team_id);
+
+            return [
+                'rot' => (int) ($game->event_id ?? $game->id),
+                'away' => $this->normalizeAbbr($game->awayTeam?->abbreviation, $game->awayTeam?->name),
+                'home' => $this->normalizeAbbr($game->homeTeam?->abbreviation, $game->homeTeam?->name),
+                'awayML' => (int) ($game->moneyline_away ?? 0),
+                'homeML' => (int) ($game->moneyline_home ?? 0),
+                'awayDayWeek' => $awayQ?->day_record ?? '0-0',
+                'homeDayWeek' => $homeQ?->day_record ?? '0-0',
+                'awaySiteDay' => $awayQ?->day_site_record ?? '0-0',
+                'homeSiteDay' => $homeQ?->day_site_record ?? '0-0',
+                'gameDesc' => ($game->score_away !== null && $game->score_home !== null)
+                    ? ((int) $game->score_away) . '-' . ((int) $game->score_home) . ' Game ' . ((int) ($game->game_number_in_series ?? 1))
+                    : 'Game ' . ((int) ($game->game_number_in_series ?? 1)),
+                'awaySeriesMRT' => $awayQ?->series_mrt_record ?? '0-0',
+                'homeSeriesMRT' => $homeQ?->series_mrt_record ?? '0-0',
+                'awaySeriesMRTb' => $this->extractMrtB($awayQ?->mrt_dual_display),
+                'homeSeriesMRTb' => $this->extractMrtB($homeQ?->mrt_dual_display),
+                'awaySeriesSite' => $awayQ?->series_site_record ?? '0-0',
+                'homeSeriesSite' => $homeQ?->series_site_record ?? '0-0',
+                'awayConv' => (int) ($awayQ?->conviction_score ?? 0),
+                'homeConv' => (int) ($homeQ?->conviction_score ?? 0),
+                'awayMRTs' => [
+                    'dayWeek' => $awayQ?->day_record ?? '0-0',
+                    'siteDay' => $awayQ?->day_site_record ?? '0-0',
+                    'gameNum' => $awayQ?->game_number_record ?? '0-0',
+                    'seriesSite' => $awayQ?->series_site_record ?? '0-0',
+                ],
+                'homeMRTs' => [
+                    'dayWeek' => $homeQ?->day_record ?? '0-0',
+                    'siteDay' => $homeQ?->day_site_record ?? '0-0',
+                    'gameNum' => $homeQ?->game_number_record ?? '0-0',
+                    'seriesSite' => $homeQ?->series_site_record ?? '0-0',
+                ],
+            ];
+        })->values()->all();
+    }
+
+    /**
+     * @return array{good: list<array>, bad: list<array>, misc: list<array>, ugly: list<array>}
+     */
+    private function buildQualifications(string $viewDate): array
+    {
+        $with = ['team', 'game.homeTeam', 'game.awayTeam'];
+
+        $good = MlbQualifier::with($with)
+            ->whereDate('game_date', $viewDate)
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->where('direction', 'good')
+            ->orderByDesc('conviction_score')
+            ->get();
+
+        $bad = MlbQualifier::with($with)
+            ->whereDate('game_date', $viewDate)
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->where('direction', 'bad')
+            ->orderByDesc('conviction_score')
+            ->get();
+
+        $misc = MlbQualifier::with($with)
+            ->whereDate('game_date', $viewDate)
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->where('direction', 'misc')
+            ->orderByDesc('conviction_score')
+            ->get();
+
+        $isUgly = fn (MlbQualifier $q) => $this->qualifierHasUglyPattern($q);
+        $ugly = $good->filter($isUgly)
+            ->merge($bad->filter($isUgly))
+            ->merge($misc->filter($isUgly))
+            ->unique('id')
+            ->values();
+
+        return [
+            'good' => $this->mapQualifierCollection($good->reject($isUgly)->values()),
+            'bad' => $this->mapQualifierCollection($bad->reject($isUgly)->values()),
+            'misc' => $this->mapQualifierCollection($misc->reject($isUgly)->values()),
+            'ugly' => $this->mapQualifierCollection($ugly),
+        ];
+    }
+
+    /**
+     * @param Collection<int, MlbQualifier> $rows
+     * @return list<array<string, mixed>>
+     */
+    private function mapQualifierCollection(Collection $rows): array
+    {
+        return $rows->map(fn (MlbQualifier $q) => $this->mapQualifier($q))->values()->all();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function mapQualifier(MlbQualifier $q): array
+    {
+        $team = $q->team;
+        $abbr = $this->normalizeAbbr($team?->abbreviation ?? $q->team_id, $team?->name);
+        $ml = $this->resolveMoneyline($q);
+        $game = $q->game;
+        $gameDesc = '—';
+        if ($game) {
+            if ($game->score_away !== null && $game->score_home !== null) {
+                $gameDesc = ((int) $game->score_away) . '-' . ((int) $game->score_home)
+                    . ' Game ' . ((int) ($game->game_number_in_series ?? 1));
+            } else {
+                $gameDesc = 'Game ' . ((int) ($game->game_number_in_series ?? 1));
+            }
+        }
+
+        return [
+            'team' => $abbr,
+            'ml' => $ml ?? 0,
+            'dayWk' => $q->day_record ?? '0-0',
+            'siteDy' => $q->day_site_record ?? '0-0',
+            'serMRT' => $q->series_mrt_record ?? '0-0',
+            'serMRTb' => $this->extractMrtB($q->mrt_dual_display),
+            'serSite' => $q->series_site_record ?? '0-0',
+            'conv' => (int) ($q->conviction_score ?? 0),
+            'gameDesc' => $gameDesc,
+            'direction' => $q->direction,
+            'lane' => $q->direction,
+            'gameResult' => $q->teamResultCode(),
+        ];
+    }
+
+    private function resolveMoneyline(MlbQualifier $q): ?int
+    {
+        if ($q->relationLoaded('game') && $q->game) {
+            if ($q->site === 'home' && $q->game->moneyline_home !== null) {
+                return (int) $q->game->moneyline_home;
+            }
+            if ($q->site === 'away' && $q->game->moneyline_away !== null) {
+                return (int) $q->game->moneyline_away;
+            }
+        }
+
+        return $q->moneyline !== null ? (int) $q->moneyline : null;
+    }
+
+    private function qualifierHasUglyPattern(MlbQualifier $q): bool
+    {
+        $blob = implode(' ', array_filter([
+            strip_tags((string) $q->day_record),
+            strip_tags((string) $q->day_site_record),
+            strip_tags((string) $q->game_number_record),
+            strip_tags((string) $q->series_mrt_record),
+            strip_tags((string) $q->series_site_record),
+            strip_tags((string) $q->mrt_dual_display),
+        ]));
+
+        return (bool) preg_match('/\b(20-\d{1,2}|\d{1,2}-20)\b/', $blob);
+    }
+
+    private function normalizeAbbr(?string $abbr, ?string $fallbackName = null): string
+    {
+        $value = strtoupper(trim((string) $abbr));
+        if ($value === '' && $fallbackName) {
+            $value = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $fallbackName), 0, 3));
+        }
+
+        return match ($value) {
+            'TBR', 'TAM' => 'TB',
+            'KCR' => 'KC',
+            'SDP' => 'SD',
+            'SFG' => 'SF',
+            'WSN' => 'WSH',
+            default => $value,
+        };
+    }
+
+    private function extractMrtB(?string $mrtDual): string
+    {
+        if (! is_string($mrtDual) || trim($mrtDual) === '') {
+            return '0-0';
+        }
+        $parts = preg_split('/\|/', strip_tags($mrtDual));
+        if (is_array($parts) && isset($parts[1])) {
+            $candidate = trim($parts[1]);
+
+            return $candidate !== '' ? $candidate : '0-0';
+        }
+
+        return '0-0';
+    }
+
+    private function logoInitials(string $name, string $abbr): string
+    {
+        $parts = preg_split('/\s+/', trim($name));
+        if (count($parts) >= 2) {
+            return strtoupper(substr($parts[0], 0, 1) . substr($parts[1], 0, 1));
+        }
+
+        return strlen($abbr) >= 2 ? substr($abbr, 0, 2) : $abbr;
+    }
+}

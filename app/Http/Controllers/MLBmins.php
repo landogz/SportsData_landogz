@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Mlb2minsTest\Mlb2minsTestDataService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Illuminate\Support\Facades\Auth;
@@ -136,8 +137,10 @@ if (!Auth::check()) {
 return view('pages.mlby', compact('combinedData'));
 }
 
-    public function indexTest()
+    public function indexTest(Request $request, Mlb2minsTestDataService $dataService)
     {
-        return view('pages.mlb2mins-test');
+        return view('pages.mlb2mins-test', [
+            'mlb2minsTestData' => $dataService->build($request),
+        ]);
     }
 }
