@@ -64,6 +64,32 @@ class Mlb2026PnLBoard
         return self::aggregateForRange($start, $end);
     }
 
+    /**
+     * Daily + weekly P&L for a view date in one qualifier query (week range).
+     *
+     * @return array{daily: array{w:int,l:int,units:float}, weekly: array{w:int,l:int,units:float}}
+     */
+    public static function statsForViewDate(string $viewDate): array
+    {
+        $start = Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY)->format('Y-m-d');
+        $end   = Carbon::parse($viewDate)->endOfWeek(Carbon::SUNDAY)->format('Y-m-d');
+
+        $quals = MlbQualifier::with('game')
+            ->whereBetween('game_date', [$start, $end])
+            ->where('qualifies', true)
+            ->where('recertify_flag', false)
+            ->get();
+
+        $daily = $quals->filter(static function (MlbQualifier $q) use ($viewDate) {
+            return $q->game_date?->format('Y-m-d') === $viewDate;
+        });
+
+        return [
+            'daily'  => self::aggregate($daily),
+            'weekly' => self::aggregate($quals),
+        ];
+    }
+
     private static function aggregateForDate(string $date): array
     {
         return self::aggregateForRange($date, $date);

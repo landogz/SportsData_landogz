@@ -10,6 +10,7 @@ use App\Services\Mlb2026\Mlb2026PnLBoard;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class Mlb2minsTestDataService
@@ -32,19 +33,46 @@ class Mlb2minsTestDataService
     {
         $ctx = $this->viewContext($request);
         $viewDate = $ctx['view_date'];
+
+        return Cache::remember(
+            'mlb2mins_test:' . $viewDate,
+            now()->addSeconds(60),
+            fn () => $this->buildPayload($ctx, $viewDate)
+        );
+    }
+
+    /**
+     * @param array{today: string, yesterday: string, view_date: string, is_viewing_today: bool} $ctx
+     */
+    private function buildPayload(array $ctx, string $viewDate): array
+    {
         $isViewingToday = $ctx['is_viewing_today'];
 
         $scoreboard = DB::table('mlb2026_scoreboard')
             ->where('season_year', 2026)
             ->first();
 
-        $teams = $this->buildTeamsMap();
-        $games = $this->buildGames($viewDate);
-        $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
-        $qualifications = $this->buildQualifications($viewDate);
+        $teams = Cache::remember('mlb2mins_test:teams', now()->addHour(), fn () => $this->buildTeamsMap());
 
-        $dailyStats = Mlb2026PnLBoard::statsForDate($viewDate);
-        $weeklyStats = Mlb2026PnLBoard::statsForWeekContaining($viewDate);
+        $qualifiers = MlbQualifier::query()
+            ->with(['team', 'game.homeTeam', 'game.awayTeam'])
+            ->whereDate('game_date', $viewDate)
+            ->get();
+
+        $qualifiersByGame = $qualifiers->groupBy('game_id');
+        $games = $this->buildGames($viewDate, $qualifiersByGame);
+        $qualifications = $this->buildQualificationsFromCollection($qualifiers);
+        $pnlStats = Mlb2026PnLBoard::statsForViewDate($viewDate);
+
+        // Full 30-team matrix only when there are no scheduled games (off-days / empty slate).
+        $mainBoard = ['nl' => [], 'al' => []];
+        if ($games === []) {
+            $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
+            $mainBoard = [
+                'nl' => Mlb2026MainBoardPresenter::rowsToApi($boards['nl']),
+                'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
+            ];
+        }
 
         $seasonUnits = (float) ($scoreboard->season_units ?? 0);
         $yesterdayUnits = (float) ($scoreboard->yesterday_units ?? 0);
@@ -53,10 +81,7 @@ class Mlb2minsTestDataService
             'games' => $games,
             'teams' => $teams,
             'divisionsOrder' => $this->divisionOrder($teams),
-            'mainBoard' => [
-                'nl' => Mlb2026MainBoardPresenter::rowsToApi($boards['nl']),
-                'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
-            ],
+            'mainBoard' => $mainBoard,
             'qualifications' => $qualifications,
             'viewDate' => $viewDate,
             'calendarToday' => $ctx['today'],
@@ -67,8 +92,8 @@ class Mlb2minsTestDataService
             'yesterdayDateLabel' => Carbon::parse($ctx['yesterday'])->format('m/d'),
             'scoreboard' => $scoreboard,
             'pnl' => [
-                'daily' => $dailyStats,
-                'weekly' => $weeklyStats,
+                'daily' => $pnlStats['daily'],
+                'weekly' => $pnlStats['weekly'],
                 'seasonUnits' => $seasonUnits,
                 'seasonDollars' => (int) round($seasonUnits * 100),
                 'yesterdayUnits' => $yesterdayUnits,
@@ -114,7 +139,7 @@ class Mlb2minsTestDataService
                 $q->whereNull('public_board_visible')->orWhere('public_board_visible', true);
             })
             ->orderBy('name')
-            ->get();
+            ->get(['team_id', 'name', 'team_nickname', 'abbreviation', 'logo_path', 'division']);
 
         foreach ($teams as $team) {
             $abbr = $this->normalizeAbbr($team->abbreviation ?: $team->team_id, $team->name);
@@ -149,22 +174,18 @@ class Mlb2minsTestDataService
     }
 
     /**
+     * @param Collection<int|string, Collection<int, MlbQualifier>> $qualifiersByGame
      * @return list<array<string, mixed>>
      */
-    private function buildGames(string $viewDate): array
+    private function buildGames(string $viewDate, Collection $qualifiersByGame): array
     {
         $games = MlbGame::with(['homeTeam', 'awayTeam'])
             ->whereDate('game_date', $viewDate)
             ->orderBy('game_time')
             ->get();
 
-        $qualifiers = MlbQualifier::query()
-            ->whereDate('game_date', $viewDate)
-            ->get()
-            ->groupBy('game_id');
-
-        return $games->map(function (MlbGame $game) use ($qualifiers) {
-            $gameQualifiers = $qualifiers->get($game->id, collect());
+        return $games->map(function (MlbGame $game) use ($qualifiersByGame) {
+            $gameQualifiers = $qualifiersByGame->get($game->id, collect());
             $awayQ = $gameQualifiers->firstWhere('team_id', $game->away_team_id);
             $homeQ = $gameQualifiers->firstWhere('team_id', $game->home_team_id);
 
@@ -206,47 +227,27 @@ class Mlb2minsTestDataService
     }
 
     /**
+     * @param Collection<int, MlbQualifier> $qualifiers
      * @return array{good: list<array>, bad: list<array>, misc: list<array>, ugly: list<array>}
      */
-    private function buildQualifications(string $viewDate): array
+    private function buildQualificationsFromCollection(Collection $qualifiers): array
     {
-        $with = ['team', 'game.homeTeam', 'game.awayTeam'];
-
-        $good = MlbQualifier::with($with)
-            ->whereDate('game_date', $viewDate)
-            ->where('qualifies', true)
-            ->where('recertify_flag', false)
-            ->where('direction', 'good')
-            ->orderByDesc('conviction_score')
-            ->get();
-
-        $bad = MlbQualifier::with($with)
-            ->whereDate('game_date', $viewDate)
-            ->where('qualifies', true)
-            ->where('recertify_flag', false)
-            ->where('direction', 'bad')
-            ->orderByDesc('conviction_score')
-            ->get();
-
-        $misc = MlbQualifier::with($with)
-            ->whereDate('game_date', $viewDate)
-            ->where('qualifies', true)
-            ->where('recertify_flag', false)
-            ->where('direction', 'misc')
-            ->orderByDesc('conviction_score')
-            ->get();
-
-        $isUgly = fn (MlbQualifier $q) => $this->qualifierHasUglyPattern($q);
-        $ugly = $good->filter($isUgly)
-            ->merge($bad->filter($isUgly))
-            ->merge($misc->filter($isUgly))
-            ->unique('id')
+        $eligible = $qualifiers
+            ->filter(fn (MlbQualifier $q) => $q->qualifies && ! $q->recertify_flag)
+            ->sortByDesc('conviction_score')
             ->values();
 
+        $isUgly = fn (MlbQualifier $q) => $this->qualifierHasUglyPattern($q);
+
+        $good = $eligible->where('direction', 'good')->reject($isUgly)->values();
+        $bad = $eligible->where('direction', 'bad')->reject($isUgly)->values();
+        $misc = $eligible->where('direction', 'misc')->reject($isUgly)->values();
+        $ugly = $eligible->filter($isUgly)->unique('id')->values();
+
         return [
-            'good' => $this->mapQualifierCollection($good->reject($isUgly)->values()),
-            'bad' => $this->mapQualifierCollection($bad->reject($isUgly)->values()),
-            'misc' => $this->mapQualifierCollection($misc->reject($isUgly)->values()),
+            'good' => $this->mapQualifierCollection($good),
+            'bad' => $this->mapQualifierCollection($bad),
+            'misc' => $this->mapQualifierCollection($misc),
             'ugly' => $this->mapQualifierCollection($ugly),
         ];
     }

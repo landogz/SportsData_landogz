@@ -130,8 +130,9 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .row-orange{background:var(--orange-pale)!important;border-left:4px solid var(--orange)}
 
 /* HOVER TOOLTIP */
-.hover-tooltip{display:none;position:absolute;background:#fff;border:1.5px solid var(--border);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:12px;z-index:300;min-width:200px;left:60px;top:100%;font-size:12px}
+.hover-tooltip{display:none;position:absolute;background:#fff;border:1.5px solid var(--border);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:12px;z-index:300;min-width:220px;left:50px;top:calc(100% + 4px);font-size:12px;pointer-events:none}
 .team-row:hover .hover-tooltip{display:block}
+.team-row:hover{z-index:20}
 .tooltip-head{font-weight:700;color:var(--brown);margin-bottom:6px;font-family:'Barlow Condensed',sans-serif;font-size:14px}
 .tooltip-row{display:flex;justify-content:space-between;gap:20px;padding:2px 0;border-bottom:1px solid #f0ece6}
 .tooltip-cat{color:var(--text2)}
@@ -619,12 +620,17 @@ function convBadge(conv){
 function buildDivisionBoard(){
   const board=document.getElementById('divisionBoard');
   if(!board)return;
+  // Source layout: game rows (away + home) with Category W-L hover tooltips
+  if(GAMES.length){
+    buildDivisionBoardFromGames(board);
+    return;
+  }
   const mb=MAIN_BOARD;
   if((mb.nl&&mb.nl.length)||(mb.al&&mb.al.length)){
     buildDivisionBoardFromMainBoard(board,mb);
     return;
   }
-  buildDivisionBoardFromGames(board);
+  board.innerHTML='<div style="padding:24px;text-align:center;color:var(--text2)">No MLB data for this date</div>';
 }
 
 function buildDivisionBoardFromMainBoard(board,mb){
@@ -668,6 +674,10 @@ function buildDivisionBoardFromMainBoard(board,mb){
         <div class="team-cell stat-val">${r.series_site_record||'—'}</div>
         <div class="team-cell line-val">${formatML(r.moneyline)}</div>
         ${lastColHtml(r)}
+        <div class="hover-tooltip">
+          <div class="tooltip-head">${TEAMS[r.team_id]?.name||r.team_name||r.team_id} — Category W-L</div>
+          ${tooltipRowsFromBoard(r)}
+        </div>
       </div>`;
     });
     html+=`</div>`;
@@ -777,9 +787,23 @@ function tooltipRows(g,side){
     {label:'Series MRT',val:side==='away'?g.awaySeriesMRT:g.homeSeriesMRT},
     {label:'Series Site',val:side==='away'?g.awaySeriesSite:g.homeSeriesSite},
   ];
+  return tooltipRowsFromCats(cats);
+}
+
+function tooltipRowsFromBoard(r){
+  const mrt=String(r.series_mrt_display||'—').split('|')[0].trim();
+  return tooltipRowsFromCats([
+    {label:'Day/Week',val:r.day_record||'—'},
+    {label:'Site Day',val:r.day_site_record||'—'},
+    {label:'Series MRT',val:mrt},
+    {label:'Series Site',val:r.series_site_record||'—'},
+  ]);
+}
+
+function tooltipRowsFromCats(cats){
   let html='';
   cats.forEach(c=>{
-    const wl=parseWL(c.val.replace(/[^0-9-]/g,'').replace('--','-'));
+    const wl=parseWL(String(c.val).replace(/[^0-9-]/g,'').replace('--','-'));
     const cls=wl.w>wl.l?'tv-green':wl.w<wl.l?'tv-red':'tv-neu';
     html+=`<div class="tooltip-row"><span class="tooltip-cat">${c.label}</span><span class="${cls}">${c.val}</span></div>`;
   });
@@ -1180,6 +1204,10 @@ let currentMainView='division';
 let currentSubView='div-main';
 let currentMatchupMode='core';
 let currentQualMode='core';
+let leagueViewBuilt=false;
+let tvfViewBuilt=false;
+let matchupBuilt=false;
+let qualBuilt=false;
 
 function switchPage(page){
   document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
@@ -1189,6 +1217,14 @@ function switchPage(page){
   document.getElementById('page-'+page).classList.add('active');
   currentPage=page;
   updateNavForPage(page);
+  if(page==='matchup'&&!matchupBuilt){
+    buildMatchupPage(currentMatchupMode);
+    matchupBuilt=true;
+  }
+  if(page==='qualifications'&&!qualBuilt){
+    buildQualPage(currentQualMode);
+    qualBuilt=true;
+  }
 }
 
 function updateNavForPage(page){
@@ -1229,6 +1265,14 @@ function setSubView(view){
   });
   const target=document.getElementById('view-'+view);
   if(target)target.classList.remove('hidden');
+  if(view==='col-league'&&!leagueViewBuilt){
+    buildLeagueColView();
+    leagueViewBuilt=true;
+  }
+  if(view==='col-teamvsfoe'&&!tvfViewBuilt){
+    buildTeamVsFoeView();
+    tvfViewBuilt=true;
+  }
 }
 
 function setMatchupView(mode){
@@ -1330,10 +1374,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
 
   buildDivisionBoard();
-  buildLeagueColView();
-  buildTeamVsFoeView();
-  buildMatchupPage('core');
-  buildQualPage('core');
 });
 </script>
 </div>
