@@ -5,7 +5,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MLB 2026 — SportsData Odds</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .nba-container{max-width:1460px!important;margin:0 auto}
 
 /* HEADER */
-.site-header{background:#0D0D0D;padding:0;position:sticky;top:0;z-index:200;border-bottom:3px solid var(--brown)}
+.site-header{background:#0D0D0D;padding:0;padding-top:env(safe-area-inset-top,0);position:sticky;top:0;z-index:200;border-bottom:3px solid var(--brown)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px}
 .logo-zone{display:flex;align-items:center;gap:10px}
 .logo-badge{width:40px;height:40px;background:linear-gradient(135deg,#1565C0,#0D47A1);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;border:2px solid #fff}
@@ -328,6 +328,135 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 ::-webkit-scrollbar{height:5px;width:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* BOARD HORIZONTAL SCROLL (all widths; required on mobile) */
+.board-scroll-outer{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 0 8px;margin:0}
+.board-scroll-hint{display:none;font-size:10px;color:var(--text3);text-align:center;padding:6px 12px 0;letter-spacing:.3px}
+#divisionBoard{min-width:680px}
+
+/* STICKY SUB-NAV (matchup / qual) */
+.mlb2mins-sticky-sub{position:sticky;top:104px;z-index:90;background:#faf7f3;border-bottom:1px solid var(--border);padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap}
+
+/* TABLET */
+@media (max-width:991px){
+  .nba-container{max-width:100%!important;padding:0}
+  .header-inner{padding:0 12px}
+  .nav-links{gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:42vw}
+  .nav-links a{padding:6px 8px;font-size:11px;white-space:nowrap}
+  .page-nav{padding:0 10px;top:52px}
+  .page-tab{padding:10px 12px;font-size:12px}
+  .matchup-card{width:calc(50% - 8px);min-width:200px}
+  .qual-card{width:calc(50% - 8px);min-width:200px}
+  .admin-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* MOBILE */
+@media (max-width:768px){
+  :root{--sticky-stack:148px}
+  body{font-size:13px;padding-bottom:env(safe-area-inset-bottom,0)}
+  .nba-container{padding:0}
+
+  .header-inner{height:auto;min-height:48px;padding:8px 12px;flex-wrap:wrap;gap:8px}
+  .logo-zone{flex:1;min-width:0}
+  .site-name{font-size:15px}
+  .nav-links{display:none}
+  .header-right{width:100%;justify-content:flex-end;gap:8px}
+  .dropdown-btn{font-size:11px;padding:4px 10px}
+
+  .hero-banner{flex-direction:column;align-items:stretch}
+  .hero-left,.hero-right{min-width:unset;width:100%;padding:12px 16px;align-items:center;text-align:center}
+  .hero-left.hero-day-active,.hero-right.hero-day-active{box-shadow:inset 0 0 0 2px var(--gold)}
+  .hero-right{align-items:center}
+  .hero-date{font-size:22px}
+  .hero-center{padding:10px 16px 14px}
+  .wl-sq{width:40px;height:40px;font-size:18px}
+
+  .day-switch-bar{padding:8px 12px;gap:6px;flex-wrap:wrap}
+  .day-switch-btn{flex:1;min-width:calc(50% - 6px);text-align:center;padding:10px 12px;font-size:11px}
+
+  #viewDateStatus{font-size:10px;padding:8px 12px;line-height:1.4}
+
+  .wl-admin-bar{padding:10px 12px;gap:10px 14px;justify-content:center}
+  .wl-div{display:none}
+  .wl-section{flex:1 1 calc(50% - 8px);min-width:120px;justify-content:center}
+  .wl-section-label{min-width:auto}
+
+  .page-nav{flex-wrap:wrap;padding:0;position:sticky;top:48px;z-index:100}
+  .page-tabs{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;display:flex;flex-wrap:nowrap;border-bottom:1px solid var(--border)}
+  .page-tab{flex:1 0 auto;min-width:max-content;padding:12px 14px;font-size:12px}
+  .nav-spacer{display:none}
+  .page-nav>div:last-child{width:100%;justify-content:center;padding:8px 12px 10px;border-top:1px solid var(--border);background:#faf7f3}
+  .view-toggle{width:100%;justify-content:center}
+  .view-btn{flex:1;text-align:center;padding:8px 10px}
+
+  #subNavBar{position:sticky;top:var(--sticky-stack,148px);z-index:95}
+  .sub-nav{padding:8px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sub-nav-pills{display:flex;flex-wrap:nowrap;gap:6px;min-width:min-content}
+  .sub-pill{white-space:nowrap;flex-shrink:0}
+  .mlb2mins-sticky-sub{top:var(--sticky-stack,148px);padding:8px 12px}
+  .wl-admin-bar>div:last-child{margin-left:0!important;width:100%;justify-content:center;padding-top:10px;border-top:1px solid #333;gap:8px}
+  .tvf-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .board-scroll-hint{display:block}
+  .div-header.grid-main,.team-row.grid-main{font-size:12px}
+  .div-header.grid-main{padding:6px 10px}
+  .team-row.grid-main{padding:8px 10px}
+  .div-header.grid-main,.team-row.grid-main{grid-template-columns:52px 52px 58px 58px minmax(72px,1fr) 88px 92px 48px 48px}
+  #divisionBoard{min-width:640px}
+  .team-logo-cell{min-width:48px}
+  .team-logo-cell .team-name.team-name-custom-font-size{font-size:9px;max-width:50px}
+  .team-logo{width:30px;height:30px;font-size:12px}
+  .team-cell{font-size:11px}
+  .game-desc{font-size:11px}
+  .mrt-core{font-size:10px}
+  .conv-badge{width:28px;height:28px;font-size:11px}
+  .mlb-result-icon{width:30px;height:30px}
+
+  .team-row.grid-main .team-logo-cell,
+  .div-header.grid-main > span:first-child{
+    position:sticky;left:0;z-index:3;background:inherit;box-shadow:4px 0 8px -4px rgba(0,0,0,.08)
+  }
+  .div-header.grid-main > span:first-child{background:var(--brown);z-index:4}
+
+  .lcv-wrapper,.col-grid-outer,.tvf-wrapper,.matchup-section,.qual-section{padding:12px}
+  .lcv-table{min-width:560px;font-size:11px}
+  .matchup-grid{gap:12px}
+  .matchup-card{width:100%;max-width:100%;min-width:unset}
+  .qual-cards{gap:10px}
+  .qual-card{width:100%;max-width:100%;min-width:unset}
+  .qc-streak-sidecar{position:static;right:auto;width:100%;margin-top:8px;display:none}
+  .qc-streak-sidecar.open{display:block}
+  .sidecar-tri{display:none}
+
+  .dwb-section{margin:12px;padding:12px}
+  .dwb-card{min-width:unset;flex:1 1 100%}
+  .admin-panel{margin:8px 12px;padding:12px}
+  .admin-grid{grid-template-columns:1fr 1fr;gap:8px}
+
+  .hover-tooltip{left:8px;right:8px;min-width:unset;max-width:calc(100vw - 24px)}
+}
+
+/* SMALL PHONES (iPhone SE, etc.) */
+@media (max-width:480px){
+  :root{--sticky-stack:168px}
+  .header-right .dropdown-btn:nth-child(2){display:none}
+  .hero-brand{font-size:13px}
+  .day-switch-btn{min-width:100%;flex:1 1 100%}
+  .page-nav>div:last-child .view-btn{font-size:10px;padding:7px 6px}
+  .wl-section{flex:1 1 100%}
+  .admin-grid{grid-template-columns:1fr}
+  .div-header .col-label{font-size:9px}
+  .div-name{font-size:13px}
+  .matchup-section-head{font-size:15px}
+  .wd-title{font-size:17px}
+}
+
+/* Touch devices: tap row for tooltip instead of hover */
+@media (hover:none) and (pointer:coarse){
+  .team-row:hover .hover-tooltip{display:none}
+  .team-row.tooltip-open .hover-tooltip{display:block}
+  .team-row.tooltip-open{z-index:25}
+}
 </style>
 </head>
 <body>
@@ -479,7 +608,10 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
   <!-- DIVISION VIEW -->
   <div id="view-div-main">
-    <div id="divisionBoard"></div>
+    <p class="board-scroll-hint" aria-hidden="true">Swipe left/right for full board →</p>
+    <div class="board-scroll-outer">
+      <div id="divisionBoard"></div>
+    </div>
   </div>
 
   <!-- COLUMN LEAGUE VIEW -->
@@ -498,7 +630,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
 <!-- =============================== MATCHUP PAGE =============================== -->
 <div class="page-content hidden" id="page-matchup">
-  <div class="sub-nav" style="position:sticky;top:100px;z-index:90;background:#faf7f3;border-bottom:1px solid var(--border);padding:8px 20px;display:flex;gap:6px">
+  <div class="sub-nav mlb2mins-sticky-sub">
     <button class="sub-pill active" id="matchup-core-btn" onclick="setMatchupView('core')">Core Values</button>
     <button class="sub-pill" id="matchup-streaks-btn" onclick="setMatchupView('streaks')">MRT Streaks</button>
   </div>
@@ -507,11 +639,11 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
 <!-- =============================== QUALIFICATIONS PAGE =============================== -->
 <div class="page-content hidden" id="page-qualifications">
-  <div class="sub-nav" style="position:sticky;top:100px;z-index:90;background:#faf7f3;border-bottom:1px solid var(--border);padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap">
+  <div class="sub-nav mlb2mins-sticky-sub" style="flex-wrap:wrap">
     <button class="sub-pill active" id="qual-core-btn" onclick="setQualView('core')">Core Values</button>
     <button class="sub-pill" id="qual-streaks-btn" onclick="setQualView('streaks')">MRT Streaks</button>
     <span class="sub-sep" style="margin:0 4px">|</span>
-    <span style="font-size:11px;color:var(--text2);align-self:center">Teams with ML -225 or more do not qualify</span>
+    <span style="font-size:11px;color:var(--text2);align-self:center;flex:1 1 100%;text-align:center;padding:4px 0">Teams with ML -225 or more do not qualify</span>
   </div>
 
   <!-- Admin P&L section -->
@@ -619,7 +751,7 @@ function escapeHtml(s){
 
 function teamNameLabel(abbr,displayName){
   const name=displayName||TEAMS[abbr]?.name||abbr;
-  return `<span class="team-name team-name-custom-font-size desktop">${escapeHtml(name)}</span>`;
+  return `<span class="team-name team-name-custom-font-size">${escapeHtml(name)}</span>`;
 }
 
 function teamLogo(abbr){
@@ -1518,7 +1650,19 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   buildDivisionBoard();
   startLiveBoardSync();
+  initMobileBoardTouch();
 });
+
+function initMobileBoardTouch(){
+  if(!window.matchMedia('(hover: none) and (pointer: coarse)').matches)return;
+  document.addEventListener('click',e=>{
+    const row=e.target.closest('.team-row');
+    document.querySelectorAll('.team-row.tooltip-open').forEach(r=>{
+      if(!row||r!==row)r.classList.remove('tooltip-open');
+    });
+    if(row)row.classList.toggle('tooltip-open');
+  });
+}
 </script>
 </div>
 </body>
