@@ -34,8 +34,13 @@ class Mlb2minsTestDataService
         $ctx = $this->viewContext($request);
         $viewDate = $ctx['view_date'];
 
+        // Live "today" board must not sit on stale cache (same as /mlb2026 polling).
+        if ($ctx['is_viewing_today']) {
+            return $this->buildPayload($ctx, $viewDate);
+        }
+
         return Cache::remember(
-            'mlb2mins_test:' . $viewDate,
+            'mlb2mins_test:v3:' . $viewDate,
             now()->addSeconds(60),
             fn () => $this->buildPayload($ctx, $viewDate)
         );
@@ -64,15 +69,12 @@ class Mlb2minsTestDataService
         $qualifications = $this->buildQualificationsFromCollection($qualifiers);
         $pnlStats = Mlb2026PnLBoard::statsForViewDate($viewDate);
 
-        // Full 30-team matrix only when there are no scheduled games (off-days / empty slate).
-        $mainBoard = ['nl' => [], 'al' => []];
-        if ($games === []) {
-            $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
-            $mainBoard = [
-                'nl' => Mlb2026MainBoardPresenter::rowsToApi($boards['nl']),
-                'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
-            ];
-        }
+        // Always build the same 30-team matrix as /mlb2026 (not game-slate only).
+        $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
+        $mainBoard = [
+            'nl' => Mlb2026MainBoardPresenter::rowsToApi($boards['nl']),
+            'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
+        ];
 
         $seasonUnits = (float) ($scoreboard->season_units ?? 0);
         $yesterdayUnits = (float) ($scoreboard->yesterday_units ?? 0);
@@ -117,6 +119,7 @@ class Mlb2minsTestDataService
     {
         $today = Carbon::today()->format('Y-m-d');
         $yesterday = Carbon::yesterday()->format('Y-m-d');
+        // Match /mlb2026: only calendar today or yesterday (ignore ?date=Y-m-d otherwise).
         $d = $request->get('date');
         $viewDate = ($d === $yesterday || $d === 'yesterday') ? $yesterday : $today;
 
@@ -189,6 +192,13 @@ class Mlb2minsTestDataService
             $awayQ = $gameQualifiers->firstWhere('team_id', $game->away_team_id);
             $homeQ = $gameQualifiers->firstWhere('team_id', $game->home_team_id);
 
+            if ($awayQ && ! $awayQ->relationLoaded('game')) {
+                $awayQ->setRelation('game', $game);
+            }
+            if ($homeQ && ! $homeQ->relationLoaded('game')) {
+                $homeQ->setRelation('game', $game);
+            }
+
             return [
                 'rot' => (int) ($game->event_id ?? $game->id),
                 'away' => $this->normalizeAbbr($game->awayTeam?->abbreviation, $game->awayTeam?->name),
@@ -210,6 +220,8 @@ class Mlb2minsTestDataService
                 'homeSeriesSite' => $homeQ?->series_site_record ?? '0-0',
                 'awayConv' => (int) ($awayQ?->conviction_score ?? 0),
                 'homeConv' => (int) ($homeQ?->conviction_score ?? 0),
+                'awayResult' => $this->resolveGameResult($game, $awayQ, 'away'),
+                'homeResult' => $this->resolveGameResult($game, $homeQ, 'home'),
                 'awayMRTs' => [
                     'dayWeek' => $awayQ?->day_record ?? '0-0',
                     'siteDay' => $awayQ?->day_site_record ?? '0-0',
@@ -294,6 +306,40 @@ class Mlb2minsTestDataService
             'lane' => $q->direction,
             'gameResult' => $q->teamResultCode(),
         ];
+    }
+
+    private function resolveGameResult(MlbGame $game, ?MlbQualifier $q, string $side): ?string
+    {
+        if ($q) {
+            $code = $q->teamResultCode();
+            if ($code !== null && $code !== '') {
+                return $code;
+            }
+        }
+
+        $h = $game->score_home;
+        $a = $game->score_away;
+        if ($h === null || $a === null) {
+            return null;
+        }
+
+        $gameDay = $game->game_date?->format('Y-m-d') ?? (string) $game->game_date;
+        $isPastDate = $gameDay !== '' && $gameDay < Carbon::today()->format('Y-m-d');
+        if (! $game->is_final && ! $isPastDate) {
+            return null;
+        }
+
+        $ih = (int) $h;
+        $ia = (int) $a;
+        if ($ih === $ia) {
+            return 'P';
+        }
+
+        if ($side === 'home') {
+            return $ih > $ia ? 'W' : 'L';
+        }
+
+        return $ia > $ih ? 'W' : 'L';
     }
 
     private function resolveMoneyline(MlbQualifier $q): ?int

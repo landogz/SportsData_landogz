@@ -133,6 +133,8 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .hover-tooltip{display:none;position:absolute;background:#fff;border:1.5px solid var(--border);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:12px;z-index:300;min-width:220px;left:50px;top:calc(100% + 4px);font-size:12px;pointer-events:none}
 .team-row:hover .hover-tooltip{display:block}
 .team-row:hover{z-index:20}
+.mlb-result-icon{width:38px;height:38px;object-fit:contain;display:block;margin:0 auto}
+.mlb-result-icon--push{height:44px;width:auto}
 .tooltip-head{font-weight:700;color:var(--brown);margin-bottom:6px;font-family:'Barlow Condensed',sans-serif;font-size:14px}
 .tooltip-row{display:flex;justify-content:space-between;gap:20px;padding:2px 0;border-bottom:1px solid #f0ece6}
 .tooltip-cat{color:var(--text2)}
@@ -541,8 +543,13 @@ window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 const runtimeMlbData = window.__MLB2MINS_TEST__ || {};
 const TEAMS = runtimeMlbData.teams || {};
 const DIVISIONS_ORDER = runtimeMlbData.divisionsOrder || ['AL East','AL Central','AL West','NL East','NL Central','NL West'];
-const MAIN_BOARD = runtimeMlbData.mainBoard || { nl: [], al: [] };
+let MAIN_BOARD = runtimeMlbData.mainBoard || { nl: [], al: [] };
 let GAMES = Array.isArray(runtimeMlbData.games) ? runtimeMlbData.games : [];
+let currentViewDate = runtimeMlbData.viewDate || '';
+const calendarToday = runtimeMlbData.calendarToday || '';
+const calendarYesterday = runtimeMlbData.calendarYesterday || '';
+const snapshotUrl = '/api/mlb/snapshot';
+const snapshotMs = 45000;
 
 // Conviction logic: color row by group type
 function getConvColor(conv){
@@ -598,14 +605,24 @@ function formatML(ml){
   return n>0?'+'+n:n;
 }
 
-function lastColHtml(row){
-  if(row.game_result==='W')return '<span title="Win" style="font-size:18px">💰</span>';
-  if(row.game_result==='L')return '<span title="Loss" style="font-size:18px">🗑️</span>';
-  if(row.game_result==='P')return '<span title="Push" style="font-size:12px;font-weight:700">P</span>';
-  if(row.off_day)return '<span style="font-size:11px;color:#888">Off</span>';
-  const cs=row.conviction_score;
-  if(cs===null||cs===undefined)return '<span style="color:#888">—</span>';
+function resultColHtml(result,conv,offDay){
+  if(result==='W'){
+    return '<img alt="Win" src="/img/adds/money.png" class="mlb-result-icon" onerror="this.style.display=\'none\'">';
+  }
+  if(result==='L'){
+    return '<img alt="Loss" src="/img/adds/trash.png" class="mlb-result-icon" onerror="this.style.display=\'none\'">';
+  }
+  if(result==='P'){
+    return '<img alt="Push" src="/img/adds/push.png" class="mlb-result-icon mlb-result-icon--push" onerror="this.style.display=\'none\'">';
+  }
+  if(offDay)return '<span style="font-size:11px;color:#888">Off</span>';
+  const cs=conv;
+  if(cs===null||cs===undefined||(cs===0&&!result))return '<span style="color:#888">—</span>';
   return convBadge(Number(cs));
+}
+
+function lastColHtml(row){
+  return resultColHtml(row.game_result,row.conviction_score,row.off_day);
 }
 
 function convBadge(conv){
@@ -620,17 +637,66 @@ function convBadge(conv){
 function buildDivisionBoard(){
   const board=document.getElementById('divisionBoard');
   if(!board)return;
-  // Source layout: game rows (away + home) with Category W-L hover tooltips
-  if(GAMES.length){
-    buildDivisionBoardFromGames(board);
-    return;
-  }
   const mb=MAIN_BOARD;
   if((mb.nl&&mb.nl.length)||(mb.al&&mb.al.length)){
     buildDivisionBoardFromMainBoard(board,mb);
     return;
   }
+  if(GAMES.length){
+    buildDivisionBoardFromGames(board);
+    return;
+  }
   board.innerHTML='<div style="padding:24px;text-align:center;color:var(--text2)">No MLB data for this date</div>';
+}
+
+function isViewingToday(){
+  return currentViewDate===calendarToday;
+}
+
+function setViewDateStatus(text){
+  const statusBar=document.getElementById('viewDateStatus');
+  if(statusBar)statusBar.textContent=text;
+}
+
+function applySnapshotData(data){
+  if(!data)return;
+  if(data.view_date)currentViewDate=data.view_date;
+  if(data.main_board){
+    MAIN_BOARD=data.main_board;
+    runtimeMlbData.mainBoard=MAIN_BOARD;
+    buildDivisionBoard();
+  }
+  if(data.date_label){
+    const dateEl=document.getElementById('heroDateDisplay');
+    if(dateEl)dateEl.textContent=data.date_label;
+  }
+  if(data.scoreboard)applyScoreboard(data.scoreboard);
+}
+
+async function fetchSnapshot(){
+  try{
+    const res=await fetch(snapshotUrl+'?date='+encodeURIComponent(currentViewDate),{
+      headers:{'Accept':'application/json'},
+      credentials:'same-origin'
+    });
+    if(!res.ok)return;
+    const data=await res.json();
+    applySnapshotData(data);
+    if(isViewingToday()){
+      setViewDateStatus('Live — board synced '+new Date().toLocaleTimeString());
+    }else{
+      setViewDateStatus('Showing '+(data.date_label||currentViewDate)+' (snapshot)');
+    }
+  }catch(err){
+    console.error('[mlb2mins-test] snapshot error:',err);
+    if(isViewingToday())setViewDateStatus('Reconnecting…');
+  }
+}
+
+function startLiveBoardSync(){
+  if(!isViewingToday())return;
+  fetchSnapshot();
+  setInterval(fetchSnapshot,snapshotMs);
 }
 
 function buildDivisionBoardFromMainBoard(board,mb){
@@ -745,7 +811,7 @@ function buildDivisionBoardFromGames(board){
         </div>
         <div class="team-cell stat-val">${g.awaySeriesSite}</div>
         <div class="team-cell line-val">${g.awayML>0?'+'+g.awayML:g.awayML}</div>
-        ${convBadge(g.awayConv)}
+        ${resultColHtml(g.awayResult,g.awayConv)}
         <div class="hover-tooltip">
           <div class="tooltip-head">${awayTeam?.name} — Category W-L</div>
           ${tooltipRows(g,'away')}
@@ -764,7 +830,7 @@ function buildDivisionBoardFromGames(board){
         </div>
         <div class="team-cell stat-val">${g.homeSeriesSite}</div>
         <div class="team-cell line-val">${g.homeML>0?'+'+g.homeML:g.homeML}</div>
-        ${convBadge(g.homeConv)}
+        ${resultColHtml(g.homeResult,g.homeConv)}
         <div class="hover-tooltip">
           <div class="tooltip-head">${homeTeam?.name} — Category W-L</div>
           ${tooltipRows(g,'home')}
@@ -885,8 +951,8 @@ function buildTeamVsFoeView(){
           ${tvfRow(g,'home','Gm Num',g.homeSeriesMRT)}
           ${tvfRow(g,'home','Ser Site',g.homeSeriesSite)}
           <div style="padding:8px 12px;background:#f9f6f2;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;font-weight:600">
-            <span style="color:var(--text2)">Conviction</span>
-            ${convBadge(g.homeConv)}
+            <span style="color:var(--text2)">Result</span>
+            ${resultColHtml(g.homeResult,g.homeConv)}
           </div>
         </div>
       </div>`;
@@ -1027,9 +1093,9 @@ function buildMatchupCard(g,mode,groupType){
     <div class="mc-body">
       ${coreRows}
       <div class="mc-conv-row qc-conv-row">
-        <div class="mc-conv">${convBadge(g.awayConv)}</div>
-        <div class="mc-cat" style="font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--text2)">Conviction</div>
-        <div class="mc-conv">${convBadge(g.homeConv)}</div>
+        <div class="mc-conv">${resultColHtml(g.awayResult,g.awayConv)}</div>
+        <div class="mc-cat" style="font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--text2)">${g.awayResult||g.homeResult?'Result':'Conviction'}</div>
+        <div class="mc-conv">${resultColHtml(g.homeResult,g.homeConv)}</div>
       </div>
     </div>
     <div class="mc-streak-toggle" onclick="toggleCardStreaks('${cardId}')">
@@ -1107,7 +1173,7 @@ function renderQualRow(entry,mode,rowClass){
     <div class="team-cell ${checkFn(serMRT)?'mrt-hot':rowClass==='row-red'?'mrt-cold':''}">${serMRT}</div>
     <div class="team-cell stat-val">${serSite}</div>
     <div class="team-cell">${formatML(ml)}</div>
-    <div>${convBadge(conv)}</div>
+    <div>${resultColHtml(entry.gameResult,conv)}</div>
   </div>`;
 }
 
@@ -1175,7 +1241,7 @@ function buildQualPage(mode){
   if(!dwbTeams.length){
     html+=`<div style="color:#888;font-style:italic;padding:8px">No Dirty White Ball qualifiers for ${dateLabel}</div>`;
   } else {
-    dwbTeams.forEach(({team,ml,dayWk,siteDy,serMRT,serSite,conv})=>{
+    dwbTeams.forEach(({team,ml,dayWk,siteDy,serMRT,serSite,conv,gameResult})=>{
       const t=TEAMS[team];
       html+=`<div class="dwb-card">
         <div class="dwb-team">
@@ -1187,7 +1253,7 @@ function buildQualPage(mode){
         <div class="dwb-stat"><span class="dwb-stat-label">Site Day</span><span class="dwb-stat-val ${parseWL(siteDy.replace(/\s.*/,'')).w>parseWL(siteDy.replace(/\s.*/,'')).l?'dwb-pos':'dwb-neg'}">${siteDy}</span></div>
         <div class="dwb-stat"><span class="dwb-stat-label">Series MRT</span><span class="dwb-stat-val">${serMRT}</span></div>
         <div class="dwb-stat"><span class="dwb-stat-label">Conviction</span><span class="dwb-stat-val ${conv>0?'dwb-pos':'dwb-neg'}">${conv>0?'+'+conv:conv}</span></div>
-        <span class="dwb-ico">${conv>0?'💰':'🗑️'}</span>
+        <span class="dwb-ico">${resultColHtml(gameResult,conv)}</span>
       </div>`;
     });
   }
@@ -1337,12 +1403,8 @@ function applyScoreboard(sb){
 
 function toggleDayView(e){
   if(e)e.preventDefault();
-  const cfg=runtimeMlbData||{};
-  const today=cfg.calendarToday||'';
-  const yday=cfg.calendarYesterday||'';
-  const viewingToday=cfg.isViewingToday!==false;
   const url=new URL(window.location.origin+window.location.pathname);
-  if(viewingToday){
+  if(isViewingToday()){
     url.searchParams.set('date','yesterday');
   }else{
     url.searchParams.delete('date');
@@ -1359,6 +1421,7 @@ function showYesterday(e){
 // ================================================================
 document.addEventListener('DOMContentLoaded',()=>{
   const cfg=runtimeMlbData||{};
+  currentViewDate=cfg.viewDate||calendarToday;
   applyScoreboard(cfg.scoreboard);
 
   const ydayEl=document.getElementById('heroYday');
@@ -1366,14 +1429,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(ydayEl&&cfg.yesterdayDateLabel)ydayEl.textContent=cfg.yesterdayDateLabel;
   if(dateEl&&cfg.dateLabel)dateEl.textContent=cfg.dateLabel;
 
-  const statusBar=document.getElementById('viewDateStatus');
-  if(statusBar){
-    statusBar.textContent=cfg.isViewingToday
-      ? 'Showing today — live board data'
-      : `Showing ${cfg.dateLabel||'yesterday'} results (snapshot)`;
+  if(isViewingToday()){
+    setViewDateStatus('Live — loading board…');
+  }else{
+    setViewDateStatus(`Showing ${cfg.dateLabel||'yesterday'} results (snapshot)`);
   }
 
   buildDivisionBoard();
+  startLiveBoardSync();
 });
 </script>
 </div>
