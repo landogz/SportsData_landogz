@@ -24,7 +24,7 @@ class MlbQualify extends Command
     private function resolveDateOption(): ?string
     {
         if ($this->option('yesterday')) {
-            return now()->subDay()->format('Y-m-d');
+            return now()->copy()->subDay()->format('Y-m-d');
         }
         $d = $this->option('date');
         if (is_string($d) && $d !== '') {

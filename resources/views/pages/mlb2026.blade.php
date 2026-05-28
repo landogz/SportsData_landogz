@@ -108,6 +108,12 @@
 
             <div class="mlb2026-status-bar" id="mlb-status">Connecting…</div>
 
+            <div class="mlb2026-status-bar" style="margin-top:8px;background:#f8fafc;border-color:#e5e7eb;font-size:12px;">
+                Board calendar day ({{ config('app.timezone') }}):
+                <strong>{{ $calendarToday }}</strong>
+                · Server clock: {{ \Carbon\Carbon::now()->format('M j, Y g:i A T') }}
+            </div>
+
             @if (!empty($scoreboard))
             <div class="mlb2026-status-bar" style="margin-top:8px;background:#fff;border-color:#e5e7eb;">
                 <strong>P&amp;L</strong> ($100 base, lays capped −240) ·
@@ -117,6 +123,9 @@
                 ({{ number_format((float) $scoreboard->season_units, 2) }} u)
                 @if ($scoreboard->season_win_pct !== null)
                     · Win% {{ number_format((float) $scoreboard->season_win_pct * 100, 1) }}%
+                @endif
+                @if (!empty($scoreboard->updated_at))
+                    · Grading refreshed {{ \Carbon\Carbon::parse($scoreboard->updated_at)->format('M j, g:i A T') }}
                 @endif
             </div>
             @endif

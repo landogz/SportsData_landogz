@@ -472,7 +472,7 @@
                                 <td>{{ $m->streak_w ?? 0 }}</td>
                                 <td>{{ $m->streak_l ?? 0 }}</td>
                                 <td>{{ $m->streak_direction ?? '—' }}</td>
-                                <td>{{ $m->updated_at ? \Carbon\Carbon::parse($m->updated_at)->format('M j, g:i A') : '—' }}</td>
+                                <td>{{ $m->updated_at ? \Carbon\Carbon::parse($m->updated_at)->timezone(config('app.timezone'))->format('M j, g:i A T') : '—' }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -520,7 +520,7 @@
                                 @foreach ($mlbStatsDataColumns as $col)
                                     <td>{{ $s->{$col} ?? '—' }}</td>
                                 @endforeach
-                                <td>{{ $s->updated_at ? \Carbon\Carbon::parse($s->updated_at)->format('M j, g:i A') : '—' }}</td>
+                                <td>{{ $s->updated_at ? \Carbon\Carbon::parse($s->updated_at)->timezone(config('app.timezone'))->format('M j, g:i A T') : '—' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

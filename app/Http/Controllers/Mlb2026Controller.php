@@ -493,7 +493,7 @@ class Mlb2026Controller extends Controller
     private function mlb2minsViewContext(?Request $request = null): array
     {
         $today     = now()->format('Y-m-d');
-        $yesterday = now()->subDay()->format('Y-m-d');
+        $yesterday = now()->copy()->subDay()->format('Y-m-d');
         $viewDate  = $today;
         if ($request) {
             $d = $request->get('date');
