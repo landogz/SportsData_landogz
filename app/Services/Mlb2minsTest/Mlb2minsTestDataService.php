@@ -91,6 +91,7 @@ class Mlb2minsTestDataService
             'isViewingToday' => $isViewingToday,
             'dayToggleLabel' => $isViewingToday ? "Y'Day" : 'Today',
             'dateLabel' => Carbon::parse($viewDate)->format('m/d'),
+            'todayDateLabel' => Carbon::parse($ctx['today'])->format('m/d'),
             'yesterdayDateLabel' => Carbon::parse($ctx['yesterday'])->format('m/d'),
             'scoreboard' => $scoreboard,
             'pnl' => [

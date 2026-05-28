@@ -92,6 +92,15 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .wl-div{width:1px;background:#333;margin:0 8px;align-self:stretch}
 .ylink{color:var(--gold);font-size:11px;text-decoration:none;letter-spacing:.5px;font-weight:600}
 .ylink:hover{color:#fff}
+.day-switch-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;background:#1a1a1a;border-bottom:1px solid var(--border)}
+.day-switch-btn{padding:8px 20px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.4px;text-decoration:none;color:#aaa;border:2px solid #444;background:#0d0d0d;transition:.15s;font-family:'Barlow Condensed',sans-serif}
+.day-switch-btn:hover{color:#fff;border-color:var(--gold)}
+.day-switch-btn.active{background:var(--brown);border-color:var(--brown);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.hero-left,.hero-right{transition:opacity .2s,box-shadow .2s;border-radius:6px}
+.hero-left.hero-day-active,.hero-right.hero-day-active{box-shadow:inset 0 0 0 2px var(--gold);opacity:1}
+.hero-left:not(.hero-day-active),.hero-right:not(.hero-day-active){opacity:.72}
+.hero-today-badge{display:inline-block;background:var(--green);color:#fff;font-size:10px;font-weight:700;letter-spacing:.8px;padding:3px 8px;border-radius:10px;margin-bottom:4px}
+#viewDateStatus.view-date-live{color:var(--green);font-weight:600}
 
 /* CONTENT */
 .page-content{display:none;padding:0}
@@ -99,7 +108,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
 /* DIVISION HEADER */
 .div-header{background:var(--brown);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;display:grid;align-items:center;padding:8px 20px;margin-bottom:0}
-.div-header.grid-main{grid-template-columns:50px 60px 70px 70px 1fr 110px 120px 60px 60px}
+.div-header.grid-main{grid-template-columns:62px 60px 70px 70px 1fr 110px 120px 60px 60px}
 .div-header.grid-col{grid-template-columns:160px 1fr 80px 80px 80px 80px}
 .div-name{text-align:center;font-size:16px}
 .col-label{text-align:center;color:rgba(255,255,255,.85);font-size:12px}
@@ -107,8 +116,10 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
 /* TEAM ROW */
 .team-row{display:grid;align-items:center;padding:10px 20px;border-bottom:1px solid #eee;background:var(--surface);transition:.15s;cursor:pointer;position:relative}
-.team-row.grid-main{grid-template-columns:50px 60px 70px 70px 1fr 110px 120px 60px 60px}
+.team-row.grid-main{grid-template-columns:62px 60px 70px 70px 1fr 110px 120px 60px 60px}
 .team-row:hover{background:#faf7f3}
+.team-logo-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:58px;padding:2px 0}
+.team-logo-cell .team-name.team-name-custom-font-size{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;color:var(--text);line-height:1.15;text-align:center;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .team-logo{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:#fff;flex-shrink:0}
 .team-cell{text-align:center;font-size:13px}
 .line-val{font-weight:600;color:var(--text)}
@@ -393,12 +404,20 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
   </div>
 </div>
 
+<div class="day-switch-bar" role="tablist" aria-label="Board date">
+  <a href="{{ $mlb2minsTestData['routes']['today'] ?? url('/mlb2mins-test') }}" class="day-switch-btn {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'active' : '' }}" id="daySwitchToday" role="tab" aria-selected="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'true' : 'false' }}">
+    Today · {{ $mlb2minsTestData['todayDateLabel'] ?? $mlb2minsTestData['dateLabel'] ?? '' }}
+  </a>
+  <a href="{{ $mlb2minsTestData['routes']['yesterday'] ?? '#' }}" class="day-switch-btn {{ !($mlb2minsTestData['isViewingToday'] ?? true) ? 'active' : '' }}" id="daySwitchYesterday" role="tab" aria-selected="{{ !($mlb2minsTestData['isViewingToday'] ?? true) ? 'true' : 'false' }}">
+    Y'Day · {{ $mlb2minsTestData['yesterdayDateLabel'] ?? '' }}
+  </a>
+</div>
 <div id="viewDateStatus" style="text-align:center;font-size:11px;color:#888;padding:6px 12px;background:#faf8f5;border-bottom:1px solid var(--border)"></div>
 
 <!-- WIN-LOSS ADMIN BAR -->
 <div class="wl-admin-bar" id="wlAdminBar">
   <div class="wl-section">
-    <span class="wl-section-label">Daily</span>
+    <span class="wl-section-label" data-wl-period="daily">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'Today' : 'Daily' }}</span>
     <div class="wl-pair"><div class="wl-cell w" id="dailyW">{{ (int) ($mlb2minsTestData['pnl']['daily']['w'] ?? 0) }}</div><div class="wl-cell l" id="dailyL">{{ (int) ($mlb2minsTestData['pnl']['daily']['l'] ?? 0) }}</div></div>
   </div>
   <div class="wl-div"></div>
@@ -589,13 +608,31 @@ function isQualifyingMRT(wlStr){
   return false;
 }
 
+function escapeHtml(s){
+  if(s===null||s===undefined)return '';
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+function teamNameLabel(abbr,displayName){
+  const name=displayName||TEAMS[abbr]?.name||abbr;
+  return `<span class="team-name team-name-custom-font-size desktop">${escapeHtml(name)}</span>`;
+}
+
 function teamLogo(abbr){
   const t=TEAMS[abbr];
   if(t?.logoUrl){
-    return `<img src="${t.logoUrl}" alt="${abbr}" width="30" height="30" style="width:30px;height:30px;border-radius:50%;object-fit:contain;flex-shrink:0;background:#fff" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"><div style="display:none;width:30px;height:30px;border-radius:50%;background:${t.color||'#888'};align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">${t.logo||abbr}</div>`;
+    return `<img src="${t.logoUrl}" alt="${abbr}" width="30" height="30" style="width:30px;height:30px;border-radius:50%;object-fit:contain;flex-shrink:0;background:#fff" onerror="this.style.display='none';const f=this.parentElement&&this.parentElement.querySelector('.team-logo-fallback');if(f)f.style.display='flex'"><div class="team-logo-fallback" style="display:none;width:30px;height:30px;border-radius:50%;background:${t.color||'#888'};align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">${t.logo||abbr}</div>`;
   }
-  if(!t)return `<div style="width:30px;height:30px;border-radius:50%;background:#888;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">${abbr}</div>`;
-  return `<div style="width:30px;height:30px;border-radius:50%;background:${t.color};display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;flex-shrink:0">${t.logo}</div>`;
+  if(!t)return `<div class="team-logo" style="background:#888">${abbr}</div>`;
+  return `<div class="team-logo" style="background:${t.color}">${t.logo}</div>`;
+}
+
+function teamLogoCell(abbr,displayName){
+  return `<div class="team-logo-cell">${teamLogo(abbr)}${teamNameLabel(abbr,displayName)}</div>`;
 }
 
 function formatML(ml){
@@ -653,9 +690,50 @@ function isViewingToday(){
   return currentViewDate===calendarToday;
 }
 
-function setViewDateStatus(text){
+function setViewDateStatus(text,isLive){
   const statusBar=document.getElementById('viewDateStatus');
-  if(statusBar)statusBar.textContent=text;
+  if(!statusBar)return;
+  statusBar.textContent=text;
+  statusBar.classList.toggle('view-date-live',!!isLive);
+}
+
+function updateDayChrome(cfg){
+  cfg=cfg||runtimeMlbData||{};
+  const viewingToday=isViewingToday();
+  const todayBtn=document.getElementById('daySwitchToday');
+  const yesterdayBtn=document.getElementById('daySwitchYesterday');
+  const todayLabel=cfg.todayDateLabel||cfg.dateLabel||'';
+  const ydayLabel=cfg.yesterdayDateLabel||'';
+  if(todayBtn){
+    todayBtn.classList.toggle('active',viewingToday);
+    todayBtn.setAttribute('aria-selected',viewingToday?'true':'false');
+    todayBtn.textContent='Today · '+todayLabel;
+  }
+  if(yesterdayBtn){
+    yesterdayBtn.classList.toggle('active',!viewingToday);
+    yesterdayBtn.setAttribute('aria-selected',!viewingToday?'true':'false');
+    yesterdayBtn.textContent="Y'Day · "+ydayLabel;
+  }
+  const heroLeft=document.querySelector('.hero-left');
+  const heroRight=document.querySelector('.hero-right');
+  if(heroLeft)heroLeft.classList.toggle('hero-day-active',!viewingToday);
+  if(heroRight)heroRight.classList.toggle('hero-day-active',viewingToday);
+  const dateEl=document.getElementById('heroDateDisplay');
+  if(dateEl){
+    if(viewingToday){
+      dateEl.innerHTML='<span class="hero-today-badge">TODAY · LIVE</span><br>'+escapeHtml(cfg.dateLabel||todayLabel);
+    }else{
+      dateEl.textContent=cfg.dateLabel||ydayLabel;
+    }
+  }
+  const ydayLabelEl=document.getElementById('heroYdayLabel');
+  if(ydayLabelEl)ydayLabelEl.textContent=viewingToday?"Y'Day":'Today';
+  const ydayDateEl=document.getElementById('heroYday');
+  if(ydayDateEl)ydayDateEl.textContent=viewingToday?ydayLabel:(cfg.dateLabel||ydayLabel);
+  const toggleLink=document.getElementById('ydayToggleLink');
+  if(toggleLink)toggleLink.textContent=viewingToday?"← Y'Day Results":'← Back to Today';
+  const dailyLbl=document.querySelector('.wl-section-label[data-wl-period="daily"]');
+  if(dailyLbl)dailyLbl.textContent=viewingToday?'Today':'Daily';
 }
 
 function applySnapshotData(data){
@@ -667,8 +745,11 @@ function applySnapshotData(data){
     buildDivisionBoard();
   }
   if(data.date_label){
-    const dateEl=document.getElementById('heroDateDisplay');
-    if(dateEl)dateEl.textContent=data.date_label;
+    runtimeMlbData.dateLabel=data.date_label;
+    updateDayChrome(runtimeMlbData);
+  }
+  if(data.is_today!==undefined){
+    runtimeMlbData.isViewingToday=!!data.is_today;
   }
   if(data.scoreboard)applyScoreboard(data.scoreboard);
 }
@@ -682,14 +763,15 @@ async function fetchSnapshot(){
     if(!res.ok)return;
     const data=await res.json();
     applySnapshotData(data);
+    updateDayChrome(runtimeMlbData);
     if(isViewingToday()){
-      setViewDateStatus('Live — board synced '+new Date().toLocaleTimeString());
+      setViewDateStatus('Live — today\'s board · synced '+new Date().toLocaleTimeString(),true);
     }else{
-      setViewDateStatus('Showing '+(data.date_label||currentViewDate)+' (snapshot)');
+      setViewDateStatus('Showing '+(data.date_label||currentViewDate)+' (snapshot)',false);
     }
   }catch(err){
     console.error('[mlb2mins-test] snapshot error:',err);
-    if(isViewingToday())setViewDateStatus('Reconnecting…');
+    if(isViewingToday())setViewDateStatus('Reconnecting to today\'s board…',true);
   }
 }
 
@@ -731,11 +813,11 @@ function buildDivisionBoardFromMainBoard(board,mb){
       const rowClass=convMag>2&&conv>0?'row-green':convMag>2&&conv<0?'row-red':conv!==0?'row-orange':'';
       const mrtHot=isQualifyingMRT(String(r.series_mrt_display||''));
       html+=`<div class="team-row grid-main ${rowClass}">
-        ${teamLogo(r.team_id)}
+        ${teamLogoCell(r.team_id,r.team_name)}
         <div class="team-cell line-val">${formatML(r.moneyline)}</div>
         <div class="team-cell stat-val ${mrtHot?'mrt-hot':''}">${r.day_record||'—'}</div>
         <div class="team-cell stat-val">${r.day_site_record||'—'}</div>
-        <div class="game-desc" style="font-size:13px;font-weight:600;text-align:center">${TEAMS[r.team_id]?.name||r.team_name||r.team_id}</div>
+        <div class="game-desc" style="font-size:13px;font-weight:600;text-align:center">${r.game_number_record||'—'}</div>
         <div class="mrt-cell"><div class="mrt-core ${mrtHot?'mrt-hot':''}">${r.series_mrt_display||'—'}</div></div>
         <div class="team-cell stat-val">${r.series_site_record||'—'}</div>
         <div class="team-cell line-val">${formatML(r.moneyline)}</div>
@@ -799,7 +881,7 @@ function buildDivisionBoardFromGames(board){
 
       // AWAY ROW
       html+=`<div class="team-row grid-main ${awayConvMag>2&&g.awayConv>0?'row-green':awayConvMag>2&&g.awayConv<0?'row-red':g.awayConv!==0?'row-orange':''}">
-        ${teamLogo(g.away)}
+        ${teamLogoCell(g.away,awayTeam?.name)}
         <div class="team-cell line-val">${g.awayML>0?'+'+g.awayML:g.awayML}</div>
         <div class="team-cell stat-val ${awayMRTHot?'mrt-hot':''}">${g.awayDayWeek}</div>
         <div class="team-cell stat-val">${g.awaySiteDay}</div>
@@ -820,7 +902,7 @@ function buildDivisionBoardFromGames(board){
 
       // HOME ROW
       html+=`<div class="team-row grid-main ${homeConvMag>2&&g.homeConv>0?'row-green':homeConvMag>2&&g.homeConv<0?'row-red':g.homeConv!==0?'row-orange':''}">
-        ${teamLogo(g.home)}
+        ${teamLogoCell(g.home,homeTeam?.name)}
         <div class="team-cell line-val">${g.homeML>0?'+'+g.homeML:g.homeML}</div>
         <div class="team-cell stat-val ${homeMRTHot?'mrt-hot':''}">${g.homeDayWeek}</div>
         <div class="team-cell stat-val">${g.homeSiteDay}</div>
@@ -1165,7 +1247,7 @@ function renderQualRow(entry,mode,rowClass){
   const {team,ml,dayWk,siteDy,serMRT,serSite,conv,gameDesc}=entry;
   const checkFn=mode==='streaks'?isQualifyingMRT:isQualifyingCore;
   return `<div class="team-row grid-main ${rowClass}">
-    ${teamLogo(team)}
+    ${teamLogoCell(team,TEAMS[team]?.name)}
     <div class="team-cell">${formatML(ml)}</div>
     <div class="team-cell ${checkFn(dayWk)?'mrt-hot':rowClass==='row-red'?'mrt-cold':''}">${dayWk}</div>
     <div class="team-cell stat-val">${siteDy}</div>
@@ -1422,17 +1504,16 @@ function showYesterday(e){
 document.addEventListener('DOMContentLoaded',()=>{
   const cfg=runtimeMlbData||{};
   currentViewDate=cfg.viewDate||calendarToday;
+  if(!cfg.viewDate||cfg.viewDate===calendarToday){
+    currentViewDate=calendarToday;
+  }
   applyScoreboard(cfg.scoreboard);
-
-  const ydayEl=document.getElementById('heroYday');
-  const dateEl=document.getElementById('heroDateDisplay');
-  if(ydayEl&&cfg.yesterdayDateLabel)ydayEl.textContent=cfg.yesterdayDateLabel;
-  if(dateEl&&cfg.dateLabel)dateEl.textContent=cfg.dateLabel;
+  updateDayChrome(cfg);
 
   if(isViewingToday()){
-    setViewDateStatus('Live — loading board…');
+    setViewDateStatus('Live — today\'s board · loading…',true);
   }else{
-    setViewDateStatus(`Showing ${cfg.dateLabel||'yesterday'} results (snapshot)`);
+    setViewDateStatus(`Showing ${cfg.dateLabel||'yesterday'} results (snapshot)`,false);
   }
 
   buildDivisionBoard();
