@@ -13,8 +13,12 @@ class AddBoxesDataToCfb4sTable extends Migration
      */
     public function up()
     {
+        if (! Schema::hasTable('cfb4s') || Schema::hasColumn('cfb4s', 'BoxesData')) {
+            return;
+        }
+
         Schema::table('cfb4s', function (Blueprint $table) {
-            $table->text('BoxesData')->nullable()->after('GData');
+            $table->text('BoxesData')->nullable()->after('Gdata');
         });
     }
 
