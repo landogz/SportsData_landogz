@@ -481,11 +481,17 @@
   }
 
   function updateYtdDisplay() {
-    const ytd = computeActiveMeatPotatoesYtd();
+    const seasonLabel = currentSeason === 'all' ? String(new Date().getFullYear()) : currentSeason;
+    const bootstrapYtd = BOARD.ytd || {};
+    const useManual =
+      bootstrapYtd.manual === true &&
+      String(bootstrapYtd.season || '') === String(seasonLabel);
+    const ytd = useManual
+      ? { wins: bootstrapYtd.wins || 0, losses: bootstrapYtd.losses || 0 }
+      : computeActiveMeatPotatoesYtd();
     const label = document.getElementById('ytd-label');
     const wEl = document.getElementById('ytd-wins');
     const lEl = document.getElementById('ytd-losses');
-    const seasonLabel = currentSeason === 'all' ? String(new Date().getFullYear()) : currentSeason;
     if (label) label.textContent = seasonLabel + ' YTD';
     if (wEl) wEl.textContent = ytd.wins;
     if (lEl) lEl.textContent = ytd.losses;

@@ -21,6 +21,9 @@
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
             <h5 class="card-title mb-0">Raw games ({{ number_format(\App\Models\WnbaRawGame::count()) }} total)</h5>
             <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#wnbaYtdModal" id="btn-ytd-winloss" title="Set YTD wins and losses shown on /wnba4core">
+                <i class="bi bi-trophy me-1"></i>Win / Loss box
+              </button>
               <a href="{{ route('wnba4core') }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">
                 <i class="bi bi-box-arrow-up-right me-1"></i>View public page
               </a>
@@ -185,6 +188,45 @@
   </div>
 </div>
 
+{{-- YTD Win / Loss (public /wnba4core header) --}}
+<div class="modal fade" id="wnbaYtdModal" tabindex="-1" aria-labelledby="wnbaYtdModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form id="wnba-ytd-form">
+        <div class="modal-header">
+          <h5 class="modal-title" id="wnbaYtdModalLabel">YTD Win / Loss</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">These values appear in the header on <a href="{{ route('wnba4core') }}" target="_blank" rel="noopener">/wnba4core</a> (<code>#ytd-wins</code> / <code>#ytd-losses</code>).</p>
+          <div class="mb-3">
+            <label for="ytd-season" class="form-label">Season</label>
+            <select id="ytd-season" name="season" class="form-select" required>
+              @foreach($seasons as $season)
+                <option value="{{ $season }}" @selected($season == date('Y'))>{{ $season }}</option>
+              @endforeach
+            </select>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="ytd-wins-input" class="form-label">Wins</label>
+              <input type="number" class="form-control" id="ytd-wins-input" name="wins" min="0" max="9999" value="0" required>
+            </div>
+            <div class="col-6">
+              <label for="ytd-losses-input" class="form-label">Losses</label>
+              <input type="number" class="form-control" id="ytd-losses-input" name="losses" min="0" max="9999" value="0" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="wnba-ytd-submit">Save YTD</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 @endsection
 
 @push('scripts')
@@ -200,9 +242,11 @@
       update: @json(url('/api/v1/wnba4core/games')),
       destroy: @json(url('/api/v1/wnba4core/games')),
       syncFromOdds: @json(route('api.v1.wnba4core.sync-from-odds')),
+      ytdShow: @json(route('api.v1.wnba4core.ytd.show')),
+      ytdUpdate: @json(route('api.v1.wnba4core.ytd.update')),
     },
     csrf: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/wnba-raw-games.js') }}?v=5"></script>
+<script src="{{ asset('js/modules/wnba-raw-games.js') }}?v=6"></script>
 @endpush

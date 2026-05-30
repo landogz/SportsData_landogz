@@ -286,6 +286,63 @@
 
   $modal.on('hidden.bs.modal', resetForm);
 
+  const $ytdModal = $('#wnbaYtdModal');
+  const $ytdForm = $('#wnba-ytd-form');
+  const $ytdSubmit = $('#wnba-ytd-submit');
+
+  function loadYtdScoreboard() {
+    if (!routes.ytdShow) {
+      return Promise.resolve();
+    }
+    const season = $('#ytd-season').val();
+    return axios
+      .get(routes.ytdShow, { params: { season: season } })
+      .then(function (res) {
+        const data = res.data.data || {};
+        $('#ytd-wins-input').val(data.wins ?? 0);
+        $('#ytd-losses-input').val(data.losses ?? 0);
+      })
+      .catch(function (err) {
+        toastError(err.response?.data?.message || 'Could not load YTD scoreboard.');
+      });
+  }
+
+  $('#ytd-season').on('change', loadYtdScoreboard);
+  $ytdModal.on('show.bs.modal', loadYtdScoreboard);
+
+  $ytdForm.on('submit', function (e) {
+    e.preventDefault();
+    if (!routes.ytdUpdate) {
+      toastError('YTD API route is not configured.');
+      return;
+    }
+    const payload = {
+      season: parseInt($('#ytd-season').val(), 10),
+      wins: parseInt($('#ytd-wins-input').val(), 10) || 0,
+      losses: parseInt($('#ytd-losses-input').val(), 10) || 0,
+    };
+    $ytdSubmit.prop('disabled', true);
+    axios
+      .put(routes.ytdUpdate, payload)
+      .then(function (res) {
+        toastSuccess(res.data.message || 'YTD saved.');
+        $ytdModal.modal('hide');
+      })
+      .catch(function (err) {
+        const msg = err.response?.data?.message;
+        const errors = err.response?.data?.errors;
+        if (errors) {
+          const first = Object.values(errors)[0];
+          toastError(Array.isArray(first) ? first[0] : msg);
+        } else {
+          toastError(msg);
+        }
+      })
+      .finally(function () {
+        $ytdSubmit.prop('disabled', false);
+      });
+  });
+
   $table.on('contextmenu', function (e) {
     e.preventDefault();
   });

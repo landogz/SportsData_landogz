@@ -166,6 +166,8 @@ Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core
 Route::get('/wnba4', [Wnba4CoreAdminController::class, 'index'])->name('wnba4')->middleware('auth');
 
 Route::prefix('api/v1/wnba4core')->middleware('auth')->name('api.v1.wnba4core.')->group(function () {
+    Route::get('ytd', [\App\Http\Controllers\Api\Wnba4CoreScoreboardController::class, 'show'])->name('ytd.show');
+    Route::put('ytd', [\App\Http\Controllers\Api\Wnba4CoreScoreboardController::class, 'update'])->name('ytd.update');
     Route::post('sync-from-odds', [WnbaRawGameController::class, 'syncFromOdds'])->name('sync-from-odds');
     Route::get('games', [WnbaRawGameController::class, 'index'])->name('games.index');
     Route::post('games', [WnbaRawGameController::class, 'store'])->name('games.store');

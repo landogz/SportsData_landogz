@@ -12,7 +12,8 @@ class Wnba4CoreBoardService
         protected WnbaTeamService $teamService,
         protected Wnba4CoreOddsService $oddsService,
         protected Wnba4CoreGradingService $grading,
-        protected Wnba4CoreYtdService $ytdService
+        protected Wnba4CoreYtdService $ytdService,
+        protected Wnba4CoreScoreboardService $scoreboardService
     ) {
     }
 
@@ -59,7 +60,15 @@ class Wnba4CoreBoardService
             ->all();
 
         $oddsByKey = $this->oddsService->linesForDate($boardDate);
-        $ytd = $this->ytdService->fromActiveMeatAndPotatoes($rawGames, $oddsByKey, $ytdSeason);
+        $computedYtd = $this->ytdService->fromActiveMeatAndPotatoes($rawGames, $oddsByKey, $ytdSeason);
+        $ytd = $this->scoreboardService->resolveForBoard(
+            [
+                'wins'   => $computedYtd['wins'],
+                'losses' => $computedYtd['losses'],
+                'season' => $ytdSeason,
+            ],
+            $ytdSeason
+        );
 
         $logoConfig = config('wnba4core.logos', []);
         $statusImages = [];
@@ -74,11 +83,7 @@ class Wnba4CoreBoardService
             ],
             'rawGames' => $rawGames,
             'oddsByKey' => $oddsByKey,
-            'ytd' => [
-                'wins' => $ytd['wins'],
-                'losses' => $ytd['losses'],
-                'season' => $ytdSeason,
-            ],
+            'ytd' => $ytd,
             'seasons' => config('wnba4core.seasons', []),
             'conferenceLogos' => [
                 'eastern' => asset($logoConfig['eastern'] ?? 'img/eastern_logo.png'),

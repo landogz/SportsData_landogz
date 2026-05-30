@@ -1,17 +1,20 @@
 @extends('layouts.default')
 
 @section('content')
+@php
+  $wnba4coreBootstrap = [
+    'rawGames' => $rawGames ?? [],
+    'franchises' => $franchises ?? ['eastern' => [], 'western' => []],
+    'oddsByKey' => $oddsByKey ?? [],
+    'ytd' => $ytd ?? ['wins' => 0, 'losses' => 0, 'season' => (string) date('Y'), 'manual' => false],
+    'statusImages' => $statusImages ?? [],
+    'conferenceLogos' => $conferenceLogos ?? [],
+    'headerDate' => $headerDate ?? now()->format('m/d'),
+    'boardDateToday' => $boardDateToday ?? now('America/New_York')->toDateString(),
+  ];
+@endphp
 <script>
-window.__WNBA4CORE__ = {
-  rawGames: @json($rawGames ?? []),
-  franchises: @json($franchises ?? ['eastern' => [], 'western' => []]),
-  oddsByKey: @json($oddsByKey ?? []),
-  ytd: @json($ytd ?? ['wins' => 0, 'losses' => 0, 'season' => date('Y')]),
-  statusImages: @json($statusImages ?? []),
-  conferenceLogos: @json($conferenceLogos ?? []),
-  headerDate: @json($headerDate ?? now()->format('m/d')),
-  boardDateToday: @json($boardDateToday ?? now('America/New_York')->toDateString()),
-};
+window.__WNBA4CORE__ = @json($wnba4coreBootstrap);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -762,5 +765,5 @@ window.__WNBA4CORE__ = {
   </div>
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=11"></script>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=12"></script>
 @endsection
