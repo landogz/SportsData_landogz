@@ -921,7 +921,8 @@
                 date: date.toISOString(),
                 win: item.win,
                 loss: item.loss,
-                profit: item.profit
+                profit: item.profit,
+                sport_name: item.sport_name || '',
             });
         });
         var treeData = [];
@@ -963,10 +964,10 @@
     }
 
     function minsSportLabelForItem(item, selectedFilterSport) {
-        if (!selectedFilterSport) {
-            return '';
+        if (selectedFilterSport) {
+            return formatMinsSportLabel(selectedFilterSport);
         }
-        return formatMinsSportLabel(selectedFilterSport);
+        return formatMinsSportLabel(item && item.sport_name ? item.sport_name : '');
     }
 
     function generateContent(item, formattedDate, tabName, sportLabel) {
