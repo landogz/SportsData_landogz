@@ -947,20 +947,43 @@
     var treeDataMins = getTreeData(allData['mins']);
     var treeDataCores = getTreeData(allData['cores']);
 
-    function generateContent(item, formattedDate, tabName) {
+    const minsSportDisplayLabels = {
+        MLB: 'MLB',
+        NBA: 'NBA',
+        NCAAB: 'CBB',
+        NFL: 'NFL',
+        NCAAF: 'CFB',
+    };
+
+    function formatMinsSportLabel(sportName) {
+        if (!sportName) {
+            return '';
+        }
+        return minsSportDisplayLabels[sportName] || sportName;
+    }
+
+    function minsSportLabelForItem(item, selectedFilterSport) {
+        if (!selectedFilterSport) {
+            return '';
+        }
+        return formatMinsSportLabel(selectedFilterSport);
+    }
+
+    function generateContent(item, formattedDate, tabName, sportLabel) {
         const titles = {
             'marquee': 'Marquee',
             'sdxperts': 'SDXperts',
             'mins': '2 Mins Reports',
             'cores': '4 Core FB'
         };
+        const sportSuffix = (tabName === 'mins' && sportLabel) ? ` (${sportLabel})` : '';
         return `
                     <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
                         <div class="container_score1">
                             <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
                                 <div class="row_score performance_height" style="height: 50px;">
                                     <div class="col col-heading">
-                                <h2 style="text-align: center;font-weight: bold;">${titles[tabName]} ${formattedDate}</h2>
+                                <h2 style="text-align: center;font-weight: bold;">${titles[tabName]} ${formattedDate}${sportSuffix}</h2>
                                     </div>
                                 </div>
                             </div>
@@ -1074,7 +1097,8 @@
         } else {
             filtered.forEach(function(item) {
                 var formattedDate = moment(item.date).format('MMMM Do');
-                content += generateContent(item, formattedDate, 'mins');
+                var sportLabel = minsSportLabelForItem(item, selectedSport);
+                content += generateContent(item, formattedDate, 'mins', sportLabel);
             });
         }
         $('#show_spotlight_3').html(content);
@@ -1128,9 +1152,11 @@
         var items = node.data;
         if (items && Array.isArray(items)) {
             var content = '';
+            var selectedSport = $('#mins-sport-filter').val();
             items.forEach(function(item) {
                 var formattedDate = moment(item.date).format('MMMM Do');
-                content += generateContent(item, formattedDate, 'mins');
+                var sportLabel = minsSportLabelForItem(item, selectedSport);
+                content += generateContent(item, formattedDate, 'mins', sportLabel);
             });
             $('#show_spotlight_3').html(content);
         }
