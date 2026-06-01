@@ -507,7 +507,7 @@
           <li>
             <a class="nav-link collapsed" href="{{ route('wnba4') }}">
               <i class="bi bi-card-list"></i>
-              <span>WNBA 4 Core</span>
+              <span>WBA 4 Core</span>
             </a>
           </li>
           <li>

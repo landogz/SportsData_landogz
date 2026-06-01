@@ -691,8 +691,8 @@ window.__WNBA4CORE__ = @json($wnba4coreBootstrap);
       <span class="date-num" id="header-date">05/13</span>
     </div>
     <div class="header-center">
-      <div class="header-logo"><span>W</span>NBA 4 Core</div>
-      <div class="header-sub" id="header-subtitle">Monthly Directory</div>
+      <div class="header-logo"><span>W</span>BA 4 Core</div>
+      <div class="header-sub" id="header-subtitle">Jun Games</div>
     </div>
     <div class="header-ytd">
       <div class="ytd-label" id="ytd-label">{{ ($ytd['season'] ?? date('Y')) }} YTD</div>
@@ -707,8 +707,8 @@ window.__WNBA4CORE__ = @json($wnba4coreBootstrap);
 <!-- MONTH NAV -->
 <div class="month-nav">
   <div class="month-nav-inner">
-    <button class="month-btn active" data-month="May" onclick="setMonth('May', this)">May</button>
-    <button class="month-btn" data-month="Jun" onclick="setMonth('Jun', this)">Jun</button>
+    <button class="month-btn" data-month="May" onclick="setMonth('May', this)">May</button>
+    <button class="month-btn active" data-month="Jun" onclick="setMonth('Jun', this)">Jun</button>
     <button class="month-btn" data-month="Jul" onclick="setMonth('Jul', this)">Jul</button>
     <button class="month-btn" data-month="Aug" onclick="setMonth('Aug', this)">Aug</button>
     <button class="month-btn" data-month="Sep" onclick="setMonth('Sep', this)">Sep</button>
@@ -747,7 +747,7 @@ window.__WNBA4CORE__ = @json($wnba4coreBootstrap);
   </div>
 
   <!-- TABLE AREA -->
-  <div class="table-scroll" aria-label="WNBA 4 Core standings">
+  <div class="table-scroll" aria-label="WBA 4 Core standings">
     <div id="table-area"></div>
   </div>
 
@@ -765,5 +765,5 @@ window.__WNBA4CORE__ = @json($wnba4coreBootstrap);
   </div>
 </div>
 
-<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=12"></script>
+<script src="{{ asset('js/modules/wnba4core-board.js') }}?v=13"></script>
 @endsection
