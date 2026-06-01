@@ -52,7 +52,7 @@ class FetchScores extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
-        $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
+        $get_sport_score = $this->requestResponse->get_request($get_token_details->host.config('odds_api.sport_scores'), $headers);
         
         if(gettype($get_sport_score) === "boolean"):
             return json_encode(array());

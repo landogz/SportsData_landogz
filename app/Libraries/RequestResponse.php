@@ -87,10 +87,37 @@ class RequestResponse
      * data from the specific url and return the response from that url
      * @return response data
      */
+    /**
+     * OAuth token path (must come from config — env() is empty when config is cached).
+     */
+    protected function authTokenPath(): string
+    {
+        return ltrim((string) config('odds_api.auth_token_uri', 'oauth/token'), '/');
+    }
+
+    protected function apiHostBase(?ApiDetails $api_details): ?string
+    {
+        if (! $api_details || empty($api_details->hostname)) {
+            Log::error('SportsData API: sd_api_details row missing or hostname empty.');
+
+            return null;
+        }
+
+        $hostname = trim((string) $api_details->hostname);
+        $hostname = preg_replace('#^https?://#i', '', $hostname);
+
+        return 'http://' . rtrim($hostname, '/') . '/';
+    }
+
     public function get_access_token()
     {
         $api_details = ApiDetails::find(1);
-        $host = 'http://'.$api_details->hostname.'/';
+        $host = $this->apiHostBase($api_details);
+        if ($host === null) {
+            return null;
+        }
+
+        $tokenUrl = $host . $this->authTokenPath();
         $get_token_response = null;
         $params['headers']     = array('headers' => array(
                             'Accept'     => 'application/json',)
@@ -112,7 +139,7 @@ class RequestResponse
 
         if(is_null($api_details->access_token) OR is_null($api_details->refresh_token)):
             for ($i=0; $i < 4; $i++):
-                $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params);
+                $get_token = $this->post_request($tokenUrl, $params);
                 if(!$get_token):
                     continue;
                 endif;
@@ -135,11 +162,11 @@ class RequestResponse
                 $get_token_response->status_code = 200;
             else:
                 for ($i=0; $i < 4; $i++):
-                    $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params_refresh_token);
+                    $get_token = $this->post_request($tokenUrl, $params_refresh_token);
 
                     if(!$get_token):
                         for ($i=0; $i < 4; $i++):
-                            $get_token = $this->post_request($host.env('AUTH_TOKEN_URI'), $params);
+                            $get_token = $this->post_request($tokenUrl, $params);
                             if(!$get_token):
                                 continue;
                             else:
