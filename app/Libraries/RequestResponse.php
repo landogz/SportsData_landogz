@@ -45,8 +45,8 @@ class RequestResponse
             $response = $this->client->get($url, $headers);
 
         } catch(\Exception $e) {
-            // Log and return response
-            Log::error('Failed to connect: '.$url.' : '.$e);
+            $this->logConnectionFailure($url, $e);
+
             return false;
         }
         
@@ -70,13 +70,25 @@ class RequestResponse
             $response = $this->client->post($url, $headers);
 
         } catch(\Exception $e) {
-            // Log and return response
-            Log::error('Failed to connect: '.$url.' : '.$e);
+            $this->logConnectionFailure($url, $e);
+
             return false;
         }
         
         // Return response if we've connected
         return $response;
+    }
+
+    /**
+     * Log API failures without aborting artisan when storage/logs is not writable (ec2-user vs www-data).
+     */
+    protected function logConnectionFailure(string $url, \Throwable $e): void
+    {
+        try {
+            Log::error('Failed to connect: '.$url.' : '.$e);
+        } catch (\Throwable $logError) {
+            error_log('Failed to connect: '.$url.' : '.$e.' (log write failed: '.$logError->getMessage().')');
+        }
     }
 
     /**
