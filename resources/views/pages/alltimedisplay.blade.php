@@ -431,18 +431,39 @@
                                     </div>
                                 </div>
 
-                                <!-- Right Treeview Selection (20%) -->
-                                <div class="col-2-4">
+                                <!-- Right Treeview Selection (wider for 2-column All Time) -->
+                                <div class="col-2-4 alltime-mins-sidebar">
                                     <div class="card">
-                                        <div class="card-body">
-                                            <div class="tree-title d-flex align-items-center">
-                                                All Time
-                                                <select id="mins-sport-filter" class="form-control ms-2" style="width:auto;display:inline-block; margin-left: 10px;">
+                                        <div class="card-body alltime-mins-card">
+                                            <div class="alltime-mins-header">
+                                                <div class="tree-title alltime-mins-title">All Time</div>
+                                                <label class="alltime-mins-filter-label" for="mins-sport-filter">Filter by sport</label>
+                                                <select id="mins-sport-filter" class="alltime-mins-sport-select" aria-label="Filter 2 Mins reports by sport">
                                                     <option value="">All Sports</option>
                                                 </select>
                                             </div>
-                                            <div class="treeview-container">
-                                                <div id="tree-container3" class="custom-tree"></div>
+                                            <div class="alltime-mins-split">
+                                                <div class="alltime-mins-tree-col treeview-container">
+                                                    <div id="tree-container3" class="custom-tree"></div>
+                                                </div>
+                                                <div class="alltime-mins-sports-col" id="mins-sport-legend" role="group" aria-label="Sport quick filter">
+                                                    <button type="button" class="alltime-mins-sport-row is-active" data-sport="">
+                                                        <span class="alltime-mins-sport-logo alltime-mins-sport-logo--all" aria-hidden="true">ALL</span>
+                                                        <span class="alltime-mins-sport-name">All Sports</span>
+                                                    </button>
+                                                    @foreach ([
+                                                        'MLB' => ['label' => 'MLB', 'logo' => 'https://sportsdata.com/img/logos/mlb.png'],
+                                                        'NBA' => ['label' => 'NBA', 'logo' => 'https://sportsdata.com/img/logos/nba.png'],
+                                                        'NCAAB' => ['label' => 'CBB', 'logo' => 'https://sportsdata.com/img/logos/ncaab.png'],
+                                                        'NFL' => ['label' => 'NFL', 'logo' => 'https://sportsdata.com/img/logos/NFL.png'],
+                                                        'NCAAF' => ['label' => 'CFB', 'logo' => asset('img/logos/cfb.jpg')],
+                                                    ] as $sportKey => $sportMeta)
+                                                    <button type="button" class="alltime-mins-sport-row" data-sport="{{ $sportKey }}" hidden>
+                                                        <img class="alltime-mins-sport-logo" src="{{ $sportMeta['logo'] }}" alt="" width="28" height="28" loading="lazy">
+                                                        <span class="alltime-mins-sport-name">{{ $sportMeta['label'] }}</span>
+                                                    </button>
+                                                    @endforeach
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1124,20 +1145,42 @@
         $minsSportFilter.append(`<option value="${sport}">${sport}</option>`);
     });
 
-    // Update tree when sport filter changes
-    $minsSportFilter.on('change', function() {
-        const selectedSport = this.value;
+    function syncMinsSportLegend() {
+        const selected = $minsSportFilter.val();
+        $('#mins-sport-legend .alltime-mins-sport-row').each(function () {
+            const $row = $(this);
+            const sport = String($row.data('sport') ?? '');
+            const hasData = sport === '' || minsSports.indexOf(sport) !== -1;
+            $row.prop('hidden', !hasData);
+            $row.toggleClass('is-active', sport === selected);
+        });
+    }
+
+    $('#mins-sport-legend').on('click', '.alltime-mins-sport-row', function () {
+        if (this.hidden) {
+            return;
+        }
+        const sport = String($(this).data('sport') ?? '');
+        $minsSportFilter.val(sport).trigger('change');
+    });
+
+    function refreshMinsTreeBySport() {
+        const selectedSport = $minsSportFilter.val();
         let filteredData = allData['mins'];
-        
+
         if (selectedSport) {
             filteredData = filteredData.filter(item => item.sport_name === selectedSport);
         }
-        
+
         const filteredTreeData = getTreeData(filteredData);
         $('#tree-container3').jstree(true).settings.core.data = filteredTreeData;
         $('#tree-container3').jstree(true).refresh();
         $('#show_spotlight_3').empty();
-    });
+        syncMinsSportLegend();
+    }
+
+    $minsSportFilter.on('change', refreshMinsTreeBySport);
+    syncMinsSportLegend();
 
     // 4 Core FB
     $('#tree-container4').jstree({
