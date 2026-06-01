@@ -92,7 +92,15 @@ class RequestResponse
      */
     protected function authTokenPath(): string
     {
-        return ltrim((string) config('odds_api.auth_token_uri', 'oauth/token'), '/');
+        $path = trim((string) config('odds_api.auth_token_uri', 'oauth/token'));
+
+        if ($path === '') {
+            Log::warning('SportsData API: auth_token_uri empty in config; using oauth/token.');
+
+            return 'oauth/token';
+        }
+
+        return ltrim($path, '/');
     }
 
     protected function apiHostBase(?ApiDetails $api_details): ?string
@@ -118,6 +126,14 @@ class RequestResponse
         }
 
         $tokenUrl = $host . $this->authTokenPath();
+        if (! str_contains($tokenUrl, 'oauth')) {
+            Log::error('SportsData API: invalid token URL (check AUTH_TOKEN_URI / config:cache).', [
+                'url' => $tokenUrl,
+            ]);
+
+            return null;
+        }
+
         $get_token_response = null;
         $params['headers']     = array('headers' => array(
                             'Accept'     => 'application/json',)
