@@ -8,52 +8,79 @@ The stream or file ".../storage/logs/laravel-YYYY-MM-DD.log" could not be opened
 
 the web server user does not have write access to `storage/` and `bootstrap/cache/`.
 
-**On the server** (e.g. `/var/www/html/sportsdata-odds/`), run:
+## Step 1 — find the web/PHP user (do this first)
 
-```bash
-# Use the user that runs PHP (often www-data for Apache/Nginx)
-sudo chown -R www-data:www-data storage bootstrap/cache
-sudo chmod -R 775 storage bootstrap/cache
-```
-
-If your web server runs as a different user (e.g. `nginx`, `apache`), use that instead of `www-data`:
-
-```bash
-sudo chown -R nginx:nginx storage bootstrap/cache
-sudo chmod -R 775 storage bootstrap/cache
-```
-
-To see which user runs PHP:
-
-```bash
-ps aux | grep -E 'php-fpm|apache|nginx'
-```
-
-After fixing permissions, the app can write logs again and you may then see the real application errors (e.g. "Undefined array key") in the log; those should be fixed in code as well.
-
-## Running `php artisan` as `ec2-user`
-
-Cron and SSH often use `ec2-user`, while Apache/Nginx runs as `www-data`. Log files created by the web app are owned by `www-data`, so artisan fails with **Permission denied** when logging API errors.
-
-**Option A — run artisan as the web user (recommended for one-off tests):**
+`www-data` exists on **Debian/Ubuntu**. On **Amazon Linux / RHEL**, Apache usually runs as **`apache`**, not `www-data` — `chown: invalid user: 'www-data:www-data'` means use a different user.
 
 ```bash
 cd /var/www/html/sportsdata-odds
-sudo -u www-data php artisan oddsscores:store
+
+# Who owns existing log files?
+ls -la storage/logs/ | head -5
+
+# Who runs the web server?
+ps aux | grep -E 'httpd|apache|nginx|php-fpm' | grep -v grep | head -5
 ```
 
-**Option B — allow `ec2-user` to write logs:**
+Typical results:
+
+| OS / stack        | User to use   |
+|-------------------|---------------|
+| Ubuntu + Apache   | `www-data`    |
+| Amazon Linux httpd| `apache`      |
+| Nginx + php-fpm   | `nginx`       |
+
+Set a variable (example for Amazon Linux):
 
 ```bash
-sudo chgrp -R www-data storage bootstrap/cache
-sudo chmod -R g+w storage bootstrap/cache
-sudo usermod -aG www-data ec2-user
-# log out and SSH back in so group membership applies
+WEB_USER=apache
 ```
 
-**Option C — reset ownership after a bad pull:**
+Or Ubuntu:
 
 ```bash
-sudo chown -R www-data:www-data storage bootstrap/cache
+WEB_USER=www-data
+```
+
+## Step 2 — fix ownership
+
+```bash
+sudo chown -R $WEB_USER:$WEB_USER storage bootstrap/cache
 sudo chmod -R 775 storage bootstrap/cache
 ```
+
+## Step 3 — run artisan as that user
+
+```bash
+sudo -u $WEB_USER php artisan config:clear
+sudo -u $WEB_USER php artisan config:cache
+sudo -u $WEB_USER php artisan oddsscores:store
+```
+
+## Running `php artisan` as `ec2-user`
+
+SSH/cron often use `ec2-user`, while the web app runs as `apache` (or `nginx`). Log files owned by the web user cause **Permission denied** when `ec2-user` runs artisan.
+
+**Option A — run artisan as the web user (recommended):**
+
+```bash
+sudo -u apache php artisan oddsscores:store   # Amazon Linux; use your WEB_USER
+```
+
+**Option B — let `ec2-user` write to storage (replace `apache` with your WEB_USER):**
+
+```bash
+sudo chgrp -R apache storage bootstrap/cache
+sudo chmod -R g+w storage bootstrap/cache
+sudo usermod -aG apache ec2-user
+# log out and SSH back in
+```
+
+**Option C — if `WEB_USER` does not exist**, create nothing; use the user shown on existing log files:
+
+```bash
+ls -la storage/logs/
+# then: sudo chown -R THAT_USER:THAT_USER storage bootstrap/cache
+```
+
+After permissions are fixed, API errors (e.g. upstream CFL 500) log normally; `oddsscores:store` should continue other sports even when one sport fails.
