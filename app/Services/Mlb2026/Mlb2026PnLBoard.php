@@ -65,56 +65,138 @@ class Mlb2026PnLBoard
     }
 
     /**
-     * Daily + weekly P&L for a view date in one qualifier query (week range).
+     * Daily + weekly P&L for a view date (§7 categories).
      *
-     * @return array{daily: array{w:int,l:int,units:float}, weekly: array{w:int,l:int,units:float}}
+     * Cat 2 — directional good/bad (excludes misc/conflicts).
+     * Cat 1 — ratio under 2.5:1 (recertify / sub-threshold).
+     *
+     * @return array{
+     *   daily: array{w:int,l:int,units:float,dollars:int},
+     *   weekly: array{w:int,l:int,units:float,dollars:int},
+     *   ratioBelowDaily: array{w:int,l:int,units:float,dollars:int},
+     *   ratioBelowWeekly: array{w:int,l:int,units:float,dollars:int}
+     * }
      */
     public static function statsForViewDate(string $viewDate): array
     {
         $start = Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY)->format('Y-m-d');
         $end   = Carbon::parse($viewDate)->endOfWeek(Carbon::SUNDAY)->format('Y-m-d');
 
-        $quals = MlbQualifier::with('game')
-            ->whereBetween('game_date', [$start, $end])
-            ->where('qualifies', true)
-            ->where('recertify_flag', false)
-            ->get();
+        $weekQs = self::qualifiersInRange($start, $end);
+        $dayQs  = $weekQs->filter(static fn (MlbQualifier $q) => $q->game_date?->format('Y-m-d') === $viewDate);
 
-        $daily = $quals->filter(static function (MlbQualifier $q) use ($viewDate) {
-            return $q->game_date?->format('Y-m-d') === $viewDate;
-        });
+        $cat2Day = self::filterDirectional($dayQs);
+        $cat2Week = self::filterDirectional($weekQs);
+        $cat1Day = self::filterRatioBelow($dayQs);
+        $cat1Week = self::filterRatioBelow($weekQs);
 
         return [
-            'daily'  => self::aggregate($daily),
-            'weekly' => self::aggregate($quals),
+            'daily'            => self::withDollars(self::aggregate($cat2Day)),
+            'weekly'           => self::withDollars(self::aggregate($cat2Week)),
+            'ratioBelowDaily'  => self::withDollars(self::aggregate($cat1Day)),
+            'ratioBelowWeekly' => self::withDollars(self::aggregate($cat1Week)),
+        ];
+    }
+
+    /**
+     * Season YTD for both P&L categories (§7).
+     *
+     * @return array{
+     *   directional: array{w:int,l:int,units:float,dollars:int},
+     *   ratioBelow: array{w:int,l:int,units:float,dollars:int}
+     * }
+     */
+    public static function seasonCategoryStats(int $seasonYear = 2026): array
+    {
+        $qs = self::qualifiersInRange($seasonYear . '-01-01', $seasonYear . '-12-31');
+
+        return [
+            'directional' => self::withDollars(self::aggregate(self::filterDirectional($qs))),
+            'ratioBelow'  => self::withDollars(self::aggregate(self::filterRatioBelow($qs))),
         ];
     }
 
     private static function aggregateForDate(string $date): array
     {
-        return self::aggregateForRange($date, $date);
+        return self::aggregate(self::filterDirectional(self::qualifiersInRange($date, $date)));
     }
 
     private static function aggregateForRange(string $from, string $to): array
     {
-        return self::aggregate(
-            MlbQualifier::with('game')
-                ->whereBetween('game_date', [$from, $to])
-                ->where('qualifies', true)
-                ->where('recertify_flag', false)
-                ->get()
-        );
+        return self::aggregate(self::filterDirectional(self::qualifiersInRange($from, $to)));
     }
 
     private static function aggregateSeason(int $seasonYear): array
     {
         return self::aggregate(
-            MlbQualifier::with('game')
-                ->whereYear('game_date', $seasonYear)
-                ->where('qualifies', true)
-                ->where('recertify_flag', false)
-                ->get()
+            self::filterDirectional(
+                self::qualifiersInRange($seasonYear . '-01-01', $seasonYear . '-12-31')
+            )
         );
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, MlbQualifier>
+     */
+    private static function qualifiersInRange(string $from, string $to)
+    {
+        return MlbQualifier::with('game')
+            ->whereBetween('game_date', [$from, $to])
+            ->where('qualifies', true)
+            ->get();
+    }
+
+    /**
+     * §7 Cat 2 — good or bad directional qualifiers (not misc/conflicts).
+     *
+     * @param \Illuminate\Support\Collection<int, MlbQualifier> $qs
+     * @return \Illuminate\Support\Collection<int, MlbQualifier>
+     */
+    private static function filterDirectional($qs)
+    {
+        return $qs->filter(static fn (MlbQualifier $q) => in_array($q->direction, ['good', 'bad'], true));
+    }
+
+    /**
+     * §7 Cat 1 — W-L ratio under 2.5:1.
+     *
+     * @param \Illuminate\Support\Collection<int, MlbQualifier> $qs
+     * @return \Illuminate\Support\Collection<int, MlbQualifier>
+     */
+    private static function filterRatioBelow($qs)
+    {
+        return $qs->filter(static function (MlbQualifier $q) {
+            if (! in_array($q->direction, ['good', 'bad'], true)) {
+                return false;
+            }
+
+            return MlbQualificationRules::isPnlRatioBelowCategory(
+                (bool) $q->recertify_flag,
+                $q->direction,
+                (float) $q->core_ratio
+            );
+        });
+    }
+
+    /**
+     * @param  array{w:int,l:int,units:float}  $stats
+     * @return array{w:int,l:int,units:float,dollars:int}
+     */
+    private static function withDollars(array $stats): array
+    {
+        $stats['dollars'] = (int) round($stats['units'] * 100);
+
+        return $stats;
+    }
+
+    public static function formatPnLDisplay(array $stats): string
+    {
+        $w = (int) ($stats['w'] ?? 0);
+        $l = (int) ($stats['l'] ?? 0);
+        $dollars = (int) ($stats['dollars'] ?? round(($stats['units'] ?? 0) * 100));
+        $prefix = $dollars >= 0 ? '+' : '-';
+
+        return sprintf('%d-%d %s$%s', $w, $l, $prefix, number_format(abs($dollars)));
     }
 
     /**

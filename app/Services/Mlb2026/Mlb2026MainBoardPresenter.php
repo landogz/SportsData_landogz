@@ -84,8 +84,10 @@ class Mlb2026MainBoardPresenter
             $mrtDisp = $q->mrt_dual_display ?: $q->series_mrt_record;
             $lane = self::laneFromQualifier($q);
 
+            $teamKey = MlbTeamAbbr::canonical($team->team_id, $team->name);
+
             return (object) [
-                'team_id' => $team->team_id,
+                'team_id' => $teamKey,
                 'team_name' => $teamName,
                 'logo' => $logo,
                 'line' => $mlDisplay,
@@ -113,8 +115,10 @@ class Mlb2026MainBoardPresenter
         $dl = $stats ? (int) $stats->{$dayKey . '_l'} : 0;
         $dayLabel = $dw . '-' . $dl;
 
+        $teamKey = MlbTeamAbbr::canonical($team->team_id, $team->name);
+
         return (object) [
-            'team_id' => $team->team_id,
+            'team_id' => $teamKey,
             'team_name' => $teamName,
             'logo' => $logo,
             'line' => '—',
@@ -198,7 +202,7 @@ class Mlb2026MainBoardPresenter
     {
         return $rows->map(function ($r) {
             return [
-                'team_id' => $r->team_id,
+                'team_id' => MlbTeamAbbr::canonical($r->team_id),
                 'team_name' => $r->team_name,
                 'logo_path' => $r->logo,
                 'moneyline' => self::apiMoneyline($r->line),

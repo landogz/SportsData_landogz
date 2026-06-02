@@ -7,6 +7,7 @@ use App\Models\MlbQualifier;
 use App\Models\MlbTeam;
 use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
 use App\Services\Mlb2026\Mlb2026PnLBoard;
+use App\Services\Mlb2026\MlbTeamAbbr;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -40,7 +41,7 @@ class Mlb2minsTestDataService
         }
 
         return Cache::remember(
-            'mlb2mins_test:v3:' . $viewDate,
+            'mlb2mins_test:v4:' . $viewDate,
             now()->addSeconds(60),
             fn () => $this->buildPayload($ctx, $viewDate)
         );
@@ -67,7 +68,8 @@ class Mlb2minsTestDataService
         $qualifiersByGame = $qualifiers->groupBy('game_id');
         $games = $this->buildGames($viewDate, $qualifiersByGame);
         $qualifications = $this->buildQualificationsFromCollection($qualifiers);
-        $pnlStats = Mlb2026PnLBoard::statsForViewDate($viewDate);
+        $pnlStats   = Mlb2026PnLBoard::statsForViewDate($viewDate);
+        $seasonPnl  = Mlb2026PnLBoard::seasonCategoryStats(2026);
 
         // Always build the same 30-team matrix as /mlb2026 (not game-slate only).
         $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
@@ -76,8 +78,8 @@ class Mlb2minsTestDataService
             'al' => Mlb2026MainBoardPresenter::rowsToApi($boards['al']),
         ];
 
-        $seasonUnits = (float) ($scoreboard->season_units ?? 0);
-        $yesterdayUnits = (float) ($scoreboard->yesterday_units ?? 0);
+        $dirSeason = $seasonPnl['directional'];
+        $ratioSeason = $seasonPnl['ratioBelow'];
 
         return [
             'games' => $games,
@@ -95,12 +97,14 @@ class Mlb2minsTestDataService
             'yesterdayDateLabel' => Carbon::parse($ctx['yesterday'])->format('m/d'),
             'scoreboard' => $scoreboard,
             'pnl' => [
-                'daily' => $pnlStats['daily'],
-                'weekly' => $pnlStats['weekly'],
-                'seasonUnits' => $seasonUnits,
-                'seasonDollars' => (int) round($seasonUnits * 100),
-                'yesterdayUnits' => $yesterdayUnits,
-                'yesterdayDollars' => (int) round($yesterdayUnits * 100),
+                'daily'            => $pnlStats['daily'],
+                'weekly'           => $pnlStats['weekly'],
+                'ratioBelowDaily'  => $pnlStats['ratioBelowDaily'],
+                'ratioBelowWeekly' => $pnlStats['ratioBelowWeekly'],
+                'directional'      => $dirSeason,
+                'ratioBelow'       => $ratioSeason,
+                'seasonDollars'    => $dirSeason['dollars'],
+                'ratioBelowDollars'=> $ratioSeason['dollars'],
             ],
             'routes' => [
                 'today' => route('mlb2mins-test.index'),
@@ -146,12 +150,12 @@ class Mlb2minsTestDataService
             ->get(['team_id', 'name', 'team_nickname', 'abbreviation', 'logo_path', 'division']);
 
         foreach ($teams as $team) {
-            $abbr = $this->normalizeAbbr($team->abbreviation ?: $team->team_id, $team->name);
+            $abbr = MlbTeamAbbr::canonical($team->abbreviation ?: $team->team_id, $team->name);
             $logoPath = $team->logo_path
                 ? (str_starts_with((string) $team->logo_path, '/') ? $team->logo_path : '/' . $team->logo_path)
                 : '/img/mlblogo/' . $abbr . '.png';
             $name = $team->team_nickname ?: $team->name ?: $abbr;
-            $map[$abbr] = [
+            $entry = [
                 'name' => $name,
                 'div' => $team->division ?: 'Other',
                 'abbr' => $abbr,
@@ -159,6 +163,11 @@ class Mlb2minsTestDataService
                 'logo' => $this->logoInitials($name, $abbr),
                 'logoUrl' => $logoPath,
             ];
+            $map[$abbr] = $entry;
+            $rawId = strtoupper((string) $team->team_id);
+            if ($rawId !== '' && $rawId !== $abbr) {
+                $map[$rawId] = $entry;
+            }
         }
 
         return $map;
@@ -223,18 +232,8 @@ class Mlb2minsTestDataService
                 'homeConv' => (int) ($homeQ?->conviction_score ?? 0),
                 'awayResult' => $this->resolveGameResult($game, $awayQ, 'away'),
                 'homeResult' => $this->resolveGameResult($game, $homeQ, 'home'),
-                'awayMRTs' => [
-                    'dayWeek' => $awayQ?->day_record ?? '0-0',
-                    'siteDay' => $awayQ?->day_site_record ?? '0-0',
-                    'gameNum' => $awayQ?->game_number_record ?? '0-0',
-                    'seriesSite' => $awayQ?->series_site_record ?? '0-0',
-                ],
-                'homeMRTs' => [
-                    'dayWeek' => $homeQ?->day_record ?? '0-0',
-                    'siteDay' => $homeQ?->day_site_record ?? '0-0',
-                    'gameNum' => $homeQ?->game_number_record ?? '0-0',
-                    'seriesSite' => $homeQ?->series_site_record ?? '0-0',
-                ],
+                'awayMRTs' => $this->buildMrtSidecarsFromQualifier($awayQ),
+                'homeMRTs' => $this->buildMrtSidecarsFromQualifier($homeQ),
             ];
         })->values()->all();
     }
@@ -280,7 +279,7 @@ class Mlb2minsTestDataService
     private function mapQualifier(MlbQualifier $q): array
     {
         $team = $q->team;
-        $abbr = $this->normalizeAbbr($team?->abbreviation ?? $q->team_id, $team?->name);
+        $abbr = MlbTeamAbbr::canonical($team?->abbreviation ?? $q->team_id, $team?->name);
         $ml = $this->resolveMoneyline($q);
         $game = $q->game;
         $gameDesc = '—';
@@ -298,6 +297,7 @@ class Mlb2minsTestDataService
             'ml' => $ml ?? 0,
             'dayWk' => $q->day_record ?? '0-0',
             'siteDy' => $q->day_site_record ?? '0-0',
+            'gameNum' => $q->game_number_record ?? '0-0',
             'serMRT' => $q->series_mrt_record ?? '0-0',
             'serMRTb' => $this->extractMrtB($q->mrt_dual_display),
             'serSite' => $q->series_site_record ?? '0-0',
@@ -373,19 +373,50 @@ class Mlb2minsTestDataService
 
     private function normalizeAbbr(?string $abbr, ?string $fallbackName = null): string
     {
-        $value = strtoupper(trim((string) $abbr));
-        if ($value === '' && $fallbackName) {
-            $value = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $fallbackName), 0, 3));
+        return MlbTeamAbbr::canonical($abbr, $fallbackName);
+    }
+
+    /**
+     * §5c sidecar payloads: left = full MRT window, right = post-waterfall streak integer.
+     *
+     * @return array<string, array{left: string, right: string, display: string}>
+     */
+    private function buildMrtSidecarsFromQualifier(?MlbQualifier $q): array
+    {
+        $blank = ['left' => '0-0', 'right' => '0-0', 'display' => '0-0'];
+        $keys = ['dayWeek', 'siteDay', 'gameNum', 'seriesSite'];
+        $out = array_fill_keys($keys, $blank);
+
+        if (! $q) {
+            return $out;
         }
 
-        return match ($value) {
-            'TBR', 'TAM' => 'TB',
-            'KCR' => 'KC',
-            'SDP' => 'SD',
-            'SFG' => 'SF',
-            'WSN' => 'WSH',
-            default => $value,
-        };
+        $stored = $q->category_mrt_json;
+        if (is_array($stored) && $stored !== []) {
+            foreach ($keys as $key) {
+                if (! isset($stored[$key]) || ! is_array($stored[$key])) {
+                    continue;
+                }
+                $row = $stored[$key];
+                $out[$key] = [
+                    'left'    => (string) ($row['left'] ?? '0-0'),
+                    'right'   => (string) ($row['right'] ?? '0-0'),
+                    'display' => (string) ($row['display'] ?? '0-0'),
+                ];
+            }
+
+            return $out;
+        }
+
+        $window = $q->series_mrt_record ?? '0-0';
+        $streak = $this->extractMrtB($q->mrt_dual_display);
+
+        return [
+            'dayWeek'    => ['left' => $window, 'right' => $streak, 'display' => $q->day_record ?? '0-0'],
+            'siteDay'    => ['left' => $window, 'right' => $streak, 'display' => $q->day_site_record ?? '0-0'],
+            'gameNum'    => ['left' => $window, 'right' => $streak, 'display' => $q->game_number_record ?? '0-0'],
+            'seriesSite' => ['left' => $window, 'right' => $streak, 'display' => $q->series_site_record ?? '0-0'],
+        ];
     }
 
     private function extractMrtB(?string $mrtDual): string

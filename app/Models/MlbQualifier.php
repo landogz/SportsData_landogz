@@ -33,6 +33,7 @@ class MlbQualifier extends Model
         'ratio_trend_delta',
         'tabulation_display',
         'mrt_dual_display',
+        'category_mrt_json',
     ];
 
     protected $casts = [
@@ -40,6 +41,7 @@ class MlbQualifier extends Model
         'qualifies' => 'boolean',
         'recertify_flag' => 'boolean',
         'ratio_trend_delta' => 'decimal:2',
+        'category_mrt_json' => 'array',
     ];
 
     public function game()

@@ -143,4 +143,12 @@ return view('pages.mlby', compact('combinedData'));
             'mlb2minsTestData' => $dataService->build($request),
         ]);
     }
+
+    /**
+     * Full Matrix payload for live polling on /mlb2mins-test.
+     */
+    public function matrixSnapshot(Request $request, Mlb2minsTestDataService $dataService)
+    {
+        return response()->json($dataService->build($request));
+    }
 }

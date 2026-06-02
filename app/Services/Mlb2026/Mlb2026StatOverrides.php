@@ -16,8 +16,6 @@ class Mlb2026StatOverrides
         'STL' => ['g2_w' => 6, 'g2_l' => 3],
         // Mets — G1 0-5 / overall slice per spec (g1 record)
         'NYM' => ['g1_w' => 0, 'g1_l' => 5],
-        // Detroit — Aw G1 audit (spec May 2026)
-        'DET' => ['g1_aw_w' => 1, 'g1_aw_l' => 6],
     ];
 
     /** @var array<string, array<string, array{w:int,l:int}>> */

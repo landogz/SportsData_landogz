@@ -20,5 +20,10 @@ class MlbMrt extends Model
         'streak_w',
         'streak_l',
         'streak_direction',
+        'sequence',
+    ];
+
+    protected $casts = [
+        'sequence' => 'array',
     ];
 }

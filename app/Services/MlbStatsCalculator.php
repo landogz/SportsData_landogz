@@ -10,12 +10,13 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Recalculates the rolling day/site/game-number records from final games
- * and refreshes the MRT (most recent trend) rows.
+ * and refreshes the MRT (most recent trend) rows with game sequences (§5).
  */
 class MlbStatsCalculator
 {
     const MRT_WINDOW = 10;
-    const DAY_KEYS   = [1 => 'mon', 2 => 'tue', 3 => 'wed', 4 => 'thu', 5 => 'fri', 6 => 'sat', 7 => 'sun'];
+
+    const DAY_KEYS = [1 => 'mon', 2 => 'tue', 3 => 'wed', 4 => 'thu', 5 => 'fri', 6 => 'sat', 7 => 'sun'];
 
     public function recalculateAll(int $seasonYear = 2026): void
     {
@@ -47,7 +48,7 @@ class MlbStatsCalculator
             }
 
             $dayKey = self::DAY_KEYS[$game->day_of_week] ?? null;
-            if (!$dayKey) {
+            if (! $dayKey) {
                 continue;
             }
 
@@ -57,8 +58,9 @@ class MlbStatsCalculator
             $stats[$dayKey . '_' . $wl]++;
             $stats[$dayKey . '_' . $siteCode . '_' . $wl]++;
 
-            $gn = $game->game_number_in_series;
-            if ($gn >= 1 && $gn <= 3) {
+            $gn = (int) ($game->game_number_in_series ?? 0);
+            $maxGn = max(config('mlb_matrix.series_game_numbers', [1, 2, 3, 4]));
+            if ($gn >= 1 && $gn <= $maxGn) {
                 $stats['g' . $gn . '_' . $wl]++;
                 $stats['g' . $gn . '_' . $siteCode . '_' . $wl]++;
             }
@@ -77,6 +79,7 @@ class MlbStatsCalculator
 
     private function recalculateMrt(string $teamId, $games): void
     {
+        $window = (int) config('mlb_matrix.mrt_window', self::MRT_WINDOW);
         $metrics = [];
 
         foreach ($games->reverse() as $game) {
@@ -88,26 +91,18 @@ class MlbStatsCalculator
             }
 
             $siteCode = $isHome ? 'hm' : 'aw';
-            $gn       = $game->game_number_in_series;
+            $gn       = (int) ($game->game_number_in_series ?? 0);
+            $maxGn    = max(config('mlb_matrix.series_game_numbers', [1, 2, 3, 4]));
+            $dayKey   = self::DAY_KEYS[$game->day_of_week] ?? null;
+            $ch       = $won ? 'W' : 'L';
 
-            $bucket = ($gn >= 1 && $gn <= 3)
-                ? 'g' . $gn . '_' . $siteCode
-                : 'site_' . $siteCode;
-
-            if (! isset($metrics[$bucket])) {
-                $metrics[$bucket] = [
-                    'w' => 0,
-                    'l' => 0,
-                    'count' => 0,
-                    'sequence' => [],
-                ];
+            if ($dayKey) {
+                $this->pushMrtResult($metrics, 'day_' . $dayKey, $ch, $window);
+                $this->pushMrtResult($metrics, 'day_' . $dayKey . '_' . $siteCode, $ch, $window);
             }
 
-            if ($metrics[$bucket]['count'] < self::MRT_WINDOW) {
-                $metrics[$bucket][$won ? 'w' : 'l']++;
-                $metrics[$bucket]['count']++;
-                // Newest-first: reverse() iteration starts at most recent final.
-                $metrics[$bucket]['sequence'][] = $won ? 'W' : 'L';
+            if ($gn >= 1 && $gn <= $maxGn) {
+                $this->pushMrtResult($metrics, 'g' . $gn . '_' . $siteCode, $ch, $window);
             }
         }
 
@@ -120,21 +115,20 @@ class MlbStatsCalculator
                 $streakW = 0;
                 $streakL = 0;
                 if ($head === 'W') {
-                    foreach ($seq as $ch) {
-                        if ($ch !== 'W') {
+                    foreach ($seq as $c) {
+                        if ($c !== 'W') {
                             break;
                         }
                         $streakW++;
                     }
                 } elseif ($head === 'L') {
-                    foreach ($seq as $ch) {
-                        if ($ch !== 'L') {
+                    foreach ($seq as $c) {
+                        if ($c !== 'L') {
                             break;
                         }
                         $streakL++;
                     }
                 }
-                $streakDirection = $head;
 
                 MlbMrt::create([
                     'team_id'          => $teamId,
@@ -143,16 +137,37 @@ class MlbStatsCalculator
                     'losses'           => $data['l'],
                     'streak_w'         => $streakW,
                     'streak_l'         => $streakL,
-                    'streak_direction' => $streakDirection,
+                    'streak_direction' => $head,
+                    'sequence'         => $seq,
                 ]);
             }
         });
     }
 
+    /**
+     * @param  array<string, array{w: int, l: int, count: int, sequence: list<string>}>  $metrics
+     */
+    private function pushMrtResult(array &$metrics, string $metric, string $ch, int $window): void
+    {
+        if (! isset($metrics[$metric])) {
+            $metrics[$metric] = ['w' => 0, 'l' => 0, 'count' => 0, 'sequence' => []];
+        }
+        if ($metrics[$metric]['count'] >= $window) {
+            return;
+        }
+        if ($ch === 'W') {
+            $metrics[$metric]['w']++;
+        } else {
+            $metrics[$metric]['l']++;
+        }
+        $metrics[$metric]['count']++;
+        $metrics[$metric]['sequence'][] = $ch;
+    }
+
     private function emptyStatsRow(): array
     {
         $row = [];
-        foreach (['mon','tue','wed','thu','fri','sat','sun'] as $d) {
+        foreach (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as $d) {
             $row[$d . '_w'] = 0;
             $row[$d . '_l'] = 0;
             $row[$d . '_hm_w'] = 0;
@@ -160,7 +175,7 @@ class MlbStatsCalculator
             $row[$d . '_aw_w'] = 0;
             $row[$d . '_aw_l'] = 0;
         }
-        foreach (['g1','g2','g3'] as $g) {
+        foreach (['g1', 'g2', 'g3', 'g4'] as $g) {
             $row[$g . '_w'] = 0;
             $row[$g . '_l'] = 0;
             $row[$g . '_hm_w'] = 0;
@@ -168,6 +183,7 @@ class MlbStatsCalculator
             $row[$g . '_aw_w'] = 0;
             $row[$g . '_aw_l'] = 0;
         }
+
         return $row;
     }
 }

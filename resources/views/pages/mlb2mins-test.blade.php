@@ -20,10 +20,16 @@
   --brown-ink:#3E2010;--neutral:#888;
   --bg:#F5F2EE;--surface:#FFFFFF;--border:#D6CCBF;
   --text:#1A1208;--text2:#5C4A30;--text3:#8A7560;
+  --matrix-green:#2E7D32;--matrix-orange:#E65100;--matrix-pink:#C2185B;--matrix-cream:#F5F0E6;--matrix-cherry:#880E4F;
   font-family:'Barlow',sans-serif;
 }
-body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14pt}
+.nba-container,.nba-container *{font-size:14pt}
 .nba-container{max-width:1460px!important;margin:0 auto}
+.nba-container .page-nav,.nba-container .team-row,.nba-container .div-header,.nba-container .qual-section,.nba-container .matchup-card,.nba-container .wl-admin-bar,.nba-container .admin-panel,.nba-container .lcv-table,.nba-container .no-qual,.nba-container .page-tab,.nba-container .sub-pill,.nba-container .division-toolbar button,.nba-container .league-conf-tabs button,.nba-container .league-scope-tabs button,.nba-container .foe-hover-toggle,.nba-container #viewDateStatus{font-size:14pt}
+.nba-container .site-header,.nba-container .hero-banner{font-size:12pt}
+.nba-container .day-switch-bar,.nba-container .day-switch-btn{font-size:14pt}
+.row-cherry{background:#F3E5F5!important;border-left:4px solid var(--matrix-cherry)}
 
 /* HEADER */
 .site-header{background:#0D0D0D;padding:0;padding-top:env(safe-area-inset-top,0);position:sticky;top:0;z-index:200;border-bottom:3px solid var(--brown)}
@@ -86,9 +92,27 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .wl-section{display:flex;align-items:center;gap:8px}
 .wl-section-label{color:#888;font-size:10px;letter-spacing:1px;text-transform:uppercase;min-width:40px}
 .wl-pair{display:flex;gap:3px}
-.wl-cell{background:#0a0a0a;border:1px solid #333;color:#fff;font-size:13px;font-weight:700;font-family:'Barlow Condensed',sans-serif;padding:3px 8px;min-width:32px;text-align:center;border-radius:2px}
+.wl-cell{background:#0a0a0a;border:1px solid #333;color:#fff;font-size:inherit;font-weight:700;font-family:'Barlow Condensed',sans-serif;padding:6px 10px;min-width:36px;min-height:44px;text-align:center;border-radius:4px}
+button.wl-cell{cursor:pointer;transition:filter .15s,transform .1s}
+button.wl-cell:hover{filter:brightness(1.2)}
+button.wl-cell:active{transform:scale(.96)}
 .wl-cell.w{border-color:#2E7D32;color:#81C784}
 .wl-cell.l{border-color:#7f0000;color:#EF9A9A}
+.lcv-team-cell{display:flex;align-items:center;gap:8px}
+.lcv-team-cell .team-name{font-weight:600}
+.lcv-pos-text{color:var(--matrix-orange);font-weight:700}
+.lcv-neg-text{color:var(--red);font-weight:700}
+.div-header .div-chevron{display:inline-block;margin-right:6px;transition:transform .2s;font-size:12px}
+.div-block.collapsed .div-header .div-chevron{transform:rotate(-90deg)}
+.team-row.foe-hover-only:hover .hover-tooltip{display:block}
+.team-row.foe-hover-only .hover-tooltip--team{display:none}
+.team-row.no-foe-hover:hover .hover-tooltip{display:block}
+.team-row.no-foe-hover .hover-tooltip--foe{display:none}
+.lcv-table th.lcv-sortable{cursor:pointer;user-select:none}
+.lcv-table th.lcv-sortable:hover{background:#444}
+.lcv-row-band-a td{background:var(--matrix-cream)}
+.lcv-row-band-b td{background:#fff}
+.lcv-league-head td{background:var(--brown)!important;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px}
 .wl-div{width:1px;background:#333;margin:0 8px;align-self:stretch}
 .ylink{color:var(--gold);font-size:11px;text-decoration:none;letter-spacing:.5px;font-weight:600}
 .ylink:hover{color:#fff}
@@ -115,12 +139,14 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .div-block{margin-bottom:20px}
 
 /* TEAM ROW */
-.team-row{display:grid;align-items:center;padding:10px 20px;border-bottom:1px solid #eee;background:var(--surface);transition:.15s;cursor:pointer;position:relative}
+.team-row{display:grid;align-items:center;padding:10px 20px;border-bottom:1px solid var(--border);background:var(--surface);transition:.15s;cursor:pointer;position:relative}
+.team-row+.team-row{border-top:1px solid #e8e2d9}
 .team-row.grid-main{grid-template-columns:62px 60px 70px 70px 1fr 110px 120px 60px 60px}
 .team-row:hover{background:#faf7f3}
-.team-logo-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:58px;padding:2px 0}
-.team-logo-cell .team-name.team-name-custom-font-size{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;color:var(--text);line-height:1.15;text-align:center;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-.team-logo{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:#fff;flex-shrink:0}
+.team-logo-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:52px;padding:2px 0}
+.team-logo-cell .team-name.team-name-custom-font-size{font-family:'Barlow Condensed',sans-serif;font-size:0.85em;font-weight:600;color:var(--text);line-height:1.15;text-align:center;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.team-logo-cell .team-logo,.team-logo-cell img.team-logo-img{width:40px;height:48px;border-radius:6px;object-fit:contain;background:#fff;flex-shrink:0}
+.team-logo{width:40px;height:48px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;color:#fff;flex-shrink:0}
 .team-cell{text-align:center;font-size:13px}
 .line-val{font-weight:600;color:var(--text)}
 .stat-val{color:var(--text2)}
@@ -139,6 +165,23 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .row-green{background:var(--green-pale)!important;border-left:4px solid var(--green)}
 .row-red{background:var(--red-pale)!important;border-left:4px solid var(--red)}
 .row-orange{background:var(--orange-pale)!important;border-left:4px solid var(--orange)}
+.row-pink{background:#FCE4EC!important;border-left:4px solid var(--matrix-pink)}
+.row-cream{background:var(--matrix-cream)!important;border-left:4px solid #C4A574}
+.row-off{background:#fff!important}
+.page-tab--disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.division-toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+.division-toolbar button{padding:8px 14px;border:1px solid var(--border);border-radius:6px;background:#fff;font-weight:600;cursor:pointer;min-height:44px}
+.division-toolbar button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+.foe-hover-toggle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--text2)}
+.league-conf-tabs,.league-scope-tabs{display:flex;justify-content:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.league-conf-tabs button,.league-scope-tabs button{padding:8px 16px;border:1px solid var(--border);background:#fff;border-radius:6px;font-weight:700;cursor:pointer;min-height:44px}
+.league-conf-tabs button.active,.league-scope-tabs button.active{background:var(--brown);color:#fff}
+.metric-box-pos{background:var(--matrix-orange);color:#fff;padding:2px 6px;border-radius:4px;font-weight:700}
+.metric-box-neg{background:var(--red);color:#fff;padding:2px 6px;border-radius:4px;font-weight:700}
+.conv-ring{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;box-sizing:border-box;border:2px solid var(--matrix-green);border-radius:50%;font-weight:700;font-size:12px;line-height:1;font-family:'Barlow Condensed',sans-serif}
+.conv-ring.neg{border-color:var(--red)}
+.team-cell .conv-ring{margin:0 auto}
+.div-block.collapsed .team-row{display:none}
 
 /* HOVER TOOLTIP */
 .hover-tooltip{display:none;position:absolute;background:#fff;border:1.5px solid var(--border);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:12px;z-index:300;min-width:220px;left:50px;top:calc(100% + 4px);font-size:12px;pointer-events:none}
@@ -175,7 +218,44 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .matchup-section{padding:20px}
 .matchup-section-head{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .matchup-grid{display:flex;flex-wrap:wrap;gap:16px}
-.matchup-card{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;width:260px;overflow:hidden;flex-shrink:0}
+.matchup-cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-bottom:8px;width:100%}
+.matchup-cards-grid--single{grid-template-columns:1fr;max-width:min(520px,100%);margin-left:auto;margin-right:auto}
+.matchup-card{background:var(--surface);border-radius:10px;width:100%;max-width:100%;min-width:0;overflow:visible;box-sizing:border-box;position:relative}
+.mc-header-shell{position:relative;padding:12px 28px 10px;border-bottom:1px solid var(--border);background:#faf7f3}
+.mc-header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+.mc-header-team{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;min-width:0;flex:1}
+.mc-header-away{justify-content:flex-start}
+.mc-header-home{justify-content:flex-end;text-align:right}
+.mc-header-center{display:flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;font-size:11px;font-weight:700;color:var(--text2);white-space:nowrap}
+.mc-header-ml{font-variant-numeric:tabular-nums}
+.mc-header-ml-sep{opacity:.45;font-weight:500}
+.mc-at{color:var(--text3);font-size:10px;font-weight:600}
+.mc-sidecar-tri{position:absolute;top:-1px;z-index:12;width:22px;height:26px;border:1px solid #444;background:#111;color:#FFD54F;font-size:11px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .15s,background .15s}
+.mc-sidecar-tri:hover{color:#fff;background:#222}
+.mc-sidecar-tri--left{left:4px;border-radius:4px 0 0 4px}
+.mc-sidecar-tri--right{right:4px;border-radius:0 4px 4px 0}
+.mc-sidecar{position:absolute;top:100%;z-index:20;display:none;width:168px;background:#111;border:1px solid #444;border-radius:0 0 6px 6px;padding:8px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.mc-sidecar--left{left:0;border-top:none}
+.mc-sidecar--right{right:0;border-top:none}
+.mc-sidecar.open{display:block}
+.mc-sidecar-title{color:#888;font-size:9px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px;text-align:center}
+.mc-sidecar-circles{display:grid;grid-template-columns:1fr;gap:8px}
+.mc-mrt-dual{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.mc-mrt-circle{display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;border:2px solid #555;background:#1a1a1a;margin:0 auto}
+.mc-mrt-circle--window{border-color:#888}
+.mc-mrt-circle--refined{border-color:#FFD54F}
+.mc-mrt-circle--pos{border-color:#81C784;color:#A5D6A7}
+.mc-mrt-circle--neg{border-color:#EF9A9A;color:#FFCDD2}
+.mc-mrt-circle-lbl{font-size:8px;color:#888;text-transform:uppercase;letter-spacing:.2px}
+.mc-mrt-circle-val{font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif;line-height:1.1}
+.mrt-pipe-sep{color:var(--text3);font-weight:500;margin:0 2px}
+.qual-good-col .qual-game-lbl{color:var(--text2);font-weight:600;font-size:11px;margin-left:4px}
+.conv-ring--hot{border-width:3px;box-shadow:0 0 0 2px rgba(46,125,50,.25)}
+.conv-ring--mixed{background:linear-gradient(135deg,#E8F5E9 50%,#FFEBEE 50%);border-color:var(--orange);color:var(--text)}
+.mc-val.mixed{background:linear-gradient(90deg,var(--green-pale) 50%,var(--red-pale) 50%);color:var(--text);font-weight:700}
+.mc-val.pos-soft{color:var(--green);opacity:.85}
+.mc-val.neg-soft{color:var(--red);opacity:.85}
+.mc-conv-label{font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--text2)}
 .mc-header{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
 .mc-teams{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
 .mc-logo{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700}
@@ -191,19 +271,6 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .mc-conv-row{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;padding:8px 12px;background:#f9f6f2}
 .mc-conv{display:flex;align-items:center;justify-content:center}
 .mc-conv-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
-.mc-streaks-panel{border-top:2px solid #222;background:#111;overflow:hidden;max-height:0;transition:.3s}
-.mc-streaks-panel.open{max-height:300px}
-.msp-row{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;padding:5px 12px;border-bottom:1px solid #222;font-size:11px;color:#ccc}
-.msp-val{text-align:center;font-weight:600}
-.msp-val.pos{color:#81C784}
-.msp-val.neg{color:#EF9A9A}
-.mc-streak-toggle{padding:6px 12px;display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;cursor:pointer;border-top:1px solid #333}
-.mc-streak-toggle span{color:#aaa;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
-.toggle-tri{color:#FFD54F;font-size:14px;transition:.2s}
-.toggle-tri.open{transform:rotate(180deg)}
-.mc-left-toggle,.mc-right-toggle{background:#222;border:none;color:#FFD54F;font-size:18px;cursor:pointer;padding:0 4px;line-height:1;transition:.2s}
-.mc-left-toggle:hover,.mc-right-toggle:hover{color:#fff}
-
 /* QUAL PAGE */
 .qual-section{padding:16px 20px}
 .qual-group-head{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;padding:10px 18px;border-radius:6px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
@@ -215,6 +282,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 .qs-btn{padding:3px 12px;border-radius:10px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;transition:.15s}
 .qs-btn.active{background:rgba(255,255,255,.25);border-color:#fff}
 .qual-cards{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+.matchup-cards-grid .qual-card{width:100%;max-width:100%;min-width:0}
 .qual-card{background:var(--surface);border-radius:10px;width:280px;overflow:visible;position:relative}
 .qc-green{border:2px solid var(--green)}
 .qc-red{border:2px solid var(--red)}
@@ -275,7 +343,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 /* ADMIN GRID */
 .admin-panel{background:#f0ece6;border-radius:8px;padding:14px 20px;margin:8px 20px;border:1px solid var(--border)}
 .admin-title{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--brown);margin-bottom:10px;letter-spacing:.3px}
-.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.admin-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .admin-cell{background:#fff;border-radius:6px;padding:10px;border:1px solid var(--border)}
 .ac-label{font-size:10px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .ac-vals{display:flex;gap:6px}
@@ -345,7 +413,13 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
   .nav-links a{padding:6px 8px;font-size:11px;white-space:nowrap}
   .page-nav{padding:0 10px;top:52px}
   .page-tab{padding:10px 12px;font-size:12px}
-  .matchup-card{width:calc(50% - 8px);min-width:200px}
+  .matchup-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .matchup-cards-grid--single{max-width:100%}
+  .mc-header-team{font-size:11px}
+  .mc-header-center{font-size:10px}
+  .matchup-card .mc-row{font-size:11px;padding:5px 8px}
+  .mc-sidecar{width:132px}
+  .mc-mrt-circle{width:52px;height:52px}
   .qual-card{width:calc(50% - 8px);min-width:200px}
   .admin-grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -427,6 +501,12 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
   .qc-streak-sidecar{position:static;right:auto;width:100%;margin-top:8px;display:none}
   .qc-streak-sidecar.open{display:block}
   .sidecar-tri{display:none}
+  .mc-sidecar-tri{width:28px;height:32px;font-size:12px}
+  .mc-sidecar{position:static;width:100%;margin-top:6px;border-radius:6px;border-top:1px solid #444}
+  .mc-sidecar--left,.mc-sidecar--right{margin-bottom:4px}
+  .mc-header-shell{padding-bottom:8px}
+  .mc-header{flex-wrap:wrap;justify-content:center}
+  .mc-header-team{flex:1 1 40%;justify-content:center}
 
   .dwb-section{margin:12px;padding:12px}
   .dwb-card{min-width:unset;flex:1 1 100%}
@@ -490,8 +570,8 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
       <a href="#">SDXperts</a>
     </nav>
     <div class="header-right">
-      <button class="dropdown-btn">2 Minutes <span class="arrow">▼</span></button>
-      <button class="dropdown-btn">4 Core <span class="arrow">▼</span></button>
+      <button class="dropdown-btn">2 Minutes <span class="arrow">&#9660;</span></button>
+      <button class="dropdown-btn">4 Core <span class="arrow">&#9660;</span></button>
     </div>
   </div>
 </header>
@@ -502,7 +582,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
     <div class="hero-yday" id="heroYdayLabel">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "Y'Day" : 'Today' }}</div>
     <div class="hero-date" id="heroYday">{{ $mlb2minsTestData['yesterdayDateLabel'] ?? '' }}</div>
     <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['yesterday'] ?? '#') : ($mlb2minsTestData['routes']['today'] ?? '#') }}" class="ylink mt-2" id="ydayToggleLink" onclick="toggleDayView(event)">
-      {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "← Y'Day Results" : '← Back to Today' }}
+      {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "&larr; Y'Day Results" : "&larr; Back to Today" }}
     </a>
   </div>
   <div class="hero-center">
@@ -522,7 +602,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
   </div>
   <div class="hero-right">
     <div class="win-loss-box">
-      <div class="win-loss-label">Wins · Loss</div>
+      <div class="win-loss-label">Wins &middot; Loss</div>
       <div class="win-loss-squares">
         <div class="wl-sq win-sq" id="globalWin">{{ (int) ($mlb2minsTestData['scoreboard']?->season_w ?? 0) }}</div>
         <div class="wl-sq loss-sq" id="globalLoss">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</div>
@@ -535,10 +615,10 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
 <div class="day-switch-bar" role="tablist" aria-label="Board date">
   <a href="{{ $mlb2minsTestData['routes']['today'] ?? url('/mlb2mins-test') }}" class="day-switch-btn {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'active' : '' }}" id="daySwitchToday" role="tab" aria-selected="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'true' : 'false' }}">
-    Today · {{ $mlb2minsTestData['todayDateLabel'] ?? $mlb2minsTestData['dateLabel'] ?? '' }}
+    Today &middot; {{ $mlb2minsTestData['todayDateLabel'] ?? $mlb2minsTestData['dateLabel'] ?? '' }}
   </a>
   <a href="{{ $mlb2minsTestData['routes']['yesterday'] ?? '#' }}" class="day-switch-btn {{ !($mlb2minsTestData['isViewingToday'] ?? true) ? 'active' : '' }}" id="daySwitchYesterday" role="tab" aria-selected="{{ !($mlb2minsTestData['isViewingToday'] ?? true) ? 'true' : 'false' }}">
-    Y'Day · {{ $mlb2minsTestData['yesterdayDateLabel'] ?? '' }}
+    Y'Day &middot; {{ $mlb2minsTestData['yesterdayDateLabel'] ?? '' }}
   </a>
 </div>
 <div id="viewDateStatus" style="text-align:center;font-size:11px;color:#888;padding:6px 12px;background:#faf8f5;border-bottom:1px solid var(--border)"></div>
@@ -547,26 +627,45 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 <div class="wl-admin-bar" id="wlAdminBar">
   <div class="wl-section">
     <span class="wl-section-label" data-wl-period="daily">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'Today' : 'Daily' }}</span>
-    <div class="wl-pair"><div class="wl-cell w" id="dailyW">{{ (int) ($mlb2minsTestData['pnl']['daily']['w'] ?? 0) }}</div><div class="wl-cell l" id="dailyL">{{ (int) ($mlb2minsTestData['pnl']['daily']['l'] ?? 0) }}</div></div>
+    <div class="wl-pair">
+      <button type="button" class="wl-cell w" id="dailyW" onclick="adjustQual('daily','w')" aria-label="Daily win">{{ (int) ($mlb2minsTestData['pnl']['daily']['w'] ?? 0) }}</button>
+      <button type="button" class="wl-cell l" id="dailyL" onclick="adjustQual('daily','l')" aria-label="Daily loss">{{ (int) ($mlb2minsTestData['pnl']['daily']['l'] ?? 0) }}</button>
+    </div>
   </div>
   <div class="wl-div"></div>
   <div class="wl-section">
     <span class="wl-section-label">Weekly</span>
-    <div class="wl-pair"><div class="wl-cell w" id="weeklyW">{{ (int) ($mlb2minsTestData['pnl']['weekly']['w'] ?? 0) }}</div><div class="wl-cell l" id="weeklyL">{{ (int) ($mlb2minsTestData['pnl']['weekly']['l'] ?? 0) }}</div></div>
+    <div class="wl-pair">
+      <button type="button" class="wl-cell w" id="weeklyW" onclick="adjustQual('weekly','w')" aria-label="Weekly win">{{ (int) ($mlb2minsTestData['pnl']['weekly']['w'] ?? 0) }}</button>
+      <button type="button" class="wl-cell l" id="weeklyL" onclick="adjustQual('weekly','l')" aria-label="Weekly loss">{{ (int) ($mlb2minsTestData['pnl']['weekly']['l'] ?? 0) }}</button>
+    </div>
   </div>
   <div class="wl-div"></div>
   <div class="wl-section">
     <span class="wl-section-label">YTD</span>
-    <div class="wl-pair"><div class="wl-cell w" id="ytdW">{{ (int) ($mlb2minsTestData['scoreboard']?->season_w ?? 0) }}</div><div class="wl-cell l" id="ytdL">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</div></div>
+    <div class="wl-pair">
+      <button type="button" class="wl-cell w" id="ytdW" onclick="adjustQual('ytd','w')" aria-label="YTD win">{{ (int) ($mlb2minsTestData['pnl']['directional']['w'] ?? 0) }}</button>
+      <button type="button" class="wl-cell l" id="ytdL" onclick="adjustQual('ytd','l')" aria-label="YTD loss">{{ (int) ($mlb2minsTestData['pnl']['directional']['l'] ?? 0) }}</button>
+    </div>
   </div>
   <div class="wl-div"></div>
   <div class="wl-section">
-    <span class="wl-section-label" style="color:var(--gold)">P&L</span>
+    <span class="wl-section-label" style="color:var(--gold)">P&amp;L (All)</span>
     @php
-      $pnlDollars = (int) ($mlb2minsTestData['pnl']['seasonDollars'] ?? 0);
-      $pnlPrefix = $pnlDollars >= 0 ? '+' : '';
+      $dirPnl = $mlb2minsTestData['pnl']['directional'] ?? [];
+      $pnlAllText = \App\Services\Mlb2026\Mlb2026PnLBoard::formatPnLDisplay($dirPnl);
     @endphp
-    <div class="wl-pair"><div class="wl-cell" id="pnlDisplay" style="color:var(--gold);border-color:var(--gold)">{{ $pnlPrefix }}${{ number_format(abs($pnlDollars)) }}</div></div>
+    <div class="wl-pair"><div class="wl-cell" id="pnlDisplay" style="color:var(--gold);border-color:var(--gold);min-width:96px">{{ $pnlAllText }}</div></div>
+  </div>
+  <div class="wl-div"></div>
+  <div class="wl-section">
+    <span class="wl-section-label" style="color:var(--orange)">P&amp;L &lt;2:1</span>
+    @php
+      $ratioPnl = $mlb2minsTestData['pnl']['ratioBelow'] ?? [];
+      $pnlLt21Text = \App\Services\Mlb2026\Mlb2026PnLBoard::formatPnLDisplay($ratioPnl);
+      $rbDaily = $mlb2minsTestData['pnl']['ratioBelowDaily'] ?? [];
+    @endphp
+    <div class="wl-pair"><div class="wl-cell" id="pnlDisplayLt21" style="color:var(--orange);border-color:var(--orange);min-width:88px">{{ $pnlLt21Text }}</div></div>
   </div>
   <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
     <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['yesterday'] ?? '#') : ($mlb2minsTestData['routes']['today'] ?? '#') }}" class="ylink" onclick="toggleDayView(event)">
@@ -580,26 +679,18 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 <!-- PAGE NAV -->
 <div class="page-nav">
   <div class="page-tabs">
-    <div class="page-tab active" onclick="switchPage('mainboard')">Main Board</div>
-    <div class="page-tab" onclick="switchPage('matchup')">Matchup</div>
-    <div class="page-tab" onclick="switchPage('qualifications')">Qualifications</div>
+    <div class="page-tab active" onclick="switchPage('mainboard',this)">Main Board</div>
+    <div class="page-tab" onclick="switchPage('matchup',this)">Matchup</div>
+    <div class="page-tab" onclick="switchPage('moves',this)">$Moves</div>
+    <div class="page-tab" onclick="switchPage('qualifications',this)">Qualifications</div>
   </div>
   <div class="nav-spacer"></div>
-  <div style="display:flex;align-items:center;gap:10px;padding:0 0 0 10px">
+  <div style="display:flex;align-items:center;gap:12px;padding:0 0 0 10px;flex-wrap:wrap">
     <div class="view-toggle" id="mainViewToggle">
-      <button class="view-btn active" onclick="setMainView('division')">Division View</button>
-      <button class="view-btn" onclick="setMainView('league')">League View</button>
+      <button class="view-btn active" onclick="setMainView('division',this)">Division View</button>
+      <button class="view-btn" onclick="setMainView('league',this)">League View</button>
     </div>
-  </div>
-</div>
-
-<!-- SUB NAV (context-sensitive) -->
-<div class="sub-nav" id="subNavBar">
-  <div class="sub-nav-pills" id="subNavPills">
-    <button class="sub-pill active" onclick="setSubView('div-main')">Main Board</button>
-    <span class="sub-sep">|</span>
-    <button class="sub-pill" onclick="setSubView('col-league')">League Hover</button>
-    <button class="sub-pill" onclick="setSubView('col-teamvsfoe')">Team vs Foe</button>
+    <label class="foe-hover-toggle"><input type="checkbox" id="foeHoverToggle"> Team vs Foe (hover)</label>
   </div>
 </div>
 
@@ -608,7 +699,12 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
   <!-- DIVISION VIEW -->
   <div id="view-div-main">
-    <p class="board-scroll-hint" aria-hidden="true">Swipe left/right for full board →</p>
+    <div class="division-toolbar" id="divisionToolbar">
+      <button type="button" class="active" onclick="setDivisionExpand('collapse',this)">Collapse &#9660;</button>
+      <button type="button" onclick="setDivisionExpand('expanded',this)">Expanded</button>
+      <button type="button" id="convSortBtn" onclick="toggleDivisionConvictionSort(this)">Sort by conviction</button>
+    </div>
+    <p class="board-scroll-hint" aria-hidden="true">Swipe left/right for full board &rarr;</p>
     <div class="board-scroll-outer">
       <div id="divisionBoard"></div>
     </div>
@@ -616,16 +712,30 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 
   <!-- COLUMN LEAGUE VIEW -->
   <div id="view-col-league" class="hidden">
+    <div class="league-conf-tabs" id="leagueConfTabs">
+      <button type="button" class="active" onclick="setLeagueConf('AL',this)">AL</button>
+      <button type="button" onclick="setLeagueConf('NL',this)">NL</button>
+    </div>
+    <div class="league-scope-tabs" id="leagueScopeTabs">
+      <button type="button" class="active" id="leagueScopeConfBtn" onclick="setLeagueScope('conf',this)">AL / ALL</button>
+      <button type="button" id="leagueScopeAllBtn" onclick="setLeagueScope('all',this)">ALL</button>
+    </div>
     <div class="lcv-wrapper">
       <table class="lcv-table" id="leagueColTable"></table>
     </div>
   </div>
 
-  <!-- TEAM VS FOE -->
-  <div id="view-col-teamvsfoe" class="hidden">
-    <div class="tvf-wrapper" id="teamVsFoeBoard"></div>
-  </div>
+</div>
 
+<!-- =============================== $MOVES PAGE (placeholder) =============================== -->
+<div class="page-content hidden" id="page-moves">
+  <div class="qual-section" style="padding:24px 20px">
+    <div class="wd-head row-cherry" style="background:var(--matrix-cherry);color:#fff;border-radius:8px;padding:14px 18px">
+      <span class="wd-dove" aria-hidden="true">&#9679;</span>
+      <div class="wd-title">Black Doves — Dual Qualifiers ($Moves)</div>
+    </div>
+    <p class="no-qual" style="margin-top:16px">$Moves board is spec TBD. Cherry rows will list dual negative (both-side) Black Dove plays when this tab is fully wired.</p>
+  </div>
 </div>
 
 <!-- =============================== MATCHUP PAGE =============================== -->
@@ -643,12 +753,12 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
     <button class="sub-pill active" id="qual-core-btn" onclick="setQualView('core')">Core Values</button>
     <button class="sub-pill" id="qual-streaks-btn" onclick="setQualView('streaks')">MRT Streaks</button>
     <span class="sub-sep" style="margin:0 4px">|</span>
-    <span style="font-size:11px;color:var(--text2);align-self:center;flex:1 1 100%;text-align:center;padding:4px 0">Teams with ML -225 or more do not qualify</span>
+    <span style="color:var(--text2);align-self:center;flex:1 1 100%;text-align:center;padding:4px 0">Teams with ML -225 or more do not qualify</span>
   </div>
 
   <!-- Admin P&L section -->
   <div class="admin-panel">
-    <div class="admin-title">📊 Admin Grading Board — Rolan & Marc</div>
+    <div class="admin-title">Admin Grading Board</div>
     <div class="admin-grid">
       <div class="admin-cell">
         <div class="ac-label">Daily</div>
@@ -667,15 +777,21 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
       <div class="admin-cell">
         <div class="ac-label">YTD</div>
         <div class="ac-vals">
-          <button class="ac-w" id="aq-ytd-w" onclick="adjustQual('ytd','w')">{{ (int) ($mlb2minsTestData['scoreboard']?->season_w ?? 0) }}</button>
-          <button class="ac-l" id="aq-ytd-l" onclick="adjustQual('ytd','l')">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</button>
+          <button class="ac-w" id="aq-ytd-w" onclick="adjustQual('ytd','w')">{{ (int) ($mlb2minsTestData['pnl']['directional']['w'] ?? 0) }}</button>
+          <button class="ac-l" id="aq-ytd-l" onclick="adjustQual('ytd','l')">{{ (int) ($mlb2minsTestData['pnl']['directional']['l'] ?? 0) }}</button>
+        </div>
+      </div>
+      <div class="admin-cell">
+        <div class="ac-label" style="color:var(--gold)">P&amp;L (All)</div>
+        <div class="ac-vals" style="margin-bottom:8px">
+          <span class="wl-cell" id="aq-pnl-all" style="display:block;width:100%;min-width:120px;font-size:12px;padding:8px;border-radius:4px;background:#0a0a0a;color:var(--gold);border:1px solid var(--gold)"></span>
         </div>
       </div>
       <div class="admin-cell">
         <div class="ac-label" style="color:var(--orange)">P&amp;L (&lt;2:1)</div>
         <div class="ac-vals">
-          <button class="ac-w" id="aq-pl1-w" onclick="adjustQual('pl1','w')">{{ (int) ($mlb2minsTestData['scoreboard']?->yesterday_w ?? 0) }}</button>
-          <button class="ac-l" id="aq-pl1-l" onclick="adjustQual('pl1','l')">{{ (int) ($mlb2minsTestData['scoreboard']?->yesterday_l ?? 0) }}</button>
+          <button class="ac-w" id="aq-pl1-w" onclick="adjustQual('pl1','w')">{{ (int) ($rbDaily['w'] ?? 0) }}</button>
+          <button class="ac-l" id="aq-pl1-l" onclick="adjustQual('pl1','l')">{{ (int) ($rbDaily['l'] ?? 0) }}</button>
         </div>
       </div>
     </div>
@@ -687,983 +803,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script>
-// ================================================================
-// DATA (from Laravel / database via __MLB2MINS_TEST__)
-// ================================================================
-const runtimeMlbData = window.__MLB2MINS_TEST__ || {};
-const TEAMS = runtimeMlbData.teams || {};
-const DIVISIONS_ORDER = runtimeMlbData.divisionsOrder || ['AL East','AL Central','AL West','NL East','NL Central','NL West'];
-let MAIN_BOARD = runtimeMlbData.mainBoard || { nl: [], al: [] };
-let GAMES = Array.isArray(runtimeMlbData.games) ? runtimeMlbData.games : [];
-let currentViewDate = runtimeMlbData.viewDate || '';
-const calendarToday = runtimeMlbData.calendarToday || '';
-const calendarYesterday = runtimeMlbData.calendarYesterday || '';
-const snapshotUrl = '/api/mlb/snapshot';
-const snapshotMs = 45000;
-
-// Conviction logic: color row by group type
-function getConvColor(conv){
-  if(Math.abs(conv)>2)return conv>0?'green':'red';
-  if(conv>0)return 'green';
-  if(conv<0)return 'red';
-  return 'neutral';
-}
-
-function getRowClass(game,side){
-  const conv=side==='away'?game.awayConv:game.homeConv;
-  const col=getConvColor(conv);
-  if(col==='green')return 'row-green';
-  if(col==='red')return 'row-red';
-  return '';
-}
-
-function parseWL(str){
-  if(!str)return{w:0,l:0};
-  const p=str.split('-');
-  return{w:parseInt(p[0]||0),l:parseInt(p[1]||0)};
-}
-
-function isQualifyingCore(wlStr){
-  const{w,l}=parseWL(wlStr);
-  const total=w+l;
-  if(total<5)return false;
-  if(w===5&&l===0)return true;
-  if(total>=5&&w/(l||0.01)>=2.5)return true;
-  return false;
-}
-
-function isQualifyingMRT(wlStr){
-  const{w,l}=parseWL(wlStr);
-  if(w>=5&&l===0)return true;
-  if(w>=5&&l>=1&&w-l>=4)return true;
-  return false;
-}
-
-function escapeHtml(s){
-  if(s===null||s===undefined)return '';
-  return String(s)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
-}
-
-function teamNameLabel(abbr,displayName){
-  const name=displayName||TEAMS[abbr]?.name||abbr;
-  return `<span class="team-name team-name-custom-font-size">${escapeHtml(name)}</span>`;
-}
-
-function teamLogo(abbr){
-  const t=TEAMS[abbr];
-  if(t?.logoUrl){
-    return `<img src="${t.logoUrl}" alt="${abbr}" width="30" height="30" style="width:30px;height:30px;border-radius:50%;object-fit:contain;flex-shrink:0;background:#fff" onerror="this.style.display='none';const f=this.parentElement&&this.parentElement.querySelector('.team-logo-fallback');if(f)f.style.display='flex'"><div class="team-logo-fallback" style="display:none;width:30px;height:30px;border-radius:50%;background:${t.color||'#888'};align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">${t.logo||abbr}</div>`;
-  }
-  if(!t)return `<div class="team-logo" style="background:#888">${abbr}</div>`;
-  return `<div class="team-logo" style="background:${t.color}">${t.logo}</div>`;
-}
-
-function teamLogoCell(abbr,displayName){
-  return `<div class="team-logo-cell">${teamLogo(abbr)}${teamNameLabel(abbr,displayName)}</div>`;
-}
-
-function formatML(ml){
-  if(ml===null||ml===undefined||ml==='—')return '—';
-  const n=Number(ml);
-  if(Number.isNaN(n))return String(ml);
-  return n>0?'+'+n:n;
-}
-
-function resultColHtml(result,conv,offDay){
-  if(result==='W'){
-    return '<img alt="Win" src="/img/adds/money.png" class="mlb-result-icon" onerror="this.style.display=\'none\'">';
-  }
-  if(result==='L'){
-    return '<img alt="Loss" src="/img/adds/trash.png" class="mlb-result-icon" onerror="this.style.display=\'none\'">';
-  }
-  if(result==='P'){
-    return '<img alt="Push" src="/img/adds/push.png" class="mlb-result-icon mlb-result-icon--push" onerror="this.style.display=\'none\'">';
-  }
-  if(offDay)return '<span style="font-size:11px;color:#888">Off</span>';
-  const cs=conv;
-  if(cs===null||cs===undefined||(cs===0&&!result))return '<span style="color:#888">—</span>';
-  return convBadge(Number(cs));
-}
-
-function lastColHtml(row){
-  return resultColHtml(row.game_result,row.conviction_score,row.off_day);
-}
-
-function convBadge(conv){
-  const cls=conv>0?'conv-pos':conv<0?'conv-neg':'conv-neu';
-  const txt=conv>0?`+${conv}`:conv<0?`${conv}`:'0';
-  return `<div class="conv-badge ${cls}">${txt}</div>`;
-}
-
-// ================================================================
-// MAIN BOARD — DIVISION VIEW
-// ================================================================
-function buildDivisionBoard(){
-  const board=document.getElementById('divisionBoard');
-  if(!board)return;
-  const mb=MAIN_BOARD;
-  if((mb.nl&&mb.nl.length)||(mb.al&&mb.al.length)){
-    buildDivisionBoardFromMainBoard(board,mb);
-    return;
-  }
-  if(GAMES.length){
-    buildDivisionBoardFromGames(board);
-    return;
-  }
-  board.innerHTML='<div style="padding:24px;text-align:center;color:var(--text2)">No MLB data for this date</div>';
-}
-
-function isViewingToday(){
-  return currentViewDate===calendarToday;
-}
-
-function setViewDateStatus(text,isLive){
-  const statusBar=document.getElementById('viewDateStatus');
-  if(!statusBar)return;
-  statusBar.textContent=text;
-  statusBar.classList.toggle('view-date-live',!!isLive);
-}
-
-function updateDayChrome(cfg){
-  cfg=cfg||runtimeMlbData||{};
-  const viewingToday=isViewingToday();
-  const todayBtn=document.getElementById('daySwitchToday');
-  const yesterdayBtn=document.getElementById('daySwitchYesterday');
-  const todayLabel=cfg.todayDateLabel||cfg.dateLabel||'';
-  const ydayLabel=cfg.yesterdayDateLabel||'';
-  if(todayBtn){
-    todayBtn.classList.toggle('active',viewingToday);
-    todayBtn.setAttribute('aria-selected',viewingToday?'true':'false');
-    todayBtn.textContent='Today · '+todayLabel;
-  }
-  if(yesterdayBtn){
-    yesterdayBtn.classList.toggle('active',!viewingToday);
-    yesterdayBtn.setAttribute('aria-selected',!viewingToday?'true':'false');
-    yesterdayBtn.textContent="Y'Day · "+ydayLabel;
-  }
-  const heroLeft=document.querySelector('.hero-left');
-  const heroRight=document.querySelector('.hero-right');
-  if(heroLeft)heroLeft.classList.toggle('hero-day-active',!viewingToday);
-  if(heroRight)heroRight.classList.toggle('hero-day-active',viewingToday);
-  const dateEl=document.getElementById('heroDateDisplay');
-  if(dateEl){
-    if(viewingToday){
-      dateEl.innerHTML='<span class="hero-today-badge">TODAY · LIVE</span><br>'+escapeHtml(cfg.dateLabel||todayLabel);
-    }else{
-      dateEl.textContent=cfg.dateLabel||ydayLabel;
-    }
-  }
-  const ydayLabelEl=document.getElementById('heroYdayLabel');
-  if(ydayLabelEl)ydayLabelEl.textContent=viewingToday?"Y'Day":'Today';
-  const ydayDateEl=document.getElementById('heroYday');
-  if(ydayDateEl)ydayDateEl.textContent=viewingToday?ydayLabel:(cfg.dateLabel||ydayLabel);
-  const toggleLink=document.getElementById('ydayToggleLink');
-  if(toggleLink)toggleLink.textContent=viewingToday?"← Y'Day Results":'← Back to Today';
-  const dailyLbl=document.querySelector('.wl-section-label[data-wl-period="daily"]');
-  if(dailyLbl)dailyLbl.textContent=viewingToday?'Today':'Daily';
-}
-
-function applySnapshotData(data){
-  if(!data)return;
-  if(data.view_date)currentViewDate=data.view_date;
-  if(data.main_board){
-    MAIN_BOARD=data.main_board;
-    runtimeMlbData.mainBoard=MAIN_BOARD;
-    buildDivisionBoard();
-  }
-  if(data.date_label){
-    runtimeMlbData.dateLabel=data.date_label;
-    updateDayChrome(runtimeMlbData);
-  }
-  if(data.is_today!==undefined){
-    runtimeMlbData.isViewingToday=!!data.is_today;
-  }
-  if(data.scoreboard)applyScoreboard(data.scoreboard);
-}
-
-async function fetchSnapshot(){
-  try{
-    const res=await fetch(snapshotUrl+'?date='+encodeURIComponent(currentViewDate),{
-      headers:{'Accept':'application/json'},
-      credentials:'same-origin'
-    });
-    if(!res.ok)return;
-    const data=await res.json();
-    applySnapshotData(data);
-    updateDayChrome(runtimeMlbData);
-    if(isViewingToday()){
-      setViewDateStatus('Live — today\'s board · synced '+new Date().toLocaleTimeString(),true);
-    }else{
-      setViewDateStatus('Showing '+(data.date_label||currentViewDate)+' (snapshot)',false);
-    }
-  }catch(err){
-    console.error('[mlb2mins-test] snapshot error:',err);
-    if(isViewingToday())setViewDateStatus('Reconnecting to today\'s board…',true);
-  }
-}
-
-function startLiveBoardSync(){
-  if(!isViewingToday())return;
-  fetchSnapshot();
-  setInterval(fetchSnapshot,snapshotMs);
-}
-
-function buildDivisionBoardFromMainBoard(board,mb){
-  let html='';
-  const rows=[...(mb.nl||[]),...(mb.al||[])];
-  const byDiv={};
-  rows.forEach(r=>{
-    const div=TEAMS[r.team_id]?.div||'Other';
-    if(!byDiv[div])byDiv[div]=[];
-    byDiv[div].push(r);
-  });
-  DIVISIONS_ORDER.forEach(div=>{
-    const teams=byDiv[div]||[];
-    html+=`<div class="div-block">
-    <div class="div-header grid-main">
-      <span></span>
-      <span class="col-label">Line</span>
-      <span class="col-label">Day Week</span>
-      <span class="col-label">Site Day</span>
-      <span class="div-name">${div}</span>
-      <span class="col-label">Series MRT</span>
-      <span class="col-label">Series Site</span>
-      <span class="col-label">Line</span>
-      <span class="plus-minus-header col-label" title="Conviction">+/−</span>
-    </div>`;
-    if(!teams.length){
-      html+=`<div style="padding:12px 20px;color:var(--text2);font-style:italic;text-align:center;background:var(--surface)">No teams in this division for this date</div>`;
-    }
-    teams.forEach(r=>{
-      const conv=Number(r.conviction_score||0);
-      const convMag=Math.abs(conv);
-      const rowClass=convMag>2&&conv>0?'row-green':convMag>2&&conv<0?'row-red':conv!==0?'row-orange':'';
-      const mrtHot=isQualifyingMRT(String(r.series_mrt_display||''));
-      html+=`<div class="team-row grid-main ${rowClass}">
-        ${teamLogoCell(r.team_id,r.team_name)}
-        <div class="team-cell line-val">${formatML(r.moneyline)}</div>
-        <div class="team-cell stat-val ${mrtHot?'mrt-hot':''}">${r.day_record||'—'}</div>
-        <div class="team-cell stat-val">${r.day_site_record||'—'}</div>
-        <div class="game-desc" style="font-size:13px;font-weight:600;text-align:center">${r.game_number_record||'—'}</div>
-        <div class="mrt-cell"><div class="mrt-core ${mrtHot?'mrt-hot':''}">${r.series_mrt_display||'—'}</div></div>
-        <div class="team-cell stat-val">${r.series_site_record||'—'}</div>
-        <div class="team-cell line-val">${formatML(r.moneyline)}</div>
-        ${lastColHtml(r)}
-        <div class="hover-tooltip">
-          <div class="tooltip-head">${TEAMS[r.team_id]?.name||r.team_name||r.team_id} — Category W-L</div>
-          ${tooltipRowsFromBoard(r)}
-        </div>
-      </div>`;
-    });
-    html+=`</div>`;
-  });
-  board.innerHTML=html;
-}
-
-function buildDivisionBoardFromGames(board){
-  let html='';
-  const byDiv={};
-  GAMES.forEach(g=>{
-    const awayDiv=TEAMS[g.away]?.div||'Other';
-    const homeDiv=TEAMS[g.home]?.div||'Other';
-    const divKey=awayDiv; // primary div is away team's div (simplified)
-    // Put in home team's div
-    if(!byDiv[homeDiv])byDiv[homeDiv]=[];
-    byDiv[homeDiv].push(g);
-  });
-
-  DIVISIONS_ORDER.forEach(div=>{
-    const games=byDiv[div]||[];
-    html+=`<div class="div-block">
-    <div class="div-header grid-main">
-      <span></span>
-      <span class="col-label">Line</span>
-      <span class="col-label">Day Week</span>
-      <span class="col-label">Site Day</span>
-      <span class="div-name">${div}</span>
-      <span class="col-label">Series MRT</span>
-      <span class="col-label">Series Site</span>
-      <span class="col-label">Line</span>
-      <span class="plus-minus-header col-label" title="Conviction">+/−</span>
-    </div>`;
-
-    if(games.length===0){
-      html+=`<div style="padding:12px 20px;color:var(--text2);font-style:italic;text-align:center;background:var(--surface)">No games scheduled for this date</div>`;
-    }
-
-    games.forEach(g=>{
-      const homeTeam=TEAMS[g.home];
-      const awayTeam=TEAMS[g.away];
-      // Determine color coding
-      const awayConvMag=Math.abs(g.awayConv);
-      const homeConvMag=Math.abs(g.homeConv);
-      let rowClass='';
-      if(awayConvMag>2&&g.awayConv>0&&homeConvMag>2&&g.homeConv>0)rowClass='row-green'; // congruence
-      else if(awayConvMag>2&&g.awayConv<0&&homeConvMag>2&&g.homeConv<0)rowClass='row-red'; // conflict
-      else if(awayConvMag>0||homeConvMag>0)rowClass='row-orange'; // single
-
-      // Check if hot MRT
-      const awayMRTHot=isQualifyingMRT(g.awaySeriesMRT);
-      const homeMRTHot=isQualifyingMRT(g.homeSeriesMRT);
-
-      // AWAY ROW
-      html+=`<div class="team-row grid-main ${awayConvMag>2&&g.awayConv>0?'row-green':awayConvMag>2&&g.awayConv<0?'row-red':g.awayConv!==0?'row-orange':''}">
-        ${teamLogoCell(g.away,awayTeam?.name)}
-        <div class="team-cell line-val">${g.awayML>0?'+'+g.awayML:g.awayML}</div>
-        <div class="team-cell stat-val ${awayMRTHot?'mrt-hot':''}">${g.awayDayWeek}</div>
-        <div class="team-cell stat-val">${g.awaySiteDay}</div>
-        <div class="game-desc" style="font-size:13px;font-weight:600;text-align:center">${g.gameDesc}
-          <div style="font-size:10px;color:var(--text2);font-weight:400">${awayTeam?.name||g.away} @ ${g.away===g.home?'':g.away}</div>
-        </div>
-        <div class="mrt-cell">
-          <div class="mrt-core ${awayMRTHot?'mrt-hot':''}">${g.awaySeriesMRT} | ${g.awaySeriesMRTb}</div>
-        </div>
-        <div class="team-cell stat-val">${g.awaySeriesSite}</div>
-        <div class="team-cell line-val">${g.awayML>0?'+'+g.awayML:g.awayML}</div>
-        ${resultColHtml(g.awayResult,g.awayConv)}
-        <div class="hover-tooltip">
-          <div class="tooltip-head">${awayTeam?.name} — Category W-L</div>
-          ${tooltipRows(g,'away')}
-        </div>
-      </div>`;
-
-      // HOME ROW
-      html+=`<div class="team-row grid-main ${homeConvMag>2&&g.homeConv>0?'row-green':homeConvMag>2&&g.homeConv<0?'row-red':g.homeConv!==0?'row-orange':''}">
-        ${teamLogoCell(g.home,homeTeam?.name)}
-        <div class="team-cell line-val">${g.homeML>0?'+'+g.homeML:g.homeML}</div>
-        <div class="team-cell stat-val ${homeMRTHot?'mrt-hot':''}">${g.homeDayWeek}</div>
-        <div class="team-cell stat-val">${g.homeSiteDay}</div>
-        <div class="game-desc" style="font-size:13px;color:var(--text2);text-align:center">vs ${homeTeam?.name||g.home}</div>
-        <div class="mrt-cell">
-          <div class="mrt-core ${homeMRTHot?'mrt-hot':''}">${g.homeSeriesMRT} | ${g.homeSeriesMRTb}</div>
-        </div>
-        <div class="team-cell stat-val">${g.homeSeriesSite}</div>
-        <div class="team-cell line-val">${g.homeML>0?'+'+g.homeML:g.homeML}</div>
-        ${resultColHtml(g.homeResult,g.homeConv)}
-        <div class="hover-tooltip">
-          <div class="tooltip-head">${homeTeam?.name} — Category W-L</div>
-          ${tooltipRows(g,'home')}
-        </div>
-      </div>`;
-
-      html+=`<div style="height:8px;background:#f5f1ec"></div>`;
-    });
-
-    html+=`</div>`;
-  });
-
-  board.innerHTML=html;
-}
-
-function tooltipRows(g,side){
-  const cats=[
-    {label:'Day/Week',val:side==='away'?g.awayDayWeek:g.homeDayWeek},
-    {label:'Site Day',val:side==='away'?g.awaySiteDay:g.homeSiteDay},
-    {label:'Series MRT',val:side==='away'?g.awaySeriesMRT:g.homeSeriesMRT},
-    {label:'Series Site',val:side==='away'?g.awaySeriesSite:g.homeSeriesSite},
-  ];
-  return tooltipRowsFromCats(cats);
-}
-
-function tooltipRowsFromBoard(r){
-  const mrt=String(r.series_mrt_display||'—').split('|')[0].trim();
-  return tooltipRowsFromCats([
-    {label:'Day/Week',val:r.day_record||'—'},
-    {label:'Site Day',val:r.day_site_record||'—'},
-    {label:'Series MRT',val:mrt},
-    {label:'Series Site',val:r.series_site_record||'—'},
-  ]);
-}
-
-function tooltipRowsFromCats(cats){
-  let html='';
-  cats.forEach(c=>{
-    const wl=parseWL(String(c.val).replace(/[^0-9-]/g,'').replace('--','-'));
-    const cls=wl.w>wl.l?'tv-green':wl.w<wl.l?'tv-red':'tv-neu';
-    html+=`<div class="tooltip-row"><span class="tooltip-cat">${c.label}</span><span class="${cls}">${c.val}</span></div>`;
-  });
-  return html;
-}
-
-// ================================================================
-// LEAGUE COLUMN VIEW
-// ================================================================
-function buildLeagueColView(){
-  const table=document.getElementById('leagueColTable');
-  const cats=['Day/Week','Site Day','Gm Num','Ser Site'];
-  let html=`<thead><tr>
-    <th style="text-align:left;min-width:160px">Team</th>
-    <th>Line</th>
-    ${cats.map(c=>`<th>${c}</th>`).join('')}
-    <th>Conv</th>
-  </tr></thead><tbody>`;
-
-  DIVISIONS_ORDER.forEach(div=>{
-    html+=`<tr class="lcv-div-row"><td colspan="${cats.length+3}">${div}</td></tr>`;
-    const divGames=GAMES.filter(g=>TEAMS[g.home]?.div===div||TEAMS[g.away]?.div===div);
-    const shown=new Set();
-    divGames.forEach(g=>{
-      [g.away,g.home].forEach(team=>{
-        if(shown.has(team))return;
-        shown.add(team);
-        const t=TEAMS[team];
-        const isAway=g.away===team;
-        const wls=isAway?[g.awayDayWeek,g.awaySiteDay,g.awaySeriesMRT,g.awaySeriesSite]:[g.homeDayWeek,g.homeSiteDay,g.homeSeriesMRT,g.homeSeriesSite];
-        const ml=isAway?g.awayML:g.homeML;
-        const conv=isAway?g.awayConv:g.homeConv;
-        const ccc=conv>2?'wv-green':conv<-2?'wv-red':'';
-        html+=`<tr>
-          <td><div class="flex items-center gap-8">${teamLogo(team)}<span style="font-size:12px;font-weight:600">${t?.name||team}</span></div></td>
-          <td class="lcv-wl">${ml>0?'+'+ml:ml}</td>
-          ${wls.map(wl=>{
-            const q=isQualifyingCore(wl);
-            const cls=q?'wv-green':'';
-            return`<td class="lcv-wl ${cls}" title="Click for category W-L detail" style="cursor:pointer">${wl}</td>`;
-          }).join('')}
-          <td class="lcv-wl ${ccc}" style="font-weight:700">${conv>0?'+'+conv:conv}</td>
-        </tr>`;
-      });
-    });
-  });
-
-  html+=`</tbody>`;
-  table.innerHTML=html;
-}
-
-// ================================================================
-// TEAM VS FOE VIEW
-// ================================================================
-function buildTeamVsFoeView(){
-  const board=document.getElementById('teamVsFoeBoard');
-  let html='';
-
-  DIVISIONS_ORDER.forEach(div=>{
-    const divGames=GAMES.filter(g=>TEAMS[g.home]?.div===div);
-    if(!divGames.length)return;
-
-    html+=`<div style="margin-bottom:24px">
-    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--brown);margin-bottom:10px;padding-left:4px">${div}</h3>
-    <div class="tvf-row">`;
-
-    divGames.forEach(g=>{
-      const homeTeam=TEAMS[g.home];
-      const awayTeam=TEAMS[g.away];
-      html+=`<div class="tvf-card">
-        <div class="tvf-head">
-          ${teamLogo(g.home)}
-          <span>${homeTeam?.name||g.home}</span>
-          <span style="color:rgba(255,255,255,.6);font-size:11px;margin-left:auto">vs ${awayTeam?.name||g.away}</span>
-        </div>
-        <div class="tvf-body">
-          ${tvfRow(g,'home','Day/Week',g.homeDayWeek)}
-          ${tvfRow(g,'home','Site Day',g.homeSiteDay)}
-          ${tvfRow(g,'home','Gm Num',g.homeSeriesMRT)}
-          ${tvfRow(g,'home','Ser Site',g.homeSeriesSite)}
-          <div style="padding:8px 12px;background:#f9f6f2;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;font-weight:600">
-            <span style="color:var(--text2)">Result</span>
-            ${resultColHtml(g.homeResult,g.homeConv)}
-          </div>
-        </div>
-      </div>`;
-    });
-
-    html+=`</div></div>`;
-  });
-
-  board.innerHTML=html;
-}
-
-function tvfRow(g,side,label,val){
-  const q=isQualifyingCore(val);
-  const wl=parseWL(val.replace(/\s[A-Za-z].*/,''));
-  const cls=wl.w>wl.l?'pos':wl.w<wl.l?'neg':'';
-  return`<div class="tvf-team-row">
-    <span style="font-size:11px;color:var(--text2);font-weight:600;min-width:70px">${label}</span>
-    <span class="tvf-stat ${q?'pos':cls}">${val}</span>
-  </div>`;
-}
-
-// ================================================================
-// MATCHUP PAGE
-// ================================================================
-function buildMatchupPage(mode){
-  const content=document.getElementById('matchupContent');
-  let html='';
-
-  // Group games
-  const inside=[];
-  const singles=[];
-  const conflicts=[];
-
-  GAMES.forEach(g=>{
-    const awayQ=isQualifyingCore(g.awayDayWeek)||isQualifyingCore(g.awaySiteDay)||isQualifyingCore(g.awaySeriesMRT)||isQualifyingCore(g.awaySeriesSite);
-    const homeQ=isQualifyingCore(g.homeDayWeek)||isQualifyingCore(g.homeSiteDay)||isQualifyingCore(g.homeSeriesMRT)||isQualifyingCore(g.homeSeriesSite);
-    const awayNeg=g.awayConv<-2;
-    const homeNeg=g.homeConv<-2;
-    const awayPos=g.awayConv>2;
-    const homePos=g.homeConv>2;
-
-    if(awayPos&&homePos)inside.push(g);
-    else if(awayNeg&&homeNeg)conflicts.push(g);
-    else if(awayQ||homeQ)singles.push(g);
-  });
-
-  // Sort by rotation
-  [inside,singles,conflicts].forEach(arr=>arr.sort((a,b)=>a.rot-b.rot));
-
-  html+=groupSection('⚾ Inside the Park Home Run Qualifiers [ Congruence ]','qgh-brown','inside',inside,mode);
-  html+=groupSection('Solid Single Team Play On Qualifiers [ Clean ]','qgh-green','singles',singles,mode);
-  html+=groupSection('Swing N Miss Single Team Play Against Qualifiers [ Clean ]','qgh-red','conflicts',conflicts,mode);
-
-  content.innerHTML=html;
-  rebindStreakToggles();
-}
-
-function groupSection(title,cls,id,games,mode){
-  let html=`<div class="qual-section">
-    <div class="qual-group-head ${cls}">
-      <span>${title}</span>
-      <div class="qgh-core-streaks">
-        <button class="qs-btn ${mode==='core'?'active':''}" onclick="setMatchupView('core')">CORE</button>
-        <button class="qs-btn ${mode==='streaks'?'active':''}" onclick="setMatchupView('streaks')">Streaks</button>
-      </div>
-    </div>`;
-
-  if(!games.length){
-    html+=`<div class="no-qual">No ${title.split('[')[0].trim()} Matchups Qualify Today</div>`;
-  } else {
-    html+=`<div class="qual-cards">`;
-    games.forEach(g=>{
-      html+=buildMatchupCard(g,mode,id);
-    });
-    html+=`</div>`;
-  }
-
-  html+=`</div>`;
-  return html;
-}
-
-function buildMatchupCard(g,mode,groupType){
-  const awayTeam=TEAMS[g.away];
-  const homeTeam=TEAMS[g.home];
-  const borderCls=groupType==='inside'?'qc-brown':groupType==='singles'?'qc-green':'qc-red';
-
-  const cats=['dayWeek','siteDay','gameNum','seriesSite'];
-  const catLabels=['Day/Week','Site Day','Game Num','Series Site'];
-
-  let coreRows='';
-  cats.forEach((cat,i)=>{
-    const aVal=mode==='streaks'?(g.awayMRTs?g.awayMRTs[cat]:g.awayDayWeek):
-      (cat==='dayWeek'?g.awayDayWeek:cat==='siteDay'?g.awaySiteDay:cat==='gameNum'?g.awaySeriesMRT:g.awaySeriesSite);
-    const hVal=mode==='streaks'?(g.homeMRTs?g.homeMRTs[cat]:g.homeDayWeek):
-      (cat==='dayWeek'?g.homeDayWeek:cat==='siteDay'?g.homeSiteDay:cat==='gameNum'?g.homeSeriesMRT:g.homeSeriesSite);
-    const aQ=isQualifyingCore(aVal);
-    const hQ=isQualifyingCore(hVal);
-    const aWL=parseWL(aVal.replace(/\s.*/,''));
-    const hWL=parseWL(hVal.replace(/\s.*/,''));
-    const aCls=aQ?'pos':aWL.w>aWL.l?'pos':aWL.w<aWL.l?'neg':'neu';
-    const hCls=hQ?'pos':hWL.w>hWL.l?'pos':hWL.w<hWL.l?'neg':'neu';
-    coreRows+=`<div class="mc-row">
-      <div class="mc-val ${aCls}">${aVal}</div>
-      <div class="mc-cat">${catLabels[i]}</div>
-      <div class="mc-val ${hCls}">${hVal}</div>
-    </div>`;
-  });
-
-  // Streak rows (hidden sidecar data)
-  let streakRowsA='',streakRowsH='';
-  if(g.awayMRTs&&g.homeMRTs){
-    cats.forEach((cat,i)=>{
-      const aVal=g.awayMRTs[cat];
-      const hVal=g.homeMRTs[cat];
-      const aWL=parseWL(aVal||'0-0');
-      const hWL=parseWL(hVal||'0-0');
-      streakRowsA+=`<div class="msp-row"><span>${catLabels[i]}</span><span class="msp-val ${aWL.w>aWL.l?'pos':aWL.w<aWL.l?'neg':''}">${aVal}</span></div>`;
-      streakRowsH+=`<div class="msp-row"><span>${catLabels[i]}</span><span class="msp-val ${hWL.w>hWL.l?'pos':hWL.w<hWL.l?'neg':''}">${hVal}</span></div>`;
-    });
-  }
-
-  const cardId=`mc-${g.rot}`;
-
-  return`<div class="matchup-card qual-card ${borderCls}" id="${cardId}">
-    <div class="mc-header qc-head">
-      <div class="mc-teams qc-teams">
-        ${teamLogo(g.away)}
-        <span>${awayTeam?.name||g.away}</span>
-        <span class="mc-at">@</span>
-        <span class="mc-line">[${g.awayML>0?'+':''}${g.awayML}]</span>
-      </div>
-      <div class="mc-teams qc-teams">
-        <span class="mc-line">[${g.homeML>0?'+':''}${g.homeML}]</span>
-        <span>${homeTeam?.name||g.home}</span>
-        ${teamLogo(g.home)}
-      </div>
-    </div>
-    <div class="mc-body">
-      ${coreRows}
-      <div class="mc-conv-row qc-conv-row">
-        <div class="mc-conv">${resultColHtml(g.awayResult,g.awayConv)}</div>
-        <div class="mc-cat" style="font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--text2)">${g.awayResult||g.homeResult?'Result':'Conviction'}</div>
-        <div class="mc-conv">${resultColHtml(g.homeResult,g.homeConv)}</div>
-      </div>
-    </div>
-    <div class="mc-streak-toggle" onclick="toggleCardStreaks('${cardId}')">
-      <button class="mc-left-toggle" onclick="event.stopPropagation();toggleSidecar('${cardId}','left')" title="Away streaks">◁</button>
-      <span>Streaks</span>
-      <span class="toggle-tri" id="tri-${cardId}">▽</span>
-      <button class="mc-right-toggle" onclick="event.stopPropagation();toggleSidecar('${cardId}','right')" title="Home streaks">▷</button>
-    </div>
-    <div class="mc-streaks-panel" id="sp-${cardId}">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
-        <div>
-          <div style="background:#222;color:#888;font-size:10px;padding:4px 12px;letter-spacing:.5px;text-transform:uppercase">${awayTeam?.name} MRT</div>
-          ${streakRowsA}
-        </div>
-        <div>
-          <div style="background:#222;color:#888;font-size:10px;padding:4px 12px;letter-spacing:.5px;text-transform:uppercase">${homeTeam?.name} MRT</div>
-          ${streakRowsH}
-        </div>
-      </div>
-    </div>
-  </div>`;
-}
-
-function rebindStreakToggles(){
-  // handled via inline onclick
-}
-
-function toggleCardStreaks(cardId){
-  const panel=document.getElementById('sp-'+cardId);
-  const tri=document.getElementById('tri-'+cardId);
-  if(panel){
-    panel.classList.toggle('open');
-    if(tri)tri.classList.toggle('open');
-  }
-}
-
-function toggleSidecar(cardId,side){
-  const panel=document.getElementById('sp-'+cardId);
-  if(panel){panel.classList.toggle('open');}
-}
-
-// ================================================================
-// QUALIFICATIONS PAGE
-// ================================================================
-const qualState={core:{daily:{w:0,l:0},weekly:{w:0,l:0},ytd:{w:0,l:0},pl1:{w:0,l:0}}};
-
-function adjustQual(period,wl){
-  qualState.core[period][wl]++;
-  document.getElementById(`aq-${period}-${wl}`).textContent=qualState.core[period][wl];
-  if(period==='ytd'){
-    document.getElementById('globalWin').textContent=qualState.core.ytd.w;
-    document.getElementById('globalLoss').textContent=qualState.core.ytd.l;
-    document.getElementById('ytdW').textContent=qualState.core.ytd.w;
-    document.getElementById('ytdL').textContent=qualState.core.ytd.l;
-  }
-  if(period==='daily'){
-    document.getElementById('dailyW').textContent=qualState.core.daily.w;
-    document.getElementById('dailyL').textContent=qualState.core.daily.l;
-  }
-  if(period==='weekly'){
-    document.getElementById('weeklyW').textContent=qualState.core.weekly.w;
-    document.getElementById('weeklyL').textContent=qualState.core.weekly.l;
-  }
-}
-
-function renderQualRow(entry,mode,rowClass){
-  const {team,ml,dayWk,siteDy,serMRT,serSite,conv,gameDesc}=entry;
-  const checkFn=mode==='streaks'?isQualifyingMRT:isQualifyingCore;
-  return `<div class="team-row grid-main ${rowClass}">
-    ${teamLogoCell(team,TEAMS[team]?.name)}
-    <div class="team-cell">${formatML(ml)}</div>
-    <div class="team-cell ${checkFn(dayWk)?'mrt-hot':rowClass==='row-red'?'mrt-cold':''}">${dayWk}</div>
-    <div class="team-cell stat-val">${siteDy}</div>
-    <div class="game-desc">${gameDesc||''}</div>
-    <div class="team-cell ${checkFn(serMRT)?'mrt-hot':rowClass==='row-red'?'mrt-cold':''}">${serMRT}</div>
-    <div class="team-cell stat-val">${serSite}</div>
-    <div class="team-cell">${formatML(ml)}</div>
-    <div>${resultColHtml(entry.gameResult,conv)}</div>
-  </div>`;
-}
-
-function buildQualPage(mode){
-  const content=document.getElementById('qualContent');
-  let html='';
-
-  const qualDb=runtimeMlbData.qualifications||{};
-  const goodTeams=(qualDb.good||[]).slice().sort((a,b)=>b.conv-a.conv);
-  const badTeams=(qualDb.bad||[]).slice().sort((a,b)=>a.conv-b.conv);
-  const dwbTeams=qualDb.misc||[];
-  const dateLabel=runtimeMlbData.dateLabel||'this date';
-
-  // THE GOOD
-  html+=`<div class="qual-section">
-    <div class="wd-head"><span class="wd-dove">🕊</span><div class="wd-title">White Doves — The Good</div></div>
-    <div style="height:10px"></div>
-    <div class="div-header grid-main" style="border-radius:6px 6px 0 0">
-      <span></span>
-      <span class="col-label">Line</span>
-      <span class="col-label">Day Week</span>
-      <span class="col-label">Site Day</span>
-      <span class="col-label">${mode==='streaks'?'The Good (MRT)':'The Good'}</span>
-      <span class="col-label">Series MRT</span>
-      <span class="col-label">Series Site</span>
-      <span class="col-label">Line</span>
-      <span class="col-label">+/−</span>
-    </div>`;
-
-  if(!goodTeams.length){
-    html+=`<div class="no-qual">No qualifying teams in The Good for ${dateLabel}</div>`;
-  } else {
-    goodTeams.forEach(entry=>{html+=renderQualRow(entry,mode,'row-green');});
-  }
-  html+=`</div>`;
-
-  // THE BAD
-  html+=`<div class="qual-section">
-    <div class="wd-head"><span class="wd-dove">🕊</span><div class="wd-title">White Doves — The Bad</div></div>
-    <div style="height:10px"></div>
-    <div class="div-header grid-main" style="border-radius:6px 6px 0 0;background:var(--red)">
-      <span></span>
-      <span class="col-label">Line</span>
-      <span class="col-label">Day Week</span>
-      <span class="col-label">Site Day</span>
-      <span class="col-label">${mode==='streaks'?'The Bad (MRT)':'The Bad'}</span>
-      <span class="col-label">Series MRT</span>
-      <span class="col-label">Series Site</span>
-      <span class="col-label">Line</span>
-      <span class="col-label">+/−</span>
-    </div>`;
-
-  if(!badTeams.length){
-    html+=`<div class="no-qual">No qualifying teams in The Bad for ${dateLabel}</div>`;
-  } else {
-    badTeams.forEach(entry=>{html+=renderQualRow(entry,mode,'row-red');});
-  }
-  html+=`</div>`;
-
-  // DIRTY WHITE BALLS
-  html+=`<div class="dwb-section">
-    <div class="dwb-head">⚾ Dirty White Balls — Misc (1 Good + 1 Bad)</div>
-    <div class="dwb-grid">`;
-
-  if(!dwbTeams.length){
-    html+=`<div style="color:#888;font-style:italic;padding:8px">No Dirty White Ball qualifiers for ${dateLabel}</div>`;
-  } else {
-    dwbTeams.forEach(({team,ml,dayWk,siteDy,serMRT,serSite,conv,gameResult})=>{
-      const t=TEAMS[team];
-      html+=`<div class="dwb-card">
-        <div class="dwb-team">
-          <div style="width:22px;height:22px;border-radius:50%;background:${t?.color||'#888'};display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">${t?.logo||team}</div>
-          <span class="dwb-name">${t?.name||team}</span>
-          <span style="color:#888;font-size:11px;margin-left:auto">${ml>0?'+'+ml:ml}</span>
-        </div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Day/Week</span><span class="dwb-stat-val ${parseWL(dayWk).w>parseWL(dayWk).l?'dwb-pos':'dwb-neg'}">${dayWk}</span></div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Site Day</span><span class="dwb-stat-val ${parseWL(siteDy.replace(/\s.*/,'')).w>parseWL(siteDy.replace(/\s.*/,'')).l?'dwb-pos':'dwb-neg'}">${siteDy}</span></div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Series MRT</span><span class="dwb-stat-val">${serMRT}</span></div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Conviction</span><span class="dwb-stat-val ${conv>0?'dwb-pos':'dwb-neg'}">${conv>0?'+'+conv:conv}</span></div>
-        <span class="dwb-ico">${resultColHtml(gameResult,conv)}</span>
-      </div>`;
-    });
-  }
-  html+=`</div></div>`;
-
-  content.innerHTML=html;
-}
-
-// ================================================================
-// STATE MANAGEMENT
-// ================================================================
-let currentPage='mainboard';
-let currentMainView='division';
-let currentSubView='div-main';
-let currentMatchupMode='core';
-let currentQualMode='core';
-let leagueViewBuilt=false;
-let tvfViewBuilt=false;
-let matchupBuilt=false;
-let qualBuilt=false;
-
-function switchPage(page){
-  document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.page-content').forEach(p=>{p.classList.add('hidden');p.classList.remove('active')});
-  event.target.classList.add('active');
-  document.getElementById('page-'+page).classList.remove('hidden');
-  document.getElementById('page-'+page).classList.add('active');
-  currentPage=page;
-  updateNavForPage(page);
-  if(page==='matchup'&&!matchupBuilt){
-    buildMatchupPage(currentMatchupMode);
-    matchupBuilt=true;
-  }
-  if(page==='qualifications'&&!qualBuilt){
-    buildQualPage(currentQualMode);
-    qualBuilt=true;
-  }
-}
-
-function updateNavForPage(page){
-  const toggle=document.getElementById('mainViewToggle');
-  const subNav=document.getElementById('subNavBar');
-  const pills=document.getElementById('subNavPills');
-
-  if(page==='mainboard'){
-    toggle.style.display='flex';
-    subNav.style.display='flex';
-    pills.innerHTML=`<button class="sub-pill ${currentSubView==='div-main'?'active':''}" onclick="setSubView('div-main')">Main Board</button>
-    <span class="sub-sep">|</span>
-    <button class="sub-pill ${currentSubView==='col-league'?'active':''}" onclick="setSubView('col-league')">League Hover</button>
-    <button class="sub-pill ${currentSubView==='col-teamvsfoe'?'active':''}" onclick="setSubView('col-teamvsfoe')">Team vs Foe</button>`;
-  } else {
-    toggle.style.display='none';
-    subNav.style.display='none';
-  }
-}
-
-function setMainView(view){
-  currentMainView=view;
-  document.querySelectorAll('#mainViewToggle .view-btn').forEach(b=>b.classList.remove('active'));
-  event.target.classList.add('active');
-  if(view==='division'){setSubView('div-main');}
-  else{setSubView('col-league');}
-}
-
-function setSubView(view){
-  currentSubView=view;
-  document.querySelectorAll('#subNavPills .sub-pill').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('#subNavPills .sub-pill').forEach(b=>{
-    if(b.textContent.toLowerCase().includes(view==='div-main'?'main':view==='col-league'?'league':'foe'))b.classList.add('active');
-  });
-  ['view-div-main','view-col-league','view-col-teamvsfoe'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el)el.classList.add('hidden');
-  });
-  const target=document.getElementById('view-'+view);
-  if(target)target.classList.remove('hidden');
-  if(view==='col-league'&&!leagueViewBuilt){
-    buildLeagueColView();
-    leagueViewBuilt=true;
-  }
-  if(view==='col-teamvsfoe'&&!tvfViewBuilt){
-    buildTeamVsFoeView();
-    tvfViewBuilt=true;
-  }
-}
-
-function setMatchupView(mode){
-  currentMatchupMode=mode;
-  document.getElementById('matchup-core-btn').classList.toggle('active',mode==='core');
-  document.getElementById('matchup-streaks-btn').classList.toggle('active',mode==='streaks');
-  buildMatchupPage(mode);
-}
-
-function setQualView(mode){
-  currentQualMode=mode;
-  document.getElementById('qual-core-btn').classList.toggle('active',mode==='core');
-  document.getElementById('qual-streaks-btn').classList.toggle('active',mode==='streaks');
-  buildQualPage(mode);
-}
-
-function applyScoreboard(sb){
-  const pnl=runtimeMlbData.pnl||{};
-  const daily=pnl.daily||{};
-  const weekly=pnl.weekly||{};
-  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
-
-  const dw=Number(daily.w??0);
-  const dl=Number(daily.l??0);
-  const ww=Number(weekly.w??0);
-  const wl=Number(weekly.l??0);
-  set('dailyW',dw);
-  set('dailyL',dl);
-  set('weeklyW',ww);
-  set('weeklyL',wl);
-  qualState.core.daily.w=dw;
-  qualState.core.daily.l=dl;
-  qualState.core.weekly.w=ww;
-  qualState.core.weekly.l=wl;
-
-  if(sb){
-    const sw=Number(sb.season_w||0);
-    const sl=Number(sb.season_l||0);
-    const yw=Number(sb.yesterday_w||0);
-    const yl=Number(sb.yesterday_l||0);
-    set('globalWin',sw);
-    set('globalLoss',sl);
-    set('ytdW',sw);
-    set('ytdL',sl);
-    set('aq-ytd-w',sw);
-    set('aq-ytd-l',sl);
-    set('aq-pl1-w',yw);
-    set('aq-pl1-l',yl);
-    qualState.core.ytd.w=sw;
-    qualState.core.ytd.l=sl;
-    qualState.core.pl1.w=yw;
-    qualState.core.pl1.l=yl;
-  }
-
-  const dollars=Number(pnl.seasonDollars??0);
-  const pnlEl=document.getElementById('pnlDisplay');
-  if(pnlEl){
-    const prefix=dollars>=0?'+':'';
-    pnlEl.textContent=`${prefix}$${Math.abs(dollars).toLocaleString()}`;
-  }
-}
-
-function toggleDayView(e){
-  if(e)e.preventDefault();
-  const url=new URL(window.location.origin+window.location.pathname);
-  if(isViewingToday()){
-    url.searchParams.set('date','yesterday');
-  }else{
-    url.searchParams.delete('date');
-  }
-  window.location.href=url.toString();
-}
-
-function showYesterday(e){
-  toggleDayView(e);
-}
-
-// ================================================================
-// INIT
-// ================================================================
-document.addEventListener('DOMContentLoaded',()=>{
-  const cfg=runtimeMlbData||{};
-  currentViewDate=cfg.viewDate||calendarToday;
-  if(!cfg.viewDate||cfg.viewDate===calendarToday){
-    currentViewDate=calendarToday;
-  }
-  applyScoreboard(cfg.scoreboard);
-  updateDayChrome(cfg);
-
-  if(isViewingToday()){
-    setViewDateStatus('Live — today\'s board · loading…',true);
-  }else{
-    setViewDateStatus(`Showing ${cfg.dateLabel||'yesterday'} results (snapshot)`,false);
-  }
-
-  buildDivisionBoard();
-  startLiveBoardSync();
-  initMobileBoardTouch();
-});
-
-function initMobileBoardTouch(){
-  if(!window.matchMedia('(hover: none) and (pointer: coarse)').matches)return;
-  document.addEventListener('click',e=>{
-    const row=e.target.closest('.team-row');
-    document.querySelectorAll('.team-row.tooltip-open').forEach(r=>{
-      if(!row||r!==row)r.classList.remove('tooltip-open');
-    });
-    if(row)row.classList.toggle('tooltip-open');
-  });
-}
-</script>
+<script src="/js/modules/mlb2mins-test-board.js?v=11"></script>
 </div>
 </body>
 </html>

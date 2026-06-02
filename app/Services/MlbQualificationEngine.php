@@ -8,6 +8,8 @@ use App\Models\MlbQualifier;
 use App\Models\MlbTeamStats;
 use App\Services\Mlb2026\Mlb2026PnLBoard;
 use App\Services\Mlb2026\Mlb2026StatOverrides;
+use App\Services\Mlb2026\MlbMrtWaterfallService;
+use App\Services\Mlb2026\MlbQualificationRules;
 use App\Services\Mlb2026\MlbOddsTableLineSync;
 use Carbon\Carbon;
 
@@ -61,59 +63,88 @@ class MlbQualificationEngine
         $gn       = $game->game_number_in_series ?: 1;
         $gnKey    = 'g' . $gn;
 
-        $components = [
-            'day' => [
-                'w'     => (int) $stats->{$dayKey . '_w'},
-                'l'     => (int) $stats->{$dayKey . '_l'},
-                'label' => $this->getRecordLabel($stats->{$dayKey . '_w'}, $stats->{$dayKey . '_l'}),
-            ],
-            'day_site' => [
-                'w'     => (int) $stats->{$dayKey . '_' . $siteCode . '_w'},
-                'l'     => (int) $stats->{$dayKey . '_' . $siteCode . '_l'},
-                'label' => $this->getRecordLabel(
-                    $stats->{$dayKey . '_' . $siteCode . '_w'},
-                    $stats->{$dayKey . '_' . $siteCode . '_l'},
-                    $site === 'home' ? 'Hm' : 'Aw'
-                ),
-            ],
-            'game_number' => [
-                'w'     => (int) $stats->{$gnKey . '_w'},
-                'l'     => (int) $stats->{$gnKey . '_l'},
-                'label' => $this->getRecordLabel(
-                    $stats->{$gnKey . '_w'},
-                    $stats->{$gnKey . '_l'},
-                    'Game ' . $this->numberToWord($gn)
-                ),
-            ],
-            'game_number_site' => [
-                'w'     => (int) $stats->{$gnKey . '_' . $siteCode . '_w'},
-                'l'     => (int) $stats->{$gnKey . '_' . $siteCode . '_l'},
-                'label' => $this->getRecordLabel(
-                    $stats->{$gnKey . '_' . $siteCode . '_w'},
-                    $stats->{$gnKey . '_' . $siteCode . '_l'},
-                    ($site === 'home' ? 'Hm' : 'Aw') . ' G' . $gn
-                ),
-            ],
-        ];
-
-        $mrtModel = MlbMrt::where('team_id', $teamId)
-            ->where('metric', $gnKey . '_' . $siteCode)
-            ->first();
+        $dayMrt = $this->loadMrtRow($teamId, 'day_' . $dayKey);
+        $daySiteMrt = $this->loadMrtRow($teamId, 'day_' . $dayKey . '_' . $siteCode);
+        $gameMrt = $this->loadMrtRow($teamId, $gnKey . '_' . $siteCode);
 
         $mrtRecord = ['w' => 0, 'l' => 0];
         $streakW = 0;
         $streakL = 0;
-        if ($mrtModel) {
-            $mrtWork = clone $mrtModel;
-            Mlb2026StatOverrides::patchMrtRow($mrtWork);
-            $mrtRecord = ['w' => (int) $mrtWork->wins, 'l' => (int) $mrtWork->losses];
-            $streakW = (int) ($mrtWork->streak_w ?? 0);
-            $streakL = (int) ($mrtWork->streak_l ?? 0);
+        $streakDirection = null;
+        if ($gameMrt) {
+            $mrtRecord = ['w' => (int) $gameMrt->wins, 'l' => (int) $gameMrt->losses];
+            $streakW = (int) ($gameMrt->streak_w ?? 0);
+            $streakL = (int) ($gameMrt->streak_l ?? 0);
+            $streakDirection = $gameMrt->streak_direction;
         }
+
+        $waterfall = app(MlbMrtWaterfallService::class);
+
+        $dayPanel = $waterfall->buildCategoryPanel(
+            (int) $stats->{$dayKey . '_w'},
+            (int) $stats->{$dayKey . '_l'},
+            $dayMrt
+        );
+        $daySitePanel = $waterfall->buildCategoryPanel(
+            (int) $stats->{$dayKey . '_' . $siteCode . '_w'},
+            (int) $stats->{$dayKey . '_' . $siteCode . '_l'},
+            $daySiteMrt,
+            $site === 'home' ? 'Hm' : 'Aw'
+        );
+        $gameNumPanel = $waterfall->buildCategoryPanel(
+            (int) $stats->{$gnKey . '_w'},
+            (int) $stats->{$gnKey . '_l'},
+            $gameMrt,
+            'Game ' . $this->numberToWord($gn)
+        );
+        $gameSitePanel = $waterfall->buildCategoryPanel(
+            (int) $stats->{$gnKey . '_' . $siteCode . '_w'},
+            (int) $stats->{$gnKey . '_' . $siteCode . '_l'},
+            $gameMrt,
+            ($site === 'home' ? 'Hm' : 'Aw') . ' G' . $gn
+        );
+
+        $components = [
+            'day' => [
+                'w'     => (int) $stats->{$dayKey . '_w'},
+                'l'     => (int) $stats->{$dayKey . '_l'},
+                'label' => $dayPanel['display'],
+                'panel' => $dayPanel,
+            ],
+            'day_site' => [
+                'w'     => (int) $stats->{$dayKey . '_' . $siteCode . '_w'},
+                'l'     => (int) $stats->{$dayKey . '_' . $siteCode . '_l'},
+                'label' => $daySitePanel['display'],
+                'panel' => $daySitePanel,
+            ],
+            'game_number' => [
+                'w'     => (int) $stats->{$gnKey . '_w'},
+                'l'     => (int) $stats->{$gnKey . '_l'},
+                'label' => $gameNumPanel['display'],
+                'panel' => $gameNumPanel,
+            ],
+            'game_number_site' => [
+                'w'     => (int) $stats->{$gnKey . '_' . $siteCode . '_w'},
+                'l'     => (int) $stats->{$gnKey . '_' . $siteCode . '_l'},
+                'label' => $gameSitePanel['display'],
+                'panel' => $gameSitePanel,
+            ],
+        ];
 
         $result = $this->checkCongruence($components, $mrtRecord);
 
+        $marginConviction = MlbQualificationRules::marginConviction([
+            ['w' => $components['day']['w'], 'l' => $components['day']['l']],
+            ['w' => $components['day_site']['w'], 'l' => $components['day_site']['l']],
+            ['w' => $components['game_number']['w'], 'l' => $components['game_number']['l']],
+            ['w' => $components['game_number_site']['w'], 'l' => $components['game_number_site']['l']],
+        ]);
+
         $moneyline = $site === 'home' ? $game->moneyline_home : $game->moneyline_away;
+
+        if (MlbQualificationRules::moneylineDisqualified($moneyline !== null ? (int) $moneyline : null)) {
+            $result['qualifies'] = false;
+        }
 
         $recertifyFlag = $result['direction'] === 'good'
             && $result['qualifies']
@@ -121,9 +152,16 @@ class MlbQualificationEngine
 
         $coreW = (int) $components['game_number']['w'];
         $coreL = (int) $components['game_number']['l'];
-        $tabulationDisplay = $coreW . '-' . $coreL . ' | ' . $streakW . '-' . $streakL;
+        $mrtDualDisplay = $waterfall->formatMrtDualFromModel($gameMrt);
+        $mrtStringRight = $this->extractMrtDualRight($mrtDualDisplay);
+        $tabulationDisplay = $coreW . '-' . $coreL . ' | ' . $mrtStringRight;
 
-        $mrtDualDisplay = $mrtRecord['w'] . '-' . $mrtRecord['l'] . ' | ' . $streakW . '-' . $streakL;
+        $categoryMrtJson = json_encode([
+            'dayWeek'    => $dayPanel,
+            'siteDay'    => $daySitePanel,
+            'gameNum'    => $gameNumPanel,
+            'seriesSite' => $gameSitePanel,
+        ]);
 
         MlbQualifier::updateOrCreate(
             ['game_id' => $game->id, 'team_id' => $teamId],
@@ -139,7 +177,7 @@ class MlbQualificationEngine
                 'core_ratio'           => $result['core_ratio'],
                 'mrt_ratio'            => $result['mrt_ratio'],
                 'congruence_score'     => $result['congruence_score'],
-                'conviction_score'     => $result['conviction_score'],
+                'conviction_score'     => $marginConviction,
                 'qualifies'            => $result['qualifies'],
                 'recertify_flag'       => $recertifyFlag,
                 'ratio_trend'          => null,
@@ -147,6 +185,7 @@ class MlbQualificationEngine
                 'tabulation_display'   => $tabulationDisplay,
                 'direction'            => $result['direction'],
                 'moneyline'            => $moneyline,
+                'category_mrt_json'    => $categoryMrtJson,
             ]
         );
 
@@ -159,6 +198,28 @@ class MlbQualificationEngine
         }
     }
 
+    private function extractMrtDualRight(string $dual): string
+    {
+        $parts = preg_split('/\|/', $dual);
+        if (is_array($parts) && isset($parts[1])) {
+            return trim($parts[1]);
+        }
+
+        return '0-0';
+    }
+
+    private function loadMrtRow(string $teamId, string $metric): ?MlbMrt
+    {
+        $mrt = MlbMrt::where('team_id', $teamId)->where('metric', $metric)->first();
+        if (! $mrt) {
+            return null;
+        }
+        $work = clone $mrt;
+        Mlb2026StatOverrides::patchMrtRow($work);
+
+        return $work;
+    }
+
     private function checkCongruence(array $components, array $mrt): array
     {
         $positives       = 0;
@@ -167,18 +228,19 @@ class MlbQualificationEngine
         $maxRatio        = 0.0;
 
         foreach ($components as $component) {
-            $w = $component['w'];
-            $l = $component['l'];
-            $ratio = $l > 0 ? $w / $l : ($w > 0 ? 99 : 1);
+            $w = (int) $component['w'];
+            $l = (int) $component['l'];
+            $core = MlbQualificationRules::coreCategory($w, $l);
+            $ratio = $core['ratio'];
 
-            if ($ratio >= self::RATIO_THRESHOLD) {
+            if ($core['positive']) {
                 $positives++;
                 $convictionScore += 2;
-            } elseif ($ratio >= 1.0) {
-                $convictionScore += 0;
-            } elseif ($ratio < (1 / self::RATIO_THRESHOLD)) {
+            } elseif ($core['negative']) {
                 $negatives++;
                 $convictionScore -= 2;
+            } elseif ($ratio >= 1.0) {
+                $convictionScore += 0;
             } else {
                 $convictionScore -= 1;
             }
@@ -218,7 +280,8 @@ class MlbQualificationEngine
 
     private function getDayKey(?int $dayOfWeek): string
     {
-        $map = ['', 'mon','tue','wed','thu','fri','sat','sun'];
+        $map = ['', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
         return $map[$dayOfWeek] ?? 'mon';
     }
 
@@ -227,29 +290,11 @@ class MlbQualificationEngine
         return ['', 'One', 'Two', 'Three'][$n] ?? (string) $n;
     }
 
-    /**
-     * Stat columns on mlb_team_stats can be null when unset; coalesce to 0 for labels and ratios.
-     */
-    private function getRecordLabel(mixed $w, mixed $l, string $suffix = ''): string
-    {
-        $wi   = (int) ($w ?? 0);
-        $li   = (int) ($l ?? 0);
-        $label = "{$wi}-{$li}";
-        return $suffix ? "{$label} {$suffix}" : $label;
-    }
-
-    /**
-     * DonBest XML — match by MLB gamePk, stored donbest id, or date + teams.
-     * @see MlbDonBestOddsSync
-     */
     public function syncDonBestLines(): void
     {
         app(MlbDonBestOddsSync::class)->sync();
     }
 
-    /**
-     * SportsData `odds` + `teams` → mlb_games moneyline_home / moneyline_away.
-     */
     public function syncOddsTableLines(): int
     {
         return app(MlbOddsTableLineSync::class)->sync();
