@@ -1,4 +1,4 @@
-@extends('layouts.default')
+﻿@extends('layouts.default')
 @section('content')
 
 <!DOCTYPE html>
@@ -102,8 +102,35 @@ button.wl-cell:active{transform:scale(.96)}
 .lcv-team-cell .team-name{font-weight:600}
 .lcv-pos-text{color:var(--matrix-orange);font-weight:700}
 .lcv-neg-text{color:var(--red);font-weight:700}
-.div-header .div-chevron{display:inline-block;margin-right:6px;transition:transform .2s;font-size:12px}
+.div-header.grid-main > .div-chevron{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  justify-self:center;
+  width:100%;
+  height:auto;
+  min-height:0;
+  line-height:1;
+  margin:0;
+  padding:0;
+  transition:transform .2s;
+  font-size:12px;
+  flex-shrink:0;
+}
 .div-block.collapsed .div-header .div-chevron{transform:rotate(-90deg)}
+/* Collapsed division: chevron + name only (hide column labels) */
+.div-block.collapsed .div-header.grid-main .col-label,
+.div-block.collapsed .div-header.grid-main .plus-minus-header{display:none}
+.div-block.collapsed .div-header.grid-main .div-name{
+  grid-column:2 / -1;
+  text-align:left;
+  padding-left:6px;
+}
+.div-block.collapsed .div-header.grid-main{
+  grid-template-columns:40px 1fr;
+  min-height:40px;
+}
 .team-row.foe-hover-only:hover .hover-tooltip{display:block}
 .team-row.foe-hover-only .hover-tooltip--team{display:none}
 .team-row.no-foe-hover:hover .hover-tooltip{display:block}
@@ -487,10 +514,12 @@ button.wl-cell:active{transform:scale(.96)}
   .mlb-result-icon{width:30px;height:30px}
 
   .team-row.grid-main .team-logo-cell,
-  .div-header.grid-main > span:first-child{
-    position:sticky;left:0;z-index:3;background:inherit;box-shadow:4px 0 8px -4px rgba(0,0,0,.08)
+  .div-header.grid-main > .div-chevron{
+    position:sticky;left:0;z-index:3;background:var(--brown);box-shadow:4px 0 8px -4px rgba(0,0,0,.08);
+    align-self:center;
+    justify-self:center;
   }
-  .div-header.grid-main > span:first-child{background:var(--brown);z-index:4}
+  .div-block.collapsed .div-header.grid-main{grid-template-columns:36px 1fr;min-height:36px}
 
   .lcv-wrapper,.col-grid-outer,.tvf-wrapper,.matchup-section,.qual-section{padding:12px}
   .lcv-table{min-width:560px;font-size:11px}
