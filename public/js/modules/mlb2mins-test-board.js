@@ -1,4 +1,4 @@
-// ================================================================
+﻿// ================================================================
 // DATA (from Laravel / database via __MLB2MINS_TEST__)
 // ================================================================
 const runtimeMlbData = window.__MLB2MINS_TEST__ || {};
@@ -126,13 +126,13 @@ function matchupConvictionSum(g,side,mode){
   return matchupSideValues(g,side,mode).reduce((s,v)=>s+categoryMargin(v),0);
 }
 
-/** Color when |margin sum| beats foe by at least 2:1 and |sum| > 2 */
+/** Color when |margin sum| beats foe by at least 2.5:1 and |sum| > 2 */
 function convictionActiveVsFoe(mySum,foeSum){
   const a=Math.abs(mySum);
   const b=Math.abs(foeSum);
   if(a<=2)return false;
   if(b===0)return a>2;
-  return a/b>=2;
+  return a/b>=CORE_RATIO_MIN;
 }
 
 function matchupCellClass(val,mode){
@@ -219,13 +219,16 @@ function lastColHtml(row){
 }
 
 function convBadge(conv){
-  const ring=conv>0?'conv-ring':conv<0?'conv-ring neg':'conv-ring';
-  const txt=conv>0?`+${conv}`:conv<0?`${conv}`:'0';
-  return `<span class="${ring}">${txt}</span>`;
+  const n=Number(conv);
+  let cls='conv-ring conv-ring--neu';
+  if(n>0)cls='conv-ring';
+  else if(n<0)cls='conv-ring neg';
+  const txt=n>0?`+${n}`:n<0?`${n}`:'0';
+  return `<span class="${cls}">${txt}</span>`;
 }
 
 function metricBox(val,isPos){
-  const cls=isPos?'metric-box-pos':'metric-box-neg';
+  const cls=isPos?'metric-box metric-box-pos':'metric-box metric-box-neg';
   return `<span class="${cls}">${escapeHtml(val)}</span>`;
 }
 
@@ -570,8 +573,8 @@ function applySnapshotData(data){
   }
   if(data.scoreboard)applyScoreboard(data.scoreboard);
   if(data.pnl)runtimeMlbData.pnl=data.pnl;
-  if(currentPage==='matchup')buildMatchupPage(currentMatchupMode);
-  if(currentPage==='qualifications')buildQualPage(currentQualMode);
+  if(currentPage==='matchup')buildMatchupPage();
+  if(currentPage==='qualifications')buildMoneyMovesPage(currentQualMode);
   if(currentMainView==='league'&&!document.getElementById('view-col-league')?.classList.contains('hidden')){
     buildLeagueColView();
     leagueViewBuilt=true;
@@ -950,57 +953,122 @@ function tvfRow(g,side,label,val){
 // ================================================================
 // MATCHUP PAGE
 // ================================================================
-function buildMatchupPage(mode){
+const matchupSectionModes={inside:'core',singles:'core',swing:'core'};
+const mcBlackBoxState={};
+const GAME_NUM_WORDS=['','One','Two','Three','Four','Five','Six','Seven'];
+
+const DAY_NAME_TO_ABBR={
+  Sunday:'Sun',Monday:'Mon',Tuesday:'Tue',Wednesday:'Wed',Thursday:'Thu',Friday:'Fri',Saturday:'Sat',
+  Sun:'Sun',Mon:'Mon',Tue:'Tue',Wed:'Wed',Thu:'Thu',Fri:'Fri',Sat:'Sat',
+};
+
+function abbreviateDayName(name){
+  const n=String(name??'').trim();
+  if(!n)return '';
+  if(DAY_NAME_TO_ABBR[n])return DAY_NAME_TO_ABBR[n];
+  if(n.length<=3)return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();
+  return n.slice(0,3).charAt(0).toUpperCase()+n.slice(1,3).toLowerCase();
+}
+
+function matchupViewDayName(){
+  const fromPayload=runtimeMlbData.viewDayName;
+  if(fromPayload)return abbreviateDayName(fromPayload)||'—';
+  if(currentViewDate){
+    try{
+      return new Date(currentViewDate+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'});
+    }catch(e){/* fall through */}
+  }
+  return '—';
+}
+
+function formatGameNumLabel(g){
+  const n=Number(g.gameNumber)||0;
+  const fromDesc=String(g.gameDesc||'').match(/Game\s+(\d+)/i);
+  const num=fromDesc?parseInt(fromDesc[1],10):n;
+  if(num>=1&&num<=7)return`Game ${GAME_NUM_WORDS[num]||num}`;
+  const m=String(g.gameDesc||'').match(/Game\s+\S+/i);
+  return m?m[0]:`Game ${num||'—'}`;
+}
+
+function formatMatchupCellDisplay(val,cat,g,side){
+  const raw=String(val??'').trim();
+  if(cat==='dayWeek')return matchupViewDayName();
+  if(cat==='siteDay'){
+    const wl=coreToken(raw);
+    const siteM=raw.match(/\b(Aw|Hm)\b/i);
+    const site=siteM?siteM[1]:side==='away'?'Aw':'Hm';
+    return`${wl} ${site}`;
+  }
+  if(cat==='gameNum')return formatGameNumLabel(g);
+  if(cat==='seriesSite')return raw||'—';
+  return raw||'—';
+}
+
+function matchupCenterCatLabel(i,mode){
+  if(mode==='streaks')return['Day','Site','Game','Series'][i]||MATCHUP_CAT_LABELS[i];
+  if(i===0)return matchupViewDayName();
+  return['Site','Game','Series'][i-1]||MATCHUP_CAT_LABELS[i];
+}
+
+function matchupLineStrip(g){
+  const ml=formatML(g.homeML!=null?g.homeML:g.awayML);
+  const total=g.totalLine!=null&&g.totalLine!==''?String(g.totalLine):'';
+  return total?`${ml}  ${total}`:ml;
+}
+
+function matchupGridClass(count){
+  if(count<=1)return'matchup-cards-grid matchup-cards-grid--n1';
+  if(count===2)return'matchup-cards-grid matchup-cards-grid--n2';
+  return'matchup-cards-grid';
+}
+
+function buildMatchupPage(){
   const content=document.getElementById('matchupContent');
+  if(!content)return;
   let html='';
 
   const inside=[];
   const singles=[];
   const swing=[];
-  const conflict=[];
 
   GAMES.forEach(g=>{
-    if(matchupSideConflict(g,'away',mode)||matchupSideConflict(g,'home',mode)){
-      conflict.push(g);
+    if(matchupSideConflict(g,'away','core')||matchupSideConflict(g,'home','core')){
       return;
     }
-    const ap=matchupSidePositive(g,'away',mode);
-    const hp=matchupSidePositive(g,'home',mode);
-    const an=matchupSideNegative(g,'away',mode);
-    const hn=matchupSideNegative(g,'home',mode);
+    const ap=matchupSidePositive(g,'away','core');
+    const hp=matchupSidePositive(g,'home','core');
+    const an=matchupSideNegative(g,'away','core');
+    const hn=matchupSideNegative(g,'home','core');
     if((ap&&hn)||(an&&hp))inside.push(g);
     else if((ap&&!hp&&!hn)||(hp&&!ap&&!an))singles.push(g);
     else if((an&&!hn&&!ap)||(hn&&!an&&!hp))swing.push(g);
   });
 
-  [inside,singles,swing,conflict].forEach(arr=>arr.sort((a,b)=>(a.rot||0)-(b.rot||0)));
+  [inside,singles,swing].forEach(arr=>arr.sort((a,b)=>(a.rot||0)-(b.rot||0)));
 
-  html+=groupSection('\u26BE Inside the Park Home Run Qualifiers [ Congruence ]','qgh-brown','inside',inside,mode);
-  html+=groupSection('Solid Single Team Play On Qualifiers [ Clean ]','qgh-green','singles',singles,mode);
-  html+=groupSection('Swing N Miss Single Team Play Against Qualifiers [ Clean ]','qgh-red','swing',swing,mode);
-  html+=groupSection('Conflict Qualifiers [ Mixed Core / MRT ]','qgh-orange','conflict',conflict,mode);
+  html+=groupSection('\u26BE Inside the Park Home Run Qualifiers [ Congruence ]','qgh-brown','inside',inside);
+  html+=groupSection('Solid Single Team Play On Qualifiers [ Clean ]','qgh-green','singles',singles);
+  html+=groupSection('Swing N Miss Single Team Play Against Qualifiers [ Clean ]','qgh-red','swing',swing);
 
   content.innerHTML=html;
 }
 
-function groupSection(title,cls,id,games,mode){
-  let html=`<div class="qual-section">
+function groupSection(title,cls,id,games){
+  const mode=matchupSectionModes[id]||currentMatchupMode;
+  let html=`<div class="qual-section matchup-section">
     <div class="qual-group-head ${cls}">
       <span>${title}</span>
       <div class="qgh-core-streaks">
-        <button class="qs-btn ${mode==='core'?'active':''}" onclick="setMatchupView('core')">CORE</button>
-        <button class="qs-btn ${mode==='streaks'?'active':''}" onclick="setMatchupView('streaks')">Streaks</button>
+        <button type="button" class="qs-btn ${mode==='core'?'active':''}" onclick="setMatchupSectionView('${id}','core')">CORE</button>
+        <button type="button" class="qs-btn ${mode==='streaks'?'active':''}" onclick="setMatchupSectionView('${id}','streaks')">Streaks</button>
       </div>
     </div>`;
 
   if(!games.length){
     html+=`<div class="no-qual">${MATCHUP_EMPTY[id]||'No matchups qualify today'}</div>`;
   } else {
-    const gridCls=games.length===1?'matchup-cards-grid matchup-cards-grid--single':'matchup-cards-grid';
-    html+=`<div class="${gridCls}">`;
-    games.forEach(g=>{
-      html+=buildMatchupCard(g,mode,id);
-    });
+    html+=`<div class="${matchupGridClass(games.length)}">`;
+    games.forEach(g=>{html+=buildMatchupCard(g,mode,id);});
     html+=`</div>`;
   }
 
@@ -1014,32 +1082,66 @@ function mrtPanelVal(panel,fallback){
   return{left:token,right:token,display:token};
 }
 
-function mrtCircleHtml(label,val,sideCls){
-  const token=coreToken(val);
-  const{w,l}=parseWL(token);
-  const cls=w>l?'mc-mrt-circle--pos':w<l?'mc-mrt-circle--neg':'';
-  return`<div class="mc-mrt-circle ${sideCls} ${cls}" title="${escapeHtml(label)}"><span class="mc-mrt-circle-lbl">${escapeHtml(label)}</span><span class="mc-mrt-circle-val">${escapeHtml(token)}</span></div>`;
+function mrtBlackValue(g,side,cat){
+  const mrt=side==='away'?g.awayMRTs:g.homeMRTs;
+  const panel=mrtPanelVal(mrt?.[cat],'0-0');
+  return panel.display||panel.left||'0-0';
 }
 
-function mrtSidecarCircles(g,side){
-  const mrt=side==='away'?g.awayMRTs:g.homeMRTs;
-  const short=['L','R'];
-  if(!mrt)return'';
-  return MATCHUP_CATS.map((cat,i)=>{
-    const panel=mrtPanelVal(mrt[cat],'0-0');
-    return`<div class="mc-mrt-dual" title="${MATCHUP_CAT_LABELS[i]}">
-      ${mrtCircleHtml(short[0]+' '+MATCHUP_CAT_LABELS[i].split('/')[0],panel.left,'mc-mrt-circle--window')}
-      ${mrtCircleHtml(short[1],panel.right,'mc-mrt-circle--refined')}
+function mrtBlackTextClass(val,mode){
+  if(mode!=='streaks')return'neu';
+  if(qualPositive(val,'streaks'))return'pos';
+  if(qualNegative(val,'streaks'))return'neg';
+  return'neu';
+}
+
+function mcBlackBoxCenterLabel(cat,i,g,side){
+  if(cat==='dayWeek')return matchupViewDayName();
+  if(cat==='siteDay'){
+    const raw=String(side==='away'?g.awaySiteDay:g.homeSiteDay||'');
+    const m=raw.match(/\b(Aw|Hm)\b/gi);
+    return m&&m.length>=2?`${m[0]} ${m[1]}`:m?`${m[0]} Site`:'Site';
+  }
+  if(cat==='gameNum')return formatGameNumLabel(g);
+  if(cat==='seriesSite'){
+    const raw=String(side==='away'?g.awaySeriesSite:g.homeSeriesSite||'');
+    const parts=raw.match(/\b(Aw|Hm)\b/gi);
+    const gn=raw.match(/G\d+/i);
+    return [parts?.[0],gn?.[0],parts?.[1]].filter(Boolean).join(' ')||'Series';
+  }
+  return['Day','Site','Game','Series'][i];
+}
+
+function buildMcBlackBoxHtml(g,mode,cardId){
+  const st=mcBlackBoxState[cardId]||{left:false,right:false};
+  const open=st.left||st.right;
+  let rows='';
+  MATCHUP_CATS.forEach((cat,i)=>{
+    const leftRaw=st.left?mrtBlackValue(g,'away',cat):null;
+    const rightRaw=st.right?mrtBlackValue(g,'home',cat):null;
+    const leftVal=leftRaw!=null?escapeHtml(leftRaw):'\u2014';
+    const rightVal=rightRaw!=null?escapeHtml(rightRaw):'\u2014';
+    const lCls=leftRaw!=null?mrtBlackTextClass(leftRaw,'streaks'):'neu';
+    const rCls=rightRaw!=null?mrtBlackTextClass(rightRaw,'streaks'):'neu';
+    const bbLabel=mcBlackBoxCenterLabel(cat,i,g,'away');
+    rows+=`<div class="mc-bb-row">
+      <span class="mc-bb-mrt ${lCls}">${leftVal}</span>
+      <span class="mc-bb-cat">${escapeHtml(bbLabel)}</span>
+      <span class="mc-bb-mrt ${rCls}">${rightVal}</span>
     </div>`;
-  }).join('');
+  });
+  return`<div class="mc-black-box ${open?'open':''}" id="bb-${cardId}" aria-hidden="${open?'false':'true'}">${rows}</div>`;
 }
 
 function buildMatchupCard(g,mode,groupType){
   const awayTeam=TEAMS[g.away];
   const homeTeam=TEAMS[g.home];
-  const borderCls=groupType==='inside'?'qc-brown':groupType==='singles'?'qc-green':groupType==='conflict'?'qc-orange':'qc-red';
+  const borderCls=groupType==='inside'?'qc-congruence':groupType==='singles'?'qc-green':'qc-red';
   const awayVals=matchupSideValues(g,'away',mode);
   const homeVals=matchupSideValues(g,'home',mode);
+  const cardId=`mc-${g.rot}`;
+  if(!mcBlackBoxState[cardId])mcBlackBoxState[cardId]={left:false,right:false};
+  const bb=mcBlackBoxState[cardId];
 
   let coreRows='';
   MATCHUP_CATS.forEach((cat,i)=>{
@@ -1047,19 +1149,23 @@ function buildMatchupCard(g,mode,groupType){
     const hVal=homeVals[i];
     const aCls=matchupCellClass(aVal,mode);
     const hCls=matchupCellClass(hVal,mode);
+    const aDisp=formatMatchupCellDisplay(aVal,cat,g,'away');
+    const hDisp=formatMatchupCellDisplay(hVal,cat,g,'home');
+    const catLbl=matchupCenterCatLabel(i,mode);
     coreRows+=`<div class="mc-row">
-      <div class="mc-val ${aCls}">${escapeHtml(aVal)}</div>
-      <div class="mc-cat">${MATCHUP_CAT_LABELS[i]}</div>
-      <div class="mc-val ${hCls}">${escapeHtml(hVal)}</div>
+      <div class="mc-val ${aCls}">${escapeHtml(aDisp)}</div>
+      <div class="mc-cat">${escapeHtml(catLbl)}</div>
+      <div class="mc-val ${hCls}">${escapeHtml(hDisp)}</div>
     </div>`;
   });
 
-  const cardId=`mc-${g.rot}`;
   const convLabel=g.awayResult||g.homeResult?'Result':'Conviction';
+  const triLeft=bb.left?'\u25C0':'\u25B6';
+  const triRight=bb.right?'\u25B6':'\u25C0';
 
-  return`<div class="matchup-card qual-card ${borderCls}" id="${cardId}">
+  return`<div class="matchup-card qual-card ${borderCls}" id="${cardId}" data-mc-mode="${mode}">
+    <div class="mc-line-row">${escapeHtml(matchupLineStrip(g))}</div>
     <div class="mc-header-shell">
-      <button type="button" class="mc-sidecar-tri mc-sidecar-tri--left" id="tri-left-${cardId}" onclick="toggleMcSidecar('${cardId}','left')" title="${escapeHtml(awayTeam?.name||g.away)} MRT" aria-label="Away MRT sidecar">\u25B6</button>
       <div class="mc-header">
         <div class="mc-header-team mc-header-away">
           ${teamLogo(g.away)}
@@ -1068,22 +1174,12 @@ function buildMatchupCard(g,mode,groupType){
         <div class="mc-header-center">
           <span class="mc-at">@</span>
           <span class="mc-header-ml">${formatML(g.awayML)}</span>
-          <span class="mc-header-ml-sep">/</span>
           <span class="mc-header-ml">${formatML(g.homeML)}</span>
         </div>
         <div class="mc-header-team mc-header-home">
           <span>${escapeHtml(homeTeam?.name||g.home)}</span>
           ${teamLogo(g.home)}
         </div>
-      </div>
-      <button type="button" class="mc-sidecar-tri mc-sidecar-tri--right" id="tri-right-${cardId}" onclick="toggleMcSidecar('${cardId}','right')" title="${escapeHtml(homeTeam?.name||g.home)} MRT" aria-label="Home MRT sidecar">\u25C0</button>
-      <div class="mc-sidecar mc-sidecar--left" id="sc-left-${cardId}" aria-hidden="true">
-        <div class="mc-sidecar-title">${escapeHtml(awayTeam?.name||g.away)} MRT</div>
-        <div class="mc-sidecar-circles">${mrtSidecarCircles(g,'away')}</div>
-      </div>
-      <div class="mc-sidecar mc-sidecar--right" id="sc-right-${cardId}" aria-hidden="true">
-        <div class="mc-sidecar-title">${escapeHtml(homeTeam?.name||g.home)} MRT</div>
-        <div class="mc-sidecar-circles">${mrtSidecarCircles(g,'home')}</div>
       </div>
     </div>
     <div class="mc-body">
@@ -1094,33 +1190,177 @@ function buildMatchupCard(g,mode,groupType){
         <div class="mc-conv">${matchupConvHtml(g,'home',mode)}</div>
       </div>
     </div>
+    <div class="mc-streaks-bar">
+      <div class="mc-streaks-bar-team mc-streaks-bar-team--away">
+        ${teamLogo(g.away)}
+        <button type="button" class="mc-streaks-tri ${bb.left?'open':''}" id="tri-left-${cardId}" onclick="toggleMcBlackBox('${cardId}','left')" aria-label="${escapeHtml(awayTeam?.name||g.away)} MRT panel" aria-expanded="${bb.left?'true':'false'}">${triLeft}</button>
+      </div>
+      <div class="mc-streaks-bar-mid">Streaks</div>
+      <div class="mc-streaks-bar-team mc-streaks-bar-team--home">
+        <button type="button" class="mc-streaks-tri ${bb.right?'open':''}" id="tri-right-${cardId}" onclick="toggleMcBlackBox('${cardId}','right')" aria-label="${escapeHtml(homeTeam?.name||g.home)} MRT panel" aria-expanded="${bb.right?'true':'false'}">${triRight}</button>
+        ${teamLogo(g.home)}
+      </div>
+    </div>
+    ${buildMcBlackBoxHtml(g,mode,cardId)}
   </div>`;
 }
 
-function toggleMcSidecar(cardId,side){
-  const panel=document.getElementById(`sc-${side}-${cardId}`);
-  const tri=document.getElementById(`tri-${side}-${cardId}`);
-  if(!panel||!tri)return;
-  const willOpen=!panel.classList.contains('open');
-  const other=side==='left'?'right':'left';
-  const otherPanel=document.getElementById(`sc-${other}-${cardId}`);
-  const otherTri=document.getElementById(`tri-${other}-${cardId}`);
-  if(otherPanel){otherPanel.classList.remove('open');otherPanel.setAttribute('aria-hidden','true');}
-  if(otherTri){
-    otherTri.classList.remove('open');
-    otherTri.textContent=other==='left'?'\u25B6':'\u25C0';
+function toggleMcBlackBox(cardId,side){
+  if(!mcBlackBoxState[cardId])mcBlackBoxState[cardId]={left:false,right:false};
+  mcBlackBoxState[cardId][side]=!mcBlackBoxState[cardId][side];
+  const st=mcBlackBoxState[cardId];
+  const g=GAMES.find(x=>`mc-${x.rot}`===cardId);
+  const card=document.getElementById(cardId);
+  if(!g||!card)return;
+  const mode=card.getAttribute('data-mc-mode')||'core';
+  const bb=card.querySelector('.mc-black-box');
+  if(bb){
+    const tmp=document.createElement('div');
+    tmp.innerHTML=buildMcBlackBoxHtml(g,mode,cardId);
+    bb.replaceWith(tmp.firstElementChild);
   }
-  panel.classList.toggle('open',willOpen);
-  panel.setAttribute('aria-hidden',willOpen?'false':'true');
-  tri.classList.toggle('open',willOpen);
-  if(side==='left')tri.textContent=willOpen?'\u25C0':'\u25B6';
-  else tri.textContent=willOpen?'\u25B6':'\u25C0';
+  const triL=document.getElementById(`tri-left-${cardId}`);
+  const triR=document.getElementById(`tri-right-${cardId}`);
+  if(triL){
+    triL.classList.toggle('open',st.left);
+    triL.textContent=st.left?'\u25C0':'\u25B6';
+    triL.setAttribute('aria-expanded',st.left?'true':'false');
+  }
+  if(triR){
+    triR.classList.toggle('open',st.right);
+    triR.textContent=st.right?'\u25B6':'\u25C0';
+    triR.setAttribute('aria-expanded',st.right?'true':'false');
+  }
+}
+
+function setMatchupSectionView(sectionId,mode){
+  matchupSectionModes[sectionId]=mode;
+  buildMatchupPage();
+}
+
+function renderSdxpertsCapperCard(item){
+  const capperId=String(item.ecapper_id||'').trim();
+  const photoPath=String(item.photo_lrg||'');
+  const photo=photoPath?`https://www.playbooksports.com${photoPath.replace(/"/g,'')}`:'';
+  const name=escapeHtml(String(item.ecapper_name||'Capper'));
+  const yday=escapeHtml(String(item.total_record||'—'));
+  const l10=escapeHtml(String(item.total_record_10||'—'));
+  const capperCls=escapeHtml(capperId);
+  const picksUrl=capperId
+    ?`https://www.picksite.com/picks?ECAPPER_ID=${encodeURIComponent(capperId)}`
+    :'#';
+  const imgHtml=photo
+    ?`<img class="${capperCls}" src="${photo}" alt="${name}">`
+    :'';
+  return`<div class="single-authority-member" style="margin-top:40px">
+    <div class="part-pic">
+      <a href="${picksUrl}" target="_blank" rel="noopener noreferrer">${imgHtml}</a>
+    </div>
+    <div class="part-info" style="margin-left:auto;margin-right:auto">
+      <span class="member-name">${name}</span>
+      <span class="member-designation">
+        <span class="winning-number">${yday}<br>${l10}</span>
+      </span>
+    </div>
+  </div>`;
+}
+
+async function loadMatchupSdxperts(){
+  const host=document.getElementById('matchupSdxpertsCappers');
+  if(!host)return;
+  try{
+    const res=await fetch('/fetchData_yesterday',{headers:{Accept:'application/json'}});
+    if(!res.ok)throw new Error('fetch failed');
+    const data=await res.json();
+    if(!Array.isArray(data)||!data.length){
+      host.innerHTML='<p class="sdx-empty">No yesterday winners to display.</p>';
+      return;
+    }
+    const shuffled=data.slice().sort(()=>Math.random()-0.5).slice(0,3);
+    host.innerHTML=shuffled.map(renderSdxpertsCapperCard).join('');
+  }catch(e){
+    host.innerHTML='<p class="sdx-empty">Unable to load yesterday winners.</p>';
+  }
 }
 
 // ================================================================
-// QUALIFICATIONS PAGE
+// TAB 3 — $MONEY MOVES (formerly Qualifications)
 // ================================================================
-const qualState={core:{daily:{w:0,l:0},weekly:{w:0,l:0},ytd:{w:0,l:0},pl1:{w:0,l:0}}};
+const MONEY_MOVES_EMPTY={
+  pure:'No Pure Dove Dual Qualifiers Today',
+  good:'No White Dove Qualifiers Today',
+  bad:'No White Dove Qualifiers Today',
+  misc:'No Dirty White Boys Today — Clean Slate ✓',
+};
+const QUAL_CAT_KEYS=['dayWk','siteDy','gameNum','serMRT','serSite'];
+const QUAL_CAT_LABELS=['Day/Week','Site Day','Game Number','Series MRT','Series Site'];
+const QUAL_STAKE=100;
+
+const emptyQualBucket=()=>({
+  daily:{w:0,l:0,dollars:0},
+  weekly:{w:0,l:0,dollars:0},
+  ytd:{w:0,l:0,dollars:0},
+  pl1:{w:0,l:0,dollars:0},
+  pl2:{w:0,l:0,dollars:0},
+});
+
+const qualState={core:emptyQualBucket(),streaks:emptyQualBucket()};
+let qualGoodSort={col:'good',dir:-1};
+let qualBadSort={col:'bad',dir:1};
+let qualPureSort={col:'good',dir:-1};
+
+function qualSortKey(entry,col){
+  if(col==='good')return entry.sortGood!=null?Number(entry.sortGood):parseWlRatioSort(entry.gameNum);
+  if(col==='bad')return entry.sortBad!=null?Number(entry.sortBad):parseWlRatioSort(entry.gameNum);
+  if(col==='team')return String(TEAMS[entry.team]?.name||entry.team||'');
+  return 0;
+}
+
+function parseWlRatioSort(wlStr){
+  const{w,l}=parseWL(coreToken(String(wlStr??'').replace(/\s.*/,'')));
+  if(l===0)return w>0?99:0;
+  if(w===0)return 0;
+  return w/l;
+}
+
+function sortQualTeams(teams,sortState){
+  const{col,dir}=sortState;
+  return teams.slice().sort((a,b)=>{
+    const av=qualSortKey(a,col);
+    const bv=qualSortKey(b,col);
+    if(typeof av==='string'&&typeof bv==='string')return dir*av.localeCompare(bv);
+    return dir*((Number(av)||0)-(Number(bv)||0));
+  });
+}
+
+function qualSortState(section){
+  if(section==='bad')return qualBadSort;
+  if(section==='pure')return qualPureSort;
+  return qualGoodSort;
+}
+
+function toggleQualSort(section,col){
+  const state=qualSortState(section);
+  if(state.col===col)state.dir*=-1;
+  else{state.col=col;state.dir=section==='bad'?1:-1;}
+  buildMoneyMovesPage(currentQualMode);
+}
+
+function qualSortMark(section,col){
+  const state=qualSortState(section);
+  if(state.col!==col)return '';
+  return state.dir>0?' \u25B2':' \u25BC';
+}
+
+function readMoneyFromDom(id){
+  const el=document.getElementById(id);
+  if(!el)return 0;
+  const t=String(el.textContent||'').trim();
+  const neg=t.startsWith('-');
+  const m=t.match(/\$([\d,]+)/);
+  if(!m)return 0;
+  return(neg?-1:1)*parseInt(m[1].replace(/,/g,''),10);
+}
 
 function initQualStateFromDom(){
   const read=(id)=>{const el=document.getElementById(id);return el?parseInt(el.textContent,10)||0:0;};
@@ -1130,12 +1370,43 @@ function initQualStateFromDom(){
   qualState.core.weekly.l=read('weeklyL');
   qualState.core.ytd.w=read('ytdW');
   qualState.core.ytd.l=read('ytdL');
-  qualState.core.pl1.w=read('aq-pl1-w');
-  qualState.core.pl1.l=read('aq-pl1-l');
-  refreshPnlDisplays();
+  qualState.core.pl1.w=read('aq-core-pl1-w');
+  qualState.core.pl1.l=read('aq-core-pl1-l');
+  qualState.core.pl2.w=read('aq-core-pl2-w');
+  qualState.core.pl2.l=read('aq-core-pl2-l');
+  qualState.core.daily.dollars=readMoneyFromDom('aq-core-daily-m');
+  qualState.core.weekly.dollars=readMoneyFromDom('aq-core-weekly-m');
+  qualState.core.ytd.dollars=readMoneyFromDom('aq-core-ytd-m');
+  qualState.core.pl1.dollars=readMoneyFromDom('aq-core-pl1-m');
+  qualState.core.pl2.dollars=readMoneyFromDom('aq-core-pl2-m');
+  ['daily','weekly','ytd','pl1','pl2'].forEach(p=>{
+    qualState.streaks[p].w=read(`aq-streak-${p}-w`);
+    qualState.streaks[p].l=read(`aq-streak-${p}-l`);
+    qualState.streaks[p].dollars=readMoneyFromDom(`aq-streak-${p}-m`);
+  });
+  syncWlUi();
+}
+
+function formatQualMoney(n){
+  const v=Number(n)||0;
+  return(v>=0?'+':'-')+'$'+Math.abs(v).toLocaleString();
+}
+
+function syncQualGradingUi(mode){
+  const st=qualState[mode]||qualState.core;
+  const prefix=mode==='streaks'?'aq-streak':'aq-core';
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const periods=[['daily','daily'],['weekly','weekly'],['ytd','ytd'],['pl1','pl1'],['pl2','pl2']];
+  periods.forEach(([key,id])=>{
+    set(`${prefix}-${id}-w`,st[key].w);
+    set(`${prefix}-${id}-l`,st[key].l);
+    set(`${prefix}-${id}-m`,formatQualMoney(st[key].dollars));
+  });
 }
 
 function syncWlUi(){
+  syncQualGradingUi('core');
+  syncQualGradingUi('streaks');
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
   set('dailyW',qualState.core.daily.w);
   set('dailyL',qualState.core.daily.l);
@@ -1143,14 +1414,6 @@ function syncWlUi(){
   set('weeklyL',qualState.core.weekly.l);
   set('ytdW',qualState.core.ytd.w);
   set('ytdL',qualState.core.ytd.l);
-  set('aq-daily-w',qualState.core.daily.w);
-  set('aq-daily-l',qualState.core.daily.l);
-  set('aq-weekly-w',qualState.core.weekly.w);
-  set('aq-weekly-l',qualState.core.weekly.l);
-  set('aq-ytd-w',qualState.core.ytd.w);
-  set('aq-ytd-l',qualState.core.ytd.l);
-  set('aq-pl1-w',qualState.core.pl1.w);
-  set('aq-pl1-l',qualState.core.pl1.l);
   set('globalWin',qualState.core.ytd.w);
   set('globalLoss',qualState.core.ytd.l);
   refreshPnlDisplays();
@@ -1176,123 +1439,266 @@ function refreshPnlDisplays(){
   if(aqAll)aqAll.textContent=formatPnLText(dir);
 }
 
-function adjustQual(period,wl){
-  if(!qualState.core[period])return;
-  qualState.core[period][wl]++;
+function qualGradingMode(){
+  return currentPage==='qualifications'?currentQualMode:'core';
+}
+
+function adjustQual(period,wl,mult){
+  const mode=qualGradingMode();
+  const bucket=qualState[mode];
+  if(!bucket||!bucket[period])return;
+  const n=Math.max(1,parseInt(mult,10)||1);
+  bucket[period][wl]+=n;
+  const delta=QUAL_STAKE*n;
+  bucket[period].dollars+=wl==='w'?delta:-delta;
   syncWlUi();
 }
 
-function renderQualRow(entry,mode,rowClass){
-  const {team,ml,dayWk,siteDy,serMRT,serSite,conv}=entry;
-  const vals=[dayWk,siteDy,serMRT,serSite];
-  const ctx=rowStatCtx(vals,mode);
-  return `<div class="team-row grid-main ${rowClass}">
-    ${teamLogoCell(team,TEAMS[team]?.name)}
-    <div class="team-cell">${formatML(ml)}</div>
-    <div class="team-cell">${formatStatCell(dayWk,ctx,0)}</div>
-    <div class="team-cell stat-val">${formatStatCell(siteDy,ctx,1)}</div>
-    <div class="game-desc qual-good-col">${qualGoodColumn(entry)}</div>
-    <div class="team-cell">${formatStatCell(serMRT,ctx,2)}</div>
-    <div class="team-cell stat-val">${formatStatCell(serSite,ctx,3)}</div>
-    <div class="team-cell">${formatML(ml)}</div>
-    <div>${resultColHtml(entry.gameResult,conv)}</div>
+function qualFoeTooltipHtml(entry,mode){
+  const team=entry.team;
+  const foe=entry.foe;
+  if(!foe||foe==='\u2014'||foe==='—'){
+    return '<div class="tooltip-head">No foe scheduled</div>';
+  }
+  const game=GAMES.find(g=>g.away===team||g.home===team);
+  if(!game){
+    return `<div class="tooltip-head">${teamLogo(foe)}<span>${escapeHtml(TEAMS[foe]?.name||foe)}</span></div>`;
+  }
+  const isAway=game.away===team;
+  let statVals;
+  if(mode==='streaks'){
+    const m=isAway?game.homeMRTs:game.awayMRTs;
+    statVals=MATCHUP_CATS.map(c=>mrtPanelVal(m?.[c],'0-0').display);
+  }else{
+    statVals=isAway
+      ?[game.homeDayWeek,game.homeSiteDay,formatGameNumLabel(game),game.homeSeriesMRT,game.homeSeriesSite]
+      :[game.awayDayWeek,game.awaySiteDay,formatGameNumLabel(game),game.awaySeriesMRT,game.awaySeriesSite];
+  }
+  const labels=['Day/Week','Site Day','Game Number','Series MRT','Series Site'];
+  let rows='';
+  labels.forEach((label,i)=>{
+    rows+=`<div class="tooltip-row"><span class="tooltip-cat">${label}</span><span>${formatLeagueStatText(statVals[i])}</span></div>`;
+  });
+  const foeConv=isAway?Number(game.homeConv||0):Number(game.awayConv||0);
+  const convCls=foeConv>0?'lcv-pos-text':foeConv<0?'lcv-neg-text':'';
+  const convLine=`<div class="tooltip-row" style="margin-top:8px;border-top:1px solid var(--border);padding-top:6px"><span class="tooltip-cat">Foe Conviction</span><span class="${convCls}">${foeConv>0?'+'+foeConv:foeConv}</span></div>`;
+  return `<div class="tooltip-head" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    ${teamLogo(foe)}<span>${escapeHtml(TEAMS[foe]?.name||foe)}</span>
+  </div>${rows}${convLine}`;
+}
+
+function formatQualFoeCell(entry,mode){
+  const foe=entry.foe||'';
+  if(!foe||foe==='\u2014'||foe==='—'){
+    return'<div class="team-cell qual-foe-cell">\u2014</div>';
+  }
+  const mlTxt=entry.foeMl!=null&&entry.foeMl!==''?formatML(entry.foeMl):'';
+  const mlLine=mlTxt?`<span class="qual-foe-ml">${mlTxt}</span>`:'';
+  return`<div class="team-cell qual-foe-cell qual-foe-hover">
+    <div class="team-logo-cell qual-foe-logo-cell">${teamLogo(foe)}${teamNameLabel(foe,TEAMS[foe]?.name)}${mlLine}</div>
+    <div class="hover-tooltip">${qualFoeTooltipHtml(entry,mode)}</div>
   </div>`;
 }
 
-function buildQualPage(mode){
+function firstQualCategory(entry,wantPos,mode){
+  const vals={
+    dayWk:entry.dayWk,
+    siteDy:entry.siteDy,
+    gameNum:entry.gameNum,
+    serMRT:entry.serMRT,
+    serSite:entry.serSite,
+  };
+  for(let i=0;i<QUAL_CAT_KEYS.length;i++){
+    const k=QUAL_CAT_KEYS[i];
+    const v=vals[k];
+    const ok=wantPos?qualPositive(v,mode):qualNegative(v,mode);
+    if(ok)return{key:k,label:QUAL_CAT_LABELS[i],val:v,pos:wantPos};
+  }
+  return null;
+}
+
+function formatQualMetricCell(entry,section,mode){
+  const vals=[entry.dayWk,entry.siteDy,entry.gameNum,entry.serMRT,entry.serSite];
+  const ctx=rowStatCtx(vals,mode);
+  if(section==='pure'){
+    const pos=firstQualCategory(entry,true,mode);
+    const neg=firstQualCategory(entry,false,mode);
+    const parts=[];
+    if(pos)parts.push(`<div class="qual-metric-lbl">${escapeHtml(pos.label)}</div>${formatStatCell(pos.val,ctx,QUAL_CAT_KEYS.indexOf(pos.key))}`);
+    if(neg)parts.push(`<div class="qual-metric-lbl qual-metric-lbl--bad">${escapeHtml(neg.label)}</div>${formatStatCell(neg.val,ctx,QUAL_CAT_KEYS.indexOf(neg.key))}`);
+    if(!parts.length)return escapeHtml('\u2014');
+    return`<div class="qual-metric-stack">${parts.join('')}</div>`;
+  }
+  const wantPos=section!=='bad';
+  const hit=firstQualCategory(entry,wantPos,mode);
+  if(!hit)return escapeHtml('\u2014');
+  return`<div class="qual-metric-lbl">${escapeHtml(hit.label)}</div>${formatStatCell(hit.val,ctx,QUAL_CAT_KEYS.indexOf(hit.key))}`;
+}
+
+function qualGameNumCell(entry,mode){
+  const ctx=rowStatCtx([entry.dayWk,entry.siteDy,entry.gameNum,entry.serMRT,entry.serSite],mode);
+  return`<div class="team-cell">${formatStatCell(entry.gameNum,ctx,2)}</div>`;
+}
+
+function qualPlayCell(entry,playKind){
+  if(playKind==='foe'){
+    const foe=entry.foe;
+    if(!foe||foe==='\u2014'||foe==='—')return'<div class="team-cell qual-play-line-cell">\u2014</div>';
+    return`<div class="team-cell qual-play-line-cell">${teamLogoCell(foe,TEAMS[foe]?.name)}</div>`;
+  }
+  if(playKind==='shrug'){
+    return'<div class="team-cell qual-play-line-cell"><span class="qual-play-shrug" title="You decide, Mr. Viewer">\uD83E\uDD37</span></div>';
+  }
+  return`<div class="team-cell qual-play-line-cell">${teamLogoCell(entry.team,TEAMS[entry.team]?.name)}</div>`;
+}
+
+function qualViewDayLabel(){
+  const fromPayload=runtimeMlbData.viewDayName;
+  if(fromPayload)return abbreviateDayName(fromPayload)||fromPayload;
+  return '\u2014';
+}
+
+function renderMoneyMovesRow(entry,mode,section){
+  const {team,ml,dayWk,siteDy,serMRT,serSite}=entry;
+  const vals=[dayWk,siteDy,entry.gameNum,serMRT,serSite];
+  const ctx=rowStatCtx(vals,mode);
+  const rowClass=section==='pure'?'row-pure':section==='good'?'row-orange':section==='bad'?'row-pink':'';
+  const playKind=section==='bad'?'foe':'team';
+  return `<div class="team-row grid-qual ${rowClass}">
+    ${teamLogoCell(team,TEAMS[team]?.name)}
+    <div class="team-cell">${formatML(ml)}</div>
+    <div class="team-cell">${escapeHtml(qualViewDayLabel())}</div>
+    <div class="team-cell stat-val">${formatStatCell(siteDy,ctx,1)}</div>
+    <div class="game-desc qual-good-col">${formatQualMetricCell(entry,section,mode)}</div>
+    ${qualGameNumCell(entry,mode)}
+    <div class="team-cell">${formatStatCell(serMRT,ctx,3)}</div>
+    <div class="team-cell stat-val">${formatStatCell(serSite,ctx,4)}</div>
+    ${formatQualFoeCell(entry,mode)}
+    ${qualPlayCell(entry,playKind)}
+  </div>`;
+}
+
+function qualSectionHead(title,sectionClass,iconHtml){
+  return`<div class="wd-head wd-head--qual ${sectionClass}">
+    <div style="display:flex;align-items:center;gap:10px">
+      ${iconHtml}
+      <div class="wd-title">${title}</div>
+    </div>
+  </div>`;
+}
+
+function qualTableHeader(section,mode){
+  const catCol=section==='bad'
+    ?(mode==='streaks'?'The Bad (MRT)':'The Bad')
+    :section==='pure'
+      ?(mode==='streaks'?'Dual Qualifiers (MRT)':'The Good / The Bad')
+      :(mode==='streaks'?'The Good (MRT)':'The Good');
+  const sortCol=section==='bad'?'bad':section==='pure'?'good':'good';
+  const hdrStyle=section==='bad'?'background:#1a1a1a;color:#fff':section==='pure'?'background:var(--brown);color:#fff':'';
+  const lblStyle=hdrStyle?'color:#fff':'';
+  return`<div class="div-header grid-qual" style="border-radius:6px 6px 0 0;${hdrStyle}">
+    <span class="col-label" style="${lblStyle}">Team</span>
+    <span class="col-label" style="${lblStyle}">Line</span>
+    <span class="col-label" style="${lblStyle}">Day Week</span>
+    <span class="col-label" style="${lblStyle}">Site Day</span>
+    <span class="col-label qual-sortable" style="${lblStyle}" onclick="toggleQualSort('${section}','${sortCol}')">${catCol}${qualSortMark(section,sortCol)}</span>
+    <span class="col-label" style="${lblStyle}">Game Number</span>
+    <span class="col-label" style="${lblStyle}">Series MRT</span>
+    <span class="col-label" style="${lblStyle}">Series Site</span>
+    <span class="col-label" style="${lblStyle}">Foe</span>
+    <span class="col-label" style="${lblStyle}">Play</span>
+  </div>`;
+}
+
+function renderDwbCard(entry,mode){
+  const {team,ml,dayWk,siteDy,gameNum,serMRT,serSite,conv,gameDesc}=entry;
+  const t=TEAMS[team];
+  const pos=firstQualCategory(entry,true,mode);
+  const neg=firstQualCategory(entry,false,mode);
+  const ctx=rowStatCtx([dayWk,siteDy,gameNum,serMRT,serSite],mode);
+  return`<div class="dwb-card">
+    <div class="dwb-team">
+      ${teamLogo(team)}
+      <span class="dwb-name">${escapeHtml(t?.name||team)}</span>
+      <span style="color:#888;font-size:11px;margin-left:auto">${formatML(ml)}</span>
+    </div>
+    <div class="dwb-stat"><span class="dwb-stat-label">Day Week</span><span class="dwb-stat-val">${escapeHtml(qualViewDayLabel())}</span></div>
+    <div class="dwb-stat"><span class="dwb-stat-label">Site Day</span><span class="dwb-stat-val">${formatStatCell(siteDy,ctx,1)}</span></div>
+    <div class="dwb-stat"><span class="dwb-stat-label">Game Number</span><span class="dwb-stat-val">${formatStatCell(gameNum,ctx,2)}</span></div>
+    <div class="dwb-stat"><span class="dwb-stat-label">Good</span><span class="dwb-stat-val">${pos?formatStatCell(pos.val,ctx,QUAL_CAT_KEYS.indexOf(pos.key)):'\u2014'}</span></div>
+    <div class="dwb-stat"><span class="dwb-stat-label">Bad</span><span class="dwb-stat-val">${neg?formatStatCell(neg.val,ctx,QUAL_CAT_KEYS.indexOf(neg.key)):'\u2014'}</span></div>
+    <div class="dwb-stat"><span class="dwb-stat-label">Game</span><span class="dwb-stat-val" style="font-size:10px">${escapeHtml(gameDesc||'\u2014')}</span></div>
+    <span class="qual-play-shrug dwb-ico" title="You decide, Mr. Viewer">\uD83E\uDD37</span>
+  </div>`;
+}
+
+function buildMoneyMovesPage(mode){
   const content=document.getElementById('qualContent');
+  if(!content)return;
   let html='';
 
   const qualDb=runtimeMlbData.qualifications||{};
-  const goodTeams=(qualDb.good||[]).slice().sort((a,b)=>b.conv-a.conv);
-  const badTeams=(qualDb.bad||[]).slice().sort((a,b)=>a.conv-b.conv);
+  const pureTeams=sortQualTeams(qualDb.pure||[],qualPureSort);
+  const goodTeams=sortQualTeams(qualDb.good||[],qualGoodSort);
+  const badTeams=sortQualTeams(qualDb.bad||[],qualBadSort);
   const dwbTeams=qualDb.misc||[];
-  const uglyTeams=(qualDb.ugly||[]).slice().sort((a,b)=>Math.abs(b.conv)-Math.abs(a.conv));
-  const dateLabel=runtimeMlbData.dateLabel||'this date';
 
-  // THE GOOD
+  const qualTableStart=`<div class="qual-scroll-outer" role="region" aria-label="$Money Moves table scroll">`;
+  const qualTableEnd=`</div>`;
+
+  const pureIcon='<span class="wd-dove wd-dove--pair" aria-hidden="true">\uD83D\uDD4A\uD83D\uDD4A</span>';
+  const goodIcon='<span class="wd-dove" aria-hidden="true">\uD83D\uDD4A</span>';
+  const badIcon='<span class="wd-dove wd-dove--white" aria-hidden="true">\uD83D\uDD4A</span>';
+
   html+=`<div class="qual-section">
-    <div class="wd-head"><span class="wd-dove" aria-hidden="true">\uD83D\uDD4A</span><div class="wd-title">White Doves - The Good</div></div>
-    <div style="height:10px"></div>
-    <div class="div-header grid-main" style="border-radius:6px 6px 0 0">
-      <span></span>
-      <span class="col-label">Line</span>
-      <span class="col-label">Day Week</span>
-      <span class="col-label">Site Day</span>
-      <span class="col-label">${mode==='streaks'?'The Good (MRT)':'The Good'}</span>
-      <span class="col-label">Series MRT</span>
-      <span class="col-label">Series Site</span>
-      <span class="col-label">Line</span>
-      <span class="col-label">+/-</span>
-    </div>`;
+    ${qualSectionHead('Pure Doves','wd-head--pure',pureIcon)}
+    <p class="pure-dove-note">Dual qualifier: play ON the team listed. Grades as one play but counts twice on the scoreboard (double $Money / double loss).</p>
+    ${qualTableStart}
+    ${qualTableHeader('pure',mode)}`;
+  if(!pureTeams.length){
+    html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.pure}</div>`;
+  }else{
+    pureTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,mode,'pure');});
+  }
+  html+=`${qualTableEnd}</div>`;
 
+  html+=`<div class="qual-section">
+    ${qualSectionHead('White Doves \u2014 The Good','wd-head--good',goodIcon)}
+    ${qualTableStart}
+    ${qualTableHeader('good',mode)}`;
   if(!goodTeams.length){
-    html+=`<div class="no-qual">No qualifying teams in The Good for ${dateLabel}</div>`;
-  } else {
-    goodTeams.forEach(entry=>{html+=renderQualRow(entry,mode,'row-green');});
+    html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.good}</div>`;
+  }else{
+    goodTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,mode,'good');});
   }
-  html+=`</div>`;
+  html+=`${qualTableEnd}</div>`;
 
-  // THE BAD
   html+=`<div class="qual-section">
-    <div class="wd-head"><span class="wd-dove" aria-hidden="true">\uD83D\uDD4A</span><div class="wd-title">White Doves - The Bad</div></div>
-    <div style="height:10px"></div>
-    <div class="div-header grid-main" style="border-radius:6px 6px 0 0;background:var(--red)">
-      <span></span>
-      <span class="col-label">Line</span>
-      <span class="col-label">Day Week</span>
-      <span class="col-label">Site Day</span>
-      <span class="col-label">${mode==='streaks'?'The Bad (MRT)':'The Bad'}</span>
-      <span class="col-label">Series MRT</span>
-      <span class="col-label">Series Site</span>
-      <span class="col-label">Line</span>
-      <span class="col-label">+/-</span>
-    </div>`;
-
+    ${qualSectionHead('White Doves \u2014 The Bad','wd-head--bad',badIcon)}
+    ${qualTableStart}
+    ${qualTableHeader('bad',mode)}`;
   if(!badTeams.length){
-    html+=`<div class="no-qual">No qualifying teams in The Bad for ${dateLabel}</div>`;
-  } else {
-    badTeams.forEach(entry=>{html+=renderQualRow(entry,mode,'row-red');});
+    html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.bad}</div>`;
+  }else{
+    badTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,mode,'bad');});
   }
-  html+=`</div>`;
+  html+=`${qualTableEnd}</div>`;
 
-  // DIRTY WHITE BALLS
-  html+=`<div class="dwb-section">
-    <div class="dwb-head">\u26BE Dirty White Balls - Misc (1 Good + 1 Bad)</div>
-    <div class="dwb-grid">`;
-
+  html+=`<div class="dwb-section dwb-section--boys">
+    <div class="dwb-head">\uD83E\uDD37 Dirty White Boys <span style="font-weight:400;font-size:12px;margin-left:8px">1 Good + 1 Bad \u2014 you decide</span></div>
+    <div class="qual-dwb-grid">`;
   if(!dwbTeams.length){
-    html+=`<div style="color:#888;font-style:italic;padding:8px">No Dirty White Ball qualifiers for ${dateLabel}</div>`;
-  } else {
-    dwbTeams.forEach(({team,ml,dayWk,siteDy,serMRT,serSite,conv,gameResult})=>{
-      const t=TEAMS[team];
-      html+=`<div class="dwb-card">
-        <div class="dwb-team">
-          <div style="width:22px;height:22px;border-radius:50%;background:${t?.color||'#888'};display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">${t?.logo||team}</div>
-          <span class="dwb-name">${t?.name||team}</span>
-          <span style="color:#888;font-size:11px;margin-left:auto">${ml>0?'+'+ml:ml}</span>
-        </div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Day/Week</span><span class="dwb-stat-val ${parseWL(dayWk).w>parseWL(dayWk).l?'dwb-pos':'dwb-neg'}">${dayWk}</span></div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Site Day</span><span class="dwb-stat-val ${parseWL(siteDy.replace(/\s.*/,'')).w>parseWL(siteDy.replace(/\s.*/,'')).l?'dwb-pos':'dwb-neg'}">${siteDy}</span></div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Series MRT</span><span class="dwb-stat-val">${serMRT}</span></div>
-        <div class="dwb-stat"><span class="dwb-stat-label">Conviction</span><span class="dwb-stat-val ${conv>0?'dwb-pos':'dwb-neg'}">${conv>0?'+'+conv:conv}</span></div>
-        <span class="dwb-ico">${conv>0?'\uD83D\uDCB0':'\uD83D\uDDD1'}</span>
-      </div>`;
-    });
+    html+=`<div class="no-qual" style="grid-column:1/-1">${MONEY_MOVES_EMPTY.misc}</div>`;
+  }else{
+    dwbTeams.forEach(entry=>{html+=renderDwbCard(entry,mode);});
   }
   html+=`</div></div>`;
 
-  html+=`<div class="qual-section">
-    <div class="wd-head" style="background:var(--matrix-cherry);color:#fff"><span class="wd-dove" aria-hidden="true">\u26BE</span><div class="wd-title">The Ugly</div></div>
-    <div style="height:10px"></div>`;
-  if(!uglyTeams.length){
-    html+=`<div class="no-qual">No Ugly qualifiers for ${dateLabel}</div>`;
-  }else{
-    uglyTeams.forEach(entry=>{html+=renderQualRow(entry,mode,'row-cream');});
-  }
-  html+=`</div>`;
-
   content.innerHTML=html;
+}
+
+function buildQualPage(mode){
+  buildMoneyMovesPage(mode);
 }
 
 // ================================================================
@@ -1315,13 +1721,15 @@ function switchPage(page,el){
   currentPage=page;
   updateNavForPage(page);
   if(page==='matchup'){
-    buildMatchupPage(currentMatchupMode);
+    buildMatchupPage();
+    loadMatchupSdxperts();
     matchupBuilt=true;
   }
   if(page==='qualifications'){
-    buildQualPage(currentQualMode);
+    buildMoneyMovesPage(currentQualMode);
     qualBuilt=true;
   }
+  requestAnimationFrame(updateStickyLayout);
 }
 
 function updateNavForPage(page){
@@ -1357,16 +1765,21 @@ function setMainView(view,btn){
 
 function setMatchupView(mode){
   currentMatchupMode=mode;
-  document.getElementById('matchup-core-btn').classList.toggle('active',mode==='core');
-  document.getElementById('matchup-streaks-btn').classList.toggle('active',mode==='streaks');
-  buildMatchupPage(mode);
+  ['inside','singles','swing'].forEach(k=>{matchupSectionModes[k]=mode;});
+  document.getElementById('matchup-core-btn')?.classList.toggle('active',mode==='core');
+  document.getElementById('matchup-streaks-btn')?.classList.toggle('active',mode==='streaks');
+  buildMatchupPage();
+  requestAnimationFrame(updateStickyLayout);
 }
 
 function setQualView(mode){
   currentQualMode=mode;
-  document.getElementById('qual-core-btn').classList.toggle('active',mode==='core');
-  document.getElementById('qual-streaks-btn').classList.toggle('active',mode==='streaks');
-  buildQualPage(mode);
+  document.getElementById('qual-core-btn')?.classList.toggle('active',mode==='core');
+  document.getElementById('qual-streaks-btn')?.classList.toggle('active',mode==='streaks');
+  document.getElementById('gradingBoardCore')?.classList.toggle('hidden',mode!=='core');
+  document.getElementById('gradingBoardStreaks')?.classList.toggle('hidden',mode!=='streaks');
+  buildMoneyMovesPage(mode);
+  requestAnimationFrame(updateStickyLayout);
 }
 
 function applyScoreboard(sb){
@@ -1378,12 +1791,19 @@ function applyScoreboard(sb){
 
   qualState.core.daily.w=Number(daily.w??0);
   qualState.core.daily.l=Number(daily.l??0);
+  qualState.core.daily.dollars=Number(daily.dollars??0);
   qualState.core.weekly.w=Number(weekly.w??0);
   qualState.core.weekly.l=Number(weekly.l??0);
+  qualState.core.weekly.dollars=Number(weekly.dollars??0);
   qualState.core.ytd.w=Number(dir.w??sb?.season_w??0);
   qualState.core.ytd.l=Number(dir.l??sb?.season_l??0);
+  qualState.core.ytd.dollars=Number(dir.dollars??0);
   qualState.core.pl1.w=Number(ratioDaily.w??0);
   qualState.core.pl1.l=Number(ratioDaily.l??0);
+  qualState.core.pl1.dollars=Number(ratioDaily.dollars??0);
+  qualState.core.pl2.w=Number(dir.w??0);
+  qualState.core.pl2.l=Number(dir.l??0);
+  qualState.core.pl2.dollars=Number(dir.dollars??0);
 
   syncWlUi();
 }
@@ -1425,6 +1845,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   updateLeagueScopeLabels();
   buildDivisionBoard();
   startLiveBoardSync();
+  initResponsiveLayout();
   initMobileBoardTouch();
 });
 
@@ -1436,13 +1857,43 @@ document.getElementById('foeHoverToggle')?.addEventListener('change',function(){
   }
 });
 
+function updateStickyLayout(){
+  const header=document.querySelector('.site-header');
+  const pageNav=document.querySelector('.page-nav');
+  const headerH=header?header.getBoundingClientRect().height:52;
+  const navH=pageNav?pageNav.getBoundingClientRect().height:48;
+  document.documentElement.style.setProperty('--site-header-h',`${Math.round(headerH)}px`);
+  document.documentElement.style.setProperty('--page-nav-h',`${Math.round(navH)}px`);
+  const activePage=document.querySelector('.page-content.active');
+  const sub=activePage?.querySelector('.mlb2mins-sticky-sub');
+  const subH=sub&&sub.offsetParent!==null?sub.getBoundingClientRect().height:0;
+  document.documentElement.style.setProperty('--sticky-stack',`${Math.round(headerH+navH+subH)}px`);
+}
+
 function initMobileBoardTouch(){
   if(!window.matchMedia('(hover: none) and (pointer: coarse)').matches)return;
   document.addEventListener('click',e=>{
+    if(e.target.closest('button,a,input,label,.mc-sidecar-tri,.division-toolbar,.wl-cell,.sub-pill,.page-tab'))return;
     const row=e.target.closest('.team-row');
     document.querySelectorAll('.team-row.tooltip-open').forEach(r=>{
       if(!row||r!==row)r.classList.remove('tooltip-open');
     });
-    if(row)row.classList.toggle('tooltip-open');
+    if(row&&row.querySelector('.hover-tooltip'))row.classList.toggle('tooltip-open');
   });
+}
+
+function initResponsiveLayout(){
+  updateStickyLayout();
+  let t;
+  window.addEventListener('resize',()=>{
+    clearTimeout(t);
+    t=setTimeout(updateStickyLayout,100);
+  });
+  window.addEventListener('orientationchange',()=>setTimeout(updateStickyLayout,200));
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',()=>{
+      clearTimeout(t);
+      t=setTimeout(updateStickyLayout,100);
+    });
+  }
 }

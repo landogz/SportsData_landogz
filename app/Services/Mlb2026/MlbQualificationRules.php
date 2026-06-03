@@ -167,6 +167,51 @@ class MlbQualificationRules
     }
 
     /**
+     * §TAB3 $Money Moves — Pure Doves (dual metrics) vs Dirty White Boys (exactly 1+1).
+     */
+    public static function qualificationDirection(int $positives, int $negatives): ?string
+    {
+        if ($positives > 0 && $negatives === 0) {
+            return 'good';
+        }
+        if ($negatives > 0 && $positives === 0) {
+            return 'bad';
+        }
+        if ($positives === 1 && $negatives === 1) {
+            return 'misc';
+        }
+        if ($positives > 0 && $negatives > 0) {
+            return 'pure';
+        }
+
+        return null;
+    }
+
+    /**
+     * Sort key for Good/Bad column headers (W:L ratio, first N-N in label).
+     */
+    public static function parseWlRatioSort(mixed $label): ?float
+    {
+        if ($label === null || $label === '') {
+            return null;
+        }
+        $s = strip_tags((string) $label);
+        if (! preg_match('/(\d+)\s*-\s*(\d+)/', $s, $m)) {
+            return null;
+        }
+        $w = (int) $m[1];
+        $l = (int) $m[2];
+        if ($l === 0) {
+            return $w > 0 ? 99.0 : 0.0;
+        }
+        if ($w === 0) {
+            return 0.0;
+        }
+
+        return $w / $l;
+    }
+
+    /**
      * P&L Category 1: qualified plays with ratio under 2.5:1 (recertify / sub-threshold).
      */
     public static function isPnlRatioBelowCategory(bool $recertifyFlag, ?string $direction, float $coreRatio): bool

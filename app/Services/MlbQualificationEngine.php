@@ -255,18 +255,8 @@ class MlbQualificationEngine
             $convictionScore -= 1;
         }
 
-        $direction = null;
-        $qualifies = false;
-        if ($positives > 0 && $negatives === 0) {
-            $direction = 'good';
-            $qualifies = true;
-        } elseif ($negatives > 0 && $positives === 0) {
-            $direction = 'bad';
-            $qualifies = true;
-        } elseif ($positives > 0 || $negatives > 0) {
-            $direction = 'misc';
-            $qualifies = true;
-        }
+        $direction = MlbQualificationRules::qualificationDirection($positives, $negatives);
+        $qualifies = $direction !== null;
 
         return [
             'qualifies'        => $qualifies,

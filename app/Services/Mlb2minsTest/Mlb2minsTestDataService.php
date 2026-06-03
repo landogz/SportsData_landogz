@@ -7,6 +7,7 @@ use App\Models\MlbQualifier;
 use App\Models\MlbTeam;
 use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
 use App\Services\Mlb2026\Mlb2026PnLBoard;
+use App\Services\Mlb2026\MlbQualificationRules;
 use App\Services\Mlb2026\MlbTeamAbbr;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -93,6 +94,7 @@ class Mlb2minsTestDataService
             'isViewingToday' => $isViewingToday,
             'dayToggleLabel' => $isViewingToday ? "Y'Day" : 'Today',
             'dateLabel' => Carbon::parse($viewDate)->format('m/d'),
+            'viewDayName' => Carbon::parse($viewDate)->format('D'),
             'todayDateLabel' => Carbon::parse($ctx['today'])->format('m/d'),
             'yesterdayDateLabel' => Carbon::parse($ctx['yesterday'])->format('m/d'),
             'scoreboard' => $scoreboard,
@@ -219,9 +221,11 @@ class Mlb2minsTestDataService
                 'homeDayWeek' => $homeQ?->day_record ?? '0-0',
                 'awaySiteDay' => $awayQ?->day_site_record ?? '0-0',
                 'homeSiteDay' => $homeQ?->day_site_record ?? '0-0',
+                'gameNumber' => (int) ($game->game_number_in_series ?? 1),
                 'gameDesc' => ($game->score_away !== null && $game->score_home !== null)
                     ? ((int) $game->score_away) . '-' . ((int) $game->score_home) . ' Game ' . ((int) ($game->game_number_in_series ?? 1))
                     : 'Game ' . ((int) ($game->game_number_in_series ?? 1)),
+                'totalLine' => null,
                 'awaySeriesMRT' => $awayQ?->series_mrt_record ?? '0-0',
                 'homeSeriesMRT' => $homeQ?->series_mrt_record ?? '0-0',
                 'awaySeriesMRTb' => $this->extractMrtB($awayQ?->mrt_dual_display),
@@ -240,7 +244,7 @@ class Mlb2minsTestDataService
 
     /**
      * @param Collection<int, MlbQualifier> $qualifiers
-     * @return array{good: list<array>, bad: list<array>, misc: list<array>, ugly: list<array>}
+     * @return array{pure: list<array>, good: list<array>, bad: list<array>, misc: list<array>}
      */
     private function buildQualificationsFromCollection(Collection $qualifiers): array
     {
@@ -249,18 +253,16 @@ class Mlb2minsTestDataService
             ->sortByDesc('conviction_score')
             ->values();
 
-        $isUgly = fn (MlbQualifier $q) => $this->qualifierHasUglyPattern($q);
-
-        $good = $eligible->where('direction', 'good')->reject($isUgly)->values();
-        $bad = $eligible->where('direction', 'bad')->reject($isUgly)->values();
-        $misc = $eligible->where('direction', 'misc')->reject($isUgly)->values();
-        $ugly = $eligible->filter($isUgly)->unique('id')->values();
+        $pure = $eligible->where('direction', 'pure')->values();
+        $good = $eligible->where('direction', 'good')->values();
+        $bad = $eligible->where('direction', 'bad')->values();
+        $misc = $eligible->where('direction', 'misc')->values();
 
         return [
+            'pure' => $this->mapQualifierCollection($pure),
             'good' => $this->mapQualifierCollection($good),
-            'bad' => $this->mapQualifierCollection($bad),
+            'bad'  => $this->mapQualifierCollection($bad),
             'misc' => $this->mapQualifierCollection($misc),
-            'ugly' => $this->mapQualifierCollection($ugly),
         ];
     }
 
@@ -292,9 +294,25 @@ class Mlb2minsTestDataService
             }
         }
 
+        $foeAbbr = '—';
+        $foeMl = null;
+        if ($game && $q->site) {
+            $isHome = $q->site === 'home';
+            $foeTeam = $isHome ? $game->awayTeam : $game->homeTeam;
+            $foeAbbr = MlbTeamAbbr::canonical(
+                $foeTeam?->abbreviation ?? '',
+                $foeTeam?->name
+            );
+            $foeMl = $isHome
+                ? ($game->moneyline_away !== null ? (int) $game->moneyline_away : null)
+                : ($game->moneyline_home !== null ? (int) $game->moneyline_home : null);
+        }
+
         return [
             'team' => $abbr,
             'ml' => $ml ?? 0,
+            'foe' => $foeAbbr,
+            'foeMl' => $foeMl,
             'dayWk' => $q->day_record ?? '0-0',
             'siteDy' => $q->day_site_record ?? '0-0',
             'gameNum' => $q->game_number_record ?? '0-0',
@@ -302,6 +320,8 @@ class Mlb2minsTestDataService
             'serMRTb' => $this->extractMrtB($q->mrt_dual_display),
             'serSite' => $q->series_site_record ?? '0-0',
             'conv' => (int) ($q->conviction_score ?? 0),
+            'sortGood' => MlbQualificationRules::parseWlRatioSort($q->game_number_record),
+            'sortBad' => MlbQualificationRules::parseWlRatioSort($q->game_number_record),
             'gameDesc' => $gameDesc,
             'direction' => $q->direction,
             'lane' => $q->direction,

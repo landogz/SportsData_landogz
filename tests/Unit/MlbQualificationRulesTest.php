@@ -51,4 +51,13 @@ class MlbQualificationRulesTest extends TestCase
         $this->assertTrue(MlbQualificationRules::isPnlRatioBelowCategory(false, 'good', 2.0));
         $this->assertFalse(MlbQualificationRules::isPnlRatioBelowCategory(false, 'good', 3.0));
     }
+
+    public function test_qualification_direction_misc_requires_one_good_and_one_bad(): void
+    {
+        $this->assertSame('good', MlbQualificationRules::qualificationDirection(2, 0));
+        $this->assertSame('bad', MlbQualificationRules::qualificationDirection(0, 2));
+        $this->assertSame('misc', MlbQualificationRules::qualificationDirection(1, 1));
+        $this->assertSame('pure', MlbQualificationRules::qualificationDirection(2, 1));
+        $this->assertSame('pure', MlbQualificationRules::qualificationDirection(1, 2));
+    }
 }
