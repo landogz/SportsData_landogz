@@ -990,18 +990,96 @@ function formatGameNumLabel(g){
   return m?m[0]:`Game ${num||'—'}`;
 }
 
-function formatMatchupCellDisplay(val,cat,g,side){
+function matchupWlOnly(val){
+  return coreToken(String(val??'').trim())||'\u2014';
+}
+
+/** Extract W-L for side columns; day/week labels stay in center only. */
+function matchupSideWl(val,cat){
   const raw=String(val??'').trim();
-  if(cat==='dayWeek')return matchupViewDayName();
-  if(cat==='siteDay'){
-    const wl=coreToken(raw);
-    const siteM=raw.match(/\b(Aw|Hm)\b/i);
-    const site=siteM?siteM[1]:side==='away'?'Aw':'Hm';
-    return`${wl} ${site}`;
+  if(!raw)return '\u2014';
+  if(cat==='dayWeek'){
+    const m=raw.match(/(\d+\s*-\s*\d+)/);
+    if(m)return m[1].replace(/\s/g,'');
+    const tok=coreToken(raw);
+    if(/^\d+-\d+$/.test(tok))return tok;
+    return '\u2014';
   }
-  if(cat==='gameNum')return formatGameNumLabel(g);
-  if(cat==='seriesSite')return raw||'—';
-  return raw||'—';
+  return matchupWlOnly(val);
+}
+
+function matchupValForClass(val,cat){
+  if(cat==='dayWeek'){
+    const wl=matchupSideWl(val,cat);
+    return wl==='\u2014'?val:wl;
+  }
+  return val;
+}
+
+function gameNumShortLabel(g){
+  const n=Number(g.gameNumber)||0;
+  const fromDesc=String(g.gameDesc||'').match(/Game\s+(\d+)/i);
+  const num=fromDesc?parseInt(fromDesc[1],10):n;
+  return num>=1?`G${num}`:'G\u2014';
+}
+
+/** Strip W-L and Aw/Hm prefixes from record tail (center already shows Aw/Hm tags). */
+function matchupCenterExtra(val){
+  return String(val||'')
+    .replace(/^\d+\s*-\s*\d+\s*/,'')
+    .replace(/\b(Aw|Hm)\b/gi,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+/** Side columns: numbers only; Aw/Hm + labels live in center (static away|home columns). */
+function matchupCenterCellHtml(cat,g,mode,i,aVal,hVal){
+  const mid=matchupCenterCatLabel(i,mode);
+  if(cat==='dayWeek'){
+    return`<span class="mc-cat-main">${escapeHtml(matchupViewDayName())}</span>`;
+  }
+  if(cat==='siteDay'){
+    return`<div class="mc-cat-row">
+      <span class="mc-tag mc-tag--aw">Aw</span>
+      <span class="mc-cat-main">${escapeHtml(mid)}</span>
+      <span class="mc-tag mc-tag--hm">Hm</span>
+    </div>`;
+  }
+  if(cat==='gameNum'){
+    const short=gameNumShortLabel(g);
+    return`<div class="mc-cat-row">
+      <span class="mc-tag mc-tag--aw">Aw</span>
+      <span class="mc-cat-main">${escapeHtml(short)}</span>
+      <span class="mc-tag mc-tag--hm">Hm</span>
+    </div>`;
+  }
+  if(cat==='seriesSite'){
+    const aExtra=matchupCenterExtra(aVal);
+    const hExtra=matchupCenterExtra(hVal);
+    if(aExtra||hExtra){
+      const same=aExtra&&hExtra&&aExtra.toLowerCase()===hExtra.toLowerCase();
+      if(same){
+        return`<div class="mc-cat-row">
+          <span class="mc-tag mc-tag--aw">Aw</span>
+          <span class="mc-cat-main">${escapeHtml(aExtra)}</span>
+          <span class="mc-tag mc-tag--hm">Hm</span>
+        </div>`;
+      }
+      return`<div class="mc-cat-row mc-cat-row--series">
+        <span class="mc-tag mc-tag--aw">Aw</span>
+        <span class="mc-cat-side-txt">${escapeHtml(aExtra||'\u2014')}</span>
+        <span class="mc-cat-sep">/</span>
+        <span class="mc-cat-side-txt">${escapeHtml(hExtra||'\u2014')}</span>
+        <span class="mc-tag mc-tag--hm">Hm</span>
+      </div>`;
+    }
+    return`<div class="mc-cat-row">
+      <span class="mc-tag mc-tag--aw">Aw</span>
+      <span class="mc-cat-main">${escapeHtml(mid)}</span>
+      <span class="mc-tag mc-tag--hm">Hm</span>
+    </div>`;
+  }
+  return`<span class="mc-cat-main">${escapeHtml(mid)}</span>`;
 }
 
 function matchupCenterCatLabel(i,mode){
@@ -1147,15 +1225,15 @@ function buildMatchupCard(g,mode,groupType){
   MATCHUP_CATS.forEach((cat,i)=>{
     const aVal=awayVals[i];
     const hVal=homeVals[i];
-    const aCls=matchupCellClass(aVal,mode);
-    const hCls=matchupCellClass(hVal,mode);
-    const aDisp=formatMatchupCellDisplay(aVal,cat,g,'away');
-    const hDisp=formatMatchupCellDisplay(hVal,cat,g,'home');
-    const catLbl=matchupCenterCatLabel(i,mode);
+    const aCls=matchupCellClass(matchupValForClass(aVal,cat),mode);
+    const hCls=matchupCellClass(matchupValForClass(hVal,cat),mode);
+    const aWl=escapeHtml(matchupSideWl(aVal,cat));
+    const hWl=escapeHtml(matchupSideWl(hVal,cat));
+    const center=matchupCenterCellHtml(cat,g,mode,i,aVal,hVal);
     coreRows+=`<div class="mc-row">
-      <div class="mc-val ${aCls}">${escapeHtml(aDisp)}</div>
-      <div class="mc-cat">${escapeHtml(catLbl)}</div>
-      <div class="mc-val ${hCls}">${escapeHtml(hDisp)}</div>
+      <div class="mc-val ${aCls}">${aWl}</div>
+      <div class="mc-cat">${center}</div>
+      <div class="mc-val ${hCls}">${hWl}</div>
     </div>`;
   });
 

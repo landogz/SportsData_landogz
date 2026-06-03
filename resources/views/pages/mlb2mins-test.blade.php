@@ -384,13 +384,26 @@ button.wl-cell:active{transform:scale(.96)}
 .mc-at{color:var(--text3);font-size:10px}
 .mc-line{font-size:11px;font-weight:700;color:var(--text2)}
 .mc-body{padding:0}
-.mc-row{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;padding:6px 12px;border-bottom:1px solid #f5f2ee;font-size:12px}
-.mc-val{font-weight:600;text-align:center}
+.mc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,auto) minmax(0,1fr);align-items:center;padding:6px 12px;border-bottom:1px solid #f5f2ee;font-size:12px;gap:4px}
+.mc-val{font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 .mc-val.pos{color:var(--green)}
 .mc-val.neg{color:var(--red)}
 .mc-val.neu{color:var(--neutral)}
-.mc-cat{text-align:center;color:var(--text2);font-size:11px;font-weight:500}
-.mc-conv-row{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;padding:8px 12px;background:#f9f6f2}
+.mc-cat{text-align:center;color:var(--text2);font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.25;padding:0 4px}
+.mc-cat-row{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;max-width:100%}
+.mc-cat-row--game{gap:3px}
+.mc-cat-main{font-weight:600;color:var(--text2)}
+.mc-cat-mid{font-weight:700;font-size:11px;color:var(--text);letter-spacing:.02em}
+.mc-cat-game-txt{font-size:10px;font-weight:700;line-height:1.1}
+.mc-cat-game-txt--away{color:var(--red)}
+.mc-cat-game-txt--home{color:var(--green)}
+.mc-cat-side-txt{font-size:10px;font-weight:600;color:var(--text)}
+.mc-cat-sep{color:var(--text3);font-weight:500;padding:0 2px}
+.mc-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;line-height:1}
+.mc-tag--aw{color:var(--red)}
+.mc-tag--hm{color:var(--green)}
+.mc-conv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,auto) minmax(0,1fr);align-items:center;padding:8px 12px;background:#f9f6f2;gap:4px}
+.mc-conv .conv-ring{width:42px;height:42px;min-width:42px;min-height:42px;font-size:17px}
 .mc-conv{display:flex;align-items:center;justify-content:center}
 .mc-conv-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
 .mc-streaks-bar{
@@ -829,7 +842,9 @@ button.wl-cell:active{transform:scale(.96)}
   .matchup-grid{gap:12px}
   .matchup-card{width:100%;max-width:100%;min-width:unset}
   .matchup-section-head{font-size:15px;flex-wrap:wrap;line-height:1.25}
-  .mc-row{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);padding:8px 10px;font-size:11px}
+  .mc-row{grid-template-columns:minmax(0,1fr) minmax(80px,auto) minmax(0,1fr);padding:8px 10px;font-size:11px}
+  .mc-conv .conv-ring{width:38px;height:38px;min-width:38px;min-height:38px;font-size:15px}
+  .mc-cat-game-txt{font-size:9px}
   .mc-conv-row{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}
   .mc-header-shell{padding-left:36px;padding-right:36px}
   .mc-header-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42vw}
@@ -1265,7 +1280,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=24"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=28"></script>
 </div>
 </body>
 </html>
