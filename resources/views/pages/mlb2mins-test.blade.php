@@ -396,7 +396,6 @@ button.wl-cell:active{transform:scale(.96)}
 .matchup-cards-grid--n1{grid-template-columns:minmax(0,min(520px,100%));justify-content:center}
 .matchup-card{background:var(--surface);border-radius:10px;width:100%;max-width:100%;min-width:0;overflow:visible;box-sizing:border-box;position:relative}
 .matchup-card.qc-congruence{border:2px solid var(--brown);box-shadow:inset 4px 0 0 var(--green),inset -4px 0 0 var(--red)}
-.mc-line-row{text-align:center;font-size:12px;font-weight:700;color:var(--text2);padding:8px 12px 4px;border-bottom:1px solid var(--border);background:#faf7f3;font-variant-numeric:tabular-nums}
 .mc-header-shell{position:relative;padding:10px 12px;border-bottom:1px solid var(--border);background:#faf7f3}
 .mc-header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
 .mc-header-team{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;min-width:0;flex:1}
@@ -1294,7 +1293,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=33"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=34"></script>
 </div>
 </body>
 </html>

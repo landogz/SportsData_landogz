@@ -1066,12 +1066,6 @@ function matchupCenterCatLabel(i,mode){
   return['Site','Game','Series'][i-1]||MATCHUP_CAT_LABELS[i];
 }
 
-function matchupLineStrip(g){
-  const ml=formatML(g.homeML!=null?g.homeML:g.awayML);
-  const total=g.totalLine!=null&&g.totalLine!==''?String(g.totalLine):'';
-  return total?`${ml}  ${total}`:ml;
-}
-
 function matchupGridClass(count){
   if(count<=1)return'matchup-cards-grid matchup-cards-grid--n1';
   if(count===2)return'matchup-cards-grid matchup-cards-grid--n2';
@@ -1220,7 +1214,6 @@ function buildMatchupCard(g,mode,groupType){
   const triRight=bb.right?'\u25B6':'\u25C0';
 
   return`<div class="matchup-card qual-card ${borderCls}" id="${cardId}" data-mc-mode="${mode}">
-    <div class="mc-line-row">${escapeHtml(matchupLineStrip(g))}</div>
     <div class="mc-header-shell">
       <div class="mc-header">
         <div class="mc-header-team mc-header-away">
