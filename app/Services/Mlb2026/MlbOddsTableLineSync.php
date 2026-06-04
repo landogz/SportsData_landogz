@@ -49,11 +49,13 @@ class MlbOddsTableLineSync
                 'o.id',
                 'o.event_id',
                 'o.side',
+                'o.event_date',
                 'o.event_datetime_input',
                 'o.to_win',
                 'o.money_line',
                 'o.money_line_head',
                 'o.first_half_money_line',
+                'o.game',
                 'o.team_id',
                 't.team_abbreviation',
             ])
@@ -97,7 +99,7 @@ class MlbOddsTableLineSync
                 continue;
             }
 
-            $date = $this->eventDateString($home->event_datetime_input ?: $away->event_datetime_input);
+            $date = $this->resolveEventDate($home, $away);
             if (! $date) {
                 continue;
             }
@@ -110,7 +112,7 @@ class MlbOddsTableLineSync
                 continue;
             }
 
-            if ($g = $this->findMlbGame($date, $homeAbbr, $awayAbbr)) {
+            if ($g = $this->findMlbGameForOddsEvent($date, $homeAbbr, $awayAbbr)) {
                 $mh = $mlByAbbr[$g->home_team_id] ?? null;
                 $ma = $mlByAbbr[$g->away_team_id] ?? null;
                 $g->update(array_filter(
@@ -134,7 +136,29 @@ class MlbOddsTableLineSync
         return $updated;
     }
 
-    private function findMlbGame(string $date, string $homeAbbr, string $awayAbbr): ?MlbGame
+    /**
+     * Match mlb_games by team pair; odds datetime/label is often 1–2 days before game_date.
+     */
+    private function findMlbGameForOddsEvent(string $date, string $homeAbbr, string $awayAbbr): ?MlbGame
+    {
+        $base = Carbon::parse($date, 'America/New_York')->startOfDay();
+        $best = null;
+        // Same matchup can exist on consecutive days; prefer the latest game_date in the window.
+        foreach ([0, 1, 2] as $offsetDays) {
+            $try = $base->copy()->addDays($offsetDays)->format('Y-m-d');
+            $g = $this->findMlbGameOnDate($try, $homeAbbr, $awayAbbr);
+            if (! $g) {
+                continue;
+            }
+            if (! $best || $g->game_date->gt($best->game_date)) {
+                $best = $g;
+            }
+        }
+
+        return $best;
+    }
+
+    private function findMlbGameOnDate(string $date, string $homeAbbr, string $awayAbbr): ?MlbGame
     {
         if ($g = MlbGame::query()
             ->whereDate('game_date', $date)
@@ -154,13 +178,51 @@ class MlbOddsTableLineSync
             ->first();
     }
 
+    /**
+     * Prefer human-readable event_date (real game day); fall back to event_datetime_input.
+     *
+     * @param  object  $home
+     * @param  object  $away
+     */
+    private function resolveEventDate(object $home, object $away): ?string
+    {
+        foreach ([$home->event_date ?? null, $away->event_date ?? null] as $label) {
+            $fromLabel = $this->eventDateFromLabel($label);
+            if ($fromLabel) {
+                return $fromLabel;
+            }
+        }
+
+        return $this->eventDateString($home->event_datetime_input ?? $away->event_datetime_input ?? null);
+    }
+
+    private function eventDateFromLabel(?string $eventDate): ?string
+    {
+        if ($eventDate === null || trim($eventDate) === '') {
+            return null;
+        }
+        $s = trim($eventDate);
+        if (preg_match('/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(\d{4})/i', $s, $m)) {
+            try {
+                return Carbon::parse($m[1] . ' ' . $m[2] . ' ' . $m[3], 'America/New_York')->format('Y-m-d');
+            } catch (\Throwable $e) {
+                // fall through
+            }
+        }
+        try {
+            return Carbon::parse($s, 'America/New_York')->format('Y-m-d');
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
     private function eventDateString(?string $raw): ?string
     {
         if ($raw === null || trim($raw) === '') {
             return null;
         }
         try {
-            return Carbon::parse($raw)->format('Y-m-d');
+            return Carbon::parse($raw, 'America/New_York')->format('Y-m-d');
         } catch (\Throwable $e) {
             return null;
         }
@@ -195,6 +257,13 @@ class MlbOddsTableLineSync
         }
         if (! empty($o->money_line) && ! str_contains($head, 'run')) {
             if ($m = $this->parseAmericanOddsString($o->money_line)) {
+                return $m;
+            }
+        }
+        // MLB feed often stores the moneyline in `game` when it matches `money_line`.
+        if (! empty($o->money_line) && ! empty($o->game)
+            && (string) $o->money_line === (string) $o->game) {
+            if ($m = $this->parseAmericanOddsString($o->game)) {
                 return $m;
             }
         }
