@@ -3,6 +3,12 @@ $(document).ready(function(){
     var lastSelection = localStorage.getItem('lastSportSelection');
     if (lastSelection) {
         var sel = JSON.parse(lastSelection);
+        if (sel.sport_id === 3) {
+            sel.league = null;
+            if (['yesterday', 'today', 'tomorrow'].indexOf(sel.week) === -1) {
+                sel.week = 'today';
+            }
+        }
         setTimeout(function() {
             // Remove 'active' from all sidebar nav links
             $('.nav-link.selected-sport, .nav-link.active').removeClass('active');
@@ -104,6 +110,15 @@ $(document).ready(function(){
 
     
     var lastclick = 'today';
+    var lastSportId = null;
+
+    function defaultWeekForSport(sportId) {
+        if (sportId === 1) {
+            return 'current';
+        }
+        return 'today';
+    }
+
     $(document).on('click', '.selected-sport', function(e){
         // Only run sidebar tab active logic if this is a sidebar tab (not an option_week link)
         // Sidebar tabs are inside .nav-tabs, option_week links are not
@@ -256,24 +271,36 @@ else{
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
         var league = $(this).data('league');
-        
-        var week = '';
-        week = $(this).data('week');
+
+        if (lastSportId !== sport_id) {
+            lastclick = defaultWeekForSport(sport_id);
+            lastSportId = sport_id;
+        }
+
+        var week = $(this).data('week');
+        if (week === undefined || week === null || week === '') {
+            week = lastclick;
+        }
 
         if($(this).data('default')==1){
             lastclick = $(this).data('week');
-        }
-        
-        
-        if($(this).data('default')==2){
-            week = lastclick; 
+            week = lastclick;
         }
 
-        
+        if($(this).data('default')==2){
+            week = lastclick;
+        }
+
         if($(this).data('default')==0){
             if (sport_id === 2 || sport_id === 3 || sport_id === 4 || sport_id === 5) {
-                week = lastclick; 
-            }; 
+                if (week === undefined || week === null || week === '') {
+                    week = lastclick;
+                }
+            }
+        }
+
+        if (sport_id === 3) {
+            league = null;
         }
 
         $('#leagues').html('');

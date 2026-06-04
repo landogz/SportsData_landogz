@@ -671,6 +671,31 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
     }
 
     /**
+     * Calendar day for daily sports (MLB/NHL/etc.) from the odds week tab.
+     */
+    public function targetDateForOddsWeek(?string $week, Carbon $now): ?Carbon
+    {
+        return match ($week) {
+            'yesterday' => $now->copy()->subDay()->startOfDay(),
+            'today' => $now->copy()->startOfDay(),
+            'tomorrow' => $now->copy()->addDay()->startOfDay(),
+            default => null,
+        };
+    }
+
+    /**
+     * @param  array<int, array>  $odds
+     * @return array<int, array>
+     */
+    public function filterOddsPairsForTargetDate(array $odds, Carbon $targetDate): array
+    {
+        return array_values(array_filter(
+            $odds,
+            fn (array $pair): bool => $this->oddsPairMatchesTargetDate($pair, $targetDate)
+        ));
+    }
+
+    /**
      * Filtered odds pairs for Inmate Exchange / WNBA 4 Core sync (same rules as generateOddsText).
      *
      * @return array{0: array, 1: string} [filtered pairs, league abbrev]
@@ -1742,8 +1767,33 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
                     $eventIds[] = $eid;
                 }
             }
+        } elseif ($sport_id === '3') {
+            if (! in_array($week, ['yesterday', 'today', 'tomorrow'], true)) {
+                $week = 'today';
+            }
+            $mlb = $this->sports_list['mlb'] ?? null;
+            if ($mlb) {
+                $odds = $this->displayOddsDetails($mlb['league_id'], (int) $mlb['sport_id'], 158, false);
+                $targetDate = $this->targetDateForOddsWeek($week, $currentDate);
+                if ($targetDate) {
+                    $odds = $this->filterOddsPairsForTargetDate($odds, $targetDate);
+                    $startOfWeek = $targetDate;
+                }
+            } else {
+                $odds = $this->displayOddsDetails(null, 3, null, $request->default);
+            }
         } else {
             $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
+        }
+        if ($sport_id === '3') {
+            $targetDate = $this->targetDateForOddsWeek($week, $currentDate)
+                ?? $currentDate->copy()->startOfDay();
+
+            return view('pages.odds.details_old', [
+                'odds' => $odds,
+                'startOfWeek' => $targetDate,
+                'preFiltered' => true,
+            ]);
         }
         if ($sport_id === '0'  && $league === null) {
             // dd($currentDate);
