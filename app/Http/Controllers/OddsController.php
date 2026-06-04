@@ -954,10 +954,10 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
                 if ($hasFinalScore) {
-                    // Finals: Open, Current, Mline, 1HSc, FScore, ATS (half-time score from period_summary / half_time_score).
+                    // Finals: Open, Current, Mline, (1st HL), 1HSc, FScore, ATS — HT lines + HT scores + final.
                     $header = $index === 0
-                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '1HSc', 'FScore', 'ATS')
-                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '');
+                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'FScore', 'ATS')
+                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '', '');
                 } else {
                     $header = $index === 0
                         ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'ATS')
@@ -970,8 +970,8 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     if ($hasFinalScore) {
                         $fscore = $na($row->final_score ?? '');
                         $lines[] = sprintf(
-                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
-                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['f5sc'], $fscore, $d['ats']
+                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
+                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $fscore, $d['ats']
                         );
                     } else {
                         $lines[] = sprintf(
