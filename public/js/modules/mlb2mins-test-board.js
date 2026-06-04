@@ -311,9 +311,19 @@ function qualGoodColumn(entry){
   return escapeHtml(raw||desc||'\u2014');
 }
 
+/** League view: collapse HTML/line breaks so Series Site stays on one row */
+function leagueStatOneLine(val){
+  const s=String(val??'-')
+    .replace(/<br\s*\/?>/gi,' ')
+    .replace(/<[^>]+>/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+  return s||'-';
+}
+
 /** League view: orange/red text only (no boxes) per spec 2c */
 function formatLeagueStatText(val){
-  const s=String(val??'-');
+  const s=leagueStatOneLine(val);
   if(s==='-'||s==='\u2014')return s;
   if(statQualPositive(s))return `<span class="lcv-pos-text">${escapeHtml(s)}</span>`;
   if(statQualNegative(s))return `<span class="lcv-neg-text">${escapeHtml(s)}</span>`;
@@ -809,16 +819,16 @@ function buildLeagueColView(){
   const table=document.getElementById('leagueColTable');
   if(!table)return;
   const headers=[
-    {id:'team',label:'Team'},
-    {id:'day',label:'Day Week'},
-    {id:'site',label:'Site Day'},
-    {id:'gameNum',label:'Game Num'},
-    {id:'mrt',label:'Series MRT'},
-    {id:'siteSer',label:'Series Site'},
-    {id:'conv',label:'Conviction'},
+    {id:'team',label:'Team',cls:'lcv-col-team'},
+    {id:'day',label:'Day Week',cls:'lcv-col-stat'},
+    {id:'site',label:'Site Day',cls:'lcv-col-stat'},
+    {id:'gameNum',label:'Game Num',cls:'lcv-col-gamenum'},
+    {id:'mrt',label:'Series MRT',cls:'lcv-col-stat'},
+    {id:'siteSer',label:'Series Site',cls:'lcv-col-series-site'},
+    {id:'conv',label:'Conviction',cls:'lcv-col-conv'},
   ];
   let html=`<thead><tr>
-    ${headers.map(h=>`<th class="lcv-sortable" onclick="setLeagueSort('${h.id}')">${h.label}${leagueSortCol===h.id?(leagueSortDir>0?' \u25B2':' \u25BC'):''}</th>`).join('')}
+    ${headers.map(h=>`<th class="lcv-sortable ${h.cls||''}" onclick="setLeagueSort('${h.id}')">${h.label}${leagueSortCol===h.id?(leagueSortDir>0?' \u25B2':' \u25BC'):''}</th>`).join('')}
   </tr></thead><tbody>`;
 
   const leagues=leagueScope==='all'?[{key:'AL',label:'American League'},{key:'NL',label:'National League'}]:[{key:leagueConf,label:leagueConf==='AL'?'American League':'National League'}];
@@ -832,13 +842,13 @@ function buildLeagueColView(){
       const c=leagueRowCells(r);
       const band=Math.floor(idx/5)%2===0?'lcv-row-band-a':'lcv-row-band-b';
       html+=`<tr class="${band} lcv-data-row" data-team="${escapeHtml(c.teamId)}">
-        <td><div class="lcv-team-cell">${teamLogo(c.teamId)}<span class="team-name">${escapeHtml(c.team)}</span></div></td>
-        <td class="lcv-wl">${formatLeagueStatText(c.day)}</td>
-        <td class="lcv-wl">${formatLeagueStatText(c.site)}</td>
-        <td class="lcv-wl">${formatLeagueStatText(c.gameNum)}</td>
-        <td class="lcv-wl">${formatLeagueStatText(c.mrt)}</td>
-        <td class="lcv-wl">${formatLeagueStatText(c.siteSer)}</td>
-        <td class="lcv-wl">${convBadge(c.conv)}</td>
+        <td class="lcv-col-team"><div class="lcv-team-cell">${teamLogo(c.teamId)}<span class="team-name">${escapeHtml(c.team)}</span></div></td>
+        <td class="lcv-wl lcv-col-stat">${formatLeagueStatText(c.day)}</td>
+        <td class="lcv-wl lcv-col-stat">${formatLeagueStatText(c.site)}</td>
+        <td class="lcv-wl lcv-col-gamenum">${formatLeagueStatText(c.gameNum)}</td>
+        <td class="lcv-wl lcv-col-stat">${formatLeagueStatText(c.mrt)}</td>
+        <td class="lcv-wl lcv-col-series-site">${formatLeagueStatText(c.siteSer)}</td>
+        <td class="lcv-wl lcv-col-conv">${convBadge(c.conv)}</td>
       </tr>`;
     });
   });
