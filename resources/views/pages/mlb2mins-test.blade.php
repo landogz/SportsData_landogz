@@ -1099,9 +1099,8 @@ button.wl-cell:active{transform:scale(.96)}
   <!-- DIVISION VIEW -->
   <div id="view-div-main">
     <div class="division-toolbar" id="divisionToolbar">
-      <button type="button" class="active" onclick="setDivisionExpand('collapse',this)">Collapse &#9660;</button>
-      <button type="button" onclick="setDivisionExpand('expanded',this)">Expanded</button>
-      <button type="button" id="convSortBtn" onclick="toggleDivisionConvictionSort(this)">Sort by conviction</button>
+      <button type="button" onclick="setDivisionExpand('collapse',this)">Collapse &#9660;</button>
+      <button type="button" class="active" onclick="setDivisionExpand('expanded',this)">Expanded</button>
     </div>
     <p class="board-scroll-hint" aria-hidden="true">Swipe left/right for full board &rarr;</p>
     <div class="board-scroll-outer">
@@ -1280,7 +1279,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=28"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=29"></script>
 </div>
 </body>
 </html>

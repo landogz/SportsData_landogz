@@ -328,19 +328,8 @@ function updateLeagueScopeLabels(){
   if(confBtn)confBtn.textContent=leagueConf+' Only';
 }
 
-function sortDivisionNames(byDiv){
-  let order=DIVISIONS_ORDER.slice();
-  if(divisionConvictionSort){
-    order=order.slice().sort((a,b)=>{
-      const max=(div)=>{
-        const list=byDiv[div]||[];
-        if(!list.length)return -999;
-        return Math.max(...list.map(r=>Number(r.conviction_score??0)));
-      };
-      return max(b)-max(a);
-    });
-  }
-  return order;
+function sortDivisionNames(){
+  return DIVISIONS_ORDER.slice();
 }
 
 function sortTeamsInDivision(teams){
@@ -379,22 +368,15 @@ function mainBoardRowClass(r){
   return '';
 }
 
-let divisionExpandMode='collapse';
-let divisionConvictionSort=false;
+let divisionExpandMode='expanded';
 let leagueConf='AL';
 let leagueScope='conf';
 let foeHoverEnabled=false;
 
 function setDivisionExpand(mode,btn){
   divisionExpandMode=mode;
-  document.querySelectorAll('#divisionToolbar button').forEach(b=>{if(b.id!=='convSortBtn')b.classList.remove('active');});
+  document.querySelectorAll('#divisionToolbar button').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
-  buildDivisionBoard();
-}
-
-function toggleDivisionConvictionSort(btn){
-  divisionConvictionSort=!divisionConvictionSort;
-  if(btn)btn.classList.toggle('active',divisionConvictionSort);
   buildDivisionBoard();
 }
 
@@ -618,7 +600,7 @@ function buildDivisionBoardFromMainBoard(board,mb){
     byDiv[div].push(r);
   });
   let divIndex=0;
-  sortDivisionNames(byDiv).forEach(div=>{
+  sortDivisionNames().forEach(div=>{
     let teams=sortTeamsInDivision(byDiv[div]||[]);
     const collapsed=divisionExpandMode==='collapse'&&divIndex>0;
     divIndex++;
