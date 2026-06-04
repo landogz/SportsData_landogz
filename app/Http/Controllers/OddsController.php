@@ -67,6 +67,15 @@ class OddsController extends Controller
             }
             // Added event date formatted for display
             $event_date_formatted           = new Carbon($odd->event_datetime_input);
+            // MLB feed can carry a stale event_datetime_input while the human-readable
+            // event_date label holds the real game day. Prefer the label for MLB so
+            // every view (combined "Today", details_old, finals) buckets the date correctly.
+            if ((int) $odd->league_id === 5) {
+                $mlbLabelDate = $this->parseOddsEventDateLabel($odd->event_date ?? null);
+                if ($mlbLabelDate) {
+                    $event_date_formatted = $mlbLabelDate->copy();
+                }
+            }
             $odd['event_date_formatted']    = $event_date_formatted->format('l m/j');
             $odd['event_date_formatted_mobile']    = $event_date_formatted->format('m/j');
             $odd['event_date_formatted_finals'] = $event_date_formatted->format('m.d.y');
