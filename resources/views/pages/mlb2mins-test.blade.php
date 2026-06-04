@@ -228,8 +228,8 @@ button.wl-cell:active{transform:scale(.96)}
 .league-conf-tabs button,.league-scope-tabs button{padding:8px 16px;border:1px solid var(--border);background:#fff;border-radius:6px;font-weight:700;cursor:pointer;min-height:44px}
 .league-conf-tabs button.active,.league-scope-tabs button.active{background:var(--brown);color:#fff}
 .metric-box{display:inline-block;padding:10px 10px;border-radius:4px;font-weight:700;line-height:1.2;box-sizing:border-box}
-.metric-box-pos{background:var(--matrix-orange);color:#fff}
-.metric-box-neg{background:var(--red);color:#fff}
+.metric-box-pos{background:rgba(230,81,0,.08);color:var(--matrix-orange)}
+.metric-box-neg{background:rgba(198,40,40,.08);color:var(--red)}
 .conv-ring{
   display:inline-flex;
   align-items:center;
