@@ -230,6 +230,19 @@ button.wl-cell:active{transform:scale(.96)}
 .metric-box{display:inline-block;padding:10px 10px;border-radius:4px;font-weight:700;line-height:1.2;box-sizing:border-box}
 .metric-box-pos{background:rgba(230,81,0,.08);color:var(--matrix-orange)}
 .metric-box-neg{background:rgba(198,40,40,.08);color:var(--red)}
+/* metric-box tint follows row matrix color (matches hover palette) */
+.team-row.row-green .metric-box-pos,
+.team-row.row-pure .metric-box-pos{background:rgba(46,125,50,.08);color:var(--green)}
+.team-row.row-red .metric-box-pos{background:rgba(198,40,40,.08);color:var(--red)}
+.team-row.row-orange .metric-box-pos{background:rgba(230,81,0,.08);color:var(--matrix-orange)}
+.team-row.row-pink .metric-box-pos{background:rgba(194,24,91,.08);color:var(--matrix-pink)}
+.team-row.row-cream .metric-box-pos{background:rgba(123,74,45,.08);color:var(--brown)}
+.team-row.row-green .metric-box-neg,
+.team-row.row-pure .metric-box-neg{background:rgba(198,40,40,.08);color:var(--red)}
+.team-row.row-red .metric-box-neg{background:rgba(198,40,40,.08);color:var(--red)}
+.team-row.row-orange .metric-box-neg{background:rgba(198,40,40,.08);color:var(--red)}
+.team-row.row-pink .metric-box-neg{background:rgba(194,24,91,.08);color:var(--matrix-pink)}
+.team-row.row-cream .metric-box-neg{background:rgba(123,74,45,.08);color:var(--brown)}
 .conv-ring{
   display:inline-flex;
   align-items:center;
