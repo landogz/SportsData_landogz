@@ -18,9 +18,10 @@ html{
   scroll-behavior:smooth;
 }
 :root{
-  --site-header-h:52px;
+  --site-header-inner-h:52px;
+  --site-header-stack-h:108px;
   --page-nav-h:48px;
-  --sticky-stack:148px;
+  --sticky-stack:calc(var(--site-header-stack-h) + var(--page-nav-h));
   --touch-min:44px;
   --brown:#7B4A2D;--brown-dark:#5C3420;--brown-light:#A06040;
   --green:#2E7D32;--green-light:#4CAF50;--green-pale:#E8F5E9;
@@ -48,7 +49,16 @@ body{
 
 /* HEADER */
 .site-header{background:#0D0D0D;padding:0;padding-top:env(safe-area-inset-top,0);position:sticky;top:0;z-index:200;border-bottom:3px solid var(--brown)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:var(--site-header-inner-h,52px);flex-shrink:0}
+.site-header-admin{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:4px 16px;background:#1a1a1a;border-top:1px solid #333}
+.site-header-admin .day-switch-bar{padding:0;background:transparent;border:none;flex-shrink:0}
+.site-header-admin .wl-admin-bar{padding:0;background:transparent;flex:1;min-width:0;gap:8px 12px}
+.site-header-admin .wl-admin-links{margin-left:auto}
+.site-header-admin .foe-hover-toggle{color:#ccc;margin-left:auto;flex-shrink:0;font-size:11px}
+.site-header-admin .foe-hover-toggle input{accent-color:var(--gold)}
+.site-header-admin .wl-cell{padding:4px 8px;min-height:32px;font-size:12px;min-width:30px}
+.site-header-admin .wl-section-label{font-size:9px;min-width:32px}
+.site-header-admin .day-switch-btn{padding:5px 14px;font-size:11px}
 .logo-zone{display:flex;align-items:center;gap:10px}
 .logo-badge{display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .logo-badge-img{width:40px;height:40px;object-fit:contain;display:block}
@@ -64,9 +74,28 @@ body{
 
 /* HERO BANNER */
 .hero-banner{background:#0D0D0D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect fill='%23111' width='100%25' height='100%25'/%3E%3Crect fill='%232a1200' y='70%25' width='100%25' height='30%25'/%3E%3C/svg%3E");padding:0;display:flex;align-items:stretch;position:relative;overflow:hidden;border-bottom:4px solid var(--brown)}
-.hero-left{padding:16px 24px;display:flex;flex-direction:column;justify-content:center;min-width:160px}
+.hero-left{padding:16px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:160px}
 .hero-yday{color:#aaa;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.hero-date{color:#fff;font-size:26px;font-family:'Barlow Condensed',sans-serif;font-weight:700}
+.hero-date{color:#fff;font-size:26px;font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1.1}
+.hero-day-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  background:rgba(249,168,37,.08);
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.4px;
+  text-decoration:none;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.hero-day-toggle:hover{color:#fff;border-color:#fff;background:rgba(255,255,255,.1)}
+.hero-day-toggle__arrow{font-size:13px;line-height:1}
+.hero-left.hero-day-active .hero-day-toggle{background:rgba(249,168,37,.18);border-color:#fff;color:#fff}
 .hero-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px}
 .hero-logo-big{display:flex;flex-direction:column;align-items:center}
 .baseball-icon{width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -86,12 +115,13 @@ body{
 .win-loss-ytd{color:#888;font-size:10px;letter-spacing:1px;text-align:center}
 
 /* NAV BAR */
-.page-nav{background:var(--surface);border-bottom:2px solid var(--border);padding:0 20px;display:flex;align-items:center;gap:0;position:sticky;top:var(--site-header-h,52px);z-index:100}
+.page-nav{background:var(--surface);border-bottom:2px solid var(--border);padding:0 20px;display:flex;align-items:center;gap:0;position:sticky;top:var(--site-header-stack-h,124px);z-index:100}
 .page-tabs{display:flex;gap:0}
 .page-tab{padding:10px 18px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);border-bottom:3px solid transparent;transition:.15s;letter-spacing:.2px;white-space:nowrap}
 .page-tab.active{color:var(--brown);border-bottom-color:var(--brown);font-weight:600}
 .page-tab:hover:not(.active){color:var(--text);background:#f8f4f0}
 .nav-spacer{flex:1}
+.page-nav-tools{display:flex;align-items:center;gap:12px;padding:0 0 0 10px;flex-wrap:wrap}
 .view-toggle{display:flex;background:#1a1a1a;border-radius:20px;padding:2px;gap:0}
 .view-btn{padding:5px 14px;border-radius:18px;border:none;cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.3px;transition:.2s;background:transparent;color:#aaa}
 .view-btn.active{background:var(--brown);color:#fff}
@@ -169,8 +199,24 @@ button.wl-cell:active{transform:scale(.96)}
 .hero-left,.hero-right{transition:opacity .2s,box-shadow .2s;border-radius:6px}
 .hero-left.hero-day-active,.hero-right.hero-day-active{box-shadow:inset 0 0 0 2px var(--gold);opacity:1}
 .hero-left:not(.hero-day-active),.hero-right:not(.hero-day-active){opacity:.72}
-.hero-today-badge{display:inline-block;background:var(--green);color:#fff;font-size:10px;font-weight:700;letter-spacing:.8px;padding:3px 8px;border-radius:10px;margin-bottom:4px}
-#viewDateStatus.view-date-live{color:var(--green);font-weight:600}
+.hero-date-display{text-align:center;margin-top:4px}
+.hero-today-badge{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  background:var(--green);
+  color:#fff;
+  border:2px solid #fff;
+  border-radius:999px;
+  padding:8px 14px 7px;
+  min-width:88px;
+  line-height:1.15;
+  box-sizing:border-box;
+}
+.hero-today-badge__live{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+.hero-today-badge__date{font-size:11px;font-weight:600;letter-spacing:.4px;opacity:.95}
 
 /* CONTENT */
 .page-content{display:none;padding:0}
@@ -746,16 +792,21 @@ button.wl-cell:active{transform:scale(.96)}
   .hero-center{padding:10px 16px 14px}
   .wl-sq{width:40px;height:40px;font-size:18px}
 
-  .day-switch-bar{padding:8px 12px;gap:6px;flex-wrap:wrap}
-  .day-switch-btn{flex:1;min-width:calc(50% - 6px);text-align:center;padding:12px 10px;font-size:11px;min-height:var(--touch-min,44px);display:inline-flex;align-items:center;justify-content:center}
+  .site-header-admin{
+    padding:8px max(12px,env(safe-area-inset-right,12px)) 8px max(12px,env(safe-area-inset-left,12px));
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+  }
+  .site-header-admin .day-switch-bar{width:100%;gap:6px;flex-wrap:wrap}
+  .day-switch-btn{flex:1;min-width:calc(50% - 6px);text-align:center;padding:10px 8px;font-size:11px;min-height:var(--touch-min,44px);display:inline-flex;align-items:center;justify-content:center}
+  .site-header-admin .foe-hover-toggle{margin-left:0;width:100%;justify-content:center;padding:4px 0}
 
-  #viewDateStatus{font-size:10px;padding:8px max(12px,env(safe-area-inset-right,12px)) 8px max(12px,env(safe-area-inset-left,12px));line-height:1.4}
-
-  .wl-admin-bar{
-    padding:10px max(12px,env(safe-area-inset-right,12px)) 10px max(12px,env(safe-area-inset-left,12px));
+  .site-header-admin .wl-admin-bar{
     flex-direction:column;
     align-items:stretch;
     gap:10px;
+    width:100%;
   }
   .wl-admin-stats{
     display:grid;
@@ -796,7 +847,7 @@ button.wl-cell:active{transform:scale(.96)}
   .page-tabs::-webkit-scrollbar{display:none}
   .page-tab{flex:1 0 auto;min-width:max-content;padding:12px 16px;font-size:12px;min-height:var(--touch-min,44px);display:inline-flex;align-items:center;justify-content:center}
   .nav-spacer{display:none}
-  .page-nav>div:last-child{width:100%;justify-content:center;padding:8px 12px 10px;border-top:1px solid var(--border);background:#faf7f3}
+  .page-nav-tools{width:100%;justify-content:center;padding:8px 12px 10px;border-top:1px solid var(--border);background:#faf7f3}
   .view-toggle{width:100%;justify-content:center}
   .view-btn{flex:1;text-align:center;padding:8px 10px}
 
@@ -928,9 +979,10 @@ button.wl-cell:active{transform:scale(.96)}
   .hero-left,.hero-right{flex:1;min-width:120px;padding:10px 14px}
   .hero-center{flex:1.2;padding:8px}
   .hero-date{font-size:18px}
-  .wl-admin-bar{padding:6px 12px}
+  .site-header-admin{padding:6px 12px}
+  .site-header-admin .wl-admin-bar{gap:6px}
   .wl-admin-stats,.wl-admin-pnl{gap:6px}
-  .page-nav>div:last-child{padding:6px 12px}
+  .page-nav-tools{padding:6px 12px}
 }
 
 /* SMALL PHONES (iPhone SE, 320px) */
@@ -939,7 +991,7 @@ button.wl-cell:active{transform:scale(.96)}
   .header-right .dropdown-btn:nth-child(2){display:none}
   .hero-brand{font-size:13px}
   .day-switch-btn{min-width:100%;flex:1 1 100%}
-  .page-nav>div:last-child .view-btn{font-size:10px;padding:8px 6px}
+  .page-nav-tools .view-btn{font-size:10px;padding:8px 6px}
   .div-header .col-label{font-size:8px;letter-spacing:0}
   .div-name{font-size:12px}
   .matchup-section-head{font-size:14px}
@@ -993,15 +1045,20 @@ button.wl-cell:active{transform:scale(.96)}
       <button class="dropdown-btn">4 Core <span class="arrow">&#9660;</span></button>
     </div>
   </div>
+ 
 </header>
 
 <!-- HERO BANNER -->
 <div class="hero-banner">
-  <div class="hero-left">
+  <div class="hero-left" id="heroDayToggle">
     <div class="hero-yday" id="heroYdayLabel">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "Y'Day" : 'Today' }}</div>
-    <div class="hero-date" id="heroYday">{{ $mlb2minsTestData['yesterdayDateLabel'] ?? '' }}</div>
-    <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['yesterday'] ?? '#') : ($mlb2minsTestData['routes']['today'] ?? '#') }}" class="ylink mt-2" id="ydayToggleLink" onclick="toggleDayView(event)">
-      {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "&larr; Y'Day Results" : "&larr; Back to Today" }}
+    <div class="hero-date" id="heroYday">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['yesterdayDateLabel'] ?? '') : ($mlb2minsTestData['todayDateLabel'] ?? $mlb2minsTestData['dateLabel'] ?? '') }}</div>
+    <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['yesterday'] ?? '#') : ($mlb2minsTestData['routes']['today'] ?? '#') }}" class="hero-day-toggle" id="ydayToggleLink" onclick="toggleDayView(event)">
+      @if($mlb2minsTestData['isViewingToday'] ?? true)
+        <span class="hero-day-toggle__arrow" aria-hidden="true">&larr;</span><span>Y'Day Results</span>
+      @else
+        <span class="hero-day-toggle__arrow" aria-hidden="true">&rarr;</span><span>Back to Today</span>
+      @endif
     </a>
   </div>
   <div class="hero-center">
@@ -1021,71 +1078,17 @@ button.wl-cell:active{transform:scale(.96)}
         <div class="wl-sq loss-sq" id="globalLoss">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</div>
       </div>
       <div class="win-loss-ytd">YTD 2026</div>
-      <div id="heroDateDisplay" style="color:#888;font-size:10px;letter-spacing:1px;text-align:center">{{ $mlb2minsTestData['dateLabel'] ?? '' }}</div>
-    </div>
-  </div>
-</div>
-
-<div class="day-switch-bar" role="tablist" aria-label="Board date">
-  <a href="{{ $mlb2minsTestData['routes']['today'] ?? url('/mlb2mins-test') }}" class="day-switch-btn {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'active' : '' }}" id="daySwitchToday" role="tab" aria-selected="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'true' : 'false' }}">
-    Today &middot; {{ $mlb2minsTestData['todayDateLabel'] ?? $mlb2minsTestData['dateLabel'] ?? '' }}
-  </a>
-  <a href="{{ $mlb2minsTestData['routes']['yesterday'] ?? '#' }}" class="day-switch-btn {{ !($mlb2minsTestData['isViewingToday'] ?? true) ? 'active' : '' }}" id="daySwitchYesterday" role="tab" aria-selected="{{ !($mlb2minsTestData['isViewingToday'] ?? true) ? 'true' : 'false' }}">
-    Y'Day &middot; {{ $mlb2minsTestData['yesterdayDateLabel'] ?? '' }}
-  </a>
-</div>
-<div id="viewDateStatus" style="text-align:center;font-size:11px;color:#888;padding:6px 12px;background:#faf8f5;border-bottom:1px solid var(--border)"></div>
-
-<!-- WIN-LOSS ADMIN BAR -->
-<div class="wl-admin-bar" id="wlAdminBar">
-  <div class="wl-admin-stats">
-    <div class="wl-section">
-      <span class="wl-section-label" data-wl-period="daily">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'Today' : 'Daily' }}</span>
-      <div class="wl-pair">
-        <button type="button" class="wl-cell w" id="dailyW" onclick="adjustQual('daily','w')" aria-label="Daily win">{{ (int) ($mlb2minsTestData['pnl']['daily']['w'] ?? 0) }}</button>
-        <button type="button" class="wl-cell l" id="dailyL" onclick="adjustQual('daily','l')" aria-label="Daily loss">{{ (int) ($mlb2minsTestData['pnl']['daily']['l'] ?? 0) }}</button>
+      <div id="heroDateDisplay" class="hero-date-display">
+        @if($mlb2minsTestData['isViewingToday'] ?? true)
+        <span class="hero-today-badge">
+          <span class="hero-today-badge__live">Today Live</span>
+          <span class="hero-today-badge__date">{{ $mlb2minsTestData['dateLabel'] ?? $mlb2minsTestData['todayDateLabel'] ?? '' }}</span>
+        </span>
+        @else
+        <span style="color:#888;font-size:10px;letter-spacing:1px">{{ $mlb2minsTestData['dateLabel'] ?? '' }}</span>
+        @endif
       </div>
     </div>
-    <div class="wl-section">
-      <span class="wl-section-label">Weekly</span>
-      <div class="wl-pair">
-        <button type="button" class="wl-cell w" id="weeklyW" onclick="adjustQual('weekly','w')" aria-label="Weekly win">{{ (int) ($mlb2minsTestData['pnl']['weekly']['w'] ?? 0) }}</button>
-        <button type="button" class="wl-cell l" id="weeklyL" onclick="adjustQual('weekly','l')" aria-label="Weekly loss">{{ (int) ($mlb2minsTestData['pnl']['weekly']['l'] ?? 0) }}</button>
-      </div>
-    </div>
-    <div class="wl-section">
-      <span class="wl-section-label">YTD</span>
-      <div class="wl-pair">
-        <button type="button" class="wl-cell w" id="ytdW" onclick="adjustQual('ytd','w')" aria-label="YTD win">{{ (int) ($mlb2minsTestData['pnl']['directional']['w'] ?? 0) }}</button>
-        <button type="button" class="wl-cell l" id="ytdL" onclick="adjustQual('ytd','l')" aria-label="YTD loss">{{ (int) ($mlb2minsTestData['pnl']['directional']['l'] ?? 0) }}</button>
-      </div>
-    </div>
-  </div>
-  <div class="wl-admin-pnl">
-    <div class="wl-section">
-      <span class="wl-section-label" style="color:var(--gold)">P&amp;L (All)</span>
-      @php
-        $dirPnl = $mlb2minsTestData['pnl']['directional'] ?? [];
-        $pnlAllText = \App\Services\Mlb2026\Mlb2026PnLBoard::formatPnLDisplay($dirPnl);
-      @endphp
-      <div class="wl-pair"><div class="wl-cell" id="pnlDisplay" style="color:var(--gold);border-color:var(--gold)">{{ $pnlAllText }}</div></div>
-    </div>
-    <div class="wl-section">
-      <span class="wl-section-label" style="color:var(--orange)">P&amp;L &lt;2:1</span>
-      @php
-        $ratioPnl = $mlb2minsTestData['pnl']['ratioBelow'] ?? [];
-        $pnlLt21Text = \App\Services\Mlb2026\Mlb2026PnLBoard::formatPnLDisplay($ratioPnl);
-        $rbDaily = $mlb2minsTestData['pnl']['ratioBelowDaily'] ?? [];
-      @endphp
-      <div class="wl-pair"><div class="wl-cell" id="pnlDisplayLt21" style="color:var(--orange);border-color:var(--orange)">{{ $pnlLt21Text }}</div></div>
-    </div>
-  </div>
-  <div class="wl-admin-links">
-    <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['yesterday'] ?? '#') : ($mlb2minsTestData['routes']['today'] ?? '#') }}" class="ylink" onclick="toggleDayView(event)">
-      {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "Y'Day Page →" : 'Today Page →' }}
-    </a>
-    <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['mlb2026Yesterday'] ?? '#') : ($mlb2minsTestData['routes']['mlb2026Today'] ?? '#') }}" class="ylink">MLB 2026 Board</a>
-    <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['qualYesterday'] ?? '#') : ($mlb2minsTestData['routes']['qualToday'] ?? '#') }}" class="ylink">$Money Moves</a>
   </div>
 </div>
 
@@ -1097,12 +1100,11 @@ button.wl-cell:active{transform:scale(.96)}
     <div class="page-tab" onclick="switchPage('qualifications',this)">$Money Moves</div>
   </div>
   <div class="nav-spacer"></div>
-  <div style="display:flex;align-items:center;gap:12px;padding:0 0 0 10px;flex-wrap:wrap">
+  <div class="page-nav-tools">
     <div class="view-toggle" id="mainViewToggle">
       <button class="view-btn active" onclick="setMainView('division',this)">Division View</button>
       <button class="view-btn" onclick="setMainView('league',this)">League View</button>
     </div>
-    <label class="foe-hover-toggle"><input type="checkbox" id="foeHoverToggle"> Team vs Foe (hover)</label>
   </div>
 </div>
 
@@ -1292,7 +1294,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=29"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=33"></script>
 </div>
 </body>
 </html>

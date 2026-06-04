@@ -480,13 +480,6 @@ function isViewingToday(){
   return currentViewDate===calendarToday;
 }
 
-function setViewDateStatus(text,isLive){
-  const statusBar=document.getElementById('viewDateStatus');
-  if(!statusBar)return;
-  statusBar.textContent=text;
-  statusBar.classList.toggle('view-date-live',!!isLive);
-}
-
 function updateDayChrome(cfg){
   cfg=cfg||runtimeMlbData||{};
   const viewingToday=isViewingToday();
@@ -510,18 +503,27 @@ function updateDayChrome(cfg){
   if(heroRight)heroRight.classList.toggle('hero-day-active',viewingToday);
   const dateEl=document.getElementById('heroDateDisplay');
   if(dateEl){
+    const label=escapeHtml(cfg.dateLabel||todayLabel);
     if(viewingToday){
-      dateEl.innerHTML='<span class="hero-today-badge">TODAY   LIVE</span><br>'+escapeHtml(cfg.dateLabel||todayLabel);
+      dateEl.innerHTML='<span class="hero-today-badge"><span class="hero-today-badge__live">Today Live</span><span class="hero-today-badge__date">'+label+'</span></span>';
     }else{
-      dateEl.textContent=cfg.dateLabel||ydayLabel;
+      dateEl.innerHTML='<span style="color:#888;font-size:10px;letter-spacing:1px">'+escapeHtml(cfg.dateLabel||ydayLabel)+'</span>';
     }
   }
   const ydayLabelEl=document.getElementById('heroYdayLabel');
   if(ydayLabelEl)ydayLabelEl.textContent=viewingToday?"Y'Day":'Today';
   const ydayDateEl=document.getElementById('heroYday');
-  if(ydayDateEl)ydayDateEl.textContent=viewingToday?ydayLabel:(cfg.dateLabel||ydayLabel);
+  if(ydayDateEl)ydayDateEl.textContent=viewingToday?ydayLabel:(cfg.todayDateLabel||todayLabel);
+  const routes=cfg.routes||{};
   const toggleLink=document.getElementById('ydayToggleLink');
-  if(toggleLink)toggleLink.textContent=viewingToday?'\u2190 Y\'Day Results':'\u2190 Back to Today';
+  if(toggleLink){
+    toggleLink.href=viewingToday?(routes.yesterday||'?date=yesterday'):(routes.today||window.location.pathname);
+    if(viewingToday){
+      toggleLink.innerHTML='<span class="hero-day-toggle__arrow" aria-hidden="true">\u2190</span><span>Y\'Day Results</span>';
+    }else{
+      toggleLink.innerHTML='<span class="hero-day-toggle__arrow" aria-hidden="true">\u2192</span><span>Back to Today</span>';
+    }
+  }
   const dailyLbl=document.querySelector('.wl-section-label[data-wl-period="daily"]');
   if(dailyLbl)dailyLbl.textContent=viewingToday?'Today':'Daily';
 }
@@ -573,14 +575,8 @@ async function fetchSnapshot(){
     const data=await res.json();
     applySnapshotData(data);
     updateDayChrome(runtimeMlbData);
-    if(isViewingToday()){
-      setViewDateStatus('Live - today\'s board   synced '+new Date().toLocaleTimeString(),true);
-    }else{
-      setViewDateStatus('Showing '+(data.date_label||currentViewDate)+' (snapshot)',false);
-    }
   }catch(err){
     console.error('[mlb2mins-test] snapshot error:',err);
-    if(isViewingToday())setViewDateStatus('Reconnecting to today\'s board...',true);
   }
 }
 
@@ -1895,16 +1891,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   initQualStateFromDom();
   applyScoreboard(cfg.scoreboard);
   updateDayChrome(cfg);
-
-  if(isViewingToday()){
-    setViewDateStatus('Live - today\'s board   loading...',true);
-  }else{
-    setViewDateStatus(`Showing ${cfg.dateLabel||'yesterday'} results (snapshot)`,false);
-  }
-
   updateLeagueScopeLabels();
   buildDivisionBoard();
-  startLiveBoardSync();
+  if(isViewingToday())startLiveBoardSync();
   initResponsiveLayout();
   initMobileBoardTouch();
 });
@@ -1920,9 +1909,12 @@ document.getElementById('foeHoverToggle')?.addEventListener('change',function(){
 function updateStickyLayout(){
   const header=document.querySelector('.site-header');
   const pageNav=document.querySelector('.page-nav');
-  const headerH=header?header.getBoundingClientRect().height:52;
+  const headerInner=document.querySelector('.header-inner');
+  const headerH=header?header.getBoundingClientRect().height:108;
+  const innerH=headerInner?headerInner.getBoundingClientRect().height:52;
   const navH=pageNav?pageNav.getBoundingClientRect().height:48;
-  document.documentElement.style.setProperty('--site-header-h',`${Math.round(headerH)}px`);
+  document.documentElement.style.setProperty('--site-header-inner-h',`${Math.round(innerH)}px`);
+  document.documentElement.style.setProperty('--site-header-stack-h',`${Math.round(headerH)}px`);
   document.documentElement.style.setProperty('--page-nav-h',`${Math.round(navH)}px`);
   const activePage=document.querySelector('.page-content.active');
   const sub=activePage?.querySelector('.mlb2mins-sticky-sub');
