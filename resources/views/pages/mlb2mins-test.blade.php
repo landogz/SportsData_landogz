@@ -270,9 +270,9 @@ button.wl-cell:active{transform:scale(.96)}
 .division-toolbar button{padding:8px 14px;border:1px solid var(--border);border-radius:6px;background:#fff;font-weight:600;cursor:pointer;min-height:44px}
 .division-toolbar button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
 .foe-hover-toggle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--text2)}
-.league-conf-tabs,.league-scope-tabs{display:flex;justify-content:center;gap:8px;margin:10px 0;flex-wrap:wrap}
-.league-conf-tabs button,.league-scope-tabs button{padding:8px 16px;border:1px solid var(--border);background:#fff;border-radius:6px;font-weight:700;cursor:pointer;min-height:44px}
-.league-conf-tabs button.active,.league-scope-tabs button.active{background:var(--brown);color:#fff}
+.league-nav-single{display:flex;justify-content:center;margin:10px 0}
+.league-nav-single button{padding:10px 28px;border:1px solid var(--border);background:#fff;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;letter-spacing:.02em}
+.league-nav-single button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
 .metric-box{display:inline-block;padding:10px 10px;border-radius:4px;font-weight:700;line-height:1.2;box-sizing:border-box}
 .metric-box-pos{background:rgba(230,81,0,.08);color:var(--matrix-orange)}
 .metric-box-neg{background:rgba(198,40,40,.08);color:var(--red)}
@@ -658,13 +658,18 @@ button.wl-cell:active{transform:scale(.96)}
 
 /* LEAGUE COLUMN VIEW */
 .lcv-wrapper{padding:20px;overflow-x:auto}
-.lcv-table{width:100%;border-collapse:collapse;min-width:700px}
-.lcv-table th{background:#2C2C2A;color:#fff;padding:8px 12px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.3px;position:sticky;top:0}
-.lcv-table td{padding:8px 12px;border-bottom:1px solid #eee;vertical-align:middle;background:var(--surface)}
+.lcv-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:820px}
+.lcv-table th{background:#2C2C2A;color:#fff;padding:8px 10px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.3px;position:sticky;top:0}
+.lcv-table td{padding:8px 10px;border-bottom:1px solid #eee;vertical-align:middle;background:var(--surface)}
 .lcv-table tbody tr td{background:var(--surface)}
 .lcv-table tbody tr:hover td{background:#F5F5F5}
 .lcv-div-row td{background:var(--brown)!important;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.3px;padding:6px 12px}
-.lcv-wl{font-size:12px;font-weight:600;text-align:center}
+.lcv-wl{font-size:12px;font-weight:600;text-align:center;white-space:nowrap}
+.lcv-col-team{width:19%;text-align:left!important}
+.lcv-col-day,.lcv-col-site,.lcv-col-gamenum,.lcv-col-mrt{width:12%}
+.lcv-col-series-site{width:20%}
+.lcv-col-conv{width:11%}
+.lcv-series-site{white-space:nowrap;font-size:11px;letter-spacing:.01em}
 
 /* TEAM VS FOE */
 .tvf-wrapper{padding:20px}
@@ -1124,13 +1129,8 @@ button.wl-cell:active{transform:scale(.96)}
 
   <!-- COLUMN LEAGUE VIEW -->
   <div id="view-col-league" class="hidden">
-    <div class="league-conf-tabs" id="leagueConfTabs">
-      <button type="button" class="active" onclick="setLeagueConf('AL',this)">AL</button>
-      <button type="button" onclick="setLeagueConf('NL',this)">NL</button>
-    </div>
-    <div class="league-scope-tabs" id="leagueScopeTabs">
-      <button type="button" class="active" id="leagueScopeConfBtn" onclick="setLeagueScope('conf',this)">AL / ALL</button>
-      <button type="button" id="leagueScopeAllBtn" onclick="setLeagueScope('all',this)">ALL</button>
+    <div class="league-nav-single">
+      <button type="button" class="active" id="leagueCycleBtn" onclick="cycleLeagueView()" aria-label="Cycle league view">AL &bull; all</button>
     </div>
     <div class="lcv-wrapper">
       <div class="lcv-scroll-outer board-scroll-hint-wrap">
@@ -1293,7 +1293,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=34"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=35"></script>
 </div>
 </body>
 </html>
