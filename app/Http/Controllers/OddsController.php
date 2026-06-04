@@ -622,6 +622,55 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * - Sort: by rot. No "N/A"; use empty string. Column widths: numName 22, open 8, current 8, line 8, f5l 8, f5sc 6, public 8.
      */
     /**
+     * Parse odds.event_date label, e.g. "Thursday, June 04th, 2026".
+     */
+    public function parseOddsEventDateLabel(?string $eventDate): ?Carbon
+    {
+        if ($eventDate === null || trim($eventDate) === '') {
+            return null;
+        }
+        $tz = 'America/New_York';
+        $s = trim($eventDate);
+        if (preg_match('/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(\d{4})/i', $s, $m)) {
+            try {
+                return Carbon::parse($m[1] . ' ' . $m[2] . ' ' . $m[3], $tz)->startOfDay();
+            } catch (\Exception $e) {
+                // fall through
+            }
+        }
+        try {
+            return Carbon::parse($s, $tz)->startOfDay();
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Match a date picker value to an odds pair (event_date label or event_datetime_input).
+     */
+    public function oddsPairMatchesTargetDate(array $pair, Carbon $targetDate): bool
+    {
+        $row = $pair[0] ?? null;
+        if (! $row) {
+            return false;
+        }
+        $tz = 'America/New_York';
+        $fromLabel = $this->parseOddsEventDateLabel($row->event_date ?? null);
+        if ($fromLabel && $fromLabel->isSameDay($targetDate)) {
+            return true;
+        }
+        $raw = $row->event_datetime_input ?? null;
+        if (! $raw) {
+            return false;
+        }
+        try {
+            return Carbon::parse($raw, $tz)->isSameDay($targetDate);
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    /**
      * Filtered odds pairs for Inmate Exchange / WNBA 4 Core sync (same rules as generateOddsText).
      *
      * @return array{0: array, 1: string} [filtered pairs, league abbrev]
@@ -660,12 +709,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
         $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $filtered = array_filter($odds, function ($pair) use ($targetDate) {
-            $raw = $pair[0]->event_datetime_input ?? null;
-            if (! $raw) {
-                return false;
-            }
-
-            return Carbon::parse($raw, 'America/New_York')->isSameDay($targetDate);
+            return $this->oddsPairMatchesTargetDate($pair, $targetDate);
         });
         $filtered = array_values($filtered);
         usort($filtered, function ($a, $b) {
@@ -975,17 +1019,31 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
 
         if ($format === 'mlb') {
             $getMlbTime = function ($pair) {
+                $tf = trim((string) ($pair[0]->time_formatted ?? ''));
+                if ($tf !== '') {
+                    $t = preg_replace('/\s+([AP]M)\b/i', '$1', $tf);
+                    $t = preg_replace('/\bEDT\b/i', 'EST', $t);
+                    if (! preg_match('/\bE[SD]T\b/i', $t)) {
+                        $t .= ' EST';
+                    }
+
+                    return $t;
+                }
+                $t = trim((string) ($pair[0]->time_input ?? ''));
+                $t = preg_replace('/\s+([AP]M)\b/i', '$1', $t);
+                $t = preg_replace('/\bEDT\b/i', 'EST', $t);
+                if ($t !== '' && ! preg_match('/\bE[SD]T\b/i', $t)) {
+                    $t .= ' EST';
+                }
+                if ($t !== '') {
+                    return $t;
+                }
                 $raw = $pair[0]->event_datetime_input ?? null;
                 if ($raw) {
                     return Carbon::parse($raw, 'America/New_York')->format('h:iA') . ' EST';
                 }
-                $t = $pair[0]->time_input ?? '';
-                $t = preg_replace('/\s+([AP]M)\b/i', '$1', $t);
-                if ($t !== '' && !preg_match('/\bE[SD]T\b/i', $t)) {
-                    $t .= ' EST';
-                }
 
-                return $t;
+                return '';
             };
             $getMlbRotAbbr = function ($row) {
                 $abbr = trim((string)($row->team_abbreviation ?? ''));

@@ -285,6 +285,12 @@
             </div>
         </form>
 
+        @if(session('ie_notice'))
+            <div class="alert alert-warning mt-4 mb-0" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>{{ session('ie_notice') }}
+            </div>
+        @endif
+
         @if(!empty($generatedText))
             <div class="ie-card mt-4 ie-output-card">
                 <div class="ie-output-card-header">
@@ -324,6 +330,9 @@ $(function() {
             'WNBA 4 Core: ' + syncStats.inserted + ' added, ' + syncStats.updated + ' updated, ' + syncStats.skipped + ' skipped.',
             'Sync complete'
         );
+        @endif
+        @if(session('ie_notice'))
+        toastr.warning(@json(session('ie_notice')), 'No odds generated');
         @endif
     }
     var allLeagues = ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];

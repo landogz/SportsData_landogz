@@ -44,6 +44,94 @@ class InmateExchangeController extends Controller
         return implode("\n", $lines);
     }
 
+    /**
+     * Dates (Y-m-d) that have odds rows in the DB for a league, with pair counts.
+     *
+     * @return array<string, int>
+     */
+    protected function availableOddsDatesForLeague(string $league, int $sportsbookId = 158): array
+    {
+        $oddsController = app(OddsController::class);
+        $leagueMap = [
+            'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
+            'NCAAFB' => 'cfb', 'CFB' => 'cfb', 'MLB' => 'mlb', 'NHL' => 'nhl',
+            'CFL' => 'cfl', 'WNBA' => 'wnba', 'SOCCER' => 'soc', 'GOLF' => 'golf',
+        ];
+        $key = $leagueMap[strtoupper($league)] ?? strtolower($league);
+        $config = config('staticdata.sports_list.' . $key);
+        if (! $config) {
+            return [];
+        }
+        $raw = $oddsController->displayOddsDetails(
+            $config['league_id'],
+            $config['sport_id'],
+            $sportsbookId,
+            false
+        );
+        $dates = [];
+        foreach ($raw as $pair) {
+            $fromLabel = $oddsController->parseOddsEventDateLabel($pair[0]->event_date ?? null);
+            if ($fromLabel) {
+                $d = $fromLabel->format('Y-m-d');
+                $dates[$d] = ($dates[$d] ?? 0) + 1;
+                continue;
+            }
+            $rawDt = $pair[0]->event_datetime_input ?? null;
+            if (! $rawDt) {
+                continue;
+            }
+            $d = Carbon::parse($rawDt, 'America/New_York')->format('Y-m-d');
+            $dates[$d] = ($dates[$d] ?? 0) + 1;
+        }
+        ksort($dates);
+
+        return $dates;
+    }
+
+    /**
+     * Generate inmate-exchange text for one league; retries with final scores when the first pass is empty.
+     *
+     * @return array{text: string, used_final_scores: bool}
+     */
+    protected function generateLeagueText(OddsController $oddsController, string $league, string $date, bool $includeFinalScore): array
+    {
+        $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore);
+        if (strpos($text, 'Unknown league') !== false) {
+            return ['text' => '', 'used_final_scores' => $includeFinalScore];
+        }
+        if (self::hasOddsData($text)) {
+            return ['text' => self::stripThanksAndBeSafe($text), 'used_final_scores' => $includeFinalScore];
+        }
+        if (! $includeFinalScore) {
+            $withFinals = $oddsController->generateOddsText($league, $date, 158, true);
+            if (strpos($withFinals, 'Unknown league') === false && self::hasOddsData($withFinals)) {
+                return ['text' => self::stripThanksAndBeSafe($withFinals), 'used_final_scores' => true];
+            }
+        }
+
+        return ['text' => '', 'used_final_scores' => $includeFinalScore];
+    }
+
+    protected function buildEmptyOddsNotice(array $leagues, string $date): string
+    {
+        $lines = ['No odds output was generated for ' . Carbon::parse($date)->format('m/d/Y') . '.'];
+        foreach ($leagues as $league) {
+            $dates = $this->availableOddsDatesForLeague($league);
+            if ($dates === []) {
+                $lines[] = strtoupper($league) . ': no odds loaded in the database (refresh via /odds).';
+                continue;
+            }
+            $bits = [];
+            foreach ($dates as $d => $cnt) {
+                $bits[] = Carbon::parse($d)->format('m/d/Y') . " ({$cnt} games)";
+            }
+            $lines[] = strtoupper($league) . ' dates on file: ' . implode(', ', $bits) . '.';
+        }
+        $lines[] = 'Pick a date that has games loaded, or import odds for your target date first.';
+
+        return implode(' ', $lines);
+    }
+
     /** Return true if generated text contains at least one game row (not just header + "thanks and be safe"). */
     protected static function hasOddsData(string $text): bool
     {
@@ -114,16 +202,16 @@ class InmateExchangeController extends Controller
         $parts = [];
         if ($isEarlyMorning && count($leagues) === count(self::allLeagues())) {
             foreach ($leagues as $l) {
-                $t = $oddsController->generateOddsText($l, $lastDay, 158, true);
-                if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
-                    $parts[] = self::stripThanksAndBeSafe($t);
+                $gen = $this->generateLeagueText($oddsController, $l, $lastDay, true);
+                if ($gen['text'] !== '') {
+                    $parts[] = $gen['text'];
                 }
             }
         }
         foreach ($leagues as $l) {
-            $t = $oddsController->generateOddsText($l, $nextDate, 158, $includeFinalScore);
-            if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
-                $parts[] = self::stripThanksAndBeSafe($t);
+            $gen = $this->generateLeagueText($oddsController, $l, $nextDate, $includeFinalScore);
+            if ($gen['text'] !== '') {
+                $parts[] = $gen['text'];
             }
         }
         $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
@@ -135,14 +223,19 @@ class InmateExchangeController extends Controller
 
         $displayLeague = count($leagues) === count(self::allLeagues()) ? 'ALL' : implode(', ', $leagues);
 
-        return redirect()->route('inmate-exchange.index')->withInput()->with([
+        $flash = [
             'generated_text'    => $text,
             'generated_league'  => $displayLeague,
             'generated_leagues' => $leagues,
             'generated_date'    => $date,
             'wnba4core_sync'    => $wnbaSyncStats,
             'feed_wnba4core'    => $feedWnba4Core,
-        ]);
+        ];
+        if ($text === '') {
+            $flash['ie_notice'] = $this->buildEmptyOddsNotice($leagues, $date);
+        }
+
+        return redirect()->route('inmate-exchange.index')->withInput()->with($flash);
     }
 
     /**
@@ -169,12 +262,17 @@ class InmateExchangeController extends Controller
 
         $parts = [];
         foreach ($leagues as $l) {
-            $t = $oddsController->generateOddsText($l, $date, 158, $includeFinalScore);
-            if (strpos($t, 'Unknown league') === false && self::hasOddsData($t)) {
-                $parts[] = self::stripThanksAndBeSafe($t);
+            $gen = $this->generateLeagueText($oddsController, $l, $date, $includeFinalScore);
+            if ($gen['text'] !== '') {
+                $parts[] = $gen['text'];
             }
         }
         $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
+        if ($text === '') {
+            return redirect()->route('inmate-exchange.index')
+                ->withInput()
+                ->with('ie_notice', $this->buildEmptyOddsNotice($leagues, $date));
+        }
         $slug = count($leagues) === 1 ? $leagues[0] : 'multi';
         $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $slug) . '-' . str_replace(['-'], '', $date) . '.txt';
         return Response::make($text, 200, [
