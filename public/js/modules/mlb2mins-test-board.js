@@ -311,19 +311,9 @@ function qualGoodColumn(entry){
   return escapeHtml(raw||desc||'\u2014');
 }
 
-/** Collapse HTML / line breaks so league cells stay on one row */
-function leagueStatOneLine(val){
-  const s=String(val??'-')
-    .replace(/<br\s*\/?>/gi,' ')
-    .replace(/<[^>]+>/g,'')
-    .replace(/\s+/g,' ')
-    .trim();
-  return s||'-';
-}
-
 /** League view: orange/red text only (no boxes) per spec 2c */
 function formatLeagueStatText(val){
-  const s=leagueStatOneLine(val);
+  const s=String(val??'-');
   if(s==='-'||s==='\u2014')return s;
   if(statQualPositive(s))return `<span class="lcv-pos-text">${escapeHtml(s)}</span>`;
   if(statQualNegative(s))return `<span class="lcv-neg-text">${escapeHtml(s)}</span>`;
@@ -333,32 +323,9 @@ function formatLeagueStatText(val){
 let leagueSortCol='team';
 let leagueSortDir=1;
 
-/** 0 = AL • all, 1 = NL • all, 2 = both leagues (ALL) */
-let leagueCycleIndex=0;
-
-function syncLeagueCycleNav(){
-  if(leagueCycleIndex===0){
-    leagueConf='AL';
-    leagueScope='conf';
-  }else if(leagueCycleIndex===1){
-    leagueConf='NL';
-    leagueScope='conf';
-  }else{
-    leagueScope='all';
-  }
-  const btn=document.getElementById('leagueCycleBtn');
-  if(!btn)return;
-  const label=leagueCycleIndex===0?'AL \u2022 all':leagueCycleIndex===1?'NL \u2022 all':'ALL';
-  btn.textContent=label;
-  btn.classList.add('active');
-}
-
-function cycleLeagueView(){
-  leagueCycleIndex=(leagueCycleIndex+1)%3;
-  syncLeagueCycleNav();
-  leagueViewBuilt=false;
-  buildLeagueColView();
-  leagueViewBuilt=true;
+function updateLeagueScopeLabels(){
+  const confBtn=document.getElementById('leagueScopeConfBtn');
+  if(confBtn)confBtn.textContent=leagueConf+' Only';
 }
 
 function sortDivisionNames(){
@@ -406,27 +373,30 @@ let leagueConf='AL';
 let leagueScope='conf';
 let foeHoverEnabled=false;
 
+function setDivisionExpand(mode,btn){
+  divisionExpandMode=mode;
+  document.querySelectorAll('#divisionToolbar button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  buildDivisionBoard();
+}
+
 function setLeagueConf(conf,btn){
-  leagueCycleIndex=conf==='NL'?1:0;
-  syncLeagueCycleNav();
+  leagueConf=conf;
+  document.querySelectorAll('#leagueConfTabs button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  updateLeagueScopeLabels();
   leagueViewBuilt=false;
   buildLeagueColView();
   leagueViewBuilt=true;
 }
 
 function setLeagueScope(scope,btn){
-  leagueCycleIndex=scope==='all'?2:leagueConf==='NL'?1:0;
-  syncLeagueCycleNav();
+  leagueScope=scope;
+  document.querySelectorAll('#leagueScopeTabs button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
   leagueViewBuilt=false;
   buildLeagueColView();
   leagueViewBuilt=true;
-}
-
-function setDivisionExpand(mode,btn){
-  divisionExpandMode=mode;
-  document.querySelectorAll('#divisionToolbar button').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  buildDivisionBoard();
 }
 
 function leagueDivisions(){
@@ -807,7 +777,7 @@ function leagueRowCells(r){
     site:r.day_site_record||'-',
     gameNum:r.game_number_record||'-',
     mrt:mrt||'-',
-    siteSer:leagueStatOneLine(r.series_site_record||'-'),
+    siteSer:r.series_site_record||'-',
     conv:Number(r.conviction_score||0),
     line:r.moneyline,
   };
@@ -839,16 +809,16 @@ function buildLeagueColView(){
   const table=document.getElementById('leagueColTable');
   if(!table)return;
   const headers=[
-    {id:'team',label:'Team',thCls:'lcv-col-team'},
-    {id:'day',label:'Day Week',thCls:'lcv-col-day'},
-    {id:'site',label:'Site Day',thCls:'lcv-col-site'},
-    {id:'gameNum',label:'Game Num',thCls:'lcv-col-gamenum'},
-    {id:'mrt',label:'Series MRT',thCls:'lcv-col-mrt'},
-    {id:'siteSer',label:'Series Site',thCls:'lcv-col-series-site'},
-    {id:'conv',label:'Conviction',thCls:'lcv-col-conv'},
+    {id:'team',label:'Team'},
+    {id:'day',label:'Day Week'},
+    {id:'site',label:'Site Day'},
+    {id:'gameNum',label:'Game Num'},
+    {id:'mrt',label:'Series MRT'},
+    {id:'siteSer',label:'Series Site'},
+    {id:'conv',label:'Conviction'},
   ];
   let html=`<thead><tr>
-    ${headers.map(h=>`<th class="lcv-sortable ${h.thCls||''}" onclick="setLeagueSort('${h.id}')">${h.label}${leagueSortCol===h.id?(leagueSortDir>0?' \u25B2':' \u25BC'):''}</th>`).join('')}
+    ${headers.map(h=>`<th class="lcv-sortable" onclick="setLeagueSort('${h.id}')">${h.label}${leagueSortCol===h.id?(leagueSortDir>0?' \u25B2':' \u25BC'):''}</th>`).join('')}
   </tr></thead><tbody>`;
 
   const leagues=leagueScope==='all'?[{key:'AL',label:'American League'},{key:'NL',label:'National League'}]:[{key:leagueConf,label:leagueConf==='AL'?'American League':'National League'}];
@@ -862,13 +832,13 @@ function buildLeagueColView(){
       const c=leagueRowCells(r);
       const band=Math.floor(idx/5)%2===0?'lcv-row-band-a':'lcv-row-band-b';
       html+=`<tr class="${band} lcv-data-row" data-team="${escapeHtml(c.teamId)}">
-        <td class="lcv-col-team"><div class="lcv-team-cell">${teamLogo(c.teamId)}<span class="team-name">${escapeHtml(c.team)}</span></div></td>
-        <td class="lcv-wl lcv-col-day">${formatLeagueStatText(c.day)}</td>
-        <td class="lcv-wl lcv-col-site">${formatLeagueStatText(c.site)}</td>
-        <td class="lcv-wl lcv-col-gamenum">${formatLeagueStatText(c.gameNum)}</td>
-        <td class="lcv-wl lcv-col-mrt">${formatLeagueStatText(c.mrt)}</td>
-        <td class="lcv-wl lcv-col-series-site lcv-series-site">${formatLeagueStatText(c.siteSer)}</td>
-        <td class="lcv-wl lcv-col-conv">${convBadge(c.conv)}</td>
+        <td><div class="lcv-team-cell">${teamLogo(c.teamId)}<span class="team-name">${escapeHtml(c.team)}</span></div></td>
+        <td class="lcv-wl">${formatLeagueStatText(c.day)}</td>
+        <td class="lcv-wl">${formatLeagueStatText(c.site)}</td>
+        <td class="lcv-wl">${formatLeagueStatText(c.gameNum)}</td>
+        <td class="lcv-wl">${formatLeagueStatText(c.mrt)}</td>
+        <td class="lcv-wl">${formatLeagueStatText(c.siteSer)}</td>
+        <td class="lcv-wl">${convBadge(c.conv)}</td>
       </tr>`;
     });
   });
@@ -1835,7 +1805,6 @@ function setMainView(view,btn){
     if(divView)divView.classList.add('hidden');
     if(leagueView)leagueView.classList.remove('hidden');
     if(toolbar)toolbar.style.display='none';
-    syncLeagueCycleNav();
     if(!leagueViewBuilt){
       buildLeagueColView();
       leagueViewBuilt=true;
@@ -1915,7 +1884,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   initQualStateFromDom();
   applyScoreboard(cfg.scoreboard);
   updateDayChrome(cfg);
-  syncLeagueCycleNav();
+  updateLeagueScopeLabels();
   buildDivisionBoard();
   if(isViewingToday())startLiveBoardSync();
   initResponsiveLayout();
