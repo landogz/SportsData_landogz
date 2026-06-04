@@ -39,7 +39,7 @@ Implementation: `App\Http\Controllers\OddsController::generateOddsText()`, `buil
 - **Every** game block has a header row: first column = game time; first **block** has full labels; later blocks have time + empty columns.
 - Then two data rows. Two blank lines between blocks.
 - **Columns:** Include ATS. Widths: numName 26, open 8, current 8, line 8, f5l 8, f5sc 6, fscore 7 (when used), ats 8.
-- **When `includeFinalScore` is true and any listed game has a final score:** same layout as NCAAB with finals — `Open`, `Current`, `Mline`, `1HSc`, `FScore`, `ATS` (no `(1st HL)` column). Data uses `half_time_score` for `1HSc`.
+- **When `includeFinalScore` is true and any listed game has a final score:** `Open`, `Current`, `Mline`, `1HSc`, `FScore`, `ATS` (no `(1st HL)` column). `1HSc` uses `half_time_score` (Q1+Q2 via `process_halftime_score`) with `period_summary` fallback; pre-game blocks still show `(1st HL)` + `1HSc`.
 - **Otherwise:** `Open`, `Current`, `Mline`, `(1st HL)`, `1HSc`, `ATS` (last column header is `ATS`, not blank).
 
 ---

@@ -813,16 +813,21 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         $stripO = function ($v) {
             return is_string($v) ? preg_replace('/^[ou]/i', '', $v) : $v;
         };
-            $getRowData = function ($row) use ($na, $stripO) {
+            $getRowData = function ($row) use ($na, $stripO, $format) {
             $open = $na($row->open_view ?? ($row->game > 0 ? ($row->open_ov_un ?? '') : ($row->open_game ?? 'pk')));
             $current = $na($row->game > 0 ? ($row->ov_un ?? '') : ($row->game ?? ''));
             $mline = $na($row->money_line ?? '');
-            $firstH = $row->game > 0 ? (is_string($row->first_half_ov_un ?? null) ? $row->first_half_ov_un : '') : ($row->first_half_game ?? '');
-            $firstH = $na($firstH);
+            if (in_array($format, ['nba', 'wnba'], true)) {
+                $firstH = $this->basketballFirstHalfLineForInmate($row, $na, $stripO);
+                $f5sc = $this->basketballHalfTimeScoreForInmate($row, $na);
+            } else {
+                $firstH = $row->game > 0 ? (is_string($row->first_half_ov_un ?? null) ? $row->first_half_ov_un : '') : ($row->first_half_game ?? '');
+                $firstH = $na($firstH);
+                $firstH = $stripO($firstH);
+                $f5sc = $na($row->half_time_score ?? '');
+            }
             $open = $stripO($open);
             $current = $stripO($current);
-            $firstH = $stripO($firstH);
-            $f5sc = $na($row->half_time_score ?? '');
             $ats = $na($row->ats ?? '');
             $teamName = $row->team_name ?? $row->team_abbreviation ?? '';
             $numName = (string)$row->rot . ' ' . $teamName;
@@ -949,7 +954,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
                 if ($hasFinalScore) {
-                    // Match NCAAB when finals exist: Open, Current, Mline, 1HSc, FScore, ATS — no (1st HL) so 1HSc column aligns and half-time scores show.
+                    // Finals: Open, Current, Mline, 1HSc, FScore, ATS (half-time score from period_summary / half_time_score).
                     $header = $index === 0
                         ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '1HSc', 'FScore', 'ATS')
                         : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '');
@@ -2259,8 +2264,73 @@ if (!empty($periods)) {
             endif;
         endif;
 
-        // if(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
-        //     $odd['half_time_score'] = ((int)$qt1 + (int)$qt2);
-        // endif;
+        if (in_array((int) $odd->league_id, [1, 2, 3, 8, 18], true)) {
+            $odd['half_time_score'] = (int) $qt1 + (int) $qt2;
+        }
+    }
+
+    /**
+     * First-half line for basketball inmate output (matches details_basketball_* blade desktop-text34).
+     */
+    protected function basketballFirstHalfLineForInmate($row, callable $na, callable $stripO): string
+    {
+        $game = $row->game ?? 0;
+        if ((float) $game > 0) {
+            $fh = $row->first_half_ov_un ?? '';
+            if (is_string($fh) && $fh !== '') {
+                $fh = substr($fh, 1);
+            }
+
+            return $stripO($na($fh));
+        }
+        $side = strtoupper((string) ($row->side ?? ''));
+        $fhg = $row->first_half_game ?? '';
+        if ($side === 'AWAY' && ($fhg === '+0' || $fhg === '-0')) {
+            return $stripO($na($row->ov_un ?? ''));
+        }
+        if ($side === 'HOME' && ($fhg === '+0' || $fhg === '-0')) {
+            return '';
+        }
+
+        return $stripO($na($fhg));
+    }
+
+    /**
+     * Half-time points for basketball inmate output (1st + 2nd quarter), with period_summary fallback.
+     */
+    protected function basketballHalfTimeScoreForInmate($row, callable $na): string
+    {
+        $hts = $row->half_time_score ?? null;
+        if ($hts !== null && $hts !== '' && (string) $hts !== 'N/A') {
+            return $na((string) $hts);
+        }
+        $summary = $row->period_summary ?? null;
+        if (! $summary) {
+            return '';
+        }
+        $periods = json_decode($summary, true);
+        if (! is_array($periods)) {
+            return '';
+        }
+        $qt1 = 0;
+        $qt2 = 0;
+        $side = strtoupper((string) ($row->side ?? ''));
+        foreach ($periods as $period) {
+            $name = strtoupper((string) ($period['name'] ?? ''));
+            if ($name === '1ST Q') {
+                $qt1 = $side === 'AWAY'
+                    ? (int) ($period['away_score'] ?? 0)
+                    : (int) ($period['home_score'] ?? 0);
+            } elseif ($name === '2ND Q') {
+                $qt2 = $side === 'AWAY'
+                    ? (int) ($period['away_score'] ?? 0)
+                    : (int) ($period['home_score'] ?? 0);
+            }
+        }
+        if ($qt1 > 0 || $qt2 > 0) {
+            return (string) ($qt1 + $qt2);
+        }
+
+        return '';
     }
 }
