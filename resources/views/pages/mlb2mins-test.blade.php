@@ -271,9 +271,9 @@ button.wl-cell:active{transform:scale(.96)}
 .division-toolbar button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
 .foe-hover-toggle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--text2)}
 .league-view-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 12px;margin:10px 0 10px 20px;padding:0 20px 0 0}
-.league-conf-tabs,.league-scope-tabs{display:flex;justify-content:flex-start;gap:8px;margin:0;flex-wrap:wrap}
-.league-conf-tabs button,.league-scope-tabs button{padding:8px 16px;border:1px solid var(--border);background:#fff;border-radius:6px;font-weight:700;cursor:pointer;min-height:44px}
-.league-conf-tabs button.active,.league-scope-tabs button.active{background:var(--brown);color:#fff}
+.league-filter-tabs{display:flex;justify-content:flex-start;gap:8px;margin:0;flex-wrap:wrap}
+.league-filter-tabs button{padding:8px 16px;border:1px solid var(--border);background:#fff;border-radius:6px;font-weight:700;cursor:pointer;min-height:44px}
+.league-filter-tabs button.active{background:var(--brown);color:#fff}
 .metric-box{display:inline-block;padding:10px 10px;border-radius:4px;font-weight:700;line-height:1.2;box-sizing:border-box}
 .metric-box-pos{background:rgba(230,81,0,.08);color:var(--matrix-orange)}
 .metric-box-neg{background:rgba(198,40,40,.08);color:var(--red)}
@@ -1131,13 +1131,10 @@ button.wl-cell:active{transform:scale(.96)}
   <!-- COLUMN LEAGUE VIEW -->
   <div id="view-col-league" class="hidden">
     <div class="league-view-toolbar">
-      <div class="league-conf-tabs" id="leagueConfTabs">
-        <button type="button" class="active" onclick="setLeagueConf('AL',this)">AL</button>
-        <button type="button" onclick="setLeagueConf('NL',this)">NL</button>
-      </div>
-      <div class="league-scope-tabs" id="leagueScopeTabs">
-        <button type="button" class="active" id="leagueScopeConfBtn" onclick="setLeagueScope('conf',this)">AL Only</button>
-        <button type="button" id="leagueScopeAllBtn" onclick="setLeagueScope('all',this)">ALL</button>
+      <div class="league-filter-tabs" id="leagueFilterTabs">
+        <button type="button" class="active" onclick="setLeagueFilter('AL',this)">AL</button>
+        <button type="button" onclick="setLeagueFilter('NL',this)">NL</button>
+        <button type="button" onclick="setLeagueFilter('all',this)">ALL</button>
       </div>
     </div>
     <div class="lcv-wrapper">
@@ -1301,7 +1298,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=38"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=39"></script>
 </div>
 </body>
 </html>

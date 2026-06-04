@@ -333,11 +333,6 @@ function formatLeagueStatText(val){
 let leagueSortCol='team';
 let leagueSortDir=1;
 
-function updateLeagueScopeLabels(){
-  const confBtn=document.getElementById('leagueScopeConfBtn');
-  if(confBtn)confBtn.textContent=leagueConf+' Only';
-}
-
 function sortDivisionNames(){
   return DIVISIONS_ORDER.slice();
 }
@@ -390,19 +385,15 @@ function setDivisionExpand(mode,btn){
   buildDivisionBoard();
 }
 
-function setLeagueConf(conf,btn){
-  leagueConf=conf;
-  document.querySelectorAll('#leagueConfTabs button').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  updateLeagueScopeLabels();
-  leagueViewBuilt=false;
-  buildLeagueColView();
-  leagueViewBuilt=true;
-}
-
-function setLeagueScope(scope,btn){
-  leagueScope=scope;
-  document.querySelectorAll('#leagueScopeTabs button').forEach(b=>b.classList.remove('active'));
+/** League view filter: AL, NL, or ALL (both leagues). */
+function setLeagueFilter(filter,btn){
+  if(filter==='all'){
+    leagueScope='all';
+  }else{
+    leagueConf=filter;
+    leagueScope='conf';
+  }
+  document.querySelectorAll('#leagueFilterTabs button').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
   leagueViewBuilt=false;
   buildLeagueColView();
@@ -1894,7 +1885,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   initQualStateFromDom();
   applyScoreboard(cfg.scoreboard);
   updateDayChrome(cfg);
-  updateLeagueScopeLabels();
   buildDivisionBoard();
   if(isViewingToday())startLiveBoardSync();
   initResponsiveLayout();
