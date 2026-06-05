@@ -81,7 +81,8 @@ class Mlb2026MainBoardPresenter
             $mlDisplay = $ml === null ? '—' : (($ml > 0 ? '+' : '') . $ml);
             $cs = (int) $q->conviction_score;
             $csClass = $cs >= 4 ? 'strong' : ($cs > 0 ? 'pos' : ($cs < 0 ? 'neg' : ''));
-            $mrtDisp = $q->mrt_dual_display ?: $q->series_mrt_record;
+            $mrtDisp = $q->mrt_dual_display
+                ?: self::formatMrtPipeFallback($q);
             $lane = self::laneFromQualifier($q);
 
             $teamKey = MlbTeamAbbr::canonical($team->team_id, $team->name);
@@ -140,6 +141,17 @@ class Mlb2026MainBoardPresenter
             'sort_mrt' => null,
             'sort_site' => null,
         ];
+    }
+
+    /**
+     * Series MRT column: Core YTD | MRT (v1.4 pipe).
+     */
+    private static function formatMrtPipeFallback(MlbQualifier $q): string
+    {
+        $core = $q->series_site_record ?: '0-0';
+        $mrt = $q->series_mrt_record ?: '0-0';
+
+        return $core . ' | ' . $mrt;
     }
 
     private static function laneFromQualifier(MlbQualifier $q): string

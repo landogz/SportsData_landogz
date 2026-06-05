@@ -25,6 +25,8 @@ class MlbQualifier extends Model
         'mrt_ratio',
         'congruence_score',
         'qualifies',
+        'qualifies_core',
+        'qualifies_mrt',
         'direction',
         'conviction_score',
         'moneyline',
@@ -39,6 +41,8 @@ class MlbQualifier extends Model
     protected $casts = [
         'game_date' => 'date',
         'qualifies' => 'boolean',
+        'qualifies_core' => 'boolean',
+        'qualifies_mrt' => 'boolean',
         'recertify_flag' => 'boolean',
         'ratio_trend_delta' => 'decimal:2',
         'category_mrt_json' => 'array',

@@ -115,17 +115,11 @@
             </div>
 
             @if (!empty($scoreboard))
-            <div class="mlb2026-status-bar" style="margin-top:8px;background:#fff;border-color:#e5e7eb;">
-                <strong>P&amp;L</strong> ($100 base, lays capped −240) ·
-                Yesterday: {{ (int) $scoreboard->yesterday_w }}-{{ (int) $scoreboard->yesterday_l }}
-                ({{ number_format((float) $scoreboard->yesterday_units, 2) }} u) ·
-                Season: {{ (int) $scoreboard->season_w }}-{{ (int) $scoreboard->season_l }}
-                ({{ number_format((float) $scoreboard->season_units, 2) }} u)
+            <div class="mlb2026-status-bar" style="margin-top:8px;background:#fff;border-color:#e5e7eb;font-size:16px;">
+                <strong>2-Mins Win-Loss</strong>
+                · Season {{ (int) $scoreboard->season_w }}-{{ (int) $scoreboard->season_l }}
                 @if ($scoreboard->season_win_pct !== null)
-                    · Win% {{ number_format((float) $scoreboard->season_win_pct * 100, 1) }}%
-                @endif
-                @if (!empty($scoreboard->updated_at))
-                    · Grading refreshed {{ \Carbon\Carbon::parse($scoreboard->updated_at)->format('M j, g:i A T') }}
+                    ({{ number_format((float) $scoreboard->season_win_pct * 100, 1) }}%)
                 @endif
             </div>
             @endif

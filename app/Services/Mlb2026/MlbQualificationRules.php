@@ -212,6 +212,22 @@ class MlbQualificationRules
     }
 
     /**
+     * MRT Goal Room — peak window on MRT sequence only (v1.4).
+     *
+     * @param  list<string>  $sequenceNewestFirst
+     */
+    public static function mrtCategoryQualifies(int $windowW, int $windowL, array $sequenceNewestFirst = []): bool
+    {
+        if ($sequenceNewestFirst === []) {
+            return false;
+        }
+        $svc = app(MlbMrtWaterfallService::class);
+        $peak = $svc->huntPeakRatioWindow($sequenceNewestFirst, self::RATIO_THRESHOLD, self::MIN_GAMES);
+
+        return $peak !== null;
+    }
+
+    /**
      * P&L Category 1: qualified plays with ratio under 2.5:1 (recertify / sub-threshold).
      */
     public static function isPnlRatioBelowCategory(bool $recertifyFlag, ?string $direction, float $coreRatio): bool

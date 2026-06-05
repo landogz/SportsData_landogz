@@ -108,30 +108,51 @@ class MlbQualificationEngine
             'day' => [
                 'w'     => (int) $stats->{$dayKey . '_w'},
                 'l'     => (int) $stats->{$dayKey . '_l'},
-                'label' => $dayPanel['display'],
+                'label' => $dayPanel['core_display'],
                 'panel' => $dayPanel,
             ],
             'day_site' => [
                 'w'     => (int) $stats->{$dayKey . '_' . $siteCode . '_w'},
                 'l'     => (int) $stats->{$dayKey . '_' . $siteCode . '_l'},
-                'label' => $daySitePanel['display'],
+                'label' => $daySitePanel['core_display'],
                 'panel' => $daySitePanel,
             ],
             'game_number' => [
                 'w'     => (int) $stats->{$gnKey . '_w'},
                 'l'     => (int) $stats->{$gnKey . '_l'},
-                'label' => $gameNumPanel['display'],
+                'label' => $gameNumPanel['core_display'],
                 'panel' => $gameNumPanel,
             ],
             'game_number_site' => [
                 'w'     => (int) $stats->{$gnKey . '_' . $siteCode . '_w'},
                 'l'     => (int) $stats->{$gnKey . '_' . $siteCode . '_l'},
-                'label' => $gameSitePanel['display'],
+                'label' => $gameSitePanel['core_display'],
                 'panel' => $gameSitePanel,
             ],
         ];
 
-        $result = $this->checkCongruence($components, $mrtRecord);
+        $mrtPanels = [
+            'day'              => $dayPanel,
+            'day_site'         => $daySitePanel,
+            'game_number'      => $gameNumPanel,
+            'game_number_site' => $gameSitePanel,
+        ];
+
+        $coreResult = $this->checkCongruence($components, $mrtRecord);
+        $mrtResult  = $this->checkMrtCongruence($mrtPanels, $waterfall);
+
+        $qualifiesCore = $coreResult['qualifies'];
+        $qualifiesMrt  = $mrtResult['qualifies'] && ! $qualifiesCore;
+
+        $direction = $coreResult['direction'];
+        if (! $qualifiesCore && $qualifiesMrt) {
+            $direction = $mrtResult['direction'];
+        }
+        if ($direction === 'pure') {
+            $direction = 'misc';
+        }
+
+        $qualifies = $qualifiesCore || $qualifiesMrt;
 
         $marginConviction = MlbQualificationRules::marginConviction([
             ['w' => $components['day']['w'], 'l' => $components['day']['l']],
@@ -143,17 +164,19 @@ class MlbQualificationEngine
         $moneyline = $site === 'home' ? $game->moneyline_home : $game->moneyline_away;
 
         if (MlbQualificationRules::moneylineDisqualified($moneyline !== null ? (int) $moneyline : null)) {
-            $result['qualifies'] = false;
+            $qualifies = false;
         }
 
-        $recertifyFlag = $result['direction'] === 'good'
-            && $result['qualifies']
-            && $result['core_ratio'] < self::RATIO_THRESHOLD;
+        $recertifyFlag = $direction === 'good'
+            && $qualifies
+            && $coreResult['core_ratio'] < self::RATIO_THRESHOLD;
 
+        $seriesCoreW = (int) $components['game_number_site']['w'];
+        $seriesCoreL = (int) $components['game_number_site']['l'];
+        $mrtDualDisplay = $waterfall->formatSeriesMrtDual($seriesCoreW, $seriesCoreL, $gameMrt);
+        $mrtStringRight = $this->extractMrtDualRight($mrtDualDisplay);
         $coreW = (int) $components['game_number']['w'];
         $coreL = (int) $components['game_number']['l'];
-        $mrtDualDisplay = $waterfall->formatMrtDualFromModel($gameMrt);
-        $mrtStringRight = $this->extractMrtDualRight($mrtDualDisplay);
         $tabulationDisplay = $coreW . '-' . $coreL . ' | ' . $mrtStringRight;
 
         $categoryMrtJson = json_encode([
@@ -174,16 +197,18 @@ class MlbQualificationEngine
                 'series_mrt_record'    => $mrtRecord['w'] . '-' . $mrtRecord['l'],
                 'mrt_dual_display'     => $mrtDualDisplay,
                 'series_site_record'   => $components['game_number_site']['label'],
-                'core_ratio'           => $result['core_ratio'],
-                'mrt_ratio'            => $result['mrt_ratio'],
-                'congruence_score'     => $result['congruence_score'],
+                'core_ratio'           => $coreResult['core_ratio'],
+                'mrt_ratio'            => $mrtResult['mrt_ratio'] ?? $coreResult['mrt_ratio'],
+                'congruence_score'     => $coreResult['congruence_score'],
                 'conviction_score'     => $marginConviction,
-                'qualifies'            => $result['qualifies'],
+                'qualifies'            => $qualifies,
+                'qualifies_core'       => $qualifiesCore,
+                'qualifies_mrt'        => $qualifiesMrt,
                 'recertify_flag'       => $recertifyFlag,
                 'ratio_trend'          => null,
                 'ratio_trend_delta'    => null,
                 'tabulation_display'   => $tabulationDisplay,
-                'direction'            => $result['direction'],
+                'direction'            => $direction,
                 'moneyline'            => $moneyline,
                 'category_mrt_json'    => $categoryMrtJson,
             ]
@@ -193,9 +218,49 @@ class MlbQualificationEngine
             \Illuminate\Support\Facades\Log::warning('[MLB2026] Recertify flag set', [
                 'team_id' => $teamId,
                 'game_id' => $game->id,
-                'core_ratio' => $result['core_ratio'],
+                'core_ratio' => $coreResult['core_ratio'],
             ]);
         }
+    }
+
+    /**
+     * MRT Goal Room only (step 2) — qualifies when no Core qualifier (v1.4 Cubs path).
+     *
+     * @param  array<string, array>  $mrtPanels
+     */
+    private function checkMrtCongruence(array $mrtPanels, MlbMrtWaterfallService $waterfall): array
+    {
+        $positives = 0;
+        $negatives = 0;
+        $maxRatio  = 0.0;
+
+        foreach ($mrtPanels as $panel) {
+            if (! $waterfall->mrtPanelQualifies($panel)) {
+                continue;
+            }
+            $polarity = $waterfall->mrtPanelPolarity($panel);
+            if ($polarity['positive']) {
+                $positives++;
+            } elseif ($polarity['negative']) {
+                $negatives++;
+            }
+            $parts = explode('-', preg_replace('/\s+.*/', '', (string) ($panel['display'] ?? '0-0')));
+            $w = (int) ($parts[0] ?? 0);
+            $l = (int) ($parts[1] ?? 0);
+            $ratio = $l > 0 ? $w / $l : ($w > 0 ? 99.0 : 0.0);
+            $maxRatio = max($maxRatio, $ratio);
+        }
+
+        $direction = MlbQualificationRules::qualificationDirection($positives, $negatives);
+        if ($direction === 'pure') {
+            $direction = 'misc';
+        }
+
+        return [
+            'qualifies'  => $direction !== null,
+            'direction'  => $direction,
+            'mrt_ratio'  => round($maxRatio, 2),
+        ];
     }
 
     private function extractMrtDualRight(string $dual): string
