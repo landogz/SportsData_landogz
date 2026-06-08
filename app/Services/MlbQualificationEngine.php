@@ -215,11 +215,15 @@ class MlbQualificationEngine
         );
 
         if ($recertifyFlag) {
-            \Illuminate\Support\Facades\Log::warning('[MLB2026] Recertify flag set', [
-                'team_id' => $teamId,
-                'game_id' => $game->id,
-                'core_ratio' => $coreResult['core_ratio'],
-            ]);
+            try {
+                \Illuminate\Support\Facades\Log::warning('[MLB2026] Recertify flag set', [
+                    'team_id' => $teamId,
+                    'game_id' => $game->id,
+                    'core_ratio' => $coreResult['core_ratio'],
+                ]);
+            } catch (\Throwable $e) {
+                // Do not abort qualify when storage/logs is not writable (common on EC2 cron).
+            }
         }
     }
 
