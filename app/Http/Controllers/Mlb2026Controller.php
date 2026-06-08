@@ -125,7 +125,14 @@ class Mlb2026Controller extends Controller
         } else {
             $date = null;
         }
-        $count     = app(MlbQualificationEngine::class)->qualifyTodaysGames($date);
+        $engine    = app(MlbQualificationEngine::class);
+        $engine->syncOddsTableLines();
+        try {
+            $engine->syncDonBestLines();
+        } catch (\Throwable $e) {
+            // DonBest optional; internal odds table is primary
+        }
+        $count     = $engine->qualifyTodaysGames($date);
         $effective = $date ?: now()->format('Y-m-d');
 
         return response()->json([

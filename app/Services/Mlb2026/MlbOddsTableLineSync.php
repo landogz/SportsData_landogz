@@ -11,8 +11,7 @@ use Illuminate\Support\Facades\Log;
  * Pushes moneylines from the internal `odds` + `teams` tables (SportsData) into
  * `mlb_games`, keyed by event date and home/away team abbreviations.
  *
- * The `odds` feed can label `money_line` as run line; we prefer to_win and
- * sensible fallbacks. Map CHC/SD/SF/… via the same ABBR_MAP as the DonBest path.
+ * Uses the same sportsbook (158) and MLB field rules as Inmate Exchange / odds board.
  */
 class MlbOddsTableLineSync
 {
@@ -30,37 +29,7 @@ class MlbOddsTableLineSync
 
     public function sync(): int
     {
-        $leagueId = (int) config('services.mlb.internal_odds.league_id', 5);
-        $sportId  = (int) config('services.mlb.internal_odds.sport_id', 3);
-        $oddsType = (string) config('services.mlb.internal_odds.type', 'current');
-
-        $rows = DB::table('odds as o')
-            ->join('teams as t', function ($join) {
-                $join->on('o.team_id', '=', 't.team_id');
-            })
-            ->where('o.league_id', $leagueId)
-            ->where('o.sport_id', $sportId)
-            ->where('t.league_id', $leagueId)
-            ->where('t.sport_id', $sportId)
-            ->where('o.type', $oddsType)
-            ->whereIn('o.side', ['HOME', 'AWAY'])
-            ->orderByDesc('o.id')
-            ->select([
-                'o.id',
-                'o.event_id',
-                'o.side',
-                'o.event_date',
-                'o.event_datetime_input',
-                'o.to_win',
-                'o.money_line',
-                'o.money_line_head',
-                'o.first_half_money_line',
-                'o.game',
-                'o.team_id',
-                't.team_abbreviation',
-            ])
-            ->get();
-
+        $rows = $this->fetchOddsRows();
         if ($rows->isEmpty()) {
             return 0;
         }
@@ -86,7 +55,7 @@ class MlbOddsTableLineSync
         }
 
         $updated = 0;
-        foreach ($byEvent as $eid => $sides) {
+        foreach ($byEvent as $sides) {
             $home = $sides['HOME'] ?? null;
             $away = $sides['AWAY'] ?? null;
             if (! $home || ! $away) {
@@ -105,8 +74,8 @@ class MlbOddsTableLineSync
             }
 
             $mlByAbbr = [
-                $homeAbbr => $this->pickMoneylineInt($home),
-                $awayAbbr => $this->pickMoneylineInt($away),
+                $homeAbbr => $this->pickMlbMoneylineInt($home),
+                $awayAbbr => $this->pickMlbMoneylineInt($away),
             ];
             if ($mlByAbbr[$homeAbbr] === null && $mlByAbbr[$awayAbbr] === null) {
                 continue;
@@ -137,14 +106,126 @@ class MlbOddsTableLineSync
     }
 
     /**
+     * @return \Illuminate\Support\Collection<int, object>
+     */
+    private function fetchOddsRows()
+    {
+        $leagueId = (int) config('services.mlb.internal_odds.league_id', 5);
+        $sportId  = (int) config('services.mlb.internal_odds.sport_id', 3);
+        $bookId   = config('services.mlb.internal_odds.sportsbook_id');
+        $oddsType = config('services.mlb.internal_odds.type');
+
+        $query = DB::table('odds as o')
+            ->join('teams as t', function ($join) {
+                $join->on('o.team_id', '=', 't.team_id');
+            })
+            ->where('o.league_id', $leagueId)
+            ->where('o.sport_id', $sportId)
+            ->where('t.league_id', $leagueId)
+            ->where('t.sport_id', $sportId)
+            ->whereIn('o.side', ['HOME', 'AWAY']);
+
+        if ($bookId !== null && $bookId !== '') {
+            $query->where('o.sportsbook', (int) $bookId);
+        }
+        if ($oddsType !== null && $oddsType !== '') {
+            $query->where('o.type', (string) $oddsType);
+        }
+
+        return $query
+            ->orderByDesc('o.id')
+            ->select([
+                'o.id',
+                'o.event_id',
+                'o.side',
+                'o.event_date',
+                'o.event_datetime_input',
+                'o.to_win',
+                'o.money_line',
+                'o.money_line_head',
+                'o.first_half_money_line',
+                'o.game',
+                'o.team_id',
+                't.team_abbreviation',
+            ])
+            ->get();
+    }
+
+    /**
+     * MLB moneyline — mirrors /odds details + Inmate Exchange "Current" for ML rows.
+     * Home rows often carry the total in `game` (7.5, 8); ML is in to_win / first_half_money_line.
+     */
+    public function pickMlbMoneylineInt(object $o): ?int
+    {
+        if ($v = $this->parseAmericanOddsString($o->to_win ?? null)) {
+            return $v;
+        }
+
+        if ($this->isMlbTotalRow($o)) {
+            return $this->parseAmericanOddsString($o->first_half_money_line ?? null);
+        }
+
+        if ($v = $this->parseAmericanOddsString($o->first_half_money_line ?? null)) {
+            return $v;
+        }
+
+        if ($this->looksLikeMoneylineField($o->game ?? null)) {
+            if ($v = $this->parseAmericanOddsString($o->game ?? null)) {
+                return $v;
+            }
+        }
+
+        $head = strtolower((string) ($o->money_line_head ?? ''));
+        if (! str_contains($head, 'run') && ! empty($o->money_line)) {
+            if ($this->looksLikeMoneylineField($o->money_line)) {
+                if ($m = $this->parseAmericanOddsString($o->money_line)) {
+                    return $m;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /** @deprecated Use pickMlbMoneylineInt */
+    private function pickMoneylineInt(object $o): ?int
+    {
+        return $this->pickMlbMoneylineInt($o);
+    }
+
+    public function isMlbTotalRow(object $o): bool
+    {
+        return $this->looksLikeTotalField($o->game ?? null);
+    }
+
+    public function looksLikeTotalField(mixed $game): bool
+    {
+        if ($game === null || ! is_numeric($game)) {
+            return false;
+        }
+        $n = abs((float) $game);
+
+        return $n >= 3 && $n <= 30;
+    }
+
+    public function looksLikeMoneylineField(mixed $value): bool
+    {
+        if ($value === null || ! is_numeric($value)) {
+            return false;
+        }
+        $n = abs((float) $value);
+
+        return $n >= 50;
+    }
+
+    /**
      * Match mlb_games by team pair; odds datetime/label is often 1–2 days before game_date.
      */
     private function findMlbGameForOddsEvent(string $date, string $homeAbbr, string $awayAbbr): ?MlbGame
     {
         $base = Carbon::parse($date, 'America/New_York')->startOfDay();
         $best = null;
-        // Same matchup can exist on consecutive days; prefer the latest game_date in the window.
-        foreach ([0, 1, 2] as $offsetDays) {
+        foreach ([-1, 0, 1, 2] as $offsetDays) {
             $try = $base->copy()->addDays($offsetDays)->format('Y-m-d');
             $g = $this->findMlbGameOnDate($try, $homeAbbr, $awayAbbr);
             if (! $g) {
@@ -179,8 +260,6 @@ class MlbOddsTableLineSync
     }
 
     /**
-     * Prefer human-readable event_date (real game day); fall back to event_datetime_input.
-     *
      * @param  object  $home
      * @param  object  $away
      */
@@ -244,40 +323,7 @@ class MlbOddsTableLineSync
         return $abbr;
     }
 
-    private function pickMoneylineInt(object $o): ?int
-    {
-        if ($v = $this->parseAmericanOddsString($o->to_win ?? null)) {
-            return $v;
-        }
-        $head = strtolower((string) ($o->money_line_head ?? ''));
-        if (! empty($o->money_line) && $head === '') {
-            if ($m = $this->parseAmericanOddsString($o->money_line)) {
-                return $m;
-            }
-        }
-        if (! empty($o->money_line) && ! str_contains($head, 'run')) {
-            if ($m = $this->parseAmericanOddsString($o->money_line)) {
-                return $m;
-            }
-        }
-        // MLB feed often stores the moneyline in `game` when it matches `money_line`.
-        if (! empty($o->money_line) && ! empty($o->game)
-            && (string) $o->money_line === (string) $o->game) {
-            if ($m = $this->parseAmericanOddsString($o->game)) {
-                return $m;
-            }
-        }
-        if ($m = $this->parseAmericanOddsString($o->first_half_money_line ?? null)) {
-            return $m;
-        }
-        if ($m = $this->parseAmericanOddsString($o->money_line ?? null)) {
-            return $m;
-        }
-
-        return null;
-    }
-
-    private function parseAmericanOddsString(?string $s): ?int
+    public function parseAmericanOddsString(?string $s): ?int
     {
         if ($s === null) {
             return null;

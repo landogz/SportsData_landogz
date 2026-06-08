@@ -43,9 +43,12 @@ return [
     */
     'mlb' => [
         'internal_odds' => [
-            'league_id' => (int) env('MLB_INTERNAL_ODDS_LEAGUE_ID', 5),
-            'sport_id'  => (int) env('MLB_INTERNAL_ODDS_SPORT_ID', 3),
-            'type'      => env('MLB_INTERNAL_ODDS_TYPE', 'current'),
+            'league_id'      => (int) env('MLB_INTERNAL_ODDS_LEAGUE_ID', 5),
+            'sport_id'       => (int) env('MLB_INTERNAL_ODDS_SPORT_ID', 3),
+            // Same book as Inmate Exchange / public odds (158). Null = no filter.
+            'sportsbook_id'  => env('MLB_INTERNAL_ODDS_SPORTSBOOK_ID', 158),
+            // Null = do not filter odds.type (Inmate Exchange does not filter by type).
+            'type'           => env('MLB_INTERNAL_ODDS_TYPE'),
         ],
     ],
 

@@ -62,8 +62,16 @@ Sequence `L,W,W,W,W` (newest first) → flat **4-1**, not 0-1 from solo.
 
 ```bash
 php artisan migrate
+php artisan mlb:qualify                # syncs odds lines, then qualifies
+php artisan mlb:qualify --date=2026-06-04
+```
+
+`mlb:qualify` now runs `mlb:sync-odds-table-lines` and DonBest sync **before** qualifying so the **Line** column is populated. If Line still shows `—`, run manually:
+
+```bash
+php artisan mlb:sync-odds-table-lines
+php artisan mlb:sync-donbest
 php artisan mlb:qualify
-php artisan mlb:qualify 2026-06-04   # optional date
 ```
 
 ## Verification checklist

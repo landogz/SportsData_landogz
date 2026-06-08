@@ -15,6 +15,15 @@ class MlbQualify extends Command
     public function handle(MlbQualificationEngine $engine): int
     {
         $date = $this->resolveDateOption();
+        $this->info('Syncing moneylines into mlb_games…');
+        $fromOdds = $engine->syncOddsTableLines();
+        $this->info("Odds table: {$fromOdds} game(s) updated.");
+        try {
+            $engine->syncDonBestLines();
+            $this->info('DonBest lines synced.');
+        } catch (\Throwable $e) {
+            $this->warn('DonBest sync skipped: ' . $e->getMessage());
+        }
         $this->info('Qualifying games for ' . ($date ?? 'today') . '...');
         $count = $engine->qualifyTodaysGames($date);
         $this->info("Evaluated {$count} team-games.");
