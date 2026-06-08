@@ -56,4 +56,10 @@ class MlbOddsTableLineSyncTest extends TestCase
         $this->assertTrue($svc->looksLikeMoneylineField('-124'));
         $this->assertTrue($svc->looksLikeMoneylineField('+140'));
     }
+
+    public function test_game_date_offsets_prefer_exact_day_first(): void
+    {
+        $svc = new MlbOddsTableLineSync();
+        $this->assertSame([0, 1, -1, 2], $svc->gameDateOffsetDays());
+    }
 }

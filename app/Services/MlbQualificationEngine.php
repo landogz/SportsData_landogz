@@ -44,9 +44,39 @@ class MlbQualificationEngine
             }
         }
 
+        $this->refreshQualifierMoneylinesForDate(
+            $date ? Carbon::parse($date)->format('Y-m-d') : now()->format('Y-m-d')
+        );
+
         Mlb2026PnLBoard::safeRefresh(2026);
 
         return $count;
+    }
+
+    /**
+     * Ensure mlb_qualifiers.moneyline matches mlb_games after odds sync.
+     */
+    public function refreshQualifierMoneylinesForDate(string $date): void
+    {
+        MlbQualifier::query()
+            ->whereDate('game_date', $date)
+            ->with('game')
+            ->get()
+            ->each(function (MlbQualifier $q) {
+                if (! $q->game) {
+                    return;
+                }
+                $ml = $q->site === 'home'
+                    ? $q->game->moneyline_home
+                    : $q->game->moneyline_away;
+                if ($ml === null) {
+                    return;
+                }
+                $ml = (int) $ml;
+                if ((int) ($q->moneyline ?? 0) !== $ml) {
+                    $q->forceFill(['moneyline' => $ml])->save();
+                }
+            });
     }
 
     private function evaluateTeam(MlbGame $game, string $teamId, string $site): void

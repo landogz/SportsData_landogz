@@ -3,6 +3,7 @@
 namespace App\Services\Mlb2026;
 
 use App\Models\MlbGame;
+use App\Models\MlbQualifier;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -91,6 +92,8 @@ class MlbOddsTableLineSync
                     ],
                     static fn ($v) => $v !== null
                 ));
+                $g->refresh();
+                $this->pushQualifierMoneylines($g);
                 $updated++;
             }
         }
@@ -219,24 +222,27 @@ class MlbOddsTableLineSync
     }
 
     /**
-     * Match mlb_games by team pair; odds datetime/label is often 1–2 days before game_date.
+     * Match mlb_games by team pair. Prefer the odds event calendar day, then ±1 day.
+     * Do not pick the latest future game in the window (that wrote lines to the wrong row).
+     *
+     * @return list<int>
      */
+    public function gameDateOffsetDays(): array
+    {
+        return [0, 1, -1, 2];
+    }
+
     private function findMlbGameForOddsEvent(string $date, string $homeAbbr, string $awayAbbr): ?MlbGame
     {
         $base = Carbon::parse($date, 'America/New_York')->startOfDay();
-        $best = null;
-        foreach ([-1, 0, 1, 2] as $offsetDays) {
+        foreach ($this->gameDateOffsetDays() as $offsetDays) {
             $try = $base->copy()->addDays($offsetDays)->format('Y-m-d');
-            $g = $this->findMlbGameOnDate($try, $homeAbbr, $awayAbbr);
-            if (! $g) {
-                continue;
-            }
-            if (! $best || $g->game_date->gt($best->game_date)) {
-                $best = $g;
+            if ($g = $this->findMlbGameOnDate($try, $homeAbbr, $awayAbbr)) {
+                return $g;
             }
         }
 
-        return $best;
+        return null;
     }
 
     private function findMlbGameOnDate(string $date, string $homeAbbr, string $awayAbbr): ?MlbGame
@@ -245,7 +251,7 @@ class MlbOddsTableLineSync
             ->whereDate('game_date', $date)
             ->where('home_team_id', $homeAbbr)
             ->where('away_team_id', $awayAbbr)
-            ->orderBy('game_time')
+            ->orderByDesc('game_time')
             ->first()
         ) {
             return $g;
@@ -255,8 +261,31 @@ class MlbOddsTableLineSync
             ->whereDate('game_date', $date)
             ->where('home_team_id', $awayAbbr)
             ->where('away_team_id', $homeAbbr)
-            ->orderBy('game_time')
+            ->orderByDesc('game_time')
             ->first();
+    }
+
+    /**
+     * Copy synced mlb_games moneylines onto qualifier rows for the board Line column.
+     */
+    public function pushQualifierMoneylines(MlbGame $game): void
+    {
+        $game->refresh();
+        MlbQualifier::query()
+            ->where('game_id', $game->id)
+            ->get()
+            ->each(function (MlbQualifier $q) use ($game) {
+                $ml = $q->site === 'home'
+                    ? $game->moneyline_home
+                    : $game->moneyline_away;
+                if ($ml === null) {
+                    return;
+                }
+                $ml = (int) $ml;
+                if ((int) ($q->moneyline ?? 0) !== $ml) {
+                    $q->forceFill(['moneyline' => $ml])->save();
+                }
+            });
     }
 
     /**
