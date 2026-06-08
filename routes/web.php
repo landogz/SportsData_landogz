@@ -190,6 +190,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/mlb2026/scrape', [App\Http\Controllers\Mlb2026Controller::class, 'scrape'])->name('mlb2026.scrape');
     Route::post('/mlb2026/requalify', [App\Http\Controllers\Mlb2026Controller::class, 'requalify'])->name('mlb2026.requalify');
     Route::post('/mlb2026/recertify-clear', [App\Http\Controllers\Mlb2026Controller::class, 'clearRecertify'])->name('mlb2026.recertify_clear');
+
+    Route::prefix('api/v1/mlb2026-admin')->name('api.v1.mlb2026-admin.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'index'])->name('index');
+        Route::get('panel', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'panel'])->name('panel');
+        Route::post('grid', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'store'])->name('grid.store');
+        Route::put('grid/{id}', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'update'])->name('grid.update');
+        Route::delete('grid/{id}', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'destroy'])->name('grid.destroy');
+        Route::post('issues', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'storeIssue'])->name('issues.store');
+        Route::delete('issues/{id}', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'destroyIssue'])->name('issues.destroy');
+        Route::post('import-qualifiers', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'importQualifiers'])->name('import');
+    });
 });
 
 

@@ -18,10 +18,10 @@ html{
   scroll-behavior:smooth;
 }
 :root{
-  --site-header-inner-h:52px;
-  --site-header-stack-h:108px;
-  --page-nav-h:48px;
-  --sticky-stack:calc(var(--site-header-stack-h) + var(--page-nav-h));
+  --matrix-header-band-h:72px;
+  --matrix-header-stack-h:116px;
+  --matrix-subnav-h:44px;
+  --sticky-stack:var(--matrix-header-stack-h);
   --touch-min:44px;
   --brown:#7B4A2D;--brown-dark:#5C3420;--brown-light:#A06040;
   --green:#2E7D32;--green-light:#4CAF50;--green-pale:#E8F5E9;
@@ -47,84 +47,75 @@ body{
 .nba-container{max-width:1460px!important;margin:0 auto;width:100%;overflow-x:clip}
 .row-cherry{background:#F3E5F5!important;border-left:4px solid var(--matrix-cherry)}
 
-/* HEADER */
-.site-header{background:#0D0D0D;padding:0;padding-top:env(safe-area-inset-top,0);position:sticky;top:0;z-index:200;border-bottom:3px solid var(--brown)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:var(--site-header-inner-h,52px);flex-shrink:0}
-.site-header-admin{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:4px 16px;background:#1a1a1a;border-top:1px solid #333}
-.site-header-admin .day-switch-bar{padding:0;background:transparent;border:none;flex-shrink:0}
-.site-header-admin .wl-admin-bar{padding:0;background:transparent;flex:1;min-width:0;gap:8px 12px}
-.site-header-admin .wl-admin-links{margin-left:auto}
-.site-header-admin .foe-hover-toggle{color:#ccc;margin-left:auto;flex-shrink:0;font-size:11px}
-.site-header-admin .foe-hover-toggle input{accent-color:var(--gold)}
-.site-header-admin .wl-cell{padding:4px 8px;min-height:32px;font-size:12px;min-width:30px}
-.site-header-admin .wl-section-label{font-size:9px;min-width:32px}
-.site-header-admin .day-switch-btn{padding:5px 14px;font-size:11px}
-.logo-zone{display:flex;align-items:center;gap:10px}
-.logo-badge{display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo-badge-img{width:40px;height:40px;object-fit:contain;display:block}
-@media (min-width:768px){.logo-badge-img{width:48px;height:48px}}
-.site-name{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:.5px;line-height:1}
-.site-sub{color:#aaa;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.nav-links{display:flex;gap:4px}
-.nav-links a{color:#ccc;font-size:12px;font-weight:500;text-decoration:none;padding:6px 10px;border-radius:4px;transition:.15s;letter-spacing:.3px}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.header-right{display:flex;align-items:center;gap:12px}
-.dropdown-btn{background:#1a1a1a;border:1px solid #333;color:#fff;padding:5px 12px;border-radius:4px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
-.dropdown-btn .arrow{font-size:8px;color:#F57C00}
-
-/* HERO BANNER */
-.hero-banner{background:#0D0D0D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect fill='%23111' width='100%25' height='100%25'/%3E%3Crect fill='%232a1200' y='70%25' width='100%25' height='30%25'/%3E%3C/svg%3E");padding:0;display:flex;align-items:stretch;position:relative;overflow:hidden;border-bottom:4px solid var(--brown)}
-.hero-left{padding:16px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:160px}
-.hero-yday{color:#aaa;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.hero-date{color:#fff;font-size:26px;font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1.1}
-.hero-day-toggle{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  margin-top:8px;
-  padding:7px 14px;
-  border-radius:999px;
-  border:1px solid var(--gold);
-  background:rgba(249,168,37,.08);
-  color:var(--gold);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.4px;
-  text-decoration:none;
-  transition:background .15s,color .15s,border-color .15s;
+/* MATRIX GLOBAL HEADER — v2.0 CH-1 */
+.matrix-global-header{
+  background:#0D0D0D;
+  padding-top:env(safe-area-inset-top,0);
+  position:sticky;
+  top:0;
+  z-index:200;
+  border-bottom:3px solid var(--brown);
 }
-.hero-day-toggle:hover{color:#fff;border-color:#fff;background:rgba(255,255,255,.1)}
-.hero-day-toggle__arrow{font-size:13px;line-height:1}
-.hero-left.hero-day-active .hero-day-toggle{background:rgba(249,168,37,.18);border-color:#fff;color:#fff}
-.hero-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px}
-.hero-logo-big{display:flex;flex-direction:column;align-items:center}
-.baseball-icon{width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.hero-brand-img{width:100%;height:100%;object-fit:contain;display:block}
-@media (min-width:768px){.baseball-icon{width:80px;height:80px}}
-.hero-brand{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;margin-top:4px}
-.hero-brand span{color:var(--gold)}
-.hero-sub{color:#aaa;font-size:10px;letter-spacing:2px}
-.hero-right{padding:16px 24px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-width:180px}
-.win-loss-box{display:flex;flex-direction:column;align-items:center;gap:6px}
-.win-loss-label{color:#aaa;font-size:11px;letter-spacing:1px;text-transform:uppercase}
-.win-loss-squares{display:flex;gap:6px}
-.wl-sq{width:44px;height:44px;border:2px solid #555;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-family:'Barlow Condensed',sans-serif;font-weight:700;cursor:pointer;transition:.15s}
-.wl-sq:hover{border-color:var(--gold)}
+.matrix-header-row{
+  display:grid;
+  grid-template-columns:minmax(140px,1fr) auto minmax(140px,1fr);
+  align-items:center;
+  gap:8px 12px;
+  padding:8px 16px;
+  min-height:var(--matrix-header-band-h,72px);
+}
+.mgh-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.mgh-yday-link{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.5px;text-decoration:none;text-transform:uppercase}
+.mgh-yday-link:hover{color:#fff;text-decoration:underline}
+.mgh-date{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;line-height:1.1}
+.mgh-today-live{color:#81C784;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
+.mgh-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.mgh-logo{width:52px;height:52px;object-fit:contain}
+.mgh-brand{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.6px}
+.mgh-brand span{color:var(--gold)}
+.mgh-sub{color:#888;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.mgh-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px}
+.mgh-wl{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.mgh-wl-label{color:#888;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.mgh-wl-squares{display:flex;gap:5px}
+.wl-sq{width:40px;height:40px;border:2px solid #555;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-family:'Barlow Condensed',sans-serif;font-weight:700}
 .win-sq{background:#1B5E20}
 .loss-sq{background:#7f0000}
-.win-loss-ytd{color:#888;font-size:10px;letter-spacing:1px;text-align:center}
-
-/* NAV BAR */
-.page-nav{background:var(--surface);border-bottom:2px solid var(--border);padding:0 20px;display:flex;align-items:center;gap:0;position:sticky;top:var(--site-header-stack-h,124px);z-index:100}
-.page-tabs{display:flex;gap:0}
-.page-tab{padding:10px 18px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);border-bottom:3px solid transparent;transition:.15s;letter-spacing:.2px;white-space:nowrap}
-.page-tab.active{color:var(--brown);border-bottom-color:var(--brown);font-weight:600}
-.page-tab:hover:not(.active){color:var(--text);background:#f8f4f0}
-.nav-spacer{flex:1}
-.page-nav-tools{display:flex;align-items:center;gap:12px;padding:0 0 0 10px;flex-wrap:wrap}
-.view-toggle{display:flex;background:#1a1a1a;border-radius:20px;padding:2px;gap:0}
-.view-btn{padding:5px 14px;border-radius:18px;border:none;cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.3px;transition:.2s;background:transparent;color:#aaa}
+.mgh-wl-ytd{color:#666;font-size:9px;letter-spacing:.5px}
+.matrix-header-flank{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 16px 8px;
+  border-top:1px solid #222;
+  background:#111;
+  flex-wrap:wrap;
+}
+.mgh-page-tabs{display:flex;gap:2px;flex-wrap:wrap}
+.mgh-page-tab{
+  padding:6px 12px;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+  color:#aaa;
+  border-radius:4px;
+  letter-spacing:.2px;
+  white-space:nowrap;
+  transition:.15s;
+}
+.mgh-page-tab.active,.mgh-page-tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.mgh-page-tab.active{background:var(--brown);color:#fff}
+.mgh-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+.view-toggle{display:flex;background:#1a1a1a;border-radius:6px;padding:2px;gap:0}
+.view-btn{padding:5px 12px;border-radius:4px;border:none;cursor:pointer;font-size:10px;font-weight:600;letter-spacing:.3px;transition:.2s;background:transparent;color:#aaa}
 .view-btn.active{background:var(--brown);color:#fff}
+.mgh-admin-toggle{color:#888;font-size:10px;cursor:pointer;background:none;border:1px solid #444;border-radius:4px;padding:4px 8px}
+.mgh-admin-toggle:hover{color:#fff;border-color:var(--gold)}
+.matrix-admin-drawer{display:none;background:#1a1a1a;border-top:1px solid #333;padding:10px 16px}
+.matrix-admin-drawer.open{display:block}
+.page-tab,.page-tabs{display:none}
+.page-nav{display:none}
 
 /* SUB NAV */
 .sub-nav{padding:8px 20px;display:flex;align-items:center;gap:12px;background:#faf7f3;border-bottom:1px solid var(--border)}
@@ -259,6 +250,7 @@ button.wl-cell:active{transform:scale(.96)}
 .team-row.row-orange:hover{background:var(--orange-pale);border-left-color:var(--orange)}
 .team-row.row-pink:hover{background:#FCE4EC;border-left-color:var(--matrix-pink)}
 .team-row.row-cream:hover{background:var(--matrix-cream);border-left-color:#C4A574}
+.team-row.row-grey:hover{background:#EEEEEE;border-left-color:#9E9E9E}
 .team-row.row-off:hover{background:#F5F5F5}
 .team-row.row-green:hover .team-logo-cell,
 .team-row.row-red:hover .team-logo-cell,
@@ -316,7 +308,27 @@ button.wl-cell:active{transform:scale(.96)}
 
 /* HOVER TOOLTIP */
 .hover-tooltip{display:none;position:absolute;background:#fff;border:1.5px solid var(--border);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:12px;z-index:300;min-width:220px;left:50px;top:calc(100% + 4px);font-size:12px;pointer-events:none}
+.hover-tooltip--nav{pointer-events:auto}
 .team-row:hover .hover-tooltip{display:block}
+.tooltip-divider{height:1px;background:var(--border);margin:8px 0}
+.tooltip-head--foe{color:var(--text2);font-size:13px}
+.tooltip-peer-block{display:grid;grid-template-columns:42px 1fr;gap:4px 10px;align-items:start;margin-bottom:4px}
+.tooltip-peer-abbr{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:var(--brown);padding-top:2px}
+.tooltip-peer-block--foe .tooltip-peer-abbr{color:var(--text2)}
+.tooltip-row--peer{font-size:11px}
+.tooltip-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)}
+.tooltip-nav-btn{flex:1;min-width:96px;padding:6px 10px;border:1px solid var(--brown);border-radius:6px;background:#fff;color:var(--brown);font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow Condensed',sans-serif}
+.tooltip-nav-btn:hover{background:var(--brown);color:#fff}
+.standings-tip-portal{min-width:240px;max-width:min(320px,calc(100vw - 24px))}
+.standings-tip-table{width:100%;border-collapse:collapse;font-size:11px}
+.standings-tip-table th,.standings-tip-table td{padding:4px 6px;text-align:center;border-bottom:1px solid #eee}
+.standings-tip-table th{font-weight:700;color:var(--brown);font-family:'Barlow Condensed',sans-serif}
+.standings-tip-table td:first-child{text-align:left;font-weight:600}
+.standings-leader td{font-weight:700}
+.standings-empty{color:var(--text2);font-style:italic;padding:4px 0}
+.team-row.row-green[data-team-id],.team-row.row-orange[data-team-id],.team-row.row-red[data-team-id],#leagueColTable .lcv-data-row{cursor:pointer}
+.matrix-focus-pulse{animation:matrixFocusPulse 1.2s ease-in-out 2;outline:2px solid var(--gold);outline-offset:2px}
+@keyframes matrixFocusPulse{0%,100%{outline-color:var(--gold)}50%{outline-color:var(--brown)}}
 .team-row:hover{z-index:20}
 .mlb-result-icon{width:38px;height:38px;object-fit:contain;display:block;margin:0 auto}
 .mlb-result-icon--push{height:44px;width:auto}
@@ -473,22 +485,59 @@ button.wl-cell:active{transform:scale(.96)}
 .mc-streaks-bar-team--away{justify-content:flex-start}
 .mc-streaks-bar-team--home{justify-content:flex-end}
 .mc-streaks-bar-team .team-logo,.mc-streaks-bar-team .team-logo-img{width:28px;height:32px}
-.mc-streaks-bar-mid{display:flex;align-items:center;justify-content:center;gap:6px;color:#FFD54F;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.mc-streaks-bar-mid{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:#FFD54F;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.mc-streaks-sync{background:#111;border:1px solid #444;color:#ccc;font-size:9px;font-weight:600;padding:3px 8px;border-radius:4px;cursor:pointer;letter-spacing:.3px;text-transform:none}
+.mc-streaks-sync:hover{color:#fff;border-color:var(--gold)}
+.mc-row--mrt-pipe .mc-cat-main{font-weight:700;color:var(--brown)}
 .mc-streaks-tri{
   width:26px;height:26px;border:1px solid #444;background:#1a1a1a;color:#FFD54F;
   font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
   transition:background .15s,color .15s;
 }
 .mc-streaks-tri:hover,.mc-streaks-tri.open{background:#222;color:#fff}
-.mc-black-box{display:none;background:#0d0d0d;border-top:1px solid #333;padding:10px 12px}
+.mc-black-box{
+  display:none;
+  background-color:var(--brown-dark);
+  background-image:url('https://sportsdata.com/img/nbaback.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border-top:3px solid var(--brown);
+  padding:10px 12px;
+  position:relative;
+}
+.mc-black-box::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(255,248,235,.72) 0%,rgba(245,230,210,.78) 100%);
+  pointer-events:none;
+}
 .mc-black-box.open{display:block}
-.mc-bb-row{display:grid;grid-template-columns:1fr 88px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #222;font-size:12px}
+.mc-bb-row{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:1fr 88px 1fr;
+  gap:8px;
+  align-items:center;
+  padding:5px 0;
+  border-bottom:1px solid rgba(123,74,45,.25);
+  font-size:12px;
+}
 .mc-bb-row:last-child{border-bottom:none}
-.mc-bb-mrt{text-align:center;font-weight:700;font-family:'Barlow Condensed',sans-serif}
+.mc-bb-mrt{text-align:center;font-weight:700;font-family:'Barlow Condensed',sans-serif;color:var(--brown-ink)}
 .mc-bb-mrt.pos{color:var(--matrix-orange)}
 .mc-bb-mrt.neg{color:var(--red)}
-.mc-bb-mrt.neu{color:#bbb}
-.mc-bb-cat{text-align:center;color:#fff;font-size:10px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.mc-bb-mrt.neu{color:#5C4A30}
+.mc-bb-cat{
+  text-align:center;
+  color:var(--brown);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.35px;
+  text-transform:uppercase;
+}
 .matchup-card[data-mc-mode="streaks"] .mc-val.pos,
 .matchup-card[data-mc-mode="streaks"] .mc-val.neg{background:transparent!important;padding:0}
 .matchup-card[data-mc-mode="streaks"] .mc-val.pos{color:var(--matrix-orange);font-weight:700}
@@ -503,7 +552,8 @@ button.wl-cell:active{transform:scale(.96)}
 .matchup-card.qc-congruence .mc-val.pos{color:var(--green)}
 .matchup-card.qc-congruence .mc-val.neg{color:var(--red)}
 /* QUAL PAGE */
-.qual-section{padding:16px 20px}
+.qual-section{padding:16px 20px;display:flex;flex-direction:column;align-items:center}
+.qual-section>.qual-scroll-outer,.qual-section>.dwb-section{align-self:stretch;width:100%}
 .qual-group-head{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;padding:10px 18px;border-radius:6px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
 .qgh-brown{background:var(--brown);color:#fff}
 .qgh-green{background:var(--green);color:#fff}
@@ -551,26 +601,89 @@ button.wl-cell:active{transform:scale(.96)}
 .dwb-section{background:#333;border-radius:8px;padding:14px;margin:16px 20px}
 .dwb-head{color:#FFD54F;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;margin-bottom:10px;letter-spacing:.5px}
 .dwb-grid{display:flex;gap:12px;flex-wrap:wrap}
-.dwb-card{background:#1a1a1a;border-radius:6px;padding:10px 14px;min-width:180px;border:1px solid #555}
-.dwb-team{display:flex;align-items:center;gap:6px;margin-bottom:8px}
-.dwb-name{color:#fff;font-weight:600;font-size:13px}
-.dwb-stat{display:flex;justify-content:space-between;font-size:11px;padding:2px 0;border-bottom:1px solid #333}
-.dwb-stat-label{color:#888}
-.dwb-stat-val{font-weight:600}
+.dwb-card{background:#1a1a1a;border-radius:8px;padding:12px 14px;min-width:220px;border:1px solid #555}
+.dwb-team{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #333}
+.dwb-name{color:#fff;font-weight:600;font-size:14px;flex:1}
+.dwb-ml{color:#FFD54F;font-size:12px;font-weight:700;margin-left:auto}
+.dwb-stat{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:11px;padding:6px 0;border-bottom:1px solid #2a2a2a}
+.dwb-stat-label{color:#aaa;font-weight:600;flex-shrink:0}
+.dwb-stat-cat{color:#777;font-weight:500;font-size:10px}
+.dwb-stat-val{font-weight:600;text-align:right;color:#f0f0f0;line-height:1.35}
+.dwb-stat-val--plain{color:#e8e8e8}
+.dwb-stat-val--sm{font-size:10px;color:#ccc}
+.dwb-stat-sub{color:#aaa;font-weight:500;font-size:10px;margin-left:3px}
+.dwb-stat-empty{color:#666}
+.dwb-stat-val--good .metric-box-pos{background:rgba(129,199,132,.2);color:#A5D6A7;border:1px solid rgba(129,199,132,.45)}
+.dwb-stat-val--bad .metric-box-neg{background:rgba(239,154,154,.15);color:#EF9A9A;border:1px solid rgba(239,154,154,.4)}
+.dwb-stat-val .metric-box{display:inline-block;padding:4px 8px;border-radius:4px;font-size:11px}
+.dwb-stat-val--plain .metric-box-pos{background:rgba(129,199,132,.15);color:#A5D6A7}
+.dwb-stat-val--plain .metric-box-neg{background:rgba(239,154,154,.12);color:#EF9A9A}
 .dwb-pos{color:#81C784}
 .dwb-neg{color:#EF9A9A}
-.dwb-ico{font-size:22px;margin-top:6px;display:block;text-align:right}
+.dwb-ico{font-size:22px;margin-top:8px;display:block;text-align:center}
 
-/* WHITE DOVES */
+/* WHITE DOVES — CH-5 Qualifications polish */
 .wd-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.wd-head--qual{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:6px;margin-bottom:8px}
-.wd-head--qual.wd-head--pure{background:var(--brown);color:#fff}
+.wd-head--qual{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:8px 22px;
+  border-radius:999px;
+  margin:0 auto 10px;
+  max-width:calc(100% - 24px);
+  transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.wd-head--qual.wd-head--pure{background:var(--brown);color:#fff;border:1px solid var(--brown-dark)}
+.wd-head--qual.wd-head--pure:hover{background:#6a3f26;box-shadow:0 2px 8px rgba(123,74,45,.25)}
 .wd-head--qual.wd-head--pure .wd-title{color:#fff}
-.wd-head--qual.wd-head--pure .qgh-core-streaks .qs-btn{color:#fff;border-color:rgba(255,255,255,.45)}
-.wd-head--qual.wd-head--good{background:var(--green-pale);border:1px solid var(--green)}
-.wd-head--qual.wd-head--bad{background:#1a1a1a;border:1px solid #333}
+.wd-head--qual.wd-head--good{background:var(--green-pale);border:1.5px solid var(--green)}
+.wd-head--qual.wd-head--good:hover{background:rgba(232,245,233,.95);box-shadow:0 2px 8px rgba(46,125,50,.12)}
+.wd-head--qual.wd-head--bad{background:#1a1a1a;border:1.5px solid #444}
+.wd-head--qual.wd-head--bad:hover{background:#252525;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .wd-head--qual.wd-head--bad .wd-title{color:#fff}
-.wd-head--qual.wd-head--bad .qgh-core-streaks .qs-btn{color:#fff;border-color:rgba(255,255,255,.4)}
+.qual-section--pure .pure-dove-note{margin:0 auto 8px;text-align:center;max-width:640px}
+.qual-section .qual-scroll-outer{margin-left:0;margin-right:0}
+.qual-section--good .team-row.grid-qual.row-orange:hover{background:rgba(255,243,224,.92);border-left-color:var(--orange)}
+.qual-section--bad .team-row.grid-qual.row-pink:hover{background:rgba(252,228,236,.95);border-left-color:var(--matrix-pink)}
+.qual-section--pure .team-row.grid-qual.row-pure:hover{background:rgba(123,74,45,.1);border-left-color:var(--brown)}
+.qual-plateau-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-left:4px;
+  min-width:16px;
+  height:16px;
+  padding:0 4px;
+  border-radius:999px;
+  background:var(--gold);
+  color:#1a1208;
+  font-size:10px;
+  font-weight:800;
+  line-height:1;
+  vertical-align:middle;
+}
+.qual-foe-hover .hover-tooltip.qual-foe-tip{display:none!important;visibility:hidden;pointer-events:none}
+#qual-foe-tip-portal{
+  position:fixed;
+  z-index:10050;
+  display:none;
+  min-width:240px;
+  max-width:min(300px,calc(100vw - 24px));
+  pointer-events:none;
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  font-size:12px;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+}
+#qual-foe-tip-portal .tooltip-head{font-size:13px;margin-bottom:8px}
+#qual-foe-tip-portal .tooltip-row{display:flex;justify-content:space-between;gap:20px;padding:2px 0;border-bottom:1px solid #f0ece6}
+#qual-foe-tip-portal .tooltip-cat{color:var(--text2)}
+.qual-foe-hover:hover .hover-tooltip,.qual-foe-hover.tooltip-open .hover-tooltip{display:none!important}
 .money-moves-sub{flex-wrap:wrap;gap:8px}
 .qual-ml-notice{color:var(--text2);font-size:11px;flex:1 1 100%;text-align:center;padding:4px 0}
 @media (min-width:769px){.qual-ml-notice{flex:1 1 auto;text-align:right;padding:0}}
@@ -579,10 +692,27 @@ button.wl-cell:active{transform:scale(.96)}
 .team-row.row-pure:hover{background:var(--green-pale);border-left-color:var(--green)}
 .team-row.row-orange:hover{background:var(--orange-pale);border-left-color:var(--orange)}
 .team-row.row-pink:hover{background:#FCE4EC;border-left-color:var(--matrix-pink)}
-.dwb-section.dwb-section--boys{background:#111;border-color:#333}
-.dwb-section--boys .dwb-head{color:#fff}
+.dwb-section.dwb-section--boys{
+  background:linear-gradient(180deg,#1a2744 0%,#111 100%);
+  border:1px solid #2a3a5c;
+  border-radius:10px;
+  margin:16px 0;
+  padding:14px 16px;
+}
+.dwb-section--boys .dwb-head{
+  color:#fff;
+  font-size:15px;
+  margin-bottom:12px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  display:inline-flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
 .qual-play-shrug{font-size:28px;line-height:1;text-align:center}
-.pure-dove-note{font-size:11px;color:var(--text2);font-style:italic;margin:0 0 8px;padding:0 4px}
+.pure-dove-note{font-size:11px;color:var(--text2);font-style:italic;margin:0 0 8px;padding:0 4px 0 0}
 .qual-metric-lbl{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .qual-metric-lbl--bad{color:var(--red)}
 .qual-metric-stack{display:flex;flex-direction:column;gap:6px}
@@ -603,9 +733,9 @@ button.wl-cell:active{transform:scale(.96)}
 }
 .qual-scroll-outer .div-header.grid-qual,
 .qual-scroll-outer .team-row.grid-qual{min-width:1080px}
-.qual-foe-hover{position:relative;cursor:help}
-.qual-foe-hover .hover-tooltip{display:none}
-.qual-foe-hover:hover .hover-tooltip,.qual-foe-hover.tooltip-open .hover-tooltip{display:block}
+.qual-foe-hover{position:relative;cursor:help;outline:none}
+.qual-foe-hover:focus-visible{box-shadow:0 0 0 2px var(--brown);border-radius:6px}
+.qual-foe-hover .hover-tooltip{display:none!important}
 .qual-dwb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){.qual-dwb-grid{grid-template-columns:1fr}}
 .qual-sortable{cursor:pointer;user-select:none}
@@ -712,7 +842,7 @@ button.wl-cell:active{transform:scale(.96)}
 /* STICKY SUB-NAV (matchup / qual) */
 .mlb2mins-sticky-sub{
   position:sticky;
-  top:var(--sticky-stack,104px);
+  top:var(--matrix-header-stack-h,116px);
   z-index:90;
   background:#faf7f3;
   border-bottom:1px solid var(--border);
@@ -860,7 +990,7 @@ button.wl-cell:active{transform:scale(.96)}
   .sub-nav{padding:8px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .sub-nav-pills{display:flex;flex-wrap:nowrap;gap:6px;min-width:min-content}
   .sub-pill{white-space:nowrap;flex-shrink:0}
-  .mlb2mins-sticky-sub{top:var(--sticky-stack,148px);padding:8px 12px}
+  .mlb2mins-sticky-sub{top:var(--matrix-header-stack-h,116px);padding:8px 12px}
   .tvf-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
   .board-scroll-hint,.lcv-scroll-hint{display:block}
@@ -904,6 +1034,9 @@ button.wl-cell:active{transform:scale(.96)}
   .qgh-core-streaks .qs-btn{min-height:36px;padding:6px 14px}
   .wd-head{flex-wrap:wrap}
   .wd-title{font-size:17px;line-height:1.2}
+  .wd-head--qual{margin:0 auto 10px;max-width:calc(100% - 16px);padding:8px 14px}
+  .qual-section .qual-scroll-outer{margin-left:0;margin-right:0}
+  .qual-section--pure .pure-dove-note{margin:0 auto 8px}
 
   .lcv-wrapper,.col-grid-outer,.tvf-wrapper,.matchup-section,.qual-section{padding:12px max(12px,env(safe-area-inset-right,12px)) 12px max(12px,env(safe-area-inset-left,12px))}
   .lcv-scroll-outer .lcv-table{min-width:560px;font-size:11px;display:block}
@@ -1024,94 +1157,93 @@ button.wl-cell:active{transform:scale(.96)}
 <body>
 <div class="nba-container">
 
-<!-- SITE HEADER -->
-<header class="site-header">
-  <div class="header-inner">
-    <div class="logo-zone">
-      <div class="logo-badge">
-        <img src="{{ asset('img/MLBorange.png') }}" alt="SportsData" class="logo-badge-img">
-      </div>
-      <div>
-        <div class="site-name">SportsData <span style="color:var(--gold)">Odds</span></div>
-        <div class="site-sub">.com</div>
-      </div>
-    </div>
-    <nav class="nav-links">
-      <a href="#">Home</a>
-      <a href="#">Odds</a>
-      <a href="#">CFB Playoffs</a>
-      <a href="#">CBB Madness</a>
-      <a href="#">NBA Fastbreak</a>
-      <a href="#">NFL Touchdown</a>
-      <a href="#">SDXperts</a>
-    </nav>
-    <div class="header-right">
-      <button class="dropdown-btn">2 Minutes <span class="arrow">&#9660;</span></button>
-      <button class="dropdown-btn">4 Core <span class="arrow">&#9660;</span></button>
-    </div>
-  </div>
- 
-</header>
-
-<!-- HERO BANNER -->
-<div class="hero-banner">
-  <div class="hero-left" id="heroDayToggle">
-    <div class="hero-yday" id="heroYdayLabel">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "Y'Day" : 'Today' }}</div>
-    <div class="hero-date" id="heroYday">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['yesterdayDateLabel'] ?? '') : ($mlb2minsTestData['todayDateLabel'] ?? $mlb2minsTestData['dateLabel'] ?? '') }}</div>
-    <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['yesterday'] ?? '#') : ($mlb2minsTestData['routes']['today'] ?? '#') }}" class="hero-day-toggle" id="ydayToggleLink" onclick="toggleDayView(event)">
+<!-- MATRIX GLOBAL HEADER — v2.0 CH-1 -->
+<header class="matrix-global-header" id="matrixGlobalHeader">
+  <div class="matrix-header-row">
+    <div class="mgh-left">
+      <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['yesterday'] ?? '#') : ($mlb2minsTestData['routes']['today'] ?? '#') }}" class="mgh-yday-link" id="ydayToggleLink" onclick="toggleDayView(event)">
+        {{ ($mlb2minsTestData['isViewingToday'] ?? true) ? "Y'Day" : 'Back to Today' }}
+      </a>
+      <div class="mgh-date" id="heroYday">{{ $mlb2minsTestData['dateLabel'] ?? $mlb2minsTestData['todayDateLabel'] ?? '' }}</div>
       @if($mlb2minsTestData['isViewingToday'] ?? true)
-        <span class="hero-day-toggle__arrow" aria-hidden="true">&larr;</span><span>Y'Day Results</span>
-      @else
-        <span class="hero-day-toggle__arrow" aria-hidden="true">&rarr;</span><span>Back to Today</span>
+        <span class="mgh-today-live" id="heroDateDisplay">Today Live</span>
       @endif
-    </a>
-  </div>
-  <div class="hero-center">
-    <div class="hero-logo-big">
-      <div class="baseball-icon">
-        <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="SportsData" class="hero-brand-img">
-      </div>
-      <div class="hero-brand">Sports<span>Data</span> Odds</div>
-      <div class="hero-sub">MLB 2026 MATRIX</div>
     </div>
-  </div>
-  <div class="hero-right">
-    <div class="win-loss-box">
-      <div class="win-loss-label">Wins &middot; Loss</div>
-      <div class="win-loss-squares">
-        <div class="wl-sq win-sq" id="globalWin">{{ (int) ($mlb2minsTestData['scoreboard']?->season_w ?? 0) }}</div>
-        <div class="wl-sq loss-sq" id="globalLoss">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</div>
-      </div>
-      <div class="win-loss-ytd">YTD 2026</div>
-      <div id="heroDateDisplay" class="hero-date-display">
-        @if($mlb2minsTestData['isViewingToday'] ?? true)
-        <span class="hero-today-badge">
-          <span class="hero-today-badge__live">Today Live</span>
-          <span class="hero-today-badge__date">{{ $mlb2minsTestData['dateLabel'] ?? $mlb2minsTestData['todayDateLabel'] ?? '' }}</span>
-        </span>
-        @else
-        <span style="color:#888;font-size:10px;letter-spacing:1px">{{ $mlb2minsTestData['dateLabel'] ?? '' }}</span>
-        @endif
+    <div class="mgh-center">
+      <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="SportsData Odds" class="mgh-logo">
+      <div class="mgh-brand">Sports<span>Data</span> Odds</div>
+      <div class="mgh-sub">MLB 2026 MATRIX</div>
+    </div>
+    <div class="mgh-right">
+      <div class="mgh-wl">
+        <div class="mgh-wl-label">Wins &middot; Loss</div>
+        <div class="mgh-wl-squares">
+          <div class="wl-sq win-sq" id="globalWin">{{ (int) ($mlb2minsTestData['scoreboard']?->season_w ?? 0) }}</div>
+          <div class="wl-sq loss-sq" id="globalLoss">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</div>
+        </div>
+        <div class="mgh-wl-ytd">YTD 2026</div>
       </div>
     </div>
   </div>
-</div>
-
-<!-- PAGE NAV -->
-<div class="page-nav">
-  <div class="page-tabs">
-    <div class="page-tab active" onclick="switchPage('mainboard',this)">Main Board</div>
-    <div class="page-tab" onclick="switchPage('matchup',this)">Matchup</div>
-    <div class="page-tab" onclick="switchPage('qualifications',this)">$Money Moves</div>
-  </div>
-  <div class="nav-spacer"></div>
-  <div class="page-nav-tools">
-    <div class="view-toggle" id="mainViewToggle">
-      <button class="view-btn active" onclick="setMainView('division',this)">Division View</button>
-      <button class="view-btn" onclick="setMainView('league',this)">League View</button>
+  <div class="matrix-header-flank">
+    <div class="mgh-page-tabs" role="tablist" aria-label="Matrix pages">
+      <div class="mgh-page-tab active" role="tab" onclick="switchPage('mainboard',this)">Main Board</div>
+      <div class="mgh-page-tab" role="tab" onclick="switchPage('matchup',this)">Matchup</div>
+      <div class="mgh-page-tab" role="tab" onclick="switchPage('qualifications',this)">Qualifications</div>
+    </div>
+    <div class="mgh-tools">
+      <div class="view-toggle" id="mainViewToggle">
+        <button class="view-btn active" onclick="setMainView('division',this)">Division View</button>
+        <button class="view-btn" onclick="setMainView('league',this)">Column Grid</button>
+      </div>
+      <label class="foe-hover-toggle" id="foeHoverWrap" style="display:flex;color:#aaa;font-size:10px;gap:6px;align-items:center" title="Column Grid: show team vs foe peer layout">
+        <input type="checkbox" id="foeHoverToggle"> Div peer hover
+      </label>
+      <button type="button" class="mgh-admin-toggle" id="matrixAdminToggle" onclick="toggleMatrixAdmin()">Admin W-L</button>
     </div>
   </div>
-</div>
+  <div class="matrix-admin-drawer" id="matrixAdminDrawer" aria-hidden="true">
+    <div class="wl-admin-bar" id="wlAdminBar">
+      <div class="wl-section">
+        <span class="wl-section-label" data-wl-period="daily">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'Today' : 'Daily' }}</span>
+        <div class="wl-pair">
+          <div class="wl-cell w" id="dailyW">{{ (int) ($mlb2minsTestData['pnl']['daily']['w'] ?? 0) }}</div>
+          <div class="wl-cell l" id="dailyL">{{ (int) ($mlb2minsTestData['pnl']['daily']['l'] ?? 0) }}</div>
+        </div>
+      </div>
+      <div class="wl-section">
+        <span class="wl-section-label">Weekly</span>
+        <div class="wl-pair">
+          <div class="wl-cell w" id="weeklyW">{{ (int) ($mlb2minsTestData['pnl']['weekly']['w'] ?? 0) }}</div>
+          <div class="wl-cell l" id="weeklyL">{{ (int) ($mlb2minsTestData['pnl']['weekly']['l'] ?? 0) }}</div>
+        </div>
+      </div>
+      <div class="wl-section">
+        <span class="wl-section-label">YTD</span>
+        <div class="wl-pair">
+          <div class="wl-cell w" id="ytdW">{{ (int) ($mlb2minsTestData['scoreboard']?->season_w ?? 0) }}</div>
+          <div class="wl-cell l" id="ytdL">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</div>
+        </div>
+      </div>
+      @php
+        $pnlDollars = (int) ($mlb2minsTestData['pnl']['seasonDollars'] ?? 0);
+        $pnlPrefix = $pnlDollars >= 0 ? '+' : '';
+      @endphp
+      <div class="wl-section">
+        <span class="wl-section-label" style="color:var(--gold)">P&amp;L</span>
+        <div class="wl-pair">
+          <div class="wl-cell" id="pnlDisplay" style="color:var(--gold);border-color:var(--gold)">{{ $pnlPrefix }}${{ number_format(abs($pnlDollars)) }}</div>
+        </div>
+      </div>
+      <div class="wl-admin-links">
+        <a href="{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? ($mlb2minsTestData['routes']['mlb2026Yesterday'] ?? '#') : ($mlb2minsTestData['routes']['mlb2026Today'] ?? '#') }}" class="ylink" style="color:var(--gold);font-size:11px">MLB 2026 Board</a>
+        <a href="{{ url('/mlb2026/admin') }}" class="ylink" style="color:#aaa;font-size:11px">Full Admin</a>
+      </div>
+    </div>
+    <span id="pnlDisplayLt21" class="hidden" aria-hidden="true"></span>
+    <span id="aq-pnl-all" class="hidden" aria-hidden="true"></span>
+  </div>
+</header>
 
 <!-- =============================== MAIN BOARD PAGE =============================== -->
 <div class="page-content active" id="page-mainboard">
@@ -1119,8 +1251,8 @@ button.wl-cell:active{transform:scale(.96)}
   <!-- DIVISION VIEW -->
   <div id="view-div-main">
     <div class="division-toolbar" id="divisionToolbar">
-      <button type="button" onclick="setDivisionExpand('collapse',this)">Collapse &#9660;</button>
-      <button type="button" class="active" onclick="setDivisionExpand('expanded',this)">Expanded</button>
+      <button type="button" class="active" onclick="setDivisionExpand('collapse',this)">Collapse &#9660;</button>
+      <button type="button" onclick="setDivisionExpand('expanded',this)">Expanded</button>
     </div>
     <p class="board-scroll-hint" aria-hidden="true">Swipe left/right for full board &rarr;</p>
     <div class="board-scroll-outer">
@@ -1176,129 +1308,20 @@ button.wl-cell:active{transform:scale(.96)}
   </div>
 </div>
 
-<!-- =============================== $MONEY MOVES PAGE =============================== -->
+<!-- =============================== QUALIFICATIONS PAGE =============================== -->
 <div class="page-content hidden" id="page-qualifications">
   <div class="sub-nav mlb2mins-sticky-sub money-moves-sub">
     <button class="sub-pill active" id="qual-core-btn" onclick="setQualView('core')">Core</button>
     <button class="sub-pill" id="qual-streaks-btn" onclick="setQualView('streaks')">MRT Streaks</button>
-    <span class="qual-ml-notice">Teams with ML -225 or more do not qualify</span>
+    <span class="qual-ml-notice">Teams with ML -225 or greater are auto-disqualified</span>
   </div>
-
-  @php
-    $qualDirPnl = $mlb2minsTestData['pnl']['directional'] ?? [];
-    $qualRbDaily = $mlb2minsTestData['pnl']['ratioBelowDaily'] ?? [];
-    $qualDaily = $mlb2minsTestData['pnl']['daily'] ?? [];
-    $qualWeekly = $mlb2minsTestData['pnl']['weekly'] ?? [];
-    $fmtMoney = fn ($n) => ($n >= 0 ? '+' : '-') . '$' . number_format(abs((int) $n));
-  @endphp
-
-  <div class="admin-panel grading-board" id="gradingBoardCore" data-grading-mode="core">
-    <div class="admin-title">Grading Profit &amp; Loss Scoreboard</div>
-    <div class="admin-grid">
-      <div class="admin-grid-stats">
-        <div class="admin-cell">
-          <div class="ac-label">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'Today' : 'Daily' }}</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-core-daily-w" onclick="adjustQual('daily','w')">0</button>
-            <button type="button" class="ac-l" id="aq-core-daily-l" onclick="adjustQual('daily','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-core-daily-m">{{ $fmtMoney($qualDaily['dollars'] ?? 0) }}</div>
-        </div>
-        <div class="admin-cell">
-          <div class="ac-label">Weekly</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-core-weekly-w" onclick="adjustQual('weekly','w')">0</button>
-            <button type="button" class="ac-l" id="aq-core-weekly-l" onclick="adjustQual('weekly','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-core-weekly-m">{{ $fmtMoney($qualWeekly['dollars'] ?? 0) }}</div>
-        </div>
-        <div class="admin-cell">
-          <div class="ac-label">YTD</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-core-ytd-w" onclick="adjustQual('ytd','w')">0</button>
-            <button type="button" class="ac-l" id="aq-core-ytd-l" onclick="adjustQual('ytd','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-core-ytd-m">{{ $fmtMoney($qualDirPnl['dollars'] ?? 0) }}</div>
-        </div>
-      </div>
-      <div class="admin-grid-pnl">
-        <div class="admin-cell">
-          <div class="ac-label" style="color:var(--gold)">P&amp;L (All)</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-core-pl2-w" onclick="adjustQual('pl2','w')">0</button>
-            <button type="button" class="ac-l" id="aq-core-pl2-l" onclick="adjustQual('pl2','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-core-pl2-m">{{ $fmtMoney($qualDirPnl['dollars'] ?? 0) }}</div>
-        </div>
-        <div class="admin-cell">
-          <div class="ac-label" style="color:var(--orange)">P&amp;L (&lt;2:1)</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-core-pl1-w" onclick="adjustQual('pl1','w')">0</button>
-            <button type="button" class="ac-l" id="aq-core-pl1-l" onclick="adjustQual('pl1','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-core-pl1-m">{{ $fmtMoney($qualRbDaily['dollars'] ?? 0) }}</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="admin-panel grading-board hidden" id="gradingBoardStreaks" data-grading-mode="streaks">
-    <div class="admin-title">Grading Profit &amp; Loss Scoreboard — MRT Streaks</div>
-    <div class="admin-grid">
-      <div class="admin-grid-stats">
-        <div class="admin-cell">
-          <div class="ac-label">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'Today' : 'Daily' }}</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-streak-daily-w" onclick="adjustQual('daily','w')">0</button>
-            <button type="button" class="ac-l" id="aq-streak-daily-l" onclick="adjustQual('daily','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-streak-daily-m">+$0</div>
-        </div>
-        <div class="admin-cell">
-          <div class="ac-label">Weekly</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-streak-weekly-w" onclick="adjustQual('weekly','w')">0</button>
-            <button type="button" class="ac-l" id="aq-streak-weekly-l" onclick="adjustQual('weekly','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-streak-weekly-m">+$0</div>
-        </div>
-        <div class="admin-cell">
-          <div class="ac-label">YTD</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-streak-ytd-w" onclick="adjustQual('ytd','w')">0</button>
-            <button type="button" class="ac-l" id="aq-streak-ytd-l" onclick="adjustQual('ytd','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-streak-ytd-m">+$0</div>
-        </div>
-      </div>
-      <div class="admin-grid-pnl">
-        <div class="admin-cell">
-          <div class="ac-label" style="color:var(--gold)">P&amp;L (All)</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-streak-pl2-w" onclick="adjustQual('pl2','w')">0</button>
-            <button type="button" class="ac-l" id="aq-streak-pl2-l" onclick="adjustQual('pl2','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-streak-pl2-m">+$0</div>
-        </div>
-        <div class="admin-cell">
-          <div class="ac-label" style="color:var(--orange)">P&amp;L (&lt;2:1)</div>
-          <div class="ac-vals">
-            <button type="button" class="ac-w" id="aq-streak-pl1-w" onclick="adjustQual('pl1','w')">0</button>
-            <button type="button" class="ac-l" id="aq-streak-pl1-l" onclick="adjustQual('pl1','l')">0</button>
-          </div>
-          <div class="ac-money" id="aq-streak-pl1-m">+$0</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="qualContent"></div>
 </div>
 
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=39"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=49"></script>
 </div>
 </body>
 </html>

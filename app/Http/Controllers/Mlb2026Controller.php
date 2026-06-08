@@ -8,6 +8,7 @@ use App\Models\MlbQualifier;
 use App\Models\MlbTeam;
 use App\Models\MlbTeamStats;
 use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
+use App\Services\Mlb2026Admin\Mlb2026AdminGridService;
 use App\Services\MlbQualificationEngine;
 use App\Services\MlbScheduleScraper;
 use Carbon\Carbon;
@@ -192,12 +193,34 @@ class Mlb2026Controller extends Controller
             ->pluck('team_nickname', 'team_id');
         $mlbStatsDataColumns = $this->mlbTeamStatsDataColumns();
 
+        $adminGridService = app(Mlb2026AdminGridService::class);
+        $viewDate = $from === $to ? $from : $to;
+        $wlPanel = $adminGridService->panelForViewDate($viewDate);
+        $adminGridBundle = $adminGridService->bundleForRange($from, $to);
+        $mlb2026AdminJsConfig = [
+            'from'     => $from,
+            'to'       => $to,
+            'viewDate' => $viewDate,
+            'bundle'   => $adminGridBundle,
+            'routes'   => [
+                'index'        => route('api.v1.mlb2026-admin.index'),
+                'panel'        => route('api.v1.mlb2026-admin.panel'),
+                'gridStore'    => route('api.v1.mlb2026-admin.grid.store'),
+                'gridUpdate'   => url('/api/v1/mlb2026-admin/grid'),
+                'gridDestroy'  => url('/api/v1/mlb2026-admin/grid'),
+                'issueStore'   => route('api.v1.mlb2026-admin.issues.store'),
+                'issueDestroy' => url('/api/v1/mlb2026-admin/issues'),
+                'import'       => route('api.v1.mlb2026-admin.import'),
+            ],
+        ];
+
         return view('auth.admin.mlb2026', compact(
             'from', 'to', 'teamCount', 'totalGames', 'finalGames', 'pendingGames',
             'withLines', 'firstDate', 'lastDate', 'rangeGames',
             'qualifiers', 'qualifierTotals', 'qualifierLedger',
             'mrtRows', 'mlbTeamStatsRows', 'mlbTeamLabels', 'mlbTeamNicknames',
-            'mlbStatsDataColumns', 'statsSeason'
+            'mlbStatsDataColumns', 'statsSeason',
+            'wlPanel', 'adminGridBundle', 'viewDate', 'mlb2026AdminJsConfig'
         ));
     }
 

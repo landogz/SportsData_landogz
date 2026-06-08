@@ -153,6 +153,82 @@
     @media (max-width: 575px) {
         .mlb-admin-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     }
+
+    /* Win-Loss header panel */
+    .mlb-wl-header-panel{
+        background:linear-gradient(180deg,#1a1a1a 0%,#0d0d0d 100%);
+        border:1px solid #333;
+        border-radius:10px;
+        padding:14px 18px;
+        margin-bottom:16px;
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        gap:12px 20px;
+    }
+    .mlb-wl-header-title{
+        font-family:'Barlow Condensed',sans-serif;
+        font-size:13px;
+        font-weight:700;
+        letter-spacing:.6px;
+        text-transform:uppercase;
+        color:#FFD54F;
+        margin-right:8px;
+    }
+    .mlb-wl-windows{display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:0}
+    .mlb-wl-window{
+        background:#111;
+        border:1px solid #444;
+        border-radius:8px;
+        padding:8px 12px;
+        min-width:100px;
+        text-align:center;
+    }
+    .mlb-wl-window--pnl{border-color:#FFD54F}
+    .mlb-wl-label{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+    .mlb-wl-pair{display:flex;gap:6px;justify-content:center}
+    .mlb-wl-w,.mlb-wl-l{
+        flex:1;
+        padding:4px 8px;
+        border-radius:4px;
+        font-weight:700;
+        font-size:15px;
+        font-family:'Barlow Condensed',sans-serif;
+    }
+    .mlb-wl-w{background:#2E7D32;color:#fff}
+    .mlb-wl-l{background:#C62828;color:#fff}
+    .mlb-wl-pnl-val{color:#FFD54F;font-weight:700;font-size:14px;font-family:'Barlow Condensed',sans-serif}
+    .mlb-admin-grid-card .mlb-card-header{background:#f5f0ea}
+    .mlb-grid-form-row td{vertical-align:middle}
+    .mlb-grid-form-row input,.mlb-grid-form-row select{font-size:12px}
+    .mlb-issue-panel{
+        background:#faf8f5;
+        border:1px solid #e8e0d6;
+        border-radius:8px;
+        padding:12px 14px;
+        margin-top:12px;
+    }
+    .mlb-issue-panel h6{font-weight:700;color:#7B4A2D;margin-bottom:10px}
+    .mlb-ctx-menu{
+        position:fixed;
+        z-index:1050;
+        display:none;
+        min-width:140px;
+        background:#fff;
+        border:1px solid #dee2e6;
+        border-radius:6px;
+        box-shadow:0 4px 16px rgba(0,0,0,.12);
+        padding:4px 0;
+    }
+    .mlb-ctx-menu button{
+        display:block;width:100%;text-align:left;border:0;background:transparent;
+        padding:8px 14px;font-size:13px;
+    }
+    .mlb-ctx-menu button:hover{background:#f8f9fa}
+    @media (max-width:768px){
+        .mlb-wl-windows{width:100%}
+        .mlb-wl-window{flex:1;min-width:calc(50% - 8px)}
+    }
 </style>
 
 <div class="container-fluid py-4">
@@ -181,6 +257,130 @@
                 <i class="fas fa-id-card me-1"></i> Qualifications
             </a>
         </div>
+    </div>
+
+    {{-- Win-Loss Panel — Admin Grid (CH-2 / Mjr + Rolan) --}}
+    <div class="mlb-wl-header-panel" id="mlbWlHeaderPanel" aria-label="Win-Loss panel">
+        <span class="mlb-wl-header-title"><i class="fas fa-chart-bar me-1"></i> Win-Loss Panel</span>
+        <div class="mlb-wl-windows">
+            <div class="mlb-wl-window">
+                <div class="mlb-wl-label">Daily</div>
+                <div class="mlb-wl-pair">
+                    <span class="mlb-wl-w" id="wlPanelDailyW">{{ (int) ($wlPanel['daily']['w'] ?? 0) }}</span>
+                    <span class="mlb-wl-l" id="wlPanelDailyL">{{ (int) ($wlPanel['daily']['l'] ?? 0) }}</span>
+                </div>
+            </div>
+            <div class="mlb-wl-window">
+                <div class="mlb-wl-label">Weekly</div>
+                <div class="mlb-wl-pair">
+                    <span class="mlb-wl-w" id="wlPanelWeeklyW">{{ (int) ($wlPanel['weekly']['w'] ?? 0) }}</span>
+                    <span class="mlb-wl-l" id="wlPanelWeeklyL">{{ (int) ($wlPanel['weekly']['l'] ?? 0) }}</span>
+                </div>
+            </div>
+            <div class="mlb-wl-window">
+                <div class="mlb-wl-label">YTD</div>
+                <div class="mlb-wl-pair">
+                    <span class="mlb-wl-w" id="wlPanelYtdW">{{ (int) ($wlPanel['ytd']['w'] ?? 0) }}</span>
+                    <span class="mlb-wl-l" id="wlPanelYtdL">{{ (int) ($wlPanel['ytd']['l'] ?? 0) }}</span>
+                </div>
+            </div>
+            <div class="mlb-wl-window mlb-wl-window--pnl">
+                <div class="mlb-wl-label" style="color:#FFD54F">P&amp;L</div>
+                <div class="mlb-wl-pnl-val" id="wlPanelPnl">{{ $wlPanel['pnl']['display'] ?? '0-0 +$0' }}</div>
+            </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-sm btn-outline-warning" id="mlbAdminImportBtn" title="Import settled qualifiers into grid">
+                <i class="fas fa-file-import me-1"></i> Import Qualifiers
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="mlbAdminRefreshBtn">
+                <i class="fas fa-sync me-1"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="mlb-card mlb-admin-grid-card mb-3">
+        <div class="mlb-card-header">
+            <h5 class="mb-0"><i class="fas fa-table me-2"></i> Admin Grid — Manual W-L Entry</h5>
+        </div>
+        <div class="p-3">
+            <div class="table-responsive">
+                <table class="mlb-table table table-sm align-middle mb-0" id="mlbAdminGridTable" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Team</th>
+                            <th>Section</th>
+                            <th>Tab</th>
+                            <th>Core W-L</th>
+                            <th>MRT W-L</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mlbAdminGridBody"></tbody>
+                    <tfoot>
+                        <tr class="mlb-grid-form-row table-light" id="mlbAdminGridEditRow">
+                            <td><input type="date" class="form-control form-control-sm" id="gridEntryDate" value="{{ $viewDate ?? $from }}"></td>
+                            <td><select class="form-select form-select-sm" id="gridEntryTeam"><option value="">—</option></select></td>
+                            <td><select class="form-select form-select-sm" id="gridEntrySection"></select></td>
+                            <td><select class="form-select form-select-sm" id="gridEntryTab"></select></td>
+                            <td><input type="text" class="form-control form-control-sm" id="gridEntryCoreWl" placeholder="5-2" maxlength="24"></td>
+                            <td><input type="text" class="form-control form-control-sm" id="gridEntryMrtWl" placeholder="4-1" maxlength="24"></td>
+                            <td class="text-nowrap">
+                                <button type="button" class="btn btn-sm btn-success" id="gridEntrySaveBtn"><i class="fas fa-save"></i> Save</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="gridEntryCancelBtn">Cancel</button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="mlb-issue-panel" id="mlbIssuePanel">
+                <h6><i class="fas fa-exclamation-circle me-1"></i> Issue Log</h6>
+                <div class="row g-2 align-items-end">
+                    <div class="col-6 col-md-2"><label class="form-label small mb-0">Date</label><input type="date" class="form-control form-control-sm" id="issueDate" value="{{ $viewDate ?? $from }}"></div>
+                    <div class="col-6 col-md-2"><label class="form-label small mb-0">Team</label><select class="form-select form-select-sm" id="issueTeam"><option value="">—</option></select></div>
+                    <div class="col-6 col-md-2"><label class="form-label small mb-0">Section</label><select class="form-select form-select-sm" id="issueSection"></select></div>
+                    <div class="col-6 col-md-1"><label class="form-label small mb-0">Tab</label><select class="form-select form-select-sm" id="issueTab"></select></div>
+                    <div class="col-4 col-md-1"><label class="form-label small mb-0">Core</label><input type="text" class="form-control form-control-sm" id="issueCoreWl" maxlength="24"></div>
+                    <div class="col-4 col-md-1"><label class="form-label small mb-0">MRT</label><input type="text" class="form-control form-control-sm" id="issueMrtWl" maxlength="24"></div>
+                    <div class="col-12 col-md-2"><label class="form-label small mb-0">Description</label><input type="text" class="form-control form-control-sm" id="issueDescription" placeholder="Change notes"></div>
+                    <div class="col-6 col-md-1">
+                        <label class="form-label small mb-0">Display?</label>
+                        <select class="form-select form-select-sm" id="issueDisplayChange">
+                            <option value="0">N</option>
+                            <option value="1">Y</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-1">
+                        <button type="button" class="btn btn-sm btn-warning w-100" id="issueSaveBtn"><i class="fas fa-flag"></i> Issue</button>
+                    </div>
+                </div>
+                <div class="table-responsive mt-3">
+                    <table class="mlb-table table table-sm mb-0" id="mlbAdminIssuesTable" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Team</th>
+                                <th>Section</th>
+                                <th>Tab</th>
+                                <th>Core</th>
+                                <th>MRT</th>
+                                <th>Description</th>
+                                <th>Disp</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="mlbAdminIssuesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mlb-ctx-menu" id="mlbAdminCtxMenu" role="menu" aria-hidden="true">
+        <button type="button" data-action="edit">Edit</button>
+        <button type="button" data-action="delete">Delete</button>
+        <button type="button" data-action="issue">Log Issue</button>
     </div>
 
     <ul class="nav nav-tabs mlb-admin-tabs" id="mlb2026AdminTabs" role="tablist">
@@ -681,11 +881,15 @@
     </div>{{-- mlb-tab-content-wrap --}}
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script>
+window.__MLB2026_ADMIN__ = @json($mlb2026AdminJsConfig);
+</script>
 @endsection
 
 @push('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+<script src="/js/modules/mlb2026-admin-grid.js?v=2"></script>
 <script>
 (function () {
     function mlbErrorMessage(e, fallback) {

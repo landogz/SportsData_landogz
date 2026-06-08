@@ -7,6 +7,7 @@ use App\Models\MlbQualifier;
 use App\Models\MlbTeam;
 use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
 use App\Services\Mlb2026\Mlb2026PnLBoard;
+use App\Services\Mlb2026\MlbMrtWaterfallService;
 use App\Services\Mlb2026\MlbQualificationRules;
 use App\Services\Mlb2026\MlbTeamAbbr;
 use Carbon\Carbon;
@@ -42,7 +43,7 @@ class Mlb2minsTestDataService
         }
 
         return Cache::remember(
-            'mlb2mins_test:v4:' . $viewDate,
+            'mlb2mins_test:v5:' . $viewDate,
             now()->addSeconds(60),
             fn () => $this->buildPayload($ctx, $viewDate)
         );
@@ -87,6 +88,7 @@ class Mlb2minsTestDataService
             'teams' => $teams,
             'divisionsOrder' => $this->divisionOrder($teams),
             'mainBoard' => $mainBoard,
+            'divisionStandings' => $this->buildDivisionStandings(2026),
             'qualifications' => $qualifications,
             'viewDate' => $viewDate,
             'calendarToday' => $ctx['today'],
@@ -176,6 +178,100 @@ class Mlb2minsTestDataService
     }
 
     /**
+     * Division standings for CH-3 header hover (season W-L + GB from final games).
+     *
+     * @return array<string, list<array{team_id: string, name: string, abbr: string, w: int, l: int, pct: string, gb: string, streak: string}>>
+     */
+    private function buildDivisionStandings(int $seasonYear): array
+    {
+        $teams = MlbTeam::query()->get()->keyBy('team_id');
+        $records = [];
+
+        $games = MlbGame::query()
+            ->where('is_final', true)
+            ->whereYear('game_date', $seasonYear)
+            ->get(['home_team_id', 'away_team_id', 'result_home', 'result_away']);
+
+        foreach ($games as $game) {
+            foreach ([
+                ['tid' => $game->home_team_id, 'res' => $game->result_home],
+                ['tid' => $game->away_team_id, 'res' => $game->result_away],
+            ] as $side) {
+                $tid = (string) ($side['tid'] ?? '');
+                if ($tid === '' || $side['res'] === 'P' || $side['res'] === null) {
+                    continue;
+                }
+                if (! isset($records[$tid])) {
+                    $records[$tid] = ['w' => 0, 'l' => 0];
+                }
+                if ($side['res'] === 'W') {
+                    $records[$tid]['w']++;
+                } elseif ($side['res'] === 'L') {
+                    $records[$tid]['l']++;
+                }
+            }
+        }
+
+        if ($records === []) {
+            return [];
+        }
+
+        $byDiv = [];
+        foreach ($records as $tid => $rec) {
+            $team = $teams->get($tid);
+            if (! $team) {
+                continue;
+            }
+            $div = (string) ($team->division ?? '');
+            if ($div === '') {
+                continue;
+            }
+            $w = (int) $rec['w'];
+            $l = (int) $rec['l'];
+            $byDiv[$div][] = [
+                'team_id' => $tid,
+                'name' => (string) $team->name,
+                'abbr' => MlbTeamAbbr::canonical($team->abbreviation, $team->name),
+                'w' => $w,
+                'l' => $l,
+                'pct' => $w + $l > 0 ? number_format($w / ($w + $l), 3) : '.000',
+                'gb' => '—',
+                'streak' => '—',
+            ];
+        }
+
+        $out = [];
+        foreach (self::DIVISION_ORDER as $div) {
+            if (empty($byDiv[$div])) {
+                continue;
+            }
+            usort($byDiv[$div], static function (array $a, array $b): int {
+                $pctA = $a['w'] + $a['l'] > 0 ? $a['w'] / ($a['w'] + $a['l']) : 0;
+                $pctB = $b['w'] + $b['l'] > 0 ? $b['w'] / ($b['w'] + $b['l']) : 0;
+                if ($pctB !== $pctA) {
+                    return $pctB <=> $pctA;
+                }
+
+                return $b['w'] <=> $a['w'];
+            });
+            $leaderW = $byDiv[$div][0]['w'];
+            $leaderL = $byDiv[$div][0]['l'];
+            foreach ($byDiv[$div] as $i => &$row) {
+                if ($i === 0) {
+                    $row['gb'] = '—';
+                    continue;
+                }
+                $gb = (($leaderW - $row['w']) + ($row['l'] - $leaderL)) / 2;
+                $row['gb'] = number_format(max(0, $gb), 1);
+            }
+            unset($row);
+            $out[$div] = $byDiv[$div];
+        }
+
+        return $out;
+    }
+
+    /**
      * @param array<string, array{name: string, div: string}> $teams
      * @return list<string>
      */
@@ -221,6 +317,10 @@ class Mlb2minsTestDataService
                 'homeDayWeek' => $homeQ?->day_record ?? '0-0',
                 'awaySiteDay' => $awayQ?->day_site_record ?? '0-0',
                 'homeSiteDay' => $homeQ?->day_site_record ?? '0-0',
+                'awayGameNum' => $awayQ?->game_number_record ?? '0-0',
+                'homeGameNum' => $homeQ?->game_number_record ?? '0-0',
+                'awaySeriesMrtPipe' => $awayQ?->mrt_dual_display ?? null,
+                'homeSeriesMrtPipe' => $homeQ?->mrt_dual_display ?? null,
                 'gameNumber' => (int) ($game->game_number_in_series ?? 1),
                 'gameDesc' => ($game->score_away !== null && $game->score_home !== null)
                     ? ((int) $game->score_away) . '-' . ((int) $game->score_home) . ' Game ' . ((int) ($game->game_number_in_series ?? 1))
@@ -325,8 +425,75 @@ class Mlb2minsTestDataService
             'gameDesc' => $gameDesc,
             'direction' => $q->direction,
             'lane' => $q->direction,
+            'recertify' => (bool) $q->recertify_flag,
+            'goodCatCore' => $this->resolveFirstQualCategory($q, true, false),
+            'badCatCore' => $this->resolveFirstQualCategory($q, false, false),
+            'goodCatMrt' => $this->resolveFirstQualCategory($q, true, true),
+            'badCatMrt' => $this->resolveFirstQualCategory($q, false, true),
             'gameResult' => $q->teamResultCode(),
         ];
+    }
+
+    /**
+     * First positive or negative category — matches qualification engine (not display-string guess).
+     *
+     * @return array{key: string, label: string, val: string}|null
+     */
+    private function resolveFirstQualCategory(MlbQualifier $q, bool $wantPositive, bool $useMrt): ?array
+    {
+        $defs = [
+            ['key' => 'dayWk', 'label' => 'Day/Week', 'core' => $q->day_record, 'mrtKey' => 'dayWeek'],
+            ['key' => 'siteDy', 'label' => 'Site Day', 'core' => $q->day_site_record, 'mrtKey' => 'siteDay'],
+            ['key' => 'gameNum', 'label' => 'Game Number', 'core' => $q->game_number_record, 'mrtKey' => 'gameNum'],
+            ['key' => 'serSite', 'label' => 'Series Site', 'core' => $q->series_site_record, 'mrtKey' => 'seriesSite'],
+        ];
+
+        $mrtJson = is_array($q->category_mrt_json) ? $q->category_mrt_json : [];
+        $waterfall = app(MlbMrtWaterfallService::class);
+
+        foreach ($defs as $def) {
+            if ($useMrt && $q->qualifies_mrt) {
+                $panel = $mrtJson[$def['mrtKey']] ?? null;
+                if (! is_array($panel) || ! $waterfall->mrtPanelQualifies($panel)) {
+                    continue;
+                }
+                $pol = $waterfall->mrtPanelPolarity($panel);
+                if ($wantPositive && ($pol['positive'] ?? false)) {
+                    return [
+                        'key' => $def['key'],
+                        'label' => $def['label'],
+                        'val' => (string) ($panel['display'] ?? ''),
+                    ];
+                }
+                if (! $wantPositive && ($pol['negative'] ?? false)) {
+                    return [
+                        'key' => $def['key'],
+                        'label' => $def['label'],
+                        'val' => (string) ($panel['display'] ?? ''),
+                    ];
+                }
+
+                continue;
+            }
+
+            if ($useMrt) {
+                continue;
+            }
+
+            $raw = strip_tags((string) ($def['core'] ?? ''));
+            if (! preg_match('/(\d+)\s*-\s*(\d+)/', $raw, $m)) {
+                continue;
+            }
+            $core = MlbQualificationRules::coreCategory((int) $m[1], (int) $m[2]);
+            if ($wantPositive && $core['positive']) {
+                return ['key' => $def['key'], 'label' => $def['label'], 'val' => $raw];
+            }
+            if (! $wantPositive && $core['negative']) {
+                return ['key' => $def['key'], 'label' => $def['label'], 'val' => $raw];
+            }
+        }
+
+        return null;
     }
 
     private function resolveGameResult(MlbGame $game, ?MlbQualifier $q, string $side): ?string
