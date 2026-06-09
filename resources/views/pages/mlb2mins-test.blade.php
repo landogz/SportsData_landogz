@@ -730,34 +730,43 @@ button.wl-cell:active{transform:scale(.96)}
 .grading-panel-grid{
   display:flex;
   flex-direction:column;
+  align-items:stretch;
   gap:8px;
-  max-width:300px;
+  width:100%;
+  max-width:200px;
 }
 .grading-panel-grid .admin-cell{
-  display:grid;
-  grid-template-columns:72px 1fr;
-  grid-template-rows:auto auto;
-  align-items:center;
-  gap:4px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
   padding:10px 12px;
 }
 .grading-panel-grid .ac-label{
-  grid-column:1;
-  grid-row:1;
   text-align:left;
-  margin:0;
+  margin:0 0 2px;
+  font-size:10px;
+  letter-spacing:.8px;
 }
 .grading-panel-grid .ac-vals{
-  grid-column:2;
-  grid-row:1;
-  justify-content:flex-end;
+  display:flex;
+  gap:6px;
+  justify-content:flex-start;
+  width:100%;
+}
+.grading-panel-grid .ac-vals .ac-w,
+.grading-panel-grid .ac-vals .ac-l{
+  flex:0 0 auto;
+  min-width:44px;
+  text-align:center;
 }
 .grading-panel-grid .ac-money{
-  grid-column:1 / -1;
-  grid-row:2;
   text-align:left;
   margin-top:0;
-  padding-left:2px;
+  padding-left:0;
+}
+.grading-panel-grid .ac-pnl-line{
+  text-align:left;
 }
 @media (max-width:768px){
   .grading-board{margin:10px 12px 12px;padding:12px}
@@ -1146,6 +1155,12 @@ button.wl-cell:active{transform:scale(.96)}
     gap:8px;
     width:100%;
   }
+  .grading-panel-grid{
+    display:flex !important;
+    flex-direction:column !important;
+    grid-template-columns:unset;
+    max-width:100%;
+  }
   .admin-grid-pnl{
     display:grid;
     grid-template-columns:repeat(2,1fr);
@@ -1398,10 +1413,10 @@ button.wl-cell:active{transform:scale(.96)}
       </div>
     </div>
     <div class="grading-panel" id="qualGradingPanelToday" data-grading-panel="today">
-      <div class="grading-panel-grid admin-grid-stats"></div>
+      <div class="grading-panel-grid"></div>
     </div>
     <div class="grading-panel hidden" id="qualGradingPanelYday" data-grading-panel="yday">
-      <div class="grading-panel-grid admin-grid-stats"></div>
+      <div class="grading-panel-grid"></div>
     </div>
   </div>
   <div id="qualContent"></div>
@@ -1410,7 +1425,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=54"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=55"></script>
 </div>
 </body>
 </html>
