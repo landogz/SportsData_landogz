@@ -724,19 +724,8 @@ button.wl-cell:active{transform:scale(.96)}
   min-height:36px;
 }
 .grading-board-tabs button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
-.grading-board-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.grading-edit-btn{
-  padding:7px 14px;border:1px solid var(--brown);border-radius:999px;background:#fff;
-  color:var(--brown);font-size:11px;font-weight:700;cursor:pointer;
-  font-family:'Barlow Condensed',sans-serif;letter-spacing:.4px;min-height:36px;
-}
-.grading-edit-btn:hover{background:var(--brown);color:#fff}
 .ac-w--ro,.ac-l--ro{display:inline-flex;align-items:center;justify-content:center;cursor:default}
 .ac-pnl-line{font-size:11px;font-weight:700;color:var(--gold);margin-top:2px}
-.wl-modal-grid{display:grid;gap:10px}
-.wl-modal-row{display:grid;grid-template-columns:72px 1fr 1fr 1fr;gap:8px;align-items:center}
-.wl-modal-row label{font-size:11px;font-weight:700;color:#555;margin:0}
-.wl-modal-row input{width:100%;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-size:13px}
 .grading-panel.hidden{display:none}
 .grading-panel-grid{
   display:flex;
@@ -1403,12 +1392,9 @@ button.wl-cell:active{transform:scale(.96)}
   <div class="grading-board" id="qualGradingBoard">
     <div class="grading-board-head">
       <span class="grading-board-title">Grading Metrics</span>
-      <div class="grading-board-actions">
-        <div class="grading-board-tabs" id="qualGradingTabs">
-          <button type="button" class="active" data-grading-tab="today" onclick="setQualGradingTab('today',this)">Today</button>
-          <button type="button" data-grading-tab="yday" onclick="setQualGradingTab('yday',this)">Y&rsquo;Day</button>
-        </div>
-        <button type="button" class="grading-edit-btn" id="qualGradingEditBtn" onclick="openQualGradingModal()">Edit W-L</button>
+      <div class="grading-board-tabs" id="qualGradingTabs">
+        <button type="button" class="active" data-grading-tab="today" onclick="setQualGradingTab('today',this)">Today</button>
+        <button type="button" data-grading-tab="yday" onclick="setQualGradingTab('yday',this)">Y&rsquo;Day</button>
       </div>
     </div>
     <div class="grading-panel" id="qualGradingPanelToday" data-grading-panel="today">
@@ -1421,28 +1407,10 @@ button.wl-cell:active{transform:scale(.96)}
   <div id="qualContent"></div>
 </div>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-<script>
-(function(){
-  if(window.toastr){
-    toastr.options={closeButton:true,progressBar:true,positionClass:'toast-top-right',timeOut:3500};
-  }
-  const t=document.querySelector('meta[name="csrf-token"]');
-  const token=t?t.getAttribute('content'):'';
-  if(token&&window.axios){
-    axios.defaults.headers.common['X-CSRF-TOKEN']=token;
-    axios.defaults.headers.common['X-Requested-With']='XMLHttpRequest';
-    axios.defaults.headers.common['Accept']='application/json';
-  }
-})();
-</script>
-<script src="/js/modules/mlb2mins-test-board.js?v=53"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=54"></script>
 </div>
 </body>
 </html>

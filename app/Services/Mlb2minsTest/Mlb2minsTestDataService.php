@@ -122,7 +122,6 @@ class Mlb2minsTestDataService
                 'mlb2026Yesterday' => route('mlb2026.index', ['date' => 'yesterday']),
                 'qualToday' => route('mlb2026.qualifications'),
                 'qualYesterday' => route('mlb2026.qualifications', ['date' => 'yesterday']),
-                'adminPanelSave' => route('api.v1.mlb2026-admin.panel.save'),
             ],
         ];
     }
