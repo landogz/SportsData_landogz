@@ -35,11 +35,13 @@ Production board (Phase 2): `/mlb2026`
 - Series MRT pipe row shown only in MRT/Streaks mode
 - MRT sidecar: independent left/right triangles + **Both** / **Close** sync (CH-4 partial)
 
-### $Money Moves (Qualifications tab)
+### Qualifications tab
 - **Restored** classic dove table layout (user preference):
-  - Pure Doves → White Doves (Good) → White Doves (Bad) → Dirty White Boys
+  - Pure Doves → White Doves (Good) → White Doves (Bad) → Dirty White Balls
+- Columns: Team · Line · Day Week · Site Day · **Foe** · Good/Bad · Series MRT · Series Site · Play (Game Number removed — same data as Good/Bad center)
+- **Grading Metrics** panel with **Today** / **Y'Day** tabs (Daily · Weekly · YTD · P&L click-to-grade)
 - Matchup-style event cards remain on **Matchup** page only
-- Core / MRT sub-nav; grading P&L stays in header admin drawer (CH-2)
+- Core / MRT sub-nav; header admin drawer retained (CH-2)
 - Hard exclusion: ML ≤ -225 auto-disqualified (engine)
 
 ## Queued (not in this pass)

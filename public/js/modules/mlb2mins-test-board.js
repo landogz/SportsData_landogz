@@ -1,4 +1,4 @@
-﻿// ================================================================
+// ================================================================
 // DATA (from Laravel / database via __MLB2MINS_TEST__)
 // ================================================================
 const runtimeMlbData = window.__MLB2MINS_TEST__ || {};
@@ -725,6 +725,11 @@ function applySnapshotData(data){
   }
   if(data.scoreboard)applyScoreboard(data.scoreboard);
   if(data.pnl)runtimeMlbData.pnl=data.pnl;
+  if(data.pnlToday)runtimeMlbData.pnlToday=data.pnlToday;
+  if(data.pnlYesterday)runtimeMlbData.pnlYesterday=data.pnlYesterday;
+  if(data.pnl||data.pnlToday||data.pnlYesterday){
+    applyScoreboard(data.scoreboard||runtimeMlbData.scoreboard);
+  }
   if(currentPage==='matchup')buildMatchupPage();
   if(currentPage==='qualifications')buildMoneyMovesPage(currentQualMode);
   if(currentMainView==='league'&&!document.getElementById('view-col-league')?.classList.contains('hidden')){
@@ -1560,18 +1565,22 @@ const emptyQualBucket=()=>({
   daily:{w:0,l:0,dollars:0},
   weekly:{w:0,l:0,dollars:0},
   ytd:{w:0,l:0,dollars:0},
-  pl1:{w:0,l:0,dollars:0},
-  pl2:{w:0,l:0,dollars:0},
+  pnl:{w:0,l:0,dollars:0},
 });
 
-const qualState={core:emptyQualBucket(),streaks:emptyQualBucket()};
+const emptyQualGrading=()=>({today:emptyQualBucket(),yday:emptyQualBucket()});
+
+const qualState={core:emptyQualGrading(),streaks:emptyQualGrading()};
+let qualGradingTab='today';
 let qualGoodSort={col:'good',dir:-1};
 let qualBadSort={col:'bad',dir:1};
 let qualPureSort={col:'good',dir:-1};
 
 function qualSortKey(entry,col){
-  if(col==='good')return entry.sortGood!=null?Number(entry.sortGood):parseWlRatioSort(entry.gameNum);
-  if(col==='bad')return entry.sortBad!=null?Number(entry.sortBad):parseWlRatioSort(entry.gameNum);
+  const goodVal=entry.goodCatCore?.val||entry.goodCatMrt?.val||entry.gameNum;
+  const badVal=entry.badCatCore?.val||entry.badCatMrt?.val||entry.gameNum;
+  if(col==='good')return entry.sortGood!=null?Number(entry.sortGood):parseWlRatioSort(goodVal);
+  if(col==='bad')return entry.sortBad!=null?Number(entry.sortBad):parseWlRatioSort(badVal);
   if(col==='team')return String(TEAMS[entry.team]?.name||entry.team||'');
   return 0;
 }
@@ -1622,21 +1631,40 @@ function readMoneyFromDom(id){
   return(neg?-1:1)*parseInt(m[1].replace(/,/g,''),10);
 }
 
+function seedQualBucket(bucket,pnlSlice,scoreboard){
+  const sb=scoreboard||{};
+  const dir=runtimeMlbData.pnl?.directional||{};
+  bucket.daily.w=Number(pnlSlice?.daily?.w??0);
+  bucket.daily.l=Number(pnlSlice?.daily?.l??0);
+  bucket.daily.dollars=Number(pnlSlice?.daily?.dollars??0);
+  bucket.weekly.w=Number(pnlSlice?.weekly?.w??0);
+  bucket.weekly.l=Number(pnlSlice?.weekly?.l??0);
+  bucket.weekly.dollars=Number(pnlSlice?.weekly?.dollars??0);
+  bucket.ytd.w=Number(sb.season_w??dir.w??0);
+  bucket.ytd.l=Number(sb.season_l??dir.l??0);
+  bucket.ytd.dollars=Number(dir.dollars??0);
+  bucket.pnl.w=bucket.daily.w;
+  bucket.pnl.l=bucket.daily.l;
+  bucket.pnl.dollars=bucket.daily.dollars;
+}
+
 function initQualStateFromDom(){
   const read=(id)=>{const el=document.getElementById(id);return el?parseInt(el.textContent,10)||0:0;};
-  qualState.core.daily.w=read('dailyW');
-  qualState.core.daily.l=read('dailyL');
-  qualState.core.weekly.w=read('weeklyW');
-  qualState.core.weekly.l=read('weeklyL');
-  qualState.core.ytd.w=read('ytdW');
-  qualState.core.ytd.l=read('ytdL');
-  const pnl=runtimeMlbData.pnl||{};
-  qualState.core.daily.dollars=Number(pnl.daily?.dollars??0);
-  qualState.core.weekly.dollars=Number(pnl.weekly?.dollars??0);
-  qualState.core.ytd.dollars=Number(pnl.directional?.dollars??0);
-  qualState.core.pl1.dollars=Number(pnl.ratioBelowDaily?.dollars??0);
-  qualState.core.pl2.dollars=Number(pnl.directional?.dollars??0);
+  const pnlToday=runtimeMlbData.pnlToday||runtimeMlbData.pnl||{};
+  const pnlYday=runtimeMlbData.pnlYesterday||{};
+  const sb=runtimeMlbData.scoreboard||{};
+  seedQualBucket(qualState.core.today,pnlToday,sb);
+  seedQualBucket(qualState.core.yday,pnlYday,sb);
+  seedQualBucket(qualState.streaks.today,pnlToday,sb);
+  seedQualBucket(qualState.streaks.yday,pnlYday,sb);
+  qualState.core.today.daily.w=read('dailyW')||qualState.core.today.daily.w;
+  qualState.core.today.daily.l=read('dailyL')||qualState.core.today.daily.l;
+  qualState.core.today.weekly.w=read('weeklyW')||qualState.core.today.weekly.w;
+  qualState.core.today.weekly.l=read('weeklyL')||qualState.core.today.weekly.l;
+  qualState.core.today.ytd.w=read('ytdW')||qualState.core.today.ytd.w;
+  qualState.core.today.ytd.l=read('ytdL')||qualState.core.today.ytd.l;
   syncWlUi();
+  renderQualGradingBoard();
 }
 
 function formatQualMoney(n){
@@ -1645,16 +1673,18 @@ function formatQualMoney(n){
 }
 
 function syncWlUi(){
+  const today=qualState.core.today;
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
-  set('dailyW',qualState.core.daily.w);
-  set('dailyL',qualState.core.daily.l);
-  set('weeklyW',qualState.core.weekly.w);
-  set('weeklyL',qualState.core.weekly.l);
-  set('ytdW',qualState.core.ytd.w);
-  set('ytdL',qualState.core.ytd.l);
-  set('globalWin',qualState.core.ytd.w);
-  set('globalLoss',qualState.core.ytd.l);
+  set('dailyW',today.daily.w);
+  set('dailyL',today.daily.l);
+  set('weeklyW',today.weekly.w);
+  set('weeklyL',today.weekly.l);
+  set('ytdW',today.ytd.w);
+  set('ytdL',today.ytd.l);
+  set('globalWin',today.ytd.w);
+  set('globalLoss',today.ytd.l);
   refreshPnlDisplays();
+  syncQualGradingUi();
 }
 
 function formatPnLText(stats){
@@ -1681,16 +1711,80 @@ function qualGradingMode(){
   return currentPage==='qualifications'?currentQualMode:'core';
 }
 
+function setQualGradingTab(tab,btn){
+  qualGradingTab=tab==='yday'?'yday':'today';
+  document.querySelectorAll('#qualGradingTabs button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.querySelectorAll('[data-grading-panel]').forEach(p=>{
+    p.classList.toggle('hidden',p.getAttribute('data-grading-panel')!==qualGradingTab);
+  });
+  syncQualGradingUi();
+}
+window.setQualGradingTab=setQualGradingTab;
+
+function gradingMetricCells(tabKey,bucket){
+  const tab=tabKey==='yday'?'yday':'today';
+  const periods=[
+    {key:'daily',label:'Daily'},
+    {key:'weekly',label:'Weekly'},
+    {key:'ytd',label:'YTD'},
+    {key:'pnl',label:'P&amp;L',gold:true},
+  ];
+  return periods.map(p=>{
+    const stat=bucket[p.key]||{w:0,l:0,dollars:0};
+    const money=formatQualMoney(stat.dollars);
+    const lblStyle=p.gold?' style="color:var(--gold)"':'';
+    return`<div class="admin-cell">
+      <div class="ac-label"${lblStyle}>${p.label}</div>
+      <div class="ac-vals">
+        <button type="button" class="ac-w" id="qg-${tab}-${p.key}-w" onclick="adjustQual('${p.key}','w')">${stat.w}</button>
+        <button type="button" class="ac-l" id="qg-${tab}-${p.key}-l" onclick="adjustQual('${p.key}','l')">${stat.l}</button>
+      </div>
+      <div class="ac-money" id="qg-${tab}-${p.key}-$">${money}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderQualGradingBoard(){
+  const todayPanel=document.querySelector('#qualGradingPanelToday .grading-panel-grid');
+  const ydayPanel=document.querySelector('#qualGradingPanelYday .grading-panel-grid');
+  if(!todayPanel||!ydayPanel)return;
+  const mode=qualGradingMode();
+  todayPanel.innerHTML=gradingMetricCells('today',qualState[mode].today);
+  ydayPanel.innerHTML=gradingMetricCells('yday',qualState[mode].yday);
+  syncQualGradingUi();
+}
+
+function syncQualGradingUi(){
+  const mode=qualGradingMode();
+  ['today','yday'].forEach(tab=>{
+    const bucket=qualState[mode][tab];
+    ['daily','weekly','ytd','pnl'].forEach(period=>{
+      const stat=bucket[period]||{w:0,l:0,dollars:0};
+      const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+      set(`qg-${tab}-${period}-w`,stat.w);
+      set(`qg-${tab}-${period}-l`,stat.l);
+      set(`qg-${tab}-${period}-$`,formatQualMoney(stat.dollars));
+    });
+  });
+}
+
 function adjustQual(period,wl,mult){
   const mode=qualGradingMode();
-  const bucket=qualState[mode];
+  const bucket=qualState[mode]?.[qualGradingTab];
   if(!bucket||!bucket[period])return;
   const n=Math.max(1,parseInt(mult,10)||1);
   bucket[period][wl]+=n;
   const delta=QUAL_STAKE*n;
   bucket[period].dollars+=wl==='w'?delta:-delta;
+  if(period==='daily'&&qualGradingTab==='today'){
+    bucket.pnl.w=bucket.daily.w;
+    bucket.pnl.l=bucket.daily.l;
+    bucket.pnl.dollars=bucket.daily.dollars;
+  }
   syncWlUi();
 }
+window.adjustQual=adjustQual;
 
 function qualPlateauBadge(entry){
   if(!entry?.recertify)return '';
@@ -1892,22 +1986,6 @@ function formatQualMetricCell(entry,section,mode){
   return`<div class="qual-metric-lbl">${escapeHtml(hit.label)}</div>${formatStatCell(hit.val,ctx,QUAL_CAT_KEYS.indexOf(hit.key))}${qualPlateauBadge(entry)}`;
 }
 
-function qualGameNumCell(entry,mode){
-  const ctx=rowStatCtx([entry.dayWk,entry.siteDy,entry.gameNum,entry.serMRT,entry.serSite],mode);
-  const raw=String(entry.gameNum??'').trim();
-  const desc=String(entry.gameDesc??'').trim();
-  const wlMatch=raw.match(/^(\d+\s*-\s*\d+)/);
-  let inner;
-  if(wlMatch){
-    const wl=wlMatch[1].replace(/\s/g,'');
-    const label=raw.slice(wlMatch[0].length).trim()||desc;
-    inner=`${formatStatCell(wl,ctx,2)}${label?` <span class="qual-game-lbl">${escapeHtml(label)}</span>`:''}${qualPlateauBadge(entry)}`;
-  }else{
-    inner=`${formatStatCell(entry.gameNum,ctx,2)}${qualPlateauBadge(entry)}`;
-  }
-  return`<div class="team-cell">${inner}</div>`;
-}
-
 function qualPlayCell(entry,playKind){
   if(playKind==='foe'){
     const foe=entry.foe;
@@ -1937,11 +2015,10 @@ function renderMoneyMovesRow(entry,mode,section){
     <div class="team-cell">${formatML(ml)}</div>
     <div class="team-cell">${escapeHtml(qualViewDayLabel())}</div>
     <div class="team-cell stat-val">${formatStatCell(siteDy,ctx,1)}</div>
+    ${formatQualFoeCell(entry,mode)}
     <div class="game-desc qual-good-col">${formatQualMetricCell(entry,section,mode)}</div>
-    ${qualGameNumCell(entry,mode)}
     <div class="team-cell">${formatStatCell(serMRT,ctx,3)}</div>
     <div class="team-cell stat-val">${formatStatCell(serSite,ctx,4)}</div>
-    ${formatQualFoeCell(entry,mode)}
     ${qualPlayCell(entry,playKind)}
   </div>`;
 }
@@ -1973,11 +2050,10 @@ function qualTableHeader(section,mode){
     <span class="col-label" style="${lblStyle}">Line</span>
     <span class="col-label" style="${lblStyle}">Day Week</span>
     <span class="col-label" style="${lblStyle}">Site Day</span>
+    <span class="col-label" style="${lblStyle}">Foe</span>
     <span class="col-label qual-sortable" style="${lblStyle}" onclick="toggleQualSort('${section}','${sortCol}')">${catCol}${qualSortMark(section,sortCol)}</span>
-    <span class="col-label" style="${lblStyle}">Game Number</span>
     <span class="col-label" style="${lblStyle}">Series MRT</span>
     <span class="col-label" style="${lblStyle}">Series Site</span>
-    <span class="col-label" style="${lblStyle}">Foe</span>
     <span class="col-label" style="${lblStyle}">Play</span>
   </div>`;
 }
@@ -2010,11 +2086,6 @@ function renderDwbCard(entry,mode){
   const pos=dwbResolvedCat(entry,true,mode);
   const neg=dwbResolvedCat(entry,false,mode);
   const ctx=rowStatCtx([dayWk,siteDy,gameNum,serMRT,serSite],mode);
-  const gameNumRaw=String(gameNum??'').trim();
-  const gameNumWl=gameNumRaw.match(/^(\d+\s*-\s*\d+)/);
-  const gameNumLine=gameNumWl
-    ?`${formatStatCell(gameNumWl[1].replace(/\s/g,''),ctx,2)}${gameNumRaw.slice(gameNumWl[0].length).trim()?` <span class="dwb-stat-sub">${escapeHtml(gameNumRaw.slice(gameNumWl[0].length).trim())}</span>`:''}`
-    :formatStatCell(gameNum,ctx,2);
   return`<div class="dwb-card">
     <div class="dwb-team">
       ${teamLogo(team)}
@@ -2023,7 +2094,6 @@ function renderDwbCard(entry,mode){
     </div>
     <div class="dwb-stat"><span class="dwb-stat-label">Day Week</span><span class="dwb-stat-val dwb-stat-val--plain">${escapeHtml(qualViewDayLabel())}</span></div>
     <div class="dwb-stat"><span class="dwb-stat-label">Site Day</span><span class="dwb-stat-val dwb-stat-val--plain">${formatStatCell(siteDy,ctx,1)||escapeHtml(siteDy||'\u2014')}</span></div>
-    <div class="dwb-stat"><span class="dwb-stat-label">Game Number</span><span class="dwb-stat-val dwb-stat-val--plain">${gameNumLine}</span></div>
     <div class="dwb-stat dwb-stat--good">
       <span class="dwb-stat-label">Good${pos?.label?` <span class="dwb-stat-cat">(${escapeHtml(pos.label)})</span>`:''}</span>
       <span class="dwb-stat-val dwb-stat-val--good">${formatDwbStatLine(pos,true,ctx)}</span>
@@ -2136,6 +2206,7 @@ function switchPage(page,el){
     matchupBuilt=true;
   }
   if(page==='qualifications'){
+    renderQualGradingBoard();
     buildMoneyMovesPage(currentQualMode);
     qualBuilt=true;
   }
@@ -2186,6 +2257,7 @@ function setQualView(mode){
   currentQualMode=mode;
   document.getElementById('qual-core-btn')?.classList.toggle('active',mode==='core');
   document.getElementById('qual-streaks-btn')?.classList.toggle('active',mode==='streaks');
+  renderQualGradingBoard();
   buildMoneyMovesPage(mode);
   requestAnimationFrame(updateStickyLayout);
 }
@@ -2207,21 +2279,24 @@ function applyScoreboard(sb){
   const ratioDaily=pnl.ratioBelowDaily||{};
   const dir=pnl.directional||{};
 
-  qualState.core.daily.w=Number(daily.w??0);
-  qualState.core.daily.l=Number(daily.l??0);
-  qualState.core.daily.dollars=Number(daily.dollars??0);
-  qualState.core.weekly.w=Number(weekly.w??0);
-  qualState.core.weekly.l=Number(weekly.l??0);
-  qualState.core.weekly.dollars=Number(weekly.dollars??0);
-  qualState.core.ytd.w=Number(dir.w??sb?.season_w??0);
-  qualState.core.ytd.l=Number(dir.l??sb?.season_l??0);
-  qualState.core.ytd.dollars=Number(dir.dollars??0);
-  qualState.core.pl1.w=Number(ratioDaily.w??0);
-  qualState.core.pl1.l=Number(ratioDaily.l??0);
-  qualState.core.pl1.dollars=Number(ratioDaily.dollars??0);
-  qualState.core.pl2.w=Number(dir.w??0);
-  qualState.core.pl2.l=Number(dir.l??0);
-  qualState.core.pl2.dollars=Number(dir.dollars??0);
+  const pnlToday=runtimeMlbData.pnlToday||pnl;
+  const pnlYday=runtimeMlbData.pnlYesterday||{};
+  seedQualBucket(qualState.core.today,pnlToday,sb);
+  seedQualBucket(qualState.core.yday,pnlYday,sb);
+  seedQualBucket(qualState.streaks.today,pnlToday,sb);
+  seedQualBucket(qualState.streaks.yday,pnlYday,sb);
+  qualState.core.today.daily.w=Number(daily.w??qualState.core.today.daily.w);
+  qualState.core.today.daily.l=Number(daily.l??qualState.core.today.daily.l);
+  qualState.core.today.daily.dollars=Number(daily.dollars??qualState.core.today.daily.dollars);
+  qualState.core.today.weekly.w=Number(weekly.w??qualState.core.today.weekly.w);
+  qualState.core.today.weekly.l=Number(weekly.l??qualState.core.today.weekly.l);
+  qualState.core.today.weekly.dollars=Number(weekly.dollars??qualState.core.today.weekly.dollars);
+  qualState.core.today.ytd.w=Number(dir.w??sb?.season_w??0);
+  qualState.core.today.ytd.l=Number(dir.l??sb?.season_l??0);
+  qualState.core.today.ytd.dollars=Number(dir.dollars??0);
+  qualState.core.today.pnl.w=qualState.core.today.daily.w;
+  qualState.core.today.pnl.l=qualState.core.today.daily.l;
+  qualState.core.today.pnl.dollars=qualState.core.today.daily.dollars;
 
   syncWlUi();
 }

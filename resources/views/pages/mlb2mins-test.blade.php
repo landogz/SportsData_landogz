@@ -688,7 +688,79 @@ button.wl-cell:active{transform:scale(.96)}
 .qual-ml-notice{color:var(--text2);font-size:11px;flex:1 1 100%;text-align:center;padding:4px 0}
 @media (min-width:769px){.qual-ml-notice{flex:1 1 auto;text-align:right;padding:0}}
 .ac-money{font-size:12px;font-weight:700;color:var(--gold);text-align:center;margin-top:6px;font-family:'Barlow Condensed',sans-serif}
-.grading-board.hidden{display:none}
+.grading-board{
+  margin:12px 20px 14px;
+  padding:14px 16px;
+  background:#f0ece6;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.grading-board-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 14px;
+  margin-bottom:12px;
+}
+.grading-board-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--brown);
+  letter-spacing:.3px;
+}
+.grading-board-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.grading-board-tabs button{
+  padding:7px 16px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#fff;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:.4px;
+  min-height:36px;
+}
+.grading-board-tabs button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+.grading-panel.hidden{display:none}
+.grading-panel-grid{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-width:300px;
+}
+.grading-panel-grid .admin-cell{
+  display:grid;
+  grid-template-columns:72px 1fr;
+  grid-template-rows:auto auto;
+  align-items:center;
+  gap:4px 12px;
+  padding:10px 12px;
+}
+.grading-panel-grid .ac-label{
+  grid-column:1;
+  grid-row:1;
+  text-align:left;
+  margin:0;
+}
+.grading-panel-grid .ac-vals{
+  grid-column:2;
+  grid-row:1;
+  justify-content:flex-end;
+}
+.grading-panel-grid .ac-money{
+  grid-column:1 / -1;
+  grid-row:2;
+  text-align:left;
+  margin-top:0;
+  padding-left:2px;
+}
+@media (max-width:768px){
+  .grading-board{margin:10px 12px 12px;padding:12px}
+  .grading-panel-grid{max-width:100%}
+}
 .team-row.row-pure:hover{background:var(--green-pale);border-left-color:var(--green)}
 .team-row.row-orange:hover{background:var(--orange-pale);border-left-color:var(--orange)}
 .team-row.row-pink:hover{background:#FCE4EC;border-left-color:var(--matrix-pink)}
@@ -726,13 +798,13 @@ button.wl-cell:active{transform:scale(.96)}
 .wd-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text)}
 .div-header.grid-qual,
 .team-row.grid-qual{
-  grid-template-columns:68px 52px 64px 68px minmax(88px,1fr) 68px 88px 96px 96px 72px 68px;
+  grid-template-columns:68px 52px 64px 68px 72px minmax(100px,1.2fr) 88px 96px 68px;
   column-gap:12px;
   padding-left:18px;
   padding-right:18px;
 }
 .qual-scroll-outer .div-header.grid-qual,
-.qual-scroll-outer .team-row.grid-qual{min-width:1080px}
+.qual-scroll-outer .team-row.grid-qual{min-width:920px}
 .qual-foe-hover{position:relative;cursor:help;outline:none}
 .qual-foe-hover:focus-visible{box-shadow:0 0 0 2px var(--brown);border-radius:6px}
 .qual-foe-hover .hover-tooltip{display:none!important}
@@ -1021,10 +1093,10 @@ button.wl-cell:active{transform:scale(.96)}
   .div-block.collapsed .div-header.grid-main{grid-template-columns:36px 1fr;min-height:40px;padding:8px 10px}
 
   .qual-scroll-outer .div-header.grid-qual,
-  .qual-scroll-outer .team-row.grid-qual{min-width:920px}
+  .qual-scroll-outer .team-row.grid-qual{min-width:780px}
   .div-header.grid-qual,
   .team-row.grid-qual{
-    grid-template-columns:60px 54px 64px 68px minmax(96px,1fr) 60px 96px 104px 60px 52px;
+    grid-template-columns:60px 54px 64px 68px 60px minmax(88px,1fr) 88px 96px 52px;
     column-gap:10px;
     padding-left:12px;
     padding-right:12px;
@@ -1315,13 +1387,28 @@ button.wl-cell:active{transform:scale(.96)}
     <button class="sub-pill" id="qual-streaks-btn" onclick="setQualView('streaks')">MRT Streaks</button>
     <span class="qual-ml-notice">Teams with ML -225 or greater are auto-disqualified</span>
   </div>
+  <div class="grading-board" id="qualGradingBoard">
+    <div class="grading-board-head">
+      <span class="grading-board-title">Grading Metrics</span>
+      <div class="grading-board-tabs" id="qualGradingTabs">
+        <button type="button" class="active" data-grading-tab="today" onclick="setQualGradingTab('today',this)">Today</button>
+        <button type="button" data-grading-tab="yday" onclick="setQualGradingTab('yday',this)">Y&rsquo;Day</button>
+      </div>
+    </div>
+    <div class="grading-panel" id="qualGradingPanelToday" data-grading-panel="today">
+      <div class="grading-panel-grid admin-grid-stats"></div>
+    </div>
+    <div class="grading-panel hidden" id="qualGradingPanelYday" data-grading-panel="yday">
+      <div class="grading-panel-grid admin-grid-stats"></div>
+    </div>
+  </div>
   <div id="qualContent"></div>
 </div>
 
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=49"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=50"></script>
 </div>
 </body>
 </html>

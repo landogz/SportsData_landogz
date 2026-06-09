@@ -56,6 +56,8 @@
     });
   }
 
+  let panelBusy = false;
+
   function updatePanel(panel) {
     if (!panel) return;
     const set = (id, v) => {
@@ -68,8 +70,83 @@
     set('wlPanelWeeklyL', panel.weekly?.l);
     set('wlPanelYtdW', panel.ytd?.w);
     set('wlPanelYtdL', panel.ytd?.l);
+    set('wlPanelPnlW', panel.pnl?.w);
+    set('wlPanelPnlL', panel.pnl?.l);
     const pnlEl = document.getElementById('wlPanelPnl');
     if (pnlEl) pnlEl.textContent = panel.pnl?.display || '0-0 +$0';
+
+    document.querySelectorAll('[data-wl-period]').forEach((win) => {
+      const key = win.getAttribute('data-wl-period');
+      const block = panel[key];
+      win.classList.toggle('mlb-wl-window--manual', !!block?.manual);
+    });
+  }
+
+  async function adjustPanelMetric(period, field, delta, value) {
+    if (!routes.panelMetric || panelBusy) return;
+    panelBusy = true;
+    try {
+      const res = await axios.put(
+        routes.panelMetric,
+        {
+          view_date: cfg.viewDate || cfg.from,
+          period,
+          field,
+          delta,
+          value: value !== undefined && value !== null ? value : undefined,
+        },
+        { headers: csrfHeaders() }
+      );
+      if (res.data?.status) {
+        updatePanel(res.data.data);
+        if (bundle) bundle.panel = res.data.data;
+        toastOk('Win-Loss updated.');
+      }
+    } catch (e) {
+      toastErr(apiErr(e, 'Panel update failed.'));
+    } finally {
+      panelBusy = false;
+    }
+  }
+
+  async function promptPanelValue(period, field, current) {
+    const label = field === 'w' ? 'Wins' : 'Losses';
+    const periodLabel = period.charAt(0).toUpperCase() + period.slice(1);
+    if (window.Swal) {
+      const r = await Swal.fire({
+        title: `Edit ${periodLabel} ${label}`,
+        input: 'number',
+        inputValue: current,
+        inputAttributes: { min: 0, step: 1 },
+        showCancelButton: true,
+        confirmButtonText: 'Save',
+      });
+      if (!r.isConfirmed || r.value === '' || r.value === null) return;
+      await adjustPanelMetric(period, field, 0, parseInt(r.value, 10) || 0);
+      return;
+    }
+    const raw = window.prompt(`Enter ${periodLabel} ${label}:`, String(current));
+    if (raw === null) return;
+    await adjustPanelMetric(period, field, 0, Math.max(0, parseInt(raw, 10) || 0));
+  }
+
+  function bindPanelEdit() {
+    document.querySelectorAll('.wl-panel-edit').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const period = btn.getAttribute('data-period');
+        const field = btn.getAttribute('data-field');
+        if (!period || !field) return;
+        const delta = e.shiftKey ? -1 : 1;
+        adjustPanelMetric(period, field, delta);
+      });
+      btn.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        const period = btn.getAttribute('data-period');
+        const field = btn.getAttribute('data-field');
+        if (!period || !field) return;
+        promptPanelValue(period, field, parseInt(btn.textContent, 10) || 0);
+      });
+    });
   }
 
   function gridRowHtml(row) {
@@ -405,6 +482,7 @@
     applyBundle(bundle);
     resetEditForm();
     bindEvents();
+    bindPanelEdit();
     initContextMenu();
   }
 

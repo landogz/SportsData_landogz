@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Mlb2026Admin\StoreMlb2026AdminGridEntryRequest;
 use App\Http\Requests\Mlb2026Admin\StoreMlb2026AdminIssueRequest;
+use App\Http\Requests\Mlb2026Admin\UpdateMlb2026AdminPanelMetricRequest;
 use App\Services\Mlb2026Admin\Mlb2026AdminGridService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -31,17 +32,43 @@ class Mlb2026AdminGridController extends Controller
 
     public function panel(Request $request): JsonResponse
     {
-        $viewDate = $request->get('view_date', now()->format('Y-m-d'));
-        try {
-            $viewDate = Carbon::parse($viewDate)->format('Y-m-d');
-        } catch (\Throwable $e) {
-            $viewDate = now()->format('Y-m-d');
-        }
+        $viewDate = $this->parseViewDate($request->get('view_date'));
 
         return response()->json([
             'status'  => true,
             'message' => 'Win-Loss panel loaded.',
             'data'    => $this->service->panelForViewDate($viewDate),
+        ]);
+    }
+
+    public function updatePanelMetric(UpdateMlb2026AdminPanelMetricRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+        $viewDate = Carbon::parse($validated['view_date'])->format('Y-m-d');
+
+        try {
+            $panel = $this->service->adjustPanelMetric(
+                $viewDate,
+                (string) $validated['period'],
+                (string) $validated['field'],
+                (int) ($validated['delta'] ?? 1),
+                array_key_exists('value', $validated) && $validated['value'] !== null
+                    ? (int) $validated['value']
+                    : null,
+                $request->user()?->id
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => $e->getMessage(),
+                'errors'  => [],
+            ], 422);
+        }
+
+        return response()->json([
+            'status'  => true,
+            'message' => 'Win-Loss panel updated.',
+            'data'    => $panel,
         ]);
     }
 
@@ -163,6 +190,15 @@ class Mlb2026AdminGridController extends Controller
                 'bundle'   => $this->service->bundleForRange($from, $to),
             ],
         ]);
+    }
+
+    private function parseViewDate(?string $raw): string
+    {
+        try {
+            return Carbon::parse($raw ?? now()->format('Y-m-d'))->format('Y-m-d');
+        } catch (\Throwable $e) {
+            return now()->format('Y-m-d');
+        }
     }
 
     /**

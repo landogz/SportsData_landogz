@@ -4,6 +4,7 @@ namespace App\Repositories\Mlb2026Admin;
 
 use App\Models\Mlb2026AdminGridEntry;
 use App\Models\Mlb2026AdminIssue;
+use App\Models\Mlb2026AdminPanelOverride;
 use Illuminate\Support\Collection;
 
 class Mlb2026AdminGridRepository
@@ -76,5 +77,29 @@ class Mlb2026AdminGridRepository
     public function deleteIssue(Mlb2026AdminIssue $issue): void
     {
         $issue->delete();
+    }
+
+    public function findPanelOverride(int $seasonYear, string $period, string $scopeKey): ?Mlb2026AdminPanelOverride
+    {
+        return Mlb2026AdminPanelOverride::query()
+            ->where('season_year', $seasonYear)
+            ->where('period', $period)
+            ->where('scope_key', $scopeKey)
+            ->first();
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function upsertPanelOverride(int $seasonYear, string $period, string $scopeKey, array $data): Mlb2026AdminPanelOverride
+    {
+        return Mlb2026AdminPanelOverride::query()->updateOrCreate(
+            [
+                'season_year' => $seasonYear,
+                'period'      => $period,
+                'scope_key'   => $scopeKey,
+            ],
+            $data
+        );
     }
 }

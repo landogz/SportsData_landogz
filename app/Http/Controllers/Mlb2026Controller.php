@@ -205,6 +205,7 @@ class Mlb2026Controller extends Controller
             'routes'   => [
                 'index'        => route('api.v1.mlb2026-admin.index'),
                 'panel'        => route('api.v1.mlb2026-admin.panel'),
+                'panelMetric'  => route('api.v1.mlb2026-admin.panel.metric'),
                 'gridStore'    => route('api.v1.mlb2026-admin.grid.store'),
                 'gridUpdate'   => url('/api/v1/mlb2026-admin/grid'),
                 'gridDestroy'  => url('/api/v1/mlb2026-admin/grid'),

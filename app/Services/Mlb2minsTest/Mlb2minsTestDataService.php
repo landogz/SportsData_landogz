@@ -70,8 +70,10 @@ class Mlb2minsTestDataService
         $qualifiersByGame = $qualifiers->groupBy('game_id');
         $games = $this->buildGames($viewDate, $qualifiersByGame);
         $qualifications = $this->buildQualificationsFromCollection($qualifiers);
-        $pnlStats   = Mlb2026PnLBoard::statsForViewDate($viewDate);
-        $seasonPnl  = Mlb2026PnLBoard::seasonCategoryStats(2026);
+        $pnlStats    = Mlb2026PnLBoard::statsForViewDate($viewDate);
+        $pnlToday    = Mlb2026PnLBoard::statsForViewDate($ctx['today']);
+        $pnlYesterday = Mlb2026PnLBoard::statsForViewDate($ctx['yesterday']);
+        $seasonPnl   = Mlb2026PnLBoard::seasonCategoryStats(2026);
 
         // Always build the same 30-team matrix as /mlb2026 (not game-slate only).
         $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
@@ -109,6 +111,18 @@ class Mlb2minsTestDataService
                 'ratioBelow'       => $ratioSeason,
                 'seasonDollars'    => $dirSeason['dollars'],
                 'ratioBelowDollars'=> $ratioSeason['dollars'],
+            ],
+            'pnlToday' => [
+                'daily'            => $pnlToday['daily'],
+                'weekly'           => $pnlToday['weekly'],
+                'ratioBelowDaily'  => $pnlToday['ratioBelowDaily'],
+                'ratioBelowWeekly' => $pnlToday['ratioBelowWeekly'],
+            ],
+            'pnlYesterday' => [
+                'daily'            => $pnlYesterday['daily'],
+                'weekly'           => $pnlYesterday['weekly'],
+                'ratioBelowDaily'  => $pnlYesterday['ratioBelowDaily'],
+                'ratioBelowWeekly' => $pnlYesterday['ratioBelowWeekly'],
             ],
             'routes' => [
                 'today' => route('mlb2mins-test.index'),

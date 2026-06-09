@@ -8,11 +8,14 @@ use App\Models\MlbQualifier;
 use App\Models\MlbTeam;
 use App\Repositories\Mlb2026Admin\Mlb2026AdminGridRepository;
 use App\Services\Mlb2026\Mlb2026PnLBoard;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class Mlb2026AdminGridService
 {
+    public const PANEL_STAKE = 100;
+
     public const SECTIONS = [
         'good'            => 'The Good',
         'bad'             => 'The Bad',
@@ -46,11 +49,90 @@ class Mlb2026AdminGridService
      *   pnl: array{w:int,l:int,dollars:int,display:string}
      * }
      */
-    public function panelForViewDate(string $viewDate): array
+    public function panelForViewDate(string $viewDate, int $seasonYear = 2026): array
+    {
+        $computed = $this->computedPanelForViewDate($viewDate, $seasonYear);
+
+        return [
+            'view_date' => $viewDate,
+            'daily'     => $this->resolvePanelPeriod($computed['daily'], 'daily', $viewDate, $seasonYear),
+            'weekly'    => $this->resolvePanelPeriod($computed['weekly'], 'weekly', $viewDate, $seasonYear),
+            'ytd'       => $this->resolvePanelPeriod($computed['ytd'], 'ytd', $viewDate, $seasonYear),
+            'pnl'       => $this->resolvePanelPnl($computed['pnl'], $viewDate, $seasonYear),
+        ];
+    }
+
+    /**
+     * @return array{view_date: string, daily: array, weekly: array, ytd: array, pnl: array}
+     */
+    public function adjustPanelMetric(
+        string $viewDate,
+        string $period,
+        string $field,
+        int $delta,
+        ?int $value,
+        ?int $userId,
+        int $seasonYear = 2026
+    ): array {
+        $computed = $this->computedPanelForViewDate($viewDate, $seasonYear);
+        $scopeKey = $this->panelScopeKey($period, $viewDate);
+        $base = match ($period) {
+            'daily'  => $computed['daily'],
+            'weekly' => $computed['weekly'],
+            'ytd'    => $computed['ytd'],
+            'pnl'    => $computed['pnl'],
+            default  => throw new \InvalidArgumentException('Invalid panel period.'),
+        };
+
+        $row = $this->repository->findPanelOverride($seasonYear, $period, $scopeKey);
+        $w = (int) ($row->w ?? $base['w'] ?? 0);
+        $l = (int) ($row->l ?? $base['l'] ?? 0);
+        $dollars = (int) ($row->dollars ?? $base['dollars'] ?? 0);
+
+        if ($value !== null) {
+            if ($field === 'w') {
+                $w = max(0, $value);
+            } else {
+                $l = max(0, $value);
+            }
+        } else {
+            $delta = $delta === 0 ? 1 : $delta;
+            if ($field === 'w') {
+                $w = max(0, $w + $delta);
+                $dollars += $delta * self::PANEL_STAKE;
+            } else {
+                $l = max(0, $l + $delta);
+                $dollars -= $delta * self::PANEL_STAKE;
+            }
+        }
+
+        $this->repository->upsertPanelOverride($seasonYear, $period, $scopeKey, [
+            'w'          => $w,
+            'l'          => $l,
+            'dollars'    => $dollars,
+            'updated_by' => $userId,
+        ]);
+
+        if ($period === 'ytd') {
+            $this->repository->upsertPanelOverride($seasonYear, 'pnl', $this->panelScopeKey('pnl', $viewDate), [
+                'w'          => $w,
+                'l'          => $l,
+                'dollars'    => $dollars,
+                'updated_by' => $userId,
+            ]);
+        }
+
+        return $this->panelForViewDate($viewDate, $seasonYear);
+    }
+
+    /**
+     * @return array{daily: array{w:int,l:int,dollars:int}, weekly: array{w:int,l:int,dollars:int}, ytd: array{w:int,l:int,dollars:int}, pnl: array{w:int,l:int,dollars:int}}
+     */
+    private function computedPanelForViewDate(string $viewDate, int $seasonYear): array
     {
         $pnl = Mlb2026PnLBoard::statsForViewDate($viewDate);
-        $season = Mlb2026PnLBoard::seasonCategoryStats(2026);
-        $scoreboard = DB::table('mlb2026_scoreboard')->where('season_year', 2026)->first();
+        $season = Mlb2026PnLBoard::seasonCategoryStats($seasonYear);
+        $scoreboard = DB::table('mlb2026_scoreboard')->where('season_year', $seasonYear)->first();
 
         $ytd = [
             'w'       => (int) ($season['directional']['w'] ?? $scoreboard->season_w ?? 0),
@@ -62,16 +144,61 @@ class Mlb2026AdminGridService
             'w'       => (int) ($season['directional']['w'] ?? 0),
             'l'       => (int) ($season['directional']['l'] ?? 0),
             'dollars' => (int) ($season['directional']['dollars'] ?? 0),
-            'display' => Mlb2026PnLBoard::formatPnLDisplay($season['directional']),
         ];
 
         return [
-            'view_date' => $viewDate,
-            'daily'     => $pnl['daily'],
-            'weekly'    => $pnl['weekly'],
-            'ytd'       => $ytd,
-            'pnl'       => $pnlBlock,
+            'daily'  => $pnl['daily'],
+            'weekly' => $pnl['weekly'],
+            'ytd'    => $ytd,
+            'pnl'    => $pnlBlock,
         ];
+    }
+
+    /**
+     * @param  array{w:int,l:int,dollars:int}  $computed
+     * @return array{w:int,l:int,dollars:int,manual:bool}
+     */
+    private function resolvePanelPeriod(array $computed, string $period, string $viewDate, int $seasonYear): array
+    {
+        $override = $this->repository->findPanelOverride(
+            $seasonYear,
+            $period,
+            $this->panelScopeKey($period, $viewDate)
+        );
+
+        if (! $override) {
+            return array_merge($computed, ['manual' => false]);
+        }
+
+        return [
+            'w'       => (int) $override->w,
+            'l'       => (int) $override->l,
+            'dollars' => (int) $override->dollars,
+            'manual'  => true,
+        ];
+    }
+
+    /**
+     * @param  array{w:int,l:int,dollars:int}  $computed
+     * @return array{w:int,l:int,dollars:int,display:string,manual:bool}
+     */
+    private function resolvePanelPnl(array $computed, string $viewDate, int $seasonYear): array
+    {
+        $resolved = $this->resolvePanelPeriod($computed, 'pnl', $viewDate, $seasonYear);
+
+        return array_merge($resolved, [
+            'display' => Mlb2026PnLBoard::formatPnLDisplay($resolved),
+        ]);
+    }
+
+    private function panelScopeKey(string $period, string $viewDate): string
+    {
+        return match ($period) {
+            'daily'  => Carbon::parse($viewDate)->format('Y-m-d'),
+            'weekly' => Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY)->format('Y-m-d'),
+            'ytd', 'pnl' => 'season',
+            default => 'season',
+        };
     }
 
     /**
