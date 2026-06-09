@@ -728,49 +728,65 @@ button.wl-cell:active{transform:scale(.96)}
 .ac-pnl-line{font-size:11px;font-weight:700;color:var(--gold);margin-top:2px}
 .grading-panel.hidden{display:none}
 .grading-panel-grid{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  gap:8px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
   width:100%;
-  max-width:200px;
 }
 .grading-panel-grid .admin-cell{
   display:flex;
   flex-direction:column;
-  align-items:stretch;
+  align-items:center;
+  justify-content:flex-start;
   gap:6px;
-  padding:10px 12px;
+  padding:10px 8px;
+  min-width:0;
 }
 .grading-panel-grid .ac-label{
-  text-align:left;
+  text-align:center;
   margin:0 0 2px;
   font-size:10px;
   letter-spacing:.8px;
+  width:100%;
 }
 .grading-panel-grid .ac-vals{
   display:flex;
   gap:6px;
-  justify-content:flex-start;
+  justify-content:center;
   width:100%;
 }
 .grading-panel-grid .ac-vals .ac-w,
 .grading-panel-grid .ac-vals .ac-l{
-  flex:0 0 auto;
-  min-width:44px;
+  flex:1 1 0;
+  min-width:0;
+  max-width:56px;
   text-align:center;
 }
 .grading-panel-grid .ac-money{
-  text-align:left;
+  text-align:center;
   margin-top:0;
-  padding-left:0;
+  width:100%;
+  font-size:11px;
 }
 .grading-panel-grid .ac-pnl-line{
-  text-align:left;
+  text-align:center;
+  font-size:10px;
+  line-height:1.25;
+  word-break:break-word;
 }
 @media (max-width:768px){
   .grading-board{margin:10px 12px 12px;padding:12px}
-  .grading-panel-grid{max-width:100%}
+  .grading-panel-grid{
+    grid-template-columns:repeat(4,minmax(68px,1fr));
+    gap:8px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .grading-panel-grid .admin-cell{padding:8px 6px}
+  .grading-panel-grid .ac-vals .ac-w,
+  .grading-panel-grid .ac-vals .ac-l{max-width:none;font-size:13px;padding:6px 4px}
+  .grading-panel-grid .ac-money{font-size:10px}
+  .grading-panel-grid .ac-pnl-line{font-size:9px}
 }
 .team-row.row-pure:hover{background:var(--green-pale);border-left-color:var(--green)}
 .team-row.row-orange:hover{background:var(--orange-pale);border-left-color:var(--orange)}
@@ -1156,9 +1172,8 @@ button.wl-cell:active{transform:scale(.96)}
     width:100%;
   }
   .grading-panel-grid{
-    display:flex !important;
-    flex-direction:column !important;
-    grid-template-columns:unset;
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(68px,1fr)) !important;
     max-width:100%;
   }
   .admin-grid-pnl{
@@ -1425,7 +1440,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=55"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=56"></script>
 </div>
 </body>
 </html>
