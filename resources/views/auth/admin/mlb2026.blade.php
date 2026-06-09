@@ -194,19 +194,27 @@
         font-weight:700;
         font-size:15px;
         font-family:'Barlow Condensed',sans-serif;
-        border:0;
-        cursor:pointer;
-        transition:filter .15s,transform .1s;
     }
     .mlb-wl-w{background:#2E7D32;color:#fff}
     .mlb-wl-l{background:#C62828;color:#fff}
-    .mlb-wl-w:hover,.mlb-wl-l:hover{filter:brightness(1.08)}
-    .mlb-wl-w:active,.mlb-wl-l:active{transform:scale(.97)}
-    .mlb-wl-w:focus-visible,.mlb-wl-l:focus-visible{outline:2px solid #FFD54F;outline-offset:2px}
     .mlb-wl-window--manual{border-color:#FFD54F;box-shadow:0 0 0 1px rgba(255,213,79,.25)}
-    .mlb-wl-edit-hint{font-size:9px;color:#888;margin-top:6px;letter-spacing:.3px}
-    .mlb-wl-pnl-val{color:#FFD54F;font-weight:700;font-size:14px;font-family:'Barlow Condensed',sans-serif;cursor:pointer}
-    .mlb-wl-pnl-val:hover{text-decoration:underline}
+    .mlb-wl-panel-body{flex:1;min-width:min(100%,520px)}
+    .mlb-wl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+    .mlb-wl-tabs button{
+        padding:6px 14px;border:1px solid #555;border-radius:999px;background:#111;
+        color:#ccc;font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif;
+        letter-spacing:.4px;cursor:pointer;min-height:34px;
+    }
+    .mlb-wl-tabs button.active{background:#FFD54F;color:#111;border-color:#FFD54F}
+    .mlb-wl-pnl-val{color:#FFD54F;font-weight:700;font-size:14px;font-family:'Barlow Condensed',sans-serif;margin-top:4px}
+    .mlb-wl-edit-btn{border-color:#FFD54F!important;color:#FFD54F!important}
+    .mlb-wl-edit-btn:hover{background:#FFD54F!important;color:#111!important}
+    .wl-modal-grid{display:grid;gap:10px;text-align:left}
+    .wl-modal-row{display:grid;grid-template-columns:72px 1fr 1fr 1fr;gap:8px;align-items:center}
+    .wl-modal-row--pnl{grid-template-columns:72px 1fr 1fr 1fr}
+    .wl-modal-row label{font-size:11px;font-weight:700;color:#555;margin:0}
+    .wl-modal-row input{width:100%;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-size:13px}
+    @media (max-width:480px){.wl-modal-row{grid-template-columns:1fr 1fr;}.wl-modal-row label{grid-column:1/-1}}
     .mlb-admin-grid-card .mlb-card-header{background:#f5f0ea}
     .mlb-grid-form-row td{vertical-align:middle}
     .mlb-grid-form-row input,.mlb-grid-form-row select{font-size:12px}
@@ -271,39 +279,47 @@
     {{-- Win-Loss Panel — Admin Grid (CH-2 / Mjr + Rolan) --}}
     <div class="mlb-wl-header-panel" id="mlbWlHeaderPanel" aria-label="Win-Loss panel">
         <span class="mlb-wl-header-title"><i class="fas fa-chart-bar me-1"></i> Win-Loss Panel</span>
-        <div class="mlb-wl-windows">
-            <div class="mlb-wl-window" data-wl-period="daily">
-                <div class="mlb-wl-label">Daily</div>
-                <div class="mlb-wl-pair">
-                    <button type="button" class="mlb-wl-w wl-panel-edit" data-period="daily" data-field="w" id="wlPanelDailyW" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['daily']['w'] ?? 0) }}</button>
-                    <button type="button" class="mlb-wl-l wl-panel-edit" data-period="daily" data-field="l" id="wlPanelDailyL" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['daily']['l'] ?? 0) }}</button>
-                </div>
+        <div class="mlb-wl-panel-body">
+            <div class="mlb-wl-tabs" id="mlbWlPanelTabs" role="tablist">
+                <button type="button" class="active" data-wl-tab="today" id="mlbWlTabToday">Today</button>
+                <button type="button" data-wl-tab="yesterday" id="mlbWlTabYesterday">Y&rsquo;Day</button>
             </div>
-            <div class="mlb-wl-window" data-wl-period="weekly">
-                <div class="mlb-wl-label">Weekly</div>
-                <div class="mlb-wl-pair">
-                    <button type="button" class="mlb-wl-w wl-panel-edit" data-period="weekly" data-field="w" id="wlPanelWeeklyW" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['weekly']['w'] ?? 0) }}</button>
-                    <button type="button" class="mlb-wl-l wl-panel-edit" data-period="weekly" data-field="l" id="wlPanelWeeklyL" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['weekly']['l'] ?? 0) }}</button>
+            <div class="mlb-wl-windows" id="mlbWlWindows">
+                <div class="mlb-wl-window" data-wl-period="daily">
+                    <div class="mlb-wl-label">Daily</div>
+                    <div class="mlb-wl-pair">
+                        <span class="mlb-wl-w" id="wlPanelDailyW">{{ (int) ($wlPanel['daily']['w'] ?? 0) }}</span>
+                        <span class="mlb-wl-l" id="wlPanelDailyL">{{ (int) ($wlPanel['daily']['l'] ?? 0) }}</span>
+                    </div>
                 </div>
-            </div>
-            <div class="mlb-wl-window" data-wl-period="ytd">
-                <div class="mlb-wl-label">YTD</div>
-                <div class="mlb-wl-pair">
-                    <button type="button" class="mlb-wl-w wl-panel-edit" data-period="ytd" data-field="w" id="wlPanelYtdW" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['ytd']['w'] ?? 0) }}</button>
-                    <button type="button" class="mlb-wl-l wl-panel-edit" data-period="ytd" data-field="l" id="wlPanelYtdL" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['ytd']['l'] ?? 0) }}</button>
+                <div class="mlb-wl-window" data-wl-period="weekly">
+                    <div class="mlb-wl-label">Weekly</div>
+                    <div class="mlb-wl-pair">
+                        <span class="mlb-wl-w" id="wlPanelWeeklyW">{{ (int) ($wlPanel['weekly']['w'] ?? 0) }}</span>
+                        <span class="mlb-wl-l" id="wlPanelWeeklyL">{{ (int) ($wlPanel['weekly']['l'] ?? 0) }}</span>
+                    </div>
                 </div>
-            </div>
-            <div class="mlb-wl-window mlb-wl-window--pnl" data-wl-period="pnl">
-                <div class="mlb-wl-label" style="color:#FFD54F">P&amp;L</div>
-                <div class="mlb-wl-pair">
-                    <button type="button" class="mlb-wl-w wl-panel-edit" data-period="pnl" data-field="w" id="wlPanelPnlW" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['pnl']['w'] ?? 0) }}</button>
-                    <button type="button" class="mlb-wl-l wl-panel-edit" data-period="pnl" data-field="l" id="wlPanelPnlL" title="Click +1 · Shift+click −1 · Double-click edit">{{ (int) ($wlPanel['pnl']['l'] ?? 0) }}</button>
+                <div class="mlb-wl-window" data-wl-period="ytd">
+                    <div class="mlb-wl-label">YTD</div>
+                    <div class="mlb-wl-pair">
+                        <span class="mlb-wl-w" id="wlPanelYtdW">{{ (int) ($wlPanel['ytd']['w'] ?? 0) }}</span>
+                        <span class="mlb-wl-l" id="wlPanelYtdL">{{ (int) ($wlPanel['ytd']['l'] ?? 0) }}</span>
+                    </div>
                 </div>
-                <div class="mlb-wl-pnl-val" id="wlPanelPnl">{{ $wlPanel['pnl']['display'] ?? '0-0 +$0' }}</div>
+                <div class="mlb-wl-window mlb-wl-window--pnl" data-wl-period="pnl">
+                    <div class="mlb-wl-label" style="color:#FFD54F">P&amp;L</div>
+                    <div class="mlb-wl-pair">
+                        <span class="mlb-wl-w" id="wlPanelPnlW">{{ (int) ($wlPanel['pnl']['w'] ?? 0) }}</span>
+                        <span class="mlb-wl-l" id="wlPanelPnlL">{{ (int) ($wlPanel['pnl']['l'] ?? 0) }}</span>
+                    </div>
+                    <div class="mlb-wl-pnl-val" id="wlPanelPnl">{{ $wlPanel['pnl']['display'] ?? '0-0 +$0' }}</div>
+                </div>
             </div>
         </div>
-        <p class="mlb-wl-edit-hint mb-0">Click W/L +1 · Shift+click −1 · Double-click to type exact value</p>
-        <div class="d-flex gap-2 flex-wrap">
+        <div class="d-flex gap-2 flex-wrap align-items-center">
+            <button type="button" class="btn btn-sm btn-outline-warning mlb-wl-edit-btn" id="mlbWlPanelEditBtn">
+                <i class="fas fa-edit me-1"></i> Edit W-L
+            </button>
             <button type="button" class="btn btn-sm btn-outline-warning" id="mlbAdminImportBtn" title="Import settled qualifiers into grid">
                 <i class="fas fa-file-import me-1"></i> Import Qualifiers
             </button>
@@ -903,7 +919,7 @@ window.__MLB2026_ADMIN__ = @json($mlb2026AdminJsConfig);
 @push('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
-<script src="/js/modules/mlb2026-admin-grid.js?v=3"></script>
+<script src="/js/modules/mlb2026-admin-grid.js?v=4"></script>
 <script>
 (function () {
     function mlbErrorMessage(e, fallback) {

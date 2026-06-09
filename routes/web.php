@@ -194,6 +194,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('api/v1/mlb2026-admin')->name('api.v1.mlb2026-admin.')->group(function () {
         Route::get('/', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'index'])->name('index');
         Route::get('panel', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'panel'])->name('panel');
+        Route::put('panel', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'savePanel'])->name('panel.save');
         Route::put('panel/metric', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'updatePanelMetric'])->name('panel.metric');
         Route::post('grid', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'store'])->name('grid.store');
         Route::put('grid/{id}', [App\Http\Controllers\Api\Mlb2026AdminGridController::class, 'update'])->name('grid.update');

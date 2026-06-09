@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Mlb2026Admin\StoreMlb2026AdminGridEntryRequest;
 use App\Http\Requests\Mlb2026Admin\StoreMlb2026AdminIssueRequest;
+use App\Http\Requests\Mlb2026Admin\SaveMlb2026AdminPanelRequest;
 use App\Http\Requests\Mlb2026Admin\UpdateMlb2026AdminPanelMetricRequest;
 use App\Services\Mlb2026Admin\Mlb2026AdminGridService;
 use Carbon\Carbon;
@@ -37,7 +38,32 @@ class Mlb2026AdminGridController extends Controller
         return response()->json([
             'status'  => true,
             'message' => 'Win-Loss panel loaded.',
-            'data'    => $this->service->panelForViewDate($viewDate),
+            'data'    => $this->service->panelsForTodayYesterday(),
+        ]);
+    }
+
+    public function savePanel(SaveMlb2026AdminPanelRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+        $viewDate = Carbon::parse($validated['view_date'])->format('Y-m-d');
+
+        try {
+            $panels = $this->service->savePanel($viewDate, $validated, $request->user()?->id);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => $e->getMessage(),
+                'errors'  => [],
+            ], 422);
+        }
+
+        return response()->json([
+            'status'  => true,
+            'message' => 'Win-Loss panel saved.',
+            'data'    => [
+                'panels' => $panels,
+                'panel'  => $panels['today'],
+            ],
         ]);
     }
 

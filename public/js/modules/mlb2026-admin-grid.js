@@ -57,96 +57,159 @@
   }
 
   let panelBusy = false;
+  let wlPanels = cfg.panels || bundle.panels || { today: bundle.panel || {}, yesterday: {} };
+  let wlPanelTab = 'today';
+
+  function formatPnLDisplay(block) {
+    const w = Number(block?.w ?? 0);
+    const l = Number(block?.l ?? 0);
+    const dollars = Number(block?.dollars ?? 0);
+    const prefix = dollars >= 0 ? '+' : '-';
+    return `${w}-${l} ${prefix}$${Math.abs(dollars).toLocaleString()}`;
+  }
+
+  function activeWlPanel() {
+    return wlPanels[wlPanelTab] || wlPanels.today || {};
+  }
+
+  function updatePanelTabLabels() {
+    const today = wlPanels.today || {};
+    const yday = wlPanels.yesterday || {};
+    const todayBtn = document.getElementById('mlbWlTabToday');
+    const ydayBtn = document.getElementById('mlbWlTabYesterday');
+    if (todayBtn) todayBtn.textContent = `Today ${today.label || ''}`.trim();
+    if (ydayBtn) ydayBtn.textContent = `Y'Day ${yday.label || ''}`.trim();
+  }
 
   function updatePanel(panel) {
-    if (!panel) return;
+    if (panel && (panel.daily || panel.weekly)) {
+      wlPanels[wlPanelTab] = { ...wlPanels[wlPanelTab], ...panel };
+    }
+    const p = activeWlPanel();
     const set = (id, v) => {
       const el = document.getElementById(id);
       if (el) el.textContent = String(v ?? 0);
     };
-    set('wlPanelDailyW', panel.daily?.w);
-    set('wlPanelDailyL', panel.daily?.l);
-    set('wlPanelWeeklyW', panel.weekly?.w);
-    set('wlPanelWeeklyL', panel.weekly?.l);
-    set('wlPanelYtdW', panel.ytd?.w);
-    set('wlPanelYtdL', panel.ytd?.l);
-    set('wlPanelPnlW', panel.pnl?.w);
-    set('wlPanelPnlL', panel.pnl?.l);
+    set('wlPanelDailyW', p.daily?.w);
+    set('wlPanelDailyL', p.daily?.l);
+    set('wlPanelWeeklyW', p.weekly?.w);
+    set('wlPanelWeeklyL', p.weekly?.l);
+    set('wlPanelYtdW', p.ytd?.w);
+    set('wlPanelYtdL', p.ytd?.l);
+    set('wlPanelPnlW', p.pnl?.w);
+    set('wlPanelPnlL', p.pnl?.l);
     const pnlEl = document.getElementById('wlPanelPnl');
-    if (pnlEl) pnlEl.textContent = panel.pnl?.display || '0-0 +$0';
+    if (pnlEl) pnlEl.textContent = p.pnl?.display || formatPnLDisplay(p.pnl);
 
     document.querySelectorAll('[data-wl-period]').forEach((win) => {
       const key = win.getAttribute('data-wl-period');
-      const block = panel[key];
+      const block = p[key];
       win.classList.toggle('mlb-wl-window--manual', !!block?.manual);
     });
+    updatePanelTabLabels();
   }
 
-  async function adjustPanelMetric(period, field, delta, value) {
-    if (!routes.panelMetric || panelBusy) return;
+  function applyPanels(panels) {
+    if (!panels) return;
+    wlPanels = panels;
+    if (bundle) bundle.panels = panels;
+    updatePanel(activeWlPanel());
+  }
+
+  function wlModalHtml(panel) {
+    const row = (label, prefix, w, l, dollars) => `
+      <div class="wl-modal-row">
+        <label>${label}</label>
+        <input type="number" min="0" step="1" id="wl-${prefix}-w" value="${w}" placeholder="W" aria-label="${label} wins">
+        <input type="number" min="0" step="1" id="wl-${prefix}-l" value="${l}" placeholder="L" aria-label="${label} losses">
+        <input type="number" step="1" id="wl-${prefix}-d" value="${dollars}" placeholder="$" aria-label="${label} P&amp;L dollars">
+      </div>`;
+    return `<div class="wl-modal-grid">
+      <div class="wl-modal-row" style="font-size:10px;color:#888;grid-template-columns:72px 1fr 1fr 1fr">
+        <span></span><span>W</span><span>L</span><span>P&amp;L $</span>
+      </div>
+      ${row('Daily', 'daily', panel.daily?.w ?? 0, panel.daily?.l ?? 0, panel.daily?.dollars ?? 0)}
+      ${row('Weekly', 'weekly', panel.weekly?.w ?? 0, panel.weekly?.l ?? 0, panel.weekly?.dollars ?? 0)}
+      ${row('YTD', 'ytd', panel.ytd?.w ?? 0, panel.ytd?.l ?? 0, panel.ytd?.dollars ?? 0)}
+      ${row('P&amp;L', 'pnl', panel.pnl?.w ?? 0, panel.pnl?.l ?? 0, panel.pnl?.dollars ?? 0)}
+    </div>`;
+  }
+
+  function readWlModalPayload(viewDate) {
+    const num = (id) => Math.max(0, parseInt(document.getElementById(id)?.value, 10) || 0);
+    const money = (id) => parseInt(document.getElementById(id)?.value, 10) || 0;
+    return {
+      view_date: viewDate,
+      daily: { w: num('wl-daily-w'), l: num('wl-daily-l'), dollars: money('wl-daily-d') },
+      weekly: { w: num('wl-weekly-w'), l: num('wl-weekly-l'), dollars: money('wl-weekly-d') },
+      ytd: { w: num('wl-ytd-w'), l: num('wl-ytd-l'), dollars: money('wl-ytd-d') },
+      pnl: { w: num('wl-pnl-w'), l: num('wl-pnl-l'), dollars: money('wl-pnl-d') },
+    };
+  }
+
+  async function openWlPanelModal() {
+    const panel = activeWlPanel();
+    const viewDate = panel.date || panel.view_date || cfg.viewDate || cfg.from;
+    const tabLabel = wlPanelTab === 'yesterday' ? "Y'Day" : 'Today';
+
+    if (!window.Swal) {
+      toastErr('SweetAlert is required for panel edit.');
+      return;
+    }
+
+    const r = await Swal.fire({
+      title: `Edit Win-Loss — ${tabLabel} ${panel.label || ''}`.trim(),
+      html: wlModalHtml(panel),
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Save all',
+      cancelButtonText: 'Cancel',
+      preConfirm: () => readWlModalPayload(viewDate),
+    });
+
+    if (!r.isConfirmed || !r.value) return;
+    await saveWlPanel(r.value);
+  }
+
+  async function saveWlPanel(payload) {
+    if (!routes.panelSave || panelBusy) return;
     panelBusy = true;
     try {
-      const res = await axios.put(
-        routes.panelMetric,
-        {
-          view_date: cfg.viewDate || cfg.from,
-          period,
-          field,
-          delta,
-          value: value !== undefined && value !== null ? value : undefined,
-        },
-        { headers: csrfHeaders() }
-      );
+      const res = await axios.put(routes.panelSave, payload, { headers: csrfHeaders() });
       if (res.data?.status) {
-        updatePanel(res.data.data);
-        if (bundle) bundle.panel = res.data.data;
-        toastOk('Win-Loss updated.');
+        if (res.data.data?.panels) applyPanels(res.data.data.panels);
+        else if (res.data.data?.panel) updatePanel(res.data.data.panel);
+        toastOk('Win-Loss panel saved.');
       }
     } catch (e) {
-      toastErr(apiErr(e, 'Panel update failed.'));
+      toastErr(apiErr(e, 'Panel save failed.'));
     } finally {
       panelBusy = false;
     }
   }
 
-  async function promptPanelValue(period, field, current) {
-    const label = field === 'w' ? 'Wins' : 'Losses';
-    const periodLabel = period.charAt(0).toUpperCase() + period.slice(1);
-    if (window.Swal) {
-      const r = await Swal.fire({
-        title: `Edit ${periodLabel} ${label}`,
-        input: 'number',
-        inputValue: current,
-        inputAttributes: { min: 0, step: 1 },
-        showCancelButton: true,
-        confirmButtonText: 'Save',
-      });
-      if (!r.isConfirmed || r.value === '' || r.value === null) return;
-      await adjustPanelMetric(period, field, 0, parseInt(r.value, 10) || 0);
-      return;
+  async function refreshWlPanels() {
+    if (!routes.panel) return;
+    try {
+      const res = await axios.get(routes.panel, { headers: csrfHeaders() });
+      if (res.data?.status && res.data.data) applyPanels(res.data.data);
+    } catch (e) {
+      toastErr(apiErr(e, 'Panel refresh failed.'));
     }
-    const raw = window.prompt(`Enter ${periodLabel} ${label}:`, String(current));
-    if (raw === null) return;
-    await adjustPanelMetric(period, field, 0, Math.max(0, parseInt(raw, 10) || 0));
+  }
+
+  function setWlPanelTab(tab, btn) {
+    wlPanelTab = tab === 'yesterday' ? 'yesterday' : 'today';
+    document.querySelectorAll('#mlbWlPanelTabs button').forEach((b) => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    updatePanel(activeWlPanel());
   }
 
   function bindPanelEdit() {
-    document.querySelectorAll('.wl-panel-edit').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const period = btn.getAttribute('data-period');
-        const field = btn.getAttribute('data-field');
-        if (!period || !field) return;
-        const delta = e.shiftKey ? -1 : 1;
-        adjustPanelMetric(period, field, delta);
-      });
-      btn.addEventListener('dblclick', (e) => {
-        e.preventDefault();
-        const period = btn.getAttribute('data-period');
-        const field = btn.getAttribute('data-field');
-        if (!period || !field) return;
-        promptPanelValue(period, field, parseInt(btn.textContent, 10) || 0);
-      });
+    document.querySelectorAll('#mlbWlPanelTabs button').forEach((btn) => {
+      btn.addEventListener('click', () => setWlPanelTab(btn.getAttribute('data-wl-tab'), btn));
     });
+    document.getElementById('mlbWlPanelEditBtn')?.addEventListener('click', openWlPanelModal);
   }
 
   function gridRowHtml(row) {
@@ -281,7 +344,8 @@
 
   function applyBundle(data) {
     bundle = data || bundle;
-    updatePanel(bundle.panel);
+    if (bundle.panels) applyPanels(bundle.panels);
+    else updatePanel(bundle.panel);
     fillTeamSelect(document.getElementById('gridEntryTeam'), bundle.teams);
     fillTeamSelect(document.getElementById('issueTeam'), bundle.teams);
     fillSelect(document.getElementById('gridEntrySection'), bundle.sections, 'good');
@@ -456,7 +520,10 @@
     document.getElementById('gridEntrySaveBtn')?.addEventListener('click', saveEntry);
     document.getElementById('gridEntryCancelBtn')?.addEventListener('click', resetEditForm);
     document.getElementById('issueSaveBtn')?.addEventListener('click', saveIssue);
-    document.getElementById('mlbAdminRefreshBtn')?.addEventListener('click', refreshBundle);
+    document.getElementById('mlbAdminRefreshBtn')?.addEventListener('click', async () => {
+      await refreshBundle();
+      await refreshWlPanels();
+    });
     document.getElementById('mlbAdminImportBtn')?.addEventListener('click', importQualifiers);
 
     document.getElementById('mlbAdminGridBody')?.addEventListener('click', (e) => {
@@ -479,10 +546,13 @@
     if (window.toastr) {
       toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 3500 };
     }
+    if (cfg.panels) wlPanels = cfg.panels;
+    else if (bundle.panels) wlPanels = bundle.panels;
     applyBundle(bundle);
     resetEditForm();
     bindEvents();
     bindPanelEdit();
+    updatePanelTabLabels();
     initContextMenu();
   }
 

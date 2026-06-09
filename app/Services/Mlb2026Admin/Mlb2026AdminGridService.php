@@ -126,6 +126,58 @@ class Mlb2026AdminGridService
     }
 
     /**
+     * @param  array<string, array{w?:int,l?:int,dollars?:int}>  $payload
+     * @return array{today: array, yesterday: array}
+     */
+    public function savePanel(string $viewDate, array $payload, ?int $userId, int $seasonYear = 2026): array
+    {
+        foreach (['daily', 'weekly', 'ytd', 'pnl'] as $period) {
+            if (! isset($payload[$period])) {
+                continue;
+            }
+            $block = $payload[$period];
+            $this->repository->upsertPanelOverride($seasonYear, $period, $this->panelScopeKey($period, $viewDate), [
+                'w'          => max(0, (int) ($block['w'] ?? 0)),
+                'l'          => max(0, (int) ($block['l'] ?? 0)),
+                'dollars'    => (int) ($block['dollars'] ?? 0),
+                'updated_by' => $userId,
+            ]);
+        }
+
+        return $this->panelsForTodayYesterday($seasonYear);
+    }
+
+    /**
+     * @return array{
+     *   today: array{date: string, label: string, view_date: string, daily: array, weekly: array, ytd: array, pnl: array},
+     *   yesterday: array{date: string, label: string, view_date: string, daily: array, weekly: array, ytd: array, pnl: array}
+     * }
+     */
+    public function panelsForTodayYesterday(int $seasonYear = 2026): array
+    {
+        $today = Carbon::today()->format('Y-m-d');
+        $yesterday = Carbon::yesterday()->format('Y-m-d');
+
+        return [
+            'today'     => $this->panelSlice($today, $seasonYear),
+            'yesterday' => $this->panelSlice($yesterday, $seasonYear),
+        ];
+    }
+
+    /**
+     * @return array{date: string, label: string, view_date: string, daily: array, weekly: array, ytd: array, pnl: array}
+     */
+    private function panelSlice(string $date, int $seasonYear): array
+    {
+        $panel = $this->panelForViewDate($date, $seasonYear);
+
+        return array_merge($panel, [
+            'date'  => $date,
+            'label' => Carbon::parse($date)->format('m/d'),
+        ]);
+    }
+
+    /**
      * @return array{daily: array{w:int,l:int,dollars:int}, weekly: array{w:int,l:int,dollars:int}, ytd: array{w:int,l:int,dollars:int}, pnl: array{w:int,l:int,dollars:int}}
      */
     private function computedPanelForViewDate(string $viewDate, int $seasonYear): array
@@ -208,10 +260,13 @@ class Mlb2026AdminGridService
     {
         $viewDate = $from === $to ? $from : $to;
 
+        $panels = $this->panelsForTodayYesterday();
+
         return [
             'from'     => $from,
             'to'       => $to,
-            'panel'    => $this->panelForViewDate($viewDate),
+            'panel'    => $panels['today'],
+            'panels'   => $panels,
             'entries'  => $this->mapEntries($this->repository->entriesBetween($from, $to)),
             'issues'   => $this->mapIssues($this->repository->issuesBetween($from, $to)),
             'teams'    => $this->teamOptions(),

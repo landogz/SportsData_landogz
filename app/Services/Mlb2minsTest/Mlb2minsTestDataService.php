@@ -7,6 +7,7 @@ use App\Models\MlbQualifier;
 use App\Models\MlbTeam;
 use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
 use App\Services\Mlb2026\Mlb2026PnLBoard;
+use App\Services\Mlb2026Admin\Mlb2026AdminGridService;
 use App\Services\Mlb2026\MlbMrtWaterfallService;
 use App\Services\Mlb2026\MlbQualificationRules;
 use App\Services\Mlb2026\MlbTeamAbbr;
@@ -43,7 +44,7 @@ class Mlb2minsTestDataService
         }
 
         return Cache::remember(
-            'mlb2mins_test:v5:' . $viewDate,
+            'mlb2mins_test:v6:' . $viewDate,
             now()->addSeconds(60),
             fn () => $this->buildPayload($ctx, $viewDate)
         );
@@ -70,10 +71,9 @@ class Mlb2minsTestDataService
         $qualifiersByGame = $qualifiers->groupBy('game_id');
         $games = $this->buildGames($viewDate, $qualifiersByGame);
         $qualifications = $this->buildQualificationsFromCollection($qualifiers);
-        $pnlStats    = Mlb2026PnLBoard::statsForViewDate($viewDate);
-        $pnlToday    = Mlb2026PnLBoard::statsForViewDate($ctx['today']);
-        $pnlYesterday = Mlb2026PnLBoard::statsForViewDate($ctx['yesterday']);
-        $seasonPnl   = Mlb2026PnLBoard::seasonCategoryStats(2026);
+        $pnlStats     = Mlb2026PnLBoard::statsForViewDate($viewDate);
+        $seasonPnl    = Mlb2026PnLBoard::seasonCategoryStats(2026);
+        $gradingMetrics = $this->buildGradingMetrics($ctx['today'], $ctx['yesterday']);
 
         // Always build the same 30-team matrix as /mlb2026 (not game-slate only).
         $boards = Mlb2026MainBoardPresenter::forDate($viewDate);
@@ -112,18 +112,9 @@ class Mlb2minsTestDataService
                 'seasonDollars'    => $dirSeason['dollars'],
                 'ratioBelowDollars'=> $ratioSeason['dollars'],
             ],
-            'pnlToday' => [
-                'daily'            => $pnlToday['daily'],
-                'weekly'           => $pnlToday['weekly'],
-                'ratioBelowDaily'  => $pnlToday['ratioBelowDaily'],
-                'ratioBelowWeekly' => $pnlToday['ratioBelowWeekly'],
-            ],
-            'pnlYesterday' => [
-                'daily'            => $pnlYesterday['daily'],
-                'weekly'           => $pnlYesterday['weekly'],
-                'ratioBelowDaily'  => $pnlYesterday['ratioBelowDaily'],
-                'ratioBelowWeekly' => $pnlYesterday['ratioBelowWeekly'],
-            ],
+            'gradingMetrics' => $gradingMetrics,
+            'pnlToday' => $gradingMetrics['today'],
+            'pnlYesterday' => $gradingMetrics['yesterday'],
             'routes' => [
                 'today' => route('mlb2mins-test.index'),
                 'yesterday' => route('mlb2mins-test.index', ['date' => 'yesterday']),
@@ -131,6 +122,7 @@ class Mlb2minsTestDataService
                 'mlb2026Yesterday' => route('mlb2026.index', ['date' => 'yesterday']),
                 'qualToday' => route('mlb2026.qualifications'),
                 'qualYesterday' => route('mlb2026.qualifications', ['date' => 'yesterday']),
+                'adminPanelSave' => route('api.v1.mlb2026-admin.panel.save'),
             ],
         ];
     }
@@ -151,6 +143,40 @@ class Mlb2minsTestDataService
             'yesterday' => $yesterday,
             'view_date' => $viewDate,
             'is_viewing_today' => $viewDate === $today,
+        ];
+    }
+
+    /**
+     * Qualifications Grading Metrics — calendar today + yesterday from qualifier P&L (admin overrides merged).
+     *
+     * @return array{
+     *   today: array{date: string, label: string, daily: array, weekly: array, ytd: array, pnl: array},
+     *   yesterday: array{date: string, label: string, daily: array, weekly: array, ytd: array, pnl: array}
+     * }
+     */
+    private function buildGradingMetrics(string $today, string $yesterday): array
+    {
+        $admin = app(Mlb2026AdminGridService::class);
+
+        return [
+            'today'     => $this->gradingMetricsSlice($admin->panelForViewDate($today), $today),
+            'yesterday' => $this->gradingMetricsSlice($admin->panelForViewDate($yesterday), $yesterday),
+        ];
+    }
+
+    /**
+     * @param  array{view_date: string, daily: array, weekly: array, ytd: array, pnl: array}  $panel
+     * @return array{date: string, label: string, daily: array, weekly: array, ytd: array, pnl: array}
+     */
+    private function gradingMetricsSlice(array $panel, string $date): array
+    {
+        return [
+            'date'   => $date,
+            'label'  => Carbon::parse($date)->format('m/d'),
+            'daily'  => $panel['daily'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0],
+            'weekly' => $panel['weekly'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0],
+            'ytd'    => $panel['ytd'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0],
+            'pnl'    => $panel['pnl'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0, 'display' => '0-0 +$0'],
         ];
     }
 
