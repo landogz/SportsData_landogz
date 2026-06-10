@@ -212,12 +212,21 @@
     document.getElementById('mlbWlPanelEditBtn')?.addEventListener('click', openWlPanelModal);
   }
 
+  function teamCellHtml(row) {
+    const name = row.team_name || row.team_id || '—';
+    const abbr = row.team_id || '';
+    if (abbr && name !== abbr) {
+      return `<span class="d-block fw-semibold">${name}</span><span class="d-block text-muted small">${abbr}</span>`;
+    }
+    return `<span class="fw-semibold">${name}</span>`;
+  }
+
   function gridRowHtml(row) {
     const summary = row.override_summary || '—';
     const hide = row.hidden ? '<span class="badge bg-danger">Y</span>' : '—';
     return `<tr data-id="${row.id}" data-row='${JSON.stringify(row).replace(/'/g, '&#39;')}'>
       <td>${row.entry_date}</td>
-      <td class="team">${row.team_id}</td>
+      <td class="team">${teamCellHtml(row)}</td>
       <td>${row.section_label || row.section}</td>
       <td>${row.tab_label || row.tab}</td>
       <td class="small">${summary}</td>
@@ -232,7 +241,7 @@
   function issueRowHtml(row) {
     return `<tr data-issue-id="${row.id}">
       <td>${row.issue_date}</td>
-      <td>${row.team_id}</td>
+      <td class="team">${teamCellHtml(row)}</td>
       <td>${row.section_label || row.section}</td>
       <td>${row.tab_label || row.tab}</td>
       <td>${row.core_wl || '—'}</td>

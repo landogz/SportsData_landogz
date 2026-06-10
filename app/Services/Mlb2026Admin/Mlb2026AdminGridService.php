@@ -414,6 +414,23 @@ class Mlb2026AdminGridService
         return $imported;
     }
 
+    private function teamNameFor(string $teamId): string
+    {
+        static $names = null;
+        if ($names === null) {
+            $names = MlbTeam::query()
+                ->get(['team_id', 'name'])
+                ->mapWithKeys(fn (MlbTeam $t) => [
+                    strtoupper((string) $t->team_id) => (string) $t->name,
+                ])
+                ->all();
+        }
+
+        $key = strtoupper($teamId);
+
+        return $names[$key] ?? $teamId;
+    }
+
     /**
      * @return list<array{id: string, abbr: string, name: string}>
      */
@@ -449,6 +466,7 @@ class Mlb2026AdminGridService
             'id'              => $e->id,
             'entry_date'      => $e->entry_date->format('Y-m-d'),
             'team_id'         => $e->team_id,
+            'team_name'       => $this->teamNameFor($e->team_id),
             'section'         => $e->section,
             'section_label'   => self::SECTIONS[$e->section] ?? $e->section,
             'tab'             => $e->tab,
@@ -547,6 +565,7 @@ class Mlb2026AdminGridService
             'grid_entry_id'   => $i->grid_entry_id,
             'issue_date'      => $i->issue_date->format('Y-m-d'),
             'team_id'         => $i->team_id,
+            'team_name'       => $this->teamNameFor($i->team_id),
             'section'         => $i->section,
             'section_label'   => self::SECTIONS[$i->section] ?? $i->section,
             'tab'             => $i->tab,
