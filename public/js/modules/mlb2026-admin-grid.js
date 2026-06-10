@@ -213,13 +213,15 @@
   }
 
   function gridRowHtml(row) {
+    const summary = row.override_summary || '—';
+    const hide = row.hidden ? '<span class="badge bg-danger">Y</span>' : '—';
     return `<tr data-id="${row.id}" data-row='${JSON.stringify(row).replace(/'/g, '&#39;')}'>
       <td>${row.entry_date}</td>
       <td class="team">${row.team_id}</td>
       <td>${row.section_label || row.section}</td>
       <td>${row.tab_label || row.tab}</td>
-      <td>${row.core_wl || '—'}</td>
-      <td>${row.mrt_wl || '—'}</td>
+      <td class="small">${summary}</td>
+      <td>${hide}</td>
       <td class="text-nowrap">
         <button type="button" class="btn btn-sm btn-outline-primary grid-edit-btn" data-id="${row.id}"><i class="fas fa-edit"></i></button>
         <button type="button" class="btn btn-sm btn-outline-danger grid-del-btn" data-id="${row.id}"><i class="fas fa-trash"></i></button>
@@ -294,13 +296,53 @@
     }
   }
 
+  function clearOverrideInputs() {
+    const ids = ['gridOvSiteDy', 'gridOvDayWeek', 'gridOvSerMrt', 'gridOvSerSite', 'gridOvGameNum', 'gridOvGoodLabel', 'gridOvGoodVal'];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const hideEl = document.getElementById('gridEntryHidden');
+    if (hideEl) hideEl.checked = false;
+  }
+
+  function readOverridePayload() {
+    const val = (id) => {
+      const el = document.getElementById(id);
+      return el ? String(el.value || '').trim() : '';
+    };
+    return {
+      siteDy: val('gridOvSiteDy'),
+      dayWeek: val('gridOvDayWeek'),
+      serMRT: val('gridOvSerMrt'),
+      serSite: val('gridOvSerSite'),
+      gameNum: val('gridOvGameNum'),
+      goodLabel: val('gridOvGoodLabel'),
+      goodVal: val('gridOvGoodVal'),
+    };
+  }
+
+  function fillOverrideInputs(overrides) {
+    const o = overrides || {};
+    const set = (id, key) => {
+      const el = document.getElementById(id);
+      if (el) el.value = o[key] || '';
+    };
+    set('gridOvSiteDy', 'siteDy');
+    set('gridOvDayWeek', 'dayWeek');
+    set('gridOvSerMrt', 'serMRT');
+    set('gridOvSerSite', 'serSite');
+    set('gridOvGameNum', 'gameNum');
+    set('gridOvGoodLabel', 'goodLabel');
+    set('gridOvGoodVal', 'goodVal');
+  }
+
   function resetEditForm() {
     editingId = null;
     document.getElementById('gridEntryCancelBtn')?.classList.add('d-none');
     document.getElementById('gridEntryDate').value = cfg.viewDate || cfg.from || '';
     document.getElementById('gridEntryTeam').value = '';
-    document.getElementById('gridEntryCoreWl').value = '';
-    document.getElementById('gridEntryMrtWl').value = '';
+    clearOverrideInputs();
     fillSelect(document.getElementById('gridEntrySection'), bundle.sections, 'good');
     fillSelect(document.getElementById('gridEntryTab'), bundle.tabs, 'core');
   }
@@ -311,10 +353,11 @@
     fillTeamSelect(document.getElementById('gridEntryTeam'), bundle.teams, row.team_id);
     fillSelect(document.getElementById('gridEntrySection'), bundle.sections, row.section);
     fillSelect(document.getElementById('gridEntryTab'), bundle.tabs, row.tab);
-    document.getElementById('gridEntryCoreWl').value = row.core_wl || '';
-    document.getElementById('gridEntryMrtWl').value = row.mrt_wl || '';
+    fillOverrideInputs(row.field_overrides || {});
+    const hideEl = document.getElementById('gridEntryHidden');
+    if (hideEl) hideEl.checked = !!row.hidden;
     document.getElementById('gridEntryCancelBtn')?.classList.remove('d-none');
-    document.getElementById('gridEntryDate')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('mlbGridOverridePanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function formPayload() {
@@ -323,8 +366,8 @@
       team_id: document.getElementById('gridEntryTeam')?.value,
       section: document.getElementById('gridEntrySection')?.value,
       tab: document.getElementById('gridEntryTab')?.value,
-      core_wl: document.getElementById('gridEntryCoreWl')?.value || null,
-      mrt_wl: document.getElementById('gridEntryMrtWl')?.value || null,
+      field_overrides: readOverridePayload(),
+      hidden: !!document.getElementById('gridEntryHidden')?.checked,
     };
   }
 

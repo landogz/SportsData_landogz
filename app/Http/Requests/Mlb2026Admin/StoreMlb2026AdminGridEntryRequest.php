@@ -25,6 +25,15 @@ class StoreMlb2026AdminGridEntryRequest extends FormRequest
             'tab'        => ['required', 'string', Rule::in(array_keys(Mlb2026AdminGridService::TABS))],
             'core_wl'    => ['nullable', 'string', 'max:24'],
             'mrt_wl'     => ['nullable', 'string', 'max:24'],
+            'hidden'     => ['sometimes', 'boolean'],
+            'field_overrides' => ['sometimes', 'array'],
+            'field_overrides.dayWeek'   => ['nullable', 'string', 'max:32'],
+            'field_overrides.siteDy'    => ['nullable', 'string', 'max:32'],
+            'field_overrides.gameNum'   => ['nullable', 'string', 'max:32'],
+            'field_overrides.serMRT'    => ['nullable', 'string', 'max:32'],
+            'field_overrides.serSite'   => ['nullable', 'string', 'max:32'],
+            'field_overrides.goodLabel' => ['nullable', 'string', 'max:32'],
+            'field_overrides.goodVal'   => ['nullable', 'string', 'max:32'],
         ];
     }
 }

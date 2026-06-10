@@ -282,14 +282,16 @@ class Mlb2026AdminGridService
     public function storeEntry(array $payload, ?int $userId): array
     {
         $entry = $this->repository->createEntry([
-            'entry_date' => $payload['entry_date'],
-            'team_id'    => strtoupper((string) $payload['team_id']),
-            'section'    => (string) $payload['section'],
-            'tab'        => (string) $payload['tab'],
-            'core_wl'    => $payload['core_wl'] ?? null,
-            'mrt_wl'     => $payload['mrt_wl'] ?? null,
-            'created_by' => $userId,
-            'updated_by' => $userId,
+            'entry_date'      => $payload['entry_date'],
+            'team_id'         => strtoupper((string) $payload['team_id']),
+            'section'         => (string) $payload['section'],
+            'tab'             => (string) $payload['tab'],
+            'core_wl'         => $payload['core_wl'] ?? null,
+            'mrt_wl'          => $payload['mrt_wl'] ?? null,
+            'field_overrides' => $this->normalizeFieldOverrides($payload['field_overrides'] ?? []),
+            'hidden'          => (bool) ($payload['hidden'] ?? false),
+            'created_by'      => $userId,
+            'updated_by'      => $userId,
         ]);
 
         return $this->mapEntry($entry);
@@ -306,15 +308,25 @@ class Mlb2026AdminGridService
             throw new \RuntimeException('Grid entry not found.');
         }
 
-        $entry = $this->repository->updateEntry($entry, [
+        $data = [
             'entry_date' => $payload['entry_date'],
             'team_id'    => strtoupper((string) $payload['team_id']),
             'section'    => (string) $payload['section'],
             'tab'        => (string) $payload['tab'],
             'core_wl'    => $payload['core_wl'] ?? null,
             'mrt_wl'     => $payload['mrt_wl'] ?? null,
+            'hidden'     => (bool) ($payload['hidden'] ?? false),
             'updated_by' => $userId,
-        ]);
+        ];
+
+        if (array_key_exists('field_overrides', $payload)) {
+            $data['field_overrides'] = $this->mergeFieldOverrides(
+                is_array($entry->field_overrides) ? $entry->field_overrides : [],
+                is_array($payload['field_overrides']) ? $payload['field_overrides'] : []
+            );
+        }
+
+        $entry = $this->repository->updateEntry($entry, $data);
 
         return $this->mapEntry($entry);
     }
@@ -434,17 +446,86 @@ class Mlb2026AdminGridService
     private function mapEntry(Mlb2026AdminGridEntry $e): array
     {
         return [
-            'id'         => $e->id,
-            'entry_date' => $e->entry_date->format('Y-m-d'),
-            'team_id'    => $e->team_id,
-            'section'    => $e->section,
-            'section_label' => self::SECTIONS[$e->section] ?? $e->section,
-            'tab'        => $e->tab,
-            'tab_label'  => self::TABS[$e->tab] ?? $e->tab,
-            'core_wl'    => $e->core_wl,
-            'mrt_wl'     => $e->mrt_wl,
-            'updated_at' => $e->updated_at?->toIso8601String(),
+            'id'              => $e->id,
+            'entry_date'      => $e->entry_date->format('Y-m-d'),
+            'team_id'         => $e->team_id,
+            'section'         => $e->section,
+            'section_label'   => self::SECTIONS[$e->section] ?? $e->section,
+            'tab'             => $e->tab,
+            'tab_label'       => self::TABS[$e->tab] ?? $e->tab,
+            'core_wl'         => $e->core_wl,
+            'mrt_wl'          => $e->mrt_wl,
+            'field_overrides' => $e->field_overrides ?? [],
+            'hidden'          => (bool) $e->hidden,
+            'override_summary'=> $this->overrideSummary($e),
+            'updated_at'      => $e->updated_at?->toIso8601String(),
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $incoming
+     * @return array<string, string>
+     */
+    private function normalizeFieldOverrides(array $incoming): array
+    {
+        $allowed = ['dayWeek', 'siteDy', 'gameNum', 'serMRT', 'serSite', 'goodLabel', 'goodVal'];
+        $out = [];
+        foreach ($allowed as $key) {
+            if (! array_key_exists($key, $incoming)) {
+                continue;
+            }
+            $val = trim((string) $incoming[$key]);
+            if ($val !== '') {
+                $out[$key] = $val;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param  array<string, string>  $existing
+     * @param  array<string, mixed>  $incoming
+     * @return array<string, string>
+     */
+    private function mergeFieldOverrides(array $existing, array $incoming): array
+    {
+        $allowed = ['dayWeek', 'siteDy', 'gameNum', 'serMRT', 'serSite', 'goodLabel', 'goodVal'];
+        foreach ($allowed as $key) {
+            if (! array_key_exists($key, $incoming)) {
+                continue;
+            }
+            $val = trim((string) $incoming[$key]);
+            if ($val === '') {
+                unset($existing[$key]);
+            } else {
+                $existing[$key] = $val;
+            }
+        }
+
+        return $existing;
+    }
+
+    private function overrideSummary(Mlb2026AdminGridEntry $e): string
+    {
+        if ($e->hidden) {
+            return 'Hidden';
+        }
+        $labels = [
+            'dayWeek'   => 'Day Week',
+            'siteDy'    => 'Site Day',
+            'gameNum'   => 'Game #',
+            'serMRT'    => 'Series MRT',
+            'serSite'   => 'Series Site',
+            'goodLabel' => 'Good lbl',
+            'goodVal'   => 'Good val',
+        ];
+        $parts = [];
+        foreach (is_array($e->field_overrides) ? $e->field_overrides : [] as $k => $v) {
+            $parts[] = ($labels[$k] ?? $k) . ': ' . $v;
+        }
+
+        return $parts === [] ? '—' : implode(' · ', $parts);
     }
 
     /**

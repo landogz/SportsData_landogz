@@ -21,6 +21,18 @@ class Mlb2026AdminGridRepository
             ->get();
     }
 
+    /**
+     * @return Collection<int, Mlb2026AdminGridEntry>
+     */
+    public function entriesForDate(string $date): Collection
+    {
+        return Mlb2026AdminGridEntry::query()
+            ->whereDate('entry_date', $date)
+            ->orderBy('section')
+            ->orderBy('team_id')
+            ->get();
+    }
+
     public function findEntry(string $id): ?Mlb2026AdminGridEntry
     {
         return Mlb2026AdminGridEntry::query()->find($id);
@@ -57,6 +69,17 @@ class Mlb2026AdminGridRepository
         return Mlb2026AdminIssue::query()
             ->whereBetween('issue_date', [$from, $to])
             ->orderByDesc('issue_date')
+            ->orderByDesc('created_at')
+            ->get();
+    }
+
+    /**
+     * @return Collection<int, Mlb2026AdminIssue>
+     */
+    public function issuesForDate(string $date): Collection
+    {
+        return Mlb2026AdminIssue::query()
+            ->whereDate('issue_date', $date)
             ->orderByDesc('created_at')
             ->get();
     }

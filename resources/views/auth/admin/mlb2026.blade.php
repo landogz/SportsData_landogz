@@ -226,6 +226,13 @@
         margin-top:12px;
     }
     .mlb-issue-panel h6{font-weight:700;color:#7B4A2D;margin-bottom:10px}
+    .mlb-grid-override-panel{
+        background:#faf8f5;
+        border:1px solid #e8e0d6;
+        border-radius:8px;
+        padding:12px 14px;
+    }
+    .mlb-grid-override-panel h6{font-weight:700;color:#7B4A2D}
     .mlb-ctx-menu{
         position:fixed;
         z-index:1050;
@@ -342,8 +349,8 @@
                             <th>Team</th>
                             <th>Section</th>
                             <th>Tab</th>
-                            <th>Core W-L</th>
-                            <th>MRT W-L</th>
+                            <th>Display overrides</th>
+                            <th>Hide</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -354,8 +361,7 @@
                             <td><select class="form-select form-select-sm" id="gridEntryTeam"><option value="">—</option></select></td>
                             <td><select class="form-select form-select-sm" id="gridEntrySection"></select></td>
                             <td><select class="form-select form-select-sm" id="gridEntryTab"></select></td>
-                            <td><input type="text" class="form-control form-control-sm" id="gridEntryCoreWl" placeholder="5-2" maxlength="24"></td>
-                            <td><input type="text" class="form-control form-control-sm" id="gridEntryMrtWl" placeholder="4-1" maxlength="24"></td>
+                            <td colspan="2" class="text-muted small">Use panel below — only filled fields override /mlb2mins-test</td>
                             <td class="text-nowrap">
                                 <button type="button" class="btn btn-sm btn-success" id="gridEntrySaveBtn"><i class="fas fa-save"></i> Save</button>
                                 <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="gridEntryCancelBtn">Cancel</button>
@@ -363,6 +369,46 @@
                         </tr>
                     </tfoot>
                 </table>
+            </div>
+
+            <div class="mlb-grid-override-panel mt-3" id="mlbGridOverridePanel">
+                <h6 class="mb-2"><i class="fas fa-edit me-1"></i> Money Moves display overrides <span class="text-muted fw-normal">(only non-empty fields replace engine values on /mlb2mins-test)</span></h6>
+                <div class="row g-2">
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small mb-0">Site Day</label>
+                        <input type="text" class="form-control form-control-sm" id="gridOvSiteDy" placeholder="2-3 Aw" maxlength="32">
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small mb-0">Day Week</label>
+                        <input type="text" class="form-control form-control-sm" id="gridOvDayWeek" placeholder="Wed" maxlength="32">
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small mb-0">Series MRT</label>
+                        <input type="text" class="form-control form-control-sm" id="gridOvSerMrt" placeholder="5-2" maxlength="32">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small mb-0">Series Site</label>
+                        <input type="text" class="form-control form-control-sm" id="gridOvSerSite" placeholder="4-5 Aw G2" maxlength="32">
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small mb-0">Game Number</label>
+                        <input type="text" class="form-control form-control-sm" id="gridOvGameNum" placeholder="5-2" maxlength="32">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small mb-0">The Good — label</label>
+                        <input type="text" class="form-control form-control-sm" id="gridOvGoodLabel" placeholder="SITE DAY" maxlength="32">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small mb-0">The Good — value</label>
+                        <input type="text" class="form-control form-control-sm" id="gridOvGoodVal" placeholder="4-1 Aw" maxlength="32">
+                    </div>
+                    <div class="col-6 col-md-3 d-flex align-items-end">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="gridEntryHidden" value="1">
+                            <label class="form-check-label small" for="gridEntryHidden">Hide team from this section on Money Moves</label>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="mlb-issue-panel" id="mlbIssuePanel">
@@ -376,10 +422,10 @@
                     <div class="col-4 col-md-1"><label class="form-label small mb-0">MRT</label><input type="text" class="form-control form-control-sm" id="issueMrtWl" maxlength="24"></div>
                     <div class="col-12 col-md-2"><label class="form-label small mb-0">Description</label><input type="text" class="form-control form-control-sm" id="issueDescription" placeholder="Change notes"></div>
                     <div class="col-6 col-md-1">
-                        <label class="form-label small mb-0">Display?</label>
-                        <select class="form-select form-select-sm" id="issueDisplayChange">
-                            <option value="0">N</option>
+                        <label class="form-label small mb-0" title="N = hide team on /mlb2mins-test Money Moves for this section/date">Display?</label>
+                        <select class="form-select form-select-sm" id="issueDisplayChange" title="Y = show on Money Moves · N = hide from Money Moves">
                             <option value="1">Y</option>
+                            <option value="0">N</option>
                         </select>
                     </div>
                     <div class="col-6 col-md-1">
@@ -919,7 +965,7 @@ window.__MLB2026_ADMIN__ = @json($mlb2026AdminJsConfig);
 @push('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
-<script src="/js/modules/mlb2026-admin-grid.js?v=4"></script>
+<script src="/js/modules/mlb2026-admin-grid.js?v=5"></script>
 <script>
 (function () {
     function mlbErrorMessage(e, fallback) {

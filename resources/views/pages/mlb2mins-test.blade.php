@@ -1440,7 +1440,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=56"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=57"></script>
 </div>
 </body>
 </html>

@@ -21,12 +21,16 @@ class Mlb2026AdminGridEntry extends Model
         'tab',
         'core_wl',
         'mrt_wl',
+        'field_overrides',
+        'hidden',
         'created_by',
         'updated_by',
     ];
 
     protected $casts = [
-        'entry_date' => 'date',
+        'entry_date'      => 'date',
+        'field_overrides' => 'array',
+        'hidden'          => 'boolean',
     ];
 
     protected static function boot()

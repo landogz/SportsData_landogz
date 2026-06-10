@@ -2008,6 +2008,13 @@ function firstQualCategory(entry,wantPos,mode){
 function formatQualMetricCell(entry,section,mode){
   const vals=[entry.dayWk,entry.siteDy,entry.gameNum,entry.serMRT,entry.serSite];
   const ctx=rowStatCtx(vals,mode);
+  if(entry.goodOverride&&entry.goodLabel&&entry.goodVal!=null&&entry.goodVal!==''){
+    const norm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+    const want=norm(entry.goodLabel);
+    const keyIdx=QUAL_CAT_LABELS.findIndex(l=>norm(l)===want);
+    const idx=keyIdx>=0?keyIdx:1;
+    return`<div class="qual-metric-lbl">${escapeHtml(entry.goodLabel)}</div>${formatStatCell(entry.goodVal,ctx,idx)}${qualPlateauBadge(entry)}`;
+  }
   if(section==='pure'){
     const pos=firstQualCategory(entry,true,mode);
     const neg=firstQualCategory(entry,false,mode);
@@ -2041,16 +2048,22 @@ function qualViewDayLabel(){
   return '\u2014';
 }
 
+function qualRowDayWeekLabel(entry){
+  if(entry.dayWeek)return String(entry.dayWeek);
+  return qualViewDayLabel();
+}
+
 function renderMoneyMovesRow(entry,mode,section){
   const {team,ml,dayWk,siteDy,serMRT,serSite}=entry;
   const vals=[dayWk,siteDy,entry.gameNum,serMRT,serSite];
   const ctx=rowStatCtx(vals,mode);
   const rowClass=section==='pure'?'row-pure':section==='good'?'row-orange':section==='bad'?'row-pink':'';
   const playKind=section==='bad'?'foe':'team';
-  return `<div class="team-row grid-qual ${rowClass}" data-team-id="${escapeHtml(team)}">
+  const adminMark=entry.adminOverride?' data-admin-override="1"':'';
+  return `<div class="team-row grid-qual ${rowClass}" data-team-id="${escapeHtml(team)}"${adminMark}>
     ${teamLogoCell(team,TEAMS[team]?.name)}
     <div class="team-cell">${formatML(ml)}</div>
-    <div class="team-cell">${escapeHtml(qualViewDayLabel())}</div>
+    <div class="team-cell">${escapeHtml(qualRowDayWeekLabel(entry))}</div>
     <div class="team-cell stat-val">${formatStatCell(siteDy,ctx,1)}</div>
     ${formatQualFoeCell(entry,mode)}
     <div class="game-desc qual-good-col">${formatQualMetricCell(entry,section,mode)}</div>

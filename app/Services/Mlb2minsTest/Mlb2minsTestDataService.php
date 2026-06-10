@@ -8,6 +8,7 @@ use App\Models\MlbTeam;
 use App\Services\Mlb2026\Mlb2026MainBoardPresenter;
 use App\Services\Mlb2026\Mlb2026PnLBoard;
 use App\Services\Mlb2026Admin\Mlb2026AdminGridService;
+use App\Services\Mlb2026MoneyMovesOverride\Mlb2026MoneyMovesOverrideService;
 use App\Services\Mlb2026\MlbMrtWaterfallService;
 use App\Services\Mlb2026\MlbQualificationRules;
 use App\Services\Mlb2026\MlbTeamAbbr;
@@ -44,7 +45,7 @@ class Mlb2minsTestDataService
         }
 
         return Cache::remember(
-            'mlb2mins_test:v6:' . $viewDate,
+            'mlb2mins_test:v9:' . $viewDate,
             now()->addSeconds(60),
             fn () => $this->buildPayload($ctx, $viewDate)
         );
@@ -71,6 +72,7 @@ class Mlb2minsTestDataService
         $qualifiersByGame = $qualifiers->groupBy('game_id');
         $games = $this->buildGames($viewDate, $qualifiersByGame);
         $qualifications = $this->buildQualificationsFromCollection($qualifiers);
+        $qualifications = app(Mlb2026MoneyMovesOverrideService::class)->apply($qualifications, $viewDate);
         $pnlStats     = Mlb2026PnLBoard::statsForViewDate($viewDate);
         $seasonPnl    = Mlb2026PnLBoard::seasonCategoryStats(2026);
         $gradingMetrics = $this->buildGradingMetrics($ctx['today'], $ctx['yesterday']);

@@ -16,7 +16,7 @@ class MlbTeamAbbr
 
         return match ($value) {
             'TBR', 'TAM' => 'TB',
-            'KCR' => 'KC',
+            'KCR', 'KAN' => 'KC',
             'SDP' => 'SD',
             'SFG' => 'SF',
             'WSN' => 'WSH',
