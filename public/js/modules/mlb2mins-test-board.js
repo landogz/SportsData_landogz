@@ -735,7 +735,7 @@ function applySnapshotData(data){
   if(data.scoreboard)applyScoreboard(data.scoreboard);
   if(currentPage==='matchup')buildMatchupPage();
   if(currentPage==='qualifications'){
-    buildMoneyMovesPage(currentQualMode);
+    buildMoneyMovesPage();
     renderQualGradingBoard();
   }
   if(currentMainView==='league'&&!document.getElementById('view-col-league')?.classList.contains('hidden')){
@@ -1618,7 +1618,7 @@ function toggleQualSort(section,col){
   const state=qualSortState(section);
   if(state.col===col)state.dir*=-1;
   else{state.col=col;state.dir=section==='bad'?1:-1;}
-  buildMoneyMovesPage(currentQualMode);
+  buildMoneyMovesPage();
 }
 
 function qualSortMark(section,col){
@@ -1748,7 +1748,7 @@ function refreshPnlDisplays(){
 }
 
 function qualGradingMode(){
-  return currentPage==='qualifications'?currentQualMode:'core';
+  return 'core';
 }
 
 function setQualGradingTab(tab,btn){
@@ -2073,12 +2073,22 @@ function renderMoneyMovesRow(entry,mode,section){
   </div>`;
 }
 
-function qualSectionHead(title,sectionClass,iconHtml){
+const QUAL_MRT_STREAKS_ENABLED=false;
+
+function qualSectionHead(title,sectionClass,iconHtml,sectionKey,hasTeams){
+  const mode=qualSectionModes[sectionKey]||'core';
+  const coreActive=mode==='core';
+  const streaksActive=mode==='streaks';
+  const sectionDisabled=!hasTeams;
+  const streaksDisabled=sectionDisabled||!QUAL_MRT_STREAKS_ENABLED;
+  const coreDisabled=sectionDisabled;
   return`<div class="wd-head wd-head--qual ${sectionClass}">
-    <div style="display:flex;align-items:center;gap:10px">
+    <button type="button" class="qs-btn ${coreActive?'active':''}" ${coreDisabled?'disabled':''} onclick="setQualSectionView('${sectionKey}','core')">Core</button>
+    <div class="wd-head-center">
       ${iconHtml}
       <div class="wd-title">${title}</div>
     </div>
+    <button type="button" class="qs-btn ${streaksActive?'active':''}" ${streaksDisabled?'disabled':''} ${streaksDisabled&&!QUAL_MRT_STREAKS_ENABLED?'title="MRT Streaks — coming soon"':''} onclick="setQualSectionView('${sectionKey}','streaks')">MRT Streaks</button>
   </div>`;
 }
 
@@ -2157,7 +2167,7 @@ function renderDwbCard(entry,mode){
   </div>`;
 }
 
-function buildMoneyMovesPage(mode){
+function buildMoneyMovesPage(){
   const content=document.getElementById('qualContent');
   if(!content)return;
   let html='';
@@ -2167,6 +2177,10 @@ function buildMoneyMovesPage(mode){
   const goodTeams=sortQualTeams(qualDb.good||[],qualGoodSort);
   const badTeams=sortQualTeams(qualDb.bad||[],qualBadSort);
   const dwbTeams=qualDb.misc||[];
+  const pureMode=qualSectionModes.pure||'core';
+  const goodMode=qualSectionModes.good||'core';
+  const badMode=qualSectionModes.bad||'core';
+  const miscMode=qualSectionModes.misc||'core';
 
   const qualTableStart=`<div class="qual-scroll-outer" role="region" aria-label="Qualifications table scroll">`;
   const qualTableEnd=`</div>`;
@@ -2176,36 +2190,36 @@ function buildMoneyMovesPage(mode){
   const badIcon='<span class="wd-dove wd-dove--white" aria-hidden="true">\uD83D\uDD4A</span>';
 
   html+=`<div class="qual-section qual-section--pure">
-    ${qualSectionHead('Pure Doves','wd-head--pure',pureIcon)}
+    ${qualSectionHead('Pure Doves','wd-head--pure',pureIcon,'pure',pureTeams.length>0)}
     <p class="pure-dove-note">Dual qualifier: play ON the team listed. Grades as one play but counts twice on the scoreboard (double $Money / double loss).</p>
     ${qualTableStart}
-    ${qualTableHeader('pure',mode)}`;
+    ${qualTableHeader('pure',pureMode)}`;
   if(!pureTeams.length){
     html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.pure}</div>`;
   }else{
-    pureTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,mode,'pure');});
+    pureTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,pureMode,'pure');});
   }
   html+=`${qualTableEnd}</div>`;
 
   html+=`<div class="qual-section qual-section--good">
-    ${qualSectionHead('White Doves \u2014 The Good','wd-head--good',goodIcon)}
+    ${qualSectionHead('White Doves \u2014 The Good','wd-head--good',goodIcon,'good',goodTeams.length>0)}
     ${qualTableStart}
-    ${qualTableHeader('good',mode)}`;
+    ${qualTableHeader('good',goodMode)}`;
   if(!goodTeams.length){
     html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.good}</div>`;
   }else{
-    goodTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,mode,'good');});
+    goodTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,goodMode,'good');});
   }
   html+=`${qualTableEnd}</div>`;
 
   html+=`<div class="qual-section qual-section--bad">
-    ${qualSectionHead('White Doves \u2014 The Bad','wd-head--bad',badIcon)}
+    ${qualSectionHead('Black Doves \u2014 The Bad','wd-head--bad',badIcon,'bad',badTeams.length>0)}
     ${qualTableStart}
-    ${qualTableHeader('bad',mode)}`;
+    ${qualTableHeader('bad',badMode)}`;
   if(!badTeams.length){
     html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.bad}</div>`;
   }else{
-    badTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,mode,'bad');});
+    badTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,badMode,'bad');});
   }
   html+=`${qualTableEnd}</div>`;
 
@@ -2215,7 +2229,7 @@ function buildMoneyMovesPage(mode){
   if(!dwbTeams.length){
     html+=`<div class="no-qual" style="grid-column:1/-1">${MONEY_MOVES_EMPTY.misc}</div>`;
   }else{
-    dwbTeams.forEach(entry=>{html+=renderDwbCard(entry,mode);});
+    dwbTeams.forEach(entry=>{html+=renderDwbCard(entry,miscMode);});
   }
   html+=`</div></div>`;
 
@@ -2227,8 +2241,8 @@ function buildMoneyMovesPage(mode){
   }
 }
 
-function buildQualPage(mode){
-  buildMoneyMovesPage(mode);
+function buildQualPage(){
+  buildMoneyMovesPage();
 }
 
 // ================================================================
@@ -2237,7 +2251,7 @@ function buildQualPage(mode){
 let currentPage='mainboard';
 let currentMainView='division';
 let currentMatchupMode='core';
-let currentQualMode='core';
+const qualSectionModes={pure:'core',good:'core',bad:'core',misc:'core'};
 let leagueViewBuilt=false;
 let matchupBuilt=false;
 let qualBuilt=false;
@@ -2257,7 +2271,7 @@ function switchPage(page,el){
   }
   if(page==='qualifications'){
     fetchGradingMetrics();
-    buildMoneyMovesPage(currentQualMode);
+    buildMoneyMovesPage();
     qualBuilt=true;
   }
   requestAnimationFrame(updateStickyLayout);
@@ -2303,14 +2317,27 @@ function setMatchupView(mode){
   requestAnimationFrame(updateStickyLayout);
 }
 
-function setQualView(mode){
-  currentQualMode=mode;
-  document.getElementById('qual-core-btn')?.classList.toggle('active',mode==='core');
-  document.getElementById('qual-streaks-btn')?.classList.toggle('active',mode==='streaks');
-  renderQualGradingBoard();
-  buildMoneyMovesPage(mode);
+function setQualSectionView(section,mode){
+  if(!qualSectionModes.hasOwnProperty(section))return;
+  if(mode==='streaks'&&!QUAL_MRT_STREAKS_ENABLED)return;
+  qualSectionModes[section]=mode==='streaks'?'streaks':'core';
+  buildMoneyMovesPage();
   requestAnimationFrame(updateStickyLayout);
 }
+
+function toggleQualGradingAdmin(){
+  const board=document.getElementById('qualGradingBoard');
+  const state=document.getElementById('qualGradingAdminState');
+  if(!board)return;
+  const willOpen=board.classList.contains('hidden');
+  board.classList.toggle('hidden');
+  if(state)state.textContent=willOpen?'Close':'Open';
+  if(willOpen)fetchGradingMetrics();
+  requestAnimationFrame(updateStickyLayout);
+}
+
+window.setQualSectionView=setQualSectionView;
+window.toggleQualGradingAdmin=toggleQualGradingAdmin;
 
 function toggleMatrixAdmin(){
   const drawer=document.getElementById('matrixAdminDrawer');

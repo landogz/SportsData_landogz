@@ -625,17 +625,20 @@ button.wl-cell:active{transform:scale(.96)}
 /* WHITE DOVES — CH-5 Qualifications polish */
 .wd-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .wd-head--qual{
-  display:inline-flex;
+  display:flex;
   align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
+  justify-content:space-between;
+  flex-wrap:nowrap;
   gap:10px;
-  padding:8px 22px;
+  padding:8px 16px;
   border-radius:999px;
   margin:0 auto 10px;
-  max-width:calc(100% - 24px);
+  width:100%;
+  max-width:min(720px,calc(100% - 24px));
   transition:background .15s,border-color .15s,box-shadow .15s;
 }
+.wd-head-center{display:flex;align-items:center;gap:10px;flex:1;justify-content:center;min-width:0}
+.wd-head-center .wd-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wd-head--qual.wd-head--pure{background:var(--brown);color:#fff;border:1px solid var(--brown-dark)}
 .wd-head--qual.wd-head--pure:hover{background:#6a3f26;box-shadow:0 2px 8px rgba(123,74,45,.25)}
 .wd-head--qual.wd-head--pure .wd-title{color:#fff}
@@ -685,6 +688,14 @@ button.wl-cell:active{transform:scale(.96)}
 #qual-foe-tip-portal .tooltip-cat{color:var(--text2)}
 .qual-foe-hover:hover .hover-tooltip,.qual-foe-hover.tooltip-open .hover-tooltip{display:none!important}
 .money-moves-sub{flex-wrap:wrap;gap:8px}
+.qual-grading-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 14px;border-radius:12px;font-size:11px;font-weight:600;
+  cursor:pointer;border:1.5px solid transparent;background:transparent;
+  color:var(--brown);transition:.15s;letter-spacing:.3px;
+}
+.qual-grading-toggle:hover{border-color:var(--brown)}
+.qual-grading-toggle-state{color:var(--gold);font-weight:700}
 .qual-ml-notice{color:var(--text2);font-size:11px;flex:1 1 100%;text-align:center;padding:4px 0}
 @media (min-width:769px){.qual-ml-notice{flex:1 1 auto;text-align:right;padding:0}}
 .ac-money{font-size:12px;font-weight:700;color:var(--gold);text-align:center;margin-top:6px;font-family:'Barlow Condensed',sans-serif}
@@ -816,8 +827,13 @@ button.wl-cell:active{transform:scale(.96)}
 .qual-metric-lbl--bad{color:var(--red)}
 .qual-metric-stack{display:flex;flex-direction:column;gap:6px}
 .wd-head--qual .wd-title{color:var(--text)}
-.wd-head--qual .qgh-core-streaks .qs-btn{color:var(--text);border-color:var(--border)}
-.wd-head--qual .qgh-core-streaks .qs-btn.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+.wd-head--qual .qs-btn{color:var(--text);border-color:var(--border);white-space:nowrap;flex-shrink:0}
+.wd-head--qual .qs-btn.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+.wd-head--qual .qs-btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.wd-head--qual.wd-head--pure .qs-btn{color:#fff;border-color:rgba(255,255,255,.45)}
+.wd-head--qual.wd-head--pure .qs-btn.active{background:rgba(255,255,255,.22);border-color:#fff;color:#fff}
+.wd-head--qual.wd-head--bad .qs-btn{color:#fff;border-color:rgba(255,255,255,.4)}
+.wd-head--qual.wd-head--bad .qs-btn.active{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
 .wd-dove{font-size:24px}
 .wd-dove--white{filter:brightness(0) invert(1)}
 .wd-head--qual.wd-head--bad .wd-dove--white{filter:brightness(0) invert(1)}
@@ -1130,10 +1146,11 @@ button.wl-cell:active{transform:scale(.96)}
   }
   .qual-good-col{max-width:none;font-size:11px;padding:0 2px}
   .qual-group-head{flex-wrap:wrap;gap:8px;padding:10px 12px}
-  .qgh-core-streaks .qs-btn{min-height:36px;padding:6px 14px}
+  .qgh-core-streaks .qs-btn,.wd-head--qual .qs-btn{min-height:36px;padding:6px 10px;font-size:10px}
   .wd-head{flex-wrap:wrap}
-  .wd-title{font-size:17px;line-height:1.2}
-  .wd-head--qual{margin:0 auto 10px;max-width:calc(100% - 16px);padding:8px 14px}
+  .wd-title{font-size:15px;line-height:1.2}
+  .wd-head--qual{margin:0 auto 10px;max-width:calc(100% - 16px);padding:8px 10px;gap:6px}
+  .wd-head-center .wd-title{font-size:14px}
   .qual-section .qual-scroll-outer{margin-left:0;margin-right:0}
   .qual-section--pure .pure-dove-note{margin:0 auto 8px}
 
@@ -1415,11 +1432,12 @@ button.wl-cell:active{transform:scale(.96)}
 <!-- =============================== QUALIFICATIONS PAGE =============================== -->
 <div class="page-content hidden" id="page-qualifications">
   <div class="sub-nav mlb2mins-sticky-sub money-moves-sub">
-    <button class="sub-pill active" id="qual-core-btn" onclick="setQualView('core')">Core</button>
-    <button class="sub-pill" id="qual-streaks-btn" onclick="setQualView('streaks')">MRT Streaks</button>
+    <button type="button" class="qual-grading-toggle" id="qualGradingAdminToggle" onclick="toggleQualGradingAdmin()">
+      Grading Admin <span class="qual-grading-toggle-state" id="qualGradingAdminState">Open</span>
+    </button>
     <span class="qual-ml-notice">Teams with ML -225 or greater are auto-disqualified</span>
   </div>
-  <div class="grading-board" id="qualGradingBoard">
+  <div class="grading-board hidden" id="qualGradingBoard">
     <div class="grading-board-head">
       <span class="grading-board-title">Grading Metrics</span>
       <div class="grading-board-tabs" id="qualGradingTabs">
@@ -1440,7 +1458,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=57"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=58"></script>
 </div>
 </body>
 </html>
