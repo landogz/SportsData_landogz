@@ -965,7 +965,7 @@ window.__MLB2026_ADMIN__ = @json($mlb2026AdminJsConfig);
 @push('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
-<script src="/js/modules/mlb2026-admin-grid.js?v=6"></script>
+<script src="/js/modules/mlb2026-admin-grid.js?v=7"></script>
 <script>
 (function () {
     function mlbErrorMessage(e, fallback) {

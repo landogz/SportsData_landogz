@@ -57,6 +57,7 @@
   }
 
   let panelBusy = false;
+  let issueSaveBusy = false;
   let wlPanels = cfg.panels || bundle.panels || { today: bundle.panel || {}, yesterday: {} };
   let wlPanelTab = 'today';
 
@@ -468,12 +469,33 @@
     }
   }
 
+  function setIssueSaveBusy(busy) {
+    const btn = document.getElementById('issueSaveBtn');
+    if (!btn) return;
+    if (busy) {
+      if (!btn.dataset.defaultHtml) {
+        btn.dataset.defaultHtml = btn.innerHTML;
+      }
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Saving…';
+    } else {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.innerHTML = btn.dataset.defaultHtml || '<i class="fas fa-flag"></i> Issue';
+    }
+  }
+
   async function saveIssue() {
+    if (issueSaveBusy) return;
     const payload = issuePayload();
     if (!payload.issue_date || !payload.team_id) {
       toastErr('Issue date and team are required.');
       return;
     }
+    issueSaveBusy = true;
+    setIssueSaveBusy(true);
     try {
       const res = await axios.post(routes.issueStore, payload, { headers: csrfHeaders() });
       if (res.data?.status) {
@@ -483,6 +505,9 @@
       }
     } catch (e) {
       toastErr(apiErr(e, 'Issue log failed.'));
+    } finally {
+      issueSaveBusy = false;
+      setIssueSaveBusy(false);
     }
   }
 
