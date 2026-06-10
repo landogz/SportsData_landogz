@@ -253,57 +253,78 @@
     </tr>`;
   }
 
-  function renderTables() {
-    const gridBody = document.getElementById('mlbAdminGridBody');
+  function renderIssuesBody() {
     const issuesBody = document.getElementById('mlbAdminIssuesBody');
-    if (gridBody) {
-      gridBody.innerHTML = (bundle.entries || []).map(gridRowHtml).join('');
-    }
-    if (issuesBody) {
-      issuesBody.innerHTML = (bundle.issues || []).map(issueRowHtml).join('');
-    }
-    initDataTables();
+    if (!issuesBody) return;
+    issuesBody.innerHTML = (bundle.issues || []).map(issueRowHtml).join('');
   }
 
-  function initDataTables() {
-    if (!window.jQuery || !jQuery.fn.DataTable) return;
-    const $ = jQuery;
+  function upsertIssueRow(row) {
+    if (!row?.id) return;
+    bundle.issues = bundle.issues || [];
+    bundle.issues = [row, ...bundle.issues.filter((i) => i.id !== row.id)];
+  }
 
-    if (gridTable) {
-      gridTable.destroy();
-      gridTable = null;
-    }
+  function reloadIssuesTable() {
     if (issuesTable) {
       issuesTable.destroy();
       issuesTable = null;
     }
+    renderIssuesBody();
+    initIssuesDataTable();
+  }
 
-    const gridEl = document.getElementById('mlbAdminGridTable');
-    if (gridEl) {
-      gridTable = $('#mlbAdminGridTable').DataTable({
-        paging: true,
-        pageLength: 10,
-        ordering: true,
-        order: [[0, 'desc']],
-        searching: true,
-        responsive: true,
-        info: true,
-        columnDefs: [{ orderable: false, targets: 6 }],
-      });
-    }
-
+  function initIssuesDataTable() {
+    if (!window.jQuery || !jQuery.fn.DataTable) return;
     const issuesEl = document.getElementById('mlbAdminIssuesTable');
-    if (issuesEl && (bundle.issues || []).length) {
-      issuesTable = $('#mlbAdminIssuesTable').DataTable({
-        paging: true,
-        pageLength: 5,
-        ordering: true,
-        order: [[0, 'desc']],
-        searching: true,
-        responsive: true,
-        columnDefs: [{ orderable: false, targets: 8 }],
-      });
+    if (!issuesEl) return;
+    issuesTable = jQuery('#mlbAdminIssuesTable').DataTable({
+      paging: true,
+      pageLength: 10,
+      ordering: true,
+      order: [[0, 'desc']],
+      searching: true,
+      responsive: true,
+      info: true,
+      columnDefs: [{ orderable: false, targets: 8 }],
+    });
+  }
+
+  function initGridDataTable() {
+    if (!window.jQuery || !jQuery.fn.DataTable) return;
+    const gridEl = document.getElementById('mlbAdminGridTable');
+    if (!gridEl) return;
+    gridTable = jQuery('#mlbAdminGridTable').DataTable({
+      paging: true,
+      pageLength: 10,
+      ordering: true,
+      order: [[0, 'desc']],
+      searching: true,
+      responsive: true,
+      info: true,
+      columnDefs: [{ orderable: false, targets: 6 }],
+    });
+  }
+
+  function reloadGridTable() {
+    if (gridTable) {
+      gridTable.destroy();
+      gridTable = null;
     }
+    const gridBody = document.getElementById('mlbAdminGridBody');
+    if (gridBody) {
+      gridBody.innerHTML = (bundle.entries || []).map(gridRowHtml).join('');
+    }
+    initGridDataTable();
+  }
+
+  function renderTables() {
+    reloadGridTable();
+    reloadIssuesTable();
+  }
+
+  function initDataTables() {
+    renderTables();
   }
 
   function clearOverrideInputs() {
@@ -408,7 +429,8 @@
     renderTables();
   }
 
-  async function refreshBundle() {
+  async function refreshBundle(options = {}) {
+    const silent = !!options.silent;
     try {
       const res = await axios.get(routes.index, {
         params: { from: cfg.from, to: cfg.to },
@@ -416,7 +438,7 @@
       });
       if (res.data?.status) {
         applyBundle(res.data.data);
-        toastOk('Admin grid refreshed.');
+        if (!silent) toastOk('Admin grid refreshed.');
       }
     } catch (e) {
       toastErr(apiErr(e, 'Refresh failed.'));
@@ -499,9 +521,13 @@
     try {
       const res = await axios.post(routes.issueStore, payload, { headers: csrfHeaders() });
       if (res.data?.status) {
-        toastOk('Issue logged.');
+        toastOk(res.data.message || 'Issue logged.');
         document.getElementById('issueDescription').value = '';
-        await refreshBundle();
+        if (res.data.data) {
+          upsertIssueRow(res.data.data);
+          reloadIssuesTable();
+        }
+        await refreshBundle({ silent: true });
       }
     } catch (e) {
       toastErr(apiErr(e, 'Issue log failed.'));
