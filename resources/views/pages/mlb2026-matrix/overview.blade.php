@@ -35,7 +35,7 @@
                   </div>
                 </div>
                 <div class="hero-media-stadium">
-                  <img src="{{ asset('img/mlb2026-matrix/hero-stadium.svg') }}" alt="MLB stadium view">
+                  <img src="{{ asset('img/mlb2026-matrix/cover.jpg') }}" alt="MLB stadium view">
                 </div>
               </div>
             </div>
