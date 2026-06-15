@@ -3,7 +3,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/pages/mlb2026-matrix/overview.css') }}?v=8">
+<link rel="stylesheet" href="{{ asset('css/pages/mlb2026-matrix/overview.css') }}?v=9">
 
 <div class="mlb2026-matrix-overview">
   <div class="page">
