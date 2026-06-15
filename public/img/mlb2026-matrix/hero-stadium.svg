@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Baseball stadium">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6d8eb5"/>
+      <stop offset="100%" stop-color="#9eb6d4"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f8f4a"/>
+      <stop offset="100%" stop-color="#2f6b35"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#sky)"/>
+  <ellipse cx="160" cy="210" rx="170" ry="95" fill="url(#grass)"/>
+  <path d="M160 92 L118 150 Q160 168 202 150 Z" fill="#c8955f" stroke="#b88452" stroke-width="2"/>
+  <path d="M160 92 L145 150 M160 92 L175 150" stroke="#fff" stroke-width="2" opacity="0.75"/>
+  <rect x="0" y="118" width="320" height="62" fill="#1f2937" opacity="0.35"/>
+  <rect x="18" y="126" width="284" height="8" rx="2" fill="#d7dee8" opacity="0.55"/>
+</svg>

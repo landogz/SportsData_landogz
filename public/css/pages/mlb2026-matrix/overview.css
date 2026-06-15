@@ -1,0 +1,747 @@
+﻿*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brown-dark:   #3B1F0A;
+  --brown-mid:    #6B3A1F;
+  --brown-light:  #A07A5A;
+  --gold:         #C2863E;
+  --cream:        #F5EDE0;
+  --cream-muted:  #D4B896;
+  --green-fill:   #EAF3DE;
+  --green-text:   #3B6D11;
+  --green-live:   #2E7D32;
+  --red-fill:     #FCEBEB;
+  --red-text:     #A32D2D;
+  --red-loss:     #C62828;
+  --amber-fill:   #FAEEDA;
+  --amber-text:   #854F0B;
+  --gray-fill:    #F1EFE8;
+  --gray-text:    #5F5E5A;
+  --text-primary: #1C1C1A;
+  --text-secondary: #666460;
+  --border:       rgba(0,0,0,0.1);
+  --bg-surface:   #FAFAF8;
+  --bg-card:      #FFFFFF;
+  --radius-md:    8px;
+  --radius-lg:    14px;
+}
+
+.mlb2026-matrix-overview {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #F0EDE6;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: var(--text-primary);
+}
+
+.mlb2026-matrix-overview .page {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.mlb2026-matrix-overview .hidden { display: none !important; }
+
+/* HERO */
+.mlb2026-matrix-overview .hero {
+  background: linear-gradient(165deg, #3d2614 0%, #2f1c10 48%, #3a2312 100%);
+  border-radius: 16px;
+  padding: 2rem 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(47, 28, 16, 0.22);
+}
+
+.mlb2026-matrix-overview .hero-texture {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 78% 42%, rgba(194,134,62,0.16) 0%, transparent 68%),
+    repeating-linear-gradient(135deg, transparent, transparent 9px, rgba(255,255,255,0.018) 9px, rgba(255,255,255,0.018) 10px);
+  pointer-events: none;
+}
+
+.mlb2026-matrix-overview .hero-content { position: relative; z-index: 1; }
+
+.mlb2026-matrix-overview .hero-header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 320px) minmax(150px, 190px);
+  align-items: stretch;
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* LEFT — branding */
+.mlb2026-matrix-overview .hero-brand-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 0.25rem;
+}
+
+.mlb2026-matrix-overview .hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a06e;
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mlb2026-matrix-overview .hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background: #c9a06e;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.mlb2026-matrix-overview .hero-title-stack { display: flex; flex-direction: column; gap: 0; }
+
+.mlb2026-matrix-overview .hero-title-line {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(30px, 4.8vw, 42px);
+  font-weight: 700;
+  color: #f4e8d8;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.mlb2026-matrix-overview .hero-title-matrix-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.mlb2026-matrix-overview .hero-title-matrix {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(30px, 4.8vw, 42px);
+  font-weight: 700;
+  color: #c2863e;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.mlb2026-matrix-overview .hero-mlb-logo {
+  display: block;
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* CENTER — logo + stadium frame */
+.mlb2026-matrix-overview .hero-center-col {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.mlb2026-matrix-overview .hero-media-frame {
+  border: 1.5px solid rgba(201, 160, 110, 0.9);
+  border-radius: 10px;
+  background: #0a0a0a;
+  padding: 10px;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.mlb2026-matrix-overview .hero-media-inner {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  align-items: stretch;
+  min-height: 108px;
+}
+
+.mlb2026-matrix-overview .hero-media-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 4px 2px;
+}
+
+.mlb2026-matrix-overview .hero-media-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.mlb2026-matrix-overview .hero-media-brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.mlb2026-matrix-overview .hero-media-brand-name span { color: #c2863e; }
+
+.mlb2026-matrix-overview .hero-media-brand-sub {
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  color: #8f8f8f;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.mlb2026-matrix-overview .hero-media-stadium {
+  border: 2px solid #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1a3a28;
+  min-height: 88px;
+}
+
+.mlb2026-matrix-overview .hero-media-stadium img {
+  width: 100%;
+  height: 100%;
+  min-height: 88px;
+  object-fit: cover;
+  display: block;
+}
+
+.mlb2026-matrix-overview .hero-media-stadium--fallback {
+  background: linear-gradient(180deg, #6d8eb5 0%, #4f8f4a 58%, #2f6b35 100%);
+}
+
+/* RIGHT — W-L frame */
+.mlb2026-matrix-overview .hero-wl-col {
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.mlb2026-matrix-overview .hero-wl-frame {
+  border: 1.5px solid rgba(201, 160, 110, 0.9);
+  border-radius: 10px;
+  background: rgba(0,0,0,0.28);
+  padding: 12px 14px 10px;
+  width: 100%;
+  max-width: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mlb2026-matrix-overview .hero-wl-panel { text-align: center; }
+
+.mlb2026-matrix-overview .hero-wl-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b5a99a;
+  margin-bottom: 7px;
+}
+
+.mlb2026-matrix-overview .hero-wl-squares {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.mlb2026-matrix-overview .hero-wl-sq {
+  width: 54px;
+  height: 46px;
+  border-radius: 5px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mlb2026-matrix-overview .hero-wl-sq--win { background: #2e7d32; color: #fff; }
+.mlb2026-matrix-overview .hero-wl-sq--loss { background: #c62828; color: #fff; }
+
+.mlb2026-matrix-overview .hero-wl-ytd {
+  font-size: 9px;
+  color: #c2863e;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.mlb2026-matrix-overview .hero-wl-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.mlb2026-matrix-overview .hero-wl-ball {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.mlb2026-matrix-overview .hero-live-btn {
+  display: inline-block;
+  background: #2e7d32;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 8px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.2;
+  transition: background 0.15s;
+}
+
+.mlb2026-matrix-overview .hero-live-btn:hover {
+  background: #1b5e20;
+  color: #fff;
+}
+
+/* HERO MID ROW */
+.mlb2026-matrix-overview .hero-mid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 46%);
+  gap: 1.25rem 1.5rem;
+  margin-bottom: 1.35rem;
+  align-items: center;
+}
+
+.mlb2026-matrix-overview .hero-sub {
+  font-size: 14px;
+  color: #c9a06e;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 520px;
+}
+
+.mlb2026-matrix-overview .hero-preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 12px 16px;
+  min-height: 58px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.mlb2026-matrix-overview .hero-preview-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mlb2026-matrix-overview .hero-preview-pill--core {
+  background: #5c3420;
+  color: #fff;
+}
+
+.mlb2026-matrix-overview .hero-preview-pill--mrt {
+  background: #eaf3de;
+  color: #3b6d11;
+  border: 1px solid rgba(59,109,17,0.18);
+}
+
+.mlb2026-matrix-overview .hero-preview-dove { font-size: 22px; flex-shrink: 0; line-height: 1; }
+
+.mlb2026-matrix-overview .hero-preview-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2e7d32;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+/* HERO TAGS */
+.mlb2026-matrix-overview .hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mlb2026-matrix-overview .hero-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(194,134,62,0.55);
+  color: #d4a574;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+
+.mlb2026-matrix-overview .hero-tag.active {
+  background: #c2863e;
+  color: #2f1c10;
+  border-color: #c2863e;
+}
+
+.mlb2026-matrix-overview .hero-tag:hover { background: rgba(194,134,62,0.14); }
+.mlb2026-matrix-overview .hero-tag.active:hover { background: #c2863e; }
+
+html { scroll-behavior: smooth; }
+.mlb2026-matrix-overview [id] { scroll-margin-top: 1.5rem; }
+
+/* STATS STRIP */
+.mlb2026-matrix-overview .stats-strip {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 1.5rem;
+}
+
+.mlb2026-matrix-overview .stat-item { flex: 1; text-align: center; }
+
+.mlb2026-matrix-overview .stat-kicker {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.06em;
+  color: var(--gold); text-transform: capitalize; margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.mlb2026-matrix-overview .stat-val {
+  font-size: 22px; font-weight: 600; color: var(--text-primary); line-height: 1;
+}
+
+.mlb2026-matrix-overview .stat-val.gold { color: var(--gold); }
+
+.mlb2026-matrix-overview .stat-lbl {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-secondary); margin-top: 4px;
+}
+
+.mlb2026-matrix-overview .stat-div {
+  width: 0.5px; height: 52px;
+  background: var(--border); flex-shrink: 0;
+}
+
+/* GALLERY */
+.mlb2026-matrix-overview .matrix-gallery {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1rem;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-eyebrow {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 4px;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-title {
+  font-size: 18px; font-weight: 600; color: var(--text-primary);
+}
+
+.mlb2026-matrix-overview .matrix-gallery-close,
+.mlb2026-matrix-overview .matrix-lightbox-close {
+  background: var(--gray-fill); border: 1px solid var(--border);
+  color: var(--text-primary); font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: var(--radius-md); cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-close:hover,
+.mlb2026-matrix-overview .matrix-lightbox-close:hover {
+  background: #e8e6e0;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-item { margin: 0; }
+
+.mlb2026-matrix-overview .matrix-gallery-thumb {
+  display: block; width: 100%; padding: 0; border: 1px solid var(--border);
+  border-radius: var(--radius-md); overflow: hidden; cursor: pointer;
+  background: #f5f2ee; transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-thumb:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.mlb2026-matrix-overview .matrix-gallery-thumb img {
+  width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+}
+
+.mlb2026-matrix-overview .matrix-gallery-item figcaption {
+  margin-top: 6px; font-size: 12px; font-weight: 500;
+  color: var(--text-secondary); text-align: center;
+}
+
+/* LIGHTBOX */
+.mlb2026-matrix-overview .matrix-lightbox {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+}
+
+.mlb2026-matrix-overview .matrix-lightbox-backdrop {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.72);
+  border: none; cursor: pointer;
+}
+
+.mlb2026-matrix-overview .matrix-lightbox-panel {
+  position: relative; z-index: 1;
+  max-width: min(960px, 100%); width: 100%;
+  background: #fff; border-radius: var(--radius-lg);
+  padding: 1rem; box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+}
+
+.mlb2026-matrix-overview .matrix-lightbox-close {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 36px; height: 36px; padding: 0; font-size: 22px; line-height: 1;
+}
+
+.mlb2026-matrix-overview .matrix-lightbox-img {
+  width: 100%; height: auto; border-radius: var(--radius-md);
+  display: block;
+}
+
+.mlb2026-matrix-overview .matrix-lightbox-caption {
+  margin-top: 0.75rem; font-size: 13px; color: var(--text-secondary);
+  text-align: center;
+}
+
+/* CARDS */
+.mlb2026-matrix-overview .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+  align-items: stretch;
+}
+
+.mlb2026-matrix-overview .card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.15rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(28, 28, 26, 0.04);
+}
+
+.mlb2026-matrix-overview .card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 0.85rem;
+}
+
+.mlb2026-matrix-overview .card-accent {
+  width: 34px;
+  height: 4px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.mlb2026-matrix-overview .card-tab-label {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #9a6b35;
+  letter-spacing: 0.01em;
+  margin-left: auto;
+}
+
+.mlb2026-matrix-overview .card-num {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.mlb2026-matrix-overview .card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.7rem;
+  line-height: 1.3;
+}
+
+.mlb2026-matrix-overview .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.85rem;
+}
+
+.mlb2026-matrix-overview .card-copy {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.mlb2026-matrix-overview .card-copy strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.mlb2026-matrix-overview .card-preview {
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #f5f2ee;
+  height: 148px;
+  position: relative;
+}
+
+.mlb2026-matrix-overview .card-preview img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  position: static;
+}
+
+.mlb2026-matrix-overview .pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.mlb2026-matrix-overview .pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.mlb2026-matrix-overview .pill-green { background: var(--green-fill); color: var(--green-text); }
+.mlb2026-matrix-overview .pill-red   { background: var(--red-fill);   color: var(--red-text);   }
+.mlb2026-matrix-overview .pill-amber { background: var(--amber-fill); color: var(--amber-text); }
+.mlb2026-matrix-overview .pill-gray  { background: var(--gray-fill);  color: var(--gray-text);  }
+
+.mlb2026-matrix-overview .card-1 .card-accent { background: #c2863e; }
+.mlb2026-matrix-overview .card-1 .card-num    { color: #c2863e; }
+.mlb2026-matrix-overview .card-2 .card-accent { background: #3B6D11; }
+.mlb2026-matrix-overview .card-2 .card-num    { color: #3B6D11; }
+.mlb2026-matrix-overview .card-3 .card-accent { background: #185FA5; }
+.mlb2026-matrix-overview .card-3 .card-num    { color: #185FA5; }
+
+/* BOTTOM BAR */
+.mlb2026-matrix-overview .bottom-bar {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.mlb2026-matrix-overview .bottom-logo {
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+  display: flex; flex-direction: column; gap: 2px; flex-shrink: 0;
+}
+
+.mlb2026-matrix-overview .bottom-logo span {
+  font-size: 11px; font-weight: 400; color: var(--text-secondary);
+}
+
+.mlb2026-matrix-overview .bottom-div {
+  width: 0.5px; height: 36px; background: var(--border); flex-shrink: 0;
+}
+
+.mlb2026-matrix-overview .bottom-tagline {
+  flex: 1; min-width: 180px;
+  font-size: 13px; color: var(--text-secondary); line-height: 1.65;
+  border-left: 2px solid var(--gold); padding-left: 0.85rem;
+}
+
+.mlb2026-matrix-overview .bottom-tagline strong { color: var(--text-primary); font-weight: 500; }
+
+.mlb2026-matrix-overview .cta {
+  background: var(--brown-dark); color: var(--cream);
+  font-size: 13px; font-weight: 500;
+  padding: 9px 20px; border-radius: var(--radius-md);
+  border: none; cursor: pointer; flex-shrink: 0;
+  text-decoration: none; display: inline-block;
+  transition: background 0.15s;
+}
+
+.mlb2026-matrix-overview .cta:hover { background: var(--brown-mid); color: var(--cream); }
+
+.mlb2026-matrix-overview .footer-note {
+  text-align: center; margin-top: 1.25rem;
+  font-size: 11.5px; color: #9A9590; letter-spacing: 0.04em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .mlb2026-matrix-overview .hero-header-row {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+  .mlb2026-matrix-overview .hero-center-col { justify-content: flex-start; }
+  .mlb2026-matrix-overview .hero-media-frame { max-width: 100%; }
+  .mlb2026-matrix-overview .hero-wl-col { justify-content: flex-start; }
+  .mlb2026-matrix-overview .hero-wl-frame { max-width: 100%; }
+  .mlb2026-matrix-overview .hero-mid-row { grid-template-columns: 1fr; }
+  .mlb2026-matrix-overview .hero-preview-card { max-width: 100%; }
+  .mlb2026-matrix-overview .matrix-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .mlb2026-matrix-overview { padding: 0.75rem 0.5rem; }
+  .mlb2026-matrix-overview .hero { padding: 1.35rem 1rem 1.1rem; border-radius: 12px; }
+  .mlb2026-matrix-overview .hero-title { font-size: 26px; }
+  .mlb2026-matrix-overview .hero-preview-title { font-size: 13px; }
+  .mlb2026-matrix-overview .hero-preview-pill { padding: 5px 8px; font-size: 9px; }
+  .mlb2026-matrix-overview .hero-tags { gap: 6px; }
+  .mlb2026-matrix-overview .hero-tag { font-size: 10px; padding: 6px 11px; }
+  .mlb2026-matrix-overview .cards { grid-template-columns: 1fr; }
+  .mlb2026-matrix-overview .stats-strip { flex-wrap: wrap; gap: 1rem; padding: 1rem; }
+  .mlb2026-matrix-overview .stat-div { display: none; }
+  .mlb2026-matrix-overview .stat-item { flex: 1 1 40%; }
+  .mlb2026-matrix-overview .matrix-gallery-grid { grid-template-columns: 1fr; }
+  .mlb2026-matrix-overview .stat-val { font-size: 18px; }
+}
