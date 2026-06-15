@@ -1310,7 +1310,7 @@ button.wl-cell:active{transform:scale(.96)}
     <div class="mgh-page-tabs" role="tablist" aria-label="Matrix pages">
       <div class="mgh-page-tab active" role="tab" onclick="switchPage('mainboard',this)">Main Board</div>
       <div class="mgh-page-tab" role="tab" onclick="switchPage('matchup',this)">Matchup</div>
-      <div class="mgh-page-tab" role="tab" onclick="switchPage('qualifications',this)">Qualifications</div>
+      <div class="mgh-page-tab" role="tab" onclick="switchPage('qualifications',this)">$Moves</div>
     </div>
     <div class="mgh-tools">
       <div class="view-toggle" id="mainViewToggle">
