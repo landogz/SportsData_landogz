@@ -44,25 +44,33 @@ body{
   max-width:100vw;
   padding-bottom:env(safe-area-inset-bottom,0);
 }
-.nba-container{max-width:1460px!important;margin:0 auto;width:100%;overflow-x:clip}
+.nba-container{max-width:1460px!important;margin:0 auto;width:100%;overflow-x:clip;padding-top:18px}
 .row-cherry{background:#F3E5F5!important;border-left:4px solid var(--matrix-cherry)}
 
 /* MATRIX GLOBAL HEADER — v2.0 CH-1 */
 .matrix-global-header{
-  background:#0D0D0D;
-  padding-top:env(safe-area-inset-top,0);
+  background:transparent;
+  padding-top:8px;
+  margin-top:4px;
   position:sticky;
   top:0;
   z-index:200;
-  border-bottom:3px solid var(--brown);
+  border-bottom:none;
 }
 .matrix-header-row{
   display:grid;
   grid-template-columns:minmax(140px,1fr) auto minmax(140px,1fr);
   align-items:center;
   gap:8px 12px;
-  padding:8px 16px;
+  padding:10px 16px 12px;
   min-height:var(--matrix-header-band-h,72px);
+  margin:0 12px;
+  background:#0D0D0D;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect fill='%23111' width='100%25' height='100%25'/%3E%3Crect fill='%232a1200' y='68%25' width='100%25' height='32%25'/%3E%3C/svg%3E");
+  background-size:cover;
+  background-position:center bottom;
+  border-bottom:4px solid var(--brown);
+  border-radius:10px 10px 0 0;
 }
 .mgh-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
 .mgh-yday-link{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.5px;text-decoration:none;text-transform:uppercase}
@@ -70,7 +78,9 @@ body{
 .mgh-date{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;line-height:1.1}
 .mgh-today-live{color:#81C784;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
 .mgh-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
-.mgh-logo{width:52px;height:52px;object-fit:contain}
+.mgh-logo-stack{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:-6px}
+.mgh-logo{width:48px;height:48px;object-fit:contain}
+.mgh-sport-logo{width:34px;height:34px;object-fit:contain;margin-top:-2px}
 .mgh-brand{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.6px}
 .mgh-brand span{color:var(--gold)}
 .mgh-sub{color:#888;font-size:9px;letter-spacing:2px;text-transform:uppercase}
@@ -87,31 +97,38 @@ body{
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:0 16px 8px;
-  border-top:1px solid #222;
-  background:#111;
+  padding:8px 16px 10px;
+  margin:0 12px 18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-top:none;
+  border-radius:0 0 10px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);
   flex-wrap:wrap;
 }
 .mgh-page-tabs{display:flex;gap:2px;flex-wrap:wrap}
 .mgh-page-tab{
-  padding:6px 12px;
-  font-size:11px;
+  padding:8px 14px;
+  font-size:12px;
   font-weight:600;
   cursor:pointer;
-  color:#aaa;
-  border-radius:4px;
+  color:var(--text2);
+  border-radius:0;
+  border-bottom:3px solid transparent;
   letter-spacing:.2px;
   white-space:nowrap;
   transition:.15s;
+  background:transparent;
 }
-.mgh-page-tab.active,.mgh-page-tab:hover{color:#fff;background:rgba(255,255,255,.08)}
-.mgh-page-tab.active{background:var(--brown);color:#fff}
+.mgh-page-tab.active,.mgh-page-tab:hover{color:var(--brown);background:transparent}
+.mgh-page-tab.active{border-bottom-color:var(--brown);font-weight:700}
 .mgh-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
-.view-toggle{display:flex;background:#1a1a1a;border-radius:6px;padding:2px;gap:0}
-.view-btn{padding:5px 12px;border-radius:4px;border:none;cursor:pointer;font-size:10px;font-weight:600;letter-spacing:.3px;transition:.2s;background:transparent;color:#aaa}
+.view-toggle{display:flex;background:#f0ece6;border:1px solid var(--border);border-radius:8px;padding:2px;gap:0}
+.view-btn{padding:6px 12px;border-radius:6px;border:none;cursor:pointer;font-size:10px;font-weight:600;letter-spacing:.3px;transition:.2s;background:transparent;color:var(--text2)}
 .view-btn.active{background:var(--brown);color:#fff}
-.mgh-admin-toggle{color:#888;font-size:10px;cursor:pointer;background:none;border:1px solid #444;border-radius:4px;padding:4px 8px}
-.mgh-admin-toggle:hover{color:#fff;border-color:var(--gold)}
+.mgh-admin-toggle{color:var(--text2);font-size:10px;cursor:pointer;background:#fff;border:1px solid var(--border);border-radius:6px;padding:5px 10px}
+.mgh-admin-toggle:hover{color:var(--brown);border-color:var(--brown)}
+.foe-hover-toggle-state{color:var(--brown);font-weight:700}
 .matrix-admin-drawer{display:none;background:#1a1a1a;border-top:1px solid #333;padding:10px 16px}
 .matrix-admin-drawer.open{display:block}
 .page-tab,.page-tabs{display:none}
@@ -258,9 +275,7 @@ button.wl-cell:active{transform:scale(.96)}
 .team-row.row-pink:hover .team-logo-cell,
 .team-row.row-cream:hover .team-logo-cell{background:inherit}
 .page-tab--disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
-.division-toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
-.division-toolbar button{padding:8px 14px;border:1px solid var(--border);border-radius:6px;background:#fff;font-weight:600;cursor:pointer;min-height:44px}
-.division-toolbar button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+/* division toolbar removed — default expanded; collapse via hover ON + header click */
 .foe-hover-toggle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--text2)}
 .league-view-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 12px;margin:10px 0 10px 20px;padding:0 20px 0 0}
 .league-filter-tabs{display:flex;justify-content:flex-start;gap:8px;margin:0;flex-wrap:wrap}
@@ -305,6 +320,11 @@ button.wl-cell:active{transform:scale(.96)}
 .conv-ring--neu{background:var(--neutral);color:#fff}
 .team-cell .conv-ring{margin:0 auto}
 .div-block.collapsed .team-row{display:none}
+/* Main board hover modes — default OFF: standings on division bar, no chevrons/row cards */
+.matrix-hover-off .div-chevron{display:none!important}
+.matrix-hover-off .team-row:hover .hover-tooltip{display:none!important}
+.matrix-hover-on .team-row:hover .hover-tooltip{display:block}
+#page-mainboard{padding-top:14px}
 
 /* HOVER TOOLTIP */
 .hover-tooltip{display:none;position:absolute;background:#fff;border:1.5px solid var(--border);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:12px;z-index:300;min-width:220px;left:50px;top:calc(100% + 4px);font-size:12px;pointer-events:none}
@@ -1122,7 +1142,6 @@ button.wl-cell:active{transform:scale(.96)}
   .mc-sidecar{width:132px}
   .mc-mrt-circle{width:52px;height:52px}
   .qual-card{width:calc(50% - 8px);min-width:200px}
-  .division-toolbar{margin-left:12px;margin-right:12px}
   .lcv-wrapper{padding:12px}
 }
 
@@ -1437,7 +1456,10 @@ button.wl-cell:active{transform:scale(.96)}
       @endif
     </div>
     <div class="mgh-center">
-      <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="SportsData Odds" class="mgh-logo">
+      <div class="mgh-logo-stack">
+        <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="SportsData Odds" class="mgh-logo">
+        <img src="{{ asset('img/mlb2026-matrix/mlb-logo.svg') }}" alt="MLB" class="mgh-sport-logo">
+      </div>
       <div class="mgh-brand">Sports<span>Data</span> Odds</div>
       <div class="mgh-sub">MLB 2026 MATRIX</div>
     </div>
@@ -1463,8 +1485,8 @@ button.wl-cell:active{transform:scale(.96)}
         <button class="view-btn active" onclick="setMainView('division',this)">Division View</button>
         <button class="view-btn" onclick="setMainView('league',this)">Column Grid</button>
       </div>
-      <label class="foe-hover-toggle" id="foeHoverWrap" style="display:flex;color:#aaa;font-size:10px;gap:6px;align-items:center" title="Column Grid: show team vs foe peer layout">
-        <input type="checkbox" id="foeHoverToggle"> Div peer hover
+      <label class="foe-hover-toggle" id="foeHoverWrap" style="display:flex;color:var(--text2);font-size:10px;gap:6px;align-items:center" title="Hover ON: team/foe cards + collapse triangles. Hover OFF: division standings on header bar.">
+        <input type="checkbox" id="foeHoverToggle"> Hover <span class="foe-hover-toggle-state" id="foeHoverState">OFF</span>
       </label>
       <button type="button" class="mgh-admin-toggle" id="matrixAdminToggle" onclick="toggleMatrixAdmin()">Admin W-L</button>
     </div>
@@ -1517,10 +1539,6 @@ button.wl-cell:active{transform:scale(.96)}
 
   <!-- DIVISION VIEW -->
   <div id="view-div-main">
-    <div class="division-toolbar" id="divisionToolbar">
-      <button type="button" class="active" onclick="setDivisionExpand('collapse',this)">Collapse &#9660;</button>
-      <button type="button" onclick="setDivisionExpand('expanded',this)">Expanded</button>
-    </div>
     <p class="board-scroll-hint" aria-hidden="true">Swipe left/right for full board &rarr;</p>
     <div class="board-scroll-outer">
       <div id="divisionBoard"></div>
@@ -1604,7 +1622,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=58"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=59"></script>
 </div>
 </body>
 </html>

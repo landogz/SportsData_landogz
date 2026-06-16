@@ -404,16 +404,21 @@ function mainBoardRowClass(r){
   return '';
 }
 
-let divisionExpandMode='collapse';
+let divisionExpandMode='expanded';
 let leagueConf='AL';
 let leagueScope='conf';
 let foeHoverEnabled=false;
 
-function setDivisionExpand(mode,btn){
+function applyMatrixHoverMode(){
+  document.documentElement.classList.toggle('matrix-hover-on',foeHoverEnabled);
+  document.documentElement.classList.toggle('matrix-hover-off',!foeHoverEnabled);
+  const state=document.getElementById('foeHoverState');
+  if(state)state.textContent=foeHoverEnabled?'ON':'OFF';
+}
+
+function setDivisionExpand(mode){
   divisionExpandMode=mode;
-  document.querySelectorAll('#divisionToolbar button').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  buildDivisionBoard();
+  if(currentMainView==='division')buildDivisionBoard();
 }
 
 /** League view filter: AL, NL, or ALL (both leagues). */
@@ -477,7 +482,7 @@ function tooltipNavHtml(teamId){
   const tid=escapeHtml(teamId);
   return `<div class="tooltip-nav">
     <button type="button" class="tooltip-nav-btn" onclick="goTeamPage('${tid}','matchup')">Matchup</button>
-    <button type="button" class="tooltip-nav-btn" onclick="goTeamPage('${tid}','qualifications')">Qualifications</button>
+    <button type="button" class="tooltip-nav-btn" onclick="goTeamPage('${tid}','qualifications')">$Moves</button>
   </div>`;
 }
 
@@ -568,6 +573,7 @@ function foeTooltipHtml(teamId){
 }
 
 function rowHoverTooltip(r){
+  if(!foeHoverEnabled)return '';
   const rc=mainBoardRowClass(r);
   const body=divisionMasterTooltipHtml(r.team_id);
   const nav=isActiveRowClass(rc)?tooltipNavHtml(r.team_id):'';
@@ -634,6 +640,7 @@ function bindDivisionStandingsHover(){
 }
 
 function showDivisionStandingsTip(e){
+  if(foeHoverEnabled)return;
   const block=e.currentTarget.closest('.div-block');
   const divName=block?.getAttribute('data-division');
   if(!divName)return;
@@ -777,10 +784,12 @@ function buildDivisionBoardFromMainBoard(board,mb){
   let divIndex=0;
   sortDivisionNames().forEach(div=>{
     let teams=sortTeamsInDivision(byDiv[div]||[]);
-    const collapsed=divisionExpandMode==='collapse'&&divIndex>0;
+    const collapsed=foeHoverEnabled&&divisionExpandMode==='collapse'&&divIndex>0;
+    const headerClick=foeHoverEnabled?' onclick="this.parentElement.classList.toggle(\'collapsed\')"':'';
+    const headerCursor=foeHoverEnabled?'cursor:pointer':'cursor:default';
     divIndex++;
     html+=`<div class="div-block${collapsed?' collapsed':''}" data-division="${escapeHtml(div)}">
-    <div class="div-header grid-main" style="cursor:pointer" onclick="this.parentElement.classList.toggle('collapsed')">
+    <div class="div-header grid-main" style="${headerCursor}"${headerClick}>
       <span class="div-chevron" aria-hidden="true">&#9660;</span>
       <span class="col-label">Line</span>
       <span class="col-label">Day Week</span>
@@ -1040,6 +1049,7 @@ function bindLeagueRowHovers(){
 
 let leagueTipEl=null;
 function showLeagueRowTip(e){
+  if(!foeHoverEnabled)return;
   const teamId=e.currentTarget.getAttribute('data-team');
   if(!teamId)return;
   hideLeagueRowTip();
@@ -2397,16 +2407,13 @@ function setMainView(view,btn){
   if(btn)btn.classList.add('active');
   const divView=document.getElementById('view-div-main');
   const leagueView=document.getElementById('view-col-league');
-  const toolbar=document.getElementById('divisionToolbar');
   if(view==='division'){
     if(divView)divView.classList.remove('hidden');
     if(leagueView)leagueView.classList.add('hidden');
-    if(toolbar)toolbar.style.display='flex';
     buildDivisionBoard();
   }else{
     if(divView)divView.classList.add('hidden');
     if(leagueView)leagueView.classList.remove('hidden');
-    if(toolbar)toolbar.style.display='none';
     if(!leagueViewBuilt){
       buildLeagueColView();
       leagueViewBuilt=true;
@@ -2488,6 +2495,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     currentViewDate=calendarToday;
   }
   initQualStateFromDom();
+  applyMatrixHoverMode();
   applyScoreboard(cfg.scoreboard);
   updateDayChrome(cfg);
   buildDivisionBoard();
@@ -2499,6 +2507,10 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 document.getElementById('foeHoverToggle')?.addEventListener('change',function(){
   foeHoverEnabled=!!this.checked;
+  applyMatrixHoverMode();
+  if(currentMainView==='division'||!document.getElementById('view-div-main')?.classList.contains('hidden')){
+    buildDivisionBoard();
+  }
   if(!document.getElementById('view-col-league')?.classList.contains('hidden')){
     buildLeagueColView();
   }
