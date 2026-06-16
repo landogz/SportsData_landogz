@@ -542,7 +542,14 @@ button.wl-cell:active{transform:scale(.96)}
 .mc-streaks-bar-team{display:flex;align-items:center;gap:6px;min-width:0}
 .mc-streaks-bar-team--away{justify-content:flex-start}
 .mc-streaks-bar-team--home{justify-content:flex-end}
-.mc-streaks-bar-team .team-logo,.mc-streaks-bar-team .team-logo-img{width:28px;height:32px}
+.mc-streaks-bar-team .team-logo,.mc-streaks-bar-team .team-logo-img{
+  width:28px;height:32px;min-width:28px;min-height:32px;
+  border-radius:6px;object-fit:contain;background:#fff;padding:3px;
+  box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.35);flex-shrink:0;
+}
+.mc-streaks-bar-team .team-logo{
+  display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;
+}
 .mc-streaks-bar-mid{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:#FFD54F;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
 .mc-streaks-sync{background:#111;border:1px solid #444;color:#ccc;font-size:9px;font-weight:600;padding:3px 8px;border-radius:4px;cursor:pointer;letter-spacing:.3px;text-transform:none}
 .mc-streaks-sync:hover{color:#fff;border-color:var(--gold)}
@@ -1540,7 +1547,7 @@ button.wl-cell:active{transform:scale(.96)}
 
 <!-- =============================== MATCHUP PAGE =============================== -->
 <div class="page-content hidden" id="page-matchup">
-  <div class="sub-nav mlb2mins-sticky-sub">
+  <div class="sub-nav mlb2mins-sticky-sub hidden" id="matchupSubNav" aria-hidden="true">
     <button class="sub-pill active" id="matchup-core-btn" onclick="setMatchupView('core')">Core Values</button>
     <button class="sub-pill" id="matchup-streaks-btn" onclick="setMatchupView('streaks')">MRT Streaks</button>
   </div>
