@@ -159,18 +159,22 @@ button.wl-cell:active{transform:scale(.96)}
 .lcv-team-cell .team-name{font-weight:600}
 .lcv-pos-text{color:var(--matrix-orange);font-weight:700}
 .lcv-neg-text{color:var(--red);font-weight:700}
-.div-header.grid-main > .div-chevron{
+.div-header.grid-main > .div-header-lead{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   align-self:center;
   justify-self:center;
   width:100%;
-  height:auto;
   min-height:0;
-  line-height:1;
   margin:0;
   padding:0;
+}
+.div-header.grid-main > .div-chevron{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
   transition:transform .2s;
   font-size:12px;
   flex-shrink:0;
@@ -235,7 +239,7 @@ button.wl-cell:active{transform:scale(.96)}
 .div-header.grid-main{grid-template-columns:62px 60px 70px 70px 1fr 110px 120px 60px 60px}
 .div-header.grid-col{grid-template-columns:160px 1fr 80px 80px 80px 80px}
 .div-name{text-align:center;font-size:16px}
-.col-label{text-align:center;color:rgba(255,255,255,.85);font-size:12px}
+.col-label{text-align:center;color:rgba(255,255,255,.85);font-size:12px;white-space:nowrap}
 .div-block{margin-bottom:20px}
 
 /* TEAM ROW */
@@ -321,7 +325,8 @@ button.wl-cell:active{transform:scale(.96)}
 .team-cell .conv-ring{margin:0 auto}
 .div-block.collapsed .team-row{display:none}
 /* Main board hover modes — default OFF: standings on division bar, no chevrons/row cards */
-.matrix-hover-off .div-chevron{display:none!important}
+.matrix-hover-off .div-header-lead .div-chevron{visibility:hidden}
+.matrix-hover-on .div-header-lead .div-chevron{visibility:visible}
 .matrix-hover-off .team-row:hover .hover-tooltip{display:none!important}
 .matrix-hover-on .team-row:hover .hover-tooltip{display:block}
 #page-mainboard{padding-top:14px}
@@ -1293,7 +1298,7 @@ button.wl-cell:active{transform:scale(.96)}
     position:sticky;left:0;z-index:3;background:var(--surface);box-shadow:4px 0 8px -4px rgba(0,0,0,.08);
   }
   .team-row.grid-qual:hover .team-logo-cell{background:inherit}
-  .div-header.grid-main > .div-chevron{
+  .div-header.grid-main > .div-header-lead{
     position:sticky;left:0;z-index:4;background:var(--brown);box-shadow:4px 0 8px -4px rgba(0,0,0,.12);
     align-self:center;
     justify-self:center;
@@ -1622,7 +1627,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=59"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=60"></script>
 </div>
 </body>
 </html>

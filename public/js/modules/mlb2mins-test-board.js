@@ -790,7 +790,7 @@ function buildDivisionBoardFromMainBoard(board,mb){
     divIndex++;
     html+=`<div class="div-block${collapsed?' collapsed':''}" data-division="${escapeHtml(div)}">
     <div class="div-header grid-main" style="${headerCursor}"${headerClick}>
-      <span class="div-chevron" aria-hidden="true">&#9660;</span>
+      <span class="div-header-lead" aria-hidden="true"><span class="div-chevron">&#9660;</span></span>
       <span class="col-label">Line</span>
       <span class="col-label">Day Week</span>
       <span class="col-label">Site Day</span>
@@ -841,7 +841,7 @@ function buildDivisionBoardFromGames(board){
     const games=byDiv[div]||[];
     html+=`<div class="div-block">
     <div class="div-header grid-main">
-      <span></span>
+      <span class="div-header-lead" aria-hidden="true"><span class="div-chevron">&#9660;</span></span>
       <span class="col-label">Line</span>
       <span class="col-label">Day Week</span>
       <span class="col-label">Site Day</span>
