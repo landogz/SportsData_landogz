@@ -1202,6 +1202,22 @@ button.wl-cell:active{transform:scale(.96)}
   .sub-nav-pills{display:flex;flex-wrap:nowrap;gap:6px;min-width:min-content}
   .sub-pill{white-space:nowrap;flex-shrink:0}
   .mlb2mins-sticky-sub{top:var(--matrix-header-stack-h,116px);padding:8px 12px}
+  /* Mobile: Yesterday Winners rail should stay readable */
+  .matchup-sdxperts-rail{overflow:visible}
+  .matchup-sdxperts-rail .single-sidebar{padding:18px 12px 16px}
+  .matchup-sdxperts-rail .single-sidebar h4.title{font-size:16px;margin:0 0 12px;padding-left:16px}
+  .matchup-sdxperts-rail .authority .all-members .single-authority-member .part-info{
+    padding:18px 6px 12px;margin-top:12px;max-width:100%;box-sizing:border-box
+  }
+  .matchup-sdxperts-rail .authority .all-members .single-authority-member .part-info span.member-name{
+    font-size:16px;word-break:break-word
+  }
+  .matchup-sdxperts-rail .bettor-ranking .all-members .single-authority-member .part-info span.member-designation{
+    font-size:13px;word-break:break-word;line-height:1.25
+  }
+  .matchup-sdxperts-rail .bettor-ranking .all-members .single-authority-member .part-info span.member-designation span.winning-number{
+    word-break:break-word;line-height:1.25
+  }
   .tvf-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
   .board-scroll-hint,.lcv-scroll-hint{display:block}
