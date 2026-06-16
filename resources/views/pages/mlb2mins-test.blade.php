@@ -1202,21 +1202,47 @@ button.wl-cell:active{transform:scale(.96)}
   .sub-nav-pills{display:flex;flex-wrap:nowrap;gap:6px;min-width:min-content}
   .sub-pill{white-space:nowrap;flex-shrink:0}
   .mlb2mins-sticky-sub{top:var(--matrix-header-stack-h,116px);padding:8px 12px}
-  /* Mobile: Yesterday Winners rail should stay readable */
+  /* Mobile: Yesterday Winners — 3-column capper grid */
   .matchup-sdxperts-rail{overflow:visible}
-  .matchup-sdxperts-rail .single-sidebar{padding:18px 12px 16px}
-  .matchup-sdxperts-rail .single-sidebar h4.title{font-size:16px;margin:0 0 12px;padding-left:16px}
+  .matchup-sdxperts-rail .single-sidebar{padding:14px 10px 12px}
+  .matchup-sdxperts-rail .single-sidebar h4.title{font-size:15px;margin:0 0 10px;padding-left:14px}
+  .matchup-sdxperts-rail #matchupSdxpertsCappers{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+    align-items:start;
+    width:100%;
+  }
+  .matchup-sdxperts-rail .authority .all-members .single-authority-member{
+    width:100%;
+    min-width:0;
+    margin-top:0!important;
+  }
+  .matchup-sdxperts-rail .authority .all-members .single-authority-member .part-pic img{
+    max-width:100%;
+    width:100%;
+    height:auto;
+  }
   .matchup-sdxperts-rail .authority .all-members .single-authority-member .part-info{
-    padding:18px 6px 12px;margin-top:12px;max-width:100%;box-sizing:border-box
+    padding:8px 2px 6px;
+    margin-top:6px;
+    max-width:100%;
+    box-sizing:border-box;
   }
   .matchup-sdxperts-rail .authority .all-members .single-authority-member .part-info span.member-name{
-    font-size:16px;word-break:break-word
+    display:block;
+    font-size:11px;
+    line-height:1.2;
+    word-break:break-word;
   }
   .matchup-sdxperts-rail .bettor-ranking .all-members .single-authority-member .part-info span.member-designation{
-    font-size:13px;word-break:break-word;line-height:1.25
+    font-size:9px;
+    line-height:1.2;
+    word-break:break-word;
   }
   .matchup-sdxperts-rail .bettor-ranking .all-members .single-authority-member .part-info span.member-designation span.winning-number{
-    word-break:break-word;line-height:1.25
+    word-break:break-word;
+    line-height:1.2;
   }
   .tvf-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
