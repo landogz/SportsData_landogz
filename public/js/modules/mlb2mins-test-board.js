@@ -1265,35 +1265,113 @@ function matchupGridClass(count){
   return'matchup-cards-grid';
 }
 
+function matchupBorderGroupType(g,mode){
+  // Mirrors the existing INSIDE / SINGLES / SWING classification.
+  // Returns: 'inside' | 'singles' | 'swing' | null (for "none").
+  if(matchupSideConflict(g,'away',mode)||matchupSideConflict(g,'home',mode)){
+    return 'swing';
+  }
+
+  const ap=matchupSidePositive(g,'away',mode);
+  const hp=matchupSidePositive(g,'home',mode);
+  const an=matchupSideNegative(g,'away',mode);
+  const hn=matchupSideNegative(g,'home',mode);
+
+  if((ap&&hn)||(an&&hp))return 'inside';
+  if((ap&&!hp&&!hn)||(hp&&!ap&&!an))return 'singles';
+  if((an&&!hn&&!ap)||(hn&&!an&&!hp))return 'swing';
+  return null;
+}
+
+function borderClsFromGroupType(groupType){
+  if(groupType==='inside')return 'qc-congruence'; // brown
+  if(groupType==='singles')return 'qc-green'; // green
+  if(groupType==='swing')return 'qc-red'; // red
+  return '';
+}
+
 function buildMatchupPage(){
   const content=document.getElementById('matchupContent');
   if(!content)return;
-  let html='';
-
-  const inside=[];
-  const singles=[];
-  const swing=[];
-
   const mode=currentMatchupMode;
-  GAMES.forEach(g=>{
-    if(matchupSideConflict(g,'away',mode)||matchupSideConflict(g,'home',mode)){
-      swing.push(g);
-      return;
+
+  function convictionScore(teamRow){
+    const v=teamRow?.conviction_score ?? teamRow?.sort_conviction ?? 0;
+    const n=Number(v);
+    return Number.isFinite(n)?n:0;
+  }
+
+  function sortedTeamsForLeague(leagueKey){
+    const rows=(MAIN_BOARD?.[leagueKey]||[]).slice();
+    rows.sort((a,b)=>{
+      const av=convictionScore(a);
+      const bv=convictionScore(b);
+      if(bv===av)return String(a?.team_id||'').localeCompare(String(b?.team_id||''));
+      return bv-av; // desc
+    });
+    return rows;
+  }
+
+  function leagueBadgeHtmlForTeamAbbr(teamAbbr){
+    const div=TEAMS?.[teamAbbr]?.div||'';
+    const isAl=String(div).startsWith('AL');
+    return `<span class="mc-league-mini ${isAl?'mc-league-mini--al':'mc-league-mini--nl'}">${isAl?'AL':'NL'}</span>`;
+  }
+
+  function leagueBlockClassForLeagueKey(leagueKey){
+    return leagueKey==='al'?'mc-league-block--al':'mc-league-block--nl';
+  }
+
+  function teamCardListHtml(teamAbbr){
+    const teamGames=GAMES.filter(g=>g.away===teamAbbr||g.home===teamAbbr);
+    if(!teamGames.length){
+      return `<div class="mc-team-empty">${MATCHUP_EMPTY?.inside||'No matchups'}</div>`;
     }
-    const ap=matchupSidePositive(g,'away',mode);
-    const hp=matchupSidePositive(g,'home',mode);
-    const an=matchupSideNegative(g,'away',mode);
-    const hn=matchupSideNegative(g,'home',mode);
-    if((ap&&hn)||(an&&hp))inside.push(g);
-    else if((ap&&!hp&&!hn)||(hp&&!ap&&!an))singles.push(g);
-    else if((an&&!hn&&!ap)||(hn&&!an&&!hp))swing.push(g);
+
+    let cardsHtml='';
+    teamGames.forEach(g=>{
+      const perspective=g.away===teamAbbr?'away':'home';
+      const groupType=matchupBorderGroupType(g,mode);
+      const borderCls=borderClsFromGroupType(groupType);
+      const cardId=`mc-${g.rot}-${teamAbbr}-${perspective}`;
+      cardsHtml+=buildMatchupCard(g,mode,borderCls,cardId,teamAbbr,perspective);
+    });
+
+    return `<div class="${matchupGridClass(teamGames.length)}">${cardsHtml}</div>`;
+  }
+
+  const leagues=[
+    {key:'al',accent:'mc-team-details--al'},
+    {key:'nl',accent:'mc-team-details--nl'},
+  ];
+
+  let html='';
+  leagues.forEach((lg)=>{
+    const teams=sortedTeamsForLeague(lg.key);
+    html+=`<div class="mc-league-block ${leagueBlockClassForLeagueKey(lg.key)}">`;
+    teams.forEach((t,i)=>{
+      const tid=t?.team_id||'';
+      const conv=convictionScore(t);
+      const openDefault=i===0;
+      const name=escapeHtml(t?.team_name||tid);
+      const convHtml=convBadge(conv);
+      const cardsHtml=teamCardListHtml(tid);
+
+      html+=`
+        <details class="mc-team-details ${lg.accent}" ${openDefault?'open':''} data-team="${escapeHtml(tid)}">
+          <summary class="mc-team-summary">
+            <span class="mc-team-summary-abbr">${escapeHtml(tid)}</span>
+            <span class="mc-team-summary-conv">${convHtml}</span>
+            <span class="mc-team-summary-name">${name}</span>
+            <span class="mc-team-summary-spacer"></span>
+            <span class="mc-team-summary-badge">${leagueBadgeHtmlForTeamAbbr(tid)}</span>
+          </summary>
+          <div class="mc-team-cards">${cardsHtml}</div>
+        </details>
+      `;
+    });
+    html+=`</div>`;
   });
-
-  [inside,singles,swing].forEach(arr=>arr.sort((a,b)=>(a.rot||0)-(b.rot||0)));
-
-  html+=groupSection('INSIDE THE PARK HOME RUN [ Congruence ]','qgh-brown','inside',inside);
-  html+=groupSection('SOLID SINGLES [ Clean ]','qgh-green','singles',singles);
-  html+=groupSection('SPLASH SOME CLASH / SWING N MISS [ Conflict ]','qgh-red','swing',swing);
 
   content.innerHTML=html;
 }
@@ -1371,16 +1449,30 @@ function buildMcBlackBoxHtml(g,mode,cardId){
       <span class="mc-bb-mrt ${rCls}">${rightVal}</span>
     </div>`;
   });
-  return`<div class="mc-black-box ${open?'open':''}" id="bb-${cardId}" aria-hidden="${open?'false':'true'}">${rows}</div>`;
+  const awayLogo=TEAMS?.[g.away]?.logo||g.away||'—';
+  const homeLogo=TEAMS?.[g.home]?.logo||g.home||'—';
+
+  return`<div class="mc-black-box ${open?'open':''}" id="bb-${cardId}" aria-hidden="${open?'false':'true'}">
+    <div class="mc-bb-header">
+      <span class="mc-bb-header-title">MRT Streaks</span>
+    </div>
+    <div class="mc-bb-logo-row">
+      <div class="mc-bb-logo-box">${escapeHtml(String(awayLogo))}</div>
+      <div class="mc-bb-logo-mid-spacer"></div>
+      <div class="mc-bb-logo-box">${escapeHtml(String(homeLogo))}</div>
+    </div>
+    ${rows}
+  </div>`;
 }
 
-function buildMatchupCard(g,mode,groupType){
+function buildMatchupCard(g,mode,borderClsOrGroupType,cardIdOverride){
   const awayTeam=TEAMS[g.away];
   const homeTeam=TEAMS[g.home];
-  const borderCls=groupType==='inside'?'qc-congruence':groupType==='singles'?'qc-green':'qc-red';
+  const isKnownGroupType=borderClsOrGroupType==='inside'||borderClsOrGroupType==='singles'||borderClsOrGroupType==='swing';
+  const borderCls=isKnownGroupType?borderClsFromGroupType(borderClsOrGroupType):(borderClsOrGroupType||'');
   const awayVals=matchupSideValues(g,'away',mode);
   const homeVals=matchupSideValues(g,'home',mode);
-  const cardId=`mc-${g.rot}`;
+  const cardId=cardIdOverride||`mc-${g.rot}`;
   if(!mcBlackBoxState[cardId])mcBlackBoxState[cardId]={left:false,right:false};
   const bb=mcBlackBoxState[cardId];
 
@@ -1416,7 +1508,10 @@ function buildMatchupCard(g,mode,groupType){
   const triLeft=bb.left?'\u25C0':'\u25B6';
   const triRight=bb.right?'\u25B6':'\u25C0';
 
-  return`<div class="matchup-card qual-card ${borderCls}" id="${cardId}" data-mc-mode="${mode}" data-away="${escapeHtml(g.away)}" data-home="${escapeHtml(g.home)}">
+  const awayLeagueLabel=(TEAMS?.[g.away]?.div||'').startsWith('AL')?'AL':'NL';
+  const homeLeagueLabel=(TEAMS?.[g.home]?.div||'').startsWith('AL')?'AL':'NL';
+
+  return`<div class="matchup-card qual-card ${borderCls}" id="${cardId}" data-mc-mode="${mode}" data-rot="${escapeHtml(String(g.rot))}" data-away="${escapeHtml(g.away)}" data-home="${escapeHtml(g.home)}">
     <div class="mc-header-shell">
       <div class="mc-header">
         <div class="mc-header-team mc-header-away">
@@ -1424,9 +1519,20 @@ function buildMatchupCard(g,mode,groupType){
           <span>${escapeHtml(awayTeam?.name||g.away)}</span>
         </div>
         <div class="mc-header-center">
+          <span class="mc-hc-ou">O/U —</span>
+          <span class="mc-hc-league">
+            <span class="mc-league-mini ${awayLeagueLabel==='AL'?'mc-league-mini--al':'mc-league-mini--nl'}">${awayLeagueLabel}</span>
+            <span class="mc-hc-league-sep">+</span>
+            <span class="mc-league-mini ${homeLeagueLabel==='AL'?'mc-league-mini--al':'mc-league-mini--nl'}">${homeLeagueLabel}</span>
+          </span>
+          <span class="mc-hc-abbr">${escapeHtml(g.away)}</span>
           <span class="mc-at">@</span>
-          <span class="mc-header-ml">${formatML(g.awayML)}</span>
-          <span class="mc-header-ml">${formatML(g.homeML)}</span>
+          <span class="mc-hc-abbr">${escapeHtml(g.home)}</span>
+          <span class="mc-hc-ml">
+            <span class="mc-header-ml">${formatML(g.awayML)}</span>
+            <span class="mc-hc-ml-sep">|</span>
+            <span class="mc-header-ml">${formatML(g.homeML)}</span>
+          </span>
         </div>
         <div class="mc-header-team mc-header-home">
           <span>${escapeHtml(homeTeam?.name||g.home)}</span>
@@ -1449,8 +1555,6 @@ function buildMatchupCard(g,mode,groupType){
       </div>
       <div class="mc-streaks-bar-mid">
         <span>Streaks</span>
-        <button type="button" class="mc-streaks-sync" onclick="toggleMcBlackBoxBoth('${cardId}',true)" title="Open both sidecars">Both</button>
-        <button type="button" class="mc-streaks-sync" onclick="toggleMcBlackBoxBoth('${cardId}',false)" title="Close both sidecars">Close</button>
       </div>
       <div class="mc-streaks-bar-team mc-streaks-bar-team--home">
         <button type="button" class="mc-streaks-tri ${bb.right?'open':''}" id="tri-right-${cardId}" onclick="toggleMcBlackBox('${cardId}','right')" aria-label="${escapeHtml(homeTeam?.name||g.home)} MRT panel" aria-expanded="${bb.right?'true':'false'}">${triRight}</button>
@@ -1488,8 +1592,9 @@ function refreshMcBlackBoxUi(cardId,g,mode){
 function toggleMcBlackBox(cardId,side){
   if(!mcBlackBoxState[cardId])mcBlackBoxState[cardId]={left:false,right:false};
   mcBlackBoxState[cardId][side]=!mcBlackBoxState[cardId][side];
-  const g=GAMES.find(x=>`mc-${x.rot}`===cardId);
   const card=document.getElementById(cardId);
+  const rot=card?.getAttribute('data-rot');
+  const g=rot!=null ? GAMES.find(x=>String(x.rot)===String(rot)) : null;
   const mode=card?.getAttribute('data-mc-mode')||'core';
   refreshMcBlackBoxUi(cardId,g,mode);
 }
@@ -1498,8 +1603,9 @@ function toggleMcBlackBoxBoth(cardId,open){
   if(!mcBlackBoxState[cardId])mcBlackBoxState[cardId]={left:false,right:false};
   mcBlackBoxState[cardId].left=!!open;
   mcBlackBoxState[cardId].right=!!open;
-  const g=GAMES.find(x=>`mc-${x.rot}`===cardId);
   const card=document.getElementById(cardId);
+  const rot=card?.getAttribute('data-rot');
+  const g=rot!=null ? GAMES.find(x=>String(x.rot)===String(rot)) : null;
   const mode=card?.getAttribute('data-mc-mode')||'core';
   refreshMcBlackBoxUi(cardId,g,mode);
 }

@@ -400,6 +400,55 @@ button.wl-cell:active{transform:scale(.96)}
 /* MATCHUP CARDS */
 .matchup-section{padding:0 0 20px}
 .matchup-section-head{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.mc-league-block{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.mc-league-block--al{--mc-accent:#1e88e5}
+.mc-league-block--nl{--mc-accent:#e53935}
+
+.mc-team-details{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.mc-team-details--al{border-left:6px solid #1e88e5}
+.mc-team-details--nl{border-left:6px solid #e53935}
+
+.mc-team-summary{
+  padding:12px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  user-select:none;
+}
+.mc-team-summary::-webkit-details-marker{display:none}
+.mc-team-summary .mc-team-summary-spacer{flex:1}
+
+.mc-team-summary-abbr{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  letter-spacing:.06em;
+  font-size:16px;
+  color:var(--brown);
+  min-width:44px;
+  text-align:left;
+}
+.mc-team-summary-name{
+  font-size:13px;
+  font-weight:700;
+  color:var(--text);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  flex:1;
+  min-width:0;
+}
+.mc-team-summary-conv{display:flex;align-items:center;justify-content:center}
+.mc-team-summary-badge{display:flex;align-items:center;justify-content:center}
+
+.mc-team-cards{padding:0 12px 14px}
+.mc-team-empty{padding:10px 0;color:#888;font-style:italic;text-align:center}
+
 .matchup-grid{display:flex;flex-wrap:wrap;gap:16px}
 .matchup-cards-grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
@@ -414,7 +463,16 @@ button.wl-cell:active{transform:scale(.96)}
 .mc-header-team{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;min-width:0;flex:1}
 .mc-header-away{justify-content:flex-start}
 .mc-header-home{justify-content:flex-end;text-align:right}
-.mc-header-center{display:flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;font-size:11px;font-weight:700;color:var(--text2);white-space:nowrap}
+.mc-header-center{display:flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;font-size:10px;font-weight:800;color:var(--text2);flex-wrap:wrap;white-space:normal;line-height:1.1}
+.mc-hc-ou{width:100%;text-align:center;color:var(--text3);font-weight:800;letter-spacing:.02em}
+.mc-hc-abbr{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.mc-hc-league{display:flex;align-items:center;justify-content:center;gap:4px}
+.mc-hc-league-sep{opacity:.65;font-size:11px}
+.mc-hc-ml{display:flex;align-items:center;justify-content:center;gap:4px}
+.mc-hc-ml-sep{opacity:.65;font-weight:900}
+.mc-league-mini{display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;line-height:1;padding:3px 6px;border-radius:999px;color:#fff}
+.mc-league-mini--al{background:#1e88e5}
+.mc-league-mini--nl{background:#e53935}
 .mc-header-ml{font-variant-numeric:tabular-nums}
 .mc-header-ml-sep{opacity:.45;font-weight:500}
 .mc-at{color:var(--text3);font-size:10px;font-weight:600}
@@ -514,6 +572,42 @@ button.wl-cell:active{transform:scale(.96)}
   pointer-events:none;
 }
 .mc-black-box.open{display:block}
+.mc-bb-header{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:10px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:14px;
+  font-weight:900;
+  color:#fff;
+  letter-spacing:.2px;
+}
+.mc-bb-logo-row{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:10px;
+}
+.mc-bb-logo-box{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  background:#fff;
+  color:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,.25);
+}
+.mc-bb-logo-mid-spacer{display:none}
 .mc-bb-row{
   position:relative;
   z-index:1;
