@@ -255,6 +255,12 @@
 
     gtag('config', 'G-Y0R4PNSYS3');
 
+    setTimeout(function() {
+      gtag('event', 'member_high_duration', {
+        'engagement_time_seconds': 300
+      });
+    }, 300000);
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
