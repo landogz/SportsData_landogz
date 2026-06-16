@@ -563,6 +563,7 @@ button.wl-cell:active{transform:scale(.96)}
   border-top:3px solid var(--brown);
   padding:10px 12px;
   position:relative;
+  z-index:0;
 }
 .mc-black-box::before{
   content:'';
@@ -570,6 +571,7 @@ button.wl-cell:active{transform:scale(.96)}
   inset:0;
   background:linear-gradient(180deg,rgba(255,248,235,.72) 0%,rgba(245,230,210,.78) 100%);
   pointer-events:none;
+  z-index:0;
 }
 .mc-black-box.open{display:block}
 .mc-bb-header{
