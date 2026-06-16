@@ -591,9 +591,10 @@ button.wl-cell:active{transform:scale(.96)}
   font-family:'Barlow Condensed',sans-serif;
   font-size:14px;
   font-weight:900;
-  color:#fff;
+  color:var(--brown);
   letter-spacing:.2px;
 }
+.mc-bb-header-title{color:var(--brown-ink,#2C2C2A)}
 .mc-bb-logo-row{
   position:relative;
   z-index:2;
