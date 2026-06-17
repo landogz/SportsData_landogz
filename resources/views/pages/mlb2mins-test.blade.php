@@ -78,13 +78,15 @@ body{
 .mgh-date{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;line-height:1.1}
 .mgh-today-live{color:#81C784;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
 .mgh-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
-.mgh-logo{width:48px;height:48px;object-fit:contain}
+.mgh-center-meta{display:flex;flex-direction:column;align-items:center;gap:1px}
+.mgh-logo{width:48px;height:48px;object-fit:contain;flex-shrink:0}
 .mgh-brand{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.6px}
 .mgh-brand span{color:var(--gold)}
 .mgh-sub{color:#888;font-size:9px;letter-spacing:2px;text-transform:uppercase}
 .mgh-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px}
 .mgh-wl{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.mgh-wl-label{color:#888;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.mgh-wl-label{color:#888;font-size:9px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.mgh-wl-label-short{display:none}
 .mgh-wl-squares{display:flex;gap:5px}
 .wl-sq{width:40px;height:40px;border:2px solid #555;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-family:'Barlow Condensed',sans-serif;font-weight:700}
 .win-sq{background:#1B5E20}
@@ -1151,7 +1153,66 @@ button.wl-cell:active{transform:scale(.96)}
 /* MOBILE */
 @media (max-width:768px){
   body{font-size:13px}
-  .nba-container{padding:0}
+  .nba-container{padding:0;padding-top:8px}
+
+  .matrix-global-header{padding-top:0;margin-top:0}
+  .matrix-header-row{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-rows:auto auto;
+    gap:6px 8px;
+    padding:10px 10px 8px;
+    margin:0 max(8px,env(safe-area-inset-right,8px)) 0 max(8px,env(safe-area-inset-left,8px));
+    min-height:0;
+    align-items:center;
+  }
+  .mgh-left{grid-column:1;grid-row:1;min-width:0}
+  .mgh-center{display:contents}
+  .mgh-logo{grid-column:2;grid-row:1;justify-self:center;width:40px;height:40px}
+  .mgh-center-meta{
+    grid-column:1 / -1;
+    grid-row:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    padding-top:2px;
+    width:100%;
+  }
+  .mgh-right{grid-column:3;grid-row:1;min-width:0;align-items:flex-end}
+  .mgh-date{font-size:18px}
+  .mgh-yday-link{font-size:10px}
+  .mgh-today-live{font-size:9px}
+  .mgh-brand{font-size:13px;line-height:1.15}
+  .mgh-sub{font-size:8px;letter-spacing:1.4px;color:#aaa}
+  .mgh-wl{align-items:flex-end;gap:3px;max-width:100%}
+  .mgh-wl-label{font-size:8px;letter-spacing:.6px}
+  .mgh-wl-ytd{font-size:8px}
+  .mgh-wl-squares{gap:4px}
+  .mgh-wl .wl-sq{width:34px;height:34px;font-size:15px;border-width:1.5px}
+  .matrix-header-flank{
+    margin:0 max(8px,env(safe-area-inset-right,8px)) 12px max(8px,env(safe-area-inset-left,8px));
+    padding:8px 10px 10px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+  }
+  .mgh-page-tabs{
+    width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    flex-wrap:nowrap;
+    scrollbar-width:none;
+    gap:0;
+    border-bottom:1px solid var(--border);
+    padding-bottom:2px;
+  }
+  .mgh-page-tabs::-webkit-scrollbar{display:none}
+  .mgh-page-tab{flex:1 0 auto;padding:10px 12px;font-size:11px}
+  .mgh-tools{width:100%;margin-left:0;justify-content:flex-start;gap:8px}
+  .view-toggle{flex:1;min-width:0}
+  .view-btn{font-size:9px;padding:7px 8px}
+  .foe-hover-toggle{font-size:9px!important}
+  .mgh-admin-toggle{font-size:9px;padding:6px 8px;white-space:nowrap}
 
   .header-inner{height:auto;min-height:48px;padding:8px max(12px,env(safe-area-inset-right,12px)) 8px max(12px,env(safe-area-inset-left,12px));flex-wrap:wrap;gap:8px}
   .logo-zone{flex:1;min-width:0}
@@ -1419,6 +1480,16 @@ button.wl-cell:active{transform:scale(.96)}
   .hero-brand{font-size:13px}
   .day-switch-btn{min-width:100%;flex:1 1 100%}
   .page-nav-tools .view-btn{font-size:10px;padding:8px 6px}
+  .matrix-header-row{padding:8px 8px 6px;gap:4px 6px}
+  .mgh-date{font-size:16px}
+  .mgh-logo{width:36px;height:36px}
+  .mgh-brand{font-size:12px}
+  .mgh-wl-label-full{display:none}
+  .mgh-wl-label-short{display:inline}
+  .mgh-wl .wl-sq{width:30px;height:30px;font-size:13px}
+  .mgh-tools{flex-wrap:wrap}
+  .view-toggle{width:100%}
+  .foe-hover-toggle{flex:1;min-width:max-content}
   .div-header .col-label{font-size:8px;letter-spacing:0}
   .div-name{font-size:12px}
   .matchup-section-head{font-size:14px}
@@ -1460,12 +1531,14 @@ button.wl-cell:active{transform:scale(.96)}
     </div>
     <div class="mgh-center">
       <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="SportsData Odds" class="mgh-logo">
-      <div class="mgh-brand">Sports<span>Data</span> Odds</div>
-      <div class="mgh-sub">MLB 2026 MATRIX</div>
+      <div class="mgh-center-meta">
+        <div class="mgh-brand">Sports<span>Data</span> Odds</div>
+        <div class="mgh-sub">MLB 2026 MATRIX</div>
+      </div>
     </div>
     <div class="mgh-right">
       <div class="mgh-wl">
-        <div class="mgh-wl-label">Wins &middot; Loss</div>
+        <div class="mgh-wl-label"><span class="mgh-wl-label-full">Wins &middot; Loss</span><span class="mgh-wl-label-short">W &middot; L</span></div>
         <div class="mgh-wl-squares">
           <div class="wl-sq win-sq" id="globalWin">{{ (int) ($mlb2minsTestData['scoreboard']?->season_w ?? 0) }}</div>
           <div class="wl-sq loss-sq" id="globalLoss">{{ (int) ($mlb2minsTestData['scoreboard']?->season_l ?? 0) }}</div>
