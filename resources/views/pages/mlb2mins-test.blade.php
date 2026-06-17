@@ -78,9 +78,7 @@ body{
 .mgh-date{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;line-height:1.1}
 .mgh-today-live{color:#81C784;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
 .mgh-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
-.mgh-logo-stack{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:-6px}
 .mgh-logo{width:48px;height:48px;object-fit:contain}
-.mgh-sport-logo{width:34px;height:34px;object-fit:contain;margin-top:-2px}
 .mgh-brand{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.6px}
 .mgh-brand span{color:var(--gold)}
 .mgh-sub{color:#888;font-size:9px;letter-spacing:2px;text-transform:uppercase}
@@ -1461,10 +1459,7 @@ button.wl-cell:active{transform:scale(.96)}
       @endif
     </div>
     <div class="mgh-center">
-      <div class="mgh-logo-stack">
-        <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="SportsData Odds" class="mgh-logo">
-        <img src="{{ asset('img/mlb2026-matrix/mlb-logo.svg') }}" alt="MLB" class="mgh-sport-logo">
-      </div>
+      <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="SportsData Odds" class="mgh-logo">
       <div class="mgh-brand">Sports<span>Data</span> Odds</div>
       <div class="mgh-sub">MLB 2026 MATRIX</div>
     </div>
