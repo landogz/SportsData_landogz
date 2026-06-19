@@ -36,6 +36,7 @@ html{
   --matrix-wl-stat-min-w:52px;
   --matrix-wl-label-font:10px;
   --matrix-wl-meta-font:11px;
+  --matrix-wl-money-font:15px;
   font-family:'Barlow',sans-serif;
 }
 body{
@@ -846,7 +847,7 @@ button.wl-cell:active{transform:scale(.96)}
 .qual-grading-toggle-state{color:var(--gold);font-weight:700}
 .qual-ml-notice{color:var(--text2);font-size:11px;flex:1 1 100%;text-align:center;padding:4px 0}
 @media (min-width:769px){.qual-ml-notice{flex:1 1 auto;text-align:right;padding:0}}
-.ac-money{font-size:12px;font-weight:700;color:var(--gold);text-align:center;margin-top:6px;font-family:'Barlow Condensed',sans-serif}
+.ac-money{font-size:var(--matrix-wl-money-font);font-weight:700;color:var(--gold);text-align:center;margin-top:6px;font-family:'Barlow Condensed',sans-serif}
 .grading-board{
   margin:12px 20px 14px;
   padding:14px 16px;
@@ -925,8 +926,8 @@ button.wl-cell:active{transform:scale(.96)}
   text-align:center;
   margin-top:0;
   width:100%;
-  font-size:var(--matrix-wl-meta-font);
-  font-weight:600;
+  font-size:var(--matrix-wl-money-font);
+  font-weight:700;
 }
 .grading-panel-grid .ac-pnl-line{
   text-align:center;
@@ -943,7 +944,7 @@ button.wl-cell:active{transform:scale(.96)}
     -webkit-overflow-scrolling:touch;
   }
   .grading-panel-grid .admin-cell{padding:8px 6px}
-  .grading-panel-grid .ac-money,
+  .grading-panel-grid .ac-money{font-size:var(--matrix-wl-money-font)}
   .grading-panel-grid .ac-pnl-line{font-size:var(--matrix-wl-meta-font)}
 }
 .team-row.row-pure:hover{background:var(--green-pale);border-left-color:var(--green)}
