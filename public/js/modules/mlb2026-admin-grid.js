@@ -136,6 +136,69 @@
     </div>`;
   }
 
+  function readWlModalPeriod(prefix) {
+    const num = (id) => Math.max(0, parseInt(document.getElementById(id)?.value, 10) || 0);
+    const money = (id) => parseInt(document.getElementById(id)?.value, 10) || 0;
+    return {
+      w: num(`wl-${prefix}-w`),
+      l: num(`wl-${prefix}-l`),
+      dollars: money(`wl-${prefix}-d`),
+    };
+  }
+
+  function writeWlModalPeriod(prefix, block) {
+    const set = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.value = String(v ?? 0);
+    };
+    set(`wl-${prefix}-w`, block.w);
+    set(`wl-${prefix}-l`, block.l);
+    set(`wl-${prefix}-d`, block.dollars);
+  }
+
+  function wireWlModalCascade(panel) {
+    const baseline = {
+      daily: { w: panel.daily?.w ?? 0, l: panel.daily?.l ?? 0, dollars: panel.daily?.dollars ?? 0 },
+      weekly: { w: panel.weekly?.w ?? 0, l: panel.weekly?.l ?? 0, dollars: panel.weekly?.dollars ?? 0 },
+      ytd: { w: panel.ytd?.w ?? 0, l: panel.ytd?.l ?? 0, dollars: panel.ytd?.dollars ?? 0 },
+      pnl: { w: panel.pnl?.w ?? 0, l: panel.pnl?.l ?? 0, dollars: panel.pnl?.dollars ?? 0 },
+    };
+    const touched = { weekly: false, ytd: false, pnl: false };
+    const markTouched = (period) => {
+      ['w', 'l', 'd'].forEach((field) => {
+        const el = document.getElementById(`wl-${period}-${field}`);
+        if (!el || el.dataset.cascadeBound) return;
+        el.dataset.cascadeBound = '1';
+        el.addEventListener('input', () => {
+          touched[period] = true;
+        });
+      });
+    };
+    ['weekly', 'ytd', 'pnl'].forEach(markTouched);
+
+    const syncRollups = () => {
+      const daily = readWlModalPeriod('daily');
+      const delta = {
+        w: daily.w - baseline.daily.w,
+        l: daily.l - baseline.daily.l,
+        dollars: daily.dollars - baseline.daily.dollars,
+      };
+      ['weekly', 'ytd', 'pnl'].forEach((period) => {
+        if (touched[period]) return;
+        writeWlModalPeriod(period, {
+          w: Math.max(0, baseline[period].w + delta.w),
+          l: Math.max(0, baseline[period].l + delta.l),
+          dollars: baseline[period].dollars + delta.dollars,
+        });
+      });
+    };
+
+    ['w', 'l', 'd'].forEach((field) => {
+      const el = document.getElementById(`wl-daily-${field}`);
+      if (el) el.addEventListener('input', syncRollups);
+    });
+  }
+
   function readWlModalPayload(viewDate) {
     const num = (id) => Math.max(0, parseInt(document.getElementById(id)?.value, 10) || 0);
     const money = (id) => parseInt(document.getElementById(id)?.value, 10) || 0;
@@ -165,6 +228,7 @@
       showCancelButton: true,
       confirmButtonText: 'Save all',
       cancelButtonText: 'Cancel',
+      didOpen: () => wireWlModalCascade(panel),
       preConfirm: () => readWlModalPayload(viewDate),
     });
 

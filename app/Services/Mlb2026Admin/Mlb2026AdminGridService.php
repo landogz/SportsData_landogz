@@ -88,6 +88,9 @@ class Mlb2026AdminGridService
         $w = (int) ($row->w ?? $base['w'] ?? 0);
         $l = (int) ($row->l ?? $base['l'] ?? 0);
         $dollars = (int) ($row->dollars ?? $base['dollars'] ?? 0);
+        $oldW = $w;
+        $oldL = $l;
+        $oldDollars = $dollars;
 
         if ($value !== null) {
             if ($field === 'w') {
@@ -113,6 +116,14 @@ class Mlb2026AdminGridService
             'updated_by' => $userId,
         ]);
 
+        if ($period === 'daily') {
+            $this->cascadeRollupsFromDailyDelta($viewDate, [
+                'w'       => $w - $oldW,
+                'l'       => $l - $oldL,
+                'dollars' => $dollars - $oldDollars,
+            ], $userId, $seasonYear);
+        }
+
         if ($period === 'ytd') {
             $this->repository->upsertPanelOverride($seasonYear, 'pnl', $this->panelScopeKey('pnl', $viewDate), [
                 'w'          => $w,
@@ -131,11 +142,25 @@ class Mlb2026AdminGridService
      */
     public function savePanel(string $viewDate, array $payload, ?int $userId, int $seasonYear = 2026): array
     {
+        $before = $this->panelForViewDate($viewDate, $seasonYear);
+        $dailyDelta = isset($payload['daily'])
+            ? $this->panelBlockDelta($before['daily'], $payload['daily'])
+            : ['w' => 0, 'l' => 0, 'dollars' => 0];
+
         foreach (['daily', 'weekly', 'ytd', 'pnl'] as $period) {
             if (! isset($payload[$period])) {
                 continue;
             }
+
             $block = $payload[$period];
+            if (
+                $period !== 'daily'
+                && $this->panelBlockHasDelta($dailyDelta)
+                && $this->panelBlockEquals($block, $before[$period])
+            ) {
+                $block = $this->applyPanelBlockDelta($before[$period], $dailyDelta);
+            }
+
             $this->repository->upsertPanelOverride($seasonYear, $period, $this->panelScopeKey($period, $viewDate), [
                 'w'          => max(0, (int) ($block['w'] ?? 0)),
                 'l'          => max(0, (int) ($block['l'] ?? 0)),
@@ -251,6 +276,81 @@ class Mlb2026AdminGridService
             'ytd', 'pnl' => 'season',
             default => 'season',
         };
+    }
+
+    /**
+     * @param  array{w?:int,l?:int,dollars?:int}  $before
+     * @param  array{w?:int,l?:int,dollars?:int}  $after
+     * @return array{w:int,l:int,dollars:int}
+     */
+    private function panelBlockDelta(array $before, array $after): array
+    {
+        return [
+            'w'       => max(0, (int) ($after['w'] ?? 0)) - (int) ($before['w'] ?? 0),
+            'l'       => max(0, (int) ($after['l'] ?? 0)) - (int) ($before['l'] ?? 0),
+            'dollars' => (int) ($after['dollars'] ?? 0) - (int) ($before['dollars'] ?? 0),
+        ];
+    }
+
+    /**
+     * @param  array{w?:int,l?:int,dollars?:int}  $base
+     * @param  array{w?:int,l?:int,dollars?:int}  $delta
+     * @return array{w:int,l:int,dollars:int}
+     */
+    private function applyPanelBlockDelta(array $base, array $delta): array
+    {
+        return [
+            'w'       => max(0, (int) ($base['w'] ?? 0) + (int) ($delta['w'] ?? 0)),
+            'l'       => max(0, (int) ($base['l'] ?? 0) + (int) ($delta['l'] ?? 0)),
+            'dollars' => (int) ($base['dollars'] ?? 0) + (int) ($delta['dollars'] ?? 0),
+        ];
+    }
+
+    /**
+     * @param  array{w?:int,l?:int,dollars?:int}  $a
+     * @param  array{w?:int,l?:int,dollars?:int}  $b
+     */
+    private function panelBlockEquals(array $a, array $b): bool
+    {
+        return (int) ($a['w'] ?? 0) === (int) ($b['w'] ?? 0)
+            && (int) ($a['l'] ?? 0) === (int) ($b['l'] ?? 0)
+            && (int) ($a['dollars'] ?? 0) === (int) ($b['dollars'] ?? 0);
+    }
+
+    /**
+     * @param  array{w?:int,l?:int,dollars?:int}  $delta
+     */
+    private function panelBlockHasDelta(array $delta): bool
+    {
+        return (int) ($delta['w'] ?? 0) !== 0
+            || (int) ($delta['l'] ?? 0) !== 0
+            || (int) ($delta['dollars'] ?? 0) !== 0;
+    }
+
+    /**
+     * @param  array{w:int,l:int,dollars:int}  $delta
+     */
+    private function cascadeRollupsFromDailyDelta(
+        string $viewDate,
+        array $delta,
+        ?int $userId,
+        int $seasonYear
+    ): void {
+        if (! $this->panelBlockHasDelta($delta)) {
+            return;
+        }
+
+        $panel = $this->panelForViewDate($viewDate, $seasonYear);
+
+        foreach (['weekly', 'ytd', 'pnl'] as $period) {
+            $block = $this->applyPanelBlockDelta($panel[$period], $delta);
+            $this->repository->upsertPanelOverride($seasonYear, $period, $this->panelScopeKey($period, $viewDate), [
+                'w'          => $block['w'],
+                'l'          => $block['l'],
+                'dollars'    => $block['dollars'],
+                'updated_by' => $userId,
+            ]);
+        }
     }
 
     /**
