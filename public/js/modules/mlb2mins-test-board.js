@@ -2194,7 +2194,7 @@ function qualEntryPlayResult(entry,playKind){
   return null;
 }
 
-function qualPlayCell(entry,playKind){
+function qualPlayTeamCell(entry,playKind){
   if(playKind==='shrug'){
     return'<div class="team-cell qual-play-line-cell"><span class="qual-play-shrug" title="You decide, Mr. Viewer">\uD83E\uDD37</span></div>';
   }
@@ -2202,12 +2202,19 @@ function qualPlayCell(entry,playKind){
   if(!playTeam||playTeam==='\u2014'||playTeam==='—'){
     return'<div class="team-cell qual-play-line-cell">\u2014</div>';
   }
+  return`<div class="team-cell qual-play-line-cell">${teamLogoCell(playTeam,TEAMS[playTeam]?.name)}</div>`;
+}
+
+function qualPlayStatusCell(entry,playKind){
+  if(playKind==='shrug'){
+    return'<div class="team-cell qual-play-status-cell">\u2014</div>';
+  }
+  const playTeam=playKind==='foe'?entry.foe:entry.team;
+  if(!playTeam||playTeam==='\u2014'||playTeam==='—'){
+    return'<div class="team-cell qual-play-status-cell">\u2014</div>';
+  }
   const result=qualEntryPlayResult(entry,playKind);
-  const resultHtml=resultColHtml(result,entry.conv);
-  return`<div class="team-cell qual-play-line-cell qual-play-status-cell">
-    ${teamLogoCell(playTeam,TEAMS[playTeam]?.name)}
-    <div class="qual-play-result">${resultHtml}</div>
-  </div>`;
+  return`<div class="team-cell qual-play-status-cell"><div class="qual-play-result">${resultColHtml(result,entry.conv)}</div></div>`;
 }
 
 function qualViewDayLabel(){
@@ -2237,7 +2244,8 @@ function renderMoneyMovesRow(entry,mode,section){
     <div class="game-desc qual-good-col">${formatQualMetricCell(entry,section,mode)}</div>
     <div class="team-cell">${formatStatCell(serMRT,ctx,3)}</div>
     <div class="team-cell stat-val">${formatStatCell(serSite,ctx,4)}</div>
-    ${qualPlayCell(entry,playKind)}
+    ${qualPlayTeamCell(entry,playKind)}
+    ${qualPlayStatusCell(entry,playKind)}
   </div>`;
 }
 
@@ -2283,6 +2291,7 @@ function qualTableHeader(section,mode){
     <span class="col-label" style="${lblStyle}">Series MRT</span>
     <span class="col-label" style="${lblStyle}">Series Site</span>
     <span class="col-label" style="${lblStyle}">Play</span>
+    <span class="col-label" style="${lblStyle}">Status</span>
   </div>`;
 }
 

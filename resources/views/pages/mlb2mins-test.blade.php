@@ -989,13 +989,13 @@ button.wl-cell:active{transform:scale(.96)}
 .wd-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text)}
 .div-header.grid-qual,
 .team-row.grid-qual{
-  grid-template-columns:68px 52px 64px 68px 72px minmax(100px,1.2fr) 88px 96px 68px;
+  grid-template-columns:68px 52px 64px 68px 72px minmax(100px,1.2fr) 88px 96px 56px 52px;
   column-gap:12px;
   padding-left:18px;
   padding-right:18px;
 }
 .qual-scroll-outer .div-header.grid-qual,
-.qual-scroll-outer .team-row.grid-qual{min-width:920px}
+.qual-scroll-outer .team-row.grid-qual{min-width:980px}
 .qual-foe-hover{position:relative;cursor:help;outline:none}
 .qual-foe-hover:focus-visible{box-shadow:0 0 0 2px var(--brown);border-radius:6px}
 .qual-foe-hover .hover-tooltip{display:none!important}
@@ -1011,10 +1011,9 @@ button.wl-cell:active{transform:scale(.96)}
 .qual-foe-logo-cell{min-width:52px}
 .qual-foe-logo-cell .qual-foe-ml{display:block;font-size:10px;font-weight:700;color:var(--text2);margin-top:2px;line-height:1.2}
 .team-row.grid-qual .qual-play-line-cell{display:flex;align-items:center;justify-content:center}
-.team-row.grid-qual .qual-play-status-cell{flex-direction:row;flex-wrap:wrap;gap:6px 8px;padding:4px 2px}
-.team-row.grid-qual .qual-play-status-cell .team-logo-cell{min-width:48px}
-.team-row.grid-qual .qual-play-result{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px}
-.team-row.grid-qual .qual-play-line-cell .team-logo-cell{min-width:52px}
+.team-row.grid-qual .qual-play-status-cell{display:flex;align-items:center;justify-content:center;padding:4px 2px}
+.team-row.grid-qual .qual-play-status-cell .qual-play-result{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px}
+.team-row.grid-qual .qual-play-line-cell .team-logo-cell{min-width:48px}
 .ac-pnl-summary{display:block;font-size:11px;font-weight:600;color:var(--gold);margin-top:4px;text-align:center;line-height:1.3}
 
 /* NO QUALIFY MSG */
@@ -1385,10 +1384,10 @@ button.wl-cell:active{transform:scale(.96)}
   .div-block.collapsed .div-header.grid-main{grid-template-columns:36px 1fr;min-height:40px;padding:8px 10px}
 
   .qual-scroll-outer .div-header.grid-qual,
-  .qual-scroll-outer .team-row.grid-qual{min-width:780px}
+  .qual-scroll-outer .team-row.grid-qual{min-width:840px}
   .div-header.grid-qual,
   .team-row.grid-qual{
-    grid-template-columns:60px 54px 64px 68px 60px minmax(88px,1fr) 88px 96px 52px;
+    grid-template-columns:60px 54px 64px 68px 60px minmax(88px,1fr) 88px 96px 48px 44px;
     column-gap:10px;
     padding-left:12px;
     padding-right:12px;
@@ -1516,7 +1515,7 @@ button.wl-cell:active{transform:scale(.96)}
   .wd-title{font-size:16px}
   #divisionBoard{min-width:600px}
   .qual-scroll-outer .div-header.grid-qual,
-  .qual-scroll-outer .team-row.grid-qual{min-width:880px}
+  .qual-scroll-outer .team-row.grid-qual{min-width:940px}
   .wl-pair .wl-cell[id^=pnl]{font-size:10px}
   .ylink{font-size:10px;display:inline-block;padding:6px 0;min-height:var(--touch-min,44px);line-height:32px}
 }
@@ -1715,7 +1714,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=61"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=62"></script>
 </div>
 </body>
 </html>
