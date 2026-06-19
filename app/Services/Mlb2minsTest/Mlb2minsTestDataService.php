@@ -472,7 +472,18 @@ class Mlb2minsTestDataService
             'goodCatMrt' => $this->resolveFirstQualCategory($q, true, true),
             'badCatMrt' => $this->resolveFirstQualCategory($q, false, true),
             'gameResult' => $q->teamResultCode(),
+            'foeGameResult' => $this->resolveFoeGameResult($q),
         ];
+    }
+
+    private function resolveFoeGameResult(MlbQualifier $q): ?string
+    {
+        $game = $q->game;
+        if (! $game || ! $q->site) {
+            return null;
+        }
+
+        return $this->resolveGameResult($game, null, $q->site === 'home' ? 'away' : 'home');
     }
 
     /**

@@ -2,8 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class MlbQualifier extends Model
 {
@@ -68,7 +67,13 @@ class MlbQualifier extends Model
             $this->load('game');
         }
         $game = $this->game;
-        if (! $game || ! $game->is_final) {
+        if (! $game) {
+            return null;
+        }
+
+        $gameDay = $game->game_date?->format('Y-m-d') ?? (string) $game->game_date;
+        $isPastDate = $gameDay !== '' && $gameDay < Carbon::today()->format('Y-m-d');
+        if (! $game->is_final && ! $isPastDate) {
             return null;
         }
 

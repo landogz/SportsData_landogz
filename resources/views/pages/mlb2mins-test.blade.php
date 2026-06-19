@@ -1011,6 +1011,9 @@ button.wl-cell:active{transform:scale(.96)}
 .qual-foe-logo-cell{min-width:52px}
 .qual-foe-logo-cell .qual-foe-ml{display:block;font-size:10px;font-weight:700;color:var(--text2);margin-top:2px;line-height:1.2}
 .team-row.grid-qual .qual-play-line-cell{display:flex;align-items:center;justify-content:center}
+.team-row.grid-qual .qual-play-status-cell{flex-direction:row;flex-wrap:wrap;gap:6px 8px;padding:4px 2px}
+.team-row.grid-qual .qual-play-status-cell .team-logo-cell{min-width:48px}
+.team-row.grid-qual .qual-play-result{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px}
 .team-row.grid-qual .qual-play-line-cell .team-logo-cell{min-width:52px}
 .ac-pnl-summary{display:block;font-size:11px;font-weight:600;color:var(--gold);margin-top:4px;text-align:center;line-height:1.3}
 
@@ -1712,7 +1715,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=60"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=61"></script>
 </div>
 </body>
 </html>

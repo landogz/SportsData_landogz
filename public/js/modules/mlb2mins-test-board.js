@@ -729,6 +729,7 @@ function applySnapshotData(data){
   }
   if(data.isViewingToday!==undefined||data.is_today!==undefined){
     runtimeMlbData.isViewingToday=!!(data.isViewingToday??data.is_today);
+    syncQualGradingTabForViewDate();
   }
   if(data.pnl)runtimeMlbData.pnl=data.pnl;
   if(data.gradingMetrics){
@@ -1801,7 +1802,9 @@ function updateQualGradingTabLabels(todaySlice,ydaySlice){
 
 async function fetchGradingMetrics(){
   try{
-    const res=await fetch(snapshotUrl+'?grading=1',{
+    const params=new URLSearchParams({grading:'1'});
+    if(!isViewingToday())params.set('date','yesterday');
+    const res=await fetch(snapshotUrl+'?'+params.toString(),{
       headers:{'Accept':'application/json'},
       credentials:'same-origin',
     });
@@ -1821,6 +1824,7 @@ async function fetchGradingMetrics(){
 
 function initQualStateFromDom(){
   applyGradingMetrics(runtimeMlbData.gradingMetrics);
+  syncQualGradingTabForViewDate();
 }
 
 function formatQualMoney(n){
@@ -1829,18 +1833,43 @@ function formatQualMoney(n){
 }
 
 function syncWlUi(){
-  const today=qualState.core.today;
+  const mode=qualGradingMode();
+  const bucketKey=!isViewingToday()?'yday':'today';
+  const bucket=qualState[mode][bucketKey]||qualState[mode].today;
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
-  set('dailyW',today.daily.w);
-  set('dailyL',today.daily.l);
-  set('weeklyW',today.weekly.w);
-  set('weeklyL',today.weekly.l);
-  set('ytdW',today.ytd.w);
-  set('ytdL',today.ytd.l);
-  set('globalWin',today.ytd.w);
-  set('globalLoss',today.ytd.l);
+  set('dailyW',bucket.daily.w);
+  set('dailyL',bucket.daily.l);
+  set('weeklyW',bucket.weekly.w);
+  set('weeklyL',bucket.weekly.l);
+  set('ytdW',bucket.ytd.w);
+  set('ytdL',bucket.ytd.l);
+  set('globalWin',bucket.ytd.w);
+  set('globalLoss',bucket.ytd.l);
   refreshPnlDisplays();
   syncQualGradingUi();
+}
+
+function syncQualGradingTabForViewDate(){
+  const wantYday=!isViewingToday();
+  qualGradingTab=wantYday?'yday':'today';
+  document.querySelectorAll('#qualGradingTabs button').forEach(b=>{
+    b.classList.toggle('active',b.getAttribute('data-grading-tab')===qualGradingTab);
+  });
+  document.querySelectorAll('[data-grading-panel]').forEach(p=>{
+    p.classList.toggle('hidden',p.getAttribute('data-grading-panel')!==qualGradingTab);
+  });
+}
+
+function ensureQualGradingBoardForView(){
+  syncQualGradingTabForViewDate();
+  if(!isViewingToday()){
+    const board=document.getElementById('qualGradingBoard');
+    const state=document.getElementById('qualGradingAdminState');
+    if(board){
+      board.classList.remove('hidden');
+      if(state)state.textContent='Close';
+    }
+  }
 }
 
 function formatPnLText(stats){
@@ -2146,16 +2175,39 @@ function formatQualMetricCell(entry,section,mode){
   return`<div class="qual-metric-lbl">${escapeHtml(hit.label)}</div>${formatStatCell(hit.val,ctx,QUAL_CAT_KEYS.indexOf(hit.key))}${qualPlateauBadge(entry)}`;
 }
 
-function qualPlayCell(entry,playKind){
+function qualEntryPlayResult(entry,playKind){
   if(playKind==='foe'){
+    if(entry.foeGameResult)return entry.foeGameResult;
     const foe=entry.foe;
-    if(!foe||foe==='\u2014'||foe==='—')return'<div class="team-cell qual-play-line-cell">\u2014</div>';
-    return`<div class="team-cell qual-play-line-cell">${teamLogoCell(foe,TEAMS[foe]?.name)}</div>`;
+    if(!foe||foe==='\u2014'||foe==='—')return null;
+    const game=GAMES.find(g=>g.away===entry.team||g.home===entry.team);
+    if(!game)return null;
+    if(game.away===foe)return game.awayResult||null;
+    if(game.home===foe)return game.homeResult||null;
+    return null;
   }
+  if(entry.gameResult)return entry.gameResult;
+  const game=GAMES.find(g=>g.away===entry.team||g.home===entry.team);
+  if(!game)return null;
+  if(game.away===entry.team)return game.awayResult||null;
+  if(game.home===entry.team)return game.homeResult||null;
+  return null;
+}
+
+function qualPlayCell(entry,playKind){
   if(playKind==='shrug'){
     return'<div class="team-cell qual-play-line-cell"><span class="qual-play-shrug" title="You decide, Mr. Viewer">\uD83E\uDD37</span></div>';
   }
-  return`<div class="team-cell qual-play-line-cell">${teamLogoCell(entry.team,TEAMS[entry.team]?.name)}</div>`;
+  const playTeam=playKind==='foe'?entry.foe:entry.team;
+  if(!playTeam||playTeam==='\u2014'||playTeam==='—'){
+    return'<div class="team-cell qual-play-line-cell">\u2014</div>';
+  }
+  const result=qualEntryPlayResult(entry,playKind);
+  const resultHtml=resultColHtml(result,entry.conv);
+  return`<div class="team-cell qual-play-line-cell qual-play-status-cell">
+    ${teamLogoCell(playTeam,TEAMS[playTeam]?.name)}
+    <div class="qual-play-result">${resultHtml}</div>
+  </div>`;
 }
 
 function qualViewDayLabel(){
@@ -2387,6 +2439,7 @@ function switchPage(page,el){
   }
   if(page==='qualifications'){
     fetchGradingMetrics();
+    ensureQualGradingBoardForView();
     buildMoneyMovesPage();
     qualBuilt=true;
   }
