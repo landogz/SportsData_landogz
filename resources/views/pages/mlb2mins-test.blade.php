@@ -989,19 +989,13 @@ button.wl-cell:active{transform:scale(.96)}
 .wd-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text)}
 .div-header.grid-qual,
 .team-row.grid-qual{
-  grid-template-columns:68px 52px 64px 68px 72px minmax(84px,108px) 88px 96px 56px 52px;
+  grid-template-columns:68px 52px 64px 68px 72px minmax(100px,1.2fr) 88px 96px 56px 52px;
   column-gap:12px;
   padding-left:18px;
   padding-right:18px;
 }
-.qual-good-col,
-.div-header.grid-qual .qual-sortable{
-  max-width:108px;
-  justify-self:center;
-  text-align:center;
-}
 .qual-scroll-outer .div-header.grid-qual,
-.qual-scroll-outer .team-row.grid-qual{min-width:960px}
+.qual-scroll-outer .team-row.grid-qual{min-width:980px}
 .qual-foe-hover{position:relative;cursor:help;outline:none}
 .qual-foe-hover:focus-visible{box-shadow:0 0 0 2px var(--brown);border-radius:6px}
 .qual-foe-hover .hover-tooltip{display:none!important}
@@ -1393,14 +1387,12 @@ button.wl-cell:active{transform:scale(.96)}
   .qual-scroll-outer .team-row.grid-qual{min-width:840px}
   .div-header.grid-qual,
   .team-row.grid-qual{
-    grid-template-columns:60px 54px 64px 68px 60px minmax(76px,96px) 88px 96px 48px 44px;
+    grid-template-columns:60px 54px 64px 68px 60px minmax(88px,1fr) 88px 96px 48px 44px;
     column-gap:10px;
     padding-left:12px;
     padding-right:12px;
   }
-  .qual-good-col,
-  .div-header.grid-qual .qual-sortable{max-width:96px}
-  .qual-good-col{font-size:11px;padding:0 2px}
+  .qual-good-col{max-width:none;font-size:11px;padding:0 2px}
   .qual-group-head{flex-wrap:wrap;gap:8px;padding:10px 12px}
   .qgh-core-streaks .qs-btn,.wd-head--qual .qs-btn{min-height:36px;padding:6px 10px;font-size:10px}
   .wd-head{flex-wrap:wrap}
