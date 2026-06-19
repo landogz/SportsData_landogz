@@ -93,7 +93,7 @@ body{
 .mgh-wl-label{color:#888;font-size:var(--matrix-wl-label-font);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
 .mgh-wl-label-short{display:none}
 .mgh-wl-squares{display:flex;gap:8px;flex-wrap:nowrap}
-.wl-sq,.grading-panel-grid .ac-vals .ac-w,.grading-panel-grid .ac-vals .ac-l{
+.wl-sq{
   min-width:var(--matrix-wl-stat-min-w);
   min-height:var(--matrix-wl-stat-min-h);
   padding:8px 12px;
@@ -914,13 +914,17 @@ button.wl-cell:active{transform:scale(.96)}
   display:flex;
   gap:8px;
   justify-content:center;
-  width:100%;
+  align-items:center;
+  width:auto;
+  max-width:100%;
 }
 .grading-panel-grid .ac-vals .ac-w,
 .grading-panel-grid .ac-vals .ac-l{
-  flex:1 1 0;
-  min-width:var(--matrix-wl-stat-min-w);
-  max-width:none;
+  flex:0 0 auto;
+  width:auto;
+  min-width:2.75em;
+  min-height:var(--matrix-wl-stat-min-h);
+  padding:8px 11px;
   text-align:center;
 }
 .grading-panel-grid .ac-money{
@@ -1509,7 +1513,7 @@ button.wl-cell:active{transform:scale(.96)}
   }
   .grading-panel-grid .ac-vals .ac-w,
   .grading-panel-grid .ac-vals .ac-l{
-    min-width:44px;
+    min-width:2.5em;
     padding:6px 8px;
     font-size:18px;
   }
@@ -1543,9 +1547,9 @@ button.wl-cell:active{transform:scale(.96)}
   .grading-panel-grid .ac-label{font-size:11px}
   .grading-panel-grid .ac-vals .ac-w,
   .grading-panel-grid .ac-vals .ac-l{
-    min-width:48px;
+    min-width:2.5em;
     min-height:46px;
-    padding:6px 9px;
+    padding:6px 10px;
     font-size:20px;
   }
   .grading-panel-grid .ac-money{font-size:17px}
