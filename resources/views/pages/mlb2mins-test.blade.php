@@ -31,12 +31,12 @@ html{
   --brown-ink:#3E2010;--neutral:#888;
   --bg:#F5F2EE;--surface:#FFFFFF;--border:#D6CCBF;
   --text:#1A1208;--text2:#5C4A30;--text3:#8A7560;
-  --matrix-wl-stat-font:16px;
-  --matrix-wl-stat-min-h:44px;
-  --matrix-wl-stat-min-w:52px;
-  --matrix-wl-label-font:10px;
-  --matrix-wl-meta-font:11px;
-  --matrix-wl-money-font:15px;
+  --matrix-wl-stat-font:22px;
+  --matrix-wl-stat-min-h:50px;
+  --matrix-wl-stat-min-w:58px;
+  --matrix-wl-label-font:12px;
+  --matrix-wl-meta-font:13px;
+  --matrix-wl-money-font:19px;
   font-family:'Barlow',sans-serif;
 }
 body{
@@ -92,11 +92,11 @@ body{
 .mgh-wl{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .mgh-wl-label{color:#888;font-size:var(--matrix-wl-label-font);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
 .mgh-wl-label-short{display:none}
-.mgh-wl-squares{display:flex;gap:6px}
+.mgh-wl-squares{display:flex;gap:8px;flex-wrap:nowrap}
 .wl-sq,.grading-panel-grid .ac-vals .ac-w,.grading-panel-grid .ac-vals .ac-l{
   min-width:var(--matrix-wl-stat-min-w);
   min-height:var(--matrix-wl-stat-min-h);
-  padding:6px 10px;
+  padding:8px 12px;
   border-radius:4px;
   display:inline-flex;
   align-items:center;
@@ -865,7 +865,7 @@ button.wl-cell:active{transform:scale(.96)}
 }
 .grading-board-title{
   font-family:'Barlow Condensed',sans-serif;
-  font-size:16px;
+  font-size:18px;
   font-weight:700;
   color:var(--brown);
   letter-spacing:.3px;
@@ -885,12 +885,12 @@ button.wl-cell:active{transform:scale(.96)}
 }
 .grading-board-tabs button.active{background:var(--brown);color:#fff;border-color:var(--brown)}
 .ac-w--ro,.ac-l--ro{display:inline-flex;align-items:center;justify-content:center;cursor:default}
-.ac-pnl-line{font-size:11px;font-weight:700;color:var(--gold);margin-top:2px}
+.ac-pnl-line{font-size:var(--matrix-wl-meta-font);font-weight:700;color:var(--gold);margin-top:4px;line-height:1.2}
 .grading-panel.hidden{display:none}
 .grading-panel-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
+  gap:12px;
   width:100%;
 }
 .grading-panel-grid .admin-cell{
@@ -898,20 +898,21 @@ button.wl-cell:active{transform:scale(.96)}
   flex-direction:column;
   align-items:center;
   justify-content:flex-start;
-  gap:6px;
-  padding:10px 8px;
+  gap:8px;
+  padding:12px 10px;
   min-width:0;
 }
 .grading-panel-grid .ac-label{
   text-align:center;
   margin:0 0 2px;
   font-size:var(--matrix-wl-label-font);
+  font-weight:600;
   letter-spacing:.8px;
   width:100%;
 }
 .grading-panel-grid .ac-vals{
   display:flex;
-  gap:6px;
+  gap:8px;
   justify-content:center;
   width:100%;
 }
@@ -936,15 +937,15 @@ button.wl-cell:active{transform:scale(.96)}
   word-break:break-word;
 }
 @media (max-width:768px){
-  .grading-board{margin:10px 12px 12px;padding:12px}
+  .grading-board{margin:10px 12px 12px;padding:12px 10px}
+  .grading-board-title{font-size:17px}
   .grading-panel-grid{
-    grid-template-columns:repeat(4,minmax(68px,1fr));
-    gap:8px;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
   }
-  .grading-panel-grid .admin-cell{padding:8px 6px}
-  .grading-panel-grid .ac-money{font-size:var(--matrix-wl-money-font)}
+  .grading-panel-grid .admin-cell{padding:12px 10px;gap:8px}
+  .grading-panel-grid .ac-label{font-size:var(--matrix-wl-label-font)}
+  .grading-panel-grid .ac-money{font-size:var(--matrix-wl-money-font);line-height:1.15}
   .grading-panel-grid .ac-pnl-line{font-size:var(--matrix-wl-meta-font)}
 }
 .team-row.row-pure:hover{background:var(--green-pale);border-left-color:var(--green)}
@@ -1206,10 +1207,16 @@ button.wl-cell:active{transform:scale(.96)}
   .mgh-today-live{font-size:9px}
   .mgh-brand{font-size:13px;line-height:1.15}
   .mgh-sub{font-size:8px;letter-spacing:1.4px;color:#aaa}
-  .mgh-wl{align-items:flex-end;gap:4px;max-width:100%}
+  .mgh-wl{align-items:flex-end;gap:6px;max-width:100%}
   .mgh-wl-label{font-size:var(--matrix-wl-label-font);letter-spacing:.6px}
   .mgh-wl-ytd{font-size:var(--matrix-wl-meta-font)}
-  .mgh-wl-squares{gap:6px}
+  .mgh-wl-squares{gap:8px}
+  .mgh-wl-squares .wl-sq{
+    min-width:52px;
+    min-height:48px;
+    padding:7px 10px;
+    font-size:var(--matrix-wl-stat-font);
+  }
   .matrix-header-flank{
     margin:0 max(8px,env(safe-area-inset-right,8px)) 12px max(8px,env(safe-area-inset-left,8px));
     padding:8px 10px 10px;
@@ -1439,9 +1446,13 @@ button.wl-cell:active{transform:scale(.96)}
   }
   .grading-panel-grid{
     display:grid !important;
-    grid-template-columns:repeat(4,minmax(68px,1fr)) !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px;
     max-width:100%;
   }
+  .grading-panel-grid .admin-cell{padding:12px 10px}
+  .grading-panel-grid .ac-money{font-size:var(--matrix-wl-money-font)}
+  .grading-panel-grid .ac-pnl-line{font-size:var(--matrix-wl-meta-font)}
   .admin-grid-pnl{
     display:grid;
     grid-template-columns:repeat(2,1fr);
@@ -1492,6 +1503,17 @@ button.wl-cell:active{transform:scale(.96)}
   .site-header-admin .wl-admin-bar{gap:6px}
   .wl-admin-stats,.wl-admin-pnl{gap:6px}
   .page-nav-tools{padding:6px 12px}
+  .grading-panel-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:8px;
+  }
+  .grading-panel-grid .ac-vals .ac-w,
+  .grading-panel-grid .ac-vals .ac-l{
+    min-width:44px;
+    padding:6px 8px;
+    font-size:18px;
+  }
+  .grading-panel-grid .ac-money{font-size:16px}
 }
 
 /* SMALL PHONES (iPhone SE, 320px) */
@@ -1507,6 +1529,27 @@ button.wl-cell:active{transform:scale(.96)}
   .mgh-brand{font-size:12px}
   .mgh-wl-label-full{display:none}
   .mgh-wl-label-short{display:inline}
+  .mgh-wl-squares .wl-sq{
+    min-width:48px;
+    min-height:46px;
+    padding:6px 9px;
+    font-size:20px;
+  }
+  .grading-board{margin:8px 10px 10px;padding:10px 8px}
+  .grading-board-title{font-size:16px}
+  .grading-board-tabs button{font-size:11px;padding:8px 12px;min-height:40px}
+  .grading-panel-grid{gap:8px}
+  .grading-panel-grid .admin-cell{padding:10px 8px}
+  .grading-panel-grid .ac-label{font-size:11px}
+  .grading-panel-grid .ac-vals .ac-w,
+  .grading-panel-grid .ac-vals .ac-l{
+    min-width:48px;
+    min-height:46px;
+    padding:6px 9px;
+    font-size:20px;
+  }
+  .grading-panel-grid .ac-money{font-size:17px}
+  .grading-panel-grid .ac-pnl-line{font-size:12px}
   .mgh-tools{flex-wrap:wrap}
   .view-toggle{width:100%}
   .foe-hover-toggle{flex:1;min-width:max-content}
