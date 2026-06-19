@@ -2217,29 +2217,11 @@ function qualPlayStatusCell(entry,playKind){
   return`<div class="team-cell qual-play-status-cell"><div class="qual-play-result">${resultColHtml(result,entry.conv)}</div></div>`;
 }
 
-function qualPlayLineValue(entry,playKind){
-  if(playKind==='foe'){
-    return entry.foeMl!=null&&entry.foeMl!==''?entry.foeMl:null;
-  }
-  if(playKind==='team'){
-    return entry.ml!=null&&entry.ml!==''?entry.ml:null;
-  }
-  return null;
-}
-
 function qualPlayLineCell(entry,playKind){
   if(playKind==='shrug'){
     return'<div class="team-cell qual-play-ml-cell">\u2014</div>';
   }
-  const playTeam=playKind==='foe'?entry.foe:entry.team;
-  if(!playTeam||playTeam==='\u2014'||playTeam==='—'){
-    return'<div class="team-cell qual-play-ml-cell">\u2014</div>';
-  }
-  const ml=qualPlayLineValue(entry,playKind);
-  if(ml==null){
-    return'<div class="team-cell qual-play-ml-cell">\u2014</div>';
-  }
-  return`<div class="team-cell qual-play-ml-cell line-val">${formatML(ml)}</div>`;
+  return`<div class="team-cell qual-play-ml-cell line-val">${formatML(entry.ml)}</div>`;
 }
 
 function qualViewDayLabel(){
