@@ -989,10 +989,15 @@ button.wl-cell:active{transform:scale(.96)}
 .wd-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text)}
 .div-header.grid-qual,
 .team-row.grid-qual{
-  grid-template-columns:68px 52px 64px 68px 72px minmax(100px,1.2fr) 88px 96px 68px;
-  column-gap:12px;
-  padding-left:18px;
-  padding-right:18px;
+  grid-template-columns:64px 50px 58px 64px 68px minmax(92px,0.65fr) 84px 92px minmax(118px,1fr);
+  column-gap:8px;
+  padding-left:14px;
+  padding-right:14px;
+}
+.div-header.grid-qual .qual-sortable,
+.team-row.grid-qual .qual-good-col{
+  text-align:left;
+  justify-self:start;
 }
 .qual-scroll-outer .div-header.grid-qual,
 .qual-scroll-outer .team-row.grid-qual{min-width:920px}
@@ -1010,11 +1015,11 @@ button.wl-cell:active{transform:scale(.96)}
 .qual-foe-cell{display:flex;align-items:center;justify-content:center}
 .qual-foe-logo-cell{min-width:52px}
 .qual-foe-logo-cell .qual-foe-ml{display:block;font-size:10px;font-weight:700;color:var(--text2);margin-top:2px;line-height:1.2}
-.team-row.grid-qual .qual-play-line-cell{display:flex;align-items:center;justify-content:center}
-.team-row.grid-qual .qual-play-status-cell{flex-direction:row;flex-wrap:wrap;gap:6px 8px;padding:4px 2px}
-.team-row.grid-qual .qual-play-status-cell .team-logo-cell{min-width:48px}
-.team-row.grid-qual .qual-play-result{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px}
-.team-row.grid-qual .qual-play-line-cell .team-logo-cell{min-width:52px}
+.team-row.grid-qual .qual-play-line-cell{display:flex;align-items:center;justify-content:flex-start}
+.team-row.grid-qual .qual-play-status-cell{flex-direction:row;flex-wrap:nowrap;gap:6px 10px;padding:4px 2px;justify-content:flex-start;width:100%}
+.team-row.grid-qual .qual-play-status-cell .team-logo-cell{min-width:44px;flex-shrink:0}
+.team-row.grid-qual .qual-play-result{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;flex-shrink:0}
+.team-row.grid-qual .qual-play-line-cell .team-logo-cell{min-width:44px}
 .ac-pnl-summary{display:block;font-size:11px;font-weight:600;color:var(--gold);margin-top:4px;text-align:center;line-height:1.3}
 
 /* NO QUALIFY MSG */
@@ -1388,12 +1393,12 @@ button.wl-cell:active{transform:scale(.96)}
   .qual-scroll-outer .team-row.grid-qual{min-width:780px}
   .div-header.grid-qual,
   .team-row.grid-qual{
-    grid-template-columns:60px 54px 64px 68px 60px minmax(88px,1fr) 88px 96px 52px;
-    column-gap:10px;
-    padding-left:12px;
-    padding-right:12px;
+    grid-template-columns:56px 50px 56px 62px 58px minmax(80px,0.6fr) 78px 86px minmax(104px,1fr);
+    column-gap:6px;
+    padding-left:10px;
+    padding-right:10px;
   }
-  .qual-good-col{max-width:none;font-size:11px;padding:0 2px}
+  .qual-good-col{max-width:none;font-size:11px;padding:0 2px;text-align:left;justify-self:start}
   .qual-group-head{flex-wrap:wrap;gap:8px;padding:10px 12px}
   .qgh-core-streaks .qs-btn,.wd-head--qual .qs-btn{min-height:36px;padding:6px 10px;font-size:10px}
   .wd-head{flex-wrap:wrap}
