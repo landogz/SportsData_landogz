@@ -989,13 +989,13 @@ button.wl-cell:active{transform:scale(.96)}
 .wd-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text)}
 .div-header.grid-qual,
 .team-row.grid-qual{
-  grid-template-columns:68px 52px 64px 68px 72px minmax(100px,1.2fr) 88px 96px 56px 52px 52px;
+  grid-template-columns:68px 52px 64px 68px 72px minmax(100px,1.2fr) 88px 96px 56px 52px;
   column-gap:12px;
   padding-left:18px;
   padding-right:18px;
 }
 .qual-scroll-outer .div-header.grid-qual,
-.qual-scroll-outer .team-row.grid-qual{min-width:1040px}
+.qual-scroll-outer .team-row.grid-qual{min-width:988px}
 .qual-foe-hover{position:relative;cursor:help;outline:none}
 .qual-foe-hover:focus-visible{box-shadow:0 0 0 2px var(--brown);border-radius:6px}
 .qual-foe-hover .hover-tooltip{display:none!important}
@@ -1385,10 +1385,10 @@ button.wl-cell:active{transform:scale(.96)}
   .div-block.collapsed .div-header.grid-main{grid-template-columns:36px 1fr;min-height:40px;padding:8px 10px}
 
   .qual-scroll-outer .div-header.grid-qual,
-  .qual-scroll-outer .team-row.grid-qual{min-width:900px}
+  .qual-scroll-outer .team-row.grid-qual{min-width:852px}
   .div-header.grid-qual,
   .team-row.grid-qual{
-    grid-template-columns:60px 54px 64px 68px 60px minmax(88px,1fr) 88px 96px 48px 44px 48px;
+    grid-template-columns:60px 54px 64px 68px 60px minmax(88px,1fr) 88px 96px 48px 48px;
     column-gap:10px;
     padding-left:12px;
     padding-right:12px;
@@ -1516,7 +1516,7 @@ button.wl-cell:active{transform:scale(.96)}
   .wd-title{font-size:16px}
   #divisionBoard{min-width:600px}
   .qual-scroll-outer .div-header.grid-qual,
-  .qual-scroll-outer .team-row.grid-qual{min-width:1000px}
+  .qual-scroll-outer .team-row.grid-qual{min-width:948px}
   .wl-pair .wl-cell[id^=pnl]{font-size:10px}
   .ylink{font-size:10px;display:inline-block;padding:6px 0;min-height:var(--touch-min,44px);line-height:32px}
 }
@@ -1715,7 +1715,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=64"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=65"></script>
 </div>
 </body>
 </html>

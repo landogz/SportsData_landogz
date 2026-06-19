@@ -2217,6 +2217,16 @@ function qualPlayStatusCell(entry,playKind){
   return`<div class="team-cell qual-play-status-cell"><div class="qual-play-result">${resultColHtml(result,entry.conv)}</div></div>`;
 }
 
+function qualPlayTailLabel(){
+  return isViewingToday()?'Line':'Grade';
+}
+
+function qualPlayTailCell(entry,playKind){
+  return isViewingToday()
+    ?qualPlayLineCell(entry,playKind)
+    :qualPlayStatusCell(entry,playKind);
+}
+
 function qualPlayLineCell(entry,playKind){
   if(playKind==='shrug'){
     return'<div class="team-cell qual-play-ml-cell">\u2014</div>';
@@ -2252,8 +2262,7 @@ function renderMoneyMovesRow(entry,mode,section){
     <div class="team-cell">${formatStatCell(serMRT,ctx,3)}</div>
     <div class="team-cell stat-val">${formatStatCell(serSite,ctx,4)}</div>
     ${qualPlayTeamCell(entry,playKind)}
-    ${qualPlayStatusCell(entry,playKind)}
-    ${qualPlayLineCell(entry,playKind)}
+    ${qualPlayTailCell(entry,playKind)}
   </div>`;
 }
 
@@ -2299,8 +2308,7 @@ function qualTableHeader(section,mode){
     <span class="col-label" style="${lblStyle}">Series MRT</span>
     <span class="col-label" style="${lblStyle}">Series Site</span>
     <span class="col-label" style="${lblStyle}">Play</span>
-    <span class="col-label" style="${lblStyle}">Status</span>
-    <span class="col-label" style="${lblStyle}">Line</span>
+    <span class="col-label" style="${lblStyle}">${qualPlayTailLabel()}</span>
   </div>`;
 }
 
@@ -2419,6 +2427,8 @@ function buildMoneyMovesPage(){
   }
   html+=`</div></div>`;
 
+  content.classList.toggle('qual-view-today',isViewingToday());
+  content.classList.toggle('qual-view-yday',!isViewingToday());
   content.innerHTML=html;
   bindQualFoeHoverCells();
   bindQualFoeScrollHide();
