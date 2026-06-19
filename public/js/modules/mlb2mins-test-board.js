@@ -2217,6 +2217,31 @@ function qualPlayStatusCell(entry,playKind){
   return`<div class="team-cell qual-play-status-cell"><div class="qual-play-result">${resultColHtml(result,entry.conv)}</div></div>`;
 }
 
+function qualPlayLineValue(entry,playKind){
+  if(playKind==='foe'){
+    return entry.foeMl!=null&&entry.foeMl!==''?entry.foeMl:null;
+  }
+  if(playKind==='team'){
+    return entry.ml!=null&&entry.ml!==''?entry.ml:null;
+  }
+  return null;
+}
+
+function qualPlayLineCell(entry,playKind){
+  if(playKind==='shrug'){
+    return'<div class="team-cell qual-play-ml-cell">\u2014</div>';
+  }
+  const playTeam=playKind==='foe'?entry.foe:entry.team;
+  if(!playTeam||playTeam==='\u2014'||playTeam==='—'){
+    return'<div class="team-cell qual-play-ml-cell">\u2014</div>';
+  }
+  const ml=qualPlayLineValue(entry,playKind);
+  if(ml==null){
+    return'<div class="team-cell qual-play-ml-cell">\u2014</div>';
+  }
+  return`<div class="team-cell qual-play-ml-cell line-val">${formatML(ml)}</div>`;
+}
+
 function qualViewDayLabel(){
   const fromPayload=runtimeMlbData.viewDayName;
   if(fromPayload)return abbreviateDayName(fromPayload)||fromPayload;
@@ -2246,6 +2271,7 @@ function renderMoneyMovesRow(entry,mode,section){
     <div class="team-cell stat-val">${formatStatCell(serSite,ctx,4)}</div>
     ${qualPlayTeamCell(entry,playKind)}
     ${qualPlayStatusCell(entry,playKind)}
+    ${qualPlayLineCell(entry,playKind)}
   </div>`;
 }
 
@@ -2292,6 +2318,7 @@ function qualTableHeader(section,mode){
     <span class="col-label" style="${lblStyle}">Series Site</span>
     <span class="col-label" style="${lblStyle}">Play</span>
     <span class="col-label" style="${lblStyle}">Status</span>
+    <span class="col-label" style="${lblStyle}">Line</span>
   </div>`;
 }
 
