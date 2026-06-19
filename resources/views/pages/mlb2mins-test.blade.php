@@ -31,7 +31,11 @@ html{
   --brown-ink:#3E2010;--neutral:#888;
   --bg:#F5F2EE;--surface:#FFFFFF;--border:#D6CCBF;
   --text:#1A1208;--text2:#5C4A30;--text3:#8A7560;
-  --matrix-green:#2E7D32;--matrix-orange:#E65100;--matrix-pink:#C2185B;--matrix-cream:#F5F0E6;--matrix-cherry:#880E4F;
+  --matrix-wl-stat-font:16px;
+  --matrix-wl-stat-min-h:44px;
+  --matrix-wl-stat-min-w:52px;
+  --matrix-wl-label-font:10px;
+  --matrix-wl-meta-font:11px;
   font-family:'Barlow',sans-serif;
 }
 body{
@@ -85,13 +89,28 @@ body{
 .mgh-sub{color:#888;font-size:9px;letter-spacing:2px;text-transform:uppercase}
 .mgh-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px}
 .mgh-wl{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.mgh-wl-label{color:#888;font-size:9px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.mgh-wl-label{color:#888;font-size:var(--matrix-wl-label-font);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
 .mgh-wl-label-short{display:none}
-.mgh-wl-squares{display:flex;gap:5px}
-.wl-sq{width:40px;height:40px;border:2px solid #555;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-family:'Barlow Condensed',sans-serif;font-weight:700}
-.win-sq{background:#1B5E20}
-.loss-sq{background:#7f0000}
-.mgh-wl-ytd{color:#666;font-size:9px;letter-spacing:.5px}
+.mgh-wl-squares{display:flex;gap:6px}
+.wl-sq,.grading-panel-grid .ac-vals .ac-w,.grading-panel-grid .ac-vals .ac-l{
+  min-width:var(--matrix-wl-stat-min-w);
+  min-height:var(--matrix-wl-stat-min-h);
+  padding:6px 10px;
+  border-radius:4px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:var(--matrix-wl-stat-font);
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  box-sizing:border-box;
+  line-height:1;
+}
+.wl-sq{border:2px solid #555}
+.win-sq{background:#1B5E20;border-color:#2E7D32}
+.loss-sq{background:#7f0000;border-color:#7f0000}
+.mgh-wl-ytd{color:#aaa;font-size:var(--matrix-wl-meta-font);letter-spacing:.5px}
 .matrix-header-flank{
   display:flex;
   align-items:center;
@@ -885,7 +904,7 @@ button.wl-cell:active{transform:scale(.96)}
 .grading-panel-grid .ac-label{
   text-align:center;
   margin:0 0 2px;
-  font-size:10px;
+  font-size:var(--matrix-wl-label-font);
   letter-spacing:.8px;
   width:100%;
 }
@@ -898,19 +917,20 @@ button.wl-cell:active{transform:scale(.96)}
 .grading-panel-grid .ac-vals .ac-w,
 .grading-panel-grid .ac-vals .ac-l{
   flex:1 1 0;
-  min-width:0;
-  max-width:56px;
+  min-width:var(--matrix-wl-stat-min-w);
+  max-width:none;
   text-align:center;
 }
 .grading-panel-grid .ac-money{
   text-align:center;
   margin-top:0;
   width:100%;
-  font-size:11px;
+  font-size:var(--matrix-wl-meta-font);
+  font-weight:600;
 }
 .grading-panel-grid .ac-pnl-line{
   text-align:center;
-  font-size:10px;
+  font-size:var(--matrix-wl-meta-font);
   line-height:1.25;
   word-break:break-word;
 }
@@ -923,10 +943,8 @@ button.wl-cell:active{transform:scale(.96)}
     -webkit-overflow-scrolling:touch;
   }
   .grading-panel-grid .admin-cell{padding:8px 6px}
-  .grading-panel-grid .ac-vals .ac-w,
-  .grading-panel-grid .ac-vals .ac-l{max-width:none;font-size:13px;padding:6px 4px}
-  .grading-panel-grid .ac-money{font-size:10px}
-  .grading-panel-grid .ac-pnl-line{font-size:9px}
+  .grading-panel-grid .ac-money,
+  .grading-panel-grid .ac-pnl-line{font-size:var(--matrix-wl-meta-font)}
 }
 .team-row.row-pure:hover{background:var(--green-pale);border-left-color:var(--green)}
 .team-row.row-orange:hover{background:var(--orange-pale);border-left-color:var(--orange)}
@@ -1010,8 +1028,8 @@ button.wl-cell:active{transform:scale(.96)}
 .ac-label{font-size:10px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;text-align:center}
 .ac-vals{display:flex;gap:6px;justify-content:center}
 .ac-vals .ac-w,.ac-vals .ac-l{flex:1;min-width:0}
-.ac-w{background:var(--green);color:#fff;padding:4px 10px;border-radius:4px;font-weight:700;font-size:15px;font-family:'Barlow Condensed',sans-serif;cursor:pointer}
-.ac-l{background:var(--red);color:#fff;padding:4px 10px;border-radius:4px;font-weight:700;font-size:15px;font-family:'Barlow Condensed',sans-serif;cursor:pointer}
+.ac-w{background:var(--green);color:#fff;padding:6px 10px;border-radius:4px;font-weight:700;font-size:var(--matrix-wl-stat-font);font-family:'Barlow Condensed',sans-serif;cursor:pointer}
+.ac-l{background:var(--red);color:#fff;padding:6px 10px;border-radius:4px;font-weight:700;font-size:var(--matrix-wl-stat-font);font-family:'Barlow Condensed',sans-serif;cursor:pointer}
 .ac-w:hover{background:#1B5E20}
 .ac-l:hover{background:#7f0000}
 .admin-cell .wl-cell{
@@ -1184,11 +1202,10 @@ button.wl-cell:active{transform:scale(.96)}
   .mgh-today-live{font-size:9px}
   .mgh-brand{font-size:13px;line-height:1.15}
   .mgh-sub{font-size:8px;letter-spacing:1.4px;color:#aaa}
-  .mgh-wl{align-items:flex-end;gap:3px;max-width:100%}
-  .mgh-wl-label{font-size:8px;letter-spacing:.6px}
-  .mgh-wl-ytd{font-size:8px}
-  .mgh-wl-squares{gap:4px}
-  .mgh-wl .wl-sq{width:34px;height:34px;font-size:15px;border-width:1.5px}
+  .mgh-wl{align-items:flex-end;gap:4px;max-width:100%}
+  .mgh-wl-label{font-size:var(--matrix-wl-label-font);letter-spacing:.6px}
+  .mgh-wl-ytd{font-size:var(--matrix-wl-meta-font)}
+  .mgh-wl-squares{gap:6px}
   .matrix-header-flank{
     margin:0 max(8px,env(safe-area-inset-right,8px)) 12px max(8px,env(safe-area-inset-left,8px));
     padding:8px 10px 10px;
@@ -1227,7 +1244,6 @@ button.wl-cell:active{transform:scale(.96)}
   .hero-right{align-items:center}
   .hero-date{font-size:22px}
   .hero-center{padding:10px 16px 14px}
-  .wl-sq{width:40px;height:40px;font-size:18px}
 
   .site-header-admin{
     padding:8px max(12px,env(safe-area-inset-right,12px)) 8px max(12px,env(safe-area-inset-left,12px));
@@ -1429,15 +1445,16 @@ button.wl-cell:active{transform:scale(.96)}
     width:100%;
   }
   .admin-cell{padding:8px 6px}
-  .ac-label{font-size:9px;margin-bottom:4px}
-  .ac-vals{gap:4px;width:100%}
+  .ac-label{font-size:var(--matrix-wl-label-font);margin-bottom:4px}
+  .ac-vals{gap:6px;width:100%}
   .ac-w,.ac-l{
-    min-height:40px;
+    min-height:var(--matrix-wl-stat-min-h);
+    min-width:var(--matrix-wl-stat-min-w);
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    padding:8px 6px;
-    font-size:14px;
+    padding:6px 10px;
+    font-size:var(--matrix-wl-stat-font);
   }
   .admin-cell .wl-cell{
     display:block;
@@ -1486,7 +1503,6 @@ button.wl-cell:active{transform:scale(.96)}
   .mgh-brand{font-size:12px}
   .mgh-wl-label-full{display:none}
   .mgh-wl-label-short{display:inline}
-  .mgh-wl .wl-sq{width:30px;height:30px;font-size:13px}
   .mgh-tools{flex-wrap:wrap}
   .view-toggle{width:100%}
   .foe-hover-toggle{flex:1;min-width:max-content}
@@ -1561,10 +1577,10 @@ button.wl-cell:active{transform:scale(.96)}
       <label class="foe-hover-toggle" id="foeHoverWrap" style="display:flex;color:var(--text2);font-size:10px;gap:6px;align-items:center" title="Hover ON: team/foe cards + collapse triangles. Hover OFF: division standings on header bar.">
         <input type="checkbox" id="foeHoverToggle"> Hover <span class="foe-hover-toggle-state" id="foeHoverState">OFF</span>
       </label>
-      <button type="button" class="mgh-admin-toggle" id="matrixAdminToggle" onclick="toggleMatrixAdmin()">Admin W-L</button>
+      <button type="button" class="mgh-admin-toggle hidden" id="matrixAdminToggle" onclick="toggleMatrixAdmin()" hidden>Admin W-L</button>
     </div>
   </div>
-  <div class="matrix-admin-drawer" id="matrixAdminDrawer" aria-hidden="true">
+  <div class="matrix-admin-drawer hidden" id="matrixAdminDrawer" aria-hidden="true" hidden>
     <div class="wl-admin-bar" id="wlAdminBar">
       <div class="wl-section">
         <span class="wl-section-label" data-wl-period="daily">{{ ($mlb2minsTestData['isViewingToday'] ?? true) ? 'Today' : 'Daily' }}</span>
