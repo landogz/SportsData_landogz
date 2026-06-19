@@ -177,12 +177,12 @@ Route::prefix('api/v1/wnba4core')->middleware('auth')->name('api.v1.wnba4core.')
 });
 
 Route::get('/mlb2mins', 'MLBmins@index');
-Route::get('/mlb2mins-test', 'MLBmins@indexTest')->name('mlb2mins-test.index');
+Route::get('/mlb2026', 'MLBmins@indexTest')->name('mlb2mins-test.index');
 Route::get('/mlb2026-matrix', [\App\Http\Controllers\Mlb2026Matrix\Mlb2026MatrixOverviewController::class, 'index'])->name('mlb2026-matrix.overview');
 Route::get('/mlb2minsy', 'MLBmins@index1');
 
-// MLB 2026 — scraper-driven dashboard
-Route::get('/mlb2026', [App\Http\Controllers\Mlb2026Controller::class, 'index'])->name('mlb2026.index');
+// MLB 2026 — scraper-driven dashboard (legacy)
+Route::get('/mlb2026_old', [App\Http\Controllers\Mlb2026Controller::class, 'index'])->name('mlb2026.index');
 Route::get('/mlb2026/teams', [App\Http\Controllers\Mlb2026Controller::class, 'teamsAudit'])->name('mlb2026.teams');
 Route::get('/mlb2026/qualifications', [App\Http\Controllers\Mlb2026Controller::class, 'qualifications'])->name('mlb2026.qualifications');
 Route::middleware('auth')->group(function () {
