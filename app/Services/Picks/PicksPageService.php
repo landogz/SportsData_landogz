@@ -1,0 +1,161 @@
+<?php
+
+namespace App\Services\Picks;
+
+use App\Repositories\Picks\PicksRepository;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class PicksPageService
+{
+    public const SPORTS = ['NBA', 'NFL', 'MLB', 'NHL', 'NCAAFB', 'NCAABB', 'SOC', 'UFC'];
+
+    public function __construct(
+        protected PicksRepository $repository
+    ) {}
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function build(Request $request): array
+    {
+        if (! $this->repository->connectionHealthy()) {
+            return [
+                'connectionError' => true,
+                'filters' => $this->filtersFromRequest($request),
+                'experts' => [],
+                'solos' => [],
+                'multis' => [],
+                'sports' => self::SPORTS,
+                'expiryPayload' => [],
+                'soloCount' => 0,
+                'multiCount' => 0,
+            ];
+        }
+
+        $filters = $this->filtersFromRequest($request);
+        $now = Carbon::now()->format('Y-m-d H:i:s');
+        $allPicks = $this->repository->activePicks($filters, $now);
+        $grouped = $this->groupPicks($allPicks);
+
+        return [
+            'connectionError' => false,
+            'filters' => $filters,
+            'experts' => $this->repository->filterExperts(),
+            'solos' => $grouped['solos'],
+            'multis' => $grouped['multis'],
+            'sports' => self::SPORTS,
+            'expiryPayload' => $this->expiryPayload($allPicks),
+            'soloCount' => count($grouped['solos']),
+            'multiCount' => count($grouped['multis']),
+        ];
+    }
+
+    /**
+     * @return array{sport: string, expert: string, type: string}
+     */
+    private function filtersFromRequest(Request $request): array
+    {
+        return [
+            'sport'  => strtoupper((string) $request->query('sport', 'ALL')),
+            'expert' => (string) $request->query('expert', 'ALL'),
+            'type'   => strtoupper((string) $request->query('type', 'ALL')),
+        ];
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $allPicks
+     * @return array{solos: list<array<string, mixed>>, multis: array<string, list<array<string, mixed>>>}
+     */
+    private function groupPicks(array $allPicks): array
+    {
+        $solos = [];
+        $multis = [];
+
+        foreach ($allPicks as $pick) {
+            if ((int) ($pick['ticket_type'] ?? 0) === 2 && ! empty($pick['group_key'])) {
+                $multis[(string) $pick['group_key']][] = $pick;
+            } else {
+                $solos[] = $pick;
+            }
+        }
+
+        return ['solos' => $solos, 'multis' => $multis];
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $allPicks
+     * @return list<array{id: mixed, exp: int}>
+     */
+    private function expiryPayload(array $allPicks): array
+    {
+        return array_map(static function (array $pick) {
+            $exp = ! empty($pick['expiration_date'])
+                ? strtotime((string) $pick['expiration_date'])
+                : 0;
+
+            return [
+                'id'  => $pick['pick_id'] ?? null,
+                'exp' => $exp ?: 0,
+            ];
+        }, $allPicks);
+    }
+
+    public static function sportIcon(?string $sport): string
+    {
+        $map = [
+            'NBA'    => '🏀',
+            'NFL'    => '🏈',
+            'MLB'    => '⚾',
+            'NHL'    => '🏒',
+            'NCAAFB' => '🏈',
+            'NCAABB' => '🏀',
+            'SOC'    => '⚽',
+            'UFC'    => '🥊',
+        ];
+
+        return $map[strtoupper((string) $sport)] ?? '🎯';
+    }
+
+    public static function stars($rating): string
+    {
+        $n = max(0, min(5, (int) $rating));
+
+        return str_repeat('★', $n) . str_repeat('☆', 5 - $n);
+    }
+
+    public static function pawPrice($price): string
+    {
+        return '$' . number_format((float) $price);
+    }
+
+    public static function prepaidPrice($price): string
+    {
+        return '$' . number_format((float) $price * 0.80);
+    }
+
+    public static function timeRemaining(?string $expirationDate): string
+    {
+        if (! $expirationDate) {
+            return '';
+        }
+
+        $diff = strtotime($expirationDate) - time();
+        if ($diff <= 0) {
+            return '<span class="expired-tag">Expired</span>';
+        }
+        if ($diff < 3600) {
+            return '<span class="expiring-tag">⚡ ' . round($diff / 60) . 'm left</span>';
+        }
+        if ($diff < 86400) {
+            return '<span class="expiring-soon">🕐 ' . round($diff / 3600) . 'h left</span>';
+        }
+
+        return '';
+    }
+
+    public static function buyUrl($pickId, string $type): string
+    {
+        return '/checkout?pick_id=' . urlencode((string) $pickId) . '&type=' . urlencode($type);
+    }
+}

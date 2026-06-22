@@ -71,6 +71,24 @@ return [
             ]) : [],
         ],
 
+        'sports_db' => [
+            'driver' => 'mysql',
+            'host' => env('SPORTS_DB_HOST', '127.0.0.1'),
+            'port' => env('SPORTS_DB_PORT', '3306'),
+            'database' => env('SPORTS_DB_DATABASE', 'sports_db'),
+            'username' => env('SPORTS_DB_USERNAME', 'forge'),
+            'password' => env('SPORTS_DB_PASSWORD', ''),
+            'charset' => env('SPORTS_DB_CHARSET', 'utf8'),
+            'collation' => env('SPORTS_DB_COLLATION', 'utf8_general_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => false,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('SPORTS_DB_SSL_CA'),
+            ]) : [],
+        ],
+
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DATABASE_URL'),
