@@ -306,11 +306,11 @@
                         <span class="mlb-wl-l" id="wlPanelWeeklyL">{{ (int) ($wlPanel['weekly']['l'] ?? 0) }}</span>
                     </div>
                 </div>
-                <div class="mlb-wl-window" data-wl-period="ytd">
-                    <div class="mlb-wl-label">YTD</div>
+                <div class="mlb-wl-window" data-wl-period="last_week">
+                    <div class="mlb-wl-label">Last Week</div>
                     <div class="mlb-wl-pair">
-                        <span class="mlb-wl-w" id="wlPanelYtdW">{{ (int) ($wlPanel['ytd']['w'] ?? 0) }}</span>
-                        <span class="mlb-wl-l" id="wlPanelYtdL">{{ (int) ($wlPanel['ytd']['l'] ?? 0) }}</span>
+                        <span class="mlb-wl-w" id="wlPanelLastWeekW">{{ (int) ($wlPanel['last_week']['w'] ?? 0) }}</span>
+                        <span class="mlb-wl-l" id="wlPanelLastWeekL">{{ (int) ($wlPanel['last_week']['l'] ?? 0) }}</span>
                     </div>
                 </div>
                 <div class="mlb-wl-window mlb-wl-window--pnl" data-wl-period="pnl">

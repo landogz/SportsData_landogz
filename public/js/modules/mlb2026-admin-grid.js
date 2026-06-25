@@ -95,8 +95,8 @@
     set('wlPanelDailyL', p.daily?.l);
     set('wlPanelWeeklyW', p.weekly?.w);
     set('wlPanelWeeklyL', p.weekly?.l);
-    set('wlPanelYtdW', p.ytd?.w);
-    set('wlPanelYtdL', p.ytd?.l);
+    set('wlPanelLastWeekW', p.last_week?.w);
+    set('wlPanelLastWeekL', p.last_week?.l);
     set('wlPanelPnlW', p.pnl?.w);
     set('wlPanelPnlL', p.pnl?.l);
     const pnlEl = document.getElementById('wlPanelPnl');
@@ -131,7 +131,7 @@
       </div>
       ${row('Daily', 'daily', panel.daily?.w ?? 0, panel.daily?.l ?? 0, panel.daily?.dollars ?? 0)}
       ${row('Weekly', 'weekly', panel.weekly?.w ?? 0, panel.weekly?.l ?? 0, panel.weekly?.dollars ?? 0)}
-      ${row('YTD', 'ytd', panel.ytd?.w ?? 0, panel.ytd?.l ?? 0, panel.ytd?.dollars ?? 0)}
+      ${row('Last Week', 'last_week', panel.last_week?.w ?? 0, panel.last_week?.l ?? 0, panel.last_week?.dollars ?? 0)}
       ${row('P&amp;L', 'pnl', panel.pnl?.w ?? 0, panel.pnl?.l ?? 0, panel.pnl?.dollars ?? 0)}
     </div>`;
   }
@@ -160,10 +160,10 @@
     const baseline = {
       daily: { w: panel.daily?.w ?? 0, l: panel.daily?.l ?? 0, dollars: panel.daily?.dollars ?? 0 },
       weekly: { w: panel.weekly?.w ?? 0, l: panel.weekly?.l ?? 0, dollars: panel.weekly?.dollars ?? 0 },
-      ytd: { w: panel.ytd?.w ?? 0, l: panel.ytd?.l ?? 0, dollars: panel.ytd?.dollars ?? 0 },
+      last_week: { w: panel.last_week?.w ?? 0, l: panel.last_week?.l ?? 0, dollars: panel.last_week?.dollars ?? 0 },
       pnl: { w: panel.pnl?.w ?? 0, l: panel.pnl?.l ?? 0, dollars: panel.pnl?.dollars ?? 0 },
     };
-    const touched = { weekly: false, ytd: false, pnl: false };
+    const touched = { weekly: false, pnl: false };
     const markTouched = (period) => {
       ['w', 'l', 'd'].forEach((field) => {
         const el = document.getElementById(`wl-${period}-${field}`);
@@ -174,7 +174,7 @@
         });
       });
     };
-    ['weekly', 'ytd', 'pnl'].forEach(markTouched);
+    ['weekly', 'pnl'].forEach(markTouched);
 
     const syncRollups = () => {
       const daily = readWlModalPeriod('daily');
@@ -183,7 +183,7 @@
         l: daily.l - baseline.daily.l,
         dollars: daily.dollars - baseline.daily.dollars,
       };
-      ['weekly', 'ytd', 'pnl'].forEach((period) => {
+      ['weekly', 'pnl'].forEach((period) => {
         if (touched[period]) return;
         writeWlModalPeriod(period, {
           w: Math.max(0, baseline[period].w + delta.w),
@@ -206,7 +206,7 @@
       view_date: viewDate,
       daily: { w: num('wl-daily-w'), l: num('wl-daily-l'), dollars: money('wl-daily-d') },
       weekly: { w: num('wl-weekly-w'), l: num('wl-weekly-l'), dollars: money('wl-weekly-d') },
-      ytd: { w: num('wl-ytd-w'), l: num('wl-ytd-l'), dollars: money('wl-ytd-d') },
+      last_week: { w: num('wl-last_week-w'), l: num('wl-last_week-l'), dollars: money('wl-last_week-d') },
       pnl: { w: num('wl-pnl-w'), l: num('wl-pnl-l'), dollars: money('wl-pnl-d') },
     };
   }

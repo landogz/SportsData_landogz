@@ -1687,6 +1687,7 @@ const QUAL_STAKE=100;
 const emptyQualBucket=()=>({
   daily:{w:0,l:0,dollars:0},
   weekly:{w:0,l:0,dollars:0},
+  last_week:{w:0,l:0,dollars:0},
   ytd:{w:0,l:0,dollars:0},
   pnl:{w:0,l:0,dollars:0},
 });
@@ -1757,16 +1758,18 @@ function readMoneyFromDom(id){
 function qualBucketFromSlice(slice){
   const daily=slice?.daily||{};
   const weekly=slice?.weekly||{};
+  const lastWeek=slice?.last_week||{};
   const ytd=slice?.ytd||{};
   const pnl=slice?.pnl||{};
   return{
     daily:{w:Number(daily.w??0),l:Number(daily.l??0),dollars:Number(daily.dollars??0)},
     weekly:{w:Number(weekly.w??0),l:Number(weekly.l??0),dollars:Number(weekly.dollars??0)},
+    last_week:{w:Number(lastWeek.w??0),l:Number(lastWeek.l??0),dollars:Number(lastWeek.dollars??0)},
     ytd:{w:Number(ytd.w??0),l:Number(ytd.l??0),dollars:Number(ytd.dollars??0)},
     pnl:{
-      w:Number(pnl.w??daily.w??0),
-      l:Number(pnl.l??daily.l??0),
-      dollars:Number(pnl.dollars??daily.dollars??0),
+      w:Number(pnl.w??ytd.w??0),
+      l:Number(pnl.l??ytd.l??0),
+      dollars:Number(pnl.dollars??ytd.dollars??0),
       display:pnl.display||'',
     },
   };
@@ -1917,25 +1920,31 @@ function formatQualPnLLine(stat){
 
 function gradingMetricCells(tabKey,bucket){
   const tab=tabKey==='yday'?'yday':'today';
+  const dove='<span class="grading-metric-dove grading-metric-dove--white" aria-hidden="true">\uD83D\uDD4A</span>';
   const periods=[
     {key:'daily',label:'Daily'},
     {key:'weekly',label:'Weekly'},
-    {key:'ytd',label:'YTD'},
+    {key:'last_week',label:'Last Week',static:true},
     {key:'pnl',label:'P&amp;L',gold:true},
   ];
   return periods.map(p=>{
     const stat=bucket[p.key]||{w:0,l:0,dollars:0};
     const money=formatQualMoney(stat.dollars);
-    const lblStyle=p.gold?' style="color:var(--gold)"':'';
+    const lblClass=['ac-label',p.gold?'ac-label--gold':'',p.static?'ac-label--static':''].filter(Boolean).join(' ');
+    const innerClass=['grading-metric-inner',p.static?'grading-metric-inner--static':''].filter(Boolean).join(' ');
     const pnlLine=p.key==='pnl'?`<div class="ac-pnl-line" id="qg-${tab}-pnl-line">${escapeHtml(stat.display||formatQualPnLLine(stat))}</div>`:'';
-    return`<div class="admin-cell">
-      <div class="ac-label"${lblStyle}>${p.label}</div>
-      <div class="ac-vals">
-        <span class="ac-w ac-w--ro" id="qg-${tab}-${p.key}-w">${stat.w}</span>
-        <span class="ac-l ac-l--ro" id="qg-${tab}-${p.key}-l">${stat.l}</span>
+    const rightDove=p.static?dove:'';
+    return`<div class="admin-cell grading-metric-cell">
+      <div class="${innerClass}">
+        <div class="${lblClass}">${p.label}</div>
+        <div class="ac-vals">
+          <span class="ac-w ac-w--ro" id="qg-${tab}-${p.key}-w">${stat.w}</span>
+          <span class="ac-l ac-l--ro" id="qg-${tab}-${p.key}-l">${stat.l}</span>
+        </div>
+        <div class="ac-money" id="qg-${tab}-${p.key}-$">${money}</div>
+        ${pnlLine}
+        ${rightDove}
       </div>
-      <div class="ac-money" id="qg-${tab}-${p.key}-$">${money}</div>
-      ${pnlLine}
     </div>`;
   }).join('');
 }
@@ -1954,7 +1963,7 @@ function syncQualGradingUi(){
   const mode=qualGradingMode();
   ['today','yday'].forEach(tab=>{
     const bucket=qualState[mode][tab];
-    ['daily','weekly','ytd','pnl'].forEach(period=>{
+    ['daily','weekly','last_week','pnl'].forEach(period=>{
       const stat=bucket[period]||{w:0,l:0,dollars:0};
       const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
       set(`qg-${tab}-${period}-w`,stat.w);
@@ -2268,18 +2277,21 @@ function renderMoneyMovesRow(entry,mode,section){
 
 const QUAL_MRT_STREAKS_ENABLED=false;
 
-function qualSectionHead(title,sectionClass,iconHtml,sectionKey,hasTeams){
+function qualSectionHead(title,sectionClass,iconLeftHtml,iconRightHtml,sectionKey,hasTeams){
   const mode=qualSectionModes[sectionKey]||'core';
   const coreActive=mode==='core';
   const streaksActive=mode==='streaks';
   const sectionDisabled=!hasTeams;
   const streaksDisabled=sectionDisabled||!QUAL_MRT_STREAKS_ENABLED;
   const coreDisabled=sectionDisabled;
+  const leftIcon=iconLeftHtml||'';
+  const rightIcon=iconRightHtml||'';
   return`<div class="wd-head wd-head--qual ${sectionClass}">
     <button type="button" class="qs-btn ${coreActive?'active':''}" ${coreDisabled?'disabled':''} onclick="setQualSectionView('${sectionKey}','core')">Core</button>
     <div class="wd-head-center">
-      ${iconHtml}
+      ${leftIcon}
       <div class="wd-title">${title}</div>
+      ${rightIcon}
     </div>
     <button type="button" class="qs-btn ${streaksActive?'active':''}" ${streaksDisabled?'disabled':''} ${streaksDisabled&&!QUAL_MRT_STREAKS_ENABLED?'title="MRT Streaks — coming soon"':''} onclick="setQualSectionView('${sectionKey}','streaks')">MRT Streaks</button>
   </div>`;
@@ -2379,12 +2391,13 @@ function buildMoneyMovesPage(){
   const qualTableStart=`<div class="qual-scroll-outer" role="region" aria-label="Qualifications table scroll">`;
   const qualTableEnd=`</div>`;
 
-  const pureIcon='<span class="wd-dove wd-dove--pair" aria-hidden="true">\uD83D\uDD4A\uD83D\uDD4A</span>';
+  const pureIconL='<span class="wd-dove" aria-hidden="true">\uD83D\uDD4A</span>';
+  const pureIconR='<span class="wd-dove" aria-hidden="true">\uD83D\uDD4A</span>';
   const goodIcon='<span class="wd-dove" aria-hidden="true">\uD83D\uDD4A</span>';
   const badIcon='<span class="wd-dove wd-dove--white" aria-hidden="true">\uD83D\uDD4A</span>';
 
   html+=`<div class="qual-section qual-section--pure">
-    ${qualSectionHead('Pure Doves','wd-head--pure',pureIcon,'pure',pureTeams.length>0)}
+    ${qualSectionHead('Pure Doves','wd-head--pure',pureIconL,pureIconR,'pure',pureTeams.length>0)}
     <p class="pure-dove-note">Dual qualifier: play ON the team listed. Grades as one play but counts twice on the scoreboard (double $Money / double loss).</p>
     ${qualTableStart}
     ${qualTableHeader('pure',pureMode)}`;
@@ -2396,7 +2409,7 @@ function buildMoneyMovesPage(){
   html+=`${qualTableEnd}</div>`;
 
   html+=`<div class="qual-section qual-section--good">
-    ${qualSectionHead('White Doves \u2014 The Good','wd-head--good',goodIcon,'good',goodTeams.length>0)}
+    ${qualSectionHead('White Doves \u2014 The Good','wd-head--good',goodIcon,'','good',goodTeams.length>0)}
     ${qualTableStart}
     ${qualTableHeader('good',goodMode)}`;
   if(!goodTeams.length){
@@ -2407,7 +2420,7 @@ function buildMoneyMovesPage(){
   html+=`${qualTableEnd}</div>`;
 
   html+=`<div class="qual-section qual-section--bad">
-    ${qualSectionHead('Black Doves \u2014 The Bad','wd-head--bad',badIcon,'bad',badTeams.length>0)}
+    ${qualSectionHead('Black Doves \u2014 The Bad','wd-head--bad','',badIcon,'bad',badTeams.length>0)}
     ${qualTableStart}
     ${qualTableHeader('bad',badMode)}`;
   if(!badTeams.length){

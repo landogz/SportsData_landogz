@@ -65,6 +65,24 @@ class Mlb2026PnLBoard
     }
 
     /**
+     * Completed Mon–Sun week immediately before the week containing $viewDate.
+     * Static tally Mon–Sat; rolls forward after Sunday night / Monday AM.
+     *
+     * @return array{w:int,l:int,units:float,dollars:int}
+     */
+    public static function statsForPreviousWeek(string $viewDate): array
+    {
+        $currentWeekStart = Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY);
+        $lastWeekEnd = $currentWeekStart->copy()->subDay();
+        $lastWeekStart = $lastWeekEnd->copy()->startOfWeek(Carbon::MONDAY);
+
+        return self::withDollars(self::aggregateForRange(
+            $lastWeekStart->format('Y-m-d'),
+            $lastWeekEnd->format('Y-m-d')
+        ));
+    }
+
+    /**
      * Daily + weekly P&L for a view date (§7 categories).
      *
      * Cat 2 — directional good/bad (excludes misc/conflicts).

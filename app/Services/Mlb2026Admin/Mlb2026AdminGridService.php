@@ -45,6 +45,7 @@ class Mlb2026AdminGridService
      *   view_date: string,
      *   daily: array{w:int,l:int,dollars:int},
      *   weekly: array{w:int,l:int,dollars:int},
+     *   last_week: array{w:int,l:int,dollars:int,manual:bool},
      *   ytd: array{w:int,l:int,dollars:int},
      *   pnl: array{w:int,l:int,dollars:int,display:string}
      * }
@@ -57,6 +58,7 @@ class Mlb2026AdminGridService
             'view_date' => $viewDate,
             'daily'     => $this->resolvePanelPeriod($computed['daily'], 'daily', $viewDate, $seasonYear),
             'weekly'    => $this->resolvePanelPeriod($computed['weekly'], 'weekly', $viewDate, $seasonYear),
+            'last_week' => $this->resolvePanelPeriod($computed['last_week'], 'last_week', $viewDate, $seasonYear),
             'ytd'       => $this->resolvePanelPeriod($computed['ytd'], 'ytd', $viewDate, $seasonYear),
             'pnl'       => $this->resolvePanelPnl($computed['pnl'], $viewDate, $seasonYear),
         ];
@@ -77,11 +79,12 @@ class Mlb2026AdminGridService
         $computed = $this->computedPanelForViewDate($viewDate, $seasonYear);
         $scopeKey = $this->panelScopeKey($period, $viewDate);
         $base = match ($period) {
-            'daily'  => $computed['daily'],
-            'weekly' => $computed['weekly'],
-            'ytd'    => $computed['ytd'],
-            'pnl'    => $computed['pnl'],
-            default  => throw new \InvalidArgumentException('Invalid panel period.'),
+            'daily'     => $computed['daily'],
+            'weekly'    => $computed['weekly'],
+            'last_week' => $computed['last_week'],
+            'ytd'       => $computed['ytd'],
+            'pnl'       => $computed['pnl'],
+            default     => throw new \InvalidArgumentException('Invalid panel period.'),
         };
 
         $row = $this->repository->findPanelOverride($seasonYear, $period, $scopeKey);
@@ -147,7 +150,7 @@ class Mlb2026AdminGridService
             ? $this->panelBlockDelta($before['daily'], $payload['daily'])
             : ['w' => 0, 'l' => 0, 'dollars' => 0];
 
-        foreach (['daily', 'weekly', 'ytd', 'pnl'] as $period) {
+        foreach (['daily', 'weekly', 'last_week', 'ytd', 'pnl'] as $period) {
             if (! isset($payload[$period])) {
                 continue;
             }
@@ -155,6 +158,7 @@ class Mlb2026AdminGridService
             $block = $payload[$period];
             if (
                 $period !== 'daily'
+                && $period !== 'last_week'
                 && $this->panelBlockHasDelta($dailyDelta)
                 && $this->panelBlockEquals($block, $before[$period])
             ) {
@@ -167,6 +171,15 @@ class Mlb2026AdminGridService
                 'dollars'    => (int) ($block['dollars'] ?? 0),
                 'updated_by' => $userId,
             ]);
+
+            if ($period === 'pnl') {
+                $this->repository->upsertPanelOverride($seasonYear, 'ytd', $this->panelScopeKey('ytd', $viewDate), [
+                    'w'          => max(0, (int) ($block['w'] ?? 0)),
+                    'l'          => max(0, (int) ($block['l'] ?? 0)),
+                    'dollars'    => (int) ($block['dollars'] ?? 0),
+                    'updated_by' => $userId,
+                ]);
+            }
         }
 
         return $this->panelsForTodayYesterday($seasonYear);
@@ -203,7 +216,7 @@ class Mlb2026AdminGridService
     }
 
     /**
-     * @return array{daily: array{w:int,l:int,dollars:int}, weekly: array{w:int,l:int,dollars:int}, ytd: array{w:int,l:int,dollars:int}, pnl: array{w:int,l:int,dollars:int}}
+     * @return array{daily: array{w:int,l:int,dollars:int}, weekly: array{w:int,l:int,dollars:int}, last_week: array{w:int,l:int,dollars:int}, ytd: array{w:int,l:int,dollars:int}, pnl: array{w:int,l:int,dollars:int}}
      */
     private function computedPanelForViewDate(string $viewDate, int $seasonYear): array
     {
@@ -224,10 +237,11 @@ class Mlb2026AdminGridService
         ];
 
         return [
-            'daily'  => $pnl['daily'],
-            'weekly' => $pnl['weekly'],
-            'ytd'    => $ytd,
-            'pnl'    => $pnlBlock,
+            'daily'     => $pnl['daily'],
+            'weekly'    => $pnl['weekly'],
+            'last_week' => Mlb2026PnLBoard::statsForPreviousWeek($viewDate),
+            'ytd'       => $ytd,
+            'pnl'       => $pnlBlock,
         ];
     }
 
@@ -271,11 +285,20 @@ class Mlb2026AdminGridService
     private function panelScopeKey(string $period, string $viewDate): string
     {
         return match ($period) {
-            'daily'  => Carbon::parse($viewDate)->format('Y-m-d'),
-            'weekly' => Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY)->format('Y-m-d'),
+            'daily'     => Carbon::parse($viewDate)->format('Y-m-d'),
+            'weekly'    => Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY)->format('Y-m-d'),
+            'last_week' => $this->lastWeekScopeKey($viewDate),
             'ytd', 'pnl' => 'season',
             default => 'season',
         };
+    }
+
+    private function lastWeekScopeKey(string $viewDate): string
+    {
+        $currentWeekStart = Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY);
+        $lastWeekEnd = $currentWeekStart->copy()->subDay();
+
+        return $lastWeekEnd->copy()->startOfWeek(Carbon::MONDAY)->format('Y-m-d');
     }
 
     /**

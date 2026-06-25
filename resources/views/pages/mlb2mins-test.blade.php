@@ -890,26 +890,63 @@ button.wl-cell:active{transform:scale(.96)}
 .grading-panel-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
+  gap:10px;
   width:100%;
 }
 .grading-panel-grid .admin-cell{
   display:flex;
   flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  padding:5px;
+  min-width:0;
+  background:#fff;
+  border:1.5px solid #fff;
+  border-radius:8px;
+  box-shadow:0 0 0 1px rgba(44,44,42,.08);
+}
+.grading-panel-grid .grading-metric-inner{
+  display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:flex-start;
-  gap:8px;
-  padding:12px 10px;
+  gap:6px;
+  padding:10px 8px 9px;
   min-width:0;
+  background:#111;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:6px;
+  position:relative;
+}
+.grading-panel-grid .grading-metric-inner--static{
+  background:#0a0a0a;
+}
+.grading-panel-grid .grading-metric-dove{
+  position:absolute;
+  top:50%;
+  right:6px;
+  transform:translateY(-50%);
+  font-size:15px;
+  line-height:1;
+  opacity:.85;
+  pointer-events:none;
+}
+.grading-panel-grid .grading-metric-dove--white{
+  filter:brightness(0) invert(1);
 }
 .grading-panel-grid .ac-label{
   text-align:center;
-  margin:0 0 2px;
+  margin:0;
+  padding:0 18px;
   font-size:var(--matrix-wl-label-font);
   font-weight:600;
-  letter-spacing:.8px;
+  letter-spacing:.85px;
   width:100%;
+  color:#f5f0e8;
+  text-transform:uppercase;
 }
+.grading-panel-grid .ac-label--gold{color:var(--gold)}
+.grading-panel-grid .ac-label--static{color:#fff}
 .grading-panel-grid .ac-vals{
   display:flex;
   gap:8px;
@@ -933,13 +970,16 @@ button.wl-cell:active{transform:scale(.96)}
   width:100%;
   font-size:var(--matrix-wl-money-font);
   font-weight:700;
+  color:var(--gold);
 }
 .grading-panel-grid .ac-pnl-line{
   text-align:center;
   font-size:var(--matrix-wl-meta-font);
   line-height:1.25;
   word-break:break-word;
+  color:var(--gold);
 }
+.wd-head--qual.wd-head--pure .wd-head-center{padding:0 6px}
 @media (max-width:768px){
   .grading-board{margin:10px 12px 12px;padding:12px 10px}
   .grading-board-title{font-size:17px}
@@ -947,7 +987,8 @@ button.wl-cell:active{transform:scale(.96)}
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;
   }
-  .grading-panel-grid .admin-cell{padding:12px 10px;gap:8px}
+  .grading-panel-grid .admin-cell{padding:4px}
+  .grading-panel-grid .grading-metric-inner{padding:9px 7px 8px}
   .grading-panel-grid .ac-label{font-size:var(--matrix-wl-label-font)}
   .grading-panel-grid .ac-money{font-size:var(--matrix-wl-money-font);line-height:1.15}
   .grading-panel-grid .ac-pnl-line{font-size:var(--matrix-wl-meta-font)}
@@ -1762,7 +1803,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=65"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=66"></script>
 </div>
 </body>
 </html>
