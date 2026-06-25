@@ -870,6 +870,19 @@ button.wl-cell:active{transform:scale(.96)}
   color:var(--brown);
   letter-spacing:.3px;
 }
+.grading-board-admin-link{
+  font-size:11px;
+  font-weight:700;
+  color:var(--brown);
+  text-decoration:none;
+  letter-spacing:.3px;
+  padding:6px 12px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#fff;
+  white-space:nowrap;
+}
+.grading-board-admin-link:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
 .grading-board-tabs{display:flex;flex-wrap:wrap;gap:6px}
 .grading-board-tabs button{
   padding:7px 16px;
@@ -1785,6 +1798,7 @@ button.wl-cell:active{transform:scale(.96)}
   <div class="grading-board hidden" id="qualGradingBoard">
     <div class="grading-board-head">
       <span class="grading-board-title">Grading Metrics</span>
+      <a href="{{ route('mlb2026.admin') }}" class="grading-board-admin-link" target="_blank" rel="noopener">Edit W-L in Admin</a>
       <div class="grading-board-tabs" id="qualGradingTabs">
         <button type="button" class="active" data-grading-tab="today" onclick="setQualGradingTab('today',this)">Today</button>
         <button type="button" data-grading-tab="yday" onclick="setQualGradingTab('yday',this)">Y&rsquo;Day</button>

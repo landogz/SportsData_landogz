@@ -127,6 +127,15 @@ class Mlb2026AdminGridService
             'updated_by' => $userId,
         ]);
 
+        if ($period === 'last_week') {
+            $this->repository->upsertPanelOverride($seasonYear, 'last_week', $scopeKey, [
+                'w'          => $w,
+                'l'          => $l,
+                'dollars'    => $dollars,
+                'updated_by' => $userId,
+            ]);
+        }
+
         if ($period === 'daily') {
             $this->cascadeRollupsFromDailyDelta($viewDate, [
                 'w'       => $w - $oldW,
@@ -178,12 +187,18 @@ class Mlb2026AdminGridService
                 : $this->panelScopeKey($period, $viewDate);
             $periodKey = $period === 'last_week' ? 'weekly' : $period;
 
-            $this->repository->upsertPanelOverride($seasonYear, $periodKey, $scopeKey, [
+            $blockData = [
                 'w'          => max(0, (int) ($block['w'] ?? 0)),
                 'l'          => max(0, (int) ($block['l'] ?? 0)),
                 'dollars'    => (int) ($block['dollars'] ?? 0),
                 'updated_by' => $userId,
-            ]);
+            ];
+
+            $this->repository->upsertPanelOverride($seasonYear, $periodKey, $scopeKey, $blockData);
+
+            if ($period === 'last_week') {
+                $this->repository->upsertPanelOverride($seasonYear, 'last_week', $scopeKey, $blockData);
+            }
 
             if ($period === 'pnl') {
                 $this->repository->upsertPanelOverride($seasonYear, 'ytd', $this->panelScopeKey('ytd', $viewDate), [
@@ -318,14 +333,16 @@ class Mlb2026AdminGridService
         $weekScope = $range['start'];
         $computed = Mlb2026PnLBoard::statsForViewDate($range['end'])['weekly'];
 
-        $override = $this->repository->findPanelOverride($seasonYear, 'weekly', $weekScope);
-        if ($override) {
-            return [
-                'w'       => (int) $override->w,
-                'l'       => (int) $override->l,
-                'dollars' => (int) $override->dollars,
-                'manual'  => true,
-            ];
+        foreach (['last_week', 'weekly'] as $period) {
+            $override = $this->repository->findPanelOverride($seasonYear, $period, $weekScope);
+            if ($override) {
+                return [
+                    'w'       => (int) $override->w,
+                    'l'       => (int) $override->l,
+                    'dollars' => (int) $override->dollars,
+                    'manual'  => true,
+                ];
+            }
         }
 
         return array_merge($computed, ['manual' => false]);
