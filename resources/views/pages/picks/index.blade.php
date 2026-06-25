@@ -20,7 +20,7 @@
 
 @if($connectionError ?? false)
 <main class="main">
-    <p class="err">Database connection failed. Please try again shortly.</p>
+    <p class="err">{{ $connectionMessage ?: 'Database connection failed. Please try again shortly.' }}</p>
 </main>
 @else
 

@@ -3,10 +3,61 @@
 namespace App\Repositories\Picks;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class PicksRepository
 {
-    private const CONNECTION = 'sports_db';
+    private function connectionName(): string
+    {
+        return (string) config('picks.connection', 'sports_db');
+    }
+
+    /**
+     * @return array{ok: bool, message: string}
+     */
+    public function connectionStatus(): array
+    {
+        $connection = $this->connectionName();
+        $expectedDb = (string) config('picks.required_database', 'sports_db');
+        $host = (string) config("database.connections.{$connection}.host");
+        $username = (string) config("database.connections.{$connection}.username");
+
+        if ($host === '' || $username === '') {
+            return [
+                'ok' => false,
+                'message' => 'Picks database is not configured. Set SPORTS_DB_HOST, SPORTS_DB_DATABASE, SPORTS_DB_USERNAME, and SPORTS_DB_PASSWORD in .env, then run php artisan config:clear.',
+            ];
+        }
+
+        try {
+            $db = DB::connection($connection);
+            $db->getPdo();
+
+            $currentDb = (string) ($db->selectOne('SELECT DATABASE() AS db_name')->db_name ?? '');
+            if ($expectedDb !== '' && $currentDb !== '' && $currentDb !== $expectedDb) {
+                return [
+                    'ok' => false,
+                    'message' => "Picks database mismatch: connected to \"{$currentDb}\" but SPORTS_DB_DATABASE is \"{$expectedDb}\".",
+                ];
+            }
+
+            foreach ((array) config('picks.required_tables', ['picks2', 'ecappers']) as $table) {
+                if (! Schema::connection($connection)->hasTable($table)) {
+                    return [
+                        'ok' => false,
+                        'message' => "Table \"{$table}\" was not found on the picks database ({$currentDb}). Check SPORTS_DB_DATABASE points to sports_db on RDS.",
+                    ];
+                }
+            }
+
+            return ['ok' => true, 'message' => ''];
+        } catch (\Throwable $e) {
+            return [
+                'ok' => false,
+                'message' => 'Picks database connection failed. Verify SPORTS_DB_* credentials and server network access to RDS.',
+            ];
+        }
+    }
 
     /**
      * @param  array{sport?: string, expert?: string, type?: string}  $filters
@@ -14,7 +65,7 @@ class PicksRepository
      */
     public function activePicks(array $filters, string $now): array
     {
-        $query = DB::connection(self::CONNECTION)
+        $query = DB::connection($this->connectionName())
             ->table('picks2 as p')
             ->leftJoin('ecappers as e', 'e.ecapper_id', '=', 'p.ecapper_id')
             ->select([
@@ -80,7 +131,7 @@ class PicksRepository
      */
     public function filterExperts(): array
     {
-        return DB::connection(self::CONNECTION)
+        return DB::connection($this->connectionName())
             ->table('ecappers as e')
             ->join('picks2 as p', 'p.ecapper_id', '=', 'e.ecapper_id')
             ->where('p.is_released', 'Y')
@@ -91,16 +142,5 @@ class PicksRepository
             ->get()
             ->map(fn ($row) => (array) $row)
             ->all();
-    }
-
-    public function connectionHealthy(): bool
-    {
-        try {
-            DB::connection(self::CONNECTION)->getPdo();
-
-            return true;
-        } catch (\Throwable) {
-            return false;
-        }
     }
 }

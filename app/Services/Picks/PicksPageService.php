@@ -19,36 +19,49 @@ class PicksPageService
      */
     public function build(Request $request): array
     {
-        if (! $this->repository->connectionHealthy()) {
-            return [
-                'connectionError' => true,
-                'filters' => $this->filtersFromRequest($request),
-                'experts' => [],
-                'solos' => [],
-                'multis' => [],
-                'sports' => self::SPORTS,
-                'expiryPayload' => [],
-                'soloCount' => 0,
-                'multiCount' => 0,
-            ];
+        $filters = $this->filtersFromRequest($request);
+        $empty = [
+            'connectionError' => true,
+            'connectionMessage' => '',
+            'filters' => $filters,
+            'experts' => [],
+            'solos' => [],
+            'multis' => [],
+            'sports' => self::SPORTS,
+            'expiryPayload' => [],
+            'soloCount' => 0,
+            'multiCount' => 0,
+        ];
+
+        $status = $this->repository->connectionStatus();
+        if (! $status['ok']) {
+            $empty['connectionMessage'] = $status['message'];
+
+            return $empty;
         }
 
-        $filters = $this->filtersFromRequest($request);
-        $now = Carbon::now()->format('Y-m-d H:i:s');
-        $allPicks = $this->repository->activePicks($filters, $now);
-        $grouped = $this->groupPicks($allPicks);
+        try {
+            $now = Carbon::now()->format('Y-m-d H:i:s');
+            $allPicks = $this->repository->activePicks($filters, $now);
+            $grouped = $this->groupPicks($allPicks);
 
-        return [
-            'connectionError' => false,
-            'filters' => $filters,
-            'experts' => $this->repository->filterExperts(),
-            'solos' => $grouped['solos'],
-            'multis' => $grouped['multis'],
-            'sports' => self::SPORTS,
-            'expiryPayload' => $this->expiryPayload($allPicks),
-            'soloCount' => count($grouped['solos']),
-            'multiCount' => count($grouped['multis']),
-        ];
+            return [
+                'connectionError' => false,
+                'connectionMessage' => '',
+                'filters' => $filters,
+                'experts' => $this->repository->filterExperts(),
+                'solos' => $grouped['solos'],
+                'multis' => $grouped['multis'],
+                'sports' => self::SPORTS,
+                'expiryPayload' => $this->expiryPayload($allPicks),
+                'soloCount' => count($grouped['solos']),
+                'multiCount' => count($grouped['multis']),
+            ];
+        } catch (\Throwable) {
+            $empty['connectionMessage'] = 'Unable to load picks right now. Please try again shortly.';
+
+            return $empty;
+        }
     }
 
     /**
