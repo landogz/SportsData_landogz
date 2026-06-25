@@ -71,7 +71,7 @@ class PicksDbTablesCommand extends Command
     private function tableFlag(string $table): string
     {
         return match ($table) {
-            'picks2'    => 'picks data',
+            'picks'     => 'picks data',
             'ecappers'  => 'picks data',
             default     => '',
         };

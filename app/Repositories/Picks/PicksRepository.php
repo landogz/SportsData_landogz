@@ -13,7 +13,7 @@ class PicksRepository
     }
 
     /**
-     * Database/schema that contains picks2 and ecappers.
+     * Database/schema that contains picks and ecappers.
      */
     public function picksDataDatabase(): string
     {
@@ -49,7 +49,7 @@ class PicksRepository
     }
 
     /**
-     * @return list<array{database: string, picks2: bool, ecappers: bool}>
+     * @return list<array{database: string, picks: bool, ecappers: bool}>
      */
     public function discoverPicksDatabases(): array
     {
@@ -67,13 +67,13 @@ class PicksRepository
                 continue;
             }
 
-            $hasPicks2 = $this->schemaHasTable($database, 'picks2');
+            $hasPicks = $this->schemaHasTable($database, 'picks');
             $hasEcappers = $this->schemaHasTable($database, 'ecappers');
 
-            if ($hasPicks2 || $hasEcappers) {
+            if ($hasPicks || $hasEcappers) {
                 $found[] = [
                     'database' => $database,
-                    'picks2'   => $hasPicks2,
+                    'picks'    => $hasPicks,
                     'ecappers' => $hasEcappers,
                 ];
             }
@@ -162,7 +162,7 @@ class PicksRepository
         try {
             DB::connection($connection)->getPdo();
 
-            foreach ((array) config('picks.required_tables', ['picks2', 'ecappers']) as $table) {
+            foreach ((array) config('picks.required_tables', ['picks', 'ecappers']) as $table) {
                 if (! $this->tableExists($table)) {
                     return [
                         'ok' => false,
@@ -202,7 +202,7 @@ class PicksRepository
      */
     public function activePicks(array $filters, string $now): array
     {
-        $picks = $this->qualifiedTable('picks2');
+        $picks = $this->qualifiedTable('picks');
         $ecappers = $this->qualifiedTable('ecappers');
 
         $query = DB::connection($this->connectionName())
@@ -271,7 +271,7 @@ class PicksRepository
      */
     public function filterExperts(): array
     {
-        $picks = $this->qualifiedTable('picks2');
+        $picks = $this->qualifiedTable('picks');
         $ecappers = $this->qualifiedTable('ecappers');
 
         return DB::connection($this->connectionName())

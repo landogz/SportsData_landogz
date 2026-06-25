@@ -25,12 +25,12 @@ return [
     'connection' => env('PICKS_DB_CONNECTION', 'sports_db'),
 
     /*
-    | Database containing picks2 + ecappers. Defaults to SPORTS_DB_DATABASE.
+    | Database containing picks + ecappers. Defaults to SPORTS_DB_DATABASE.
     | Use when login database differs from picks data (e.g. connect to sportsdatadb,
     | but tables live in sports): SPORTS_DB_PICKS_DATABASE=sports
     */
     'data_database' => env('SPORTS_DB_PICKS_DATABASE'),
 
-    'required_tables' => ['picks2', 'ecappers'],
+    'required_tables' => ['picks', 'ecappers'],
 
 ];

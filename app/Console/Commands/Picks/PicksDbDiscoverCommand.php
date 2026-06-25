@@ -9,7 +9,7 @@ class PicksDbDiscoverCommand extends Command
 {
     protected $signature = 'picks:db-discover';
 
-    protected $description = 'Scan the picks MySQL server for databases containing picks2 / ecappers';
+    protected $description = 'Scan the picks MySQL server for databases containing picks / ecappers';
 
     public function handle(PicksRepository $repository): int
     {
@@ -27,7 +27,7 @@ class PicksDbDiscoverCommand extends Command
         }
 
         if ($matches === []) {
-            $this->warn('No picks2 or ecappers tables found on any accessible database.');
+            $this->warn('No picks or ecappers tables found on any accessible database.');
             $this->line('The legacy picksite DB may be on another host (e.g. 10.0.0.120:9306, database sports).');
             $this->line('Run: php artisan picks:db-tables');
 
@@ -35,20 +35,20 @@ class PicksDbDiscoverCommand extends Command
         }
 
         $this->table(
-            ['Database', 'picks2', 'ecappers', 'ready'],
+            ['Database', 'picks', 'ecappers', 'ready'],
             array_map(static function (array $row) {
-                $ready = $row['picks2'] && $row['ecappers'] ? 'yes' : 'partial';
+                $ready = $row['picks'] && $row['ecappers'] ? 'yes' : 'partial';
 
                 return [
                     $row['database'],
-                    $row['picks2'] ? 'yes' : 'no',
+                    $row['picks'] ? 'yes' : 'no',
                     $row['ecappers'] ? 'yes' : 'no',
                     $ready,
                 ];
             }, $matches)
         );
 
-        $best = collect($matches)->first(fn (array $row) => $row['picks2'] && $row['ecappers']);
+        $best = collect($matches)->first(fn (array $row) => $row['picks'] && $row['ecappers']);
         if ($best) {
             $this->newLine();
             $this->info('Recommended .env (same host/credentials):');
