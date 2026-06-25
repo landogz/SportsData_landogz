@@ -36,6 +36,7 @@ class PicksDbCheckCommand extends Command
 
         $this->error($status['message']);
         $this->line('Try: php artisan picks:db-discover');
+        $this->line('Or:  php artisan picks:db-tables');
 
         return self::FAILURE;
     }

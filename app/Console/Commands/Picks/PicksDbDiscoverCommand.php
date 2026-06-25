@@ -29,6 +29,7 @@ class PicksDbDiscoverCommand extends Command
         if ($matches === []) {
             $this->warn('No picks2 or ecappers tables found on any accessible database.');
             $this->line('The legacy picksite DB may be on another host (e.g. 10.0.0.120:9306, database sports).');
+            $this->line('Run: php artisan picks:db-tables');
 
             return self::FAILURE;
         }

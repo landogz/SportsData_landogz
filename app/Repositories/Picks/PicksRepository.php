@@ -82,6 +82,48 @@ class PicksRepository
         return $found;
     }
 
+    /**
+     * @return list<array{database: string, tables: list<string>}>
+     */
+    public function listAllDatabaseTables(?string $onlyDatabase = null): array
+    {
+        $connection = $this->connectionName();
+        $db = DB::connection($connection);
+        $db->getPdo();
+
+        $skip = ['information_schema', 'mysql', 'performance_schema', 'sys'];
+        $databases = [];
+
+        if ($onlyDatabase !== null && $onlyDatabase !== '') {
+            $databases = [$onlyDatabase];
+        } else {
+            foreach ($db->select('SHOW DATABASES') as $row) {
+                $name = (string) (array_values((array) $row)[0] ?? '');
+                if ($name !== '' && ! in_array($name, $skip, true)) {
+                    $databases[] = $name;
+                }
+            }
+        }
+
+        $result = [];
+        foreach ($databases as $database) {
+            $tables = $db->select(
+                'SELECT table_name FROM information_schema.tables WHERE table_schema = ? ORDER BY table_name',
+                [$database]
+            );
+
+            $result[] = [
+                'database' => $database,
+                'tables'   => array_map(
+                    static fn ($row) => (string) ($row->table_name ?? ''),
+                    $tables
+                ),
+            ];
+        }
+
+        return $result;
+    }
+
     private function schemaHasTable(string $database, string $table): bool
     {
         $row = DB::connection($this->connectionName())->selectOne(
