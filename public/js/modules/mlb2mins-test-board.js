@@ -414,6 +414,11 @@ function applyMatrixHoverMode(){
   document.documentElement.classList.toggle('matrix-hover-off',!foeHoverEnabled);
   const state=document.getElementById('foeHoverState');
   if(state)state.textContent=foeHoverEnabled?'ON':'OFF';
+  const hoverBtn=document.getElementById('foeHoverWrap');
+  if(hoverBtn){
+    hoverBtn.classList.toggle('is-on',foeHoverEnabled);
+    hoverBtn.setAttribute('aria-pressed',foeHoverEnabled?'true':'false');
+  }
 }
 
 function setDivisionExpand(mode){
@@ -2488,11 +2493,10 @@ function switchPage(page,el){
 }
 
 function updateNavForPage(page){
-  const toggle=document.getElementById('mainViewToggle');
   const foeWrap=document.getElementById('foeHoverWrap');
+  const isDesktop=window.matchMedia('(min-width: 769px)').matches;
   const onMain=page==='mainboard';
-  if(toggle)toggle.style.display=onMain?'flex':'none';
-  if(foeWrap)foeWrap.style.display=onMain?'flex':'none';
+  if(foeWrap)foeWrap.style.display=(isDesktop&&onMain)?'inline-flex':'none';
 }
 
 function setMainView(view,btn){
@@ -2599,8 +2603,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   initQualFoeTooltips();
 });
 
-document.getElementById('foeHoverToggle')?.addEventListener('change',function(){
-  foeHoverEnabled=!!this.checked;
+document.getElementById('foeHoverWrap')?.addEventListener('click',function(){
+  foeHoverEnabled=!foeHoverEnabled;
   applyMatrixHoverMode();
   if(currentMainView==='division'||!document.getElementById('view-div-main')?.classList.contains('hidden')){
     buildDivisionBoard();
@@ -2655,15 +2659,19 @@ function initMobileBoardTouch(){
 function initResponsiveLayout(){
   updateStickyLayout();
   let t;
-  window.addEventListener('resize',()=>{
+  const onResize=()=>{
     clearTimeout(t);
-    t=setTimeout(updateStickyLayout,100);
-  });
-  window.addEventListener('orientationchange',()=>setTimeout(updateStickyLayout,200));
+    t=setTimeout(()=>{
+      updateStickyLayout();
+      updateNavForPage(currentPage);
+    },100);
+  };
+  window.addEventListener('resize',onResize);
+  window.addEventListener('orientationchange',()=>setTimeout(()=>{
+    updateStickyLayout();
+    updateNavForPage(currentPage);
+  },200));
   if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',()=>{
-      clearTimeout(t);
-      t=setTimeout(updateStickyLayout,100);
-    });
+    window.visualViewport.addEventListener('resize',onResize);
   }
 }

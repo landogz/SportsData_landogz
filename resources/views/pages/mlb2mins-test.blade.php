@@ -146,6 +146,26 @@ body{
 .view-toggle{display:flex;background:#f0ece6;border:1px solid var(--border);border-radius:8px;padding:2px;gap:0}
 .view-btn{padding:6px 12px;border-radius:6px;border:none;cursor:pointer;font-size:10px;font-weight:600;letter-spacing:.3px;transition:.2s;background:transparent;color:var(--text2)}
 .view-btn.active{background:var(--brown);color:#fff}
+.hover-mode-btn{
+  display:none;
+  align-items:center;
+  gap:6px;
+  padding:6px 14px;
+  border-radius:8px;
+  border:1px solid var(--brown);
+  cursor:pointer;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.3px;
+  background:var(--brown);
+  color:#fff;
+  transition:.2s;
+  white-space:nowrap;
+}
+.hover-mode-btn.is-on{background:#f0ece6;color:var(--text2);border-color:var(--border)}
+.hover-mode-btn .foe-hover-toggle-state{font-weight:700;color:inherit}
+@media (min-width:769px){.hover-mode-btn{display:inline-flex}}
+@media (max-width:768px){#foeHoverWrap{display:none!important}}
 .mgh-admin-toggle{color:var(--text2);font-size:10px;cursor:pointer;background:#fff;border:1px solid var(--border);border-radius:6px;padding:5px 10px}
 .mgh-admin-toggle:hover{color:var(--brown);border-color:var(--brown)}
 .foe-hover-toggle-state{color:var(--brown);font-weight:700}
@@ -870,19 +890,6 @@ button.wl-cell:active{transform:scale(.96)}
   color:var(--brown);
   letter-spacing:.3px;
 }
-.grading-board-admin-link{
-  font-size:11px;
-  font-weight:700;
-  color:var(--brown);
-  text-decoration:none;
-  letter-spacing:.3px;
-  padding:6px 12px;
-  border:1px solid var(--border);
-  border-radius:999px;
-  background:#fff;
-  white-space:nowrap;
-}
-.grading-board-admin-link:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
 .grading-board-tabs{display:flex;flex-wrap:wrap;gap:6px}
 .grading-board-tabs button{
   padding:7px 16px;
@@ -1675,13 +1682,9 @@ button.wl-cell:active{transform:scale(.96)}
       <div class="mgh-page-tab" role="tab" onclick="switchPage('qualifications',this)">$Moves</div>
     </div>
     <div class="mgh-tools">
-      <div class="view-toggle" id="mainViewToggle">
-        <button class="view-btn active" onclick="setMainView('division',this)">Division View</button>
-        <button class="view-btn" onclick="setMainView('league',this)">Column Grid</button>
-      </div>
-      <label class="foe-hover-toggle" id="foeHoverWrap" style="display:flex;color:var(--text2);font-size:10px;gap:6px;align-items:center" title="Hover ON: team/foe cards + collapse triangles. Hover OFF: division standings on header bar.">
-        <input type="checkbox" id="foeHoverToggle"> Hover <span class="foe-hover-toggle-state" id="foeHoverState">OFF</span>
-      </label>
+      <button type="button" class="hover-mode-btn" id="foeHoverWrap" style="display:none" title="Hover ON: team/foe cards + collapse triangles. Hover OFF: division standings on header bar." aria-pressed="false">
+        Hover <span class="foe-hover-toggle-state" id="foeHoverState">OFF</span>
+      </button>
       <button type="button" class="mgh-admin-toggle hidden" id="matrixAdminToggle" onclick="toggleMatrixAdmin()" hidden>Admin W-L</button>
     </div>
   </div>
@@ -1798,7 +1801,6 @@ button.wl-cell:active{transform:scale(.96)}
   <div class="grading-board hidden" id="qualGradingBoard">
     <div class="grading-board-head">
       <span class="grading-board-title">Grading Metrics</span>
-      <a href="{{ route('mlb2026.admin') }}" class="grading-board-admin-link" target="_blank" rel="noopener">Edit W-L in Admin</a>
       <div class="grading-board-tabs" id="qualGradingTabs">
         <button type="button" class="active" data-grading-tab="today" onclick="setQualGradingTab('today',this)">Today</button>
         <button type="button" data-grading-tab="yday" onclick="setQualGradingTab('yday',this)">Y&rsquo;Day</button>
@@ -1817,7 +1819,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=67"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=68"></script>
 </div>
 </body>
 </html>
