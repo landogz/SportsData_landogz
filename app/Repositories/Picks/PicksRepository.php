@@ -4,7 +4,6 @@ namespace App\Repositories\Picks;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 
 class PicksRepository
 {
@@ -14,12 +13,92 @@ class PicksRepository
     }
 
     /**
+     * Database/schema that contains picks2 and ecappers.
+     */
+    public function picksDataDatabase(): string
+    {
+        $override = trim((string) config('picks.data_database', ''));
+
+        if ($override !== '') {
+            return $override;
+        }
+
+        return (string) config('database.connections.'.$this->connectionName().'.database', '');
+    }
+
+    public function qualifiedTable(string $table): string
+    {
+        $database = $this->picksDataDatabase();
+
+        return $database !== '' ? "{$database}.{$table}" : $table;
+    }
+
+    public function tableExists(string $table): bool
+    {
+        $database = $this->picksDataDatabase();
+        if ($database === '') {
+            return false;
+        }
+
+        $row = DB::connection($this->connectionName())->selectOne(
+            'SELECT COUNT(*) AS c FROM information_schema.tables WHERE table_schema = ? AND table_name = ?',
+            [$database, $table]
+        );
+
+        return (int) ($row->c ?? 0) > 0;
+    }
+
+    /**
+     * @return list<array{database: string, picks2: bool, ecappers: bool}>
+     */
+    public function discoverPicksDatabases(): array
+    {
+        $connection = $this->connectionName();
+        $db = DB::connection($connection);
+        $db->getPdo();
+
+        $skip = ['information_schema', 'mysql', 'performance_schema', 'sys'];
+        $rows = $db->select('SHOW DATABASES');
+        $found = [];
+
+        foreach ($rows as $row) {
+            $database = (string) (array_values((array) $row)[0] ?? '');
+            if ($database === '' || in_array($database, $skip, true)) {
+                continue;
+            }
+
+            $hasPicks2 = $this->schemaHasTable($database, 'picks2');
+            $hasEcappers = $this->schemaHasTable($database, 'ecappers');
+
+            if ($hasPicks2 || $hasEcappers) {
+                $found[] = [
+                    'database' => $database,
+                    'picks2'   => $hasPicks2,
+                    'ecappers' => $hasEcappers,
+                ];
+            }
+        }
+
+        return $found;
+    }
+
+    private function schemaHasTable(string $database, string $table): bool
+    {
+        $row = DB::connection($this->connectionName())->selectOne(
+            'SELECT COUNT(*) AS c FROM information_schema.tables WHERE table_schema = ? AND table_name = ?',
+            [$database, $table]
+        );
+
+        return (int) ($row->c ?? 0) > 0;
+    }
+
+    /**
      * @return array{ok: bool, message: string}
      */
     public function connectionStatus(bool $verbose = false): array
     {
         $connection = $this->connectionName();
-        $expectedDb = (string) config('picks.required_database', '');
+        $dataDatabase = $this->picksDataDatabase();
         $host = (string) config("database.connections.{$connection}.host");
         $port = (string) config("database.connections.{$connection}.port", '3306');
         $username = (string) config("database.connections.{$connection}.username");
@@ -31,35 +110,35 @@ class PicksRepository
             ];
         }
 
-        try {
-            $db = DB::connection($connection);
-            $db->getPdo();
+        if ($dataDatabase === '') {
+            return [
+                'ok' => false,
+                'message' => 'SPORTS_DB_DATABASE (or SPORTS_DB_PICKS_DATABASE) is not set.',
+            ];
+        }
 
-            $currentDb = (string) ($db->selectOne('SELECT DATABASE() AS db_name')->db_name ?? '');
-            if ($expectedDb !== '' && $currentDb !== '' && $currentDb !== $expectedDb) {
-                return [
-                    'ok' => false,
-                    'message' => "Picks database mismatch: connected to \"{$currentDb}\" but SPORTS_DB_DATABASE is \"{$expectedDb}\".",
-                ];
-            }
+        try {
+            DB::connection($connection)->getPdo();
 
             foreach ((array) config('picks.required_tables', ['picks2', 'ecappers']) as $table) {
-                if (! Schema::connection($connection)->hasTable($table)) {
+                if (! $this->tableExists($table)) {
                     return [
                         'ok' => false,
-                        'message' => "Table \"{$table}\" was not found on database \"{$currentDb}\". Confirm picks data lives on this host/database or update SPORTS_DB_*.",
+                        'message' => "Table \"{$table}\" was not found in database \"{$dataDatabase}\" on {$host}. Run php artisan picks:db-discover to find the correct database, then set SPORTS_DB_PICKS_DATABASE or SPORTS_DB_DATABASE.",
                     ];
                 }
             }
 
-            $message = $verbose ? "Connected to {$host}:{$port}, database \"{$currentDb}\"." : '';
+            $message = $verbose
+                ? "Connected to {$host}:{$port}, picks data in database \"{$dataDatabase}\"."
+                : '';
 
             return ['ok' => true, 'message' => $message];
         } catch (\Throwable $e) {
             Log::warning('Picks DB connection failed', [
                 'host' => $host,
                 'port' => $port,
-                'database' => $expectedDb,
+                'database' => $dataDatabase,
                 'error' => $e->getMessage(),
             ]);
 
@@ -81,9 +160,12 @@ class PicksRepository
      */
     public function activePicks(array $filters, string $now): array
     {
+        $picks = $this->qualifiedTable('picks2');
+        $ecappers = $this->qualifiedTable('ecappers');
+
         $query = DB::connection($this->connectionName())
-            ->table('picks2 as p')
-            ->leftJoin('ecappers as e', 'e.ecapper_id', '=', 'p.ecapper_id')
+            ->table(DB::raw("{$picks} as p"))
+            ->leftJoin(DB::raw("{$ecappers} as e"), 'e.ecapper_id', '=', 'p.ecapper_id')
             ->select([
                 'p.pick_id',
                 'p.ecapper_id',
@@ -147,9 +229,12 @@ class PicksRepository
      */
     public function filterExperts(): array
     {
+        $picks = $this->qualifiedTable('picks2');
+        $ecappers = $this->qualifiedTable('ecappers');
+
         return DB::connection($this->connectionName())
-            ->table('ecappers as e')
-            ->join('picks2 as p', 'p.ecapper_id', '=', 'e.ecapper_id')
+            ->table(DB::raw("{$ecappers} as e"))
+            ->join(DB::raw("{$picks} as p"), 'p.ecapper_id', '=', 'e.ecapper_id')
             ->where('p.is_released', 'Y')
             ->where('p.is_expired', 0)
             ->select('e.ecapper_id', 'e.name_text')

@@ -22,6 +22,7 @@ class PicksDbCheckCommand extends Command
             ['host', (string) ($cfg['host'] ?? '')],
             ['port', (string) ($cfg['port'] ?? '3306')],
             ['database', (string) ($cfg['database'] ?? '')],
+            ['picks data database', $repository->picksDataDatabase()],
             ['username', (string) ($cfg['username'] ?? '')],
             ['password set', ($cfg['password'] ?? '') !== '' ? 'yes' : 'no'],
         ]);
@@ -34,6 +35,7 @@ class PicksDbCheckCommand extends Command
         }
 
         $this->error($status['message']);
+        $this->line('Try: php artisan picks:db-discover');
 
         return self::FAILURE;
     }
