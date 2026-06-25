@@ -295,10 +295,7 @@ class Mlb2026AdminGridService
 
     private function lastWeekScopeKey(string $viewDate): string
     {
-        $currentWeekStart = Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY);
-        $lastWeekEnd = $currentWeekStart->copy()->subDay();
-
-        return $lastWeekEnd->copy()->startOfWeek(Carbon::MONDAY)->format('Y-m-d');
+        return Mlb2026PnLBoard::previousWeekRange($viewDate)['start'];
     }
 
     /**

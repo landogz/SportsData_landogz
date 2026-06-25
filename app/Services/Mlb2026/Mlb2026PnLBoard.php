@@ -65,6 +65,24 @@ class Mlb2026PnLBoard
     }
 
     /**
+     * Completed Mon–Sun week before the current grading week.
+     * Example: view 2026-06-25 → last week 2026-06-15 … 2026-06-21 (static until next Mon).
+     *
+     * @return array{start: string, end: string}
+     */
+    public static function previousWeekRange(string $viewDate): array
+    {
+        $currentWeekStart = Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY);
+        $lastWeekStart = $currentWeekStart->copy()->subWeek();
+        $lastWeekEnd = $lastWeekStart->copy()->addDays(6);
+
+        return [
+            'start' => $lastWeekStart->format('Y-m-d'),
+            'end'   => $lastWeekEnd->format('Y-m-d'),
+        ];
+    }
+
+    /**
      * Completed Mon–Sun week immediately before the week containing $viewDate.
      * Static tally Mon–Sat; rolls forward after Sunday night / Monday AM.
      *
@@ -72,14 +90,9 @@ class Mlb2026PnLBoard
      */
     public static function statsForPreviousWeek(string $viewDate): array
     {
-        $currentWeekStart = Carbon::parse($viewDate)->startOfWeek(Carbon::MONDAY);
-        $lastWeekEnd = $currentWeekStart->copy()->subDay();
-        $lastWeekStart = $lastWeekEnd->copy()->startOfWeek(Carbon::MONDAY);
+        $range = self::previousWeekRange($viewDate);
 
-        return self::withDollars(self::aggregateForRange(
-            $lastWeekStart->format('Y-m-d'),
-            $lastWeekEnd->format('Y-m-d')
-        ));
+        return self::withDollars(self::aggregateForRange($range['start'], $range['end']));
     }
 
     /**
