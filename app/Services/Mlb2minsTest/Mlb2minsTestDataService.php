@@ -45,7 +45,7 @@ class Mlb2minsTestDataService
         }
 
         return Cache::remember(
-            'mlb2mins_test:v11:' . $viewDate,
+            'mlb2mins_test:v12:' . $viewDate,
             now()->addSeconds(60),
             fn () => $this->buildPayload($ctx, $viewDate)
         );

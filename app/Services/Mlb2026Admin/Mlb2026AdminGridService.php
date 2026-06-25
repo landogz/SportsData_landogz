@@ -58,7 +58,7 @@ class Mlb2026AdminGridService
             'view_date' => $viewDate,
             'daily'     => $this->resolvePanelPeriod($computed['daily'], 'daily', $viewDate, $seasonYear),
             'weekly'    => $this->resolvePanelPeriod($computed['weekly'], 'weekly', $viewDate, $seasonYear),
-            'last_week' => $this->resolvePanelPeriod($computed['last_week'], 'last_week', $viewDate, $seasonYear),
+            'last_week' => $this->resolveLastWeekPanel($viewDate, $seasonYear),
             'ytd'       => $this->resolvePanelPeriod($computed['ytd'], 'ytd', $viewDate, $seasonYear),
             'pnl'       => $this->resolvePanelPnl($computed['pnl'], $viewDate, $seasonYear),
         ];
@@ -77,17 +77,25 @@ class Mlb2026AdminGridService
         int $seasonYear = 2026
     ): array {
         $computed = $this->computedPanelForViewDate($viewDate, $seasonYear);
-        $scopeKey = $this->panelScopeKey($period, $viewDate);
-        $base = match ($period) {
-            'daily'     => $computed['daily'],
-            'weekly'    => $computed['weekly'],
-            'last_week' => $computed['last_week'],
-            'ytd'       => $computed['ytd'],
-            'pnl'       => $computed['pnl'],
-            default     => throw new \InvalidArgumentException('Invalid panel period.'),
-        };
+        if ($period === 'last_week') {
+            $weekScope = Mlb2026PnLBoard::previousWeekRange($viewDate)['start'];
+            $rangeEnd = Mlb2026PnLBoard::previousWeekRange($viewDate)['end'];
+            $base = Mlb2026PnLBoard::statsForViewDate($rangeEnd)['weekly'];
+            $scopeKey = $weekScope;
+            $periodKey = 'weekly';
+        } else {
+            $scopeKey = $this->panelScopeKey($period, $viewDate);
+            $periodKey = $period;
+            $base = match ($period) {
+                'daily'  => $computed['daily'],
+                'weekly' => $computed['weekly'],
+                'ytd'    => $computed['ytd'],
+                'pnl'    => $computed['pnl'],
+                default  => throw new \InvalidArgumentException('Invalid panel period.'),
+            };
+        }
 
-        $row = $this->repository->findPanelOverride($seasonYear, $period, $scopeKey);
+        $row = $this->repository->findPanelOverride($seasonYear, $periodKey, $scopeKey);
         $w = (int) ($row->w ?? $base['w'] ?? 0);
         $l = (int) ($row->l ?? $base['l'] ?? 0);
         $dollars = (int) ($row->dollars ?? $base['dollars'] ?? 0);
@@ -112,7 +120,7 @@ class Mlb2026AdminGridService
             }
         }
 
-        $this->repository->upsertPanelOverride($seasonYear, $period, $scopeKey, [
+        $this->repository->upsertPanelOverride($seasonYear, $periodKey, $scopeKey, [
             'w'          => $w,
             'l'          => $l,
             'dollars'    => $dollars,
@@ -165,7 +173,12 @@ class Mlb2026AdminGridService
                 $block = $this->applyPanelBlockDelta($before[$period], $dailyDelta);
             }
 
-            $this->repository->upsertPanelOverride($seasonYear, $period, $this->panelScopeKey($period, $viewDate), [
+            $scopeKey = $period === 'last_week'
+                ? Mlb2026PnLBoard::previousWeekRange($viewDate)['start']
+                : $this->panelScopeKey($period, $viewDate);
+            $periodKey = $period === 'last_week' ? 'weekly' : $period;
+
+            $this->repository->upsertPanelOverride($seasonYear, $periodKey, $scopeKey, [
                 'w'          => max(0, (int) ($block['w'] ?? 0)),
                 'l'          => max(0, (int) ($block['l'] ?? 0)),
                 'dollars'    => (int) ($block['dollars'] ?? 0),
@@ -291,6 +304,31 @@ class Mlb2026AdminGridService
             'ytd', 'pnl' => 'season',
             default => 'season',
         };
+    }
+
+    /**
+     * Last Week = frozen Weekly tally for the completed Mon–Sun week (scope = that Monday).
+     * Ignores stale period=last_week overrides; uses weekly lock for the prior week.
+     *
+     * @return array{w:int,l:int,dollars:int,manual:bool}
+     */
+    private function resolveLastWeekPanel(string $viewDate, int $seasonYear): array
+    {
+        $range = Mlb2026PnLBoard::previousWeekRange($viewDate);
+        $weekScope = $range['start'];
+        $computed = Mlb2026PnLBoard::statsForViewDate($range['end'])['weekly'];
+
+        $override = $this->repository->findPanelOverride($seasonYear, 'weekly', $weekScope);
+        if ($override) {
+            return [
+                'w'       => (int) $override->w,
+                'l'       => (int) $override->l,
+                'dollars' => (int) $override->dollars,
+                'manual'  => true,
+            ];
+        }
+
+        return array_merge($computed, ['manual' => false]);
     }
 
     private function lastWeekScopeKey(string $viewDate): string

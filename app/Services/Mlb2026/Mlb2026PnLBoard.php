@@ -92,7 +92,7 @@ class Mlb2026PnLBoard
     {
         $range = self::previousWeekRange($viewDate);
 
-        return self::withDollars(self::aggregateForRange($range['start'], $range['end']));
+        return self::statsForViewDate($range['end'])['weekly'];
     }
 
     /**
