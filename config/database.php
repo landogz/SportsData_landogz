@@ -75,7 +75,7 @@ return [
             'driver' => 'mysql',
             'host' => env('SPORTS_DB_HOST'),
             'port' => env('SPORTS_DB_PORT', '3306'),
-            'database' => env('SPORTS_DB_DATABASE', 'sports_db'),
+            'database' => env('SPORTS_DB_DATABASE', 'sportsdatadb'),
             'username' => env('SPORTS_DB_USERNAME'),
             'password' => env('SPORTS_DB_PASSWORD', ''),
             'charset' => env('SPORTS_DB_CHARSET', 'utf8'),
@@ -86,6 +86,7 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 PDO::MYSQL_ATTR_SSL_CA => env('SPORTS_DB_SSL_CA'),
+                PDO::ATTR_TIMEOUT => (int) env('SPORTS_DB_CONNECT_TIMEOUT', 10),
             ]) : [],
         ],
 

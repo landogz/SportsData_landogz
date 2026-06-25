@@ -3,6 +3,7 @@
 namespace App\Repositories\Picks;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 
 class PicksRepository
@@ -15,11 +16,12 @@ class PicksRepository
     /**
      * @return array{ok: bool, message: string}
      */
-    public function connectionStatus(): array
+    public function connectionStatus(bool $verbose = false): array
     {
         $connection = $this->connectionName();
-        $expectedDb = (string) config('picks.required_database', 'sports_db');
+        $expectedDb = (string) config('picks.required_database', '');
         $host = (string) config("database.connections.{$connection}.host");
+        $port = (string) config("database.connections.{$connection}.port", '3306');
         $username = (string) config("database.connections.{$connection}.username");
 
         if ($host === '' || $username === '') {
@@ -45,16 +47,30 @@ class PicksRepository
                 if (! Schema::connection($connection)->hasTable($table)) {
                     return [
                         'ok' => false,
-                        'message' => "Table \"{$table}\" was not found on the picks database ({$currentDb}). Check SPORTS_DB_DATABASE points to sports_db on RDS.",
+                        'message' => "Table \"{$table}\" was not found on database \"{$currentDb}\". Confirm picks data lives on this host/database or update SPORTS_DB_*.",
                     ];
                 }
             }
 
-            return ['ok' => true, 'message' => ''];
+            $message = $verbose ? "Connected to {$host}:{$port}, database \"{$currentDb}\"." : '';
+
+            return ['ok' => true, 'message' => $message];
         } catch (\Throwable $e) {
+            Log::warning('Picks DB connection failed', [
+                'host' => $host,
+                'port' => $port,
+                'database' => $expectedDb,
+                'error' => $e->getMessage(),
+            ]);
+
+            $detail = (config('app.debug') || $verbose) ? ' '.$e->getMessage() : '';
+            $passwordHint = str_contains((string) config("database.connections.{$connection}.password"), '^')
+                ? ' If your password contains ^ or #, wrap SPORTS_DB_PASSWORD in double quotes in .env.'
+                : '';
+
             return [
                 'ok' => false,
-                'message' => 'Picks database connection failed. Verify SPORTS_DB_* credentials and server network access to RDS.',
+                'message' => "Picks database connection failed to {$host}:{$port}.{$detail}{$passwordHint}",
             ];
         }
     }
