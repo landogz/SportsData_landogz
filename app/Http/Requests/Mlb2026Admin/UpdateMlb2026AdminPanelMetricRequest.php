@@ -19,7 +19,7 @@ class UpdateMlb2026AdminPanelMetricRequest extends FormRequest
     {
         return [
             'view_date' => ['required', 'date'],
-            'period'    => ['required', Rule::in(['daily', 'weekly', 'ytd', 'pnl'])],
+            'period'    => ['required', Rule::in(['daily', 'weekly', 'last_week', 'pnl'])],
             'field'     => ['required', Rule::in(['w', 'l'])],
             'delta'     => ['nullable', 'integer'],
             'value'     => ['nullable', 'integer', 'min:0'],
