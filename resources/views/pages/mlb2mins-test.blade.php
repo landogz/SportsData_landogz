@@ -984,6 +984,8 @@ button.wl-cell:active{transform:scale(.96)}
   padding:8px 11px;
   text-align:center;
 }
+.grading-panel-grid .ac-vals .ac-w:hover{background:var(--green-light)}
+.grading-panel-grid .ac-vals .ac-l:hover{background:var(--red-light)}
 .grading-panel-grid .ac-money{
   text-align:center;
   margin-top:0;
