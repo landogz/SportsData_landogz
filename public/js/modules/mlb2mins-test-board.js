@@ -1845,14 +1845,15 @@ function syncWlUi(){
   const bucketKey=!isViewingToday()?'yday':'today';
   const bucket=qualState[mode][bucketKey]||qualState[mode].today;
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const season=bucket.pnl||bucket.ytd||{w:0,l:0,dollars:0};
   set('dailyW',bucket.daily.w);
   set('dailyL',bucket.daily.l);
   set('weeklyW',bucket.weekly.w);
   set('weeklyL',bucket.weekly.l);
-  set('ytdW',bucket.ytd.w);
-  set('ytdL',bucket.ytd.l);
-  set('globalWin',bucket.ytd.w);
-  set('globalLoss',bucket.ytd.l);
+  set('ytdW',season.w);
+  set('ytdL',season.l);
+  set('globalWin',season.w);
+  set('globalLoss',season.l);
   refreshPnlDisplays();
   syncQualGradingUi();
 }
@@ -1889,15 +1890,24 @@ function formatPnLText(stats){
 }
 
 function refreshPnlDisplays(){
-  const pnl=runtimeMlbData.pnl||{};
-  const dir=pnl.directional||{};
-  const ratio=pnl.ratioBelow||{};
+  const mode=qualGradingMode();
+  const bucketKey=!isViewingToday()?'yday':'today';
+  const bucket=qualState[mode]?.[bucketKey];
+  const manualPnl=bucket?.pnl;
   const pnlEl=document.getElementById('pnlDisplay');
-  if(pnlEl)pnlEl.textContent=formatPnLText(dir);
+  if(pnlEl&&manualPnl){
+    pnlEl.textContent=manualPnl.display||formatQualPnLLine(manualPnl);
+  }else{
+    const pnl=runtimeMlbData.pnl||{};
+    const dir=pnl.directional||{};
+    if(pnlEl)pnlEl.textContent=formatPnLText(dir);
+  }
+  const pnl=runtimeMlbData.pnl||{};
+  const ratio=pnl.ratioBelow||{};
   const pnl2=document.getElementById('pnlDisplayLt21');
   if(pnl2)pnl2.textContent=formatPnLText(ratio);
   const aqAll=document.getElementById('aq-pnl-all');
-  if(aqAll)aqAll.textContent=formatPnLText(dir);
+  if(aqAll)aqAll.textContent=formatPnLText(pnl.directional||{});
 }
 
 function qualGradingMode(){

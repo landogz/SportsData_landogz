@@ -45,7 +45,7 @@ class Mlb2minsTestDataService
         }
 
         return Cache::remember(
-            'mlb2mins_test:v13:' . $viewDate,
+            'mlb2mins_test:v14:' . $viewDate,
             now()->addSeconds(60),
             fn () => $this->buildPayload($ctx, $viewDate)
         );
@@ -148,7 +148,7 @@ class Mlb2minsTestDataService
     }
 
     /**
-     * Qualifications Grading Metrics — calendar today + yesterday from qualifier P&L (admin overrides merged).
+     * Qualifications Grading Metrics — calendar today + yesterday from admin W-L panel (manual entry).
      *
      * @return array{
      *   today: array{date: string, label: string, daily: array, weekly: array, last_week: array, ytd: array, pnl: array},
@@ -160,8 +160,8 @@ class Mlb2minsTestDataService
         $admin = app(Mlb2026AdminGridService::class);
 
         return [
-            'today'     => $this->gradingMetricsSlice($admin->panelForViewDate($today), $today, false),
-            'yesterday' => $this->gradingMetricsSlice($admin->panelForViewDate($yesterday), $yesterday, true),
+            'today'     => $this->gradingMetricsSlice($admin->panelForViewDate($today), $today),
+            'yesterday' => $this->gradingMetricsSlice($admin->panelForViewDate($yesterday), $yesterday),
         ];
     }
 
@@ -169,23 +169,12 @@ class Mlb2minsTestDataService
      * @param  array{view_date: string, daily: array, weekly: array, last_week: array, ytd: array, pnl: array}  $panel
      * @return array{date: string, label: string, daily: array, weekly: array, last_week: array, ytd: array, pnl: array}
      */
-    private function gradingMetricsSlice(array $panel, string $date, bool $syncDailyFromGrades): array
+    private function gradingMetricsSlice(array $panel, string $date): array
     {
-        $daily = $panel['daily'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0];
-        if ($syncDailyFromGrades) {
-            $graded = Mlb2026PnLBoard::statsForViewDate($date)['daily'] ?? [];
-            $daily = [
-                'w'       => (int) ($graded['w'] ?? 0),
-                'l'       => (int) ($graded['l'] ?? 0),
-                'dollars' => (int) ($graded['dollars'] ?? 0),
-                'manual'  => false,
-            ];
-        }
-
         return [
             'date'      => $date,
             'label'     => Carbon::parse($date)->format('m/d'),
-            'daily'     => $daily,
+            'daily'     => $panel['daily'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0],
             'weekly'    => $panel['weekly'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0],
             'last_week' => $panel['last_week'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0],
             'ytd'       => $panel['ytd'] ?? ['w' => 0, 'l' => 0, 'dollars' => 0],

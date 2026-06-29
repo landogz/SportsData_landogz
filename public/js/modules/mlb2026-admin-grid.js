@@ -117,19 +117,26 @@
     updatePanel(activeWlPanel());
   }
 
-  function wlModalHtml(panel) {
-    const row = (label, prefix, w, l, dollars) => `
+  function wlModalHtml(panel, opts = {}) {
+    const blankDaily = opts.blankDaily === true;
+    const cellVal = (v, blank) => {
+      const n = Number(v ?? 0);
+      return blank && n === 0 ? '' : n;
+    };
+    const row = (label, prefix, w, l, dollars, blankZero = false) => `
       <div class="wl-modal-row">
         <label>${label}</label>
-        <input type="number" min="0" step="1" id="wl-${prefix}-w" value="${w}" placeholder="W" aria-label="${label} wins">
-        <input type="number" min="0" step="1" id="wl-${prefix}-l" value="${l}" placeholder="L" aria-label="${label} losses">
-        <input type="number" step="1" id="wl-${prefix}-d" value="${dollars}" placeholder="$" aria-label="${label} P&amp;L dollars">
+        <input type="number" min="0" step="1" id="wl-${prefix}-w" value="${cellVal(w, blankZero)}" placeholder="W" aria-label="${label} wins">
+        <input type="number" min="0" step="1" id="wl-${prefix}-l" value="${cellVal(l, blankZero)}" placeholder="L" aria-label="${label} losses">
+        <input type="number" step="1" id="wl-${prefix}-d" value="${cellVal(dollars, blankZero)}" placeholder="$" aria-label="${label} P&amp;L dollars">
       </div>`;
+    const daily = panel.daily || {};
+    const dailyUnset = !daily.manual && Number(daily.w ?? 0) === 0 && Number(daily.l ?? 0) === 0 && Number(daily.dollars ?? 0) === 0;
     return `<div class="wl-modal-grid">
       <div class="wl-modal-row" style="font-size:10px;color:#888;grid-template-columns:72px 1fr 1fr 1fr">
         <span></span><span>W</span><span>L</span><span>P&amp;L $</span>
       </div>
-      ${row('Daily', 'daily', panel.daily?.w ?? 0, panel.daily?.l ?? 0, panel.daily?.dollars ?? 0)}
+      ${row('Daily', 'daily', daily.w ?? 0, daily.l ?? 0, daily.dollars ?? 0, blankDaily && dailyUnset)}
       ${row('Weekly', 'weekly', panel.weekly?.w ?? 0, panel.weekly?.l ?? 0, panel.weekly?.dollars ?? 0)}
       ${row('Last Week', 'last_week', panel.last_week?.w ?? 0, panel.last_week?.l ?? 0, panel.last_week?.dollars ?? 0)}
       ${row('P&amp;L', 'pnl', panel.pnl?.w ?? 0, panel.pnl?.l ?? 0, panel.pnl?.dollars ?? 0)}
@@ -163,7 +170,7 @@
       last_week: { w: panel.last_week?.w ?? 0, l: panel.last_week?.l ?? 0, dollars: panel.last_week?.dollars ?? 0 },
       pnl: { w: panel.pnl?.w ?? 0, l: panel.pnl?.l ?? 0, dollars: panel.pnl?.dollars ?? 0 },
     };
-    const touched = { weekly: false, pnl: false };
+    const touched = { weekly: false, last_week: false, pnl: false };
     const markTouched = (period) => {
       ['w', 'l', 'd'].forEach((field) => {
         const el = document.getElementById(`wl-${period}-${field}`);
@@ -174,7 +181,7 @@
         });
       });
     };
-    ['weekly', 'pnl'].forEach(markTouched);
+    ['weekly', 'last_week', 'pnl'].forEach(markTouched);
 
     const syncRollups = () => {
       const daily = readWlModalPeriod('daily');
@@ -223,7 +230,7 @@
 
     const r = await Swal.fire({
       title: `Edit Win-Loss — ${tabLabel} ${panel.label || ''}`.trim(),
-      html: wlModalHtml(panel),
+      html: wlModalHtml(panel, { blankDaily: wlPanelTab === 'today' }),
       focusConfirm: false,
       showCancelButton: true,
       confirmButtonText: 'Save all',
