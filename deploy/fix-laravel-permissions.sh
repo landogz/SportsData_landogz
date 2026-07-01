@@ -14,4 +14,9 @@ echo "Fixing permissions in ${APP_DIR} for user ${WEB_USER}..."
 chown -R "${WEB_USER}:${WEB_USER}" "${APP_DIR}/storage" "${APP_DIR}/bootstrap/cache"
 chmod -R ug+rwx "${APP_DIR}/storage" "${APP_DIR}/bootstrap/cache"
 
+if command -v php >/dev/null 2>&1; then
+    echo "Clearing Laravel caches..."
+    (cd "${APP_DIR}" && php artisan view:clear && php artisan config:clear) || true
+fi
+
 echo "Done. storage/ and bootstrap/cache/ are writable by ${WEB_USER}."
