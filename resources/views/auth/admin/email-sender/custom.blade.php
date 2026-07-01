@@ -25,6 +25,8 @@
   .email-fragment-panel{width:100%;}
   .email-controls-google{display:none;}
   .email-controls-sportsdata{display:block;}
+  .email-controls-romper{display:none;}
+  .email-preview-inner.email-preview--romper{background:#d6d3ce;}
   .email-custom-hidden{display:none;}
   .email-google-section{border:1px solid #e5e7eb;border-radius:10px;margin-bottom:0.75rem;background:#fafafa;overflow:visible;}
   .email-google-section summary{
@@ -123,9 +125,10 @@
             <label>Email layout <small>(wrapper for sent message)</small></label>
             <select name="template" id="emailTemplateSelect" class="form-select">
               <option value="blank" selected>SportsData (current)</option>
+              <option value="romper_room">Romper Room (4-column Playbook)</option>
               <option value="google">Google-style</option>
             </select>
-            <div class="email-custom-hint">SportsData: blackbook layout with Buzzing fields below. Google-style: three independent sections—each has its own text and image upload (not tied to Buzzing fields).</div>
+            <div class="email-custom-hint">SportsData: classic blackbook layout. Romper Room: Marc 4-column mockup with LIVE SPORTS MARQUEE (PB-SDX /fetch-data). Google-style: three independent sections.</div>
           </div>
           <div class="email-custom-field">
             <label>Recipients <small>(select email(s))</small></label>
@@ -170,6 +173,43 @@ Houston… Do we have a problem? Florida finished the season 1-7 when trailing a
 Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calendar</textarea>
           <div class="email-custom-hint">Paragraphs are preserved; emojis allowed.</div>
         </div>
+        </div>
+
+        @php
+          $rrCfg = config('email_romper_room');
+          $rrLm = $rrCfg['live_marquee'] ?? [];
+          $rrMm = $rrCfg['magic_marquee'] ?? [];
+        @endphp
+        <div id="emailControlsRomper" class="email-controls-romper">
+          <p class="email-custom-hint" style="margin-bottom:0.75rem;">LIVE SPORTS MARQUEE connects to Playbook SDXperts via <code>/fetch-data</code>. Edit headline and hero below; expert fields auto-fill on preview.</p>
+          <div class="email-custom-field">
+            <label>Marquee badge</label>
+            <input type="text" id="ec-rr-marquee-badge" value="{{ $rrLm['badge'] ?? 'LIVE SPORTS MARQUEE' }}">
+          </div>
+          <div class="email-custom-field">
+            <label>Marquee headline</label>
+            <input type="text" id="ec-rr-marquee-headline" value="{{ $rrLm['headline'] ?? 'BREAKING: Check today\'s top play' }}">
+          </div>
+          <div class="email-custom-field">
+            <label>Marquee odds / streak / trend <small>(manual override)</small></label>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="text" id="ec-rr-marquee-odds" placeholder="Odds" value="{{ $rrLm['odds'] ?? '+450' }}" style="flex:1;min-width:4rem;">
+              <input type="text" id="ec-rr-marquee-streak" placeholder="Streak" value="{{ $rrLm['streak'] ?? '12-1' }}" style="flex:1;min-width:4rem;">
+              <input type="text" id="ec-rr-marquee-trend" placeholder="Trend" value="{{ $rrLm['trend'] ?? '98% UP' }}" style="flex:1;min-width:4rem;">
+            </div>
+          </div>
+          <div class="email-custom-field">
+            <label>Marquee hero image <small>(upload for preview; embeds in sent HTML)</small></label>
+            <input type="file" id="ec-rr-marquee-hero-file" accept="image/*">
+          </div>
+          <div class="email-custom-field">
+            <label>Magic Marquee label</label>
+            <input type="text" id="ec-rr-magic-label" value="{{ $rrMm['label'] ?? 'Magic Marquee' }}">
+          </div>
+          <div class="email-custom-field">
+            <label>Magic Marquee time</label>
+            <input type="text" id="ec-rr-magic-time" value="{{ $rrMm['time'] ?? 'Update Aft 4:20pm' }}">
+          </div>
         </div>
 
         <div id="emailControlsGoogle" class="email-controls-google">
@@ -288,6 +328,9 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
             </div>
             <div id="emailFragmentGoogle" class="email-fragment-panel" style="display:none;">
               {!! view('emails.bulk-email-google-content-fragment')->render() !!}
+            </div>
+            <div id="emailFragmentRomperRoom" class="email-fragment-panel" style="display:none;">
+              {!! view('emails.romper-room.preview-fragment', ['resultsCenter' => $resultsCenter ?? null])->render() !!}
             </div>
           </div>
         </div>
@@ -1196,15 +1239,22 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       const inner = document.getElementById('emailPreviewInner');
       const panelSd = document.getElementById('emailFragmentSportsdata');
       const panelGo = document.getElementById('emailFragmentGoogle');
+      const panelRr = document.getElementById('emailFragmentRomperRoom');
       const ctrlSd = document.getElementById('emailControlsSportsdata');
       const ctrlGo = document.getElementById('emailControlsGoogle');
+      const ctrlRr = document.getElementById('emailControlsRomper');
       if (!sel || !inner) return;
       const isGoogle = sel.value === 'google';
+      const isRomper = sel.value === 'romper_room';
+      const isBlank = sel.value === 'blank';
       inner.classList.toggle('email-preview--google', isGoogle);
-      if (panelSd) panelSd.style.display = isGoogle ? 'none' : 'block';
+      inner.classList.toggle('email-preview--romper', isRomper);
+      if (panelSd) panelSd.style.display = isBlank ? 'block' : 'none';
       if (panelGo) panelGo.style.display = isGoogle ? 'block' : 'none';
-      if (ctrlSd) ctrlSd.style.display = 'block';
+      if (panelRr) panelRr.style.display = isRomper ? 'block' : 'none';
+      if (ctrlSd) ctrlSd.style.display = (isBlank || isRomper) ? 'block' : 'none';
       if (ctrlGo) ctrlGo.style.display = isGoogle ? 'block' : 'none';
+      if (ctrlRr) ctrlRr.style.display = isRomper ? 'block' : 'none';
       if (isGoogle) syncGooglePreviewFromForm();
     };
 
@@ -1216,10 +1266,14 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
 
     const serializePreviewBody = () => {
       const sel = document.getElementById('emailTemplateSelect');
-      const isGoogle = sel && sel.value === 'google';
+      const tpl = sel ? sel.value : 'blank';
+      const isGoogle = tpl === 'google';
+      const isRomper = tpl === 'romper_room';
       const panel = isGoogle
         ? document.getElementById('emailFragmentGoogle')
-        : document.getElementById('emailFragmentSportsdata');
+        : (isRomper
+          ? document.getElementById('emailFragmentRomperRoom')
+          : document.getElementById('emailFragmentSportsdata'));
       const bodyField = document.getElementById('customEmailBody');
       if (!bodyField) return;
       if (isGoogle) {
@@ -1285,7 +1339,7 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
         if (sendBtn.disabled) return;
 
         const tplSel = document.getElementById('emailTemplateSelect');
-        if (tplSel && tplSel.value !== 'google') {
+        if (tplSel && tplSel.value === 'blank') {
           syncHeaderTitleToSubject();
           syncHeaderGreetingDateToNow();
         }
@@ -1615,6 +1669,17 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       });
       applyEmail2MinsScore(twoMinsSelect.value || 'NBA');
     }
+  })();
+</script>
+<script src="{{ asset('js/modules/email-romper-room-preview.js') }}?v=2"></script>
+<script>
+  (function () {
+    if (!window.EmailRomperRoomPreview) return;
+    window.EmailRomperRoomPreview.init({
+      fetchDataUrl: "{{ url('/fetch-data') }}",
+      getSportDataUrl: "{{ url('/get_sport_data') }}",
+      alltimeUrl: "{{ url('/alltime') }}",
+    });
   })();
 </script>
 @endsection

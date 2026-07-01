@@ -728,8 +728,9 @@ Route::get('/email-custom', function () {
     $contacts = \App\Models\EmailList::select('id', 'email', 'name')
         ->orderBy('id', 'asc')
         ->get();
+    $resultsCenter = app(\App\Services\Email\ResultsCenterDataService::class)->get();
 
-    return view('auth.admin.email-sender.custom', compact('contacts'));
+    return view('auth.admin.email-sender.custom', compact('contacts', 'resultsCenter'));
 })->name('email-custom')->middleware('auth');
 
 // Insidescore (admin)

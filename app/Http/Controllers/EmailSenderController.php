@@ -27,7 +27,7 @@ class EmailSenderController extends Controller
             'to_ids.*' => 'integer|exists:email_list,id',
             'cc'       => 'nullable|string|max:2000',
             'subject'  => 'required|string|max:255',
-            'template' => 'required|string|in:dark,blank,blackbook,google',
+            'template' => 'required|string|in:dark,blank,blackbook,google,romper_room',
             'buzz_greeting' => 'nullable|string|max:4000',
             'buzz_body' => 'nullable|string|max:50000',
             'attachments.*' => 'nullable|file|max:10240', // 10MB per file
@@ -135,7 +135,7 @@ class EmailSenderController extends Controller
             }
         }
 
-        if ($validated['template'] === 'blank') {
+        if (in_array($validated['template'], ['blank', 'romper_room'], true)) {
             $templateView = 'emails.bulk-email-blank';
         } elseif ($validated['template'] === 'google') {
             $templateView = 'emails.bulk-email-google';
@@ -455,7 +455,7 @@ class EmailSenderController extends Controller
                         $nameToUse = $uniqueNames[0] ?? '';
                         $emailBodyWithWeather = $injectWeatherName($emailBodyWithWeather, (string) $nameToUse);
 
-                        $bodyToSend = $validated['template'] === 'blank'
+                        $bodyToSend = in_array($validated['template'], ['blank', 'romper_room'], true)
                             ? $this->stripBlackbookPreviewOuterColumns($emailBodyWithWeather)
                             : $emailBodyWithWeather;
 
@@ -479,7 +479,7 @@ class EmailSenderController extends Controller
                                 (string) ($row->name ?? '')
                             );
 
-                            $bodyToSend = $validated['template'] === 'blank'
+                            $bodyToSend = in_array($validated['template'], ['blank', 'romper_room'], true)
                                 ? $this->stripBlackbookPreviewOuterColumns($emailBodyPersonalized)
                                 : $emailBodyPersonalized;
 
@@ -500,7 +500,7 @@ class EmailSenderController extends Controller
 
                 if (!empty($withoutIpEmails)) {
                     $emailBodyNoWeather = $injectWeatherLogin((string) $emailBody);
-                    if ($validated['template'] === 'blank') {
+                    if (in_array($validated['template'], ['blank', 'romper_room'], true)) {
                         $emailBodyNoWeather = $this->stripBlackbookPreviewOuterColumns($emailBodyNoWeather);
                     }
                     Mail::send(new BulkEmail(

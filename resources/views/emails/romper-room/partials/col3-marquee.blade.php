@@ -1,0 +1,69 @@
+@php $rr = config('email_romper_room'); $lm = $rr['live_marquee'] ?? []; @endphp
+<td width="30%" style="width:30%;vertical-align:top;padding:4px;box-sizing:border-box;">
+  <div style="text-align:center;margin-bottom:8px;">
+    <img src="{{ asset('img/helmets/sportsdata_img.png') }}" alt="Game Day Odds" width="100" style="display:inline-block;max-width:100%;height:auto;border:0;">
+    <p style="font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:700;color:#001E5F;margin:4px 0 0;letter-spacing:0.04em;">GAME DAY ODDS</p>
+  </div>
+
+  <div class="ec-live-marquee-card" style="background:#1a1a1a;border-radius:8px;overflow:hidden;border:2px solid #FF9800;margin-bottom:8px;">
+    <div class="ec-live-marquee-badge" style="background:#FF9800;color:#111;font-family:'Oswald',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:6px 10px;text-align:center;">
+      <span class="ec-live-marquee-badge-text">{{ $lm['badge'] ?? 'LIVE SPORTS MARQUEE' }}</span>
+    </div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+      <tr>
+        <td style="padding:0;line-height:0;">
+          <img class="ec-live-marquee-hero" src="{{ asset($lm['hero_image'] ?? 'img/newsletter-img.png') }}" alt="Live Marquee" width="100%" style="display:block;width:100%;height:auto;max-height:140px;object-fit:cover;border:0;">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:10px;">
+          <p class="ec-live-marquee-headline" style="font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:700;color:#fff;line-height:1.25;margin:0 0 8px;">{{ $lm['headline'] ?? 'BREAKING: Check today\'s top play' }}</p>
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+            <tr>
+              <td width="33%" align="center" style="padding:4px;">
+                <div style="background:#222;border-radius:6px;padding:6px;">
+                  <div style="font-family:Arial,sans-serif;font-size:8px;color:#888;text-transform:uppercase;">Odds</div>
+                  <div class="ec-live-marquee-odds" style="font-family:'Oswald',Arial,sans-serif;font-size:14px;font-weight:700;color:#FF9800;">{{ $lm['odds'] ?? '+450' }}</div>
+                </div>
+              </td>
+              <td width="33%" align="center" style="padding:4px;">
+                <div style="background:#222;border-radius:6px;padding:6px;">
+                  <div style="font-family:Arial,sans-serif;font-size:8px;color:#888;text-transform:uppercase;">Streak</div>
+                  <div class="ec-live-marquee-streak" style="font-family:'Oswald',Arial,sans-serif;font-size:14px;font-weight:700;color:#4ade80;">{{ $lm['streak'] ?? '12-1' }}</div>
+                </div>
+              </td>
+              <td width="33%" align="center" style="padding:4px;">
+                <div style="background:#222;border-radius:6px;padding:6px;">
+                  <div style="font-family:Arial,sans-serif;font-size:8px;color:#888;text-transform:uppercase;">Trend</div>
+                  <div class="ec-live-marquee-trend" style="font-family:'Oswald',Arial,sans-serif;font-size:14px;font-weight:700;color:#60a5fa;">{{ $lm['trend'] ?? '98% UP' }}</div>
+                </div>
+              </td>
+            </tr>
+          </table>
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;margin-top:8px;">
+            <tr>
+              <td width="56" valign="middle" style="width:56px;padding-right:8px;">
+                <img class="ec-marquee-photo ec-live-marquee-photo" src="{{ asset('img/newsletter-img.png') }}" alt="Expert" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:50%;border:2px solid #FF9800;object-fit:cover;">
+              </td>
+              <td valign="middle">
+                <div class="ec-marquee-name ec-live-marquee-name" style="font-family:'Oswald',Arial,sans-serif;font-size:11px;font-weight:700;color:#fff;">Expert Name</div>
+                <div class="ec-marquee-record ec-live-marquee-record" style="font-family:Arial,sans-serif;font-size:10px;color:#FF9800;font-weight:700;">0-0</div>
+                <div class="ec-marquee-par ec-live-marquee-par" style="font-family:Arial,sans-serif;font-size:9px;color:#aaa;">MLB Streak</div>
+              </td>
+              <td width="24" valign="middle" align="right">
+                <span class="ec-marquee-result-icon ec-live-marquee-result-icon" style="font-size:16px;">⏳</span>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ec-rr-content-card" style="background:#ffffff;border-radius:6px;border:1px solid #d4d4d4;padding:10px;margin-bottom:8px;">
+    <p style="font-family:'Oswald',Arial,sans-serif;font-size:11px;font-weight:700;color:#FF9800;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 6px;">Deep Dive</p>
+    <p style="font-family:Arial,sans-serif;font-size:10px;color:#555;line-height:1.45;margin:0;">In-depth analysis, matchup breakdowns, and expert commentary — powered by SportsData intelligence.</p>
+  </div>
+
+  @include('emails.romper-room.partials.results-center', ['resultsCenter' => $resultsCenter ?? null])
+</td>

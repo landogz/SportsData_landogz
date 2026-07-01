@@ -28,7 +28,7 @@ class PicksSportsDataGradingService
         try {
             $this->autoGenerateGradingResults($gradeType);
         } catch (\Throwable $e) {
-            Log::warning('Picks auto-grade skipped', ['error' => $e->getMessage()]);
+            $this->safeLog('warning', 'Picks auto-grade skipped', ['error' => $e->getMessage()]);
         }
     }
 
@@ -69,7 +69,7 @@ class PicksSportsDataGradingService
         }
 
         if (! config('picks.run_grading_automation', false)) {
-            Log::debug('Picks scores fetched; grading automation disabled (set PICKS_RUN_GRADING_AUTOMATION=true to enable).', [
+            $this->safeLog('debug', 'Picks scores fetched; grading automation disabled (set PICKS_RUN_GRADING_AUTOMATION=true to enable).', [
                 'undone' => count($undone),
                 'grade_type' => $gradeType,
             ]);
@@ -104,7 +104,7 @@ class PicksSportsDataGradingService
                 return $response->body();
             }
         } catch (\Throwable $e) {
-            Log::debug('Picks scores API unreachable', ['url' => $url, 'error' => $e->getMessage()]);
+            $this->safeLog('debug', 'Picks scores API unreachable', ['url' => $url, 'error' => $e->getMessage()]);
         }
 
         return null;
@@ -147,7 +147,7 @@ class PicksSportsDataGradingService
 
             return true;
         } catch (\Throwable $e) {
-            Log::debug('Picks OAuth token refresh failed', ['url' => $url, 'error' => $e->getMessage()]);
+            $this->safeLog('debug', 'Picks OAuth token refresh failed', ['url' => $url, 'error' => $e->getMessage()]);
 
             return false;
         }
@@ -191,5 +191,19 @@ class PicksSportsDataGradingService
     private function connection(): string
     {
         return (string) config('picks.connection', 'sports_db');
+    }
+
+    /**
+     * Never let log channel failures (e.g. storage/logs not writable) break grading API responses.
+     *
+     * @param  array<string, mixed>  $context
+     */
+    private function safeLog(string $level, string $message, array $context = []): void
+    {
+        try {
+            Log::log($level, $message, $context);
+        } catch (\Throwable) {
+            // ignore
+        }
     }
 }
