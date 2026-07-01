@@ -26,7 +26,7 @@ class PicksGradingService
             'connectionError' => ! $status['ok'],
             'connectionMessage' => $status['message'],
             'leagues' => $status['ok'] ? $this->grading->leagues() : [],
-            'experts' => $status['ok'] ? $this->picks->filterExperts() : [],
+            'experts' => $status['ok'] ? $this->picks->expertsForDropdown() : [],
             'ratingTypes' => ['REG', 'STRONG', 'TOPPLAY', 'TOP PLAY'],
             'results' => ['WIN', 'LOSS', 'PUSH', 'NO PLAY'],
             'wagers' => ['GAME', 'DRAW', 'TOTAL', 'TEAM TOTAL'],

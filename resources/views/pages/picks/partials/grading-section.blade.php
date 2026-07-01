@@ -1,19 +1,3 @@
-<div class="page-tabs" role="tablist" aria-label="Picks views">
-    <a href="{{ route('picks.index', array_merge(request()->except('view'), ['view' => 'active'])) }}"
-       class="page-tab {{ ($view ?? 'active') === 'active' ? 'is-active' : '' }}"
-       role="tab"
-       aria-selected="{{ ($view ?? 'active') === 'active' ? 'true' : 'false' }}">
-        Today's Picks
-    </a>
-    <a href="{{ route('picks.index', array_merge(request()->except('view'), ['view' => 'grading'])) }}"
-       class="page-tab {{ ($view ?? 'active') === 'grading' ? 'is-active' : '' }}"
-       role="tab"
-       aria-selected="{{ ($view ?? 'active') === 'grading' ? 'true' : 'false' }}">
-        Grading Results
-    </a>
-</div>
-
-@if(($view ?? 'active') === 'grading')
 <section class="grading-section" id="picksGradingSection"
          data-grading-url="{{ route('api.v1.picks.grading') }}"
          data-csrf="{{ csrf_token() }}">
@@ -26,18 +10,19 @@
         <div class="grading-filter-grid">
             <label>
                 <span>From</span>
-                <input type="date" name="date_from" id="gradingDateFrom">
+                <input type="date" name="date_from" id="gradingDateFrom" value="{{ request('date_from') }}">
             </label>
             <label>
                 <span>To</span>
-                <input type="date" name="date_to" id="gradingDateTo">
+                <input type="date" name="date_to" id="gradingDateTo" value="{{ request('date_to') }}">
             </label>
             <label>
                 <span>Sport</span>
                 <select name="sport" id="gradingSport">
                     <option value="">All Sports</option>
                     @foreach(($grading['leagues'] ?? []) as $league)
-                    <option value="{{ $league['league_id'] ?? $league['league_abbreviation'] }}">
+                    <option value="{{ $league['league_id'] ?? $league['league_abbreviation'] }}"
+                        @selected((string) request('sport') === (string) ($league['league_id'] ?? $league['league_abbreviation']))>
                         {{ $league['league_abbreviation'] ?? $league['league_name'] }}
                     </option>
                     @endforeach
@@ -48,7 +33,10 @@
                 <select name="expert" id="gradingExpert">
                     <option value="">All Experts</option>
                     @foreach($experts as $exp)
-                    <option value="{{ $exp['ecapper_id'] }}">{{ $exp['name_text'] ?: $exp['ecapper_id'] }}</option>
+                    <option value="{{ $exp['ecapper_id'] }}"
+                        @selected((string) request('expert') === (string) $exp['ecapper_id'])>
+                        {{ $exp['name_text'] ?: $exp['ecapper_id'] }}
+                    </option>
                     @endforeach
                 </select>
             </label>
@@ -57,7 +45,7 @@
                 <select name="result" id="gradingResult">
                     <option value="">All</option>
                     @foreach(($grading['results'] ?? []) as $result)
-                    <option value="{{ $result }}">{{ $result }}</option>
+                    <option value="{{ $result }}" @selected(request('result') === $result)>{{ $result }}</option>
                     @endforeach
                 </select>
             </label>
@@ -66,7 +54,7 @@
                 <select name="rating_type" id="gradingRatingType">
                     <option value="">All</option>
                     @foreach(($grading['ratingTypes'] ?? []) as $type)
-                    <option value="{{ $type }}">{{ $type }}</option>
+                    <option value="{{ $type }}" @selected(request('rating_type') === $type)>{{ $type }}</option>
                     @endforeach
                 </select>
             </label>
@@ -75,7 +63,7 @@
                 <select name="wager" id="gradingWager">
                     <option value="">All</option>
                     @foreach(($grading['wagers'] ?? []) as $wager)
-                    <option value="{{ $wager }}">{{ $wager }}</option>
+                    <option value="{{ $wager }}" @selected(request('wager') === $wager)>{{ $wager }}</option>
                     @endforeach
                 </select>
             </label>
@@ -105,4 +93,3 @@
         </table>
     </div>
 </section>
-@endif

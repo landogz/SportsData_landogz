@@ -267,6 +267,61 @@ class PicksRepository
     }
 
     /**
+     * Experts for filter dropdowns (active + graded picks; prefers users.FirstName like experts admin).
+     *
+     * @return list<array{ecapper_id: string, name_text: string|null}>
+     */
+    public function expertsForDropdown(): array
+    {
+        $picks = $this->qualifiedTable('picks');
+
+        if ($this->tableExists('users')) {
+            $users = $this->qualifiedTable('users');
+            $rows = DB::connection($this->connectionName())
+                ->table(DB::raw("{$picks} as p"))
+                ->join(DB::raw("{$users} as u"), 'u.UserId', '=', 'p.ecapper_id')
+                ->whereNotNull('p.ecapper_id')
+                ->select([
+                    'p.ecapper_id',
+                    DB::raw('u.FirstName as name_text'),
+                ])
+                ->distinct()
+                ->orderBy('name_text')
+                ->get();
+
+            if ($rows->isNotEmpty()) {
+                return $rows->map(fn ($row) => (array) $row)->all();
+            }
+        }
+
+        if ($this->tableExists('ecappers')) {
+            $ecappers = $this->qualifiedTable('ecappers');
+
+            return DB::connection($this->connectionName())
+                ->table(DB::raw("{$ecappers} as e"))
+                ->select('e.ecapper_id', 'e.name_text')
+                ->orderBy('e.name_text')
+                ->get()
+                ->map(fn ($row) => (array) $row)
+                ->all();
+        }
+
+        return DB::connection($this->connectionName())
+            ->table(DB::raw("{$picks} as p"))
+            ->whereNotNull('p.ecapper_id')
+            ->where('p.ecapper_id', '!=', '')
+            ->select([
+                'p.ecapper_id',
+                DB::raw('p.ecapper_id as name_text'),
+            ])
+            ->distinct()
+            ->orderBy('p.ecapper_id')
+            ->get()
+            ->map(fn ($row) => (array) $row)
+            ->all();
+    }
+
+    /**
      * @return list<array{ecapper_id: string, name_text: string|null}>
      */
     public function filterExperts(): array

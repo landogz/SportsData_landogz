@@ -52,6 +52,25 @@ class PicksPageService
         }
 
         try {
+            $experts = $this->repository->expertsForDropdown();
+
+            if ($view === 'grading') {
+                return [
+                    'connectionError' => false,
+                    'connectionMessage' => '',
+                    'filters' => $filters,
+                    'view' => $view,
+                    'grading' => array_merge($grading, ['experts' => $experts]),
+                    'experts' => $experts,
+                    'solos' => [],
+                    'multis' => [],
+                    'sports' => self::SPORTS,
+                    'expiryPayload' => [],
+                    'soloCount' => 0,
+                    'multiCount' => 0,
+                ];
+            }
+
             $now = Carbon::now()->format('Y-m-d H:i:s');
             $allPicks = $this->repository->activePicks($filters, $now);
             $grouped = $this->groupPicks($allPicks);
@@ -61,8 +80,8 @@ class PicksPageService
                 'connectionMessage' => '',
                 'filters' => $filters,
                 'view' => $view,
-                'grading' => $grading,
-                'experts' => $this->repository->filterExperts(),
+                'grading' => array_merge($grading, ['experts' => $experts]),
+                'experts' => $experts,
                 'solos' => $grouped['solos'],
                 'multis' => $grouped['multis'],
                 'sports' => self::SPORTS,

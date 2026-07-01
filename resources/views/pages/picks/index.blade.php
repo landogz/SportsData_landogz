@@ -38,7 +38,7 @@
         <select name="expert" class="filter-select" aria-label="Expert">
             <option value="ALL">All Experts</option>
             @foreach($experts as $exp)
-            <option value="{{ $exp['ecapper_id'] }}" @selected(($filters['expert'] ?? 'ALL') === $exp['ecapper_id'])>
+            <option value="{{ $exp['ecapper_id'] }}" @selected((string) ($filters['expert'] ?? 'ALL') === (string) $exp['ecapper_id'])>
                 {{ $exp['name_text'] ?: $exp['ecapper_id'] }}
             </option>
             @endforeach
