@@ -47,21 +47,31 @@ class PicksGradingService
             ];
         }
 
-        $this->autoGrade->tryAutoGenerate('AUTO');
+        try {
+            $this->autoGrade->tryAutoGenerate('AUTO');
 
-        $filters = $this->filtersFromRequest($request);
-        $result = $this->grading->datatable($filters);
+            $filters = $this->filtersFromRequest($request);
+            $result = $this->grading->datatable($filters);
 
-        return [
-            'status'  => true,
-            'message' => 'Grading results loaded.',
-            'data'    => [
-                'draw'            => (int) $request->input('draw', 1),
-                'recordsTotal'    => $result['total'],
-                'recordsFiltered' => $result['filtered'],
-                'rows'            => array_map(fn ($row) => $this->mapRow($row), $result['rows']),
-            ],
-        ];
+            return [
+                'status'  => true,
+                'message' => 'Grading results loaded.',
+                'data'    => [
+                    'draw'            => (int) $request->input('draw', 1),
+                    'recordsTotal'    => $result['total'],
+                    'recordsFiltered' => $result['filtered'],
+                    'rows'            => array_map(fn ($row) => $this->mapRow($row), $result['rows']),
+                ],
+            ];
+        } catch (\Throwable $e) {
+            return [
+                'status'  => false,
+                'message' => config('app.debug')
+                    ? $e->getMessage()
+                    : 'Unable to load grading results.',
+                'errors'  => [],
+            ];
+        }
     }
 
     /**
@@ -86,11 +96,11 @@ class PicksGradingService
 
         $orderColumn = 'event_datetime';
         $orderDir = 'desc';
-        $order = $request->input('order.0');
-        if (is_array($order)) {
-            $idx = (int) ($order['column'] ?? 1);
+        $orders = $request->input('order', []);
+        if (is_array($orders) && isset($orders[0]) && is_array($orders[0])) {
+            $idx = (int) ($orders[0]['column'] ?? 1);
             $orderColumn = $columns[$idx] ?? 'event_datetime';
-            $orderDir = strtolower((string) ($order['dir'] ?? 'desc'));
+            $orderDir = strtolower((string) ($orders[0]['dir'] ?? 'desc'));
         }
 
         $dateFrom = $this->parseFilterDate($request->input('date_from') ?? $request->input('event_date_from'));
@@ -104,12 +114,27 @@ class PicksGradingService
             'rating_type'  => $request->input('rating_type'),
             'wager'        => $request->input('wager'),
             'expert'       => $request->input('expert'),
-            'search'       => (string) ($request->input('search.value') ?? $request->input('search') ?? ''),
+            'search'       => $this->extractSearch($request),
             'start'        => (int) $request->input('start', 0),
             'length'       => (int) $request->input('length', 10),
             'order_column' => $orderColumn,
             'order_dir'    => $orderDir,
         ];
+    }
+
+    private function extractSearch(Request $request): string
+    {
+        $value = $request->input('search.value');
+        if (is_string($value) || is_numeric($value)) {
+            return trim((string) $value);
+        }
+
+        $search = $request->input('search');
+        if (is_array($search) && array_key_exists('value', $search)) {
+            return trim((string) $search['value']);
+        }
+
+        return '';
     }
 
     private function parseFilterDate(mixed $value): ?string

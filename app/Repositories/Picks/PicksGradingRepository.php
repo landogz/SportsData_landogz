@@ -78,11 +78,11 @@ class PicksGradingRepository
     public function datatable(array $filters): array
     {
         $base = $this->gradingQuery($filters);
-        $total = (clone $base)->count();
+        $total = (clone $base)->distinct('p.pick_id')->count('p.pick_id');
 
         $filteredQuery = clone $base;
         $this->applySearch($filteredQuery, (string) ($filters['search'] ?? ''));
-        $filtered = (clone $filteredQuery)->count();
+        $filtered = (clone $filteredQuery)->distinct('p.pick_id')->count('p.pick_id');
 
         $orderColumn = (string) ($filters['order_column'] ?? 'event_datetime');
         $orderDir = strtolower((string) ($filters['order_dir'] ?? 'desc')) === 'asc' ? 'asc' : 'desc';
@@ -170,7 +170,7 @@ class PicksGradingRepository
 
         $query->where(function (Builder $q) {
             $q->whereIn('p.outcome_wl', ['WIN', 'LOSS', 'PUSH', 'NO PLAY'])
-                ->orWhere('p.is_done', 'Y');
+                ->orWhereIn('p.is_done', ['Y', 'y', 1, '1']);
         });
 
         if (! empty($filters['date_from']) && ! empty($filters['date_to'])) {

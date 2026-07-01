@@ -45,6 +45,14 @@
         }
         return (json.data && json.data.rows) || [];
       },
+      error(xhr) {
+        let msg = 'Grading results request failed.';
+        try {
+          const json = xhr.responseJSON;
+          msg = (json && json.message) || msg;
+        } catch (e) { /* ignore */ }
+        console.error('[picks-grading]', msg, xhr);
+      },
     },
     columns: [
       { data: 'date' },
