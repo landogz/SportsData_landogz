@@ -2,6 +2,7 @@
 
 namespace App\Repositories\Picks;
 
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -204,45 +205,88 @@ class PicksRepository
     {
         $picks = $this->qualifiedTable('picks');
         $ecappers = $this->qualifiedTable('ecappers');
+        $dayStart = Carbon::parse($now)->startOfDay()->format('Y-m-d H:i:s');
 
         $query = DB::connection($this->connectionName())
             ->table(DB::raw("{$picks} as p"))
-            ->leftJoin(DB::raw("{$ecappers} as e"), 'e.ecapper_id', '=', 'p.ecapper_id')
-            ->select([
-                'p.pick_id',
-                'p.ecapper_id',
-                'e.name_text as expert_name',
-                'e.photo_uri as expert_photo',
-                'p.title',
-                'p.teaser',
-                'p.sport',
-                'p.ticket_type',
-                'p.active_date',
-                'p.expiration_date',
-                'p.event_datetime',
-                'p.price',
-                'p.rating_type',
-                'p.rating_number',
-                'p.tplay_designation',
-                'p.tplay_title',
-                'p.team_name',
-                'p.selected_element',
-                'p.element_value',
-                'p.group_key',
-                'p.outcome_wl',
-                'p.is_done',
-            ])
-            ->where('p.is_released', 'Y')
-            ->where('p.is_expired', 0)
+            ->leftJoin(DB::raw("{$ecappers} as e"), 'e.ecapper_id', '=', 'p.ecapper_id');
+
+        $select = [
+            'p.pick_id',
+            'p.ecapper_id',
+            'p.title',
+            'p.teaser',
+            'p.ticket_type',
+            'p.active_date',
+            'p.expiration_date',
+            'p.event_datetime',
+            'p.price',
+            'p.rating_type',
+            'p.rating_number',
+            'p.tplay_designation',
+            'p.tplay_title',
+            'p.team_name',
+            'p.selected_element',
+            'p.element_value',
+            'p.group_key',
+            'p.outcome_wl',
+            'p.is_done',
+            'p.league_id',
+        ];
+
+        if ($this->tableExists('sport_status')) {
+            $sportStatus = $this->qualifiedTable('sport_status');
+            $query->leftJoin(DB::raw("{$sportStatus} as ss"), 'ss.league_id', '=', 'p.league_id');
+            $select[] = DB::raw('UPPER(COALESCE(ss.league_abbreviation, p.sport)) as sport');
+        } else {
+            $select[] = DB::raw('UPPER(p.sport) as sport');
+        }
+
+        if ($this->tableExists('users')) {
+            $users = $this->qualifiedTable('users');
+            $query->leftJoin(DB::raw("{$users} as u"), 'u.UserId', '=', 'p.ecapper_id');
+            $select[] = DB::raw('COALESCE(u.FirstName, e.name_text, p.ecapper_id) as expert_name');
+        } else {
+            $select[] = DB::raw('COALESCE(e.name_text, p.ecapper_id) as expert_name');
+        }
+
+        $select[] = 'e.photo_uri as expert_photo';
+
+        $query->select($select)
+            ->whereRaw("UPPER(TRIM(p.is_released)) = 'Y'")
             ->where('p.active_date', '<=', $now)
-            ->where(function ($q) use ($now) {
-                $q->whereNull('p.expiration_date')
-                    ->orWhere('p.expiration_date', '>=', $now);
+            ->where(function ($q) use ($now, $dayStart) {
+                // Standard buyable window (not expired).
+                $q->where(function ($active) use ($now) {
+                    $active->where('p.is_expired', 0)
+                        ->where(function ($exp) use ($now) {
+                            $exp->whereNull('p.expiration_date')
+                                ->orWhere('p.expiration_date', '>=', $now);
+                        });
+                })
+                // Experts admin: still list released PENDING picks for today's/upcoming events
+                // even when is_expired was set early (common on SOC before grade completes).
+                ->orWhere(function ($pending) use ($dayStart) {
+                    $pending->where('p.is_done', 'N')
+                        ->where(function ($o) {
+                            $o->whereNull('p.outcome_wl')
+                                ->orWhereRaw("UPPER(TRIM(p.outcome_wl)) = 'PENDING'");
+                        })
+                        ->whereNotNull('p.event_datetime')
+                        ->where('p.event_datetime', '>=', $dayStart);
+                });
             });
 
         $sport = strtoupper((string) ($filters['sport'] ?? 'ALL'));
         if ($sport !== '' && $sport !== 'ALL') {
-            $query->where('p.sport', $sport);
+            if ($this->tableExists('sport_status')) {
+                $query->where(function ($q) use ($sport) {
+                    $q->whereRaw('UPPER(COALESCE(ss.league_abbreviation, p.sport)) = ?', [$sport])
+                        ->orWhere('ss.league_id', $sport);
+                });
+            } else {
+                $query->whereRaw('UPPER(p.sport) = ?', [$sport]);
+            }
         }
 
         $expert = (string) ($filters['expert'] ?? 'ALL');
