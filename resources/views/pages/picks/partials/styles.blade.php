@@ -86,10 +86,46 @@ select.filter-select:hover, select.filter-select:focus { border-color: var(--gol
 .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
 .empty-state p { font-size: 15px; }
 .err { color: var(--red); padding: 16px; }
+.page-tabs { display: flex; gap: 0; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 20px; }
+.page-tab { padding: 14px 18px; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); text-decoration: none; border-bottom: 2px solid transparent; min-height: 44px; display: inline-flex; align-items: center; }
+.page-tab:hover { color: var(--gold); }
+.page-tab.is-active { color: var(--gold); border-bottom-color: var(--gold); }
+.grading-section { width: 100%; }
+.grading-section-head { margin-bottom: 16px; }
+.grading-section-head h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
+.grading-note { margin-top: 6px; font-size: 13px; color: var(--text3); }
+.grading-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; padding: 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); }
+.grading-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; flex: 1; min-width: 0; }
+.grading-filter-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; }
+.grading-filter-grid input, .grading-filter-grid select { background: var(--bg3); border: 1px solid var(--border2); border-radius: 8px; color: var(--text); font-family: 'Barlow', sans-serif; font-size: 13px; padding: 8px 10px; min-height: 40px; }
+.grading-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; }
+.grading-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.grading-table thead th { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.grading-table tbody td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text); vertical-align: middle; }
+.grading-table tbody tr:hover td { background: rgba(255,255,255,.03); }
+.grading-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; padding: 3px 8px; border-radius: 999px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.grading-badge-win { background: rgba(34,197,94,.15); color: var(--green); }
+.grading-badge-loss { background: rgba(239,68,68,.15); color: var(--red); }
+.grading-badge-push { background: rgba(240,165,0,.15); color: var(--gold); }
+.grading-badge-noplay { background: rgba(255,255,255,.08); color: var(--text3); }
+.grading-value-win { color: var(--green); }
+.grading-value-loss { color: #60a5fa; }
+.grading-profit-win { color: var(--green); font-weight: 700; }
+.grading-profit-loss { color: var(--red); font-weight: 700; }
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select { background: var(--bg3); border: 1px solid var(--border2); color: var(--text); border-radius: 8px; padding: 6px 8px; }
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate { color: var(--text3); font-size: 12px; margin-top: 10px; }
+.dataTables_wrapper .dataTables_paginate .paginate_button { color: var(--text2) !important; border-radius: 6px; }
+.dataTables_wrapper .dataTables_paginate .paginate_button.current { background: var(--gold) !important; color: #000 !important; border: none !important; }
 @media (max-width: 600px) {
     .filters-bar form { flex-direction: column; align-items: stretch; }
     .results-count { margin-left: 0; }
     .cards-grid { grid-template-columns: 1fr; }
     .site-header { padding: 0 16px; }
+    .page-tabs { overflow-x: auto; padding: 0 12px; }
+    .page-tab { flex: 0 0 auto; padding: 12px 14px; font-size: 12px; }
+    .grading-filters { flex-direction: column; align-items: stretch; }
+    .grading-filter-grid { grid-template-columns: 1fr 1fr; }
 }
 </style>

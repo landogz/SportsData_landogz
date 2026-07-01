@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Today's Picks — SportsData</title>
+<title>{{ ($view ?? 'active') === 'grading' ? 'Grading Results' : "Today's Picks" }} — SportsData</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+@if(($view ?? 'active') === 'grading')
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+@endif
 @include('pages.picks.partials.styles')
 </head>
 <body>
@@ -24,8 +27,12 @@
 </main>
 @else
 
+@include('pages.picks.partials.page-tabs')
+
+@if(($view ?? 'active') === 'active')
 <div class="filters-bar">
     <form method="GET" action="{{ route('picks.index') }}">
+        <input type="hidden" name="view" value="active">
         <span class="filter-label">Filter:</span>
 
         <select name="expert" class="filter-select" aria-label="Expert">
@@ -57,26 +64,32 @@
         <span class="results-count">{{ $soloCount }} solo · {{ $multiCount }} multi-game packages</span>
     </form>
 </div>
+@endif
 
 <main class="main">
 
-@if(empty($solos) && empty($multis))
-    <div class="empty-state">
-        <div class="empty-icon">🎯</div>
-        <p>No active picks right now. Check back soon.</p>
-    </div>
-@endif
+@if(($view ?? 'active') === 'grading')
+    @include('pages.picks.partials.grading-section', ['grading' => $grading ?? [], 'experts' => $experts ?? []])
+@else
+    @if(empty($solos) && empty($multis))
+        <div class="empty-state">
+            <div class="empty-icon">🎯</div>
+            <p>No active picks right now. Check back soon.</p>
+        </div>
+    @endif
 
-@if(!empty($multis) && ($filters['type'] ?? 'ALL') !== 'SOLO')
-    @include('pages.picks.partials.multi-section', ['multis' => $multis])
-@endif
+    @if(!empty($multis) && ($filters['type'] ?? 'ALL') !== 'SOLO')
+        @include('pages.picks.partials.multi-section', ['multis' => $multis])
+    @endif
 
-@if(!empty($solos) && ($filters['type'] ?? 'ALL') !== 'MULTI')
-    @include('pages.picks.partials.solo-section', ['solos' => $solos])
+    @if(!empty($solos) && ($filters['type'] ?? 'ALL') !== 'MULTI')
+        @include('pages.picks.partials.solo-section', ['solos' => $solos])
+    @endif
 @endif
 
 </main>
 
+@if(($view ?? 'active') === 'active')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const expiryTimes = @json($expiryPayload);
@@ -89,6 +102,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+@endif
+
+@if(($view ?? 'active') === 'grading')
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="/js/modules/picks-grading.js?v=1"></script>
+@endif
 
 @endif
 

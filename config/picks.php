@@ -33,4 +33,18 @@ return [
 
     'required_tables' => ['picks', 'ecappers'],
 
+    /*
+    | Try Sports Data API token refresh + scores on grading table load.
+    | Fails silently when API host is unreachable (normal on local dev).
+    */
+    'auto_grade_on_load' => env('PICKS_AUTO_GRADE_ON_LOAD', true),
+
+    /*
+    | Run full grading_automation() when scores are returned (not yet ported).
+    | Keep false until automation is ported from sportsdata-experts.
+    */
+    'run_grading_automation' => env('PICKS_RUN_GRADING_AUTOMATION', false),
+
+    'api_timeout' => (int) env('PICKS_API_TIMEOUT', 8),
+
 ];

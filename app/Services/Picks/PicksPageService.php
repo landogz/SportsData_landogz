@@ -20,10 +20,19 @@ class PicksPageService
     public function build(Request $request): array
     {
         $filters = $this->filtersFromRequest($request);
+        $view = (string) $request->query('view', 'active');
+        if (! in_array($view, ['active', 'grading'], true)) {
+            $view = 'active';
+        }
+
+        $grading = app(PicksGradingService::class)->pageMeta();
+
         $empty = [
             'connectionError' => true,
             'connectionMessage' => '',
             'filters' => $filters,
+            'view' => $view,
+            'grading' => $grading,
             'experts' => [],
             'solos' => [],
             'multis' => [],
@@ -36,6 +45,8 @@ class PicksPageService
         $status = $this->repository->connectionStatus();
         if (! $status['ok']) {
             $empty['connectionMessage'] = $status['message'];
+            $empty['grading']['connectionError'] = true;
+            $empty['grading']['connectionMessage'] = $status['message'];
 
             return $empty;
         }
@@ -49,6 +60,8 @@ class PicksPageService
                 'connectionError' => false,
                 'connectionMessage' => '',
                 'filters' => $filters,
+                'view' => $view,
+                'grading' => $grading,
                 'experts' => $this->repository->filterExperts(),
                 'solos' => $grouped['solos'],
                 'multis' => $grouped['multis'],
@@ -59,6 +72,8 @@ class PicksPageService
             ];
         } catch (\Throwable) {
             $empty['connectionMessage'] = 'Unable to load picks right now. Please try again shortly.';
+            $empty['grading']['connectionError'] = true;
+            $empty['grading']['connectionMessage'] = $empty['connectionMessage'];
 
             return $empty;
         }

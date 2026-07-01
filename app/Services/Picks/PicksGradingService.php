@@ -1,0 +1,205 @@
+<?php
+
+namespace App\Services\Picks;
+
+use App\Repositories\Picks\PicksGradingRepository;
+use App\Repositories\Picks\PicksRepository;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class PicksGradingService
+{
+    public function __construct(
+        protected PicksRepository $picks,
+        protected PicksGradingRepository $grading,
+        protected PicksSportsDataGradingService $autoGrade
+    ) {}
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function pageMeta(): array
+    {
+        $status = $this->picks->connectionStatus();
+
+        return [
+            'connectionError' => ! $status['ok'],
+            'connectionMessage' => $status['message'],
+            'leagues' => $status['ok'] ? $this->grading->leagues() : [],
+            'experts' => $status['ok'] ? $this->picks->filterExperts() : [],
+            'ratingTypes' => ['REG', 'STRONG', 'TOPPLAY', 'TOP PLAY'],
+            'results' => ['WIN', 'LOSS', 'PUSH', 'NO PLAY'],
+            'wagers' => ['GAME', 'DRAW', 'TOTAL', 'TEAM TOTAL'],
+        ];
+    }
+
+    /**
+     * @return array{status: bool, message: string, data?: array<string, mixed>, errors?: array<string, mixed>}
+     */
+    public function datatable(Request $request): array
+    {
+        $status = $this->picks->connectionStatus();
+        if (! $status['ok']) {
+            return [
+                'status'  => false,
+                'message' => $status['message'],
+                'errors'  => [],
+            ];
+        }
+
+        $this->autoGrade->tryAutoGenerate('AUTO');
+
+        $filters = $this->filtersFromRequest($request);
+        $result = $this->grading->datatable($filters);
+
+        return [
+            'status'  => true,
+            'message' => 'Grading results loaded.',
+            'data'    => [
+                'draw'            => (int) $request->input('draw', 1),
+                'recordsTotal'    => $result['total'],
+                'recordsFiltered' => $result['filtered'],
+                'rows'            => array_map(fn ($row) => $this->mapRow($row), $result['rows']),
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function filtersFromRequest(Request $request): array
+    {
+        $columns = [
+            1  => 'event_datetime',
+            2  => 'sport_label',
+            3  => 'expert_name',
+            4  => 'selected_element',
+            5  => 'rating_type',
+            6  => 'rot_id',
+            7  => 'team_name',
+            8  => 'score',
+            9  => 'element_value',
+            10 => 'outcome_wl',
+            11 => 'rating_number',
+            12 => 'profit',
+        ];
+
+        $orderColumn = 'event_datetime';
+        $orderDir = 'desc';
+        $order = $request->input('order.0');
+        if (is_array($order)) {
+            $idx = (int) ($order['column'] ?? 1);
+            $orderColumn = $columns[$idx] ?? 'event_datetime';
+            $orderDir = strtolower((string) ($order['dir'] ?? 'desc'));
+        }
+
+        $dateFrom = $this->parseFilterDate($request->input('date_from') ?? $request->input('event_date_from'));
+        $dateTo = $this->parseFilterDate($request->input('date_to') ?? $request->input('event_date_to'));
+
+        return [
+            'date_from'    => $dateFrom,
+            'date_to'      => $dateTo,
+            'sport'        => $request->input('sport'),
+            'result'       => $request->input('result'),
+            'rating_type'  => $request->input('rating_type'),
+            'wager'        => $request->input('wager'),
+            'expert'       => $request->input('expert'),
+            'search'       => (string) ($request->input('search.value') ?? $request->input('search') ?? ''),
+            'start'        => (int) $request->input('start', 0),
+            'length'       => (int) $request->input('length', 10),
+            'order_column' => $orderColumn,
+            'order_dir'    => $orderDir,
+        ];
+    }
+
+    private function parseFilterDate(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        try {
+            return Carbon::parse((string) $value)->format('Y-m-d');
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function mapRow(object $row): array
+    {
+        $ratingType = strtoupper((string) ($row->rating_type ?? ''));
+        if ($ratingType === 'TOPPLAY') {
+            $ratingType = 'TOP PLAY';
+        }
+
+        $outcome = strtoupper((string) ($row->outcome_wl ?? ''));
+        $event = strtoupper((string) ($row->selected_element ?? '')) === 'DRAW'
+            ? $this->drawEventLabel((string) ($row->element_value ?? ''))
+            : (string) ($row->team_name ?? '');
+
+        return [
+            'pick_id'     => (int) ($row->pick_id ?? 0),
+            'date'        => $row->event_datetime
+                ? Carbon::parse((string) $row->event_datetime)->format('d/m')
+                : '—',
+            'sport'       => (string) ($row->sport_label ?? $row->sport ?? '—'),
+            'expert'      => (string) ($row->expert_name ?? '—'),
+            'wager'       => (string) ($row->selected_element ?? '—'),
+            'type'        => $ratingType ?: '—',
+            'rot'         => (string) ($row->rot_id ?? '—'),
+            'event'       => $event,
+            'score'       => (string) ($row->score ?? '—'),
+            'value'       => $this->formatValueLine($row),
+            'result'      => $outcome ?: '—',
+            'result_tone' => $this->resultTone($outcome),
+            'rating'      => (int) ($row->rating_number ?? 0),
+            'profit'      => (int) ($row->profit ?? 0),
+            'profit_tone' => ((int) ($row->profit ?? 0)) >= 0 ? 'win' : 'loss',
+        ];
+    }
+
+    private function drawEventLabel(string $elementValue): string
+    {
+        $parts = preg_split('/\s+/', trim($elementValue)) ?: [];
+        $label = $parts[1] ?? $elementValue;
+
+        return trim($label).' Draw';
+    }
+
+    private function formatValueLine(object $row): string
+    {
+        $element = trim((string) ($row->element_value ?? ''));
+        $juice = $this->formatJuice($row->juice ?? null);
+
+        return trim($element.' '.$juice);
+    }
+
+    private function formatJuice(mixed $juice): string
+    {
+        if ($juice === null || $juice === '') {
+            return '';
+        }
+
+        $raw = (string) $juice;
+        $numeric = (int) ltrim($raw, '+-');
+        if (in_array($numeric, [100, 110], true)) {
+            return '';
+        }
+
+        return $raw;
+    }
+
+    private function resultTone(string $outcome): string
+    {
+        return match ($outcome) {
+            'WIN'     => 'win',
+            'LOSS'    => 'loss',
+            'PUSH'    => 'push',
+            'NO PLAY' => 'noplay',
+            default   => 'pending',
+        };
+    }
+}
