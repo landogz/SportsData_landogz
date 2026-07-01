@@ -30,6 +30,7 @@
     pageLength: 10,
     lengthMenu: [10, 25, 50, 100, 500, 1000],
     order: [[0, 'desc']],
+    dom: '<"grading-dt-toolbar"lf>rt<"grading-dt-footer"ip>',
     ajax: {
       url,
       type: 'POST',
@@ -37,13 +38,35 @@
       data(d) {
         return Object.assign(d, filterPayload());
       },
-      dataSrc(json) {
-        if (!json || !json.status) {
-          const msg = (json && json.message) || 'Unable to load grading results.';
-          console.error('[picks-grading]', msg);
-          return [];
+      dataFilter(raw) {
+        try {
+          const json = typeof raw === 'string' ? JSON.parse(raw) : raw;
+          if (!json || !json.status) {
+            const msg = (json && json.message) || 'Unable to load grading results.';
+            console.error('[picks-grading]', msg);
+            return JSON.stringify({
+              draw: 0,
+              recordsTotal: 0,
+              recordsFiltered: 0,
+              data: [],
+            });
+          }
+          const payload = json.data || {};
+          return JSON.stringify({
+            draw: Number(payload.draw) || 0,
+            recordsTotal: Number(payload.recordsTotal) || 0,
+            recordsFiltered: Number(payload.recordsFiltered) || 0,
+            data: payload.rows || [],
+          });
+        } catch (e) {
+          console.error('[picks-grading]', e);
+          return JSON.stringify({
+            draw: 0,
+            recordsTotal: 0,
+            recordsFiltered: 0,
+            data: [],
+          });
         }
-        return (json.data && json.data.rows) || [];
       },
       error(xhr) {
         let msg = 'Grading results request failed.';
@@ -88,6 +111,16 @@
     language: {
       emptyTable: 'No graded picks found for these filters.',
       processing: 'Loading grading results…',
+      lengthMenu: 'Show _MENU_ entries',
+      info: 'Showing _START_ to _END_ of _TOTAL_ entries',
+      infoFiltered: '(filtered from _MAX_ total entries)',
+      search: 'Search:',
+      paginate: {
+        first: 'First',
+        last: 'Last',
+        next: 'Next',
+        previous: 'Prev',
+      },
     },
   });
 

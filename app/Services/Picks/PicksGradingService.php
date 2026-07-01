@@ -219,11 +219,12 @@ class PicksGradingService
 
     private function resultTone(string $outcome): string
     {
-        return match ($outcome) {
+        return match (strtoupper($outcome)) {
             'WIN'     => 'win',
             'LOSS'    => 'loss',
             'PUSH'    => 'push',
             'NO PLAY' => 'noplay',
+            'PENDING' => 'pending',
             default   => 'pending',
         };
     }

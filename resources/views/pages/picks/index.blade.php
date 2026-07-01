@@ -6,9 +6,6 @@
 <title>{{ ($view ?? 'active') === 'grading' ? 'Grading Results' : "Today's Picks" }} — SportsData</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-@if(($view ?? 'active') === 'grading')
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
-@endif
 @include('pages.picks.partials.styles')
 </head>
 <body>
@@ -107,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function() {
 @if(($view ?? 'active') === 'grading')
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
-<script src="/js/modules/picks-grading.js?v=3"></script>
+<script src="/js/modules/picks-grading.js?v=4"></script>
 @endif
 
 @endif
