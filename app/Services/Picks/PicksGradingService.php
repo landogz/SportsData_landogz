@@ -28,7 +28,7 @@ class PicksGradingService
             'leagues' => $status['ok'] ? $this->grading->leagues() : [],
             'experts' => $status['ok'] ? $this->picks->expertsForDropdown() : [],
             'ratingTypes' => ['REG', 'STRONG', 'TOPPLAY', 'TOP PLAY'],
-            'results' => ['WIN', 'LOSS', 'PUSH', 'NO PLAY'],
+            'results' => ['PENDING', 'WIN', 'LOSS', 'PUSH', 'NO PLAY'],
             'wagers' => ['GAME', 'DRAW', 'TOTAL', 'TEAM TOTAL'],
         ];
     }
@@ -80,26 +80,26 @@ class PicksGradingService
     private function filtersFromRequest(Request $request): array
     {
         $columns = [
-            1  => 'event_datetime',
-            2  => 'sport_label',
-            3  => 'expert_name',
-            4  => 'selected_element',
-            5  => 'rating_type',
-            6  => 'rot_id',
-            7  => 'team_name',
-            8  => 'score',
-            9  => 'element_value',
-            10 => 'outcome_wl',
-            11 => 'rating_number',
-            12 => 'profit',
+            0  => 'created_date',
+            1  => 'sport_label',
+            2  => 'expert_name',
+            3  => 'selected_element',
+            4  => 'rating_type',
+            5  => 'rot_id',
+            6  => 'team_name',
+            7  => 'score',
+            8  => 'element_value',
+            9  => 'outcome_wl',
+            10 => 'rating_number',
+            11 => 'profit',
         ];
 
-        $orderColumn = 'event_datetime';
+        $orderColumn = 'created_date';
         $orderDir = 'desc';
         $orders = $request->input('order', []);
         if (is_array($orders) && isset($orders[0]) && is_array($orders[0])) {
-            $idx = (int) ($orders[0]['column'] ?? 1);
-            $orderColumn = $columns[$idx] ?? 'event_datetime';
+            $idx = (int) ($orders[0]['column'] ?? 0);
+            $orderColumn = $columns[$idx] ?? 'created_date';
             $orderDir = strtolower((string) ($orders[0]['dir'] ?? 'desc'));
         }
 
@@ -168,7 +168,7 @@ class PicksGradingService
         return [
             'pick_id'     => (int) ($row->pick_id ?? 0),
             'date'        => $row->event_datetime
-                ? Carbon::parse((string) $row->event_datetime)->format('d/m')
+                ? Carbon::parse((string) $row->event_datetime)->format('d/m/y')
                 : '—',
             'sport'       => (string) ($row->sport_label ?? $row->sport ?? '—'),
             'expert'      => (string) ($row->expert_name ?? '—'),

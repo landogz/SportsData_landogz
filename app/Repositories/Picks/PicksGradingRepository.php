@@ -84,14 +84,14 @@ class PicksGradingRepository
         $this->applySearch($filteredQuery, (string) ($filters['search'] ?? ''));
         $filtered = (clone $filteredQuery)->distinct('p.pick_id')->count('p.pick_id');
 
-        $orderColumn = (string) ($filters['order_column'] ?? 'event_datetime');
+        $orderColumn = (string) ($filters['order_column'] ?? 'created_date');
         $orderDir = strtolower((string) ($filters['order_dir'] ?? 'desc')) === 'asc' ? 'asc' : 'desc';
         $allowedOrder = [
-            'event_datetime', 'sport_label', 'expert_name', 'selected_element',
+            'created_date', 'event_datetime', 'sport_label', 'expert_name', 'selected_element',
             'rating_type', 'rot_id', 'team_name', 'score', 'outcome_wl', 'rating_number', 'profit',
         ];
         if (! in_array($orderColumn, $allowedOrder, true)) {
-            $orderColumn = 'event_datetime';
+            $orderColumn = 'created_date';
         }
 
         $start = max(0, (int) ($filters['start'] ?? 0));
@@ -128,6 +128,7 @@ class PicksGradingRepository
 
         $select = [
             'p.pick_id',
+            'p.created_date',
             'p.event_datetime',
             'p.league_id',
             'p.ecapper_id',
@@ -168,11 +169,6 @@ class PicksGradingRepository
 
         $query->select($select);
 
-        $query->where(function (Builder $q) {
-            $q->whereIn('p.outcome_wl', ['WIN', 'LOSS', 'PUSH', 'NO PLAY'])
-                ->orWhereIn('p.is_done', ['Y', 'y', 1, '1']);
-        });
-
         if (! empty($filters['date_from']) && ! empty($filters['date_to'])) {
             $query->whereRaw('DATE(p.event_datetime) BETWEEN ? AND ?', [
                 $filters['date_from'],
@@ -189,7 +185,7 @@ class PicksGradingRepository
         }
 
         if (! empty($filters['result'])) {
-            $query->where('p.outcome_wl', strtoupper((string) $filters['result']));
+            $query->whereRaw('UPPER(p.outcome_wl) = ?', [strtoupper((string) $filters['result'])]);
         }
 
         if (! empty($filters['rating_type'])) {

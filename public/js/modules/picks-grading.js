@@ -28,7 +28,7 @@
     serverSide: true,
     searching: true,
     pageLength: 10,
-    lengthMenu: [10, 25, 50, 100],
+    lengthMenu: [10, 25, 50, 100, 500, 1000],
     order: [[0, 'desc']],
     ajax: {
       url,
