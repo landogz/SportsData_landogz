@@ -89,8 +89,12 @@ class PicksPageService
                 'soloCount' => count($grouped['solos']),
                 'multiCount' => count($grouped['multis']),
             ];
-        } catch (\Throwable) {
-            $empty['connectionMessage'] = 'Unable to load picks right now. Please try again shortly.';
+        } catch (\Throwable $e) {
+            if (config('app.debug')) {
+                $empty['connectionMessage'] = 'Unable to load picks: '.$e->getMessage();
+            } else {
+                $empty['connectionMessage'] = 'Unable to load picks right now. Please try again shortly.';
+            }
             $empty['grading']['connectionError'] = true;
             $empty['grading']['connectionMessage'] = $empty['connectionMessage'];
 

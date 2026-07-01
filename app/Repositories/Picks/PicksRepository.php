@@ -206,6 +206,10 @@ class PicksRepository
         $picks = $this->qualifiedTable('picks');
         $ecappers = $this->qualifiedTable('ecappers');
         $dayStart = Carbon::parse($now)->startOfDay()->format('Y-m-d H:i:s');
+        $pendingSince = Carbon::parse($now)
+            ->subDays((int) config('picks.active_pending_days', 3))
+            ->startOfDay()
+            ->format('Y-m-d H:i:s');
 
         $query = DB::connection($this->connectionName())
             ->table(DB::raw("{$picks} as p"))
@@ -220,6 +224,7 @@ class PicksRepository
             'p.active_date',
             'p.expiration_date',
             'p.event_datetime',
+            'p.created_date',
             'p.price',
             'p.rating_type',
             'p.rating_number',
@@ -232,6 +237,8 @@ class PicksRepository
             'p.outcome_wl',
             'p.is_done',
             'p.league_id',
+            'p.is_released',
+            'p.is_expired',
         ];
 
         if ($this->tableExists('sport_status')) {
@@ -253,27 +260,18 @@ class PicksRepository
         $select[] = 'e.photo_uri as expert_photo';
 
         $query->select($select)
-            ->whereRaw("UPPER(TRIM(p.is_released)) = 'Y'")
-            ->where('p.active_date', '<=', $now)
-            ->where(function ($q) use ($now, $dayStart) {
-                // Standard buyable window (not expired).
-                $q->where(function ($active) use ($now) {
-                    $active->where('p.is_expired', 0)
-                        ->where(function ($exp) use ($now) {
-                            $exp->whereNull('p.expiration_date')
-                                ->orWhere('p.expiration_date', '>=', $now);
-                        });
-                })
-                // Experts admin: still list released PENDING picks for today's/upcoming events
-                // even when is_expired was set early (common on SOC before grade completes).
-                ->orWhere(function ($pending) use ($dayStart) {
-                    $pending->where('p.is_done', 'N')
-                        ->where(function ($o) {
-                            $o->whereNull('p.outcome_wl')
-                                ->orWhereRaw("UPPER(TRIM(p.outcome_wl)) = 'PENDING'");
-                        })
-                        ->whereNotNull('p.event_datetime')
-                        ->where('p.event_datetime', '>=', $dayStart);
+            ->where(function ($released) {
+                $this->applyReleasedFilter($released);
+            })
+            ->where(function ($activeDate) use ($now) {
+                $activeDate->whereNull('p.active_date')
+                    ->orWhere('p.active_date', '<=', $now);
+            })
+            ->where(function ($q) use ($now, $dayStart, $pendingSince) {
+                $q->where(function ($buyable) use ($now) {
+                    $this->applyBuyableWindow($buyable, $now);
+                })->orWhere(function ($pending) use ($dayStart, $pendingSince) {
+                    $this->applyPendingVisible($pending, $dayStart, $pendingSince);
                 });
             });
 
@@ -305,9 +303,174 @@ class PicksRepository
             ->orderByDesc('p.tplay_designation')
             ->orderByDesc('p.rating_number')
             ->orderByDesc('p.active_date')
+            ->orderByDesc('p.created_date')
             ->get()
             ->map(fn ($row) => (array) $row)
             ->all();
+    }
+
+    /**
+     * Explain why a pick is or is not on Today's Picks (run on server via picks:active-debug).
+     *
+     * @return array<string, mixed>
+     */
+    public function diagnoseActivePick(string $rotId): array
+    {
+        $picks = $this->qualifiedTable('picks');
+        $row = DB::connection($this->connectionName())
+            ->table(DB::raw("{$picks} as p"))
+            ->where('p.rot_id', $rotId)
+            ->orderByDesc('p.pick_id')
+            ->first();
+
+        if (! $row) {
+            return ['found' => false, 'rot_id' => $rotId];
+        }
+
+        $now = Carbon::now()->format('Y-m-d H:i:s');
+        $dayStart = Carbon::now()->startOfDay()->format('Y-m-d H:i:s');
+        $pendingSince = Carbon::now()
+            ->subDays((int) config('picks.active_pending_days', 3))
+            ->startOfDay()
+            ->format('Y-m-d H:i:s');
+
+        $released = $this->pickPassesReleased($row);
+        $activeDateOk = $row->active_date === null || $row->active_date <= $now;
+        $buyable = $this->pickPassesBuyable($row, $now);
+        $pending = $this->pickPassesPendingVisible($row, $dayStart, $pendingSince);
+
+        return [
+            'found'           => true,
+            'rot_id'          => $rotId,
+            'pick_id'         => $row->pick_id,
+            'team_name'       => $row->team_name,
+            'sport'           => $row->sport,
+            'is_released'     => $row->is_released,
+            'is_expired'      => $row->is_expired,
+            'is_done'         => $row->is_done,
+            'outcome_wl'      => $row->outcome_wl,
+            'active_date'     => $row->active_date,
+            'expiration_date' => $row->expiration_date,
+            'event_datetime'  => $row->event_datetime,
+            'created_date'    => $row->created_date,
+            'on_todays_picks' => $released && $activeDateOk && ($buyable || $pending),
+            'checks'          => [
+                'released'        => $released,
+                'active_date_ok'  => $activeDateOk,
+                'buyable_window'  => $buyable,
+                'pending_visible' => $pending,
+            ],
+            'now'             => $now,
+            'pending_since'   => $pendingSince,
+        ];
+    }
+
+    /**
+     * @param  \Illuminate\Database\Query\Builder|\Illuminate\Database\Eloquent\Builder  $query
+     */
+    private function applyReleasedFilter($query): void
+    {
+        $query->where(function ($r) {
+            $r->whereRaw("UPPER(TRIM(CAST(p.is_released AS CHAR))) IN ('Y', 'YES', '1')")
+                ->orWhere('p.is_released', 1);
+        });
+    }
+
+    /**
+     * @param  \Illuminate\Database\Query\Builder|\Illuminate\Database\Eloquent\Builder  $query
+     */
+    private function applyBuyableWindow($query, string $now): void
+    {
+        $query->where(function ($exp) {
+            $exp->whereIn('p.is_expired', [0, '0'])
+                ->orWhereNull('p.is_expired');
+        })->where(function ($exp) use ($now) {
+            $exp->whereNull('p.expiration_date')
+                ->orWhere('p.expiration_date', '>=', $now);
+        });
+    }
+
+    /**
+     * @param  \Illuminate\Database\Query\Builder|\Illuminate\Database\Eloquent\Builder  $query
+     */
+    private function applyPendingVisible($query, string $dayStart, string $pendingSince): void
+    {
+        $query->where(function ($done) {
+            $this->applyNotDoneFilter($done);
+        })->where(function ($outcome) {
+            $this->applyPendingOutcomeFilter($outcome);
+        })->where(function ($when) use ($dayStart, $pendingSince) {
+            $when->where(function ($ev) use ($dayStart) {
+                $ev->whereNotNull('p.event_datetime')
+                    ->where('p.event_datetime', '>=', $dayStart);
+            })->orWhere(function ($cr) use ($pendingSince) {
+                $cr->whereNotNull('p.created_date')
+                    ->where('p.created_date', '>=', $pendingSince);
+            });
+        });
+    }
+
+    /**
+     * @param  \Illuminate\Database\Query\Builder|\Illuminate\Database\Eloquent\Builder  $query
+     */
+    private function applyNotDoneFilter($query): void
+    {
+        $query->where(function ($done) {
+            $done->whereRaw("UPPER(TRIM(CAST(COALESCE(p.is_done, 'N') AS CHAR))) = 'N'")
+                ->orWhereIn('p.is_done', [0, '0'])
+                ->orWhereNull('p.is_done');
+        });
+    }
+
+    /**
+     * @param  \Illuminate\Database\Query\Builder|\Illuminate\Database\Eloquent\Builder  $query
+     */
+    private function applyPendingOutcomeFilter($query): void
+    {
+        $query->where(function ($o) {
+            $o->whereNull('p.outcome_wl')
+                ->orWhereRaw("TRIM(CAST(p.outcome_wl AS CHAR)) = ''")
+                ->orWhereRaw("UPPER(TRIM(CAST(p.outcome_wl AS CHAR))) = 'PENDING'");
+        });
+    }
+
+    private function pickPassesReleased(object $row): bool
+    {
+        $v = strtoupper(trim((string) ($row->is_released ?? '')));
+
+        return in_array($v, ['Y', 'YES', '1'], true) || (string) $row->is_released === '1';
+    }
+
+    private function pickPassesBuyable(object $row, string $now): bool
+    {
+        $expired = $row->is_expired;
+        if (! in_array($expired, [0, '0', null], true)) {
+            return false;
+        }
+        if ($row->expiration_date === null) {
+            return true;
+        }
+
+        return (string) $row->expiration_date >= $now;
+    }
+
+    private function pickPassesPendingVisible(object $row, string $dayStart, string $pendingSince): bool
+    {
+        $done = strtoupper(trim((string) ($row->is_done ?? 'N')));
+        if (! in_array($done, ['N', '0', ''], true) && $row->is_done !== 0 && $row->is_done !== null) {
+            return false;
+        }
+
+        $outcome = strtoupper(trim((string) ($row->outcome_wl ?? '')));
+        if ($outcome !== '' && $outcome !== 'PENDING') {
+            return false;
+        }
+
+        if ($row->event_datetime !== null && (string) $row->event_datetime >= $dayStart) {
+            return true;
+        }
+
+        return $row->created_date !== null && (string) $row->created_date >= $pendingSince;
     }
 
     /**

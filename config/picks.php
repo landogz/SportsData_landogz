@@ -47,4 +47,10 @@ return [
 
     'api_timeout' => (int) env('PICKS_API_TIMEOUT', 8),
 
+    /*
+    | Days to keep released PENDING picks on Today's Picks after create date
+    | (grading lists by created_date; event may already have started).
+    */
+    'active_pending_days' => (int) env('PICKS_ACTIVE_PENDING_DAYS', 3),
+
 ];
