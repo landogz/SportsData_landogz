@@ -82,33 +82,27 @@ return [
     'site_features' => [
         [
             'title' => "What's Buzzing • Romper Room",
-            'desc' => 'Dynamic greeting + body. Live phone canvas preview. Personalized daily content pushed to members.',
-            'footnote' => 'Daily insights from Mjr featuring the Whats Buzzing Scoop & Score inside the Romper Room Daily email. Text Join the Buzz',
+            'desc' => 'Daily insights from Mjr featuring the Whats Buzzing Scoop & Score inside the Romper Room Daily email. Text Join the Buzz',
         ],
         [
             'title' => '4 Core Performance',
-            'desc' => 'Automated W/L results by sport. NBA · CFB · NFL · MLB. 2026 YTD scorecards in every send.',
-            'footnote' => 'Targeting the childhood play of 4Square · Plan ahead and Stay in the game Home · Away · Favs · Dogs brings us Full Square',
+            'desc' => 'Targeting the childhood play of 4Square · Plan ahead and Stay in the game Home · Away · Favs · Dogs brings us Full Square',
         ],
         [
             'title' => 'PlaybookSports Publications',
-            'desc' => "Marc Lawrence's picks + blog. Online from $12 · Print from $25 · Playbucks Tokens from $1.",
-            'footnote' => 'The Godfather of Sports Handicapping Marc Lawrence authors his weekly take from newsletters to publications to podcasts — Bet with Your Head not over it',
+            'desc' => 'The Godfather of Sports Handicapping Marc Lawrence authors his weekly take from newsletters to publications to podcasts — Bet with Your Head not over it',
         ],
         [
             'title' => '2 Minutes Team Reports',
-            'desc' => 'Admin-selectable images per send. Web depot for 2-Minute Excel reports — accessible on demand.',
-            'footnote' => 'Quickly navigate the daily schedule Top Team Trending Qualifiers … L3Y outperforming the S&P 500 · Nasdaq · Dow Jones … Grok - Gemini Verified',
+            'desc' => 'Quickly navigate the daily schedule Top Team Trending Qualifiers … L3Y outperforming the S&P 500 · Nasdaq · Dow Jones … Grok - Gemini Verified',
         ],
         [
             'title' => 'Marquee / SDXperts',
-            'desc' => 'Real-time matchup highlights. Brian Biter feature. Top shelf picks per sport with MLM scoring.',
-            'footnote' => "Featuring the Nation's Elite Sports Handicapping Experts · Meet the SportsData Experts Professional Handicapping Team Delivering Powerful Potent Game Day Winners",
+            'desc' => "Featuring the Nation's Elite Sports Handicapping Experts · Meet the SportsData Experts Professional Handicapping Team Delivering Powerful Potent Game Day Winners",
         ],
         [
             'title' => 'Annual Schedule Logs',
-            'desc' => "Annual Schedule Logs Google-style layout. 3 independent sections. Rolan's HTML framework — collaboration-ready.",
-            'footnote' => 'Start each season with SportsData Annual Coloring Book Schedule Logs featuring complete ATS game logs — Team Stats · Quarterly · Divisional · League Data Exclusive to SportsData',
+            'desc' => 'Start each season with SportsData Annual Coloring Book Schedule Logs featuring complete ATS game logs — Team Stats · Quarterly · Divisional · League Data Exclusive to SportsData',
         ],
     ],
 
