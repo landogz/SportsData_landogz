@@ -104,7 +104,7 @@
         if (winEl) winEl.textContent = d.win != null ? String(d.win) : '';
         if (lossEl) lossEl.textContent = d.loss != null ? String(d.loss) : '';
         if (profitEl) {
-          profitEl.innerHTML = "Y'Day Profit<br>" + (d.profit != null ? String(d.profit) : '');
+          profitEl.textContent = d.profit != null ? String(d.profit) : '';
         }
         if (dateEl) dateEl.textContent = '4 Core 2026';
       })
@@ -129,7 +129,7 @@
         if (winEl) winEl.textContent = d.win != null ? String(d.win) : '';
         if (lossEl) lossEl.textContent = d.loss != null ? String(d.loss) : '';
         if (profitEl) {
-          profitEl.innerHTML = "Y'Day Profit<br>" + (d.profit != null ? String(d.profit) : '');
+          profitEl.textContent = d.profit != null ? String(d.profit) : '';
         }
         if (dateEl && d.date) dateEl.textContent = '2 Mins Reports ' + d.date;
       })

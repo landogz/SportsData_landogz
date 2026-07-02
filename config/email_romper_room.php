@@ -12,6 +12,18 @@ return [
     'magic_marquee' => [
         'label' => 'Magic Marquee',
         'time' => 'Update Aft 4:20pm',
+        'subtitle' => 'Roster lock window',
     ],
     'buzz_greeting_default' => '🌅 Good Morning Everyone',
+    'deep_dive' => [
+        'philosophy' => 'Set',
+        'profit' => '+1890',
+        'cash_flow' => 'On Track',
+    ],
+    'kpis' => [
+        'wins' => 114,
+        'losses' => 96,
+        'profit' => '+925',
+        'hit_rate' => '54%',
+    ],
 ];

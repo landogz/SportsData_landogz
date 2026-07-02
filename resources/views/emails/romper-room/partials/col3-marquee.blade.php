@@ -1,8 +1,28 @@
 @php $rr = config('email_romper_room'); $lm = $rr['live_marquee'] ?? []; @endphp
-<td width="30%" style="width:30%;vertical-align:top;padding:4px;box-sizing:border-box;">
-  <div style="text-align:center;margin-bottom:8px;">
-    <img src="{{ asset('img/helmets/sportsdata_img.png') }}" alt="Game Day Odds" width="100" style="display:inline-block;max-width:100%;height:auto;border:0;">
-    <p style="font-family:'Oswald',Arial,sans-serif;font-size:13px;font-weight:700;color:#001E5F;margin:4px 0 0;letter-spacing:0.04em;">GAME DAY ODDS</p>
+<td width="35%" style="width:35%;vertical-align:top;padding:4px;box-sizing:border-box;">
+  @include('emails.romper-room.partials.column-top-accent')
+  <div class="ec-rr-brand-header" style="background:#383838;border-radius:6px;padding:10px 12px;margin-bottom:8px;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+      <tr>
+        <td class="ec-header-brand-cell" valign="middle" style="vertical-align:middle;">
+          <table cellpadding="0" cellspacing="0" border="0" role="presentation" class="header-brand ec-header-brand-inner" style="border-collapse:collapse;">
+            <tr>
+              <td valign="middle" style="padding-right:10px;line-height:0;">
+                <div class="header-logo" style="width:36px;height:36px;border-radius:50%;overflow:hidden;background:#111827;">
+                  <img src="{{ asset('img/newsletter-img.png') }}" alt="SportsData" width="36" height="36" style="display:block;width:36px;height:36px;object-fit:cover;border:0;outline:none;text-decoration:none;">
+                </div>
+              </td>
+              <td valign="middle">
+                <div class="header-title" style="color:#fff;font-family:'Oswald',Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:0.04em;line-height:1.2;">
+                  Sports<span style="color:#FF9800;">Data</span>
+                </div>
+                <div style="color:#aaa;font-size:9px;letter-spacing:0.06em;font-family:Arial,sans-serif;line-height:1.3;">GAME DAY ODDS</div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </div>
 
   <div class="ec-live-marquee-card" style="background:#1a1a1a;border-radius:8px;overflow:hidden;border:2px solid #FF9800;margin-bottom:8px;">
@@ -60,10 +80,7 @@
     </table>
   </div>
 
-  <div class="ec-rr-content-card" style="background:#ffffff;border-radius:6px;border:1px solid #d4d4d4;padding:10px;margin-bottom:8px;">
-    <p style="font-family:'Oswald',Arial,sans-serif;font-size:11px;font-weight:700;color:#FF9800;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 6px;">Deep Dive</p>
-    <p style="font-family:Arial,sans-serif;font-size:10px;color:#555;line-height:1.45;margin:0;">In-depth analysis, matchup breakdowns, and expert commentary — powered by SportsData intelligence.</p>
-  </div>
+  @include('emails.romper-room.partials.deep-dive-analysis', ['resultsCenter' => $resultsCenter ?? null])
 
   @include('emails.romper-room.partials.results-center', ['resultsCenter' => $resultsCenter ?? null])
 </td>

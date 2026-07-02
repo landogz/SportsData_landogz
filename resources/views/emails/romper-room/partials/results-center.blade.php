@@ -11,7 +11,7 @@
 
 <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" class="ec-rr-results-grid" style="border-collapse:collapse;">
   <tr>
-    <td width="50%" style="width:50%;padding:3px;vertical-align:top;">
+    <td width="50%" style="width:50%;padding:2px;vertical-align:top;">
       @include('emails.romper-room.partials.results-score-card', [
         'cardKey' => 'sdx',
         'title' => 'SDXperts ' . ($sdx['date'] ?? ''),
@@ -21,7 +21,7 @@
         'profit' => $sdx['profit'] ?? '0',
       ])
     </td>
-    <td width="50%" style="width:50%;padding:3px;vertical-align:top;">
+    <td width="50%" style="width:50%;padding:2px;vertical-align:top;">
       @include('emails.romper-room.partials.results-score-card', [
         'cardKey' => 'minutes',
         'title' => '2 Mins Reports ' . ($min['date'] ?? ''),
@@ -49,7 +49,7 @@
     </td>
   </tr>
   <tr>
-    <td width="50%" style="width:50%;padding:3px;vertical-align:top;">
+    <td width="50%" style="width:50%;padding:2px;vertical-align:top;">
       @include('emails.romper-room.partials.results-score-card', [
         'cardKey' => 'marquee',
         'title' => 'Marquee ' . ($mar['date'] ?? ''),
@@ -59,7 +59,7 @@
         'profit' => $mar['profit'] ?? '0',
       ])
     </td>
-    <td width="50%" style="width:50%;padding:3px;vertical-align:top;">
+    <td width="50%" style="width:50%;padding:2px;vertical-align:top;">
       @include('emails.romper-room.partials.results-score-card', [
         'cardKey' => 'core',
         'title' => $core['date'] ?? '4 Core 2026',

@@ -1671,7 +1671,7 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
     }
   })();
 </script>
-<script src="{{ asset('js/modules/email-romper-room-preview.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/email-romper-room-preview.js') }}?v=3"></script>
 <script>
   (function () {
     if (!window.EmailRomperRoomPreview) return;

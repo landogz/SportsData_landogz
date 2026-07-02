@@ -18,6 +18,30 @@ class ResultsCenterDataService
             'minutes' => $this->twoMinutes(),
             'marquee' => $this->marquee(),
             'core' => $this->fourCore(),
+            'kpis' => $this->kpis(),
+        ];
+    }
+
+    private function kpis(): array
+    {
+        $since = Carbon::now()->subDays(30)->format('Y-m-d');
+        $row = DB::table('alltimes')
+            ->where('sport', 'sdxperts')
+            ->where('category', 'sdxperts')
+            ->whereDate('date', '>=', $since)
+            ->selectRaw('SUM(win) as wins, SUM(loss) as losses, SUM(profit) as profit')
+            ->first();
+
+        $wins = (int) ($row->wins ?? 0);
+        $losses = (int) ($row->losses ?? 0);
+        $total = $wins + $losses;
+        $hitRate = $total > 0 ? (int) round(($wins / $total) * 100) : 0;
+
+        return [
+            'wins' => $wins,
+            'losses' => $losses,
+            'profit' => $this->formatProfit($row->profit ?? 0),
+            'hit_rate' => $hitRate . '%',
         ];
     }
 
