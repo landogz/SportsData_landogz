@@ -412,7 +412,7 @@
                   <img src="{{ auth()->check() && auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle" width="35" height="35">
                   <span class="d-none d-md-block dropdown-toggle ps-2">Hello, {{ auth()->check() ? auth()->user()->name : 'Guest' }}</span>
               </a>
-  
+
               <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
                   <li class="dropdown-header text-center">
                       <img src="{{ auth()->check() && auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle mb-2" width="60" height="60">
@@ -446,7 +446,7 @@
           </li>
       </ul>
   </nav>
-  
+
 
   </header><!-- End Header -->
 
@@ -485,7 +485,7 @@
               <span>NBA2MinsSou</span>
             </a>
           </li>
-          
+
           <li>
             <a class="nav-link collapsed" href="{{ route('cbbsettings') }}">
               <i class="bi bi-card-list"></i>
@@ -518,7 +518,7 @@
           </li>
         </ul>
       </li>
-      
+
       <li class="nav-item">
         <a class="nav-link collapsed" href="{{ url('/blogs/list') }}">
           <i class="bi bi-grid"></i>
@@ -546,7 +546,7 @@
         </ul>
       </li>
 
-      
+
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-NFL" data-bs-toggle="collapse" href="#" aria-expanded="false">
           <i class="bi bi-layout-text-window-reverse"></i><span>NFL</span><i class="bi bi-chevron-down ms-auto"></i>
@@ -564,7 +564,7 @@
               <span>NFL2MinsSou</span>
             </a>
           </li>
-          
+
           <li>
             <a class="nav-link collapsed" href="{{ route('nfl4') }}">
               <i class="bi bi-card-list"></i>
@@ -856,8 +856,8 @@
               <span>Token Offer</span>
           </a>
       </li>
-    
-          
+
+
       @endif
 
 
@@ -891,7 +891,7 @@
   <script src="{{ asset('rolan/assets/vendor/simple-datatables/simple-datatables.js') }}"></script>
   <!-- jQuery (required for DataTables) -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  
+
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- DataTables JS -->
   <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
@@ -916,34 +916,34 @@
 
         // Find all nav links (both main and submenu items)
         const navLinks = document.querySelectorAll('.sidebar-nav .nav-link');
-        
+
         navLinks.forEach(function(link) {
             const href = link.getAttribute('href');
-            
+
             if (href && href !== '#' && !href.startsWith('#')) {
                 // Normalize paths for comparison
                 const linkPath = href.split('?')[0]; // Remove query strings
-                
+
                 // Check if the link matches the current URL or path
-                if (currentUrl.includes(linkPath) || currentPath === linkPath || 
+                if (currentUrl.includes(linkPath) || currentPath === linkPath ||
                     (currentPath.startsWith(linkPath) && linkPath !== '/')) {
-                    
+
                     // Add active class
                     link.classList.add('active');
-                    
+
                     // Expand parent collapse if it's a submenu item
                     const parentCollapse = link.closest('.nav-content');
                     if (parentCollapse) {
                         const parentId = parentCollapse.id;
                         const parentToggle = document.querySelector(`[data-bs-target="#${parentId}"]`);
-                        
+
                         if (parentToggle && parentCollapse.classList.contains('collapse')) {
                             // Use Bootstrap 5 collapse API
                             const bsCollapse = new bootstrap.Collapse(parentCollapse, {
                                 toggle: false
                             });
                             bsCollapse.show();
-                            
+
                             // Update parent toggle attributes
                             parentToggle.setAttribute('aria-expanded', 'true');
                             parentToggle.classList.remove('collapsed');
@@ -972,30 +972,30 @@
                 allCollapses.forEach(function(collapse) {
                     const linksInCollapse = collapse.querySelectorAll('.nav-link');
                     let shouldExpand = false;
-                    
+
                     linksInCollapse.forEach(function(link) {
                         const href = link.getAttribute('href');
                         if (href && href.includes(pattern)) {
                             shouldExpand = true;
                         }
                     });
-                    
+
                     if (shouldExpand) {
                         const parentId = collapse.id;
                         const parentToggle = document.querySelector(`[data-bs-target="#${parentId}"]`);
-                        
+
                         if (parentToggle && collapse.classList.contains('collapse')) {
                             // Expand the dropdown
                             const bsCollapse = new bootstrap.Collapse(collapse, {
                                 toggle: false
                             });
                             bsCollapse.show();
-                            
+
                             // Update parent toggle button
                             parentToggle.setAttribute('aria-expanded', 'true');
                             parentToggle.classList.remove('collapsed');
                             collapse.classList.add('show');
-                            
+
                             // Add active styling to parent toggle
                             parentToggle.classList.add('active');
                         }

@@ -19,6 +19,37 @@ if (!function_exists('customFunction')) {
     }
 }
 
+// For Currency formatting
+function format_money($amount, $options = []) {
+    $defaults = [
+        'currency' => 'USD',
+        'locale' => 'en_US',
+        'decimals' => 2,
+        'decimal_separator' => '.',
+        'thousands_separator' => ',',
+        'symbol' => true
+    ];
+
+    $options = array_merge($defaults, $options);
+
+    if ($options['symbol']) {
+        $formatter = new NumberFormatter($options['locale'], NumberFormatter::CURRENCY);
+        return $formatter->formatCurrency($amount, $options['currency']);
+    } else {
+        return number_format(
+            $amount,
+            $options['decimals'],
+            $options['decimal_separator'],
+            $options['thousands_separator']
+        );
+    }
+}
+
+// Usage examples
+// echo format_money(1234.56); // $1,234.56
+// echo format_money(1234.56, ['currency' => 'EUR', 'locale' => 'de_DE']); // 1.234,56 €
+// echo format_money(1234.56, ['symbol' => false]); // 1,234.56
+
 if (!function_exists('nba4core_team_abbr')) {
     /**
      * 3-letter team code for NBA 4 Core (uses teams.team_abbreviation when set, e.g. NYK, SAS).

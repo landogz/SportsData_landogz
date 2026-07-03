@@ -27,7 +27,7 @@ class OddsController extends Controller
 
     public function index()
     {
-        return view('pages.odds', 
+        return view('pages.odds',
             [
                 'sports' => $this->getSports(),
                 'default_sport' => $this->getDefaultLeague()
@@ -37,7 +37,7 @@ class OddsController extends Controller
 
     public function index_finals()
     {
-        return view('pages.final_score', 
+        return view('pages.final_score',
             [
                 'sports' => $this->getSports(),
                 'default_sport' => $this->getDefaultLeague()
@@ -46,7 +46,7 @@ class OddsController extends Controller
     }
 
     /**
-     * Function Display Odds Details 
+     * Function Display Odds Details
      *
     */
     public function displayOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true){
@@ -134,15 +134,15 @@ class OddsController extends Controller
                 endif;
             else:
                 if($odd->league_id == 9):
-                $odd['nhlpuckline'] =  (float)(substr($odd->first_half_ov_un, 1)) * -1;  
-                $odd['nhlpuckline2'] =  (float)(substr($odd->first_half_ov_un, 1)) * -1;  
+                $odd['nhlpuckline'] =  (float)(substr($odd->first_half_ov_un, 1)) * -1;
+                $odd['nhlpuckline2'] =  (float)(substr($odd->first_half_ov_un, 1)) * -1;
                 else:
-                    $odd['nhlpuckline'] = -1.5;  
-                    $odd['nhlpuckline2'] = 1.5;  
+                    $odd['nhlpuckline'] = -1.5;
+                    $odd['nhlpuckline2'] = 1.5;
                 endif;
             endif;
-            
-        //    $nhlats = (float)$odd->nhlats < 0 ? (float)$odd->nhlats : 0; 
+
+        //    $nhlats = (float)$odd->nhlats < 0 ? (float)$odd->nhlats : 0;
             $trimmedovun = substr($odd['ov_un'], 1);
             $ovun = (float) $trimmedovun;
             $game = $odds[0]['game'];
@@ -158,7 +158,7 @@ class OddsController extends Controller
             if (!empty($odd->period_summary)) {
                 // Decode JSON data into an associative array
                 $periodData = json_decode($odd->period_summary, true);
-            
+
                 // Check if the JSON is valid and is an array
                 if (json_last_error() === JSON_ERROR_NONE && is_array($periodData)) {
                     // Initialize variables
@@ -186,7 +186,7 @@ class OddsController extends Controller
                             }
                         }
                     }
-            
+
                     // Assign the last period's name to 'period' key
                     switch ($odd->league_id) {
                         case 4:
@@ -198,8 +198,8 @@ class OddsController extends Controller
                             {
                                 $odd->period = 'FNL';
                             }
-                      
-                           
+
+
                             break;
                         // case 3:
                         //         if($lastPeriodName == '1st H')
@@ -210,13 +210,13 @@ class OddsController extends Controller
                         //         {
                         //             $odd->period = 'FNL';
                         //         }
-                               
+
                         //         break;
                         default:
                             $odd->period = $lastPeriodName;
                             break;
                     }
-                    
+
                     $odd->previous_period = $secondToLastPeriodName;
                     if($odd->side == 'AWAY')
                     {
@@ -226,8 +226,8 @@ class OddsController extends Controller
                     {
                         $odd->previous_score = ($totalHomeScore - $period_home_score);
                     }
-                    
-            
+
+
                     // Assign 1 or 0 to 'ot' key based on the presence of 'OT'
                     $odd->ot = $hasOT ? 1 : 0;
                 } else {
@@ -299,14 +299,14 @@ class OddsController extends Controller
                         //MLB
                         if (($ats_away_score - $atsMLBaway) > ($ats_home_score - $atsMLBhome)) {
                             $greater_scoreMLB = 'AWAY';
-                        } 
+                        }
                         elseif (($ats_home_score - $atsMLBhome) > ($ats_away_score - $atsMLBaway)) {
                             $greater_scoreMLB = 'HOME';
                         } else {
                             $greater_scoreMLB = 'DRAW';
                         }
                         // END MLB
-                        //NHL 
+                        //NHL
                         if ($odd->side === 'HOME' && ($odd->game<0)) {
     // Home team gives or receives the spread
     $home_adjusted = $odd->home_score - $nhlats;
@@ -344,7 +344,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                         else:
                                         $odd['ats'] =  substr($odd->team_name, 0, 3).' W';
                                         endif;
-                            
+
                                     endif;
                                 else:
                                     $total_score = ((int)$away_score + (int)$home_score);
@@ -362,7 +362,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                             $odd['ats'] = 'Und ' . $ovun;
                                             $odd['ovun_result'] = 'under';
                                         }
-                                        
+
                                     endif;
                                 endif;
                             else:
@@ -417,7 +417,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                         else:
                                             $odd['ats'] = 'Und '.$odd->total;
                                             $odd['ovun_result'] = 'under';
-                                        endif; 
+                                        endif;
                                     endif;
                                 endif;
 
@@ -426,14 +426,14 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                         elseif((int)$odd->league_id === 7):
                             $total_score = ((int)$away_score + (int)$home_score);
                             if($odd->side == $greater_score2NHL):
-                              
-                          
+
+
                                     $odd['game_result']= 'win';
-                         
+
                                     $odd['ats'] = substr($odd->team_name, 0, 3).' W';
-                                 
+
                             else:
-                           
+
 
                                 if($total_score == 0):
                                     $odd['ats'] = '';
@@ -447,7 +447,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                     else:
                                         $odd['ats'] = 'Und '.$ovun ;
                                         $odd['ovun_result'] = 'under';
-                                    endif; 
+                                    endif;
                                 endif;
                             endif;
                             // END NHL
@@ -475,27 +475,27 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                             endif;
 
                             if($odd->side == $greater_scoreMLB || ($greater_scoreMLB == 'DRAW')):
-                           
+
                                 if($odd->side == $greater_scoreMLB)
-                                {                                         
+                                {
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' W';
                                         $odd['game_result'] = 'win';
                                 }
                                 else{
-                                   
-                                     
+
+
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' W' ;
                                         $odd['game_result']= 'push';
                                 }
-                                      
+
                                     else:
-                                      
-                                   
+
+
                                     // if($odd->ot == 1):
                                     //     $odd['final_score'] = $odd->final_score.'  OT';
                                     // endif;
-                              
-                         
+
+
                                 $total_score = ((int)$away_score + (int)$home_score);
 
                                 if($total_score == 0):
@@ -511,15 +511,15 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                         $odd['ats'] = 'Push '. $ovun;
                                         $odd['ovun_result'] = 'push';
                                         else:
-                                        $odd['ats'] =  $total_score;  
-                                        
-                                    endif; 
+                                        $odd['ats'] =  $total_score;
+
+                                    endif;
                                 endif;
 
-                            
+
 
                             endif;
-               
+
                         else:
                             if((int)$odd->league_id == 5 ):
                                 $current = ((int)$odd->game > 0) ? substr($odd->ov_un, 1) : $odd->money_line;
@@ -542,7 +542,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                             endif;
 
                             if($odd->side == $greater_score2 || ($greater_score2 == 'DRAW'&& $odd->side == 'AWAY')):
-                           
+
                                 if($odd->side == $greater_score2)
                                 {
                                     if($odd->ot == 1):
@@ -550,7 +550,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                         $odd['ats'] = substr($odd->team_name, 0, 3);
                                         else:
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' W';
-                                        endif; 
+                                        endif;
                                         $odd['game_result'] = 'win';
                                 }
                                 else{
@@ -558,18 +558,18 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                         $odd['ats'] = 'OT ';
                                         else:
                                         $odd['ats'] = substr($odd->team_name, 0, 3) ;
-                                        endif; 
+                                        endif;
                                     $odd['game_result']= 'push';
                                 }
-                                      
+
                                     else:
-                                      
-                                   
+
+
                                     // if($odd->ot == 1):
                                     //     $odd['final_score'] = $odd->final_score.'  OT';
                                     // endif;
-                              
-                         
+
+
                                 $total_score = ((int)$away_score + (int)$home_score);
 
                                 if($total_score == 0):
@@ -585,12 +585,12 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                         $odd['ats'] = 'Push '. $ovun;
                                         $odd['ovun_result'] = 'push';
                                         else:
-                                        $odd['ats'] =  $total_score;  
-                                        
-                                    endif; 
+                                        $odd['ats'] =  $total_score;
+
+                                    endif;
                                 endif;
 
-                            
+
 
                             endif;
                         endif;
@@ -1407,7 +1407,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
     }
 
     /**
-     * Function Get Odds 
+     * Function Get Odds
      * @param $league_id integer
      * @param $sport_id integer
      * @return data array
@@ -1510,7 +1510,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
 
 
     /**
-     * Function Get Odds 
+     * Function Get Odds
      * @param $league_id integer
      * @param $sport_id integer
      * @return data array
@@ -1528,7 +1528,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
     }
 
     /**
-     * Function Get Open Odds 
+     * Function Get Open Odds
      * @param $league_id integer
      * @param $sport_id integer
      * @return data array
@@ -1546,7 +1546,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
     }
 
     /**
-     * Function Get SportsBooks 
+     * Function Get SportsBooks
      * @param $sportsbook_id integer
      * @return data array
     */
@@ -1561,7 +1561,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
     }
 
     /**
-     * Function Get Scores 
+     * Function Get Scores
      * @param $league_id integer
      * @param $event_id integer
      * @param $period_id integer
@@ -1583,7 +1583,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
     }
 
     /**
-     * Function Get Leagues 
+     * Function Get Leagues
      * @param $league_id integer
      * @param $sport_id integer
      * @return data array
@@ -1606,7 +1606,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
     }
 
     /**
-     * Function Get Sports 
+     * Function Get Sports
      * @param $sport_id integer
      * @return data array
     */
@@ -1621,7 +1621,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
     }
 
     /**
-     * Function Get Default League 
+     * Function Get Default League
      * @return data array
     */
     public function getDefaultLeague(){
@@ -1705,10 +1705,10 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
 
 
     public function getOddsData(Request $request){
-        
+
         $currentDate = Carbon::now('America/New_York');
 
-        
+
         $sport_id = $request->sport_id ?? null;
         $league = $request->league ?? null;
         $week = $request->week ?? null;
@@ -1725,14 +1725,14 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
             // Last week: From two weeks ago Tuesday at midnight to last week's Tuesday at midnight
             $startOfWeek = $currentDate->startOfWeek()->copy()->addDay()->startOfDay()->subWeek()->startOfDay(); // Two Tuesdays ago at midnight
             $endOfWeek = $startOfWeek->copy()->addWeek(); // Last Tuesday at midnight
-        } 
-        else if ($week == 'current') {            
+        }
+        else if ($week == 'current') {
             // Current week: From the last Tuesday at midnight to the next Tuesday at midnight
-            $startOfWeek = $currentDate->is(Carbon::TUESDAY) 
+            $startOfWeek = $currentDate->is(Carbon::TUESDAY)
                 ? $currentDate->copy()->startOfDay() // Today (Tuesday) at midnight
                 : $currentDate->startOfWeek()->copy()->addDay()->startOfDay(); // Last Tuesday at midnight
             $endOfWeek = $startOfWeek->copy()->addWeek(); // Next Tuesday at midnight
-        } 
+        }
         else if ($week == 'next') {
             // Next week: From next Tuesday at midnight to the Tuesday after that at midnight
             $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY)->startOfDay(); // Next Tuesday at midnight
@@ -1742,24 +1742,24 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
             // Yesterday: One day before today
             $startOfWeek = $currentDate->copy()->subDay()->startOfDay()->addHours(9); // 9:00 AM yesterday
             $endOfWeek = $currentDate->copy()->subDay()->addDay()->startOfDay()->addHours(3); // 3:00 AM today
-        } 
+        }
         else if ($week == 'today') {
             // Today: From 9:00 a.m. to 3:00 a.m. the next day
             $startOfWeek = $currentDate->copy()->startOfDay()->addHours(9); // 9:00 a.m. today
             $endOfWeek = $currentDate->copy()->addDay()->startOfDay()->addHours(3); // 3:00 a.m. next day
-        } 
+        }
         else if ($week == 'tomorrow') {
            // Tomorrow: From 9:00 AM tomorrow to 3:00 AM the day after tomorrow
             $startOfWeek = $currentDate->copy()->addDay()->startOfDay()->addHours(9); // 9:00 AM tomorrow
             $endOfWeek = $currentDate->copy()->addDays(2)->startOfDay()->addHours(3); // 3:00 AM the day after tomorrow
-        } 
+        }
          else {
             // If no week is specified or an invalid value is passed
             $startOfWeek = null;
             $endOfWeek = null;
         }
 
-        
+
         // NCAAB: merge odds from sportsbooks 52 and 158 (same as inmate exchange)
         if ($sport_id === '2' && $league === 'NCAAB') {
             $odds52 = $this->displayOddsDetails(4, 2, 52, false);
@@ -1806,7 +1806,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         }
         if ($sport_id === '0'  && $league === null) {
             // dd($currentDate);
-            return view('pages.odds.details', 
+            return view('pages.odds.details',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek,
@@ -1815,21 +1815,21 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         );
         }
         else if ($league === 'finals') {
-            return view('pages.odds.finals', 
+            return view('pages.odds.finals',
             [
                 'odds' => $odds, 'selected_date' => $request->selected_date
             ]
         );
         }
          else if ($league === 'finals_nhl') {
-            return view('pages.odds.finals_nhl', 
+            return view('pages.odds.finals_nhl',
             [
                 'odds' => $odds, 'selected_date' => $request->selected_date
             ]
         );
         }
-        else if ($sport_id === '1' && $league === null) {    
-            return view('pages.odds.details_football', 
+        else if ($sport_id === '1' && $league === null) {
+            return view('pages.odds.details_football',
             [
                 'odds' => $odds,
                          'startOfWeek' => $startOfWeek,
@@ -1838,7 +1838,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         );
         }
         // else if ($sport_id === '1' && $league === null) {
-        //     return view('pages.odds.details_football', 
+        //     return view('pages.odds.details_football',
         //     [
         //         'odds' => $odds,
         //         'startOfWeek' => $startOfWeek,
@@ -1847,7 +1847,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         // );
         // }
         else if ($sport_id === '1'  && $league === 'NFL') {
-            return view('pages.odds.details_football_nfl', 
+            return view('pages.odds.details_football_nfl',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek,
@@ -1856,7 +1856,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         );
         }
         else if ($sport_id === '1'  && $league === 'NCAAF') {
-            return view('pages.odds.details_football_ncaaf', 
+            return view('pages.odds.details_football_ncaaf',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek,
@@ -1864,8 +1864,8 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
             ]
         );
         }
-        else if ($sport_id === '2'  && $league === null) {    
-            return view('pages.odds.details_basketball', 
+        else if ($sport_id === '2'  && $league === null) {
+            return view('pages.odds.details_basketball',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek
@@ -1873,7 +1873,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         );
         }
         else if ($sport_id === '2'  && $league === 'NBA') {
-            return view('pages.odds.details_basketball_nba', 
+            return view('pages.odds.details_basketball_nba',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek
@@ -1881,7 +1881,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         );
         }
         else if ($sport_id === '2'  && $league === 'NCAAB') {
-            return view('pages.odds.details_basketball_ncaab', 
+            return view('pages.odds.details_basketball_ncaab',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek
@@ -1889,7 +1889,7 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         );
         }
         else if ($sport_id === '2'  && $league === 'WNBA') {
-            return view('pages.odds.details_basketball_wnba', 
+            return view('pages.odds.details_basketball_wnba',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek
@@ -1898,14 +1898,14 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
         }
         else{
             // dd($odds);
-            return view('pages.odds.details_old', 
+            return view('pages.odds.details_old',
             [
                 'odds' => $odds,
                 'startOfWeek' => $startOfWeek
             ]
         );
         }
-        
+
     }
     public function get_current_score($odd, $qt1 = 0, $qt2 = 0, $qt3 = 0, $qt4 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $top6 = 0, $top7 = 0, $top8 = 0, $top9 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0, $bot6 = 0, $bot7 = 0, $bot8 = 0, $bot9 = 0, $gamecurrentperiod = '', $current_away_score = 0, $current_home_score = 0, $ht_period = 0, $current_time ='')
     {
@@ -1914,9 +1914,9 @@ $latest_period_name = '';
 
 if (!empty($periods)) {
     $last_period = end($periods);
-   
+
     $latest_period_name =  substr($last_period->name, 0, 3);
-    
+
 }
         foreach(json_decode($odd->period_summary) as $game_period):
             if((int)$odd->league_id == 4 || (int)$odd->league_id == 17):
@@ -1936,74 +1936,74 @@ if (!empty($periods)) {
                                 $top1 = $game_period->away_score;
                                 // $gamecurrentperiod = '1ST';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                $current_time = substr($game_period->name, 0, 3);
                                 $ht_period = 0;
                             break;
                         case 'TOP 2ND':
                                 $top2 = $game_period->away_score;
                                 // $gamecurrentperiod = '2ND';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
                             break;
                         case 'TOP 3RD':
                                 $top3 = $game_period->away_score;
                                 // $gamecurrentperiod = '3RD';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
                             break;
                         case 'TOP 4TH':
                                 $top4 = $game_period->away_score;
                                 // $gamecurrentperiod = '4TH';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
                             break;
                         case 'TOP 5TH':
                                 $top5 = $game_period->away_score;
                                 // $gamecurrentperiod = '5TH';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
                             break;
                         case 'TOP 6TH':
                                 $top6 = $game_period->away_score;
                                 // $gamecurrentperiod = '6TH';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
                             break;
                         case 'TOP 7TH':
                                 $top7 = $game_period->away_score;
                                 // $gamecurrentperiod = '7TH';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
-                            break;  
+                            break;
                         case 'TOP 8TH':
                                 $top8 = $game_period->away_score;
                                 // $gamecurrentperiod = '8TH';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
-                            break;  
+                            break;
                         case 'TOP 9TH':
                                 $top9 = $game_period->away_score;
                                 // $gamecurrentperiod = '9TH';
                                 $gamecurrentperiod = $game_period->name;
-                                $current_away_score = $game_period->away_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_away_score = $game_period->away_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 0;
-                            break;  
+                            break;
                     endswitch;
 
                 else:
@@ -2012,71 +2012,71 @@ if (!empty($periods)) {
                                 // $gamecurrentperiod = '1ST';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot1 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                         case 'BOT 2ND':
                                 // $gamecurrentperiod = '2ND';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot2 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                         case 'BOT 3RD':
                                 // $gamecurrentperiod = '3RD';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot3 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                         case 'BOT 4TH':
                                 // $gamecurrentperiod = '4TH';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot4 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                         case 'BOT 5TH':
                                 // $gamecurrentperiod = '5TH';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot5 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                                  $ht_period = 1;
                             break;
                         case 'BOT 6TH':
                                 // $gamecurrentperiod = '6TH';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot6 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                         case 'BOT 7TH':
                                 // $gamecurrentperiod = '7TH';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot7 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                         case 'BOT 8TH':
                                 // $gamecurrentperiod = '8TH';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot8 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                         case 'BOT 9TH':
                                 // $gamecurrentperiod = '9TH';
                                 $gamecurrentperiod = $game_period->name;
                                 $bot9 = $game_period->home_score;
-                                $current_home_score = $game_period->home_score; 
-                                 $current_time = substr($game_period->name, 0, 3); 
+                                $current_home_score = $game_period->home_score;
+                                 $current_time = substr($game_period->name, 0, 3);
                             break;
                     endswitch;
                 endif;
 
             elseif(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
-                
+
                 if(strtoupper($game_period->name) == '1ST Q'):
                     $gamecurrentperiod = $game_period->name;
                     if($odd->side == 'AWAY'):
@@ -2119,13 +2119,13 @@ if (!empty($periods)) {
                 else{
                     $odd['isHt'] =  1;
                 }
-             
+
                 endif;
 
             elseif((int)$odd->league_id == 7):
                 $gamecurrentperiod = $game_period->name;
                 if((int)$game_period->period_id == 230):
-                    
+
                     if($odd->rot == $odd->away_rot):
                       $q1 = $game_period->away_score;
                         $odd['isHt'] =  1;
@@ -2133,9 +2133,9 @@ if (!empty($periods)) {
                          $q1 = $game_period->home_score;
                     endif;
                     $odd['isHt'] =  1;
-                
+
                  elseif((int)$game_period->period_id == 231):
-                    
+
                     if($odd->rot == $odd->away_rot):
                       $q2 = $game_period->away_score;
                         $odd['isHt'] =  1;
@@ -2145,7 +2145,7 @@ if (!empty($periods)) {
                     $odd['isHt'] =  1;
 
                       elseif((int)$game_period->period_id == 232):
-                    
+
                     if($odd->rot == $odd->away_rot):
                       $q3 = $game_period->away_score;
                         $odd['isHt'] =  1;
@@ -2155,7 +2155,7 @@ if (!empty($periods)) {
                     $odd['isHt'] =  1;
                 endif;
 
-            elseif(in_array((int)$odd->league_id, array(9, 10, 14))): 
+            elseif(in_array((int)$odd->league_id, array(9, 10, 14))):
                 $gamecurrentperiod = $game_period->name;
                 if((int)$game_period->period_id == 240):
                     if($odd->rot == $odd->away_rot):
@@ -2201,7 +2201,7 @@ if (!empty($periods)) {
         endif;
 
         if(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
-         
+
             $odd['current_score'] = ($qt1 + $qt2  + $qt3  + $qt4 ) ;
             $odd['current_period'] = $gamecurrentperiod;
             if (in_array($latest_period_name, ['1st Q', '2nd Q']))
@@ -2213,7 +2213,7 @@ if (!empty($periods)) {
             }
         endif;
     }
-    
+
     /*
      * Function Process Half Time Score
     */
@@ -2285,7 +2285,7 @@ if (!empty($periods)) {
                     else:
                         $qt2 = $game_period->home_score;
                     endif;
-                    
+
                 endif;
                 $odd['half_time_score'] = $qt1 +$qt2  ;
             elseif((int)$odd->league_id == 7):
@@ -2298,7 +2298,7 @@ if (!empty($periods)) {
                     endif;
                 endif;
 
-            elseif(in_array((int)$odd->league_id, array(9, 10, 14))): 
+            elseif(in_array((int)$odd->league_id, array(9, 10, 14))):
 
                 if((int)$game_period->period_id == 240):
                     if($odd->rot == $odd->away_rot):
@@ -2313,13 +2313,13 @@ if (!empty($periods)) {
         endforeach;
 
         if((int)$odd->league_id == 5):
-            
+
             if($odd->side == 'AWAY'):
                 $odd['half_time_score'] = ((int)$top1 + (int)$top2 + (int)$top3 + (int)$top4 + (int)$top5);
-             
+
             else:
                 $odd['half_time_score'] = ((int)$bot1 + (int)$bot2 + (int)$bot3 + (int)$bot4 + (int)$bot5);
-    
+
             endif;
         endif;
 

@@ -59,7 +59,7 @@ class StoreOddsDetails extends Command
     public function storeUpdatedOddsData()
     {
         $this->info("Generating latest odds and scores details...");
-    
+
         $current_odds_data = [];
         $open_odds_data = [];
         foreach ($this->sports_list as $key => $sport) {
@@ -68,14 +68,14 @@ class StoreOddsDetails extends Command
             if (isset($odds->data)) {
                 array_push($current_odds_data, $odds->data);
             }
-    
+
             // Fetch open odds
             $open_odds = $this->getOpenSportsLinesAllBooks($key);
             if (isset($open_odds->data)) {
                 array_push($open_odds_data, $open_odds->data);
             }
         }
-    
+
         $this->info("Storing odds and scores details into database...");
         $currentTime = now();
         $currentHour = $currentTime->hour;
@@ -90,7 +90,7 @@ class StoreOddsDetails extends Command
             $this->storeLastHourValue($this->last_hour_details);
             // \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
         }
-    
+
         // Additional scores task for specific time range and minutes
         if ($this->isAllowedScoreTime($currentTime)) {
             $this->info("Storing scores details...");
@@ -98,10 +98,10 @@ class StoreOddsDetails extends Command
             $this->storeScoresDetails(is_object($scoresRetry) && isset($scoresRetry->data) ? $scoresRetry->data : []);
             // \Log::info("Scores stored at {$currentTime->format('H:i')}");
         }
-    
+
         $this->info("Process completed successfully.");
     }
-    
+
     /**
      * Determine if the task should run for odds and open odds.
      */
@@ -114,10 +114,10 @@ class StoreOddsDetails extends Command
             // 10 AM through 10 PM: Every 20 minutes
             return $minute % 20 === 0;
         }
-    
+
         return false;
     }
-    
+
     /**
      * Determine if the task should run for scores.
      */
@@ -126,15 +126,15 @@ class StoreOddsDetails extends Command
         // Define the time range (9:00 AM to 3:00 AM)
         $startTime = now()->setTime(9, 0);
         $endTime = now()->addDay()->setTime(3, 0);
-    
+
         // Define allowed minutes
         $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
-    
+
         // Check if the current time is within the allowed range and minutes
         return $currentTime->between($startTime, $endTime) &&
                in_array($currentTime->format('i'), $allowedMinutes);
     }
-    
+
     public function getCurrentSportsLines($sport = null, $event_id = null)
     {
         $get_token_details = $this->requestResponse->get_access_token();
@@ -258,14 +258,14 @@ class StoreOddsDetails extends Command
 
     /**
      * Function Store Odds Details
-     * @param $odds array 
+     * @param $odds array
      *
     */
     public function storeOddsDetails($odds = array())
     {
         //try
         $odds_details = array();
-        
+
         if (count($odds) > 0) {
             // Loop for each Odds data
             foreach ($odds as $odd) {
@@ -366,7 +366,7 @@ class StoreOddsDetails extends Command
                                                                 $data['sportsbook'] = $participant_team->event_value->sportsbook ?? null;
                                                                 $data['no_line'] = $participant_team->event_value->no_line ?? null;
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
-                                                                
+
                                                                 // Add the data to the odds_details array
                                                                 // if (
                                                                 //     is_null($data['game']) ||
@@ -381,7 +381,7 @@ class StoreOddsDetails extends Command
                                                                 $event_date_time = strtotime($data['event_datetime_input']);
                                                                 $diff = round(($event_date_time - $current_date_time) / 3600);
                                                                 if ($diff >= 1):
-                                                                    array_push($this->last_hour_details, 
+                                                                    array_push($this->last_hour_details,
                                                                         array(
                                                                             'event_id'          => $data['event_id'],
                                                                             'rot'               => $data['rot'],
@@ -492,7 +492,7 @@ class StoreOddsDetails extends Command
                                                                 $data['total'] = $participant_team->event_value->total ?? null;
                                                                 $data['match'] = $participant_team->event_value->match ?? null;
                                                                 $data['strokes'] = $participant_team->event_value->strokes ?? null;
-                                               
+
                                                                 $data['matchup'] = $participant_team->event_value->matchup ?? null;
                                                                 $data['rounds'] = $participant_team->event_value->rounds ?? null;
                                                                 $data['rounds_price'] = $participant_team->event_value->rounds_price ?? null;
@@ -514,8 +514,8 @@ class StoreOddsDetails extends Command
                                                                 $data['no_line'] = $participant_team->event_value->no_line ?? null;
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
 
-                                                               
-                                                               
+
+
                                                                 // if (
                                                                 //     is_null($data['game']) ||
                                                                 //     trim((string) $data['game']) === '' ||
@@ -525,7 +525,7 @@ class StoreOddsDetails extends Command
                                                                 // }
                                                                  // Prepare the upsert data
                                                                 $odds_details[] = $data;
-                                                                
+
                                                                 // Perform upsert in batches
                                                                 if (count($odds_details) == 1000) {
                                                                     OpenOdds::upsert($odds_details, ['event_id', 'rot', 'team_id'], array_keys($data));
@@ -553,7 +553,7 @@ class StoreOddsDetails extends Command
 
         /**
          * Function Store Scores Details
-         * @param $scores array 
+         * @param $scores array
          *
         */
     }
@@ -561,14 +561,14 @@ class StoreOddsDetails extends Command
     public function storeScoresDetails($scores = array())
     {
         $scores_details = array();
-        
+
         if(count($scores) > 0):
             foreach($scores as $score_data):
                 // Skip if both scores are null
                 // if (is_null($score_data->home_score) && is_null($score_data->away_score)) {
                 //     continue;
                 // }
-    
+
                 $data = array();
                 $data['event_id'] = $score_data->id ?? null;
                 $data['league_id'] = $score_data->league_id ?? null;
@@ -584,21 +584,21 @@ class StoreOddsDetails extends Command
                 $data['period_id'] = $score_data->period_id ?? null;
                 $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
                 $data['created_at'] = date('Y-m-d H:i:s');
-    
+
                 array_push($scores_details, $data);
-    
+
                 if(count($scores_details) == 1000):
                     $this->upsertScores($scores_details);
                     $scores_details = array();
                 endif;
             endforeach;
         endif;
-    
+
         if(count($scores_details) > 0):
             $this->upsertScores($scores_details);
         endif;
     }
-    
+
 
     private function upsertScores($scores_details)
     {
@@ -609,7 +609,7 @@ class StoreOddsDetails extends Command
         );
     }
 
-    public function storeLastHourValue($last_hour_details = array()) 
+    public function storeLastHourValue($last_hour_details = array())
     {
         if(count($last_hour_details) > 0):
             LastHour::upsert($last_hour_details, ['event_id','rot'], ['event_id', 'rot', 'last_hour_value', 'created_at']);
