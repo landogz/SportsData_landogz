@@ -4,7 +4,7 @@
             display: none !important;
         }
     }
- 
+
 select {
    -webkit-appearance:none;
    -moz-appearance:none;
@@ -86,33 +86,33 @@ select option:disabled {
         display: flex !important;
         align-items: center !important;
     }
-    
+
     .mainmenu {
         margin-top: 0 !important;
         width: 100%;
     }
-    
+
     .navbar-nav {
         flex-direction: column;
         align-items: flex-start !important;
         width: 100%;
     }
-    
+
     /* Hide vertical dividers on mobile */
     .navbar-nav .nav-item.nav-divider-item {
         display: none !important;
     }
-    
+
     .navbar-nav .nav-item {
         width: 100%;
         margin-right: 0 !important;
         margin-bottom: 10px;
     }
-    
+
     .navbar-nav .nav-item:last-child {
         margin-bottom: 0;
     }
-    
+
     .navbar-nav .nav-item > div {
         width: 100%;
     }
@@ -123,7 +123,7 @@ select option:disabled {
         flex-direction: column;
         align-items: flex-start !important;
     }
-    
+
     .navbar-nav .nav-item .select {
         width: 100%;
         margin-bottom: 10px;
@@ -178,12 +178,12 @@ select option:disabled {
                                         </div>
                                     </div>
                                 </li>
-                                
+
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
-                                
+
                                 <!-- CFB PLAYOFFS -->
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -196,12 +196,12 @@ select option:disabled {
                                         <div style="font-size: 20px; line-height: 1; margin-top: 8px;">🏈</div>
                                     </div>
                                 </li>
-                                
+
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
-                                
+
                                 <!-- CBB MADNESS -->
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -214,12 +214,12 @@ select option:disabled {
                                         <div style="font-size: 20px; line-height: 1; margin-top: 8px;">🏀</div>
                                     </div>
                                 </li>
-                                
+
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
-                                
+
                                 <!-- NBA FASTBREAK -->
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -234,12 +234,12 @@ select option:disabled {
                                         </div>
                                     </div>
                                 </li>
-                                
+
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
-                                
+
                                 <!-- NFL TOUCHDOWN -->
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -254,12 +254,12 @@ select option:disabled {
                                         </div>
                                     </div>
                                 </li>
-                                
+
                                 <!-- Vertical Divider -->
                                 <li class="nav-item nav-divider-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="width: 1px; height: 60px; background-color: #ffffff; opacity: 0.3;"></div>
                                 </li>
-                                
+
                                 <li class="nav-item" style="display: flex; align-items: center;margin-right:10px">
                                     <div class="select">
                                        <select name="format" id="format" onchange="handleSelection(this)">
@@ -283,7 +283,7 @@ select option:disabled {
                                           <option value="WNBA4core" onclick="{{url('wnba4core')}}">WBA 4 CORE</option>
                                        </select>
                                     </div>
-                                </li>  
+                                </li>
                             </ul>
                         </div>
                       </nav>
@@ -332,7 +332,7 @@ select option:disabled {
     //     navbarToggler.addEventListener('click', function() {
     //         // Toggle the show class
     //         navbarCollapse.classList.toggle('show');
-            
+
     //         // Update aria-expanded
     //         const isExpanded = navbarCollapse.classList.contains('show');
     //         this.setAttribute('aria-expanded', isExpanded);
@@ -349,9 +349,9 @@ select option:disabled {
 
     //     // Close menu when clicking outside
     //     document.addEventListener('click', function(event) {
-    //         const isClickInside = navbarToggler.contains(event.target) || 
+    //         const isClickInside = navbarToggler.contains(event.target) ||
     //                             navbarCollapse.contains(event.target);
-            
+
     //         if (!isClickInside && navbarCollapse.classList.contains('show')) {
     //             navbarCollapse.classList.remove('show');
     //             navbarToggler.setAttribute('aria-expanded', 'false');

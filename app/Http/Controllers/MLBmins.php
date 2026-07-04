@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 class MLBmins extends Controller
 {
 public function index(){
-    
+
 
 //         // Check if the user is authenticated
 //         if (!Auth::check()) {
@@ -28,7 +28,7 @@ public function index(){
 //     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
 //     ->where('mlbmins.game', 'today') // Additional condition on 'game yday/today'
 //     ->orderBy('mlbmins.Game_Number') // Order by Game_Number
-//     ->get(); 
+//     ->get();
 
 //   //dd($combinedData);
 //         return view('pages.mlb', compact('combinedData'));

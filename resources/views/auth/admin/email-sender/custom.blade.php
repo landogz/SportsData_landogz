@@ -332,12 +332,9 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
             <div id="emailFragmentRomperRoom" class="email-fragment-panel" style="display:none;">
               {!! view('emails.romper-room.preview-fragment', ['resultsCenter' => $resultsCenter ?? null])->render() !!}
             </div>
-          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
 <div id="emailCustomLoadingOverlay" class="email-custom-loading-overlay" aria-hidden="true">
   <div id="emailCustomLoadingBox" class="email-custom-loading-box">
@@ -1344,11 +1341,7 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
           syncHeaderGreetingDateToNow();
         }
         serializePreviewBody();
-
         try {
-          sendBtn.disabled = true;
-          updateRecipientsUI();
-
           showLoading('Sending email... please wait');
 
           const actionUrl = sendForm.getAttribute('action');

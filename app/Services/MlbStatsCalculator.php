@@ -183,7 +183,6 @@ class MlbStatsCalculator
             $row[$g . '_aw_w'] = 0;
             $row[$g . '_aw_l'] = 0;
         }
-
         return $row;
     }
 }

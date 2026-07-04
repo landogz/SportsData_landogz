@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 use App\Models\ApiDetails;
-class RequestResponse 
+class RequestResponse
 {
     public function __construct()
     {
@@ -41,7 +41,7 @@ class RequestResponse
     {
         // Try to connect
         try {
-            
+
             $response = $this->client->get($url, $headers);
 
         } catch(\Exception $e) {
@@ -49,7 +49,7 @@ class RequestResponse
 
             return false;
         }
-        
+
         // Return response if we've connected
         return $response;
     }
@@ -66,7 +66,7 @@ class RequestResponse
     {
         // Try to connect
         try {
-            
+
             $response = $this->client->post($url, $headers);
 
         } catch(\Exception $e) {
@@ -74,7 +74,7 @@ class RequestResponse
 
             return false;
         }
-        
+
         // Return response if we've connected
         return $response;
     }
@@ -151,7 +151,7 @@ class RequestResponse
                             'Accept'     => 'application/json',)
                         );
         $params['form_params'] = array(
-                                    'username'=> $api_details->username, 
+                                    'username'=> $api_details->username,
                                     'password' => $api_details->password,
                                     'grant_type' => $api_details->grant_type,
                                     'client_id' => $api_details->client_id,

@@ -53,14 +53,14 @@ class AuthLoginRegisterController extends Controller
         $messages = [
             'email.unique' => 'The email address is already registered. Please use a different email.',
         ];
-    
+
         // Validate request data with custom error messages
         $request->validate([
             'name' => 'required|string|max:250',
             'email' => 'required|email|max:250|unique:users',
             'password' => 'required|min:8|confirmed'
         ], $messages);
-    
+
         // Create the user
         User::create([
             'name' => $request->name,
@@ -78,12 +78,12 @@ class AuthLoginRegisterController extends Controller
                 'ip_address' => $request->ip(),
             ]
         );
-    
+
         // Log the user in
         // $credentials = $request->only('email', 'password');
         // Auth::attempt($credentials);
         // $request->session()->regenerate();
-    
+
         // Redirect with success message and redirect parameter
         $redirectUrl = route('login');
         if ($request->input('redirect')) {
@@ -92,7 +92,7 @@ class AuthLoginRegisterController extends Controller
         return redirect($redirectUrl)
             ->withSuccess('You have successfully registered and logged in!');
     }
-    
+
 
     /**
      * Display a login form.
@@ -121,10 +121,10 @@ class AuthLoginRegisterController extends Controller
             $redirectUrl = $user->privilege === 'User' ? route('home') : route('dashboard');
             return redirect()->to($redirectUrl);
         }
-    
+
         return view('auth.login');
     }
- 
+
 
     // public function nba4()
     // {
@@ -132,12 +132,12 @@ class AuthLoginRegisterController extends Controller
     //     {
     //     return view('auth.admin.nba4');
     //     }
-        
+
     //     return redirect()->route('login')
     //         ->withErrors([
     //         'email' => 'Please login to access the dashboard.',
     //     ])->onlyInput('email');
-    // } 
+    // }
 
     /**
      * Authenticate the user.
@@ -159,15 +159,15 @@ class AuthLoginRegisterController extends Controller
 
         // Check if remember me is checked
         $remember = $request->has('remember') && ($request->input('remember') == 'true' || $request->input('remember') === true);
-        
+
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
-    
+
             // If remember me is checked, extend session lifetime to 30 days (43200 minutes)
             if ($remember) {
                 config(['session.lifetime' => 43200]); // 30 days in minutes
             }
-    
+
             /** @var \App\Models\User|null $user */
             $user = Auth::user();
 
@@ -181,11 +181,8 @@ class AuthLoginRegisterController extends Controller
             // Store latest login IP address
             $user->ip_address = $request->ip();
             $user->save();
-            
+
             // Determine redirect URL (use provided redirect or fallback)
-            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('home') : route('dashboard'));
-            
-            // Prepare response with extended cookie if remember me is checked
             $response = null;
             if ($remember) {
                 // Create a cookie that lasts 30 days
@@ -201,7 +198,7 @@ class AuthLoginRegisterController extends Controller
                     config('session.same_site')
                 );
             }
-            
+
             // Handle AJAX requests
             if ($request->ajax()) {
                 $jsonResponse = response()->json([
@@ -211,7 +208,7 @@ class AuthLoginRegisterController extends Controller
                 ]);
                 return $remember ? $jsonResponse->withCookie($cookie) : $jsonResponse;
             }
-            
+
             // Redirect with success message
             $redirectResponse = redirect()->to($redirectUrl)->with('success', 'You have successfully logged in!');
             return $remember ? $redirectResponse->withCookie($cookie) : $redirectResponse;
@@ -229,8 +226,8 @@ class AuthLoginRegisterController extends Controller
         return back()->withErrors([
             'email' => 'Your provided credentials do not match in our records.',
         ])->onlyInput('email');
-    } 
-    
+    }
+
     /**
      * Display a dashboard to authenticated users.
      *
@@ -266,12 +263,12 @@ $teamsData = DB::table('teams')
 
         return view('auth.dashboard', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
         public function mlbsettings()
     {
@@ -294,12 +291,12 @@ $teamsData = DB::table('teams')
 
         return view('pages.mlbadmin', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
 
     public function nflsettings()
@@ -322,12 +319,12 @@ $teamsData = DB::table('teams')
 
         return view('pages.nfladmin', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
 
     public function cfbsettings()
@@ -344,12 +341,12 @@ $teamsData = DB::table('teams')
 
         return view('pages.cfbadmin', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
     public function cbbsettings()
     {
@@ -370,13 +367,13 @@ $teamsData = DB::table('teams')
 
         return view('pages.cbbadmin', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
-    
+    }
+
     public function spotlight_alltime()
     {
         if(Auth::check())
@@ -387,15 +384,15 @@ $teamsData = DB::table('teams')
             ->where('league_id', 2)
             ->orderBy('team_fullname', 'asc')
             ->get();
-           
+
         return view('pages.spotlight_alltime', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
     public function twominutes_overall()
     {
@@ -407,15 +404,15 @@ $teamsData = DB::table('teams')
             ->where('league_id', 2)
             ->orderBy('team_fullname', 'asc')
             ->get();
-           
+
         return view('pages.2minutes', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
     public function fourcore_football()
     {
@@ -485,10 +482,10 @@ $teamsData = DB::table('teams')
             ->where('league_id', 2)
             ->orderBy('team_fullname', 'asc')
             ->get();
-           
+
         return view('pages.sdxperts', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
@@ -506,10 +503,10 @@ $teamsData = DB::table('teams')
             ->where('league_id', 2)
             ->orderBy('team_fullname', 'asc')
             ->get();
-           
+
         return view('pages.marquee', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
@@ -528,15 +525,15 @@ $teamsData = DB::table('teams')
             ->where('league_id', 2)
             ->orderBy('team_fullname', 'asc')
             ->get();
-           
+
         return view('pages.alltime', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
     public function alltime_mlb()
     {
@@ -548,15 +545,15 @@ $teamsData = DB::table('teams')
             ->where('league_id', 2)
             ->orderBy('team_fullname', 'asc')
             ->get();
-           
+
         return view('pages.alltime-mlb', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
         public function nflsousettings()
     {
@@ -578,17 +575,17 @@ $teamsData = DB::table('teams')
 
         return view('pages.nflsousettings', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
         public function cfbsousettings()
     {
         if(Auth::check())
-        { 
+        {
               $teamsData = DB::table('teams')
             ->where('sport_id', 1)
             ->where('league_id', 2)
@@ -599,17 +596,17 @@ $teamsData = DB::table('teams')
 
         return view('pages.cfbsousettings', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
     public function cbbsousettings()
     {
         if(Auth::check())
-        { 
+        {
               $teamsData = DB::table('teams')
             ->where(function($query) {
                 $query->where('sport_id', 2)
@@ -625,19 +622,19 @@ $teamsData = DB::table('teams')
 
         return view('pages.cbbsousettings', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
+    }
 
 
         public function sousettings()
     {
         if(Auth::check())
         {
-          
+
             $teamsData = DB::table('teams')
     ->where(function($query) {
         $query->where('sport_id', 2)
@@ -654,13 +651,13 @@ $teamsData = DB::table('teams')
 
         return view('auth.sousettings', compact('teamsData'));
         }
-        
+
         return redirect()->route('login')
             ->withErrors([
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
-    } 
-    
+    }
+
     /**
      * Log out the user from application.
      *
@@ -730,5 +727,5 @@ $teamsData = DB::table('teams')
 
         return redirect()->route('change-password')
             ->withSuccess('Password changed successfully!');
-    }    
+    }
 }
