@@ -177,7 +177,7 @@ Route::prefix('api/v1/wnba4core')->middleware('auth')->name('api.v1.wnba4core.')
 });
 
 Route::get('/mlb2mins', 'MLBmins@index');
-Route::get('/picks', [App\Http\Controllers\Picks\PicksPageController::class, 'index'])->name('picks.index');
+Route::get('/picks', [App\Http\Controllers\PicksController::class, 'index'])->name('picks.index');
 Route::post('/api/v1/picks/grading', [App\Http\Controllers\Api\Picks\PicksGradingController::class, 'datatable'])->name('api.v1.picks.grading');
 Route::get('/mlb2026', 'MLBmins@indexTest')->name('mlb2mins-test.index');
 Route::get('/mlb2026-matrix', [\App\Http\Controllers\Mlb2026Matrix\Mlb2026MatrixOverviewController::class, 'index'])->name('mlb2026-matrix.overview');
