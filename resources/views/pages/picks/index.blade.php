@@ -79,7 +79,7 @@
                                                 </label>
                                                 <div class="price-info">
                                                     <div class="price-type">Pay After Win: </div>
-                                                    <div class="price-amount">$56.00</div>
+                                                    <div class="price-amount">{{ $detailed_pick->price }}</div>
                                                 </div>
                                             </div>
                                             <div class="pricing-option" onclick="selectOption(this, 'pre-paid')">
@@ -89,7 +89,7 @@
                                                 </label>
                                                 <div class="price-info">
                                                     <div class="price-type">Discount Pre-paid: </div>
-                                                    <div class="price-amount highlight">$44.00</div>
+                                                    <div class="price-amount highlight">{{ $detailed_pick->discountedPrepaidPrice }}</div>
                                                 </div>
                                             </div>
                                         </div>
