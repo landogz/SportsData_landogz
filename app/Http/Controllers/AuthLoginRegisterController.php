@@ -183,6 +183,7 @@ class AuthLoginRegisterController extends Controller
             $user->save();
 
             // Determine redirect URL (use provided redirect or fallback)
+            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('home') : route('dashboard'));
             $response = null;
             if ($remember) {
                 // Create a cookie that lasts 30 days

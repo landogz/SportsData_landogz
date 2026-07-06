@@ -59,7 +59,7 @@
                                     </div>
                                     <div class="card-body">
                                         <p class="expert-pick-text">
-                                            {!! $detailed_pick->teaser !!}
+                                            {!! trim($detailed_pick->teaser ?? '') !== '' ? $detailed_pick->teaser : $detailed_pick->body !!}
                                         </p>
                                     </div>
                                     <div class="pricing-row">
