@@ -8,4 +8,17 @@ use Illuminate\Database\Eloquent\Model;
 class Teams extends Model
 {
     use HasFactory;
+
+    protected $table = 'teams';
+
+    protected $fillable = [
+        'team_id',
+        'sport_id',
+        'league_id',
+        'team_name',
+        'team_abbreviation',
+        'team_fullname',
+        'team_information',
+        'logo',
+    ];
 }
