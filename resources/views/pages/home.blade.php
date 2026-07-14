@@ -2274,62 +2274,64 @@ function formatDateToMMDD(dateString) {
 				$('#league_img').attr('src', '/img/logos/' +  data.sport_image).on('error', function() {
 					console.error('Error loading maincapper image:', '/img/logos/' +  data.sport_image);
 				});
-				$('#teamhome').attr('src', '/img/'+ data.location +'' +data.homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.location +'/' +data.homeImage);
+				// Team logos resolved server-side from the local `teams` table by team_id
+				// (see ProxyController@attachTeamLogos), with the external path as fallback.
+				$('#teamhome').attr('src', data.mainHomeLogo).on('error', function() {
+					console.error('Error loading team logo:', data.mainHomeLogo);
 				});
-				$('#teamhome2').attr('src', '/img/'+ data.loc1 +'' + data.team1homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc1 +'/' + data.team1homeImage);
+				$('#teamhome2').attr('src', data.home1Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home1Logo);
 				});
-				$('#teamhome3').attr('src', '/img/'+ data.loc2 +'' + data.team2homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc2 +'/' + data.team2homeImage);
+				$('#teamhome3').attr('src', data.home2Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home2Logo);
 				});
-				$('#teamhome4').attr('src', '/img/'+ data.loc3 +'' + data.team3homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc3 +'/' + data.team3homeImage);
+				$('#teamhome4').attr('src', data.home3Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home3Logo);
 				});
-				$('#teamhome5').attr('src', '/img/'+ data.loc4 +'' + data.team4homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc4 +'/' + data.team4homeImage);
+				$('#teamhome5').attr('src', data.home4Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home4Logo);
 				});
-				$('#teamaway').attr('src', '/img/'+ data.location +'' + data.awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.location +'/' + data.awayImage);
+				$('#teamaway').attr('src', data.mainAwayLogo).on('error', function() {
+					console.error('Error loading team logo:', data.mainAwayLogo);
 				});
-				$('#teamaway2').attr('src', '/img/'+ data.loc1 +'' + data.team1awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc1 +'/' + data.team1awayImage);
+				$('#teamaway2').attr('src', data.away1Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away1Logo);
 				});
-				$('#teamaway3').attr('src', '/img/'+ data.loc2 +'' + data.team2awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc2 +'/' + data.team2awayImage);
+				$('#teamaway3').attr('src', data.away2Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away2Logo);
 				});
-				$('#teamaway4').attr('src', '/img/'+ data.loc3 +'' + data.team3awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc3 +'/' + data.team3awayImage);
+				$('#teamaway4').attr('src', data.away3Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away3Logo);
 				});
-				$('#teamaway5').attr('src', '/img/'+ data.loc4 +'' + data.team4awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc4 +'/' + data.team4awayImage);
+				$('#teamaway5').attr('src', data.away4Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away4Logo);
 				});
 
 
 				//mobile view
-				$('#teamhome2_mobile').attr('src', '/img/'+ data.loc1 +'/' + data.team1homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc1 +'/' + data.team1homeImage);
+				$('#teamhome2_mobile').attr('src', data.home1Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home1Logo);
 				});
-				$('#teamaway2_mobile').attr('src', '/img/'+ data.loc1 +'/' + data.team1awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc1 +'/' + data.team1awayImage);
+				$('#teamaway2_mobile').attr('src', data.away1Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away1Logo);
 				});
-				$('#teamhome3_mobile').attr('src', '/img/'+ data.loc2 +'/' + data.team2homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc2 +'/' + data.team2homeImage);
+				$('#teamhome3_mobile').attr('src', data.home2Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home2Logo);
 				});
-				$('#teamaway3_mobile').attr('src', '/img/'+ data.loc2 +'/' + data.team2awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc2 +'/' + data.team2awayImage);
+				$('#teamaway3_mobile').attr('src', data.away2Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away2Logo);
 				});
-				$('#teamhome4_mobile').attr('src', '/img/'+ data.loc3 +'/' + data.team3homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc3 +'/' + data.team3homeImage);
+				$('#teamhome4_mobile').attr('src', data.home3Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home3Logo);
 				});
-				$('#teamaway4_mobile').attr('src', '/img/'+ data.loc3 +'/' + data.team3awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc3 +'/' + data.team3awayImage);
+				$('#teamaway4_mobile').attr('src', data.away3Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away3Logo);
 				});
-				$('#teamhome5_mobile').attr('src', '/img/'+ data.loc4 +'/' + data.team4homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc4 +'/' + data.team4homeImage);
+				$('#teamhome5_mobile').attr('src', data.home4Logo).on('error', function() {
+					console.error('Error loading team logo:', data.home4Logo);
 				});
-				$('#teamaway5_mobile').attr('src', '/img/'+ data.loc4 +'/' + data.team4awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/'+ data.loc4 +'/' + data.team4awayImage);
+				$('#teamaway5_mobile').attr('src', data.away4Logo).on('error', function() {
+					console.error('Error loading team logo:', data.away4Logo);
 				});
 				$('#maincapper-image2_mobile').attr('src', '/img/headshots/' + data.EcapersName1Avatar).on('error', function() {
 					console.error('Error loading maincapper image:', '/img/headshots/' + data.EcapersName1Avatar);

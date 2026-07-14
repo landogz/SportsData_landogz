@@ -19,17 +19,74 @@ class ProxyController extends Controller
         if ($response->successful()) {
             // Decode JSON data into PHP array
             $decodedData = $response->json();
-            
-            // // Access data in the array
-            // $home = $decodedData['home'];
-            // $away = $decodedData['away'];
 
-            // You can return the data or perform additional actions as needed
-            // dd( $response);
+            // Resolve each team's logo from the local `teams` table (by team_id),
+            // falling back to the external API's folder+image path when a team
+            // isn't present locally (e.g. CFL teams not imported).
+            if (is_array($decodedData)) {
+                foreach ($decodedData as &$item) {
+                    if (is_array($item)) {
+                        $this->attachTeamLogos($item);
+                    }
+                }
+                unset($item);
+            }
+
             return $decodedData;
         } else {
             // Handle request failure
             return response()->json(['error' => 'Failed to fetch data'], $response->status());
+        }
+    }
+
+    /**
+     * Inject *_logo fields into a get_featured record, resolving each slot's
+     * logo from teams.logo by team_id. Adds: mainAwayLogo, mainHomeLogo,
+     * away1Logo..away4Logo, home1Logo..home4Logo — each a web path like
+     * "/img/mlblogo/PHI.png". Falls back to the legacy "/img/{folder}{image}"
+     * construction from the external response when no local team is found.
+     */
+    private function attachTeamLogos(array &$item): void
+    {
+        // newField => [team_id field, fallback folder field, fallback image field]
+        $slots = [
+            'mainAwayLogo' => ['main_away_team_id',     'location', 'awayImage'],
+            'mainHomeLogo' => ['main_home_team_id',     'location', 'homeImage'],
+            'away1Logo'    => ['sdxteam1_away_team_id', 'loc1', 'team1awayImage'],
+            'home1Logo'    => ['sdxteam1_home_team_id', 'loc1', 'team1homeImage'],
+            'away2Logo'    => ['sdxteam2_away_team_id', 'loc2', 'team2awayImage'],
+            'home2Logo'    => ['sdxteam2_home_team_id', 'loc2', 'team2homeImage'],
+            'away3Logo'    => ['sdxteam3_away_team_id', 'loc3', 'team3awayImage'],
+            'home3Logo'    => ['sdxteam3_home_team_id', 'loc3', 'team3homeImage'],
+            'away4Logo'    => ['sdxteam4_away_team_id', 'loc4', 'team4awayImage'],
+            'home4Logo'    => ['sdxteam4_home_team_id', 'loc4', 'team4homeImage'],
+        ];
+
+        // One query for every team_id referenced in this record.
+        $teamIds = [];
+        foreach ($slots as [$idField]) {
+            if (! empty($item[$idField])) {
+                $teamIds[] = (int) $item[$idField];
+            }
+        }
+
+        $logos = $teamIds
+            ? DB::table('teams')->whereIn('team_id', array_unique($teamIds))->pluck('logo', 'team_id')
+            : collect();
+
+        foreach ($slots as $newField => [$idField, $folderField, $imageField]) {
+            $teamId = isset($item[$idField]) ? (int) $item[$idField] : 0;
+            $logo   = $teamId ? ($logos[$teamId] ?? null) : null;
+
+            if (! empty($logo)) {
+                // teams.logo is stored relative to public/ e.g. "img/mlblogo/PHI.png".
+                $item[$newField] = '/' . ltrim($logo, '/');
+            } else {
+                // Fallback to the external API's path pieces (unchanged behaviour).
+                $folder = $item[$folderField] ?? '';
+                $image  = $item[$imageField] ?? '';
+                $item[$newField] = '/img/' . $folder . $image;
+            }
         }
     }
     public function fetchData_yesterday(Request $request)
