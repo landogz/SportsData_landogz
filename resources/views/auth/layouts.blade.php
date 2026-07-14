@@ -719,6 +719,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('teams.index') }}">
+              <i class="bi bi-shield-shaded"></i>
+              <span>Edit Teams</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('email-list.index') }}">
               <i class="bi bi-envelope-at"></i>
               <span>Email List</span>

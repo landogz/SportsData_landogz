@@ -719,6 +719,14 @@ Route::get('/email-list/{emailList}/edit', [EmailListController::class, 'edit'])
 Route::put('/email-list/{emailList}', [EmailListController::class, 'update'])->name('email-list.update')->middleware('auth');
 Route::delete('/email-list/{id}', [EmailListController::class, 'destroy'])->name('email-list.destroy')->middleware('auth');
 
+// Teams CRUD (admin) — add/edit teams and upload logos
+Route::get('/teams', [TeamsController::class, 'index'])->name('teams.index')->middleware('auth');
+Route::get('/teams/create', [TeamsController::class, 'create'])->name('teams.create')->middleware('auth');
+Route::post('/teams', [TeamsController::class, 'store'])->name('teams.store')->middleware('auth');
+Route::get('/teams/{id}/edit', [TeamsController::class, 'edit'])->name('teams.edit')->middleware('auth');
+Route::put('/teams/{id}', [TeamsController::class, 'update'])->name('teams.update')->middleware('auth');
+Route::delete('/teams/{id}', [TeamsController::class, 'destroy'])->name('teams.destroy')->middleware('auth');
+
 // Email Sender (admin)
 Route::get('/email-sender', [EmailSenderController::class, 'index'])->name('email-sender.index')->middleware('auth');
 Route::post('/email-sender/send', [EmailSenderController::class, 'send'])->name('email-sender.send')->middleware('auth');

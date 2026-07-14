@@ -1,0 +1,190 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Leagues;
+use App\Models\Sports;
+use App\Models\Teams;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+
+class TeamsController extends Controller
+{
+    /**
+     * Folder (relative to public/) where uploaded logos are stored.
+     * Matches the existing convention of paths like "img/nfllogo/WAS.png"
+     * that are rendered with asset($team->logo).
+     */
+    private const LOGO_DIR = 'img/logos';
+
+    /**
+     * Display a filterable, paginated listing of teams.
+     */
+    public function index(Request $request)
+    {
+        $teams = Teams::query()
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $term = trim($request->input('q'));
+                $query->where(function ($q) use ($term) {
+                    $q->where('team_name', 'like', "%{$term}%")
+                      ->orWhere('team_fullname', 'like', "%{$term}%")
+                      ->orWhere('team_abbreviation', 'like', "%{$term}%")
+                      ->orWhere('team_id', $term);
+                });
+            })
+            ->when($request->filled('sport_id'), fn ($q) => $q->where('sport_id', $request->input('sport_id')))
+            ->when($request->filled('league_id'), fn ($q) => $q->where('league_id', $request->input('league_id')))
+            ->orderBy('team_id')
+            ->paginate(25)
+            ->appends($request->query());
+
+        return view('auth.admin.teams.index', array_merge(
+            compact('teams'),
+            $this->lookups()
+        ));
+    }
+
+    /**
+     * Show the form for creating a new team.
+     */
+    public function create()
+    {
+        $team = new Teams();
+
+        return view('auth.admin.teams.create', array_merge(
+            compact('team'),
+            $this->lookups()
+        ));
+    }
+
+    /**
+     * Store a newly created team.
+     */
+    public function store(Request $request)
+    {
+        $data = $this->validateTeam($request);
+        $data['logo'] = $this->resolveLogo($request, $data['team_id'] ?? null, $request->input('logo'));
+
+        Teams::create($data);
+
+        return redirect()->route('teams.index')
+            ->with('success', 'Team added successfully.');
+    }
+
+    /**
+     * Show the form for editing a team.
+     */
+    public function edit($id)
+    {
+        $team = Teams::findOrFail($id);
+
+        return view('auth.admin.teams.edit', array_merge(
+            compact('team'),
+            $this->lookups()
+        ));
+    }
+
+    /**
+     * Update the specified team.
+     */
+    public function update(Request $request, $id)
+    {
+        $team = Teams::findOrFail($id);
+
+        $data = $this->validateTeam($request);
+        // Keep the current logo unless a new file is uploaded or the path field changes.
+        $data['logo'] = $this->resolveLogo($request, $data['team_id'] ?? $team->team_id, $request->input('logo'), $team->logo);
+
+        $team->update($data);
+
+        return redirect()->route('teams.index')
+            ->with('success', 'Team updated successfully.');
+    }
+
+    /**
+     * Remove the specified team. (Does not delete the logo file, which may be shared.)
+     * Requires the current user's password as a safety confirmation.
+     */
+    public function destroy(Request $request, $id)
+    {
+        $request->validate([
+            'password' => 'required|string',
+        ], [
+            'password.required' => 'Your password is required to delete a team.',
+        ]);
+
+        if (! Hash::check($request->input('password'), Auth::user()->password)) {
+            return redirect()->route('teams.index')
+                ->with('error', 'Incorrect password. The team was not deleted.');
+        }
+
+        Teams::findOrFail($id)->delete();
+
+        return redirect()->route('teams.index')
+            ->with('success', 'Team removed successfully.');
+    }
+
+    /**
+     * Lookup data shared by the index/create/edit views:
+     * - $sports / $leagues : full rows for building <select> options (leagues carry sport_id for cascading)
+     * - $sportMap / $leagueMap : id => name maps for rendering labels in the listing
+     */
+    private function lookups(): array
+    {
+        $sports  = Sports::orderBy('sport_name')->get(['sport_id', 'sport_name']);
+        $leagues = Leagues::orderBy('league_name')->get(['league_id', 'league_name', 'league_abbreviation', 'sport_id']);
+
+        return [
+            'sports'    => $sports,
+            'leagues'   => $leagues,
+            'sportMap'  => $sports->pluck('sport_name', 'sport_id'),
+            'leagueMap' => $leagues->pluck('league_name', 'league_id'),
+        ];
+    }
+
+    /**
+     * Shared validation rules for create/update.
+     */
+    private function validateTeam(Request $request): array
+    {
+        return $request->validate([
+            'team_id'           => 'required|integer',
+            'sport_id'          => 'nullable|integer',
+            'league_id'         => 'nullable|integer',
+            'team_name'         => 'nullable|string|max:255',
+            'team_abbreviation' => 'nullable|string|max:255',
+            'team_fullname'     => 'nullable|string|max:255',
+            'team_information'   => 'nullable|string|max:1000',
+            'logo'              => 'nullable|string|max:255',
+            'logo_file'         => 'nullable|file|mimes:png,jpg,jpeg,gif,webp,svg|max:4096',
+        ], [
+            'logo_file.mimes' => 'Logo must be a PNG, JPG, GIF, WEBP, or SVG file.',
+            'logo_file.max'   => 'Logo may not be larger than 4 MB.',
+        ]);
+    }
+
+    /**
+     * Decide the value to store in the `logo` column.
+     * Priority: uploaded file > manually typed path > existing/previous value.
+     */
+    private function resolveLogo(Request $request, $teamId, ?string $typedPath, ?string $current = null): ?string
+    {
+        if ($request->hasFile('logo_file')) {
+            $file = $request->file('logo_file');
+            $ext  = strtolower($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'png');
+            $slug = $teamId ? (string) $teamId : Str::random(6);
+            $filename = 'team_' . $slug . '_' . time() . '.' . $ext;
+
+            $file->move(public_path(self::LOGO_DIR), $filename);
+
+            return self::LOGO_DIR . '/' . $filename;
+        }
+
+        // No new file — honor a typed path if provided, else keep the current value.
+        $typedPath = $typedPath !== null ? trim($typedPath) : null;
+
+        return $typedPath !== null && $typedPath !== '' ? $typedPath : $current;
+    }
+}
