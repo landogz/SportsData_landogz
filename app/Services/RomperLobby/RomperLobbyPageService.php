@@ -9,7 +9,8 @@ class RomperLobbyPageService
     public function __construct(
         private ResultsCenterDataService $resultsCenter,
         private RomperBuzzContentService $buzzContent,
-        private RomperMarqueeContentService $marqueeContent
+        private RomperMarqueeContentService $marqueeContent,
+        private RomperLiveOddsService $liveOdds
     ) {}
 
     public function build(): array
@@ -18,6 +19,7 @@ class RomperLobbyPageService
         $rc = $this->resultsCenter->get();
         $buzz = $this->buzzContent->get();
         $marqueeUi = $this->marqueeContent->get();
+        $liveOdds = $this->liveOdds->forLobby();
 
         $core = $rc['core'] ?? [];
         $kpis = $rc['kpis'] ?? [];
@@ -33,7 +35,7 @@ class RomperLobbyPageService
 
         return [
             'feeds' => $cfg['feeds'] ?? [],
-            'live_odds' => $cfg['live_odds'] ?? [],
+            'live_odds' => $liveOdds,
             'live_picks' => $cfg['live_picks'] ?? [],
             'chat' => $cfg['chat'] ?? [],
             'buzz' => $buzz,

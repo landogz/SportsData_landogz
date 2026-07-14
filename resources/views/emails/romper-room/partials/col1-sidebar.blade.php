@@ -65,26 +65,19 @@
             </tr>
             <tr>
               <td class="ec-rr-feed-card-body" style="padding:6px;">
-                <a href="{{ url('/odds') }}" style="display:block;text-decoration:none;margin-bottom:4px;">
+                @php $rrLiveOdds = app(\App\Services\RomperLobby\RomperLiveOddsService::class)->forLobby(); @endphp
+                @foreach($rrLiveOdds as $i => $odd)
+                <a href="{{ url($odd['url'] ?? '/odds') }}" style="display:block;text-decoration:none;{{ $i < count($rrLiveOdds) - 1 ? 'margin-bottom:4px;' : '' }}">
                   <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" class="ec-rr-icon-pill" style="border-collapse:collapse;background:#f5f5f5;border:1px solid #ddd;border-radius:999px;">
                     <tr>
                       <td style="padding:5px 6px;">
                         <span class="ec-rr-dot" style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#4caf50;margin-right:4px;vertical-align:middle;"></span>
-                        <span style="font-family:Arial,sans-serif;font-size:7px;font-weight:600;color:#333;vertical-align:middle;">Lakers -5.5</span>
+                        <span style="font-family:Arial,sans-serif;font-size:7px;font-weight:600;color:#333;vertical-align:middle;">{{ $odd['label'] ?? '' }}</span>
                       </td>
                     </tr>
                   </table>
                 </a>
-                <a href="{{ url('/odds') }}" style="display:block;text-decoration:none;">
-                  <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" class="ec-rr-icon-pill" style="border-collapse:collapse;background:#f5f5f5;border:1px solid #ddd;border-radius:999px;">
-                    <tr>
-                      <td style="padding:5px 6px;">
-                        <span class="ec-rr-dot" style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#4caf50;margin-right:4px;vertical-align:middle;"></span>
-                        <span style="font-family:Arial,sans-serif;font-size:7px;font-weight:600;color:#333;vertical-align:middle;">Cowboys +3</span>
-                      </td>
-                    </tr>
-                  </table>
-                </a>
+                @endforeach
               </td>
             </tr>
           </table>

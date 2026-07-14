@@ -5,10 +5,16 @@ return [
         ['label' => 'CFB Playoffs', 'url' => '/cfbplayoffs2025'],
         ['label' => 'NFL Touchdown', 'url' => '/nfltouchdown2025'],
     ],
+    // Fallback only when the odds table has no spread rows (same source as /odds).
     'live_odds' => [
         ['label' => 'Lakers -5.5', 'url' => '/odds'],
         ['label' => 'Cowboys +3', 'url' => '/odds'],
     ],
+    'live_odds_limit' => 2,
+    'live_odds_url' => '/odds',
+    'live_odds_sportsbook' => 158,
+    // NFL, CFB, NBA, NCAAB, WNBA
+    'live_odds_league_ids' => [1, 2, 3, 4, 8],
     'live_picks' => [
         ['label' => 'Marquee Lock', 'url' => '/picks'],
     ],
