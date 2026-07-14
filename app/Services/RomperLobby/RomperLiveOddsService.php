@@ -142,11 +142,8 @@ class RomperLiveOddsService
         }
 
         $pick = $favorite ?? $pair[0];
-        $name = $this->shortTeamName(
-            (string) ($pick->team_name ?? ''),
-            (string) ($pick->team_fullname ?? ''),
-            (string) ($pick->team_abbreviation ?? '')
-        );
+        // Same label source as /odds details blade: odds.team_name (e.g. "Portland Fire").
+        $name = $this->oddsPageTeamName($pick);
         $line = $this->formatLine($pick->game ?? null);
 
         if ($name === '' || $line === '') {
@@ -156,31 +153,19 @@ class RomperLiveOddsService
         return $name . ' ' . $line;
     }
 
-    private function shortTeamName(string $teamName, string $teamFull, string $abbr): string
+    private function oddsPageTeamName(object $row): string
     {
-        $source = trim($teamName !== '' ? $teamName : $teamFull);
-        if ($source === '') {
-            return strtoupper($abbr);
+        $name = trim((string) ($row->team_name ?? ''));
+        if ($name !== '') {
+            return $name;
         }
 
-        $parts = preg_split('/\s+/', $source) ?: [];
-        if (count($parts) >= 2) {
-            $lastTwo = implode(' ', array_slice($parts, -2));
-            $twoWordNicknames = [
-                'Trail Blazers',
-                'Blue Jackets',
-                'Red Wings',
-                'Golden Knights',
-                'Maple Leafs',
-            ];
-            if (in_array($lastTwo, $twoWordNicknames, true)) {
-                return $lastTwo;
-            }
-
-            return (string) end($parts);
+        $full = trim((string) ($row->team_fullname ?? ''));
+        if ($full !== '') {
+            return $full;
         }
 
-        return $source;
+        return strtoupper(trim((string) ($row->team_abbreviation ?? '')));
     }
 
     private function formatLine($game): string
