@@ -227,5 +227,47 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<style>
+/* Team logo fallback: show a sport-ball icon when a team logo is missing/broken */
+.desktop-image1.team-logo { transition: opacity .25s ease; animation: teamLogoFade .3s ease; }
+@keyframes teamLogoFade { from { opacity: 0; } to { opacity: 1; } }
+.sport-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 26px;
+    line-height: 1;
+    vertical-align: middle;
+    text-align: center;
+    animation: teamLogoFade .3s ease;
+}
+@media (max-width: 600px) {
+    .sport-fallback { width: 34px; height: 34px; font-size: 22px; }
+}
+</style>
+<script>
+// Map a game's sport_id / league_id to a sport-ball emoji.
+function sportBallEmoji(sport, league) {
+    var bySport  = { '1':'🏈', '2':'🏀', '3':'⚾', '4':'🏒', '5':'⚽' }; // FB, BK, BB, HK, Soccer
+    var byLeague = { '1':'🏈','2':'🏈','3':'🏀','4':'🏀','8':'🏀','17':'🏀','5':'⚾','7':'🏒','9':'⚽' };
+    if (sport  && bySport[String(sport)])   return bySport[String(sport)];
+    if (league && byLeague[String(league)]) return byLeague[String(league)];
+    return '🏅'; // generic medal as last resort
+}
+// Replace a broken team-logo <img> with its sport-ball icon (runs from the img's onerror).
+function sportLogoFallback(img) {
+    if (!img || img.dataset.fbApplied) return;   // guard against error loops
+    img.dataset.fbApplied = '1';
+    img.onerror = null;
+    var span = document.createElement('span');
+    span.className = 'sport-fallback';
+    span.textContent = sportBallEmoji(img.dataset.sport, img.dataset.league);
+    if (img.alt) { span.title = img.alt; span.setAttribute('aria-label', img.alt); }
+    if (img.parentNode) { img.parentNode.replaceChild(span, img); }
+}
+</script>
+
 <!-- betting end -->
 @endsection
