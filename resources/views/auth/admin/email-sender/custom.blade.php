@@ -154,24 +154,23 @@
         @endphp
 
         <div id="emailControlsSportsdata" class="email-controls-sportsdata">
+        @php
+          $savedBuzz = $romperBuzz ?? app(\App\Services\RomperLobby\RomperBuzzContentService::class)->get();
+          $buzzGreetingValue = $savedBuzz['greeting'] ?? '🌅 Good Morning Everyone 🌿 Taco Tue, March 17th 🍀';
+          $buzzBodyValue = $savedBuzz['body'] ?? '';
+        @endphp
         <div class="email-custom-field">
-          <label>Buzzing greeting <small>(SportsData + Google section 1 phone canvas)</small></label>
-          <input type="text" id="ec-buzz-greeting" name="buzz_greeting" value="🌅 Good Morning Everyone 🌿 Taco Tue, March 17th 🍀">
+          <label>Buzzing greeting <small>(SportsData + Google section 1 phone canvas · Romper Lobby)</small></label>
+          <input type="text" id="ec-buzz-greeting" name="buzz_greeting" value="{{ $buzzGreetingValue }}">
         </div>
         <div class="email-custom-field">
-          <label>Buzzing body <small>(SportsData + Google section 1 phone canvas)</small></label>
-          <textarea id="ec-buzz-body" name="buzz_body">An Absolute Double Mint Double Take on this Taco Tuesday… Happy St. Patrick's Day Everyone (( Irish &amp; All - Green Eggs &amp; Ham !! ))
-
-The 🐊 Gators are feeling the Heat — Vanderbilt train wreak beatdown last week. Florida HC:
-
-"If we have to run into that issue, there's worse problems in the world" Gators HC Todd Golden said earlier this week.
-
-"[But] I would enjoy somebody else in Houston [rather] than Houston."
-
-Houston… Do we have a problem? Florida finished the season 1-7 when trailing at the Half… guess who they came back to defeat 98-94 earlier in Tennessee 🌅
-
-Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calendar</textarea>
-          <div class="email-custom-hint">Paragraphs are preserved; emojis allowed.</div>
+          <label>Buzzing body <small>(SportsData + Google section 1 phone canvas · Romper Lobby)</small></label>
+          <textarea id="ec-buzz-body" name="buzz_body">{{ $buzzBodyValue }}</textarea>
+          <div class="email-custom-hint">Paragraphs are preserved; emojis allowed. Click Save to Lobby to publish on <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener">/romper-lobby</a>.</div>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <button type="button" id="ec-save-buzz-lobby" class="btn btn-sm btn-warning">Save to Lobby</button>
+            <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Open Lobby</a>
+          </div>
         </div>
         </div>
 
@@ -179,23 +178,28 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
           $rrCfg = config('email_romper_room');
           $rrLm = $rrCfg['live_marquee'] ?? [];
           $rrMm = $rrCfg['magic_marquee'] ?? [];
+          $savedMarquee = $romperMarquee ?? app(\App\Services\RomperLobby\RomperMarqueeContentService::class)->get();
         @endphp
         <div id="emailControlsRomper" class="email-controls-romper">
-          <p class="email-custom-hint" style="margin-bottom:0.75rem;">LIVE SPORTS MARQUEE connects to Playbook SDXperts via <code>/fetch-data</code>. Edit headline and hero below; expert fields auto-fill on preview.</p>
+          <p class="email-custom-hint" style="margin-bottom:0.75rem;">LIVE SPORTS MARQUEE connects to Playbook SDXperts via <code>/fetch-data</code>. Edit headline and odds below, then Save Marquee to Lobby for <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener">/romper-lobby</a>.</p>
           <div class="email-custom-field">
             <label>Marquee badge</label>
-            <input type="text" id="ec-rr-marquee-badge" value="{{ $rrLm['badge'] ?? 'LIVE SPORTS MARQUEE' }}">
+            <input type="text" id="ec-rr-marquee-badge" value="{{ $savedMarquee['badge'] ?? ($rrLm['badge'] ?? 'LIVE SPORTS MARQUEE') }}">
           </div>
           <div class="email-custom-field">
-            <label>Marquee headline</label>
-            <input type="text" id="ec-rr-marquee-headline" value="{{ $rrLm['headline'] ?? 'BREAKING: Check today\'s top play' }}">
+            <label>Marquee headline / score <small>(Romper Lobby score line)</small></label>
+            <input type="text" id="ec-rr-marquee-headline" value="{{ $savedMarquee['score'] ?? ($rrLm['headline'] ?? 'BREAKING: Check today\'s top play') }}">
           </div>
           <div class="email-custom-field">
-            <label>Marquee odds / streak / trend <small>(manual override)</small></label>
+            <label>Marquee odds / streak / trend <small>(manual override · Romper Lobby)</small></label>
             <div class="d-flex flex-wrap gap-2">
-              <input type="text" id="ec-rr-marquee-odds" placeholder="Odds" value="{{ $rrLm['odds'] ?? '+450' }}" style="flex:1;min-width:4rem;">
-              <input type="text" id="ec-rr-marquee-streak" placeholder="Streak" value="{{ $rrLm['streak'] ?? '12-1' }}" style="flex:1;min-width:4rem;">
-              <input type="text" id="ec-rr-marquee-trend" placeholder="Trend" value="{{ $rrLm['trend'] ?? '98% UP' }}" style="flex:1;min-width:4rem;">
+              <input type="text" id="ec-rr-marquee-odds" placeholder="Odds" value="{{ $savedMarquee['odds'] ?? ($rrLm['odds'] ?? '+450') }}" style="flex:1;min-width:4rem;">
+              <input type="text" id="ec-rr-marquee-streak" placeholder="Streak" value="{{ $savedMarquee['streak'] ?? ($rrLm['streak'] ?? '12-1') }}" style="flex:1;min-width:4rem;">
+              <input type="text" id="ec-rr-marquee-trend" placeholder="Trend" value="{{ $savedMarquee['trend'] ?? ($rrLm['trend'] ?? '98% UP') }}" style="flex:1;min-width:4rem;">
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              <button type="button" id="ec-save-marquee-lobby" class="btn btn-sm btn-warning">Save Marquee to Lobby</button>
+              <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Open Lobby</a>
             </div>
           </div>
           <div class="email-custom-field">
@@ -1664,7 +1668,8 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
     }
   })();
 </script>
-<script src="{{ asset('js/modules/email-romper-room-preview.js') }}?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+<script src="{{ asset('js/modules/email-romper-room-preview.js') }}?v=4"></script>
 <script>
   (function () {
     if (!window.EmailRomperRoomPreview) return;
@@ -1673,6 +1678,123 @@ Potential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calend
       getSportDataUrl: "{{ url('/get_sport_data') }}",
       alltimeUrl: "{{ url('/alltime') }}",
     });
+  })();
+</script>
+<script>
+  (function () {
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    if (typeof axios !== 'undefined') {
+      if (token) axios.defaults.headers.common['X-CSRF-TOKEN'] = token;
+      axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+      axios.defaults.headers.common['Accept'] = 'application/json';
+    }
+
+    const btn = document.getElementById('ec-save-buzz-lobby');
+    if (!btn || typeof axios === 'undefined') return;
+
+    const toast = (icon, title) => {
+      if (typeof Swal === 'undefined') {
+        alert(title);
+        return;
+      }
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: icon,
+        title: title,
+        showConfirmButton: false,
+        timer: 2800,
+        timerProgressBar: true,
+      });
+    };
+
+    btn.addEventListener('click', async function () {
+      const greetingEl = document.getElementById('ec-buzz-greeting');
+      const bodyEl = document.getElementById('ec-buzz-body');
+      const greeting = greetingEl ? greetingEl.value : '';
+      const body = bodyEl ? bodyEl.value : '';
+
+      if (!String(greeting).trim() && !String(body).trim()) {
+        toast('error', 'Enter a buzzing greeting or body first.');
+        return;
+      }
+
+      btn.disabled = true;
+      const original = btn.textContent;
+      btn.textContent = 'Saving…';
+
+      try {
+        const res = await axios.put('{{ url('/api/v1/romper-lobby/buzz') }}', {
+          buzz_greeting: greeting,
+          buzz_body: body,
+        }, {
+          headers: {
+            Accept: 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        });
+
+        if (res.data && res.data.status) {
+          toast('success', res.data.message || 'Saved to Romper Lobby.');
+        } else {
+          toast('error', (res.data && res.data.message) || 'Could not save buzz content.');
+        }
+      } catch (err) {
+        const msg = err?.response?.data?.message || err?.message || 'Could not save buzz content.';
+        toast('error', msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = original;
+      }
+    });
+
+    const marqueeBtn = document.getElementById('ec-save-marquee-lobby');
+    if (marqueeBtn) {
+      marqueeBtn.addEventListener('click', async function () {
+        const headline = document.getElementById('ec-rr-marquee-headline')?.value || '';
+        const odds = document.getElementById('ec-rr-marquee-odds')?.value || '';
+        const streak = document.getElementById('ec-rr-marquee-streak')?.value || '';
+        const trend = document.getElementById('ec-rr-marquee-trend')?.value || '';
+        const badge = document.getElementById('ec-rr-marquee-badge')?.value || '';
+
+        if (![headline, odds, streak, trend, badge].some((v) => String(v).trim())) {
+          toast('error', 'Enter at least one marquee field first.');
+          return;
+        }
+
+        marqueeBtn.disabled = true;
+        const original = marqueeBtn.textContent;
+        marqueeBtn.textContent = 'Saving…';
+
+        try {
+          const res = await axios.put('{{ url('/api/v1/romper-lobby/marquee') }}', {
+            headline,
+            score: headline,
+            odds,
+            streak,
+            trend,
+            badge,
+          }, {
+            headers: {
+              Accept: 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+            },
+          });
+
+          if (res.data && res.data.status) {
+            toast('success', res.data.message || 'Marquee saved to Romper Lobby.');
+          } else {
+            toast('error', (res.data && res.data.message) || 'Could not save marquee.');
+          }
+        } catch (err) {
+          const msg = err?.response?.data?.message || err?.message || 'Could not save marquee.';
+          toast('error', msg);
+        } finally {
+          marqueeBtn.disabled = false;
+          marqueeBtn.textContent = original;
+        }
+      });
+    }
   })();
 </script>
 @endsection

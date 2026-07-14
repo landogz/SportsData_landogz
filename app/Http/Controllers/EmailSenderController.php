@@ -101,6 +101,14 @@ class EmailSenderController extends Controller
         }
         $validated = $request->validate($rules);
 
+        // Keep Romper Lobby / email preview buzz in sync whenever admin sends from custom templates.
+        if ($request->filled('buzz_greeting') || $request->filled('buzz_body')) {
+            app(\App\Services\RomperLobby\RomperBuzzContentService::class)->save(
+                $request->input('buzz_greeting'),
+                $request->input('buzz_body')
+            );
+        }
+
         $recipientRows = EmailList::whereIn('id', $validated['to_ids'])
             ->select(['id', 'email', 'name', 'ip_address'])
             ->get();

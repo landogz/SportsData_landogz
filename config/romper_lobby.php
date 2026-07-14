@@ -13,7 +13,8 @@ return [
         ['label' => 'Marquee Lock', 'url' => '/picks'],
     ],
     'buzz' => [
-        'body' => 'Good afternoon — TCBF Festive Fireworks Friday brings heavy NBA lottery talk and playoff seeding shifts.',
+        'greeting' => '🌅 Good Morning Everyone 🌿 Taco Tue, March 17th 🍀',
+        'body' => "An Absolute Double Mint Double Take on this Taco Tuesday… Happy St. Patrick's Day Everyone (( Irish & All - Green Eggs & Ham !! ))\n\nThe 🐊 Gators are feeling the Heat — Vanderbilt train wreak beatdown last week. Florida HC:\n\n\"If we have to run into that issue, there's worse problems in the world\" Gators HC Todd Golden said earlier this week.\n\n\"[But] I would enjoy somebody else in Houston [rather] than Houston.\"\n\nHouston… Do we have a problem? Florida finished the season 1-7 when trailing at the Half… guess who they came back to defeat 98-94 earlier in Tennessee 🌅\n\nPotential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calendar",
         'ticker_left' => 'Real-Time Overview',
         'ticker_right' => 'Today · Tomorrow',
     ],
@@ -21,6 +22,8 @@ return [
         'score' => 'FALCONS WIN 108–99',
         'odds' => '+450',
         'streak' => '12-1',
+        'trend' => '98% UP',
+        'badge' => 'LIVE SPORTS MARQUEE',
     ],
     'deep_dive' => [
         'philosophy' => 'Set',

@@ -95,9 +95,14 @@
         <div class="rr-card rr-mood-neutral">
           <div class="rr-card-head"><span class="rr-label">What's Buzzing</span></div>
           <div class="rr-card-body">
-            <p style="font-size:12px;line-height:1.5;color:var(--rr-text-soft);margin:0;">
-              {{ $buzz['body'] ?? '' }}
-            </p>
+            @if(!empty($buzz['greeting']))
+              <p class="rr-buzz-greeting" style="font-size:13px;font-weight:600;color:var(--rr-text);line-height:1.35;margin:0 0 8px;">
+                {{ $buzz['greeting'] }}
+              </p>
+            @endif
+            <div class="rr-buzz-body" style="font-size:12px;line-height:1.5;color:var(--rr-text-soft);">
+              {!! nl2br(e($buzz['body'] ?? '')) !!}
+            </div>
             <div class="rr-ticker-row">
               <span>{{ $buzz['ticker_left'] ?? 'Real-Time Overview' }}</span>
               <span>{{ $buzz['ticker_right'] ?? 'Today · Tomorrow' }}</span>
@@ -129,7 +134,13 @@
           <div class="rr-card-body">
             <div class="rr-marquee">
               <div class="rr-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
-              <div class="rr-sub">ODDS {{ $marquee['odds'] ?? '+0' }}<br>STREAK {{ $marquee['streak'] ?? '0-0' }}</div>
+              <div class="rr-sub">
+                ODDS {{ $marquee['odds'] ?? '+0' }}<br>
+                STREAK {{ $marquee['streak'] ?? '0-0' }}
+                @if(!empty($marquee['trend']))
+                  <br>TREND {{ $marquee['trend'] }}
+                @endif
+              </div>
             </div>
           </div>
         </div>

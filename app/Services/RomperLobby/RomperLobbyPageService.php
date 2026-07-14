@@ -7,13 +7,17 @@ use App\Services\Email\ResultsCenterDataService;
 class RomperLobbyPageService
 {
     public function __construct(
-        private ResultsCenterDataService $resultsCenter
+        private ResultsCenterDataService $resultsCenter,
+        private RomperBuzzContentService $buzzContent,
+        private RomperMarqueeContentService $marqueeContent
     ) {}
 
     public function build(): array
     {
         $cfg = config('romper_lobby');
         $rc = $this->resultsCenter->get();
+        $buzz = $this->buzzContent->get();
+        $marqueeUi = $this->marqueeContent->get();
 
         $core = $rc['core'] ?? [];
         $kpis = $rc['kpis'] ?? [];
@@ -32,11 +36,11 @@ class RomperLobbyPageService
             'live_odds' => $cfg['live_odds'] ?? [],
             'live_picks' => $cfg['live_picks'] ?? [],
             'chat' => $cfg['chat'] ?? [],
-            'buzz' => $cfg['buzz'] ?? [],
+            'buzz' => $buzz,
             'magic_marquee' => $cfg['magic_marquee'] ?? [],
             'matchups' => $cfg['matchups'] ?? [],
             'analyzer' => $cfg['analyzer'] ?? [],
-            'marquee_ui' => $cfg['marquee'] ?? [],
+            'marquee_ui' => $marqueeUi,
             'deep_dive' => [
                 'philosophy' => $cfg['deep_dive']['philosophy'] ?? 'Set',
                 'profit' => $core['profit'] ?? ($cfg['deep_dive']['profit'] ?? '+0'),

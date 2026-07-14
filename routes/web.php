@@ -739,9 +739,20 @@ Route::get('/email-custom', function () {
         ->orderBy('id', 'asc')
         ->get();
     $resultsCenter = app(\App\Services\Email\ResultsCenterDataService::class)->get();
+    $romperBuzz = app(\App\Services\RomperLobby\RomperBuzzContentService::class)->get();
+    $romperMarquee = app(\App\Services\RomperLobby\RomperMarqueeContentService::class)->get();
 
-    return view('auth.admin.email-sender.custom', compact('contacts', 'resultsCenter'));
+    return view('auth.admin.email-sender.custom', compact('contacts', 'resultsCenter', 'romperBuzz', 'romperMarquee'));
 })->name('email-custom')->middleware('auth');
+
+Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lobby.')->group(function () {
+    Route::get('buzz', [\App\Http\Controllers\Api\RomperLobby\RomperBuzzController::class, 'show'])->name('buzz.show');
+    Route::put('buzz', [\App\Http\Controllers\Api\RomperLobby\RomperBuzzController::class, 'update'])->name('buzz.update');
+    Route::post('buzz', [\App\Http\Controllers\Api\RomperLobby\RomperBuzzController::class, 'update'])->name('buzz.store');
+    Route::get('marquee', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeController::class, 'show'])->name('marquee.show');
+    Route::put('marquee', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeController::class, 'update'])->name('marquee.update');
+    Route::post('marquee', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeController::class, 'update'])->name('marquee.store');
+});
 
 // Insidescore (admin)
 Route::get('/insidescore/corrlinks-accounts', [CorrlinksAccountsController::class, 'index'])->name('corrlinks-accounts.index')->middleware('auth');

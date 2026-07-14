@@ -1,4 +1,15 @@
-@php $rr = config('email_romper_room'); $lm = $rr['live_marquee'] ?? []; @endphp
+@php
+  $rr = config('email_romper_room');
+  $lmCfg = $rr['live_marquee'] ?? [];
+  $lmSaved = app(\App\Services\RomperLobby\RomperMarqueeContentService::class)->get();
+  $lm = array_merge($lmCfg, [
+    'badge' => $lmSaved['badge'] ?? ($lmCfg['badge'] ?? 'LIVE SPORTS MARQUEE'),
+    'headline' => $lmSaved['score'] ?? ($lmCfg['headline'] ?? 'BREAKING: Check today\'s top play'),
+    'odds' => $lmSaved['odds'] ?? ($lmCfg['odds'] ?? '+450'),
+    'streak' => $lmSaved['streak'] ?? ($lmCfg['streak'] ?? '12-1'),
+    'trend' => $lmSaved['trend'] ?? ($lmCfg['trend'] ?? '98% UP'),
+  ]);
+@endphp
 <td width="35%" style="width:35%;vertical-align:top;padding:4px;box-sizing:border-box;">
   @include('emails.romper-room.partials.column-top-accent')
   <div class="ec-rr-brand-header" style="background:#383838;border-radius:6px;padding:10px 12px;margin-bottom:8px;">

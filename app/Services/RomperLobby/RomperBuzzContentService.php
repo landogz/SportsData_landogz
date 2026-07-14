@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Services\RomperLobby;
+
+use Illuminate\Support\Facades\Storage;
+
+class RomperBuzzContentService
+{
+    private const STORAGE_PATH = 'romper_buzz.json';
+
+    public function get(): array
+    {
+        $defaults = $this->defaults();
+
+        if (! Storage::disk('local')->exists(self::STORAGE_PATH)) {
+            return $defaults;
+        }
+
+        try {
+            $raw = Storage::disk('local')->get(self::STORAGE_PATH);
+            $data = json_decode($raw, true);
+            if (! is_array($data)) {
+                return $defaults;
+            }
+        } catch (\Throwable $e) {
+            return $defaults;
+        }
+
+        $greeting = trim((string) ($data['greeting'] ?? ''));
+        $body = trim((string) ($data['body'] ?? ''));
+
+        return [
+            'greeting' => $greeting !== '' ? $greeting : $defaults['greeting'],
+            'body' => $body !== '' ? $body : $defaults['body'],
+            'ticker_left' => (string) ($data['ticker_left'] ?? $defaults['ticker_left']),
+            'ticker_right' => (string) ($data['ticker_right'] ?? $defaults['ticker_right']),
+            'updated_at' => $data['updated_at'] ?? null,
+        ];
+    }
+
+    public function save(?string $greeting, ?string $body): array
+    {
+        $current = $this->get();
+        $greeting = trim((string) $greeting);
+        $body = trim((string) $body);
+
+        $payload = [
+            'greeting' => $greeting !== '' ? $greeting : $current['greeting'],
+            'body' => $body !== '' ? $body : $current['body'],
+            'ticker_left' => $current['ticker_left'],
+            'ticker_right' => $current['ticker_right'],
+            'updated_at' => now()->toIso8601String(),
+        ];
+
+        Storage::disk('local')->put(
+            self::STORAGE_PATH,
+            json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+        );
+
+        return $payload;
+    }
+
+    private function defaults(): array
+    {
+        $cfg = config('romper_lobby.buzz', []);
+        $emailCfg = config('email_romper_room', []);
+
+        return [
+            'greeting' => (string) ($cfg['greeting'] ?? $emailCfg['buzz_greeting_default'] ?? '🌅 Good Morning Everyone'),
+            'body' => (string) ($cfg['body'] ?? ''),
+            'ticker_left' => (string) ($cfg['ticker_left'] ?? 'Real-Time Overview'),
+            'ticker_right' => (string) ($cfg['ticker_right'] ?? 'Today · Tomorrow'),
+            'updated_at' => null,
+        ];
+    }
+}

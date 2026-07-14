@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Http\Controllers\Api\RomperLobby;
+
+use App\Http\Controllers\Controller;
+use App\Services\RomperLobby\RomperMarqueeContentService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class RomperMarqueeController extends Controller
+{
+    public function show(RomperMarqueeContentService $marquee): JsonResponse
+    {
+        return response()->json([
+            'status' => true,
+            'message' => 'Marquee content loaded',
+            'data' => $marquee->get(),
+        ]);
+    }
+
+    public function update(Request $request, RomperMarqueeContentService $marquee): JsonResponse
+    {
+        $validated = $request->validate([
+            'score' => 'nullable|string|max:4000',
+            'headline' => 'nullable|string|max:4000',
+            'odds' => 'nullable|string|max:100',
+            'streak' => 'nullable|string|max:100',
+            'trend' => 'nullable|string|max:100',
+            'badge' => 'nullable|string|max:200',
+        ]);
+
+        $hasAny = collect($validated)->filter(fn ($v) => trim((string) $v) !== '')->isNotEmpty();
+        if (! $hasAny) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Provide at least one marquee field to save.',
+                'errors' => [
+                    'headline' => ['Provide a marquee headline, odds, streak, or trend.'],
+                ],
+            ], 422);
+        }
+
+        $data = $marquee->save($validated);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Marquee content saved to Romper Lobby.',
+            'data' => $data,
+        ]);
+    }
+}
