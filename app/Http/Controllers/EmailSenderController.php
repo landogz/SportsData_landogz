@@ -136,8 +136,10 @@ class EmailSenderController extends Controller
         }
 
         if (in_array($validated['template'], ['blank', 'romper_room'], true)) {
-        if ($validated['template'] === 'blank') {
             $templateView = 'emails.bulk-email-blank';
+        } elseif ($validated['template'] === 'google') {
+            $templateView = 'emails.bulk-email-google';
+        } elseif ($validated['template'] === 'blackbook') {
             $templateView = 'emails.bulk-email-blackbook';
         } else {
             $templateView = 'emails.bulk-email';
@@ -454,7 +456,8 @@ class EmailSenderController extends Controller
                         $emailBodyWithWeather = $injectWeatherName($emailBodyWithWeather, (string) $nameToUse);
 
                         $bodyToSend = in_array($validated['template'], ['blank', 'romper_room'], true)
-                        $bodyToSend = $validated['template'] === 'blank'
+                            ? $this->stripBlackbookPreviewOuterColumns($emailBodyWithWeather)
+                            : $emailBodyWithWeather;
 
                         Mail::send(new BulkEmail(
                             $withIpEmails,
