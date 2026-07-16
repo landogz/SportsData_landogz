@@ -59,7 +59,10 @@ class OddsController extends Controller
 
         // Loop Odds details
         foreach( $odds as $odd):
-            if ((int) $odd->league_id === 8) {
+            // WNBA: prefer the team's own logo (managed via Edit Teams). Only fall
+            // back to the configured override when the team has no logo in the DB
+            // (e.g. new franchises like Toronto that aren't in the teams table yet).
+            if ((int) $odd->league_id === 8 && empty($odd->logo)) {
                 $wnbaLogo = $wnbaTeamService->logoPathForTeamName($odd->team_name ?? '');
                 if ($wnbaLogo !== null) {
                     $odd['logo'] = $wnbaLogo;
@@ -367,42 +370,22 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                 endif;
                             else:
 
-                                if($greater_score2NHL < 0):
-                                    $row_score = 0;
-                                    $other_score = 0;
+                                // Asian-handicap cover: apply THIS row's signed handicap (money_line)
+                                // to its own score, then compare to the opponent's score.
+                                $row_score   = ($odd->side == 'AWAY') ? (int)$away_score : (int)$home_score;
+                                $other_score = ($odd->side == 'AWAY') ? (int)$home_score : (int)$away_score;
+                                $adjusted    = $row_score + (float)$odd->money_line;
 
-                                    if($odd->side == 'AWAY'):
-                                        $row_score = $away_score;
-                                        $other_score = $home_score;
-                                    else:
-                                        $row_score = $home_score;
-                                        $other_score = $away_score;
-                                    endif;
-
-                                    $diff_score = ((int)$row_score - abs((float)$odd->money_line));
-                                    if($diff_score > $other_score):
-                                        $odd['game_result']= 'win';
-                                        if($odd->ot == true):
-                                        $odd['ats'] = 'OT ' .' W';
-                                        else:
-                                        $odd['ats'] = substr($odd->team_name, 0, 3).' W';
-                                        endif;
-                                    elseif($diff_score > $other_score):
-                                        $odd['game_result']= 'loss';
-                                        if($odd->ot == true):
-                                        $odd['ats'] = 'OT' .'L';
-                                        else:
-                                        $odd['ats'] =  substr($odd->team_name, 0, 3).' L';
-                                        endif;
-                                    else:
-                                        $odd['game_result']= 'push';
-                                        if($odd->ot == true):
-                                        $odd['ats'] = 'OT ' . ' P';
-                                        else:
-                                        $odd['ats'] =  substr($odd->team_name, 0, 3).' P';
-                                        endif;
-                                    endif;
+                                if($adjusted > $other_score):
+                                    // This team covered the spread
+                                    $odd['game_result'] = 'win';
+                                    $odd['ats'] = ($odd->ot == true) ? 'OT W' : substr($odd->team_name, 0, 3).' W';
+                                elseif($adjusted == $other_score):
+                                    // Handicap push
+                                    $odd['game_result'] = 'push';
+                                    $odd['ats'] = ($odd->ot == true) ? 'OT P' : substr($odd->team_name, 0, 3).' P';
                                 else:
+                                    // Did not cover -> show the game's over/under result
                                     $total_score = ((int)$away_score + (int)$home_score);
 
                                     if($total_score == 0):
