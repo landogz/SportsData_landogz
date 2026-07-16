@@ -200,6 +200,10 @@ $highestCount++;
                         <span class="desktop-text19 {{ ($odd_team_data->final_score == $highestScore && $highestCount === 1) ? 'highlight-high-score' : '' }}">
                         @if(($odd_team_data->final_score !== 'N/A'))
                             {{ $odd_team_data->final_score }}
+                            {{-- Soccer live fallback: before half-time the period_summary is empty, so
+                                 show the top-level running score (0-0, etc.) instead of a blank cell. --}}
+                            @elseif($odd_team_data->league_id == 9 && !is_null($odd_team_data->score_event_id) && isset($odd_team_data->away_score) && $odd_team_data->away_score !== null && $odd_team_data->away_score !== '')
+                            {{ $odd_team_data->side == 'AWAY' ? $odd_team_data->away_score : $odd_team_data->home_score }}
                             @elseif($odd_team_data->final_score === 'N/A' && $odd_team_data->isHt === 0 && $odd_team_data->league_id != 5)
                             {{$odd_team_data->current_score}}
                             @elseif($odd_team_data->final_score === 'N/A' && in_array($odd_team_data->game_period, ['6th', '7th', '8th', '9th', '10th']) && $odd_team_data->league_id === 5)
