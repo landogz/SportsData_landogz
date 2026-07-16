@@ -28,6 +28,7 @@ use App\Http\Controllers\LiveChatAdminController;
 use App\Http\Controllers\MailboxController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\RomperLobbyController;
+use App\Http\Controllers\RomperMarqueeController;
 use App\Http\Controllers\Wnba4CoreController;
 use App\Http\Controllers\Wnba4CoreAdminController;
 use App\Http\Controllers\Api\WnbaRawGameController;
@@ -163,6 +164,7 @@ Route::get('/nba4corey', 'NBAmins@nba4corey');
 
 Route::get('/brand', [BrandController::class, 'index'])->name('brand');
 Route::get('/romper-lobby', [RomperLobbyController::class, 'index'])->name('romper-lobby');
+Route::get('/romper-marquee', [RomperMarqueeController::class, 'index'])->name('romper-marquee');
 
 Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core');
 Route::get('/wnba4', [Wnba4CoreAdminController::class, 'index'])->name('wnba4')->middleware('auth');
