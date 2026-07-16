@@ -1879,6 +1879,15 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
             ]
         );
         }
+        else if ($sport_id === '5') {
+            // FIFA / soccer board: Game | Over/Under | Draw | Goal Line
+            return view('pages.odds.details_soccer',
+            [
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek
+            ]
+        );
+        }
         else{
             // dd($odds);
             return view('pages.odds.details_old',
