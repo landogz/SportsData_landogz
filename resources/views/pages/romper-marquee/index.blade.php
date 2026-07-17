@@ -15,21 +15,26 @@
     str_starts_with($photo, 'https://') ||
     ($photoPublic !== '' && file_exists($photoPublic))
   );
-  $resultIcon = trim((string) ($featured['result_icon'] ?? ''));
-  $resultExists = $resultIcon !== '' && file_exists(public_path(ltrim($resultIcon, '/')));
+  $resultKey = strtolower(trim((string) ($featured['result'] ?? '')));
+  $resultEmoji = match ($resultKey) {
+    'win' => '💰',
+    'loss' => '❌',
+    'rain', 'rain1' => '🌧️',
+    'push' => '🤝',
+    default => '🏆',
+  };
   $featuredPeriod = (string) ($featured['period'] ?? 'yday');
   $footerPeriod = (string) ($footer['period'] ?? 'yday');
   $featuredUrl = (string) ($featured['url'] ?? '#');
   $mood = in_array(($P['mood'] ?? ''), ['morning', 'evening'], true) ? $P['mood'] : 'morning';
-  $skylineUrl = asset(ltrim((string) ($P['skyline'] ?? 'img/romper-marquee/skyline-morning.jpg'), '/'));
   $registerUrl = route('register');
   $loginUrl = route('login');
 @endphp
 
 @include('pages.romper-marquee.partials.styles')
 
-<div class="rm-shell is-{{ $mood }}" style="--rm-skyline: url('{{ $skylineUrl }}');">
-  {{-- Top chrome — dual skylines + preview strip --}}
+<div class="rm-shell is-{{ $mood }}">
+  {{-- Top chrome — preview strip --}}
   <div class="rm-chrome">
     <div class="rm-chrome-bar">
       <div class="rm-chrome-center">
@@ -90,7 +95,7 @@
               <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
               <div class="rm-expert-yday">{{ ($expert['yday'] ?? '0-0') }} Y'D</div>
             </div>
-            <span class="rm-l10 is-{{ $tone }}">{{ $expert['l10'] ?? '0-0' }}</span>
+            <span class="rm-l10 is-{{ $tone }}"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
           </a>
         @endforeach
       </section>
@@ -100,9 +105,7 @@
           <span class="rm-label">Whats Buzzing</span>
           <span class="rm-buzz-head-right">
             <span class="rm-date">{{ $P['buzz_date'] ?? now()->format('D · M j') }}</span>
-            <span class="rm-bee" aria-hidden="true">
-              <img src="{{ asset('img/bee.png') }}" alt="">
-            </span>
+            <span class="rm-bee" aria-hidden="true">🐝</span>
           </span>
         </div>
         <div class="rm-buzz-body">
@@ -122,22 +125,26 @@
         </div>
       </section>
 
-      <section class="rm-marquee" aria-label="SportsData Marquee">
+      <section class="rm-marquee" aria-label="SportsData Marquee" data-period="{{ $featuredPeriod === 'last7' ? 'last7' : 'yday' }}">
         <div class="rm-marquee-nav">
-          <span class="rm-side {{ $featuredPeriod === 'yday' ? 'is-active' : '' }}">Y'Day</span>
+          <button type="button" class="rm-side {{ $featuredPeriod !== 'last7' ? 'is-active' : '' }}" data-rm-period="yday">Y'Day</button>
           <span class="rm-center">SportsData Marquee</span>
-          <span class="rm-side {{ $featuredPeriod === 'last7' ? 'is-active' : '' }}">Last 7</span>
+          <button type="button" class="rm-side {{ $featuredPeriod === 'last7' ? 'is-active' : '' }}" data-rm-period="last7">Last 7</button>
         </div>
 
         <a class="rm-marquee-profile" href="{{ $featuredUrl }}" @if($featuredUrl !== '#' && $featuredUrl !== '') target="_blank" rel="noopener" @endif>
-          @if($photoExists)
-            <img class="rm-photo" src="{{ str_starts_with($photo, 'http') ? $photo : asset(ltrim($photo, '/')) }}" alt="{{ $featured['name'] ?? 'Featured' }}">
-          @else
-            <div class="rm-photo-fallback" aria-hidden="true">
-              {{ strtoupper(substr((string) ($featured['name'] ?? 'M'), 0, 1)) }}
-            </div>
-          @endif
-          <img class="rm-shield-logo" src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="Marquee badge" width="78" height="90">
+          <span class="rm-profile-expert" data-rm-view="expert" @if($featuredPeriod === 'last7') hidden @endif>
+            @if($photoExists)
+              <img class="rm-photo" src="{{ str_starts_with($photo, 'http') ? $photo : asset(ltrim($photo, '/')) }}" alt="{{ $featured['name'] ?? 'Featured' }}">
+            @else
+              <span class="rm-photo-fallback" aria-hidden="true">
+                {{ strtoupper(substr((string) ($featured['name'] ?? 'M'), 0, 1)) }}
+              </span>
+            @endif
+          </span>
+          <span class="rm-profile-mlogo" data-rm-view="last7" @if($featuredPeriod !== 'last7') hidden @endif>
+            <img class="rm-m-static" src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="SportsData Marquee">
+          </span>
         </a>
 
         <div class="rm-stats">
@@ -152,12 +159,10 @@
           <div class="rm-stat">
             <span class="rm-k">Result</span>
             <span class="rm-v">
-              @if($resultExists)
-                <img class="rm-icon" src="{{ asset(ltrim($resultIcon, '/')) }}" alt="Result">
-              @elseif(!empty($featured['result']))
-                {{ strtoupper($featured['result']) }}
+              @if(!empty($featured['result']) || $resultKey !== '')
+                <span class="rm-emoji" title="{{ strtoupper($featured['result'] ?? 'WIN') }}">{{ $resultEmoji }}</span>
               @else
-                🏆
+                <span class="rm-emoji">🏆</span>
               @endif
             </span>
           </div>
@@ -180,4 +185,5 @@
     </footer>
   </div>
 </div>
+<script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
 @endsection

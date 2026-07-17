@@ -14,7 +14,7 @@
     FRANCHISE_BY_KEY[t.key] = t;
   });
 
-  let currentMonth = 'Jun';
+  let currentMonth = 'Jul';
   let currentSeason = 'all';
   let currentView = 'division';
 
