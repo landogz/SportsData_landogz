@@ -236,5 +236,5 @@
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/bobo/bobo-board.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/bobo/bobo-board.js') }}?v=2"></script>
 @endpush

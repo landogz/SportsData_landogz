@@ -18,6 +18,9 @@ return [
         'ev_threshold_max' => 0.4,
         // event_status is set per request: upcoming for today/future, omitted for past dates
     ],
+    // Optional official WNBA.com box-score URLs/IDs for yesterday grading backup.
+    // Example: 'https://www.wnba.com/game/was-vs-gsv-1022600190/box-score' or '1022600190'
+    'wnba_boxscore_urls' => [],
     'sports' => [
         'NBA' => [
             'label' => 'NBA',
