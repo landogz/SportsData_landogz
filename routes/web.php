@@ -29,6 +29,7 @@ use App\Http\Controllers\MailboxController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\RomperLobbyController;
 use App\Http\Controllers\RomperMarqueeController;
+use App\Http\Controllers\Bobo\BoboController;
 use App\Http\Controllers\Wnba4CoreController;
 use App\Http\Controllers\Wnba4CoreAdminController;
 use App\Http\Controllers\Api\WnbaRawGameController;
@@ -682,6 +683,11 @@ Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']
 // Home Settings Routes
 Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
 Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
+Route::get('/bobos', [BoboController::class, 'index'])->name('bobos.index')->middleware('auth');
+Route::prefix('api/v1/bobos')->middleware('auth')->name('api.v1.bobos.')->group(function () {
+    Route::post('/generate', [BoboController::class, 'generate'])->name('generate');
+    Route::post('/download', [BoboController::class, 'download'])->name('download');
+});
 
 
 // CFB 4-Core Routes

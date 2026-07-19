@@ -1,0 +1,56 @@
+<?php
+
+return [
+    'brand' => "bobos",
+    'api_base' => 'https://api.bettingpros.com/v3/props',
+    'page_limit' => 100,
+    'request' => [
+        'sort' => 'diff',
+        'sort_direction' => 'desc',
+        'performance_type_sort' => 'last_15',
+        'performance_type_filter' => 'last_15',
+        'include_selections' => 'false',
+        'include_markets' => 'true',
+        'include_events' => 'true',
+        'min_odds' => -1000,
+        'max_odds' => 1000,
+        'ev_threshold_min' => -0.4,
+        'ev_threshold_max' => 0.4,
+        // event_status is set per request: upcoming for today/future, omitted for past dates
+    ],
+    'sports' => [
+        'NBA' => [
+            'label' => 'NBA',
+            'markets' => [
+                'pts' => [
+                    'id' => '156',
+                    'label' => 'Pts',
+                    'prop_suffix' => 'Pts',
+                ],
+                'pra' => [
+                    'id' => '338',
+                    'label' => 'Pts + Ast + Reb',
+                    'prop_suffix' => 'Pts + Ast + Reb',
+                    // BettingPros combo format used on site
+                    'id_combo' => '156:338',
+                ],
+            ],
+        ],
+        'WNBA' => [
+            'label' => 'WNBA',
+            'markets' => [
+                'pts' => [
+                    'id' => '393',
+                    'label' => 'Pts',
+                    'prop_suffix' => 'Pts',
+                ],
+                'pra' => [
+                    'id' => '396',
+                    'label' => 'Pts + Ast + Reb',
+                    'prop_suffix' => 'Pts + Ast + Reb',
+                    'id_combo' => '393:396',
+                ],
+            ],
+        ],
+    ],
+];

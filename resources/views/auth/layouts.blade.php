@@ -719,6 +719,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('bobos.index') }}">
+              <i class="bi bi-stars"></i>
+              <span>BOBO's</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('teams.index') }}">
               <i class="bi bi-shield-shaded"></i>
               <span>Edit Teams</span>
@@ -968,7 +974,7 @@
             '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
             '/email-list', '/home-settings', '/email-sender',
-            '/insidescore', '/mailbox'
+            '/bobos', '/insidescore', '/mailbox'
         ];
 
         routePatterns.forEach(function(pattern) {
