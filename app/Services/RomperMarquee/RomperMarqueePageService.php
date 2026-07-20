@@ -36,12 +36,20 @@ class RomperMarqueePageService
         }
         $daypart = $this->buildDaypart($cfg, $nowNy, $forcedDaypart);
         $daypartKey = (string) ($daypart['current']['key'] ?? 'morning');
-        $mood = $this->resolveMood($cfg, $weather['local_hour'] ?? null);
+        // Shell theme must follow NY daypart (same as title), not weather-IP local hour.
+        $mood = $daypartKey;
         $skylines = $cfg['skylines'] ?? [];
         $skyline = (string) (
             ($daypart['current']['image'] ?? null)
             ?: ($skylines[$mood] ?? $skylines['morning'] ?? 'img/romper-marquee/skyline-morning.jpg')
         );
+
+        // Marquee greeting matches NY daypart, even if weather city is elsewhere.
+        $weather['greeting'] = match ($daypartKey) {
+            'evening' => 'Good Evening',
+            'afternoon' => 'Good Afternoon',
+            default => 'Good Morning',
+        };
 
         $featured = $live['featured'] ?? null;
         if (! is_array($featured) || $featured === []) {
