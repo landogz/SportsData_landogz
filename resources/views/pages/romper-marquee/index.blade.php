@@ -220,7 +220,7 @@
         <a href="{{ route('picks.index') }}">Metrics</a>
       </nav>
       <div class="rm-auth-right">
-        <img class="rm-auth-flag" src="{{ asset('materialize/assets/vendor/fonts/flags/4x3/us.svg') }}" alt="United States" width="28" height="21">
+        <img class="rm-auth-flag" src="{{ asset('img/romper-marquee/us.svg') }}" alt="United States" width="28" height="21">
         <div class="rm-tagline">{{ $P['tagline'] ?? 'May The Ball Bounce Our Way' }}</div>
       </div>
     </footer>
