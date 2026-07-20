@@ -17,7 +17,7 @@ class RomperMarqueePageService
         private WeatherApiService $weatherApi
     ) {}
 
-    public function build(): array
+    public function build(?string $forcedDaypart = null): array
     {
         $cfg = config('romper_marquee', []);
         $buzz = $this->buzzContent->get();
@@ -26,9 +26,22 @@ class RomperMarqueePageService
         $cfgFeatured = $cfg['featured'] ?? [];
         $weatherCfg = $cfg['weather'] ?? [];
         $weather = $this->buildWeather($weatherCfg);
+        $nowNy = Carbon::now('America/New_York');
+        $forcedDaypart = strtolower(trim((string) $forcedDaypart));
+        if (! in_array($forcedDaypart, ['morning', 'afternoon', 'evening'], true)) {
+            $forcedDaypart = null;
+        }
+        if ($forcedDaypart !== null) {
+            $cfg['mood'] = $forcedDaypart;
+        }
+        $daypart = $this->buildDaypart($cfg, $nowNy, $forcedDaypart);
+        $daypartKey = (string) ($daypart['current']['key'] ?? 'morning');
         $mood = $this->resolveMood($cfg, $weather['local_hour'] ?? null);
         $skylines = $cfg['skylines'] ?? [];
-        $skyline = (string) ($skylines[$mood] ?? $skylines['morning'] ?? 'img/romper-marquee/skyline-morning.jpg');
+        $skyline = (string) (
+            ($daypart['current']['image'] ?? null)
+            ?: ($skylines[$mood] ?? $skylines['morning'] ?? 'img/romper-marquee/skyline-morning.jpg')
+        );
 
         $featured = $live['featured'] ?? null;
         if (! is_array($featured) || $featured === []) {
@@ -41,6 +54,8 @@ class RomperMarqueePageService
                 'result_icon' => (string) ($cfgFeatured['result_icon'] ?? ''),
                 'period' => (string) ($cfgFeatured['period'] ?? 'yday'),
                 'url' => '#',
+                'away' => ['name' => 'Away', 'logo' => '/img/nbalogo/noimage.png'],
+                'home' => ['name' => 'Home', 'logo' => '/img/nbalogo/noimage.png'],
             ];
         }
 
@@ -61,9 +76,12 @@ class RomperMarqueePageService
             $experts = array_values($cfg['experts'] ?? []);
         }
 
-        $titleWord = $mood === 'evening' ? 'Evening' : 'Morning';
-        $previewWord = $mood === 'evening' ? 'Evening' : 'Morning';
-        $nowNy = Carbon::now('America/New_York');
+        $titleWord = match ($daypartKey) {
+            'evening' => 'Evening',
+            'afternoon' => 'Afternoon',
+            default => 'Morning',
+        };
+        $previewWord = $titleWord;
 
         return [
             'brand' => (string) ($cfg['brand'] ?? 'SportsData Odds'),
@@ -72,6 +90,7 @@ class RomperMarqueePageService
             'skyline_morning' => (string) ($skylines['morning'] ?? 'img/romper-marquee/skyline-morning.jpg'),
             'skyline_evening' => (string) ($skylines['evening'] ?? 'img/romper-marquee/skyline-evening.jpg'),
             'title' => 'Marquee · ' . $titleWord,
+            'title_word' => $titleWord,
             'preview_label' => $previewWord . ' Card — Preview Mode',
             'strip_label' => (string) ($cfg['strip_label'] ?? 'SPORTSDATA ODDS · 2 MINS REPORTS'),
             'locked_label' => $nowNy->format('g:i A') . ' — ' . (string) ($cfg['locked_label'] ?? 'Marquee locked'),
@@ -83,7 +102,7 @@ class RomperMarqueePageService
             'featured' => $featured,
             'footer' => $cfg['footer'] ?? [],
             'flex_note' => (string) ($cfg['flex_note'] ?? ''),
-            'mix_note' => (string) ($cfg['mix_note'] ?? ''),
+            'daypart' => $daypart,
             'choices_note' => (string) ($cfg['choices_note'] ?? ''),
             'tagline' => (string) ($cfg['tagline'] ?? 'May the ball bounce our way'),
         ];
@@ -228,13 +247,147 @@ class RomperMarqueePageService
     private function resolveMood(array $cfg, ?int $localHour = null): string
     {
         $forced = strtolower(trim((string) ($cfg['mood'] ?? '')));
-        if (in_array($forced, ['morning', 'evening'], true)) {
+        if (in_array($forced, ['morning', 'afternoon', 'evening'], true)) {
             return $forced;
         }
 
         $hour = is_int($localHour) ? $localHour : (int) Carbon::now('America/New_York')->format('G');
-        $eveningFrom = (int) ($cfg['mood_evening_from_hour'] ?? 17);
 
-        return $hour >= $eveningFrom ? 'evening' : 'morning';
+        return $this->resolveDaypartKey($cfg, $hour);
+    }
+
+    /**
+     * @return array{
+     *   current: array{key: string, label: string, image: string},
+     *   next: array{key: string, label: string, image: string},
+     *   starts_at: string,
+     *   starts_at_ms: int,
+     *   pieces: list<array{key: string, label: string, range: string, active: bool}>
+     * }
+     */
+    private function buildDaypart(array $cfg, Carbon $nowNy, ?string $forcedKey = null): array
+    {
+        $parts = $this->daypartConfig($cfg);
+        $hour = (int) $nowNy->format('G');
+        $currentKey = $forcedKey ?: $this->resolveDaypartKey($cfg, $hour);
+        $order = ['morning', 'afternoon', 'evening'];
+        $currentIndex = array_search($currentKey, $order, true);
+        if ($currentIndex === false) {
+            $currentIndex = 0;
+            $currentKey = 'morning';
+        }
+        $nextKey = $order[($currentIndex + 1) % 3];
+
+        $nextStart = $this->nextDaypartStart($nowNy, (int) $parts[$nextKey]['start_hour']);
+
+        $pieces = [];
+        foreach ($order as $key) {
+            $part = $parts[$key];
+            $start = (int) $part['start_hour'];
+            $end = (int) $part['end_hour'];
+            $pieces[] = [
+                'key' => $key,
+                'label' => (string) $part['label'],
+                'range' => $this->formatHourRange($start, $end),
+                'active' => $key === $currentKey,
+            ];
+        }
+
+        return [
+            'current' => [
+                'key' => $currentKey,
+                'label' => (string) $parts[$currentKey]['label'],
+                'image' => (string) $parts[$currentKey]['image'],
+            ],
+            'next' => [
+                'key' => $nextKey,
+                'label' => (string) $parts[$nextKey]['label'],
+                'image' => (string) $parts[$nextKey]['image'],
+            ],
+            'starts_at' => $nextStart->toIso8601String(),
+            'starts_at_ms' => (int) ($nextStart->getTimestamp() * 1000),
+            'pieces' => $pieces,
+        ];
+    }
+
+    /**
+     * @return array<string, array{key: string, label: string, start_hour: int, end_hour: int, image: string}>
+     */
+    private function daypartConfig(array $cfg): array
+    {
+        $defaults = [
+            'morning' => [
+                'key' => 'morning',
+                'label' => 'Morning Review',
+                'start_hour' => 4,
+                'end_hour' => 12,
+                'image' => 'img/romper-marquee/skyline-morning.jpg',
+            ],
+            'afternoon' => [
+                'key' => 'afternoon',
+                'label' => 'Afternoon',
+                'start_hour' => 12,
+                'end_hour' => 16,
+                'image' => 'img/romper-marquee/afternoon.jpeg',
+            ],
+            'evening' => [
+                'key' => 'evening',
+                'label' => 'Evening Marquee',
+                'start_hour' => 16,
+                'end_hour' => 4,
+                'image' => 'img/romper-marquee/skyline-evening.jpg',
+            ],
+        ];
+
+        $configured = is_array($cfg['dayparts'] ?? null) ? $cfg['dayparts'] : [];
+
+        foreach ($defaults as $key => $part) {
+            if (isset($configured[$key]) && is_array($configured[$key])) {
+                $defaults[$key] = array_merge($part, $configured[$key], ['key' => $key]);
+            }
+        }
+
+        return $defaults;
+    }
+
+    private function resolveDaypartKey(array $cfg, int $hour): string
+    {
+        $parts = $this->daypartConfig($cfg);
+        $morningStart = (int) $parts['morning']['start_hour'];
+        $afternoonStart = (int) $parts['afternoon']['start_hour'];
+        $eveningStart = (int) $parts['evening']['start_hour'];
+
+        if ($hour >= $morningStart && $hour < $afternoonStart) {
+            return 'morning';
+        }
+        if ($hour >= $afternoonStart && $hour < $eveningStart) {
+            return 'afternoon';
+        }
+
+        return 'evening';
+    }
+
+    private function nextDaypartStart(Carbon $nowNy, int $startHour): Carbon
+    {
+        $candidate = $nowNy->copy()->setTime($startHour, 0, 0);
+        if ($candidate->lessThanOrEqualTo($nowNy)) {
+            $candidate->addDay();
+        }
+
+        return $candidate;
+    }
+
+    private function formatHourRange(int $startHour, int $endHour): string
+    {
+        $fmt = static function (int $hour): string {
+            $h = $hour % 12;
+            if ($h === 0) {
+                $h = 12;
+            }
+
+            return $h.($hour < 12 ? 'am' : 'pm');
+        };
+
+        return $fmt($startHour).' – '.$fmt($endHour);
     }
 }

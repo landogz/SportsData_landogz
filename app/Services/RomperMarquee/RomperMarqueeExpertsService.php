@@ -2,6 +2,7 @@
 
 namespace App\Services\RomperMarquee;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -82,6 +83,8 @@ class RomperMarqueeExpertsService
             'url' => (string) ($main['url'] ?? '#'),
             'yday' => $this->cleanRecord((string) ($main['yday'] ?? '')),
             'streak' => $this->cleanRecord((string) ($main['streak'] ?? '')),
+            'away' => $this->teamSide($featured, 'away'),
+            'home' => $this->teamSide($featured, 'home'),
         ];
 
         return [
@@ -273,6 +276,44 @@ class RomperMarqueeExpertsService
         }
 
         return '/img/headshots/' . ltrim($avatar, '/');
+    }
+
+    /**
+     * @return array{name:string,logo:string}
+     */
+    private function teamSide(array $featured, string $side): array
+    {
+        $isAway = $side === 'away';
+        $name = trim((string) ($featured[$isAway ? 'awaynickname' : 'homenickname'] ?? ''));
+        if ($name === '') {
+            $name = trim((string) ($featured[$isAway ? 'awaylocation' : 'homelocation'] ?? ''));
+        }
+
+        $teamId = (int) ($featured[$isAway ? 'main_away_team_id' : 'main_home_team_id'] ?? 0);
+        $logo = '';
+        if ($teamId > 0) {
+            $dbLogo = DB::table('teams')->where('team_id', $teamId)->value('logo');
+            if (is_string($dbLogo) && trim($dbLogo) !== '') {
+                $logo = '/' . ltrim($dbLogo, '/');
+            }
+        }
+
+        if ($logo === '') {
+            $folder = (string) ($featured['location'] ?? '');
+            $image = (string) ($featured[$isAway ? 'awayImage' : 'homeImage'] ?? '');
+            if ($folder !== '' || $image !== '') {
+                $logo = '/img/' . ltrim($folder . $image, '/');
+            }
+        }
+
+        if ($logo === '') {
+            $logo = '/img/nbalogo/noimage.png';
+        }
+
+        return [
+            'name' => $name !== '' ? $name : ($isAway ? 'Away' : 'Home'),
+            'logo' => $logo,
+        ];
     }
 
     private function resultIcon(string $result): string

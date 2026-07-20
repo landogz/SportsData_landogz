@@ -5,11 +5,36 @@ return [
     'preview_label' => 'Morning Card — Preview Mode',
     'strip_label' => 'SPORTSDATA ODDS · 2 MINS REPORTS',
     'locked_label' => 'Marquee locked',
-    // Auto-switches by America/New_York hour unless forced: morning | evening
+    // Daypart windows (America/New_York)
+    // 4am–12pm Morning Review | 12pm–4pm Afternoon | 4pm–4am Evening Marquee
+    'dayparts' => [
+        'morning' => [
+            'key' => 'morning',
+            'label' => 'Morning Review',
+            'start_hour' => 4,
+            'end_hour' => 12,
+            'image' => 'img/romper-marquee/skyline-morning.jpg',
+        ],
+        'afternoon' => [
+            'key' => 'afternoon',
+            'label' => 'Afternoon',
+            'start_hour' => 12,
+            'end_hour' => 16,
+            'image' => 'img/romper-marquee/afternoon.jpeg',
+        ],
+        'evening' => [
+            'key' => 'evening',
+            'label' => 'Evening Marquee',
+            'start_hour' => 16,
+            'end_hour' => 4,
+            'image' => 'img/romper-marquee/skyline-evening.jpg',
+        ],
+    ],
     'mood' => null,
-    'mood_evening_from_hour' => 17,
+    'mood_evening_from_hour' => 16,
     'skylines' => [
         'morning' => 'img/romper-marquee/skyline-morning.jpg',
+        'afternoon' => 'img/romper-marquee/afternoon.jpeg',
         'evening' => 'img/romper-marquee/skyline-evening.jpg',
     ],
     'weather' => [
@@ -42,11 +67,12 @@ return [
         'wins' => 'W',
         'losses' => 'L',
         'units' => '+u',
+        'risk_value' => 'xxxx',
+        'roi_value' => '%x.x',
         'risk_label' => 'Risk xxxx',
         'roi_label' => 'ROI %x.x',
     ],
     'flex_note' => 'Think of this like a Flex Box what we are selling maybe this is the product - after auth',
-    'mix_note' => 'These are the 4 box companions mix N Match - choose - some text',
     'choices_note' => 'Visit to Picks Page',
-    'tagline' => 'May the ball bounce our way',
+    'tagline' => 'May The Ball Bounce Our Way',
 ];

@@ -26,7 +26,7 @@
   $featuredPeriod = (string) ($featured['period'] ?? 'yday');
   $footerPeriod = (string) ($footer['period'] ?? 'yday');
   $featuredUrl = (string) ($featured['url'] ?? '#');
-  $mood = in_array(($P['mood'] ?? ''), ['morning', 'evening'], true) ? $P['mood'] : 'morning';
+  $mood = in_array(($P['mood'] ?? ''), ['morning', 'afternoon', 'evening'], true) ? $P['mood'] : 'morning';
   $registerUrl = route('register');
   $loginUrl = route('login');
 @endphp
@@ -34,23 +34,24 @@
 @include('pages.romper-marquee.partials.styles')
 
 <div class="rm-shell is-{{ $mood }}">
-  {{-- Top chrome — preview strip --}}
-  <div class="rm-chrome">
-    <div class="rm-chrome-bar">
-      <div class="rm-chrome-center">
-        <img class="rm-chrome-logo" src="{{ asset('img/romper-marquee/logocenter.jpeg') }}" alt="SportsData">
-        <span class="rm-chrome-strip">{{ $P['strip_label'] ?? 'SPORTSDATA ODDS · 2 MINS REPORTS' }}</span>
-      </div>
-    </div>
+  {{-- Top chrome band --}}
+  <div class="rm-chrome" aria-hidden="true">
+    <div class="rm-chrome-bar"></div>
   </div>
 
   <div class="rm-page">
     <header class="rm-hero">
-      <div>
+      <div class="rm-hero-copy">
         <div class="rm-hero-brand">{{ $P['brand'] ?? 'SportsData Odds' }}</div>
-        <div class="rm-hero-title">{{ $P['title'] ?? 'Marquee · Morning' }}</div>
+        <div class="rm-hero-title">
+          <span>Marquee</span>
+          <img class="rm-hero-title-icon" src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="">
+          <span>{{ $P['title_word'] ?? 'Morning' }}</span>
+        </div>
       </div>
-      {{-- Same weather card pattern as /email-custom (WeatherApiService) --}}
+      <div class="rm-hero-logo-wrap" aria-hidden="true">
+        <img class="rm-hero-logo" src="{{ asset('img/romper-marquee/logocenter.jpeg') }}" alt="">
+      </div>
       <div class="rm-weather-card">
         <div class="rm-weather-top">
           <div class="rm-weather-details">
@@ -72,8 +73,8 @@
 
     <div class="rm-grid">
       <section class="rm-experts" aria-label="SDXperts">
-        <div class="rm-experts-head">SDXPERTS · Y'DAY · L10</div>
-        @foreach($experts as $i => $expert)
+        <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
+        @foreach($experts as $expert)
           @php
             $expPhoto = trim((string) ($expert['photo'] ?? ''));
             $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
@@ -83,19 +84,19 @@
               ($expPhotoPublic !== '' && file_exists($expPhotoPublic))
             );
             $expUrl = (string) ($expert['url'] ?? '#');
-            $tone = ['hot','warm','mid','cool','soft'][$i % 5];
+            $yday = (string) ($expert['yday'] ?? '0-0');
           @endphp
           <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
             @if($expPhotoOk)
               <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
             @else
-              <span class="rm-avatar">{{ $expert['initials'] ?? '' }}</span>
+              <span class="rm-avatar">{{ $expert['initials'] ?? $yday }}</span>
             @endif
             <div class="rm-expert-meta">
               <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
-              <div class="rm-expert-yday">{{ ($expert['yday'] ?? '0-0') }} Y'D</div>
+              <div class="rm-expert-yday">{{ $yday }} Y'D</div>
             </div>
-            <span class="rm-l10 is-{{ $tone }}"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
+            <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
           </a>
         @endforeach
       </section>
@@ -147,6 +148,8 @@
           </span>
         </a>
 
+        <div class="rm-featured-name">{{ $featured['name'] ?? 'Featured' }}</div>
+
         <div class="rm-stats">
           <div class="rm-stat">
             <span class="rm-k">Odds</span>
@@ -168,22 +171,61 @@
           </div>
         </div>
 
-        <div class="rm-featured-name">{{ $featured['name'] ?? 'Featured' }}</div>
+        @php
+          $awayTeam = is_array($featured['away'] ?? null) ? $featured['away'] : [];
+          $homeTeam = is_array($featured['home'] ?? null) ? $featured['home'] : [];
+          $awayLogo = trim((string) ($awayTeam['logo'] ?? ''));
+          $homeLogo = trim((string) ($homeTeam['logo'] ?? ''));
+          $awayName = (string) ($awayTeam['name'] ?? 'Away');
+          $homeName = (string) ($homeTeam['name'] ?? 'Home');
+        @endphp
+        <div class="rm-matchup">
+          <div class="rm-team-card">
+            <img
+              class="rm-team-logo"
+              src="{{ $awayLogo !== '' ? (str_starts_with($awayLogo, 'http') ? $awayLogo : asset(ltrim($awayLogo, '/'))) : asset('img/nbalogo/noimage.png') }}"
+              alt="{{ $awayName }}"
+              onerror="this.src='{{ asset('img/nbalogo/noimage.png') }}'"
+            >
+            <span class="rm-team-name">{{ $awayName }}</span>
+          </div>
+          <a class="rm-buy-ticket" href="{{ $featuredUrl }}" @if($featuredUrl !== '#' && $featuredUrl !== '') target="_blank" rel="noopener" @endif>BUY TICKET</a>
+          <div class="rm-team-card">
+            <img
+              class="rm-team-logo"
+              src="{{ $homeLogo !== '' ? (str_starts_with($homeLogo, 'http') ? $homeLogo : asset(ltrim($homeLogo, '/'))) : asset('img/nbalogo/noimage.png') }}"
+              alt="{{ $homeName }}"
+              onerror="this.src='{{ asset('img/nbalogo/noimage.png') }}'"
+            >
+            <span class="rm-team-name">{{ $homeName }}</span>
+          </div>
+        </div>
       </section>
     </div>
 
     @include('pages.romper-marquee.partials.badge-cards')
 
     <footer class="rm-authbar">
-      <form class="rm-auth-form" action="{{ $registerUrl }}" method="get">
-        <input type="email" name="email" placeholder="Type your email..." aria-label="Email">
-        <a class="rm-btn rm-btn-register" href="{{ $registerUrl }}">Register</a>
-        <a class="rm-btn rm-btn-signin" href="{{ $loginUrl }}">Sign in</a>
-      </form>
-      <div class="rm-tagline">{{ $P['tagline'] ?? 'May the ball bounce our way' }}</div>
-      <a class="rm-choices" href="{{ route('picks.index') }}">{{ $P['choices_note'] ?? 'Visit to Picks Page' }}</a>
+      <div class="rm-auth-left">
+        <img class="rm-auth-logo" src="{{ asset('img/MLBGroupOrange.png') }}" alt="SportsData">
+        <form class="rm-auth-form" action="{{ $registerUrl }}" method="get">
+          <a class="rm-btn rm-btn-register" href="{{ $registerUrl }}">Register</a>
+          <input type="email" name="email" placeholder="Type your email..." aria-label="Email">
+          <a class="rm-btn rm-btn-signin" href="{{ $loginUrl }}">Sign in</a>
+        </form>
+      </div>
+      <nav class="rm-auth-nav" aria-label="Marquee sections">
+        <a href="{{ route('romper-lobby') }}">Magic</a>
+        <a class="is-active" href="{{ route('romper-marquee') }}">Marquee</a>
+        <a href="{{ route('picks.index') }}">Metrics</a>
+      </nav>
+      <div class="rm-auth-right">
+        <img class="rm-auth-flag" src="{{ asset('materialize/assets/vendor/fonts/flags/4x3/us.svg') }}" alt="United States" width="28" height="21">
+        <div class="rm-tagline">{{ $P['tagline'] ?? 'May The Ball Bounce Our Way' }}</div>
+      </div>
     </footer>
   </div>
 </div>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/daypart-countdown.js') }}?v=1" defer></script>
 @endsection
