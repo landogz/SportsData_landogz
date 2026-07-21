@@ -412,6 +412,22 @@
     background-position:center, center;
     background-repeat:no-repeat;
   }
+  /* Spotlight: warm light from off-canvas top-right (around the corner) */
+  .rm-foot-mix::after{
+    content:"";
+    position:absolute;
+    top:-35%;right:-28%;
+    width:85%;height:95%;
+    pointer-events:none;z-index:2;
+    background:radial-gradient(
+      ellipse 70% 65% at 70% 35%,
+      rgba(255,236,180,.72) 0%,
+      rgba(255,210,120,.38) 28%,
+      rgba(255,180,80,.14) 52%,
+      rgba(255,160,60,0) 72%
+    );
+    mix-blend-mode:screen;
+  }
   .rm-foot-mix.rm-foot-records{
     background-image:var(--rm-band);
     background-size:cover;
@@ -419,7 +435,8 @@
     padding:10px 12px;
     align-items:stretch;
   }
-  .rm-foot-mix .rm-daypart{position:relative;z-index:1;}
+  .rm-foot-mix .rm-daypart,
+  .rm-foot-mix .rm-records{position:relative;z-index:1;}
   .rm-records{
     width:100%;display:flex;flex-direction:column;gap:8px;min-height:100%;
   }
