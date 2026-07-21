@@ -134,7 +134,7 @@ class RomperMarqueePageService
             'icon_url' => null,
             'icon_emoji' => '⛅',
             'name' => $authName,
-            'location' => (string) ($weatherCfg['location'] ?? $weatherCfg['fallback_query'] ?? 'New York'),
+            'location' => '',
             'has_live' => false,
             'local_hour' => (int) Carbon::now('America/New_York')->format('G'),
         ];
@@ -168,11 +168,7 @@ class RomperMarqueePageService
             : $fallback['local_hour'];
 
         $name = trim((string) (Auth::user()->name ?? ''));
-
         $location = trim((string) ($payload['locationName'] ?? ''));
-        if ($location === '') {
-            $location = $fallback['location'];
-        }
 
         $iconUrl = is_string($payload['iconUrl'] ?? null) ? trim((string) $payload['iconUrl']) : '';
 
@@ -197,12 +193,41 @@ class RomperMarqueePageService
             return $forced;
         }
 
-        $ip = (string) (request()->ip() ?? '');
-        if ($ip !== '' && ! $this->isPrivateIp($ip)) {
+        $ip = $this->visitorPublicIp();
+        if ($ip !== '') {
             return $ip;
         }
 
-        return (string) ($weatherCfg['fallback_query'] ?? 'New York');
+        // Localhost / private IP: let WeatherAPI resolve the server's public egress IP.
+        return 'auto:ip';
+    }
+
+    private function visitorPublicIp(): string
+    {
+        $candidates = [
+            (string) request()->header('CF-Connecting-IP', ''),
+            (string) request()->header('True-Client-IP', ''),
+            (string) request()->header('X-Real-IP', ''),
+        ];
+
+        $forwarded = (string) request()->header('X-Forwarded-For', '');
+        if ($forwarded !== '') {
+            $first = trim(explode(',', $forwarded)[0] ?? '');
+            if ($first !== '') {
+                array_unshift($candidates, $first);
+            }
+        }
+
+        $candidates[] = (string) (request()->ip() ?? '');
+
+        foreach ($candidates as $ip) {
+            $ip = trim($ip);
+            if ($ip !== '' && ! $this->isPrivateIp($ip)) {
+                return $ip;
+            }
+        }
+
+        return '';
     }
 
     private function isPrivateIp(string $ip): bool

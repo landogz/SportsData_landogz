@@ -39,7 +39,9 @@
       <div class="rm-weather-card">
         <img class="rm-weather-logo" src="{{ asset('img/romper-marquee/logocenter.jpeg') }}" alt="">
         <div class="rm-weather-body">
-          <div class="rm-weather-forecast">{{ ($weather['location'] ?? 'New York') }} Forecast</div>
+          @if(!empty($weather['location']))
+            <div class="rm-weather-forecast">{{ $weather['location'] }} Forecast</div>
+          @endif
           <div class="rm-weather-greeting">{{ $weather['greeting'] ?? 'Good Morning' }}</div>
           <div class="rm-weather-row">
             <span class="rm-weather-icon">
