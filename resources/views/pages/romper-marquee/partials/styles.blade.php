@@ -392,14 +392,14 @@
     font-family:Inter,Arial,sans-serif;font-style:italic;color:#fff;
   }
   .rm-purchase-title{
-    font-size:clamp(20px,2.5vw,26px);font-weight:700;line-height:1.15;color:#fff;
+    font-size:clamp(15px,1.8vw,18px);font-weight:700;line-height:1.15;color:#fff;
     margin-bottom:4px;
   }
   .rm-purchase-product{
-    font-size:clamp(14px,1.8vw,17px);font-weight:600;line-height:1.2;color:#fff;
+    font-size:clamp(12px,1.4vw,14px);font-weight:600;line-height:1.2;color:#fff;
   }
   .rm-purchase-prices{
-    margin-top:2px;font-size:clamp(14px,1.8vw,17px);font-weight:600;line-height:1.35;color:#fff;
+    margin-top:2px;font-size:clamp(12px,1.4vw,14px);font-weight:600;line-height:1.35;color:#fff;
   }
   .rm-foot-mix{
     position:relative;overflow:hidden;
