@@ -343,11 +343,15 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                     if($odd->side == $greater_score):
                                         $odd['game_result']= 'win';
                                         if($odd->ot == true):
-                                        $odd['ats'] = 'OT ' .' W';
+                                        // Keep the team abbreviation alongside the OT marker (e.g. "Spa OT").
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' OT W';
                                         else:
                                         $odd['ats'] =  substr($odd->team_name, 0, 3).' W';
                                         endif;
-
+                                    elseif($greater_score == 'DRAW'):
+                                        // Tie: show only the push/tie image (no team abbreviation).
+                                        $odd['game_result']= 'push';
+                                        $odd['ats'] = ($odd->ot == true) ? 'OT' : '';
                                     endif;
                                 else:
                                     $total_score = ((int)$away_score + (int)$home_score);
@@ -379,28 +383,26 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                                 if($adjusted > $other_score):
                                     // This team covered the spread
                                     $odd['game_result'] = 'win';
-                                    $odd['ats'] = ($odd->ot == true) ? 'OT W' : substr($odd->team_name, 0, 3).' W';
+                                    $odd['ats'] = ($odd->ot == true) ? substr($odd->team_name, 0, 3).' OT W' : substr($odd->team_name, 0, 3).' W';
                                 elseif($adjusted == $other_score):
                                     // Handicap push
                                     $odd['game_result'] = 'push';
-                                    $odd['ats'] = ($odd->ot == true) ? 'OT P' : substr($odd->team_name, 0, 3).' P';
+                                    $odd['ats'] = ($odd->ot == true) ? substr($odd->team_name, 0, 3).' OT P' : substr($odd->team_name, 0, 3).' P';
                                 else:
-                                    // Did not cover -> show the game's over/under result
+                                    // Did not cover -> show the game's over/under result.
+                                    // This branch only runs on FINAL games, so a total of 0 is a real
+                                    // 0-0 result and still grades as Under (previously it was blanked).
                                     $total_score = ((int)$away_score + (int)$home_score);
 
-                                    if($total_score == 0):
-                                        $odd['ats'] = '';
+                                    if($total_score == (float)$odd->total):
+                                        $odd['ats'] = 'Push '.$odd->total;
+                                        $odd['ovun_result'] = 'push';
+                                    elseif($total_score > (float)$odd->total):
+                                        $odd['ats'] = 'Ovr '.$odd->total;
+                                        $odd['ovun_result'] = 'over';
                                     else:
-                                        if($total_score == (float)$odd->total):
-                                            $odd['ats'] = 'Push '.$odd->total;
-                                            $odd['ovun_result'] = 'push';
-                                        elseif($total_score > (float)$odd->total):
-                                            $odd['ats'] = 'Ovr '.$odd->total;
-                                            $odd['ovun_result'] = 'over';
-                                        else:
-                                            $odd['ats'] = 'Und '.$odd->total;
-                                            $odd['ovun_result'] = 'under';
-                                        endif;
+                                        $odd['ats'] = 'Und '.$odd->total;
+                                        $odd['ovun_result'] = 'under';
                                     endif;
                                 endif;
 

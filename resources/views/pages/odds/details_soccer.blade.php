@@ -189,10 +189,22 @@ $highestCount++;
                         </div>
                         <div class="desktop-container20">
                             <span class="desktop-text18 {{ $odd_team_data->half_time_score  == $highestScore_half ? 'highlight-high-score' : '' }}">
-                            @if($odd_team_data->isHt == 'N/A' && $odd_team_data->final_score == 'N/A' && $odd_team_data->current_score == 'N/A')
+                            @if($odd_team_data->league_id == 9)
+                                @php
+                                    $socSp = $odd_team_data->score_period ?? '';
+                                    $socLive = $odd_team_data->side == 'AWAY' ? ($odd_team_data->away_score ?? null) : ($odd_team_data->home_score ?? null);
+                                    $socHasLive = !is_null($odd_team_data->score_event_id) && $socLive !== null && $socLive !== '';
+                                @endphp
+                                {{-- 1st half in progress: HT shows the running score. From 2nd half on: HT holds the frozen 1st-half total. --}}
+                                @if($socSp === '1st H' && $socHasLive)
+                                    {{ $socLive }}
+                                @elseif($odd_team_data->half_time_score !== 'N/A')
+                                    {{ $odd_team_data->half_time_score }}
+                                @endif
+                            @elseif($odd_team_data->isHt == 'N/A' && $odd_team_data->final_score == 'N/A' && $odd_team_data->current_score == 'N/A')
                     {{''}}
-                        @else 
-                        {{ $odd_team_data->half_time_score}} 
+                        @else
+                        {{ $odd_team_data->half_time_score}}
                         @endif
                             </span>
                         </div>
@@ -200,9 +212,9 @@ $highestCount++;
                         <span class="desktop-text19 {{ ($odd_team_data->final_score == $highestScore && $highestCount === 1) ? 'highlight-high-score' : '' }}">
                         @if(($odd_team_data->final_score !== 'N/A'))
                             {{ $odd_team_data->final_score }}
-                            {{-- Soccer live fallback: before half-time the period_summary is empty, so
-                                 show the top-level running score (0-0, etc.) instead of a blank cell. --}}
-                            @elseif($odd_team_data->league_id == 9 && !is_null($odd_team_data->score_event_id) && isset($odd_team_data->away_score) && $odd_team_data->away_score !== null && $odd_team_data->away_score !== '')
+                            {{-- Soccer: from 2nd half onward the middle column holds the current/full total.
+                                 The 1st-half running score lives in the HT column instead. --}}
+                            @elseif($odd_team_data->league_id == 9 && in_array($odd_team_data->score_period, ['2nd H','SO']) && !is_null($odd_team_data->score_event_id) && ($odd_team_data->side == 'AWAY' ? $odd_team_data->away_score : $odd_team_data->home_score) !== null && ($odd_team_data->side == 'AWAY' ? $odd_team_data->away_score : $odd_team_data->home_score) !== '')
                             {{ $odd_team_data->side == 'AWAY' ? $odd_team_data->away_score : $odd_team_data->home_score }}
                             @elseif($odd_team_data->final_score === 'N/A' && $odd_team_data->isHt === 0 && $odd_team_data->league_id != 5)
                             {{$odd_team_data->current_score}}
@@ -233,8 +245,20 @@ $highestCount++;
                             </span>
                         </div>
                         <div class="desktop-container22">
-                            
-                            <span class="desktop-text20" 
+                            {{-- Game still on: show the period (1st H / HT / 2nd H) on the away side. When the
+                                 game has ended (FINAL) this is hidden so the ATS result shows here instead. --}}
+                            @if($odd_team_data->league_id == 9 && $odd_team_data->side == 'AWAY' && !is_null($odd_team_data->score_event_id) && $odd_team_data->score_period !== 'FINAL')
+                                @php
+                                    $socPeriodLabel = [
+                                        '1st H' => '1st H', '2nd H' => '2nd H', 'TIME' => 'HT',
+                                        'HALF' => 'HT', 'SO' => 'SO',
+                                    ][$odd_team_data->score_period ?? ''] ?? ($odd_team_data->score_period ?? '');
+                                @endphp
+                                <span class="soccer-period" style="font-weight:600; color:#c05a00; font-size:12px;">{{ $socPeriodLabel }}</span>
+                            @endif
+                            {{-- ATS result only once the game has ended; hidden while the game is still on. --}}
+                            @if($odd_team_data->final_score !== 'N/A')
+                            <span class="desktop-text20"
                             style="display: flex; justify-content: space-between; align-items: center; width: 75%; font-weight: 600 !important;">
                                 @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['1st Q', '3rd Q']) && $odd_team_data->isHt === 0)
                                 {{$odd_team_data->current_period}} 
@@ -278,17 +302,8 @@ $highestCount++;
                                     
                                     @endif
                                             
-                                    @if (Str::contains($odd_team_data->ats ?? '', 'OT') &&($odd[0]->league_id ?? null) != 5)
-                                        <span style="margin-top: 8px;">
-    
-                                            {{ 
-                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                                : '' 
-                                            }}
-    
-                                        </span>
-                                    @endif
+                                    {{-- Removed the duplicate OT re-render: the ats value (e.g. "Spa OT")
+                                         is already printed once above, which produced "OT OT". --}}
                                 {{-- <span style="margin-top: 8px;">
     
                                     {{ 
@@ -374,32 +389,30 @@ $highestCount++;
                                         @endif
                                 @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'push')
                                         @if( $overorunder !== 'under')
-                                        <img 
-                                        src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
-                                        alt="{{ $odd_team_data->game_result }}" 
+                                            <span style="margin-top: 8px;">{{
+                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A')
+                                                ? (str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) ?: 'Push')
+                                                : 'Push'
+                                            }}</span>
+                                        <img
+                                        src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}"
+                                        alt="{{ $odd_team_data->game_result }}"
                                         loading="lazy"   style="width: 23px !important;"
                                         class="desktop-image1">
-    
-                                            {{ 
-                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                                : '' 
-                                            }}
-    
                                         </span>
                                     @elseif( $overorunder === 'under')
-                                        
+
                                         <span style="margin-top: 8px;">
-    
-                                            {{ 
-                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                                : '' 
+
+                                            {{
+                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A')
+                                                ? (str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) ?: 'Push')
+                                                : 'Push'
                                             }}
-    
+
                                         </span>
-                                        <img 
-                                        src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
+                                        <img
+                                        src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}"
                                         alt="{{ $odd_team_data->game_result }}" 
                                         loading="lazy"   style="width: 23px !important;"
                                         class="desktop-image1"> 
@@ -410,6 +423,7 @@ $highestCount++;
                                     
                                     {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span> --}}
                                 </span>
+                            @endif
                             </div>
                     </div>
                     @empty

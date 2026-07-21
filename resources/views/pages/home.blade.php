@@ -1834,6 +1834,19 @@ function formatDateToMMDD(dateString) {
 
 		$("#featured").hide();
         $('#featured_loading').html('<span class="loader"></span>');
+		// Broken/missing/misspelled team logo -> fall back to default.png in that same
+		// folder (e.g. img/fifalogo/default.png). Runs from the img's error handler.
+		function teamLogoFallback(el) {
+			if (!el || el.dataset.triedDefault) return;   // only try once per image
+			el.dataset.triedDefault = '1';
+			var src = el.getAttribute('src') || '';
+			var cut = src.lastIndexOf('/');
+			// Only when the src points inside a logo folder and isn't already default.png.
+			if (cut > -1 && src.indexOf('/img/') !== -1 && src.substring(cut + 1) !== 'default.png') {
+				el.src = src.substring(0, cut + 1) + 'default.png';
+			}
+		}
+
 		$.ajax({
 		    url: '/fetch-data',
 		    type: 'GET',
@@ -2277,61 +2290,61 @@ function formatDateToMMDD(dateString) {
 				// Team logos resolved server-side from the local `teams` table by team_id
 				// (see ProxyController@attachTeamLogos), with the external path as fallback.
 				$('#teamhome').attr('src', data.mainHomeLogo).on('error', function() {
-					console.error('Error loading team logo:', data.mainHomeLogo);
+					teamLogoFallback(this);
 				});
 				$('#teamhome2').attr('src', data.home1Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home1Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamhome3').attr('src', data.home2Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home2Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamhome4').attr('src', data.home3Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home3Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamhome5').attr('src', data.home4Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home4Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway').attr('src', data.mainAwayLogo).on('error', function() {
-					console.error('Error loading team logo:', data.mainAwayLogo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway2').attr('src', data.away1Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away1Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway3').attr('src', data.away2Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away2Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway4').attr('src', data.away3Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away3Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway5').attr('src', data.away4Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away4Logo);
+					teamLogoFallback(this);
 				});
 
 
 				//mobile view
 				$('#teamhome2_mobile').attr('src', data.home1Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home1Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway2_mobile').attr('src', data.away1Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away1Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamhome3_mobile').attr('src', data.home2Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home2Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway3_mobile').attr('src', data.away2Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away2Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamhome4_mobile').attr('src', data.home3Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home3Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway4_mobile').attr('src', data.away3Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away3Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamhome5_mobile').attr('src', data.home4Logo).on('error', function() {
-					console.error('Error loading team logo:', data.home4Logo);
+					teamLogoFallback(this);
 				});
 				$('#teamaway5_mobile').attr('src', data.away4Logo).on('error', function() {
-					console.error('Error loading team logo:', data.away4Logo);
+					teamLogoFallback(this);
 				});
 				$('#maincapper-image2_mobile').attr('src', '/img/headshots/' + data.EcapersName1Avatar).on('error', function() {
 					console.error('Error loading maincapper image:', '/img/headshots/' + data.EcapersName1Avatar);
