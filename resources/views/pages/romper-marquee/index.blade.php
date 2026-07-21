@@ -34,71 +34,72 @@
 @include('pages.romper-marquee.partials.styles')
 
 <div class="rm-shell is-{{ $mood }}">
-  {{-- Top chrome band --}}
-  <div class="rm-chrome" aria-hidden="true">
-    <div class="rm-chrome-bar"></div>
-  </div>
-
   <div class="rm-page">
     <header class="rm-hero">
-      <div class="rm-hero-copy">
-        <div class="rm-hero-brand">{{ $P['brand'] ?? 'SportsData Odds' }}</div>
-        <div class="rm-hero-title">
-          <span>Marquee</span>
-          <img class="rm-hero-title-icon" src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="">
-          <span>{{ $P['title_word'] ?? 'Morning' }}</span>
-        </div>
-      </div>
-      <div class="rm-hero-logo-wrap" aria-hidden="true">
-        <img class="rm-hero-logo" src="{{ asset('img/romper-marquee/logocenter.jpeg') }}" alt="">
-      </div>
       <div class="rm-weather-card">
-        <div class="rm-weather-top">
-          <div class="rm-weather-details">
-            <div class="rm-weather-greeting">{{ $weather['greeting'] ?? 'Good Morning' }}</div>
-            <div class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</div>
-            <div class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</div>
+        <img class="rm-weather-logo" src="{{ asset('img/romper-marquee/logocenter.jpeg') }}" alt="">
+        <div class="rm-weather-body">
+          <div class="rm-weather-forecast">{{ ($weather['location'] ?? 'New York') }} Forecast</div>
+          <div class="rm-weather-greeting">{{ $weather['greeting'] ?? 'Good Morning' }}</div>
+          <div class="rm-weather-row">
+            <span class="rm-weather-icon">
+              @if(!empty($weather['icon_url']))
+                <img src="{{ $weather['icon_url'] }}" alt="" width="28" height="28">
+              @else
+                <span>{{ $weather['icon_emoji'] ?? '⛅' }}</span>
+              @endif
+            </span>
+            <span class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</span>
+            <span class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</span>
           </div>
-          <div class="rm-weather-icon">
-            @if(!empty($weather['icon_url']))
-              <img src="{{ $weather['icon_url'] }}" alt="" width="36" height="36">
-            @else
-              <span>{{ $weather['icon_emoji'] ?? '⛅' }}</span>
-            @endif
+          @if(!empty($weather['name']))
+            <div class="rm-weather-name">{{ $weather['name'] }}</div>
+          @endif
+        </div>
+      </div>
+
+      <div class="rm-hero-brand-block">
+        <div class="rm-hero-copy-main">
+          <img class="rm-hero-mlogo" src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="">
+          <div class="rm-hero-copy-text">
+            <div class="rm-hero-brand">{{ $P['brand'] ?? 'SportsData Odds' }}</div>
+            <div class="rm-hero-title">{{ $P['hero_title'] ?? 'SDXperts Marquee' }}</div>
           </div>
         </div>
-        <div class="rm-weather-name">{{ $weather['name'] ?? 'Marc Lawrence' }}</div>
+        <div class="rm-hero-schedule">{{ $P['schedule_note'] ?? 'Mon–Sat after 4:20 • Sun after 11am' }}</div>
       </div>
     </header>
 
     <div class="rm-grid">
       <section class="rm-experts" aria-label="SDXperts">
-        <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
-        @foreach($experts as $expert)
-          @php
-            $expPhoto = trim((string) ($expert['photo'] ?? ''));
-            $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
-            $expPhotoOk = $expPhoto !== '' && (
-              str_starts_with($expPhoto, 'http://') ||
-              str_starts_with($expPhoto, 'https://') ||
-              ($expPhotoPublic !== '' && file_exists($expPhotoPublic))
-            );
-            $expUrl = (string) ($expert['url'] ?? '#');
-            $yday = (string) ($expert['yday'] ?? '0-0');
-          @endphp
-          <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
-            @if($expPhotoOk)
-              <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
-            @else
-              <span class="rm-avatar">{{ $expert['initials'] ?? $yday }}</span>
-            @endif
-            <div class="rm-expert-meta">
-              <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
-              <div class="rm-expert-yday">{{ $yday }} Y'D</div>
-            </div>
-            <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
-          </a>
-        @endforeach
+        <div class="rm-experts-box">
+          <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
+          @foreach($experts as $expert)
+            @php
+              $expPhoto = trim((string) ($expert['photo'] ?? ''));
+              $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
+              $expPhotoOk = $expPhoto !== '' && (
+                str_starts_with($expPhoto, 'http://') ||
+                str_starts_with($expPhoto, 'https://') ||
+                ($expPhotoPublic !== '' && file_exists($expPhotoPublic))
+              );
+              $expUrl = (string) ($expert['url'] ?? '#');
+              $yday = (string) ($expert['yday'] ?? '0-0');
+            @endphp
+            <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
+              @if($expPhotoOk)
+                <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
+              @else
+                <span class="rm-avatar">{{ $expert['initials'] ?? $yday }}</span>
+              @endif
+              <div class="rm-expert-meta">
+                <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
+                <div class="rm-expert-yday">{{ $yday }} Y'D</div>
+              </div>
+              <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
+            </a>
+          @endforeach
+        </div>
       </section>
 
       <section class="rm-buzz" aria-label="What's Buzzing">

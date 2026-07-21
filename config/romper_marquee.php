@@ -2,6 +2,8 @@
 
 return [
     'brand' => 'SportsData Odds',
+    'hero_title' => 'SDXperts Marquee',
+    'schedule_note' => 'Mon–Sat after 4:20 - Sun after 11am',
     'preview_label' => 'Morning Card — Preview Mode',
     'strip_label' => 'SPORTSDATA ODDS · 2 MINS REPORTS',
     'locked_label' => 'Marquee locked',
@@ -64,15 +66,26 @@ return [
     ],
     'footer' => [
         'period' => 'yday',
-        'wins' => 'W',
-        'losses' => 'L',
-        'units' => '+u',
+        'wins' => '4',
+        'losses' => '1',
+        'units' => '+375',
+        'profit' => '+375',
         'risk_value' => 'xxxx',
         'roi_value' => '%x.x',
         'risk_label' => 'Risk xxxx',
         'roi_label' => 'ROI %x.x',
     ],
     'flex_note' => 'Think of this like a Flex Box what we are selling maybe this is the product - after auth',
+    'purchase_special' => [
+        'title' => 'Purchase Special',
+        'product' => 'Marquee',
+        'prices' => [
+            '$99 Daily',
+            '$299 Weekly',
+            '$599 Monthly',
+        ],
+        'steps' => [1, 2, 3, 4],
+    ],
     'choices_note' => 'Visit to Picks Page',
     'tagline' => 'May The Ball Bounce Our Way',
 ];

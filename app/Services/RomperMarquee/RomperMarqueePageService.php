@@ -93,6 +93,8 @@ class RomperMarqueePageService
 
         return [
             'brand' => (string) ($cfg['brand'] ?? 'SportsData Odds'),
+            'hero_title' => (string) ($cfg['hero_title'] ?? 'SDXperts Marquee'),
+            'schedule_note' => (string) ($cfg['schedule_note'] ?? 'Mon–Sat after 4:20 • Sun after 11am'),
             'mood' => $mood,
             'skyline' => $skyline,
             'skyline_morning' => (string) ($skylines['morning'] ?? 'img/romper-marquee/skyline-morning.jpg'),
@@ -110,6 +112,7 @@ class RomperMarqueePageService
             'featured' => $featured,
             'footer' => $cfg['footer'] ?? [],
             'flex_note' => (string) ($cfg['flex_note'] ?? ''),
+            'purchase_special' => $cfg['purchase_special'] ?? [],
             'daypart' => $daypart,
             'choices_note' => (string) ($cfg['choices_note'] ?? ''),
             'tagline' => (string) ($cfg['tagline'] ?? 'May the ball bounce our way'),
@@ -122,6 +125,7 @@ class RomperMarqueePageService
     private function buildWeather(array $weatherCfg): array
     {
         $fallbackGreeting = $this->greetingFromHour((int) Carbon::now('America/New_York')->format('G'));
+        $authName = trim((string) (Auth::user()->name ?? ''));
         $fallback = [
             'greeting' => (string) ($weatherCfg['greeting'] ?? $fallbackGreeting),
             'temp' => (string) ($weatherCfg['temp'] ?? '25'),
@@ -129,7 +133,8 @@ class RomperMarqueePageService
             'condition' => (string) ($weatherCfg['condition'] ?? 'Partly Cloudy'),
             'icon_url' => null,
             'icon_emoji' => '⛅',
-            'name' => (string) ($weatherCfg['name'] ?? 'Marc Lawrence'),
+            'name' => $authName,
+            'location' => (string) ($weatherCfg['location'] ?? $weatherCfg['fallback_query'] ?? 'New York'),
             'has_live' => false,
             'local_hour' => (int) Carbon::now('America/New_York')->format('G'),
         ];
@@ -163,11 +168,10 @@ class RomperMarqueePageService
             : $fallback['local_hour'];
 
         $name = trim((string) (Auth::user()->name ?? ''));
-        if ($name === '') {
-            $name = trim((string) ($payload['locationName'] ?? ''));
-        }
-        if ($name === '') {
-            $name = $fallback['name'];
+
+        $location = trim((string) ($payload['locationName'] ?? ''));
+        if ($location === '') {
+            $location = $fallback['location'];
         }
 
         $iconUrl = is_string($payload['iconUrl'] ?? null) ? trim((string) $payload['iconUrl']) : '';
@@ -180,6 +184,7 @@ class RomperMarqueePageService
             'icon_url' => $iconUrl !== '' ? $iconUrl : null,
             'icon_emoji' => $this->emojiForCondition($desc),
             'name' => $name,
+            'location' => $location,
             'has_live' => true,
             'local_hour' => $hour,
         ];
