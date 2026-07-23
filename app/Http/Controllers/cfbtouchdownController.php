@@ -646,227 +646,43 @@ $teamStats[$teamName] = $baseQuery
         // return view('pages.cfbplayoffs');
     }
 
-    public function index2026(){
-        $fourcore = DB::table('alltimes')
-        ->where('alltimes.sport', 'LYear CFB')
-        ->where('alltimes.category', '4core')
-         ->orderBy('id', 'desc')
-        ->limit(1)
-        ->first();
-
-       $teamIds = [
-        'TEXAS'      => 49,
-        'PENN-ST'    => 57,
-        'GEORGIA'    => 107,
-        'OHIO-STATE' => 56,
-        'CLEMSON'    => 35,
-        'LSU'        => 117,
-        'MIAMI'      => 65,
-        'NOTRE-DAME' => 137,
-        'ALABAMA'    => 116,
-        'OREGON'     => 97,
-        'SOUTH-CAROLINA' => 111,
-        'TEXAS-A-M'  => 50,
-        'SMU'        => 133,
-        'FLORIDA1'   => 108,
-        'KANSAS-ST'  => 43,
-        'MICHIGAN'   => 59,
-        'BYU'        => 121,
-        'ILLINOIS'   => 64,
-        'IOWA'       => 58,
-        'MISSOURI'   => 45,
-        'OKLAHOMA'   => 48,
-        'AUBURN'     => 113,
-        'USC'        => 104,
-        'ARIZONA-STATE' => 99,
-        'OLE-MISS'     => 114,
-        'INDIANA'     => 60,
-        'TEXAS-TECH'     => 53,
-        'UNLV'     => 123,
-        'MEMPHIS'     => 77,
-        'GEORGIA-TECH'     => 37,
-    ];
-
-    $weatherData = [];
-    $injuriesData = [];
-    $marginsData = [];
-    $games = [];
-    $teamStats = [];
-    $tendenciesData = [];
-    $boxesData = [];
-    $rushingStatsData = [];
-
-    foreach ($teamIds as $team => $id) {
-
-        if($id == 114){
-            $id = 4580;
-        }
-        $weatherData[$team] = "";
-
-        $injuries = DB::table('injuries')
-            ->where('team_id', $id)
-            ->where('Active', 'yes')
-            ->where('sport', 'CFB')
-            ->get();
-
-        $injuriesData[$team] = [
-            'injured_players' => $injuries->map(function($injury) {
-                return [
-                    'name' => $injury->first_name . ' ' . $injury->last_name,
-                    'position' => $injury->position,
-                    'status' => $injury->status,
-                    'id' => $injury->id
-                ];
-            })->toArray(),
-            'total_injured' => $injuries->count()
-        ];
-
-        $margins = DB::table('margins')
-            ->where(function($query) use ($id) {
-                $query->where('team_id', $id)
-                      ->orWhere('opposite_team_id', $id);
+    public function index2026()
+    {
+        // Pull every 2026-2027 game from upcoming_events in one query.
+        // ue1 = focal team row (has SU/LINE/OU/ROLE).
+        // ue2 = opponent row (provides SITE/FOE display name).
+        $rows = DB::table('upcoming_events as ue1')
+            ->leftJoin('upcoming_events as ue2', function ($join) {
+                $join->on('ue1.event_id', '=', 'ue2.event_id')
+                     ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
             })
-            ->where('sport', 'CFB')
-            ->where('Active', 1)
-            ->orderBy('id', 'desc')
-            ->get();
-
-        $marginsData[$team] = $margins->map(function($margin) use ($id) {
-            $image_display = 'null.png';
-            switch ($margin->result) {
-                case 'Win':   $image_display = 'money.png'; break;
-                case 'Loss':  $image_display = 'trash.png'; break;
-                case 'Rain':  $image_display = 'rain.png';  break;
-                case 'Rain1': $image_display = 'rain1.png'; break;
-                case 'Push':  $image_display = 'push.png';  break;
-                case 'Ghost': $image_display = 'ghost.png'; break;
-                default:      $image_display = 'noimage.png';
-            }
-            $teamLogo = '';
-            if ($margin->team_id) {
-                $team = DB::table('teams')->where('team_id', $margin->logo)->first();
-                if ($team && isset($team->logo)) { $teamLogo = $team->logo; }
-            }
-            return [
-                'id' => $margin->id,
-                'duplicate' => $margin->duplicate,
-                'rot1' => $margin->rot1,
-                'rot2' => $margin->rot2,
-                'team_id' => $margin->team_id,
-                'opposite_team_id' => $margin->opposite_team_id,
-                'text1' => $margin->text1,
-                'text2' => $margin->text2,
-                'text3' => $margin->text3,
-                'text4' => $margin->text4,
-                'logo' => $margin->logo,
-                'team_logo' => $teamLogo,
-                'result' => $margin->result,
-                'rating' => $margin->rating,
-                'sport' => $margin->sport,
-                'created_at' => $margin->created_at,
-                'updated_at' => $margin->updated_at,
-                'title' => $margin->team_id == $id ? $margin->text1 : $margin->text3,
-                'synopsis' => $margin->team_id == $id ? $margin->text2 : $margin->text4,
-                'image_display' => $image_display,
-                'Active' => $margin->Active
-            ];
-        })->toArray();
-
-        $cfb4Data = DB::table('cfb4s')
-            ->where('team_id', $id)
-            ->where('game', 'today')
-            ->first();
-
-        $tendenciesData[$team] = $cfb4Data && $cfb4Data->Gdata
-            ? ['data' => json_decode($cfb4Data->Gdata, true), 'gtendy' => $cfb4Data->Gtendy ?? 'G1']
-            : ['data' => null, 'gtendy' => 'G1'];
-
-        $boxesData[$team] = ($cfb4Data && $cfb4Data->BoxesData)
-            ? json_decode($cfb4Data->BoxesData, true) : null;
-
-        $rushingStats = [];
-        if ($cfb4Data && $cfb4Data->RushingStats) {
-            $rushingDecoded = json_decode($cfb4Data->RushingStats, true);
-            if ($rushingDecoded && is_array($rushingDecoded)) { $rushingStats = $rushingDecoded; }
-        }
-        $rushingStatsData[$team] = $rushingStats;
-    }
-
-    foreach ($teamIds as $teamName => $teamId) {
-
-        if($teamId == 114){ $teamId = 4580; }
-
-        // 2026-2027 page: full season schedule — past results + upcoming blanks,
-        // all rows, no date cutoff, season tag is the only filter.
-        $teamStats[$teamName] = DB::table('upcoming_events as ue1')
-            ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
-            ->where('ue1.team_id', $teamId)
-            ->where('ue2.team_id', '!=', $teamId)
+            ->leftJoin('teams as t', 'ue1.team_id', '=', 't.team_id')
             ->where('ue1.season', '2026-2027')
+            ->whereNotNull('ue1.event_id')
             ->select([
-                DB::raw('ue2.team_name AS team_name'),
-                DB::raw('COALESCE(ue1.su,  "") AS straight_up_result'),
-                DB::raw('COALESCE(ue1.pf_pa, "") AS points_summary'),
-                DB::raw('COALESCE(ue1.line, "") AS game_line'),
-                DB::raw('COALESCE(ue1.ou,  "") AS over_under_result'),
-                DB::raw('COALESCE(ue1.role, "") AS RH'),
-                DB::raw("'' AS DF"),
-                DB::raw('COALESCE(ue1.ats_series,  "") AS ats_series'),
-                DB::raw('COALESCE(ue1.game_no_mrt, "") AS game_no_mrt'),
-                'ue1.team_id',
+                't.team_name  as focal_team',
+                'ue1.team_id  as focal_team_id',
+                DB::raw('COALESCE(ue2.team_name, "TBD") as opponent'),
+                DB::raw('COALESCE(ue1.su,         "") as su'),
+                DB::raw('COALESCE(ue1.pf_pa,      "") as pf_pa'),
+                DB::raw('COALESCE(ue1.line,        "") as line'),
+                DB::raw('COALESCE(ue1.ou,          "") as ou'),
+                DB::raw('COALESCE(ue1.role,        "") as role'),
+                DB::raw('COALESCE(ue1.ats_series,  "") as ats_series'),
+                DB::raw('COALESCE(ue1.game_no_mrt, "") as game_no_mrt'),
                 'ue1.rvng',
-                DB::raw('ue1.game_date AS created_at'),
+                'ue1.game_date',
             ])
-            ->orderBy('ue1.game_date', 'ASC')
+            ->orderBy('t.team_name')
+            ->orderBy('ue1.game_date')
             ->get();
-    }
 
-    $fourcorewinCount = $fourcore->win ?? 0;
-    $fourcorelossCount = $fourcore->loss ?? 0;
-    $fourcoreprofit = $fourcore->profit ?? 0;
-    $fourcorerecordDate = isset($fourcore->date_week)
-        ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
-        : 'Week 00';
+        // Group by focal team name, falling back to team_id if no teams-table entry.
+        $teamStats = $rows->groupBy(function ($r) {
+            return $r->focal_team ?: "Team {$r->focal_team_id}";
+        });
 
-    $seasonType = request()->input('season_type', 'regseason');
-    $year = request()->input('year', '2026');
-
-    $categories = DB::table('cfb_header_wings')
-        ->where('season_type', $seasonType)
-        ->where('year', $year)
-        ->orderByRaw("FIELD(category_name, 'First Four', 'Knockin On The Door', 'Best Of the Rest', 'Dirty Dozen', 'Dirty Dozen 2', 'Sleeper Cell')")
-        ->get()
-        ->keyBy('category_name');
-
-    $categoryMapping = [
-        'one'   => 'First Four',
-        'two'   => 'Knockin On The Door',
-        'three' => 'Best Of the Rest',
-        'four'  => 'Dirty Dozen',
-        'five'  => 'Dirty Dozen 2',
-        'six'   => 'Sleeper Cell',
-    ];
-
-    $cfbHeaderWingsData = [];
-    foreach ($categoryMapping as $fileKey => $categoryName) {
-        $cfbHeaderWingsData[$fileKey] = $categories->get($categoryName);
-    }
-
-    return view('pages.cfbplayoffs2026', compact(
-        'fourcorewinCount',
-        'fourcorelossCount',
-        'fourcorerecordDate',
-        'fourcoreprofit',
-        'weatherData',
-        'injuriesData',
-        'marginsData',
-        'games',
-        'teamStats',
-        'tendenciesData',
-        'boxesData',
-        'rushingStatsData',
-        'cfbHeaderWingsData'
-    ));
+        return view('pages.cfbplayoffs2026', compact('teamStats'));
     }
 
     public function index2024(){
