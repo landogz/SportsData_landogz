@@ -648,6 +648,7 @@ Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 Route::get('/cfbplayoffs2024', 'cfbtouchdownController@index2024');
 Route::get('/cfbplayoffs2025', 'cfbtouchdownController@index2025');
+Route::get('/cfbplayoffs2026', 'cfbtouchdownController@index2026');
 
 Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 Route::get('/fetch-matchuphelper', [ProxyController::class, 'fetchMatchHelper']);
