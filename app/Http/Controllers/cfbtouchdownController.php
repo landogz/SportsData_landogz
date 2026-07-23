@@ -796,28 +796,7 @@ $teamStats[$teamName] = $baseQuery
 
         if($teamId == 114){ $teamId = 4580; }
 
-        $baseQuery = DB::table('upcoming_events as ue1')
-            ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
-            ->where('ue1.team_id', $teamId)
-            ->where('ue2.team_id', '!=', $teamId)
-            ->where('ue2.game_date', '<', Carbon::now())
-            ->whereNotNull('ue1.su')
-            ->where('ue1.su', '!=', '')
-            ->select([
-                DB::raw('ue2.team_name AS team_name'),
-                DB::raw('ue1.su AS straight_up_result'),
-                DB::raw('ue1.pf_pa AS points_summary'),
-                DB::raw('ue1.line AS game_line'),
-                DB::raw('ue1.ou AS over_under_result'),
-                DB::raw('ue1.role AS RH'),
-                DB::raw("'' AS DF"),
-                DB::raw('ue1.ats_series AS ats_series'),
-                DB::raw('ue1.game_no_mrt AS game_no_mrt'),
-                'ue1.team_id',
-                'ue1.rvng',
-                DB::raw('ue2.game_date AS created_at')
-            ]);
-
+        // 2026 page: upcoming only — no past games shown
         $query2 = DB::table('upcoming_events as ue1')
             ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
             ->where('ue1.team_id', $teamId)
@@ -907,8 +886,7 @@ $teamStats[$teamName] = $baseQuery
             ->orderBy('created_at', 'asc')
             ->limit(1);
 
-        $teamStats[$teamName] = $baseQuery
-            ->union($query2)
+        $teamStats[$teamName] = $query2
             ->union($upcomingUnion)
             ->orderBy('created_at', 'ASC')
             ->get();
