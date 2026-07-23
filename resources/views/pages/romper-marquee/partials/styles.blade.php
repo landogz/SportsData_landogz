@@ -749,6 +749,7 @@
     .rm-sdx-pic{width:46px;height:46px;}
   }
   @media (max-width:980px){
+    .rm-page{padding-left:14px;padding-right:14px;}
     .rm-grid,.rm-footer{grid-template-columns:1fr;}
     .rm-foot-card{background-size:100% 300%;}
     .rm-foot-flex{background-position:0 50%;}
@@ -762,13 +763,69 @@
     .rm-auth-form input{max-width:none;}
     .rm-auth-nav{justify-self:center;}
     .rm-tagline{white-space:normal;text-align:center;}
-    .rm-hero{grid-template-columns:1fr;justify-items:stretch;}
-    .rm-hero-welcome{grid-column:auto;justify-self:center;order:2;padding:8px 0;}
-    .rm-hero-brand-block{grid-column:auto;justify-self:stretch;max-width:none;order:3;}
-    .rm-weather-card{justify-self:stretch;max-width:none;width:100%;order:1;}
+    .rm-hero{
+      grid-template-columns:1fr;justify-items:stretch;
+      padding:12px;gap:12px;
+      overflow:hidden;
+    }
+    .rm-hero-welcome{grid-column:auto;justify-self:center;order:2;padding:6px 4px;}
+    .rm-hero-hello{font-size:clamp(20px,6vw,26px);}
+    .rm-hero-name{font-size:clamp(22px,6.5vw,28px);}
+    .rm-hero-brand-block{grid-column:auto;justify-self:stretch;max-width:none;order:3;width:100%;}
+    .rm-hero-mlogo{width:44px;}
+    .rm-hero-brand{font-size:13px;}
+    .rm-hero-title{font-size:clamp(18px,5.5vw,24px);}
+    .rm-hero-schedule{font-size:12px;padding:8px 12px;white-space:normal;}
+    .rm-hero-copy-main{padding:10px 12px;gap:10px;}
+    /* Inline weather row — no hanging emoji on mobile */
+    .rm-weather-card{
+      justify-self:stretch;order:1;
+      width:100%;max-width:none;box-sizing:border-box;
+      margin:0;
+      padding:12px 14px;
+      gap:8px 12px;
+      border-radius:16px;
+      grid-template-columns:auto auto minmax(0,1fr);
+      align-items:center;
+    }
+    .rm-weather-icon{
+      position:static;left:auto;top:auto;transform:none;
+      width:44px;height:44px;
+      filter:drop-shadow(0 4px 8px rgba(15,23,42,.3));
+    }
+    .rm-weather-icon img{width:44px;height:44px;}
+    .rm-weather-emoji{font-size:40px;line-height:1;}
+    .rm-weather-temp{
+      font-size:32px;padding-left:0;line-height:1;
+      grid-column:auto;
+    }
+    .rm-weather-body{
+      overflow:hidden;min-width:0;justify-self:stretch;
+    }
+    .rm-weather-desc{font-size:14px;}
+    .rm-weather-forecast{font-size:12px;}
+    .rm-weather-when{font-size:11px;}
+    .rm-weather-desc,
+    .rm-weather-forecast,
+    .rm-weather-when{
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;
+    }
   }
   @media (max-width:560px){
+    .rm-page{padding-left:12px;padding-right:12px;}
     .rm-stats{grid-template-columns:1fr;}
+    .rm-hero{padding:10px;gap:10px;margin-bottom:12px;}
+    .rm-weather-card{padding:10px 12px;gap:6px 10px;border-radius:14px;}
+    .rm-weather-icon{width:38px;height:38px;}
+    .rm-weather-icon img{width:38px;height:38px;}
+    .rm-weather-emoji{font-size:34px;}
+    .rm-weather-temp{font-size:28px;}
+    .rm-weather-desc{font-size:13px;}
+    .rm-weather-forecast,.rm-weather-when{font-size:11px;}
+    .rm-hero-hello{font-size:20px;}
+    .rm-hero-name{font-size:22px;}
+    .rm-hero-mlogo{width:40px;}
+    .rm-hero-schedule{font-size:11px;padding:7px 10px;}
     .rm-sdx-tabs{gap:4px;padding-bottom:8px;margin-bottom:8px;}
     .rm-sdx-tab{padding:5px 8px;font-size:10px;min-height:26px;}
     .rm-sdx-grid{gap:8px 6px;}
@@ -780,5 +837,16 @@
     .rm-records-body{grid-template-columns:1fr;justify-items:center;gap:10px;}
     .rm-records-side{flex-direction:row;gap:16px;}
     .rm-records-brand{white-space:normal;text-align:center;}
+  }
+  @media (max-width:380px){
+    .rm-weather-card{
+      grid-template-columns:auto minmax(0,1fr);
+      padding:10px;
+    }
+    .rm-weather-icon{width:34px;height:34px;}
+    .rm-weather-icon img{width:34px;height:34px;}
+    .rm-weather-emoji{font-size:30px;}
+    .rm-weather-temp{font-size:26px;}
+    .rm-weather-body{grid-column:1 / -1;}
   }
 </style>
