@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -21,13 +22,111 @@ class StoreUpcomingEvents extends Command
     protected $description = 'Store odds and scores into upcoming_events table';
 
     /**
+     * Leagues this sync covers (NFL, NCAAF).
+     */
+    private const LEAGUES = [1, 2];
+
+    /**
+     * Rows per upsert round-trip.
+     */
+    private const BATCH_SIZE = 500;
+
+    /**
+     * Columns refreshed on an existing row. Deliberately excludes id,
+     * created_at and the manually maintained columns (is_manual, side,
+     * ats_series, game_no_mrt) so this sync never clobbers them.
+     */
+    private const UPDATE_COLUMNS = [
+        'team_name', 'su', 'pf_pa', 'line', 'ou', 'role',
+        'game_date', 'league', 'rvng', 'season', 'updated_at',
+    ];
+
+    /**
      * Execute the console command.
      */
     public function handle()
     {
         $this->info('🔄 Fetching odds and scores...');
 
-        $records = DB::table('odds as od1')
+        $now = Carbon::now();
+        $batch = [];
+        $written = 0;
+
+        // cursor() streams the result set instead of materialising every row in
+        // memory the way get() did.
+        foreach ($this->buildQuery()->cursor() as $record) {
+            $gameDate = $record->event_datetime_input
+                            ? Carbon::parse($record->event_datetime_input)
+                            : null;
+
+            $season = null;
+            if ($gameDate) {
+                $y = $gameDate->year;
+                $season = $gameDate->month >= 8
+                    ? "{$y}-" . ($y + 1)
+                    : ($y - 1) . "-{$y}";
+            }
+
+            $batch[] = [
+                'event_id'   => $record->event_id,
+                'team_id'    => $record->team_id,
+                'team_name'  => $record->team_name ?? '',
+                'su'         => $record->straight_up_result ?? '',
+                'pf_pa'      => $record->points_summary ?? '',
+                'line'       => $record->game_line ?? '',
+                'ou'         => $record->over_under_result ?? '',
+                'role'       => ($record->RH ?? '') . ($record->DF ?? '') . ($record->WLP ?? ''),
+                'game_date'  => $gameDate,
+                'league'     => $record->league_id,
+                'rvng'       => $record->rvng,
+                'season'     => $season,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+
+            if (count($batch) >= self::BATCH_SIZE) {
+                $written += $this->flush($batch);
+                $batch = [];
+            }
+        }
+
+        $written += $this->flush($batch);
+
+        $this->info("✅ Upcoming events table updated successfully ({$written} rows).");
+
+        return 0;
+    }
+
+    /**
+     * Write a batch in a single INSERT ... ON DUPLICATE KEY UPDATE, replacing
+     * the previous per-row SELECT + UPDATE/INSERT (2 queries per record).
+     *
+     * Requires the unique index on upcoming_events (event_id, team_id) added by
+     * 2026_07_20_100000_add_indexes_for_upcoming_events_sync.
+     */
+    private function flush(array $batch): int
+    {
+        if (empty($batch)) {
+            return 0;
+        }
+
+        DB::table('upcoming_events')->upsert(
+            $batch,
+            ['event_id', 'team_id'],
+            self::UPDATE_COLUMNS
+        );
+
+        return count($batch);
+    }
+
+    /**
+     * Odds + scores + opponent lookup. The result logic is unchanged from the
+     * original; the over/under line is parsed once into `ou_line` by the inner
+     * query instead of being CAST nine times inside the outer CASE.
+     */
+    private function buildQuery(): Builder
+    {
+        $inner = DB::table('odds as od1')
             ->leftJoin('scores as sc', 'od1.event_id', '=', 'sc.event_id')
             ->leftJoin('teams as t1', 'od1.team_id', '=', 't1.team_id')
             ->leftJoin('odds as od2', function ($join) {
@@ -35,184 +134,130 @@ class StoreUpcomingEvents extends Command
                      ->on('od1.team_id', '!=', 'od2.team_id');
             })
             ->leftJoin('teams as t2', 'od2.team_id', '=', 't2.team_id')
+            ->whereIn('od1.league_id', self::LEAGUES)
             ->select([
-                // TEAM NAME BUILDER
-                DB::raw("
-                    CASE 
-                        WHEN od1.side = 'HOME' 
-                            THEN CONCAT('@ ', t1.team_name,
-                                CASE WHEN t1.team_information = t2.team_information THEN ' •' ELSE '' END
-                            )
-                        ELSE CONCAT(
-                                UPPER(t1.team_name),
-                                CASE WHEN t1.team_information = t2.team_information THEN ' •' ELSE '' END
-                        )
-                    END AS team_name
-                "),
-
-                // SU
-                DB::raw("
-        CASE
-        -- no score / not played
-        WHEN sc.home_score IS NULL
-          OR sc.away_score IS NULL
-          OR (sc.home_score = 0 AND sc.away_score = 0)
-        THEN ''
-
-        -- HOME team actually WON → reversed = L
-        WHEN od1.side = 'HOME'
-         AND sc.home_score > sc.away_score
-        THEN 'L'
-
-        -- AWAY team actually WON → reversed = L
-        WHEN od1.side = 'AWAY'
-         AND sc.away_score > sc.home_score
-        THEN 'L'
-
-        -- otherwise (team actually lost) → reversed = W
-        ELSE 'W'
-        END AS straight_up_result
-                "),
-
-                // PF-PA
-                DB::raw("
-                    CASE 
-                        WHEN sc.home_score IS NULL OR sc.away_score IS NULL THEN ''
-                        WHEN od1.side = 'HOME' THEN CONCAT(sc.away_score, '-', sc.home_score)
-                        WHEN od1.side = 'AWAY' THEN CONCAT(sc.home_score, '-', sc.away_score)
-                        ELSE ''
-                    END AS points_summary
-                "),
-
-                // Game line
-                DB::raw("TRUNCATE((od1.game * -1), 0) AS game_line"),
-
-                // O/U RESULT
-DB::raw("
-CASE
-    WHEN sc.away_score IS NULL OR sc.home_score IS NULL THEN ''
-
-    -- OVER
-    WHEN (sc.away_score + sc.home_score)
-         > CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))
-        THEN CONCAT(
-            FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
-            CASE 
-                WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
-                    THEN ''
-                    ELSE CHAR(39)
-            END,
-            ' OVR'
-        )
-
-    -- UNDER
-    WHEN (sc.away_score + sc.home_score)
-         < CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))
-        THEN CONCAT(
-            FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
-            CASE 
-                WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
-                    THEN ''
-                    ELSE CHAR(39)
-            END,
-            ' Und'
-        )
-
-    -- TIE / PUSH
-    WHEN (sc.away_score + sc.home_score)
-         = CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))
-        THEN CONCAT(
-            FLOOR(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2))),
-            CASE 
-                WHEN MOD(CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)), 1) = 0
-                    THEN ''
-                    ELSE CHAR(39)
-            END,
-            ' Tie'
-        )
-
-    ELSE ''
-END AS over_under_result
-"),
-
-
-                DB::raw("'' AS RH"),
-                DB::raw("'' AS DF"),
-
-                // WLP
-                DB::raw("
-                    CASE
-                        WHEN (
-                            CONCAT(
-                                CASE WHEN od1.side = 'AWAY' THEN 'H' ELSE 'R' END,
-                                CASE WHEN od1.game > 0 THEN 'F' WHEN od1.game < 0 THEN 'D' ELSE '' END,
-                                CASE
-                                    WHEN od1.side = 'HOME' AND (sc.home_score - sc.away_score + od1.game) > 0 THEN 'L'
-                                    WHEN od1.side = 'AWAY' AND (sc.away_score - sc.home_score + od1.game) > 0 THEN 'L'
-                                    WHEN ABS(sc.home_score - sc.away_score + od1.game) < 0.5 THEN 'P'
-                                    ELSE 'W'
-                                END
-                            ) = 'RDW'
-                            AND (
-                                CASE 
-                                    WHEN (sc.home_score + sc.away_score) = 0 THEN ''
-                                    WHEN od1.side = 'HOME' AND sc.home_score > sc.away_score THEN 'L'
-                                    WHEN od1.side = 'AWAY' AND sc.home_score < sc.away_score THEN 'L'
-                                    ELSE 'W'
-                                END
-                            ) = 'W'
-                        )
-                        THEN 'ADW'
-                        ELSE CONCAT(
-                            CASE WHEN od1.side = 'AWAY' THEN 'H' ELSE 'R' END,
-                            CASE WHEN od1.game > 0 THEN 'F' WHEN od1.game < 0 THEN 'D' ELSE '' END,
-                            CASE
-                                WHEN od1.side = 'HOME' AND (sc.home_score - sc.away_score + od1.game) > 0 THEN 'L'
-                                WHEN od1.side = 'AWAY' AND (sc.away_score - sc.home_score + od1.game) > 0 THEN 'L'
-                                WHEN ABS(sc.home_score - sc.away_score + od1.game) < 0.5 THEN 'P'
-                                ELSE 'W'
-                            END
-                        )
-                    END AS WLP
-                "),
-
                 'od1.team_id',
                 'od1.event_id',
                 'od1.event_datetime_input',
                 'od1.league_id',
                 'od1.rvng',
-            ])
-            ->whereIn('od1.league_id', [1, 2])
-            ->get();
+                'od1.side',
+                'od1.game',
+                'sc.home_score',
+                'sc.away_score',
+                't1.team_name as t1_team_name',
+                't1.team_information as t1_team_information',
+                't2.team_information as t2_team_information',
+                DB::raw('CAST(SUBSTRING(od1.ov_un, 2) AS DECIMAL(10,2)) AS ou_line'),
+            ]);
 
- 
+        return DB::query()->fromSub($inner, 'e')->select([
+            // TEAM NAME BUILDER
+            DB::raw("
+                CASE
+                    WHEN e.side = 'HOME'
+                        THEN CONCAT('@ ', e.t1_team_name,
+                            CASE WHEN e.t1_team_information = e.t2_team_information THEN ' •' ELSE '' END
+                        )
+                    ELSE CONCAT(
+                            UPPER(e.t1_team_name),
+                            CASE WHEN e.t1_team_information = e.t2_team_information THEN ' •' ELSE '' END
+                    )
+                END AS team_name
+            "),
 
-        $now = Carbon::now();
+            // SU
+            DB::raw("
+                CASE
+                    -- no score / not played
+                    WHEN e.home_score IS NULL
+                      OR e.away_score IS NULL
+                      OR (e.home_score = 0 AND e.away_score = 0)
+                    THEN ''
 
-        foreach ($records as $record) {
+                    -- HOME team actually WON → reversed = L
+                    WHEN e.side = 'HOME' AND e.home_score > e.away_score THEN 'L'
 
-            DB::table('upcoming_events')->updateOrInsert(
-                [
-                    'event_id' => $record->event_id,
-                    'team_id'  => $record->team_id,
-                ],
-                [
-                    'team_name'  => $record->team_name ?? '',
-                    'su'         => $record->straight_up_result ?? '',
-                    'pf_pa'      => $record->points_summary ?? '',
-                    'line'       => $record->game_line ?? '',
-                    'ou'         => $record->over_under_result ?? '',
-                    'role'       => ($record->RH ?? '') . ($record->DF ?? '') . ($record->WLP ?? ''),
-                    'game_date'  => $record->event_datetime_input
-                                        ? Carbon::parse($record->event_datetime_input)
-                                        : null,
-                    'league'     => $record->league_id,
-                    'rvng'       => $record->rvng,
-                    'updated_at'  => Carbon::now(),
-                ]
-            );
-        }
-//shjghjg
-        $this->info('✅ Upcoming events table updated successfully.');
+                    -- AWAY team actually WON → reversed = L
+                    WHEN e.side = 'AWAY' AND e.away_score > e.home_score THEN 'L'
+
+                    -- otherwise (team actually lost) → reversed = W
+                    ELSE 'W'
+                END AS straight_up_result
+            "),
+
+            // PF-PA
+            DB::raw("
+                CASE
+                    WHEN e.home_score IS NULL OR e.away_score IS NULL THEN ''
+                    WHEN e.side = 'HOME' THEN CONCAT(e.away_score, '-', e.home_score)
+                    WHEN e.side = 'AWAY' THEN CONCAT(e.home_score, '-', e.away_score)
+                    ELSE ''
+                END AS points_summary
+            "),
+
+            // Game line
+            DB::raw('TRUNCATE((e.game * -1), 0) AS game_line'),
+
+            // O/U RESULT — ou_line is parsed once by the inner query
+            DB::raw("
+                CASE
+                    WHEN e.away_score IS NULL OR e.home_score IS NULL THEN ''
+                    WHEN (e.away_score + e.home_score) > e.ou_line
+                        THEN CONCAT(FLOOR(e.ou_line), CASE WHEN MOD(e.ou_line, 1) = 0 THEN '' ELSE CHAR(39) END, ' OVR')
+                    WHEN (e.away_score + e.home_score) < e.ou_line
+                        THEN CONCAT(FLOOR(e.ou_line), CASE WHEN MOD(e.ou_line, 1) = 0 THEN '' ELSE CHAR(39) END, ' Und')
+                    WHEN (e.away_score + e.home_score) = e.ou_line
+                        THEN CONCAT(FLOOR(e.ou_line), CASE WHEN MOD(e.ou_line, 1) = 0 THEN '' ELSE CHAR(39) END, ' Tie')
+                    ELSE ''
+                END AS over_under_result
+            "),
+
+            DB::raw("'' AS RH"),
+            DB::raw("'' AS DF"),
+
+            // WLP
+            DB::raw("
+                CASE
+                    WHEN (
+                        CONCAT(
+                            CASE WHEN e.side = 'AWAY' THEN 'H' ELSE 'R' END,
+                            CASE WHEN e.game > 0 THEN 'F' WHEN e.game < 0 THEN 'D' ELSE '' END,
+                            CASE
+                                WHEN e.side = 'HOME' AND (e.home_score - e.away_score + e.game) > 0 THEN 'L'
+                                WHEN e.side = 'AWAY' AND (e.away_score - e.home_score + e.game) > 0 THEN 'L'
+                                WHEN ABS(e.home_score - e.away_score + e.game) < 0.5 THEN 'P'
+                                ELSE 'W'
+                            END
+                        ) = 'RDW'
+                        AND (
+                            CASE
+                                WHEN (e.home_score + e.away_score) = 0 THEN ''
+                                WHEN e.side = 'HOME' AND e.home_score > e.away_score THEN 'L'
+                                WHEN e.side = 'AWAY' AND e.home_score < e.away_score THEN 'L'
+                                ELSE 'W'
+                            END
+                        ) = 'W'
+                    )
+                    THEN 'ADW'
+                    ELSE CONCAT(
+                        CASE WHEN e.side = 'AWAY' THEN 'H' ELSE 'R' END,
+                        CASE WHEN e.game > 0 THEN 'F' WHEN e.game < 0 THEN 'D' ELSE '' END,
+                        CASE
+                            WHEN e.side = 'HOME' AND (e.home_score - e.away_score + e.game) > 0 THEN 'L'
+                            WHEN e.side = 'AWAY' AND (e.away_score - e.home_score + e.game) > 0 THEN 'L'
+                            WHEN ABS(e.home_score - e.away_score + e.game) < 0.5 THEN 'P'
+                            ELSE 'W'
+                        END
+                    )
+                END AS WLP
+            "),
+
+            'e.team_id',
+            'e.event_id',
+            'e.event_datetime_input',
+            'e.league_id',
+            'e.rvng',
+        ]);
     }
 }

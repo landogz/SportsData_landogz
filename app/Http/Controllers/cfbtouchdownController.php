@@ -796,11 +796,12 @@ $teamStats[$teamName] = $baseQuery
 
         if($teamId == 114){ $teamId = 4580; }
 
-        // 2026 page: upcoming only — no past games shown
+        // 2026 page: upcoming only, 2026-2027 season tag only — no past games shown
         $query2 = DB::table('upcoming_events as ue1')
             ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
             ->where('ue1.team_id', $teamId)
             ->where('ue2.team_id', '!=', $teamId)
+            ->where('ue1.season', '2026-2027')
             ->where('ue2.game_date', '>=', Carbon::now())
             ->whereNotExists(function ($sub) use ($teamId) {
                 $sub->select(DB::raw(1))
@@ -853,6 +854,7 @@ $teamStats[$teamName] = $baseQuery
             ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
             ->where('ue1.team_id', $teamId)
             ->where('ue2.team_id', '!=', $teamId)
+            ->where('ue1.season', '2026-2027')
             ->where('ue2.game_date', '>=', Carbon::now())
             ->whereNotExists(function ($sub) use ($teamId) {
                 $sub->select(DB::raw(1))
