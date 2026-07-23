@@ -22,30 +22,15 @@
 @endphp
 
 <div class="rm-footer">
-  <section class="rm-foot-card rm-foot-stats" aria-label="Period summary">
-    <div class="rm-foot-inner">
-      <div class="rm-periods">
-        <span class="{{ $footerPeriod === 'yday' ? 'is-active' : '' }}">YDay</span>
-        <span class="{{ $footerPeriod === 'last7' ? 'is-active' : '' }}">Last 7</span>
-        <span class="{{ $footerPeriod === 'last30' ? 'is-active' : '' }}">Last 30</span>
-      </div>
-      <div class="rm-wl-box">
-        <div class="rm-wl-row">
-          <span class="rm-chip w">{{ $footer['wins'] ?? 'W' }}</span>
-          <span class="rm-chip l">{{ $footer['losses'] ?? 'L' }}</span>
-        </div>
-        <span class="rm-chip u">{{ $footer['units'] ?? '+u' }}</span>
-      </div>
-      <div class="rm-metrics">
-        <div class="rm-metric">
-          <span class="rm-metric-k">Risk</span>
-          <span class="rm-metric-v">{{ $footer['risk_value'] ?? 'xxxx' }}</span>
-        </div>
-        <div class="rm-metric">
-          <span class="rm-metric-k">ROI</span>
-          <span class="rm-metric-v">{{ $footer['roi_value'] ?? '%x.x' }}</span>
-        </div>
-      </div>
+  <section class="rm-foot-card rm-foot-sdx" aria-label="SDXperts report card" data-rm-foot-stats>
+    <div class="rm-sdx-tabs" role="tablist" aria-label="Results period">
+      <button type="button" class="rm-sdx-tab is-active" data-rm-foot-period="yday" role="tab" aria-selected="true">Yesterday Tickets</button>
+      <button type="button" class="rm-sdx-tab" data-rm-foot-period="last7" role="tab" aria-selected="false">Quick Look</button>
+      <button type="button" class="rm-sdx-tab" data-rm-foot-period="last30" role="tab" aria-selected="false">Last 30 Days</button>
+      <button type="button" class="rm-sdx-tab" data-rm-foot-period="overall" role="tab" aria-selected="false">Overall</button>
+    </div>
+    <div class="rm-sdx-grid" data-rm-foot-grid aria-live="polite">
+      <p class="rm-sdx-empty">Loading SDXperts…</p>
     </div>
   </section>
 

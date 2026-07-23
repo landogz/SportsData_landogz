@@ -132,9 +132,10 @@ class RomperMarqueePageService
             'temp_display' => rtrim((string) ($weatherCfg['temp'] ?? '25'), '°') . '°',
             'condition' => (string) ($weatherCfg['condition'] ?? 'Partly Cloudy'),
             'icon_url' => null,
-            'icon_emoji' => '⛅',
+            'icon_emoji' => $this->emojiForCondition((string) ($weatherCfg['condition'] ?? 'Partly Cloudy'), (int) Carbon::now('America/New_York')->format('G')),
             'name' => $authName,
             'location' => '',
+            'datetime' => Carbon::now('America/New_York')->format('D, d M, H:i'),
             'has_live' => false,
             'local_hour' => (int) Carbon::now('America/New_York')->format('G'),
         ];
@@ -171,6 +172,19 @@ class RomperMarqueePageService
         $location = trim((string) ($payload['locationName'] ?? ''));
 
         $iconUrl = is_string($payload['iconUrl'] ?? null) ? trim((string) $payload['iconUrl']) : '';
+        if ($iconUrl !== '') {
+            // Prefer larger WeatherAPI art so the overlapping icon stays crisp.
+            $iconUrl = str_replace('/64x64/', '/128x128/', $iconUrl);
+        }
+        $datetime = $fallback['datetime'];
+        $localtimeStr = is_string($payload['localtime'] ?? null) ? trim((string) $payload['localtime']) : '';
+        if ($localtimeStr !== '') {
+            try {
+                $datetime = Carbon::parse($localtimeStr)->format('D, d M, H:i');
+            } catch (\Throwable $e) {
+                // keep fallback datetime
+            }
+        }
 
         return [
             'greeting' => $this->greetingFromHour($hour),
@@ -178,9 +192,10 @@ class RomperMarqueePageService
             'temp_display' => ((int) round((float) $tempC)) . '°',
             'condition' => $desc,
             'icon_url' => $iconUrl !== '' ? $iconUrl : null,
-            'icon_emoji' => $this->emojiForCondition($desc),
+            'icon_emoji' => $this->emojiForCondition($desc, $hour),
             'name' => $name,
             'location' => $location,
+            'datetime' => $datetime,
             'has_live' => true,
             'local_hour' => $hour,
         ];
@@ -257,29 +272,38 @@ class RomperMarqueePageService
         return 'Good Evening';
     }
 
-    private function emojiForCondition(string $desc): string
+    private function emojiForCondition(string $desc, ?int $localHour = null): string
     {
         $d = mb_strtolower($desc);
+        $hour = is_int($localHour) ? $localHour : (int) Carbon::now('America/New_York')->format('G');
+        $isNight = $hour < 6 || $hour >= 19;
+
         if (str_contains($d, 'thunder') || str_contains($d, 'storm')) {
             return '⛈️';
         }
-        if (str_contains($d, 'snow') || str_contains($d, 'blizzard')) {
+        if (str_contains($d, 'snow') || str_contains($d, 'blizzard') || str_contains($d, 'sleet') || str_contains($d, 'ice')) {
             return '❄️';
         }
         if (str_contains($d, 'rain') || str_contains($d, 'drizzle') || str_contains($d, 'shower')) {
             return '🌧️';
         }
-        if (str_contains($d, 'fog') || str_contains($d, 'mist')) {
+        if (str_contains($d, 'fog') || str_contains($d, 'mist') || str_contains($d, 'haze')) {
             return '🌫️';
         }
-        if (str_contains($d, 'cloud') || str_contains($d, 'overcast')) {
-            return '⛅';
+        if (str_contains($d, 'wind')) {
+            return '💨';
         }
-        if (str_contains($d, 'clear') || str_contains($d, 'sunny')) {
-            return '☀️';
+        if (str_contains($d, 'overcast')) {
+            return '☁️';
+        }
+        if (str_contains($d, 'partly') || str_contains($d, 'cloud')) {
+            return $isNight ? '☁️' : '⛅';
+        }
+        if (str_contains($d, 'clear') || str_contains($d, 'sunny') || str_contains($d, 'fair')) {
+            return $isNight ? '🌙' : '☀️';
         }
 
-        return '⛅';
+        return $isNight ? '🌙' : '⛅';
     }
 
     private function resolveMood(array $cfg, ?int $localHour = null): string

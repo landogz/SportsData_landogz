@@ -29,6 +29,11 @@
   $mood = in_array(($P['mood'] ?? ''), ['morning', 'afternoon', 'evening'], true) ? $P['mood'] : 'morning';
   $registerUrl = route('register');
   $loginUrl = route('login');
+  $heroGreeting = (string) ($weather['greeting'] ?? 'Good Morning');
+  $heroName = trim((string) ($weather['name'] ?? ''));
+  if ($heroName !== '') {
+    $heroName = explode(' ', $heroName)[0] ?? $heroName;
+  }
 @endphp
 
 @include('pages.romper-marquee.partials.styles')
@@ -37,32 +42,43 @@
   <div class="rm-page">
     <header class="rm-hero">
       <div class="rm-weather-card">
-        <img class="rm-weather-logo" src="{{ asset('img/romper-marquee/logocenter.jpeg') }}" alt="">
+        <div class="rm-weather-icon" aria-hidden="true">
+          <span class="rm-weather-emoji">{{ $weather['icon_emoji'] ?? '⛅' }}</span>
+        </div>
+        <div class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</div>
         <div class="rm-weather-body">
+          <div class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</div>
           @if(!empty($weather['location']))
-            <div class="rm-weather-forecast">{{ $weather['location'] }} Forecast</div>
+            <div class="rm-weather-forecast">{{ $weather['location'] }}</div>
           @endif
-          <div class="rm-weather-greeting">{{ $weather['greeting'] ?? 'Good Morning' }}</div>
-          <div class="rm-weather-row">
-            <span class="rm-weather-icon">
-              @if(!empty($weather['icon_url']))
-                <img src="{{ $weather['icon_url'] }}" alt="" width="28" height="28">
-              @else
-                <span>{{ $weather['icon_emoji'] ?? '⛅' }}</span>
-              @endif
-            </span>
-            <span class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</span>
-            <span class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</span>
-          </div>
-          @if(!empty($weather['name']))
-            <div class="rm-weather-name">{{ $weather['name'] }}</div>
+          @if(!empty($weather['datetime']))
+            <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
           @endif
         </div>
       </div>
 
+      <div class="rm-hero-welcome">
+        <div class="rm-hero-hello">{{ $heroGreeting }}</div>
+        @if($heroName !== '')
+          <div class="rm-hero-name">{{ $heroName }}</div>
+        @endif
+      </div>
+
       <div class="rm-hero-brand-block">
         <div class="rm-hero-copy-main">
-          <img class="rm-hero-mlogo" src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="">
+          <svg class="rm-hero-mlogo" width="84" height="96" viewBox="0 0 84 96" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="rmShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EF9F27"/>
+                <stop offset="55%" stop-color="#D85A30"/>
+                <stop offset="100%" stop-color="#712B13"/>
+              </linearGradient>
+            </defs>
+            <path d="M42 4 L78 16 L78 46 C78 70 62 86 42 92 C22 86 6 70 6 46 L6 16 Z" fill="url(#rmShieldGrad)" stroke="#FAEEDA" stroke-width="1.5"/>
+            <path d="M42 14 L70 23 L70 46 C70 64 58 76 42 81 C26 76 14 64 14 46 L14 23 Z" fill="none" stroke="#FAEEDA" stroke-width="0.75" opacity="0.5"/>
+            <text x="42" y="50" text-anchor="middle" font-size="22" font-weight="500" fill="#FAEEDA" font-family="sans-serif">M</text>
+            <path d="M30 60 L36 56 L42 62 L48 54 L54 60" fill="none" stroke="#FAEEDA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
           <div class="rm-hero-copy-text">
             <div class="rm-hero-brand">{{ $P['brand'] ?? 'SportsData Odds' }}</div>
             <div class="rm-hero-title">{{ $P['hero_title'] ?? 'SDXperts Marquee' }}</div>
@@ -210,7 +226,6 @@
 
     <footer class="rm-authbar">
       <div class="rm-auth-left">
-        <img class="rm-auth-logo" src="{{ asset('img/MLBGroupOrange.png') }}" alt="SportsData">
         <form class="rm-auth-form" action="{{ $registerUrl }}" method="get">
           <a class="rm-btn rm-btn-register" href="{{ $registerUrl }}">Register</a>
           <input type="email" name="email" placeholder="Type your email..." aria-label="Email">
@@ -229,6 +244,8 @@
     </footer>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/daypart-countdown.js') }}?v=1" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=5" defer></script>
 @endsection
