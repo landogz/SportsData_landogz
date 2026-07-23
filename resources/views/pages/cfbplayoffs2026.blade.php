@@ -78,7 +78,7 @@
 <div class="cfb2026-wrapper">
 
     <div class="cfb2026-season-header">
-        CFB 2026&ndash;2027 Season &nbsp;|&nbsp; Upcoming Schedule
+        CFB 2026&ndash;2027 Season
     </div>
 
     @if($teamStats->isEmpty())
@@ -128,26 +128,6 @@
                         <td>{{ $g->rvng }}</td>
                     </tr>
                     @endforeach
-
-                    @php $hasAts = $games->contains(fn($g) => $g->ats_series !== '' || $g->game_no_mrt !== ''); @endphp
-                    @if($hasAts)
-                    <tr class="ats-row">
-                        <td></td><td>DATE</td>
-                        <td colspan="2">ATS SERIES</td>
-                        <td colspan="3">GAME NO. MRT</td>
-                        <td></td>
-                    </tr>
-                    @foreach($games->filter(fn($g) => $g->ats_series !== '' || $g->game_no_mrt !== '') as $g)
-                    <tr class="ats-data-row">
-                        <td>{{ $g->opponent }}</td>
-                        <td class="date-col">{{ $g->game_date ? \Carbon\Carbon::parse($g->game_date)->format('m/d') : '' }}</td>
-                        <td colspan="2">{{ $g->ats_series }}</td>
-                        <td colspan="3">{{ $g->game_no_mrt }}</td>
-                        <td>{{ $g->rvng }}</td>
-                    </tr>
-                    @endforeach
-                    @endif
-
                 </tbody>
             </table>
             @endif
