@@ -796,101 +796,28 @@ $teamStats[$teamName] = $baseQuery
 
         if($teamId == 114){ $teamId = 4580; }
 
-        // 2026 page: upcoming only, 2026-2027 season tag only — no past games shown
-        $query2 = DB::table('upcoming_events as ue1')
+        // 2026-2027 page: full season schedule — past results + upcoming blanks,
+        // all rows, no date cutoff, season tag is the only filter.
+        $teamStats[$teamName] = DB::table('upcoming_events as ue1')
             ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
             ->where('ue1.team_id', $teamId)
             ->where('ue2.team_id', '!=', $teamId)
             ->where('ue1.season', '2026-2027')
-            ->where('ue2.game_date', '>=', Carbon::now())
-            ->whereNotExists(function ($sub) use ($teamId) {
-                $sub->select(DB::raw(1))
-                    ->from('odds as o1')
-                    ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
-                    ->whereRaw('
-                        DATE(o1.event_datetime_input) = DATE(ue2.game_date)
-                        AND (
-                            (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
-                            OR
-                            (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
-                        )
-                    ');
-            })
             ->select([
                 DB::raw('ue2.team_name AS team_name'),
-                DB::raw("'' AS straight_up_result"),
-                DB::raw("'' AS points_summary"),
-                DB::raw('ue2.line AS game_line'),
-                DB::raw("'' AS over_under_result"),
-                DB::raw("'' AS RH"),
+                DB::raw('COALESCE(ue1.su,  "") AS straight_up_result'),
+                DB::raw('COALESCE(ue1.pf_pa, "") AS points_summary'),
+                DB::raw('COALESCE(ue1.line, "") AS game_line'),
+                DB::raw('COALESCE(ue1.ou,  "") AS over_under_result'),
+                DB::raw('COALESCE(ue1.role, "") AS RH'),
                 DB::raw("'' AS DF"),
-                DB::raw('ue2.role AS WLP'),
-                'ue2.team_id',
-                'ue2.rvng',
-                DB::raw('ue2.game_date AS created_at')
-            ]);
-
-        $upcomingOdds = DB::table('odds as odds1')
-            ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
-            ->leftJoin('teams as teams1', 'odds2.team_id', '=', 'teams1.Team_id')
-            ->where('odds1.team_id', $teamId)
-            ->where('odds2.team_id', '!=', $teamId)
-            ->where('odds2.event_datetime_input', '>=', Carbon::now())
-            ->select([
-                'odds2.id',
-                'odds2.event_id',
-                'odds2.team_id',
-                DB::raw("CASE
-                    WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
-                    ELSE UPPER(teams1.team_name)
-                END AS team_name"),
-                'odds2.event_datetime_input',
-                DB::raw("'' AS ats_series"),
-                DB::raw("'' AS game_no_mrt"),
-                'odds2.rvng'
-            ]);
-
-        $upcomingEvents = DB::table('upcoming_events as ue1')
-            ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
-            ->where('ue1.team_id', $teamId)
-            ->where('ue2.team_id', '!=', $teamId)
-            ->where('ue1.season', '2026-2027')
-            ->where('ue2.game_date', '>=', Carbon::now())
-            ->whereNotExists(function ($sub) use ($teamId) {
-                $sub->select(DB::raw(1))
-                    ->from('odds as o1')
-                    ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
-                    ->whereRaw('
-                        DATE(o1.event_datetime_input) = DATE(ue2.game_date)
-                        AND (
-                            (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
-                            OR
-                            (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
-                        )
-                    ');
-            })
-            ->select([
-                DB::raw('ue2.team_name AS team_name'),
-                DB::raw("'' AS straight_up_result"),
-                DB::raw("'' AS points_summary"),
-                DB::raw('ue2.line AS game_line'),
-                DB::raw("'' AS over_under_result"),
-                DB::raw("'' AS RH"),
-                DB::raw("'' AS DF"),
-                DB::raw('ue2.role AS WLP'),
-                'ue2.team_id',
-                'ue2.rvng',
-                DB::raw('ue2.game_date AS created_at')
-            ]);
-
-        $upcomingUnion = DB::query()
-            ->fromSub($upcomingOdds->unionAll($upcomingEvents), 'combined_upcoming')
-            ->orderBy('created_at', 'asc')
-            ->limit(1);
-
-        $teamStats[$teamName] = $query2
-            ->union($upcomingUnion)
-            ->orderBy('created_at', 'ASC')
+                DB::raw('COALESCE(ue1.ats_series,  "") AS ats_series'),
+                DB::raw('COALESCE(ue1.game_no_mrt, "") AS game_no_mrt'),
+                'ue1.team_id',
+                'ue1.rvng',
+                DB::raw('ue1.game_date AS created_at'),
+            ])
+            ->orderBy('ue1.game_date', 'ASC')
             ->get();
     }
 
