@@ -730,7 +730,8 @@ $teamStats[$teamName] = $baseQuery
                 DB::raw('COALESCE(ue1.pf_pa, "") as points_summary'),
                 DB::raw('COALESCE(ue1.line,   "") as game_line'),
                 DB::raw('COALESCE(ue1.ou,     "") as over_under_result'),
-                DB::raw('COALESCE(ue1.role,   "") as RH'),
+                // Role/ATS grade only makes sense once the game has a posted result (su).
+                DB::raw('CASE WHEN COALESCE(ue1.su, "") = "" THEN "" ELSE COALESCE(ue1.role, "") END as RH'),
                 DB::raw("'' as DF"),
                 DB::raw("'' as WLP"),
                 'ue1.team_id',
