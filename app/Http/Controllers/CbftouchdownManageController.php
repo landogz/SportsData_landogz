@@ -72,6 +72,11 @@ public function update(Request $request, $event_id)
             // ✅ Check if both belong to the same conference
             $sameConference = ($teamAInfo && $teamAInfo === $teamBInfo);
 
+        $gameDate = Carbon::parse($request->game_date);
+        $season = $gameDate->month >= 8
+            ? $gameDate->year . '-' . ($gameDate->year + 1)
+            : ($gameDate->year - 1) . '-' . $gameDate->year;
+
         foreach ($request->event as $data) {
             // 🧩 Get team name safely
             $mainTeamName = $teamNames[$data['team_id']] ?? null;
@@ -105,6 +110,7 @@ public function update(Request $request, $event_id)
                     'ou'        => $data['ou'] ?? null,
                     'side'      => $data['side'] ?? null,
                     'game_date' => $request->game_date,
+                    'season'    => $season,
                     'rvng'      => $data['rvng'] ?? null,
                     'ats_series' => $data['ats_series'] ?? null,
                     'game_no_mrt' => $data['mrt'] ?? null,
@@ -416,6 +422,15 @@ public function datatable(Request $request)
             ]);
             $sameConference = '';
             $eventId = rand(100000000, 999999999); // 9-digit random ID
+
+            // Same season-tagging convention as StoreUpcomingEvents: Aug-Dec
+            // belongs to the season starting that year, Jan-Jul to the one
+            // starting the previous year.
+            $gameDate = Carbon::parse($request->game_date);
+            $season = $gameDate->month >= 8
+                ? $gameDate->year . '-' . ($gameDate->year + 1)
+                : ($gameDate->year - 1) . '-' . $gameDate->year;
+
             $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
             $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
             if($vsTeam->team_information ===  $mainTeam->team_information)
@@ -482,6 +497,7 @@ public function datatable(Request $request)
                     'ats_series' =>$request->team1_ats_series,
                     'game_no_mrt' =>$request->team1_mrt,
                     'league'     =>2,
+                    'season'     =>$season,
                     'is_manual'  =>1,
                 ],
                 [
@@ -499,6 +515,7 @@ public function datatable(Request $request)
                     'ats_series' =>$request->team2_ats_series,
                     'game_no_mrt' =>$request->team2_mrt,
                     'league'     =>2,
+                    'season'     =>$season,
                     'is_manual'  =>1,
 
                 ],
