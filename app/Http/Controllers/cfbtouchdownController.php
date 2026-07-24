@@ -730,8 +730,18 @@ $teamStats[$teamName] = $baseQuery
                 DB::raw('COALESCE(ue1.pf_pa, "") as points_summary'),
                 DB::raw('COALESCE(ue1.line,   "") as game_line'),
                 DB::raw('COALESCE(ue1.ou,     "") as over_under_result'),
-                // Role/ATS grade only makes sense once the game has a posted result (su).
-                DB::raw('CASE WHEN COALESCE(ue1.su, "") = "" THEN "" ELSE COALESCE(ue1.role, "") END as RH'),
+                // Pre-game: site/fav-dog code only (HF/HD/RF/RD), derived from ue1's own
+                // team_name prefix ('@ ' = this team is HOME, per the sync's naming
+                // convention — ue1.side itself is never populated) and the line's sign.
+                // Post-game (su populated): use the trusted precomputed role, which already
+                // encodes the win/loss-against-spread suffix and the ADW/ADL overrides.
+                DB::raw('CASE
+                    WHEN COALESCE(ue1.su, "") != "" THEN COALESCE(ue1.role, "")
+                    ELSE CONCAT(
+                        CASE WHEN LEFT(TRIM(COALESCE(ue1.team_name, "")), 2) = "@ " THEN "H" ELSE "R" END,
+                        CASE WHEN CAST(COALESCE(NULLIF(ue1.line, ""), "0") AS DECIMAL(10,2)) < 0 THEN "F" ELSE "D" END
+                    )
+                END as RH'),
                 DB::raw("'' as DF"),
                 DB::raw("'' as WLP"),
                 'ue1.team_id',
