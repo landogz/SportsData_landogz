@@ -646,43 +646,109 @@ $teamStats[$teamName] = $baseQuery
         // return view('pages.cfbplayoffs');
     }
 
-    public function index2026()
-    {
-        // Pull every 2026-2027 game from upcoming_events in one query.
-        // ue1 = focal team row (has SU/LINE/OU/ROLE).
-        // ue2 = opponent row (provides SITE/FOE display name).
-        $rows = DB::table('upcoming_events as ue1')
+    public function index2026(){
+        $fourcore = DB::table('alltimes')
+        ->where('alltimes.sport', 'LYear CFB')
+        ->where('alltimes.category', '4core')
+         ->orderBy('id', 'desc')
+        ->limit(1)
+        ->first();
+
+       $teamIds = [
+        'TEXAS'      => 49,
+        'PENN-ST'    => 57,
+        'GEORGIA'    => 107,
+        'OHIO-STATE' => 56,
+        'CLEMSON'    => 35,
+        'LSU'        => 117,
+        'MIAMI'      => 65,
+        'NOTRE-DAME' => 137,
+        'ALABAMA'    => 116,
+        'OREGON'     => 97,
+        'SOUTH-CAROLINA' => 111,
+        'TEXAS-A-M'  => 50,
+        'SMU'        => 133,
+        'FLORIDA1'   => 108,
+        'KANSAS-ST'  => 43,
+        'MICHIGAN'   => 59,
+        'BYU'        => 121,
+        'ILLINOIS'   => 64,
+        'IOWA'       => 58,
+        'MISSOURI'   => 45,
+        'OKLAHOMA'   => 48,
+        'AUBURN'     => 113,
+        'USC'        => 104,
+        'ARIZONA-STATE' => 99,
+        'OLE-MISS'     => 114,
+        'INDIANA'     => 60,
+        'TEXAS-TECH'     => 53,
+        'UNLV'     => 123,
+        'MEMPHIS'     => 77,
+        'GEORGIA-TECH'     => 37,
+    ];
+
+    $weatherData = [];
+    $games = [];
+    $teamStats = [];
+
+    foreach ($teamIds as $teamName => $teamId) {
+
+        if ($teamId == 114) { $teamId = 4580; }
+
+        $weatherData[$teamName] = null;
+
+        // Upcoming games (SITE/FOE strip): strictly season = 2026-2027.
+        $games[$teamName] = DB::table('upcoming_events as ue1')
             ->leftJoin('upcoming_events as ue2', function ($join) {
                 $join->on('ue1.event_id', '=', 'ue2.event_id')
                      ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
             })
-            ->leftJoin('teams as t', 'ue1.team_id', '=', 't.team_id')
+            ->where('ue1.team_id', $teamId)
             ->where('ue1.season', '2026-2027')
-            ->whereNotNull('ue1.event_id')
             ->select([
-                't.team_name  as focal_team',
-                'ue1.team_id  as focal_team_id',
-                DB::raw('COALESCE(ue2.team_name, "TBD") as opponent'),
-                DB::raw('COALESCE(ue1.su,         "") as su'),
-                DB::raw('COALESCE(ue1.pf_pa,      "") as pf_pa'),
-                DB::raw('COALESCE(ue1.line,        "") as line'),
-                DB::raw('COALESCE(ue1.ou,          "") as ou'),
-                DB::raw('COALESCE(ue1.role,        "") as role'),
+                DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                 DB::raw('COALESCE(ue1.ats_series,  "") as ats_series'),
                 DB::raw('COALESCE(ue1.game_no_mrt, "") as game_no_mrt'),
+                'ue1.team_id',
                 'ue1.rvng',
-                'ue1.game_date',
+                DB::raw('ue1.game_date as event_datetime_input'),
             ])
-            ->orderBy('t.team_name')
-            ->orderBy('ue1.game_date')
+            ->orderBy('ue1.game_date', 'asc')
             ->get();
 
-        // Group by focal team name, falling back to team_id if no teams-table entry.
-        $teamStats = $rows->groupBy(function ($r) {
-            return $r->focal_team ?: "Team {$r->focal_team_id}";
-        });
+        // Game log (SU/PF-PA/LINE/ROLE/OU): strictly season = 2026-2027.
+        $teamStats[$teamName] = DB::table('upcoming_events as ue1')
+            ->leftJoin('upcoming_events as ue2', function ($join) {
+                $join->on('ue1.event_id', '=', 'ue2.event_id')
+                     ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
+            })
+            ->where('ue1.team_id', $teamId)
+            ->where('ue1.season', '2026-2027')
+            ->select([
+                DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
+                DB::raw('COALESCE(ue1.su,    "") as straight_up_result'),
+                DB::raw('COALESCE(ue1.pf_pa, "") as points_summary'),
+                DB::raw('COALESCE(ue1.line,   "") as game_line'),
+                DB::raw('COALESCE(ue1.ou,     "") as over_under_result'),
+                DB::raw('COALESCE(ue1.role,   "") as RH'),
+                DB::raw("'' as DF"),
+                DB::raw("'' as WLP"),
+                'ue1.team_id',
+                'ue1.rvng',
+                DB::raw('ue1.game_date as created_at'),
+            ])
+            ->orderBy('ue1.game_date', 'asc')
+            ->get();
+    }
 
-        return view('pages.cfbplayoffs2026', compact('teamStats'));
+    $fourcorewinCount = $fourcore->win ?? 0;
+    $fourcorelossCount = $fourcore->loss ?? 0;
+    $fourcoreprofit = $fourcore->profit ?? 0;
+    $fourcorerecordDate = isset($fourcore->date_week)
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
+    : 'Week 00';
+
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
     }
 
     public function index2024(){
