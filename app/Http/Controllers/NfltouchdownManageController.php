@@ -72,6 +72,11 @@ public function update(Request $request, $event_id)
             // ✅ Check if both belong to the same conference
             $sameConference = ($teamAInfo && $teamAInfo === $teamBInfo);
 
+        $gameDate = Carbon::parse($request->game_date);
+        $season = $gameDate->month >= 8
+            ? $gameDate->year . '-' . ($gameDate->year + 1)
+            : ($gameDate->year - 1) . '-' . $gameDate->year;
+
         foreach ($request->event as $data) {
             // 🧩 Get team name safely
             $mainTeamName = $teamNames[$data['team_id']] ?? null;
@@ -102,6 +107,7 @@ public function update(Request $request, $event_id)
                     'ou'        => $data['ou'] ?? null,
                     'side'      => $data['side'] ?? null,
                     'game_date' => $request->game_date,
+                    'season'    => $season,
                     'rvng'      => $data['rvng'] ?? null,
                     'ats_series' => $data['ats_series'] ?? null,
                     'game_no_mrt' => $data['mrt'] ?? null,
@@ -155,10 +161,29 @@ $games = DB::table('upcoming_events')
     ->get()
     ->groupBy('event_id')
     ->map(function ($group) {
-        $teamNames = $group->pluck('team_name')->toArray();
-        $eventName = isset($teamNames[1])
-            ? "{$teamNames[0]} vs {$teamNames[1]}"
-            : $teamNames[0];
+        $teamNames = $group->pluck('team_name')->filter()->values()->toArray();
+
+        // Each stored team_name already carries its own '@ ' prefix when
+        // that row is the HOME team (side isn't a usable column here), so
+        // joining raw values with " vs " produced "Team A vs @ Team B".
+        // Identify the home side by that prefix and render standard
+        // "Away @ Home" notation instead.
+        if (count($teamNames) === 2) {
+            $home = null;
+            $away = null;
+            foreach ($teamNames as $name) {
+                if (str_starts_with(trim($name), '@')) {
+                    $home = trim(ltrim(trim($name), '@ '));
+                } else {
+                    $away = trim($name);
+                }
+            }
+            $eventName = ($home && $away)
+                ? "{$away} @ {$home}"
+                : implode(' vs ', $teamNames);
+        } else {
+            $eventName = $teamNames[0] ?? '';
+        }
 
         return [
             'event_id'   => $group->first()->event_id,
@@ -253,6 +278,10 @@ public function datatable(Request $request)
     $baseQuery = DB::table('upcoming_events')
         ->where('league', 1);
 
+    if ($season = $request->input('season')) {
+        $baseQuery->where('season', $season);
+    }
+
     // 🔹 Total records (before search)
     $recordsTotal = $baseQuery->count();
 
@@ -288,12 +317,32 @@ public function datatable(Request $request)
                 ->filter()
                 ->values();
 
+            // Each stored team_name already carries its own '@ ' prefix when
+            // that row is the HOME team, so joining raw values with " vs "
+            // produced "Team A vs @ Team B". Render standard
+            // "Away @ Home" notation instead.
+            $eventName = 'Unknown Teams';
+            if ($teams->count() >= 2) {
+                $home = null;
+                $away = null;
+                foreach ($teams as $name) {
+                    if (str_starts_with(trim($name), '@')) {
+                        $home = trim(ltrim(trim($name), '@ '));
+                    } else {
+                        $away = trim($name);
+                    }
+                }
+                $eventName = ($home && $away)
+                    ? "{$away} @ {$home}"
+                    : $teams->implode(' vs ');
+            } elseif ($teams->count() === 1) {
+                $eventName = $teams->first();
+            }
+
             return [
                 'id'         => $group->first()->id,
                 'event_id'   => $group->first()->event_id,
-                'event_name' => $teams->count() >= 2
-                    ? "{$teams[0]} vs {$teams[1]}"
-                    : ($teams->first() ?? 'Unknown Teams'),
+                'event_name' => $eventName,
                 'game_date'  => $group->first()->game_date,
                 'teams'      => $teams->implode(' vs '),
                 'status'     => 'active',
@@ -381,6 +430,15 @@ public function datatable(Request $request)
 
     try {
         $eventId = rand(100000000, 999999999); // 9-digit random ID
+
+        // Same season-tagging convention as StoreUpcomingEvents: Aug-Dec
+        // belongs to the season starting that year, Jan-Jul to the one
+        // starting the previous year.
+        $gameDate = Carbon::parse($request->game_date);
+        $season = $gameDate->month >= 8
+            ? $gameDate->year . '-' . ($gameDate->year + 1)
+            : ($gameDate->year - 1) . '-' . $gameDate->year;
+
             $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
             $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
             if($vsTeam->team_information ===  $mainTeam->team_information)
@@ -430,6 +488,7 @@ public function datatable(Request $request)
                 'ats_series' =>$request->team1_ats_series,
                 'game_no_mrt' =>$request->team1_mrt,
                 'league'     =>1,
+                'season'     =>$season,
                 'is_manual'  =>1,
                 'side'  => $request->team1_side,
             ],
@@ -447,6 +506,7 @@ public function datatable(Request $request)
                 'ats_series' =>$request->team2_ats_series,
                 'game_no_mrt' =>$request->team2_mrt,
                 'league'     =>1,
+                'season'     =>$season,
                 'is_manual'  =>1,
                 'side'  => $request->team2_side,
 

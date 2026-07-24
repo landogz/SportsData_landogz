@@ -541,13 +541,9 @@ $upcomingOdds = DB::table('odds as odds1')
         DB::raw("'' AS straight_up_result"),
         DB::raw("'' AS points_summary"),
         DB::raw("CONCAT(TRUNCATE((odds2.game * -1), 0), \"'\") AS game_line"),
-            DB::raw("
-                CASE
-                WHEN LOCATE('.', SUBSTRING(odds2.ov_un, 2)) = 0
-                THEN TRUNCATE(CAST(SUBSTRING(odds2.ov_un, 2) AS DECIMAL(10,2)), 0)
-                ELSE CONCAT(TRUNCATE(CAST(SUBSTRING(odds2.ov_un, 2) AS DECIMAL(10,2)), 0), \"'\")
-                END AS over_under_result
-                "),
+        // Unplayed preview row: no result yet, so OU stays blank like SU/PF-PA
+        // instead of showing the raw total (was inconsistent with everywhere else).
+        DB::raw("'' AS over_under_result"),
         DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
         DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
         DB::raw("'' AS WLP"),
@@ -583,7 +579,9 @@ $upcomingEvents = DB::table('upcoming_events as ue1')
         DB::raw("'' AS over_under_result"),
         DB::raw("'' AS RH"),
         DB::raw("'' AS DF"),
-        DB::raw('ue2.role AS WLP'),
+        // ue2.role can be non-blank even pre-game (sync computes it unconditionally);
+        // only surface it once the game actually has a posted result.
+        DB::raw('CASE WHEN COALESCE(ue2.su, "") = "" THEN "" ELSE COALESCE(ue2.role, "") END AS WLP'),
         'ue2.team_id',
         'ue2.rvng',
         DB::raw('ue2.game_date AS created_at')
