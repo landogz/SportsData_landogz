@@ -196,8 +196,8 @@ class StoreUpcomingEvents extends Command
                 END AS points_summary
             "),
 
-            // Game line
-            DB::raw('TRUNCATE((e.game * -1), 0) AS game_line'),
+            // Game line — NULLIF/ABS guard avoids MySQL printing "-0" for pick'em games.
+            DB::raw('IF(TRUNCATE((e.game * -1), 0) = 0, 0, TRUNCATE((e.game * -1), 0)) AS game_line'),
 
             // O/U RESULT — ou_line is parsed once by the inner query
             DB::raw("
