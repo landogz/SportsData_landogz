@@ -276,6 +276,10 @@ public function datatable(Request $request)
     $baseQuery = DB::table('upcoming_events')
         ->where('league', 2);
 
+    if ($season = $request->input('season')) {
+        $baseQuery->where('season', $season);
+    }
+
     // 🔹 Total records (before search)
     $recordsTotal = $baseQuery->count();
 
@@ -311,12 +315,32 @@ public function datatable(Request $request)
                 ->filter()
                 ->values();
 
+            // Each stored team_name already carries its own '@ ' prefix when
+            // that row is the HOME team, so joining raw values with " vs "
+            // produced "SMU vs @ Florida State". Render standard
+            // "Away @ Home" notation instead.
+            $eventName = 'Unknown Teams';
+            if ($teams->count() >= 2) {
+                $home = null;
+                $away = null;
+                foreach ($teams as $name) {
+                    if (str_starts_with(trim($name), '@')) {
+                        $home = trim(ltrim(trim($name), '@ '));
+                    } else {
+                        $away = trim($name);
+                    }
+                }
+                $eventName = ($home && $away)
+                    ? "{$away} @ {$home}"
+                    : $teams->implode(' vs ');
+            } elseif ($teams->count() === 1) {
+                $eventName = $teams->first();
+            }
+
             return [
                 'id'         => $group->first()->id,
                 'event_id'   => $group->first()->event_id,
-                'event_name' => $teams->count() >= 2
-                    ? "{$teams[0]} vs {$teams[1]}"
-                    : ($teams->first() ?? 'Unknown Teams'),
+                'event_name' => $eventName,
                 'game_date'  => $group->first()->game_date,
                 'teams'      => $teams->implode(' vs '),
                 'status'     => 'active',

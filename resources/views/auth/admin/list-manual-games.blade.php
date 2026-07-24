@@ -191,11 +191,19 @@
         </div>
 
         <div class="main-card">
-            <div class="section-header">
-                <h5 class="section-title">
+            <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h5 class="section-title mb-0">
                     <i class="bi bi-table"></i>
                     Games Management
                 </h5>
+                <div class="d-flex align-items-center gap-2">
+                    <label for="seasonFilter" class="mb-0 fw-semibold">Season:</label>
+                    <select id="seasonFilter" class="form-select form-select-sm" style="width:auto;">
+                        <option value="">All Seasons</option>
+                        <option value="2026-2027">2026-2027</option>
+                        <option value="2025-2026">2025-2026</option>
+                    </select>
+                </div>
             </div>
             <div class="table-container">
                 <div class="table-responsive">
@@ -226,12 +234,15 @@
 // Wait for jQuery to be available
 function initializeCFBDataTable() {
     if (typeof $ !== 'undefined') {
-        $('#cfbGamesTable').DataTable({
+        var cfbTable = $('#cfbGamesTable').DataTable({
         processing: true,
         serverSide: true,
         ajax: {
             url: "{{ route('cbfgames.datatable') }}",
-            type: 'GET'
+            type: 'GET',
+            data: function (d) {
+                d.season = $('#seasonFilter').val();
+            }
         },
         columns: [
             { 
@@ -327,6 +338,10 @@ function initializeCFBDataTable() {
              '<"row"<"col-sm-12 col-md-5"i><"col-sm-12 col-md-7"p>>',
         responsive: true,
         autoWidth: false
+    });
+
+    $('#seasonFilter').off('change').on('change', function () {
+        cfbTable.ajax.reload();
     });
     } else {
         // Retry after a short delay if jQuery is not yet loaded
