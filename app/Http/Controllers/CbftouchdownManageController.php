@@ -348,7 +348,7 @@ public function datatable(Request $request)
                 'event_id'   => $group->first()->event_id,
                 'event_name' => $eventName,
                 'game_date'  => $group->first()->game_date,
-                'teams'      => $teams->implode(' vs '),
+                'teams'      => $eventName,
                 'status'     => 'active',
                 'actions'    => '',
             ];
