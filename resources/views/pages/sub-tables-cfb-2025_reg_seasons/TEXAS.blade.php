@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="categories-border-right">09/06</td>
                 @auth
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>30-7</td>
+                <td>38-7</td>
                 <td style="text-align: center;">&nbsp;&nbsp;-34</td>
                 <td class="categories-border-right">HFL</td>
                 @else
