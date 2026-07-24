@@ -159,10 +159,29 @@ $games = DB::table('upcoming_events')
     ->get()
     ->groupBy('event_id')
     ->map(function ($group) {
-        $teamNames = $group->pluck('team_name')->toArray();
-        $eventName = isset($teamNames[1])
-            ? "{$teamNames[0]} vs {$teamNames[1]}"
-            : $teamNames[0];
+        $teamNames = $group->pluck('team_name')->filter()->values()->toArray();
+
+        // Each stored team_name already carries its own '@ ' prefix when
+        // that row is the HOME team (side isn't a usable column here), so
+        // joining raw values with " vs " produced "SMU vs @ Florida State".
+        // Identify the home side by that prefix and render standard
+        // "Away @ Home" notation instead.
+        if (count($teamNames) === 2) {
+            $home = null;
+            $away = null;
+            foreach ($teamNames as $name) {
+                if (str_starts_with(trim($name), '@')) {
+                    $home = trim(ltrim(trim($name), '@ '));
+                } else {
+                    $away = trim($name);
+                }
+            }
+            $eventName = ($home && $away)
+                ? "{$away} @ {$home}"
+                : implode(' vs ', $teamNames);
+        } else {
+            $eventName = $teamNames[0] ?? '';
+        }
 
         return [
             'event_id'   => $group->first()->event_id,
