@@ -638,57 +638,57 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white">
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Home</h6>
-                    <h6>10-13</h6>
+                    <h6>{{ $situational["playoff_home_w"] ?? 0 }}-{{ $situational["playoff_home_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>9-11</h6>
+                    <h6>{{ $situational["playoff_hfav_w"] ?? 0 }}-{{ $situational["playoff_hfav_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>2-2</h6>
+                    <h6>{{ $situational["playoff_hdog_w"] ?? 0 }}-{{ $situational["playoff_hdog_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>HvRvg</h6>
-                    <h6>5-3</h6>
+                    <h6>{{ $situational["playoff_hrvng_w"] ?? 0 }}-{{ $situational["playoff_hrvng_l"] ?? 0 }}</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white">
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Away</h6>
-                    <h6>11-5</h6>
+                    <h6>{{ $situational["playoff_away_w"] ?? 0 }}-{{ $situational["playoff_away_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>7-4</h6>
+                    <h6>{{ $situational["playoff_afav_w"] ?? 0 }}-{{ $situational["playoff_afav_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-1</h6>
+                    <h6>{{ $situational["playoff_adog_w"] ?? 0 }}-{{ $situational["playoff_adog_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>{{ $situational["playoff_arvng_w"] ?? 0 }}-{{ $situational["playoff_arvng_l"] ?? 0 }}</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>16-14</h6>
+                    <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6> Off Loss</h6>
-                    <h6>3-2</h6>
+                    <h6>{{ $situational["playoff_offloss_w"] ?? 0 }}-{{ $situational["playoff_offloss_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>13-9</h6>
+                    <h6>{{ $situational["playoff_vsconf_w"] ?? 0 }}-{{ $situational["playoff_vsconf_l"] ?? 0 }}</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Non Conf </h6>
-                    <h6>6-7</h6>
+                    <h6>{{ $situational["playoff_nonconf_w"] ?? 0 }}-{{ $situational["playoff_nonconf_l"] ?? 0 }}</h6>
                 </div>
             </div>
         </div>

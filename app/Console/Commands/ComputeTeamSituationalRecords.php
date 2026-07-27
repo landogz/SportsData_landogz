@@ -29,6 +29,17 @@ class ComputeTeamSituationalRecords extends Command
 
     private const LEAGUES = [1, 2];
 
+    /**
+     * "vs CFB Playoff Teams 2014" roster (CFB/league=2 only) — the same
+     * curated 30-team list used throughout cfbplayoffs2026. A game counts
+     * toward the playoff_* columns when the opponent's team_id is in here.
+     */
+    private const PLAYOFF_TEAM_IDS = [
+        49, 57, 107, 56, 35, 117, 65, 137, 116, 97,
+        111, 50, 133, 108, 43, 59, 121, 64, 58, 45,
+        48, 113, 104, 99, 114, 60, 53, 123, 77, 37,
+    ];
+
     public function handle(): int
     {
         foreach (self::LEAGUES as $league) {
@@ -86,6 +97,7 @@ class ComputeTeamSituationalRecords extends Command
             }
             $stats = $this->blankStats();
             $confStats = $this->blankConfStats();
+            $playoffStats = $this->blankPlayoffStats();
             $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '');
             $prevSu = null;
             $prevSite = null; // 'H' or 'A', site of the last completed game
@@ -111,6 +123,7 @@ class ComputeTeamSituationalRecords extends Command
                     $key = $win ? 'w' : 'l';
                     $oppConf = $this->normalizeConference($game->opp_conference_raw ?? '');
                     $sameConf = $ownConf !== '' && $oppConf !== '' && $ownConf === $oppConf;
+                    $isPlayoffOpponent = $league === 2 && in_array((int) $game->opp_team_id, self::PLAYOFF_TEAM_IDS, true);
 
                     if ($isHome) {
                         $stats['home'][$key]++;
@@ -119,6 +132,10 @@ class ComputeTeamSituationalRecords extends Command
                             $confStats['home'][$key]++;
                             $confStats[$isFav ? 'hfav' : 'hdog'][$key]++;
                         }
+                        if ($isPlayoffOpponent) {
+                            $playoffStats['home'][$key]++;
+                            $playoffStats[$isFav ? 'hfav' : 'hdog'][$key]++;
+                        }
                     } else {
                         $stats['away'][$key]++;
                         $stats[$isFav ? 'afav' : 'adog'][$key]++;
@@ -126,12 +143,26 @@ class ComputeTeamSituationalRecords extends Command
                             $confStats['away'][$key]++;
                             $confStats[$isFav ? 'afav' : 'adog'][$key]++;
                         }
+                        if ($isPlayoffOpponent) {
+                            $playoffStats['away'][$key]++;
+                            $playoffStats[$isFav ? 'afav' : 'adog'][$key]++;
+                        }
+                    }
+
+                    if ($isPlayoffOpponent) {
+                        $playoffStats[$sameConf ? 'vsconf' : 'nonconf'][$key]++;
                     }
 
                     if ($prevSu === 'W') {
                         $stats['offwin'][$key]++;
+                        if ($isPlayoffOpponent) {
+                            $playoffStats['offwin'][$key]++;
+                        }
                     } elseif ($prevSu === 'L') {
                         $stats['offloss'][$key]++;
+                        if ($isPlayoffOpponent) {
+                            $playoffStats['offloss'][$key]++;
+                        }
                     }
 
                     $transitionCat = null;
@@ -165,6 +196,9 @@ class ComputeTeamSituationalRecords extends Command
                         if ($sameConf) {
                             $confStats[$revengeCat][$key]++;
                         }
+                        if ($isPlayoffOpponent) {
+                            $playoffStats[$revengeCat][$key]++;
+                        }
                     }
                 }
 
@@ -177,6 +211,7 @@ class ComputeTeamSituationalRecords extends Command
             $records[] = array_merge(
                 ['conference' => $ownConf !== '' ? strtoupper($ownConf) : null],
                 $this->flattenConf($confStats),
+                $this->flattenPlayoff($playoffStats),
                 ['team_id' => $teamId, 'league' => $league, 'created_at' => now(), 'updated_at' => now()],
                 $this->flatten($stats)
             );
@@ -192,6 +227,7 @@ class ComputeTeamSituationalRecords extends Command
             array_merge(
                 array_keys($this->flatten($this->blankStats())),
                 array_keys($this->flattenConf($this->blankConfStats())),
+                array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
                 ['conference', 'updated_at']
             )
         );
@@ -290,6 +326,30 @@ class ComputeTeamSituationalRecords extends Command
         foreach ($stats as $category => $counts) {
             $flat["conf_{$category}_w"] = $counts['w'];
             $flat["conf_{$category}_l"] = $counts['l'];
+        }
+
+        return $flat;
+    }
+
+    /**
+     * The 12 categories shown in the "vs CFB Playoff Teams 2014" box: same
+     * shape as blankStats() minus Foe Off Win/Foe Off Loss/site-transition,
+     * plus vsConf/NonConf (conference vs non-conference split among
+     * playoff-roster opponents specifically).
+     */
+    private function blankPlayoffStats(): array
+    {
+        $categories = ['home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng', 'offwin', 'offloss', 'vsconf', 'nonconf'];
+
+        return array_fill_keys($categories, ['w' => 0, 'l' => 0]);
+    }
+
+    private function flattenPlayoff(array $stats): array
+    {
+        $flat = [];
+        foreach ($stats as $category => $counts) {
+            $flat["playoff_{$category}_w"] = $counts['w'];
+            $flat["playoff_{$category}_l"] = $counts['l'];
         }
 
         return $flat;
