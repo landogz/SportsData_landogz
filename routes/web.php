@@ -12,6 +12,7 @@ use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CbftouchdownManageController;
 use App\Http\Controllers\NfltouchdownManageController;
+use App\Http\Controllers\CbbmadnessManageController;
 use App\Http\Controllers\PreviousScoreController;
 use App\Http\Controllers\ExpertsController;
 use App\Http\Controllers\TeamsController;
@@ -623,6 +624,15 @@ Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::clas
 Route::get('/cfb-ats-results', [CbftouchdownManageController::class, 'atsResultsIndex'])->name('cfbAtsResults')->middleware('auth');
 Route::post('/cfb-ats-results/update', [CbftouchdownManageController::class, 'atsResultsUpdate'])->name('cfbAtsResults.update')->middleware('auth');
 Route::post('/cfb-ats-results/reset-to-auto', [CbftouchdownManageController::class, 'atsResultsResetToAuto'])->name('cfbAtsResults.resetToAuto')->middleware('auth');
+
+Route::get('/cbbgames', [CbbmadnessManageController::class, 'index'])->name('cbbgames.index')->middleware('auth');
+Route::get('/cbbgames/datatable', [CbbmadnessManageController::class, 'datatable'])->name('cbbgames.datatable')->middleware('auth');
+Route::get('/cbbgames/add', [CbbmadnessManageController::class, 'create'])->name('cbb.create')->middleware('auth');
+Route::post('/cbbStore', [CbbmadnessManageController::class, 'store'])->name('cbbgames.store')->middleware('auth');
+Route::get('/cbbcurrentgames', [CbbmadnessManageController::class, 'index2'])->name('cbbcurrentgames.index2')->middleware('auth');
+Route::get('/cbbgames/{id}/edit', [CbbmadnessManageController::class, 'edit'])->name('cbbgames.edit')->middleware('auth');
+Route::post('/cbbupcoming-event/{event_id}/update-pair', [CbbmadnessManageController::class, 'update'])->name('cbbgames.update')->middleware('auth');
+Route::delete('/cbbgames/{event_id}/delete', [CbbmadnessManageController::class, 'destroy'])->name('cbbgames.destroy')->middleware('auth');
 // Route::post('/games/{id}/update', [CbftouchdownManageController::class, 'update'])->name('games.update');
 
 

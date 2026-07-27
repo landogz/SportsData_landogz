@@ -1,0 +1,934 @@
+<?php
+
+namespace App\Http\Controllers;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB; // Import the DB facade
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Http;
+use App\Models\ApiDetails;
+use App\Models\Odds;
+use App\Models\OpenOdds;
+use App\Models\Scores;
+use App\Models\Teams;
+use Illuminate\Http\Request;
+
+class CbbmadnessManageController extends Controller
+{  
+    public function edit($id)
+{
+    $game = DB::table('upcoming_events')
+        ->where('event_id', $id)
+        ->orderBy('id')
+        ->get();
+
+    if ($game->isEmpty()) {
+        return redirect()->back()->with('error', 'No records found for this event.');
+    }
+
+   
+  
+
+    if (!$game) {
+        return redirect()->route('cbbgames.index')->with('error', 'Game not found.');
+    }
+
+    // load teams list for dropdown if needed
+   $teams = DB::table('teams')
+    ->select('team_id', 'team_name')
+    ->where('league_id', 4)
+    ->orderBy('team_name')
+    ->get();
+
+    return view('auth.admin.edit-manual-game-cbb', compact('game', 'teams'));
+}
+public function update(Request $request, $event_id)
+{
+    try {
+        // ✅ Fetch all team names once
+        $teamNames = DB::table('teams')
+            ->where('league_id', 4)
+            ->pluck('team_name', 'team_id');
+         $checkInfo = DB::table('teams')
+            ->where('league_id', 4)
+            ->pluck('team_information', 'team_id');
+        $updatedCount = 0;
+      $events = collect($request->event)->groupBy('event_id');
+
+        foreach ($events as $eventId => $teams) {
+            if ($teams->count() !== 2) {
+                // Skip if there aren’t exactly two teams
+                continue;
+            }
+
+            // Get both teams in the event
+            $teamA = $teams[0];
+            $teamB = $teams[1];
+
+            // Get their conference info
+            $teamAInfo = $checkInfo[$teamA['team_id']] ?? null;
+            $teamBInfo = $checkInfo[$teamB['team_id']] ?? null;
+
+            // ✅ Check if both belong to the same conference
+            $sameConference = ($teamAInfo && $teamAInfo === $teamBInfo);
+
+        $gameDate = Carbon::parse($request->game_date);
+        $season = $gameDate->month >= 8
+            ? $gameDate->year . '-' . ($gameDate->year + 1)
+            : ($gameDate->year - 1) . '-' . $gameDate->year;
+
+        foreach ($request->event as $data) {
+            // 🧩 Get team name safely
+            $mainTeamName = $teamNames[$data['team_id']] ?? null;
+
+            if ($mainTeamName) {
+                if (isset($data['side']) && $data['side'] === 'HOME') {
+                    $teamName = '@' . $mainTeamName;
+                      if ($sameConference) {
+                        $teamName .= ' •';
+                    }
+                } else {
+                   $teamName = strtoupper($mainTeamName);
+                    if ($sameConference) {
+                        $teamName .= ' •';
+                    }
+                }
+            } else {
+                $teamName = null;
+            }
+
+            // ✅ Update record
+            $updated = DB::table('upcoming_events')
+                ->where('id', $data['id'])
+                ->update([
+                    'team_id'   => $data['team_id'] ?? null,
+                    'team_name' => $teamName,
+                    'su'        => $data['su'] ?? null,
+                    'pf_pa'     => $data['pf_pa'] ?? null,
+                    'line'      => $data['line'] ?? null,
+                    'role'      => $data['role'] ?? null,
+                    'ou'        => $data['ou'] ?? null,
+                    'side'      => $data['side'] ?? null,
+                    'game_date' => $request->game_date,
+                    'season'    => $season,
+                    'rvng'      => $data['rvng'] ?? null,
+                    'ats_series' => $data['ats_series'] ?? null,
+                    'game_no_mrt' => $data['mrt'] ?? null,
+                ]);
+
+            $updatedCount += $updated;
+        }
+    }
+
+        // ✅ Response handling
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Game updated successfully!',
+                'updated_count' => $updatedCount
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Game pair updated successfully!');
+    } catch (\Exception $e) {
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error updating game: ' . $e->getMessage()
+            ], 500);
+        }
+
+        return redirect()->back()->with('error', 'Error updating game: ' . $e->getMessage());
+    }
+}
+ 
+public function index(Request $request)
+{
+$games = DB::table('upcoming_events')
+    ->where('league', 4)
+    ->orderBy('game_date', 'desc')
+    ->get()
+    ->groupBy('event_id')
+    ->map(function ($group) {
+        $teamNames = $group->pluck('team_name')->filter()->values()->toArray();
+
+        // Each stored team_name already carries its own '@ ' prefix when
+        // that row is the HOME team (side isn't a usable column here), so
+        // joining raw values with " vs " produced "Team A vs @ Team B".
+        // Identify the home side by that prefix and render standard
+        // "Away @ Home" notation instead.
+        if (count($teamNames) === 2) {
+            $home = null;
+            $away = null;
+            foreach ($teamNames as $name) {
+                if (str_starts_with(trim($name), '@')) {
+                    $home = trim(ltrim(trim($name), '@ '));
+                } else {
+                    $away = trim($name);
+                }
+            }
+            $eventName = ($home && $away)
+                ? "{$away} @ {$home}"
+                : implode(' vs ', $teamNames);
+        } else {
+            $eventName = $teamNames[0] ?? '';
+        }
+
+        return [
+            'event_id'   => $group->first()->event_id,
+            'event_name' => $eventName,
+            'game_date'  => $group->first()->game_date,
+        ];
+    })
+    ->values(); // reset array keys
+
+// ✅ Manual pagination setup
+$perPage = 20;
+$currentPage = LengthAwarePaginator::resolveCurrentPage();
+$currentItems = $games->slice(($currentPage - 1) * $perPage, $perPage)->all();
+
+$paginatedGames = new LengthAwarePaginator(
+    $currentItems,
+    $games->count(),
+    $perPage,
+    $currentPage,
+    [
+        'path'  => $request->url(),
+        'query' => $request->query(),
+    ]
+);
+
+
+return view('auth.admin.list-manual-games-cbb', ['games' => $paginatedGames]);
+}
+public function index2()
+{
+    $games = DB::table('odds as o')
+        ->leftJoin('teams as t', 'o.team_id', '=', 't.Team_id')
+        ->where('o.league_id', 4)
+        ->select([
+            'o.event_id',
+            DB::raw('MIN(o.event_datetime_input) AS event_datetime_input'),
+
+            // 🏈 Combine teams into event name
+            DB::raw("
+                GROUP_CONCAT(
+                    DISTINCT 
+                    CASE 
+                        WHEN o.side = 'HOME' THEN CONCAT('@ ', t.team_name)
+                        ELSE t.team_name
+                    END
+                    ORDER BY o.side ASC SEPARATOR ' vs '
+                ) AS event_name
+            "),
+
+            // 🏠 Home RVNG
+            DB::raw("
+                MAX(CASE WHEN o.side = 'HOME' THEN o.rvng END) AS home_rvng
+            "),
+
+            // 🏃‍♂️ Away RVNG
+            DB::raw("
+                MAX(CASE WHEN o.side = 'AWAY' THEN o.rvng END) AS away_rvng
+            ")
+        ])
+        ->groupBy('o.event_id')
+        ->orderBy('event_datetime_input', 'desc')
+        ->paginate(10);
+
+    return view('auth.admin.list-manual-games_rvng-cbb', compact('games'));
+}
+
+public function updateRvng(Request $request)
+{
+    $request->validate([
+        'event_id' => 'required|integer',
+        'side' => 'required|in:HOME,AWAY',
+        'rvng' => 'nullable|string|max:255',
+    ]);
+
+    // Update only the matching event + side
+    \DB::table('odds')
+        ->where('event_id', $request->event_id)
+        ->where('side', $request->side)
+        ->update([
+            'rvng' => $request->rvng,
+            'updated_at' => now(),
+        ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => "RVNG updated successfully for {$request->side} team.",
+    ]);
+}
+
+public function datatable(Request $request)
+{
+    // 🔹 Base query (NO pagination, NO search)
+    $baseQuery = DB::table('upcoming_events')
+        ->where('league', 4);
+
+    if ($season = $request->input('season')) {
+        $baseQuery->where('season', $season);
+    }
+
+    // 🔹 Total records (before search)
+    $recordsTotal = $baseQuery->count();
+
+    // 🔹 Clone query for filtering
+    $filteredQuery = clone $baseQuery;
+
+    // 🔹 Apply search
+    if ($search = $request->input('search.value')) {
+        $filteredQuery->where(function ($q) use ($search) {
+            $q->where('event_id', 'like', "%{$search}%")
+              ->orWhere('team_name', 'like', "%{$search}%")
+              ->orWhere('game_date', 'like', "%{$search}%");
+        });
+    }
+
+    // 🔹 Total records (after search)
+    $recordsFiltered = $filteredQuery->count();
+
+    // 🔹 Pagination
+    $start  = (int) $request->input('start', 0);
+    $length = (int) $request->input('length', 10);
+
+    // 🔹 Fetch data
+    $data = $filteredQuery
+        ->orderBy('game_date', 'desc')
+        ->skip($start)
+        ->take($length)
+        ->get()
+        ->groupBy('event_id')
+        ->map(function ($group) {
+
+            $teams = $group->pluck('team_name')
+                ->filter()
+                ->values();
+
+            // Each stored team_name already carries its own '@ ' prefix when
+            // that row is the HOME team, so joining raw values with " vs "
+            // produced "Team A vs @ Team B". Render standard
+            // "Away @ Home" notation instead.
+            $eventName = 'Unknown Teams';
+            if ($teams->count() >= 2) {
+                $home = null;
+                $away = null;
+                foreach ($teams as $name) {
+                    if (str_starts_with(trim($name), '@')) {
+                        $home = trim(ltrim(trim($name), '@ '));
+                    } else {
+                        $away = trim($name);
+                    }
+                }
+                $eventName = ($home && $away)
+                    ? "{$away} @ {$home}"
+                    : $teams->implode(' vs ');
+            } elseif ($teams->count() === 1) {
+                $eventName = $teams->first();
+            }
+
+            return [
+                'id'         => $group->first()->id,
+                'event_id'   => $group->first()->event_id,
+                'event_name' => $eventName,
+                'game_date'  => $group->first()->game_date,
+                'teams'      => $eventName,
+                'status'     => 'active',
+                'actions'    => '',
+            ];
+        })
+        ->values()
+        ->all(); // ✅ VERY IMPORTANT
+
+    // 🔹 Proper DataTables JSON
+    return response()->json([
+        'draw'            => intval($request->input('draw', 1)),
+        'recordsTotal'    => $recordsTotal,
+        'recordsFiltered' => $recordsFiltered,
+        'data'            => $data,
+    ]);
+}
+
+    public function create()
+{
+    // You can also fetch teams from DB if you want a dropdown instead of manual entry
+      $teams = DB::table('teams')
+    ->where('league_id', 4)
+    ->select('team_id', 'team_name')
+    ->get();
+
+   $teamIds = [
+            'DUKE'          => 362,
+            'TEXASTECH'     => 384,
+            'IOWASTATE'     => 386,
+            'KANSAS'        => 393,
+            'CONNECTICUT'   => 395,
+            'STJOHNS'       => 396,
+            'ILLINOIS'      => 427,
+            'WISCONSIN'     => 429,
+            'PURDUE'        => 431,
+            'MICHIGANSTATE' => 433,
+            'MICHIGAN'      => 436,
+            'LOUISVILLE'    => 460,
+            'HOUSTON-U'     => 470,
+            'CREIGHTON'     => 539,
+            'BYU'           => 549,
+            'ARIZONA'       => 579,
+            'UCLA'          => 585,
+            'TENNESSEE'     => 595,
+            'FLORIDA'       => 596,
+            'KENTUCKY'      => 598,
+            'ALABAMA'       => 601,
+            'AUBURN'        => 605,
+            'ARKANSAS'      => 606,
+            'GONZAGA'       => 651,
+        ];
+
+    return view('auth.admin.add-manual-game-cbb', compact('teams', 'teamIds'));
+
+}
+    public function store(Request $request)
+    {
+        try {
+            $request->validate([
+                'team1_id' => 'required|integer',
+                'team2_id' => 'required|integer|different:team1_id', // prevent same team
+                'game_date' => 'required|date',
+            ]);
+            $sameConference = '';
+            $eventId = rand(100000000, 999999999); // 9-digit random ID
+
+            // Same season-tagging convention as StoreUpcomingEvents: Aug-Dec
+            // belongs to the season starting that year, Jan-Jul to the one
+            // starting the previous year.
+            $gameDate = Carbon::parse($request->game_date);
+            $season = $gameDate->month >= 8
+                ? $gameDate->year . '-' . ($gameDate->year + 1)
+                : ($gameDate->year - 1) . '-' . $gameDate->year;
+
+            $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
+            $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
+            if($vsTeam->team_information ===  $mainTeam->team_information)
+            {
+                 $sameConference = 1;
+            }
+            else
+            {
+                $sameConference = 0;
+            }
+                 if ($request->team1_side === 'HOME') {
+                     if( $sameConference == 1)
+                     {
+                        $team1_name = '@ ' . $mainTeam->team_name . '•';
+                     }
+                     else
+                    {
+                        $team1_name = '@ ' . $mainTeam->team_name;
+                    }
+                    
+                }  
+                 else {
+                    if( $sameConference == 1){
+                     $team1_name = strtoupper($mainTeam->team_name) . '•';
+                    }
+                    else
+                    {
+                     $team1_name = strtoupper($mainTeam->team_name);
+                    }
+                }
+                if ($request->team2_side === 'HOME') {
+                    if( $sameConference == 1)
+                    {
+                        $team2_name = '@ ' . $vsTeam->team_name .  '•';
+                    }
+                    else
+                    {
+                         $team2_name = '@ ' . $vsTeam->team_name;
+                    }
+                    
+                } else {
+                    if( $sameConference == 1){
+                    $team2_name = strtoupper($vsTeam->team_name) . '•';
+                    }
+                    else
+                    {
+                    $team2_name = strtoupper($vsTeam->team_name);
+                    }
+                    
+                }
+            $records = [
+                [
+                    'event_id'   => $eventId,
+                    'team_id'    => $request->team1_id,
+                    'team_name'  => $team1_name,
+                    'game_date'  => $request->game_date,
+                    'su'         =>$request->team1_su,
+                    'pf_pa'      =>$request->team1_pfpa,
+                    'line'       =>$request->team1_line,
+                    'role'       =>$request->team1_role,
+                    'ou'         =>$request->team1_ou,
+                    'rvng'       =>$request->team1_rvng,
+                    'side'       =>$request->team1_side,
+                    'ats_series' =>$request->team1_ats_series,
+                    'game_no_mrt' =>$request->team1_mrt,
+                    'league'     =>4,
+                    'season'     =>$season,
+                    'is_manual'  =>1,
+                ],
+                [
+                    'event_id'   => $eventId,
+                    'team_id'    => $request->team2_id,
+                    'team_name'  => $team2_name,
+                    'game_date'  => $request->game_date,
+                    'su'         =>$request->team2_su,
+                    'pf_pa'      =>$request->team2_pfpa,
+                    'line'       =>$request->team2_line,
+                    'role'       =>$request->team2_role,
+                    'ou'         =>$request->team2_ou,
+                    'rvng'       =>$request->team2_rvng,
+                    'side'       =>$request->team2_side,
+                    'ats_series' =>$request->team2_ats_series,
+                    'game_no_mrt' =>$request->team2_mrt,
+                    'league'     =>4,
+                    'season'     =>$season,
+                    'is_manual'  =>1,
+
+                ],
+            ];
+
+            DB::table('upcoming_events')->insert($records);
+
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Game successfully created!',
+                    'event_id' => $eventId,
+                    'game_name' => $mainTeam->team_name . ' vs ' . $vsTeam->team_name
+                ]);
+            }
+
+            return redirect()->back()->with('success', 'Game successfully added!');
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error creating game: ' . $e->getMessage()
+                ], 500);
+            }
+            
+            return redirect()->back()->with('error', 'Error creating game: ' . $e->getMessage());
+        }
+    }
+    public function cbbFetch()
+    {
+        // Show list of cbb touchdowns
+    $fourcore = DB::table('alltimes')
+        ->where('alltimes.sport', 'LYear CFB')
+        ->where('alltimes.category', '4core')
+         ->orderBy('id', 'desc')
+        ->limit(1)
+        ->first(); 
+
+         $teamIds = [
+            'DUKE'          => 362,
+            'TEXASTECH'     => 384,
+            'IOWASTATE'     => 386,
+            'KANSAS'        => 393,
+            'CONNECTICUT'   => 395,
+            'STJOHNS'       => 396,
+            'ILLINOIS'      => 427,
+            'WISCONSIN'     => 429,
+            'PURDUE'        => 431,
+            'MICHIGANSTATE' => 433,
+            'MICHIGAN'      => 436,
+            'LOUISVILLE'    => 460,
+            'HOUSTON-U'     => 470,
+            'CREIGHTON'     => 539,
+            'BYU'           => 549,
+            'ARIZONA'       => 579,
+            'UCLA'          => 585,
+            'TENNESSEE'     => 595,
+            'FLORIDA'       => 596,
+            'KENTUCKY'      => 598,
+            'ALABAMA'       => 601,
+            'AUBURN'        => 605,
+            'ARKANSAS'      => 606,
+            'GONZAGA'       => 651,
+        ];
+
+$weatherData = [];
+$games = []; 
+$teamStats = []; 
+
+foreach ($teamIds as $teamName => $teamId) {
+
+    // ✅ Weather API
+    $response = Http::get("https://sportsdata.com/api/weather/{$teamId}");
+    // $response = Http::get("http://test.sportsdataodds.com/api/weather/{$teamId}");
+    $weatherData[$teamName] = $response->json();
+
+// ✅ First query (odds)
+$query1 = DB::table('odds as odds1')
+    ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
+    ->leftJoin('teams as teams1', 'odds2.team_id', '=', 'teams1.Team_id')
+    ->where('odds1.team_id', $teamId)
+    ->where('odds2.team_id', '!=', $teamId)
+    ->where('odds2.event_datetime_input', '>=', Carbon::now())
+    ->select([
+        'odds2.id',
+        'odds2.event_id',
+        'odds2.team_id',
+              DB::raw("
+            CASE 
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
+                ELSE teams1.team_name
+            END AS team_name
+                    "),
+        'odds2.event_datetime_input',
+                  DB::raw("'' AS ats_series"),
+        DB::raw("'' AS game_no_mrt")
+    ]);
+
+// ✅ Second query (upcoming_events)
+$query2 = DB::table('upcoming_events as ue1')
+    ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.team_id', $teamId)
+    ->where('ue2.team_id', '!=', $teamId)
+    ->where('ue2.game_date', '>=', Carbon::now())
+    ->whereNotExists(function ($sub) use ($teamId) {
+        $sub->select(DB::raw(1))
+            ->from('odds as o1')
+            ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
+            ->whereRaw('
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+                AND (
+                    (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
+                    OR
+                    (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
+                )
+            ');
+    })
+    ->select([
+        'ue2.id',
+        DB::raw('NULL as event_id'),
+        'ue2.team_id',
+        'ue2.team_name',
+        DB::raw('ue2.game_date as event_datetime_input'),
+        'ue2.ats_series',
+        'ue2.game_no_mrt'
+    ]);
+
+// ✅ Combine both (upcoming games)
+$games[$teamName] = DB::query()
+    ->fromSub($query1->unionAll($query2), 'combined')
+    ->orderBy('event_datetime_input', 'asc')
+    ->get();
+
+
+$subQuery = DB::table('odds as main_odds')
+    ->leftJoin('odds as related_odds', 'main_odds.event_id', '=', 'related_odds.event_id')
+    ->where('main_odds.team_id', $teamId)
+    ->select('related_odds.*');
+
+// --- BASE QUERY: completed games (with scores) ---
+// --- BASE QUERY: Completed games with scores ---
+$baseQuery = DB::query()
+    ->fromSub($subQuery, 'odds_data')
+    ->join('scores as scores', 'odds_data.event_id', '=', 'scores.event_id')
+    ->leftJoin('teams as teams', 'odds_data.team_id', '=', 'teams.team_id')
+    ->where('odds_data.team_id', '!=', $teamId)
+    ->select([
+        DB::raw("
+            CASE 
+                WHEN odds_data.side = 'HOME' THEN CONCAT('@ ', teams.team_name)
+                ELSE teams.team_name
+            END AS team_name
+        "),
+        DB::raw("
+CASE 
+    WHEN (COALESCE(ABS(scores.home_score), 0) + COALESCE(ABS(scores.away_score), 0)) = 0 
+         OR scores.period != 'FINAL' THEN ''
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' 
+         AND ABS(scores.home_score) > ABS(scores.away_score) THEN 'W'
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' 
+         AND ABS(scores.home_score) < ABS(scores.away_score) THEN 'L'
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' 
+         AND ABS(scores.home_score) > ABS(scores.away_score) THEN 'L'
+    WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' 
+         AND ABS(scores.home_score) < ABS(scores.away_score) THEN 'W'
+    WHEN ABS(scores.home_score) = ABS(scores.away_score) THEN 'T'
+    ELSE '0'
+END AS straight_up_result
+        "),
+        DB::raw("
+            CASE 
+                WHEN scores.home_score IS NULL OR scores.away_score IS NULL THEN ''
+                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.home_score, '-', scores.away_score)
+                WHEN odds_data.team_id = {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'AWAY' THEN CONCAT(scores.home_score, '-', scores.away_score)
+                WHEN odds_data.team_id != {$teamId} AND odds_data.side = 'HOME' THEN CONCAT(scores.away_score, '-', scores.home_score)
+                ELSE 'N/A'
+            END AS points_summary
+        "),
+        DB::raw("CONCAT(TRUNCATE((odds_data.game * -1), 0), \"'\") AS game_line"),
+ DB::raw("
+    CASE
+        WHEN scores.away_score IS NULL OR scores.home_score IS NULL THEN ''
+        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) > (scores.away_score + scores.home_score)
+            THEN CONCAT(
+                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
+                \"' OVR\"
+            )
+        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) < (scores.away_score + scores.home_score)
+            THEN CONCAT(
+                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
+                \"' UND\"
+            )
+        WHEN CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)) = (scores.away_score + scores.home_score)
+            THEN CONCAT(
+                TRUNCATE(CAST(SUBSTRING(odds_data.ov_un, 2) AS DECIMAL(10,2)), 0),
+                \"' Tie\"
+            )
+        ELSE ''
+    END AS over_under_result
+"),
+DB::raw("'' AS RH"),
+DB::raw("'' AS DF"),
+DB::raw("
+    CASE
+        WHEN (
+            CONCAT(
+                CASE 
+                    WHEN odds_data.side = 'AWAY' THEN 'H' 
+                    ELSE 'R' 
+                END,
+                CASE 
+                    WHEN odds_data.game > 0 THEN 'F' 
+                    WHEN odds_data.game < 0 THEN 'D' 
+                    ELSE '' 
+                END,
+                CASE 
+                    WHEN odds_data.side = 'HOME' 
+                        AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
+                    WHEN odds_data.side = 'AWAY' 
+                        AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
+                    WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                    ELSE 'W'
+                END
+            ) = 'RDW'
+            AND (
+                CASE 
+                    WHEN (scores.home_score + scores.away_score) = 0 THEN ''
+                    WHEN odds_data.side = 'HOME' AND scores.home_score > scores.away_score THEN 'L'
+                    WHEN odds_data.side = 'AWAY' AND scores.home_score < scores.away_score THEN 'L'
+                    ELSE 'W'
+                END
+            ) = 'W'
+        )
+        THEN 'ADW'
+        ELSE CONCAT(
+            CASE 
+                WHEN odds_data.side = 'AWAY' THEN 'H' 
+                ELSE 'R' 
+            END,
+            CASE 
+                WHEN odds_data.game > 0 THEN 'F' 
+                WHEN odds_data.game < 0 THEN 'D' 
+                ELSE '' 
+            END,
+            CASE 
+                WHEN odds_data.side = 'HOME' 
+                    AND (scores.home_score - scores.away_score + odds_data.game) > 0 THEN 'L'
+                WHEN odds_data.side = 'AWAY' 
+                    AND (scores.away_score - scores.home_score + odds_data.game) > 0 THEN 'L'
+                WHEN ABS(scores.home_score - scores.away_score + odds_data.game) < 0.5 THEN 'P'
+                ELSE 'W'
+            END
+        )
+    END AS WLP
+"),
+
+        'odds_data.team_id',
+        DB::raw("'' as rvng"),
+        'odds_data.created_at'
+    ]);
+
+
+// --- SECOND QUERY: Past/upcoming events from upcoming_events table ---
+           // AND ue1.is_manual = 0 AND ue2.is_manual = 0
+$query2 = DB::table('upcoming_events as ue1')
+    ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.team_id', $teamId)
+    ->where('ue2.team_id', '!=', $teamId)
+    ->where('ue2.game_date', '<=', Carbon::now())
+    ->whereNotExists(function ($sub) use ($teamId) {
+        $sub->select(DB::raw(1))
+            ->from('odds as o1')
+            ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
+            ->whereRaw('
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+     
+                AND (
+                    (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
+                    OR
+                    (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
+                )
+            ');
+    })
+    ->select([
+        'ue2.team_name',
+        DB::raw("ue2.su as straight_up_result"),
+        DB::raw("ue2.pf_pa as points_summary"),
+        DB::raw("ue2.line as game_line"),
+        DB::raw("ue2.ou as over_under_result"),
+        DB::raw("'' as RH"),
+        DB::raw("'' as DF"),
+        DB::raw("ue2.role as WLP"),
+        'ue2.team_id',
+        'ue2.rvng',
+        'ue2.game_date as created_at'
+    ]);
+
+
+// --- UPCOMING UNION (NEW REPLACEMENT FOR OLD QUERY 3) ---
+// --- FIXED UPCOMING UNION ---
+$upcomingOdds = DB::table('odds as odds1')
+    ->leftJoin('odds as odds2', 'odds1.event_id', '=', 'odds2.event_id')
+    ->leftJoin('teams as teams1', 'odds2.team_id', '=', 'teams1.team_id')
+    ->where('odds1.team_id', $teamId)
+    ->where('odds2.team_id', '!=', $teamId)
+    ->where('odds2.event_datetime_input', '>=', Carbon::now())
+    ->select([
+        DB::raw("
+            CASE 
+                WHEN odds2.side = 'HOME' THEN CONCAT('@ ', teams1.team_name)
+                ELSE teams1.team_name
+            END AS team_name
+        "),
+        DB::raw("'' AS straight_up_result"),
+        DB::raw("'' AS points_summary"),
+        DB::raw("CONCAT(TRUNCATE((odds2.game * -1), 0), \"'\") AS game_line"),
+        DB::raw("'' AS over_under_result"),
+        DB::raw("CASE WHEN odds2.side = 'AWAY' THEN 'H' ELSE 'R' END AS RH"),
+        DB::raw("CASE WHEN odds2.game > 0 THEN 'F' WHEN odds2.game < 0 THEN 'D' ELSE NULL END AS DF"),
+        DB::raw("'' AS WLP"),
+        'odds2.team_id',
+        DB::raw("'' AS rvng"),
+        DB::raw('odds2.event_datetime_input AS created_at')
+    ]);
+
+$upcomingEvents = DB::table('upcoming_events as ue1')
+    ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.team_id', $teamId)
+    ->where('ue2.team_id', '!=', $teamId)
+    ->where('ue2.game_date', '>=', Carbon::now())
+    ->whereNotExists(function ($sub) use ($teamId) {
+        $sub->select(DB::raw(1))
+            ->from('odds as o1')
+            ->leftJoin('odds as o2', 'o1.event_id', '=', 'o2.event_id')
+            ->whereRaw('
+                DATE(o1.event_datetime_input) = DATE(ue2.game_date)
+                AND (
+                    (o1.team_id = ue1.team_id AND o2.team_id = ue2.team_id)
+                    OR
+                    (o1.team_id = ue2.team_id AND o2.team_id = ue1.team_id)
+                )
+            ');
+    })
+    ->select([
+        DB::raw('ue2.team_name AS team_name'),
+        DB::raw("'' AS straight_up_result"),
+        DB::raw("'' AS points_summary"),
+        DB::raw('ue2.line AS game_line'),
+        DB::raw("'' AS over_under_result"),
+        DB::raw("'' AS RH"),
+        DB::raw("'' AS DF"),
+        DB::raw('ue2.role AS WLP'),
+        'ue2.team_id',
+        'ue2.rvng',
+        DB::raw('ue2.game_date AS created_at')
+    ]);
+
+$upcomingUnion = DB::query()
+    ->fromSub(
+        $upcomingOdds->unionAll($upcomingEvents),
+        'combined_upcoming'
+    )
+    ->orderBy('created_at', 'asc')
+    ->limit(1); // ✅ limit only applied after union
+
+
+
+// --- FINAL UNION: Base + Query2 + Upcoming Union ---
+$teamStats[$teamName] = $baseQuery
+    ->union($query2)
+    ->union($upcomingUnion)
+    ->orderBy('created_at', 'ASC')
+    ->get();
+
+
+}
+
+
+//  dd($teamStats);
+    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
+    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
+    $fourcorerecordDate = isset($fourcore->date_week) 
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+    : 'Week 00';
+
+
+
+    return view('pages.cfb-dynamic-playoff', compact('fourcorewinCount','games','teamStats','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+   
+        // return view('pages.cfbplayoffs');
+        // return view('pages.cfb-dynamic-playoff');
+    }
+
+    /**
+     * Delete a game by event_id
+     */
+    public function destroy(Request $request, $event_id)
+    {
+        try {
+            // Delete all records with the given event_id
+            $deletedCount = DB::table('upcoming_events')
+                ->where('event_id', $event_id)
+                ->where('league', 4) // Only CBB games
+                ->delete();
+
+            if ($deletedCount > 0) {
+                if ($request->ajax()) {
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Game deleted successfully!',
+                        'deleted_count' => $deletedCount
+                    ]);
+                }
+
+                return redirect()->back()->with('success', 'Game deleted successfully!');
+            } else {
+                if ($request->ajax()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Game not found or already deleted.'
+                    ], 404);
+                }
+
+                return redirect()->back()->with('error', 'Game not found or already deleted.');
+            }
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error deleting game: ' . $e->getMessage()
+                ], 500);
+            }
+            
+            return redirect()->back()->with('error', 'Error deleting game: ' . $e->getMessage());
+        }
+    }
+}

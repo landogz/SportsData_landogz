@@ -516,6 +516,12 @@
               <span>CBB 4 Core</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbbgames.index') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CBB Upcoming Games</span>
+            </a>
+          </li>
         </ul>
       </li>
 
