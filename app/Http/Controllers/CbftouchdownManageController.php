@@ -971,6 +971,12 @@ $teamStats[$teamName] = $baseQuery
      * The same 30-team roster used by cfbplayoffs2026 — this admin page is
      * scoped to exactly these teams, not every CFB team with a computed row.
      */
+    private const ATS_CATEGORIES = [
+        'home', 'away', 'hfav', 'hdog', 'afav', 'adog',
+        'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng',
+        'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
+    ];
+
     private const ATS_TEAM_IDS = [
         'TEXAS'      => 49,
         'PENN-ST'    => 57,
@@ -1019,8 +1025,8 @@ $teamStats[$teamName] = $baseQuery
             ->pluck('team_name', 'team_id');
 
         $blank = (object) array_merge(
-            array_fill_keys(array_map(fn ($c) => "{$c}_w", ['home','away','hfav','hdog','afav','adog','offwin','offloss','foeoffwin','foeoffloss','hrvng','arvng']), 0),
-            array_fill_keys(array_map(fn ($c) => "{$c}_l", ['home','away','hfav','hdog','afav','adog','offwin','offloss','foeoffwin','foeoffloss','hrvng','arvng']), 0),
+            array_fill_keys(array_map(fn ($c) => "{$c}_w", self::ATS_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "{$c}_l", self::ATS_CATEGORIES), 0),
             ['is_manual' => false]
         );
 
@@ -1038,40 +1044,22 @@ $teamStats[$teamName] = $baseQuery
 
     public function atsResultsUpdate(Request $request)
     {
-        $request->validate([
-            'team_id' => 'required|integer',
-            'home_w' => 'required|integer|min:0', 'home_l' => 'required|integer|min:0',
-            'away_w' => 'required|integer|min:0', 'away_l' => 'required|integer|min:0',
-            'hfav_w' => 'required|integer|min:0', 'hfav_l' => 'required|integer|min:0',
-            'hdog_w' => 'required|integer|min:0', 'hdog_l' => 'required|integer|min:0',
-            'afav_w' => 'required|integer|min:0', 'afav_l' => 'required|integer|min:0',
-            'adog_w' => 'required|integer|min:0', 'adog_l' => 'required|integer|min:0',
-            'offwin_w' => 'required|integer|min:0', 'offwin_l' => 'required|integer|min:0',
-            'offloss_w' => 'required|integer|min:0', 'offloss_l' => 'required|integer|min:0',
-            'foeoffwin_w' => 'required|integer|min:0', 'foeoffwin_l' => 'required|integer|min:0',
-            'foeoffloss_w' => 'required|integer|min:0', 'foeoffloss_l' => 'required|integer|min:0',
-            'hrvng_w' => 'required|integer|min:0', 'hrvng_l' => 'required|integer|min:0',
-            'arvng_w' => 'required|integer|min:0', 'arvng_l' => 'required|integer|min:0',
-        ]);
+        $rules = ['team_id' => 'required|integer'];
+        foreach (self::ATS_CATEGORIES as $cat) {
+            $rules["{$cat}_w"] = 'required|integer|min:0';
+            $rules["{$cat}_l"] = 'required|integer|min:0';
+        }
+        $request->validate($rules);
+
+        $values = ['is_manual' => true, 'updated_at' => now()];
+        foreach (self::ATS_CATEGORIES as $cat) {
+            $values["{$cat}_w"] = $request->input("{$cat}_w");
+            $values["{$cat}_l"] = $request->input("{$cat}_l");
+        }
 
         DB::table('team_situational_records')->updateOrInsert(
             ['team_id' => $request->team_id, 'league' => 2],
-            [
-                'is_manual' => true,
-                'home_w' => $request->home_w, 'home_l' => $request->home_l,
-                'away_w' => $request->away_w, 'away_l' => $request->away_l,
-                'hfav_w' => $request->hfav_w, 'hfav_l' => $request->hfav_l,
-                'hdog_w' => $request->hdog_w, 'hdog_l' => $request->hdog_l,
-                'afav_w' => $request->afav_w, 'afav_l' => $request->afav_l,
-                'adog_w' => $request->adog_w, 'adog_l' => $request->adog_l,
-                'offwin_w' => $request->offwin_w, 'offwin_l' => $request->offwin_l,
-                'offloss_w' => $request->offloss_w, 'offloss_l' => $request->offloss_l,
-                'foeoffwin_w' => $request->foeoffwin_w, 'foeoffwin_l' => $request->foeoffwin_l,
-                'foeoffloss_w' => $request->foeoffloss_w, 'foeoffloss_l' => $request->foeoffloss_l,
-                'hrvng_w' => $request->hrvng_w, 'hrvng_l' => $request->hrvng_l,
-                'arvng_w' => $request->arvng_w, 'arvng_l' => $request->arvng_l,
-                'updated_at' => now(),
-            ]
+            $values
         );
 
         if ($request->ajax()) {

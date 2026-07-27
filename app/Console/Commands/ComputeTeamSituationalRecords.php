@@ -81,15 +81,21 @@ class ComputeTeamSituationalRecords extends Command
             }
             $stats = $this->blankStats();
             $prevSu = null;
+            $prevSite = null; // 'H' or 'A', site of the last completed game
 
             foreach ($games as $idx => $game) {
+                $isHome = str_starts_with(trim((string) $game->team_name), '@');
+                $hasResult = trim((string) $game->su) !== '';
+
                 $parsed = $this->parseRole((string) $game->role);
                 if ($parsed === null) {
-                    $prevSu = trim((string) $game->su) ?: $prevSu;
+                    if ($hasResult) {
+                        $prevSu = trim((string) $game->su);
+                        $prevSite = $isHome ? 'H' : 'A';
+                    }
                     continue;
                 }
 
-                $isHome = str_starts_with(trim((string) $game->team_name), '@');
                 $isFav = $parsed['favdog'] === 'F';
                 $win = $parsed['result'] === 'W';
                 $loss = $parsed['result'] === 'L';
@@ -111,6 +117,16 @@ class ComputeTeamSituationalRecords extends Command
                         $stats['offloss'][$key]++;
                     }
 
+                    if ($isHome && $prevSite === 'A') {
+                        $stats['hmoffaway'][$key]++;
+                    } elseif (! $isHome && $prevSite === 'H') {
+                        $stats['awoffhome'][$key]++;
+                    } elseif ($isHome && $prevSite === 'H') {
+                        $stats['bbhome'][$key]++;
+                    } elseif (! $isHome && $prevSite === 'A') {
+                        $stats['bbaway'][$key]++;
+                    }
+
                     $foePrevSu = $this->findPrevSu($gamesByTeam, $game->opp_team_id, $game->game_date);
                     if ($foePrevSu === 'W') {
                         $stats['foeoffwin'][$key]++;
@@ -124,7 +140,10 @@ class ComputeTeamSituationalRecords extends Command
                     }
                 }
 
-                $prevSu = trim((string) $game->su) ?: $prevSu;
+                if ($hasResult) {
+                    $prevSu = trim((string) $game->su);
+                    $prevSite = $isHome ? 'H' : 'A';
+                }
             }
 
             $records[] = array_merge(
@@ -203,7 +222,7 @@ class ComputeTeamSituationalRecords extends Command
 
     private function blankStats(): array
     {
-        $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng'];
+        $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway'];
 
         return array_fill_keys($categories, ['w' => 0, 'l' => 0]);
     }
