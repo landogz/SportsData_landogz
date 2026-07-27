@@ -2,16 +2,12 @@
   var ENDPOINTS = {
     yday: '/fetchData_yesterday',
     last7: '/fetchData_7',
-    last30: '/fetchData_30',
-    overall: '/fetchData_all',
   };
   var LABELS = {
     yday: { primary: "Y'Day", secondary: 'L10', mode: 'yday' },
     last7: { primary: '7 Day Graded Results', mode: 'range' },
-    last30: { primary: '30 Days Graded Results', mode: 'range' },
-    overall: { primary: '90 Days Graded Results', mode: 'range' },
   };
-  // Fallback when API returns empty ecapper_name (Quick Look / 30 / Overall)
+  // Fallback when API returns empty ecapper_name (Quick Look)
   var NAME_FALLBACK = {
     bitler: 'Brian Bitler',
     cdsports: 'CD Sports',
@@ -135,7 +131,7 @@
   function render(root, rows, period) {
     var grid = root.querySelector('[data-rm-foot-grid]');
     if (!grid) return;
-    var list = normalizeRows(rows).slice(0, 3);
+    var list = normalizeRows(rows).slice(0, 2);
     if (!list.length) {
       grid.innerHTML = '<p class="rm-sdx-empty">No SDXperts results for this period.</p>';
       return;

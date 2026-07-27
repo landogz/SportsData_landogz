@@ -133,13 +133,25 @@
           </div>
           <div class="rr-card-body">
             <div class="rr-marquee">
-              <div class="rr-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
-              <div class="rr-sub">
-                ODDS {{ $marquee['odds'] ?? '+0' }}<br>
-                STREAK {{ $marquee['streak'] ?? '0-0' }}
-                @if(!empty($marquee['trend']))
-                  <br>TREND {{ $marquee['trend'] }}
-                @endif
+              <div class="rr-marquee-text">
+                <div class="rr-marquee-top">
+                  <span class="rr-marquee-badge">{{ $marquee['badge'] ?? 'LIVE MARQUEE' }}</span>
+                  <div class="rr-marquee-stats">
+                    <div>ODDS {{ $marquee['odds'] ?? '+0' }}</div>
+                    <div>STREAK {{ $marquee['streak'] ?? '0-0' }}</div>
+                    @if(!empty($marquee['trend']))
+                      <div>TREND {{ $marquee['trend'] }}</div>
+                    @endif
+                  </div>
+                </div>
+                <div class="rr-marquee-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
+              </div>
+              <div class="rr-marquee-photo">
+                <img
+                  src="{{ asset($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg') }}"
+                  alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                  loading="lazy"
+                >
               </div>
             </div>
           </div>

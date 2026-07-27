@@ -31,6 +31,7 @@ class RomperMarqueeContentService
         $streak = trim((string) ($data['streak'] ?? ''));
         $trend = trim((string) ($data['trend'] ?? ''));
         $badge = trim((string) ($data['badge'] ?? ''));
+        $heroImage = trim((string) ($data['hero_image'] ?? ''));
 
         return [
             'score' => $score !== '' ? $score : $defaults['score'],
@@ -39,6 +40,7 @@ class RomperMarqueeContentService
             'streak' => $streak !== '' ? $streak : $defaults['streak'],
             'trend' => $trend !== '' ? $trend : $defaults['trend'],
             'badge' => $badge !== '' ? $badge : $defaults['badge'],
+            'hero_image' => $heroImage !== '' ? $heroImage : $defaults['hero_image'],
             'updated_at' => $data['updated_at'] ?? null,
         ];
     }
@@ -52,6 +54,7 @@ class RomperMarqueeContentService
         $streak = trim((string) ($fields['streak'] ?? ''));
         $trend = trim((string) ($fields['trend'] ?? ''));
         $badge = trim((string) ($fields['badge'] ?? ''));
+        $heroImage = trim((string) ($fields['hero_image'] ?? ''));
 
         $payload = [
             'score' => $score !== '' ? $score : $current['score'],
@@ -59,6 +62,7 @@ class RomperMarqueeContentService
             'streak' => $streak !== '' ? $streak : $current['streak'],
             'trend' => $trend !== '' ? $trend : $current['trend'],
             'badge' => $badge !== '' ? $badge : $current['badge'],
+            'hero_image' => $heroImage !== '' ? $heroImage : $current['hero_image'],
             'updated_at' => now()->toIso8601String(),
         ];
         $payload['headline'] = $payload['score'];
@@ -84,7 +88,8 @@ class RomperMarqueeContentService
             'odds' => (string) ($cfg['odds'] ?? $email['odds'] ?? '+450'),
             'streak' => (string) ($cfg['streak'] ?? $email['streak'] ?? '12-1'),
             'trend' => (string) ($cfg['trend'] ?? $email['trend'] ?? '98% UP'),
-            'badge' => (string) ($cfg['badge'] ?? $email['badge'] ?? 'LIVE SPORTS MARQUEE'),
+            'badge' => (string) ($cfg['badge'] ?? $email['badge'] ?? 'LIVE MARQUEE'),
+            'hero_image' => (string) ($cfg['hero_image'] ?? $email['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg'),
             'updated_at' => null,
         ];
     }

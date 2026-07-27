@@ -29,7 +29,8 @@ return [
         'odds' => '+450',
         'streak' => '12-1',
         'trend' => '98% UP',
-        'badge' => 'LIVE SPORTS MARQUEE',
+        'badge' => 'LIVE MARQUEE',
+        'hero_image' => 'img/romper-lobby/marquee-hero.jpg',
     ],
     'deep_dive' => [
         'philosophy' => 'Set',

@@ -26,8 +26,12 @@
     <div class="rm-sdx-tabs" role="tablist" aria-label="Results period">
       <button type="button" class="rm-sdx-tab is-active" data-rm-foot-period="yday" role="tab" aria-selected="true">Yesterday Tickets</button>
       <button type="button" class="rm-sdx-tab" data-rm-foot-period="last7" role="tab" aria-selected="false">Quick Look</button>
-      <button type="button" class="rm-sdx-tab" data-rm-foot-period="last30" role="tab" aria-selected="false">Last 30 Days</button>
-      <button type="button" class="rm-sdx-tab" data-rm-foot-period="overall" role="tab" aria-selected="false">Overall</button>
+      <a
+        class="rm-sdx-tab rm-sdx-see-all"
+        href="https://www.playbooksports.com/sdexperts/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >See All</a>
     </div>
     <div class="rm-sdx-grid" data-rm-foot-grid aria-live="polite">
       <p class="rm-sdx-empty">Loading SDXperts…</p>

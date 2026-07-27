@@ -167,6 +167,10 @@ Route::get('/brand', [BrandController::class, 'index'])->name('brand');
 Route::get('/romper-lobby', [RomperLobbyController::class, 'index'])->name('romper-lobby');
 Route::get('/romper-marquee', [RomperMarqueeController::class, 'index'])->name('romper-marquee');
 
+Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(function () {
+    Route::get('risk-return', [\App\Http\Controllers\Api\RomperMarquee\RiskReturnController::class, 'show'])->name('risk-return');
+});
+
 Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core');
 Route::get('/wnba4', [Wnba4CoreAdminController::class, 'index'])->name('wnba4')->middleware('auth');
 

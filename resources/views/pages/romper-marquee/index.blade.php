@@ -234,7 +234,13 @@
       </div>
       <nav class="rm-auth-nav" aria-label="Marquee sections">
         <a href="{{ route('romper-lobby') }}">Magic</a>
-        <a class="is-active" href="{{ route('romper-marquee') }}">Marquee</a>
+        <a
+          class="is-active"
+          href="{{ route('romper-marquee') }}"
+          data-rm-qual-open
+          aria-haspopup="dialog"
+          aria-controls="rm-marquee-qualifications"
+        >Marquee</a>
         <a href="{{ route('picks.index') }}">Metrics</a>
       </nav>
       <div class="rm-auth-right">
@@ -242,10 +248,13 @@
         <div class="rm-tagline">{{ $P['tagline'] ?? 'May The Ball Bounce Our Way' }}</div>
       </div>
     </footer>
+
+    @include('pages.romper-marquee.partials.qualifications-modal')
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/daypart-countdown.js') }}?v=1" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=5" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=7" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=4" defer></script>
 @endsection

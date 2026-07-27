@@ -27,6 +27,7 @@ class RomperMarqueeController extends Controller
             'streak' => 'nullable|string|max:100',
             'trend' => 'nullable|string|max:100',
             'badge' => 'nullable|string|max:200',
+            'hero_image' => 'nullable|string|max:500',
         ]);
 
         $hasAny = collect($validated)->filter(fn ($v) => trim((string) $v) !== '')->isNotEmpty();
