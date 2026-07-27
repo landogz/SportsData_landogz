@@ -648,13 +648,13 @@
             </a>
           </li>
           <li>
-            <a href="{{ route('cfbAtsResults') }}#conf-foes-section" class="nav-link">
+            <a href="{{ route('cfbAtsResults.confIndex') }}" class="nav-link {{ request()->routeIs('cfbAtsResults.confIndex') ? 'active' : '' }}">
               <i class="fas fa-table"></i>
               <span>ATS Results vs Conference Foes</span>
             </a>
           </li>
           <li>
-            <a href="{{ route('cfbAtsResults') }}#playoff-teams-section" class="nav-link">
+            <a href="{{ route('cfbAtsResults.playoffIndex') }}" class="nav-link {{ request()->routeIs('cfbAtsResults.playoffIndex') ? 'active' : '' }}">
               <i class="fas fa-table"></i>
               <span>vs CFB Playoff Teams</span>
             </a>

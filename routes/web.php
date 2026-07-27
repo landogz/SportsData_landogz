@@ -622,6 +622,8 @@ Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageCont
 Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::class, 'destroy'])->name('cbfgames.destroy')->middleware('auth');
 
 Route::get('/cfb-ats-results', [CbftouchdownManageController::class, 'atsResultsIndex'])->name('cfbAtsResults')->middleware('auth');
+Route::get('/cfb-ats-results-conference', [CbftouchdownManageController::class, 'atsConfResultsIndex'])->name('cfbAtsResults.confIndex')->middleware('auth');
+Route::get('/cfb-ats-results-playoff', [CbftouchdownManageController::class, 'atsPlayoffResultsIndex'])->name('cfbAtsResults.playoffIndex')->middleware('auth');
 Route::post('/cfb-ats-results/update', [CbftouchdownManageController::class, 'atsResultsUpdate'])->name('cfbAtsResults.update')->middleware('auth');
 Route::post('/cfb-ats-results/reset-to-auto', [CbftouchdownManageController::class, 'atsResultsResetToAuto'])->name('cfbAtsResults.resetToAuto')->middleware('auth');
 Route::post('/cfb-ats-results/conf-update', [CbftouchdownManageController::class, 'atsConfResultsUpdate'])->name('cfbAtsResults.confUpdate')->middleware('auth');

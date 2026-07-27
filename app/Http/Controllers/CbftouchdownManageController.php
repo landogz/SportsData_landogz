@@ -1022,7 +1022,12 @@ $teamStats[$teamName] = $baseQuery
         'GEORGIA-TECH'     => 37,
     ];
 
-    public function atsResultsIndex()
+    /**
+     * Shared row-builder for all three ATS admin pages — same 30-team
+     * roster, same team_situational_records row (each page just renders a
+     * different subset of its columns).
+     */
+    private function atsResultsRows()
     {
         $teamIds = array_values(self::ATS_TEAM_IDS);
 
@@ -1042,7 +1047,7 @@ $teamStats[$teamName] = $baseQuery
             ['is_manual' => false]
         );
 
-        $rows = collect(self::ATS_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
+        return collect(self::ATS_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
             $record = $bySituational->get($teamId);
             $row = $record ? clone $record : clone $blank;
             $row->team_id = $teamId;
@@ -1050,8 +1055,27 @@ $teamStats[$teamName] = $baseQuery
 
             return $row;
         })->sortBy('team_name')->values();
+    }
+
+    public function atsResultsIndex()
+    {
+        $rows = $this->atsResultsRows();
 
         return view('auth.admin.cfb-ats-results', compact('rows'));
+    }
+
+    public function atsConfResultsIndex()
+    {
+        $rows = $this->atsResultsRows();
+
+        return view('auth.admin.cfb-ats-conf-results', compact('rows'));
+    }
+
+    public function atsPlayoffResultsIndex()
+    {
+        $rows = $this->atsResultsRows();
+
+        return view('auth.admin.cfb-ats-playoff-results', compact('rows'));
     }
 
     public function atsResultsUpdate(Request $request)
