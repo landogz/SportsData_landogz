@@ -38,6 +38,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('clear:old_records')->daily()->runInBackground();
         $schedule->command('cache:clear')->hourly()->runInBackground();
         $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
+        $schedule->command('compute:situational-records')->everyFiveMinutes()->runInBackground();
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
 
