@@ -967,14 +967,71 @@ $teamStats[$teamName] = $baseQuery
      * precomputed situational ATS splits (team_situational_records) with
      * inline edit support.
      */
+    /**
+     * The same 30-team roster used by cfbplayoffs2026 — this admin page is
+     * scoped to exactly these teams, not every CFB team with a computed row.
+     */
+    private const ATS_TEAM_IDS = [
+        'TEXAS'      => 49,
+        'PENN-ST'    => 57,
+        'GEORGIA'    => 107,
+        'OHIO-STATE' => 56,
+        'CLEMSON'    => 35,
+        'LSU'        => 117,
+        'MIAMI'      => 65,
+        'NOTRE-DAME' => 137,
+        'ALABAMA'    => 116,
+        'OREGON'     => 97,
+        'SOUTH-CAROLINA' => 111,
+        'TEXAS-A-M'  => 50,
+        'SMU'        => 133,
+        'FLORIDA1'   => 108,
+        'KANSAS-ST'  => 43,
+        'MICHIGAN'   => 59,
+        'BYU'        => 121,
+        'ILLINOIS'   => 64,
+        'IOWA'       => 58,
+        'MISSOURI'   => 45,
+        'OKLAHOMA'   => 48,
+        'AUBURN'     => 113,
+        'USC'        => 104,
+        'ARIZONA-STATE' => 99,
+        'OLE-MISS'     => 114,
+        'INDIANA'     => 60,
+        'TEXAS-TECH'     => 53,
+        'UNLV'     => 123,
+        'MEMPHIS'     => 77,
+        'GEORGIA-TECH'     => 37,
+    ];
+
     public function atsResultsIndex()
     {
-        $rows = DB::table('team_situational_records as tsr')
-            ->leftJoin('teams as t', 'tsr.team_id', '=', 't.team_id')
-            ->where('tsr.league', 2)
-            ->orderBy('t.team_name')
-            ->select('tsr.*', 't.team_name')
-            ->get();
+        $teamIds = array_values(self::ATS_TEAM_IDS);
+
+        $bySituational = DB::table('team_situational_records')
+            ->where('league', 2)
+            ->whereIn('team_id', $teamIds)
+            ->get()
+            ->keyBy('team_id');
+
+        $teamNames = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('team_name', 'team_id');
+
+        $blank = (object) array_merge(
+            array_fill_keys(array_map(fn ($c) => "{$c}_w", ['home','away','hfav','hdog','afav','adog','offwin','offloss','foeoffwin','foeoffloss','hrvng','arvng']), 0),
+            array_fill_keys(array_map(fn ($c) => "{$c}_l", ['home','away','hfav','hdog','afav','adog','offwin','offloss','foeoffwin','foeoffloss','hrvng','arvng']), 0),
+            ['is_manual' => false]
+        );
+
+        $rows = collect(self::ATS_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
+            $record = $bySituational->get($teamId);
+            $row = $record ? clone $record : clone $blank;
+            $row->team_id = $teamId;
+            $row->team_name = $teamNames[$teamId] ?? $label;
+
+            return $row;
+        })->sortBy('team_name')->values();
 
         return view('auth.admin.cfb-ats-results', compact('rows'));
     }
