@@ -961,4 +961,86 @@ $teamStats[$teamName] = $baseQuery
             return redirect()->back()->with('error', 'Error deleting game: ' . $e->getMessage());
         }
     }
+
+    /**
+     * "ATS Results vs All Foes" admin page — lists every CFB team's
+     * precomputed situational ATS splits (team_situational_records) with
+     * inline edit support.
+     */
+    public function atsResultsIndex()
+    {
+        $rows = DB::table('team_situational_records as tsr')
+            ->leftJoin('teams as t', 'tsr.team_id', '=', 't.team_id')
+            ->where('tsr.league', 2)
+            ->orderBy('t.team_name')
+            ->select('tsr.*', 't.team_name')
+            ->get();
+
+        return view('auth.admin.cfb-ats-results', compact('rows'));
+    }
+
+    public function atsResultsUpdate(Request $request)
+    {
+        $request->validate([
+            'team_id' => 'required|integer',
+            'home_w' => 'required|integer|min:0', 'home_l' => 'required|integer|min:0',
+            'away_w' => 'required|integer|min:0', 'away_l' => 'required|integer|min:0',
+            'hfav_w' => 'required|integer|min:0', 'hfav_l' => 'required|integer|min:0',
+            'hdog_w' => 'required|integer|min:0', 'hdog_l' => 'required|integer|min:0',
+            'afav_w' => 'required|integer|min:0', 'afav_l' => 'required|integer|min:0',
+            'adog_w' => 'required|integer|min:0', 'adog_l' => 'required|integer|min:0',
+            'offwin_w' => 'required|integer|min:0', 'offwin_l' => 'required|integer|min:0',
+            'offloss_w' => 'required|integer|min:0', 'offloss_l' => 'required|integer|min:0',
+            'foeoffwin_w' => 'required|integer|min:0', 'foeoffwin_l' => 'required|integer|min:0',
+            'foeoffloss_w' => 'required|integer|min:0', 'foeoffloss_l' => 'required|integer|min:0',
+            'hrvng_w' => 'required|integer|min:0', 'hrvng_l' => 'required|integer|min:0',
+            'arvng_w' => 'required|integer|min:0', 'arvng_l' => 'required|integer|min:0',
+        ]);
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 2],
+            [
+                'is_manual' => true,
+                'home_w' => $request->home_w, 'home_l' => $request->home_l,
+                'away_w' => $request->away_w, 'away_l' => $request->away_l,
+                'hfav_w' => $request->hfav_w, 'hfav_l' => $request->hfav_l,
+                'hdog_w' => $request->hdog_w, 'hdog_l' => $request->hdog_l,
+                'afav_w' => $request->afav_w, 'afav_l' => $request->afav_l,
+                'adog_w' => $request->adog_w, 'adog_l' => $request->adog_l,
+                'offwin_w' => $request->offwin_w, 'offwin_l' => $request->offwin_l,
+                'offloss_w' => $request->offloss_w, 'offloss_l' => $request->offloss_l,
+                'foeoffwin_w' => $request->foeoffwin_w, 'foeoffwin_l' => $request->foeoffwin_l,
+                'foeoffloss_w' => $request->foeoffloss_w, 'foeoffloss_l' => $request->foeoffloss_l,
+                'hrvng_w' => $request->hrvng_w, 'hrvng_l' => $request->hrvng_l,
+                'arvng_w' => $request->arvng_w, 'arvng_l' => $request->arvng_l,
+                'updated_at' => now(),
+            ]
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'ATS results updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'ATS results updated successfully!');
+    }
+
+    /**
+     * Revert a team's row back to automated computation (clears is_manual
+     * so compute:situational-records picks it up again on its next run).
+     */
+    public function atsResultsResetToAuto(Request $request)
+    {
+        $request->validate(['team_id' => 'required|integer']);
+
+        DB::table('team_situational_records')
+            ->where('team_id', $request->team_id)
+            ->where('league', 2)
+            ->update(['is_manual' => false, 'updated_at' => now()]);
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Reverted to automated computation.']);
+        }
+
+        return redirect()->back()->with('success', 'Reverted to automated computation.');
+    }
 }

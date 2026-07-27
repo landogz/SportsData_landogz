@@ -65,9 +65,20 @@ class ComputeTeamSituationalRecords extends Command
         $gamesByTeam = $rows->groupBy('team_id')
             ->map(fn ($games) => $games->sortBy('game_date')->values());
 
+        // Teams whose record was hand-edited via the admin "ATS Results vs
+        // All Foes" page — don't let this recompute clobber those edits.
+        $manuallyLocked = DB::table('team_situational_records')
+            ->where('league', $league)
+            ->where('is_manual', true)
+            ->pluck('team_id')
+            ->flip();
+
         $records = [];
 
         foreach ($gamesByTeam as $teamId => $games) {
+            if (isset($manuallyLocked[$teamId])) {
+                continue;
+            }
             $stats = $this->blankStats();
             $prevSu = null;
 

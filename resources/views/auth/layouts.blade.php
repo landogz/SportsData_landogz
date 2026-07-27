@@ -635,6 +635,12 @@
               <span>CFB Upcoming Games</span>
             </a>
           </li>
+          <li>
+            <a href="{{ route('cfbAtsResults') }}" class="nav-link {{ request()->routeIs('cfbAtsResults') ? 'active' : '' }}">
+              <i class="fas fa-table"></i>
+              <span>ATS Results vs All Foes</span>
+            </a>
+          </li>
         </ul>
       </li>
 

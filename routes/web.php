@@ -619,6 +619,10 @@ Route::get('/cbfgames/datatable', [CbftouchdownManageController::class, 'datatab
 Route::get('/cbfgames/{id}/edit', [CbftouchdownManageController::class, 'edit'])->name('cbfgames.edit')->middleware('auth');
 Route::post('/cbfupcoming-event/{event_id}/update-pair', [CbftouchdownManageController::class, 'update'])->name('cbfgames.update')->middleware('auth');
 Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::class, 'destroy'])->name('cbfgames.destroy')->middleware('auth');
+
+Route::get('/cfb-ats-results', [CbftouchdownManageController::class, 'atsResultsIndex'])->name('cfbAtsResults')->middleware('auth');
+Route::post('/cfb-ats-results/update', [CbftouchdownManageController::class, 'atsResultsUpdate'])->name('cfbAtsResults.update')->middleware('auth');
+Route::post('/cfb-ats-results/reset-to-auto', [CbftouchdownManageController::class, 'atsResultsResetToAuto'])->name('cfbAtsResults.resetToAuto')->middleware('auth');
 // Route::post('/games/{id}/update', [CbftouchdownManageController::class, 'update'])->name('games.update');
 
 
