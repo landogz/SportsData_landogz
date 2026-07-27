@@ -126,7 +126,6 @@
   }
   .rr-marquee-top{
     position:absolute;z-index:1;top:12px;left:12px;right:10px;
-    display:flex;align-items:flex-start;justify-content:space-between;gap:6px;
   }
   .rr-marquee-badge{
     display:inline-flex;align-items:center;flex-shrink:1;min-width:0;
@@ -135,9 +134,10 @@
     line-height:1.15;white-space:nowrap;
   }
   .rr-marquee-stats{
+    position:absolute;z-index:1;right:12px;top:50%;transform:translateY(-50%);
     background:rgba(0,0,0,.4);border-radius:6px;padding:6px 8px;
     color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(8.5px,.95vw,10.5px);
-    line-height:1.4;text-align:right;font-weight:700;letter-spacing:.02em;flex-shrink:0;
+    line-height:1.4;text-align:right;font-weight:700;letter-spacing:.02em;
   }
   .rr-marquee-score{
     position:absolute;z-index:1;left:12px;right:12px;bottom:12px;color:#fff;
@@ -147,8 +147,29 @@
   .rr-marquee-photo{
     flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#0B2545;
   }
-  .rr-marquee-photo img{
+  .rr-marquee-photo img,
+  .rr-marquee-slide{
     display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  }
+  .rr-marquee-slides{
+    position:absolute;inset:0;
+  }
+  .rr-marquee-slide{
+    position:absolute;inset:0;opacity:0;transition:opacity .55s ease;
+    pointer-events:none;
+  }
+  .rr-marquee-slide.is-active{opacity:1;pointer-events:auto;}
+  .rr-marquee-dots{
+    position:absolute;z-index:2;left:0;right:0;bottom:8px;
+    display:flex;justify-content:center;gap:6px;pointer-events:auto;
+  }
+  .rr-marquee-dot{
+    appearance:none;border:0;width:7px;height:7px;border-radius:999px;
+    background:rgba(255,255,255,.45);padding:0;cursor:pointer;
+  }
+  .rr-marquee-dot.is-active{background:#FF6B2C;width:16px;}
+  .rr-marquee-photo:not([data-rr-carousel]) img{
+    position:relative;
   }
 
   .rr-wheel-row{display:flex;gap:12px;align-items:center;}
@@ -214,7 +235,6 @@
     .rr-marquee-score{font-size:clamp(18px,5vw,24px);}
   }
   @media (max-width:380px){
-    .rr-marquee-top{flex-direction:column;align-items:stretch;}
-    .rr-marquee-stats{width:100%;text-align:left;}
+    .rr-marquee-stats{right:10px;left:auto;text-align:right;}
   }
 </style>
