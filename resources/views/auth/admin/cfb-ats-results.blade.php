@@ -58,6 +58,7 @@
     </div>
 
     <div class="ats-table-wrap">
+        <h5 class="mb-3">ATS Results vs All Foes</h5>
         <table class="ats-table" id="atsResultsTable">
             <thead>
                 <tr>
@@ -100,10 +101,110 @@
                     </td>
                     @endforeach
                     <td>
-                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAtsRow({{ $row->team_id }})">Save</button>
+                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ route('cfbAtsResults.update') }}', {{ $row->team_id }})">Save</button>
                         @if($row->is_manual)
                         <button type="button" class="btn btn-sm btn-secondary btn-reset-row" onclick="resetAtsRow({{ $row->team_id }})">Auto</button>
                         @endif
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ats-table-wrap mt-4">
+        <h5 class="mb-3">ATS Results vs {Conference} Foes</h5>
+        <table class="ats-table" id="atsConfResultsTable">
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Conference</th>
+                    <th>Home</th>
+                    <th>H Fav</th>
+                    <th>H Dog</th>
+                    <th>H vRvg</th>
+                    <th>Away</th>
+                    <th>A Fav</th>
+                    <th>A Dog</th>
+                    <th>AwRvg</th>
+                    <th>Hm off Away</th>
+                    <th>Aw off Home</th>
+                    <th>2nd BB Home</th>
+                    <th>2nd BB Away</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($rows as $row)
+                <tr data-team-id="{{ $row->team_id }}">
+                    <td class="team-name-cell">
+                        {{ $row->team_name ?? ('Team ' . $row->team_id) }}
+                        @if($row->is_manual)
+                            <span class="manual-badge">MANUAL</span>
+                        @endif
+                    </td>
+                    <td>
+                        <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference }}">
+                    </td>
+                    @foreach(['home','hfav','hdog','hrvng','away','afav','adog','arvng','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
+                    <td>
+                        <span class="ats-pair">
+                            <input type="number" min="0" class="ats-input" data-field="conf_{{ $cat }}_w" value="{{ $row->{'conf_'.$cat.'_w'} }}">
+                            -
+                            <input type="number" min="0" class="ats-input" data-field="conf_{{ $cat }}_l" value="{{ $row->{'conf_'.$cat.'_l'} }}">
+                        </span>
+                    </td>
+                    @endforeach
+                    <td>
+                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ route('cfbAtsResults.confUpdate') }}', {{ $row->team_id }})">Save</button>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ats-table-wrap mt-4">
+        <h5 class="mb-3">vs CFB Playoff Teams 2014</h5>
+        <table class="ats-table" id="atsPlayoffResultsTable">
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Home</th>
+                    <th>H Fav</th>
+                    <th>H Dog</th>
+                    <th>H vRvg</th>
+                    <th>Away</th>
+                    <th>A Fav</th>
+                    <th>A Dog</th>
+                    <th>AwRvg</th>
+                    <th>Off Win</th>
+                    <th>Off Loss</th>
+                    <th>vs Conf</th>
+                    <th>Non Conf</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($rows as $row)
+                <tr data-team-id="{{ $row->team_id }}">
+                    <td class="team-name-cell">
+                        {{ $row->team_name ?? ('Team ' . $row->team_id) }}
+                        @if($row->is_manual)
+                            <span class="manual-badge">MANUAL</span>
+                        @endif
+                    </td>
+                    @foreach(['home','hfav','hdog','hrvng','away','afav','adog','arvng','offwin','offloss','vsconf','nonconf'] as $cat)
+                    <td>
+                        <span class="ats-pair">
+                            <input type="number" min="0" class="ats-input" data-field="playoff_{{ $cat }}_w" value="{{ $row->{'playoff_'.$cat.'_w'} }}">
+                            -
+                            <input type="number" min="0" class="ats-input" data-field="playoff_{{ $cat }}_l" value="{{ $row->{'playoff_'.$cat.'_l'} }}">
+                        </span>
+                    </td>
+                    @endforeach
+                    <td>
+                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ route('cfbAtsResults.playoffUpdate') }}', {{ $row->team_id }})">Save</button>
                     </td>
                 </tr>
                 @endforeach
@@ -114,14 +215,14 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-function saveAtsRow(teamId) {
-    const row = document.querySelector(`tr[data-team-id="${teamId}"]`);
+function saveAts(button, url, teamId) {
+    const row = button.closest('tr');
     const payload = { team_id: teamId };
     row.querySelectorAll('input[data-field]').forEach(input => {
         payload[input.dataset.field] = input.value;
     });
 
-    fetch("{{ route('cfbAtsResults.update') }}", {
+    fetch(url, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

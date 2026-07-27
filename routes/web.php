@@ -624,6 +624,8 @@ Route::delete('/cbfgames/{event_id}/delete', [CbftouchdownManageController::clas
 Route::get('/cfb-ats-results', [CbftouchdownManageController::class, 'atsResultsIndex'])->name('cfbAtsResults')->middleware('auth');
 Route::post('/cfb-ats-results/update', [CbftouchdownManageController::class, 'atsResultsUpdate'])->name('cfbAtsResults.update')->middleware('auth');
 Route::post('/cfb-ats-results/reset-to-auto', [CbftouchdownManageController::class, 'atsResultsResetToAuto'])->name('cfbAtsResults.resetToAuto')->middleware('auth');
+Route::post('/cfb-ats-results/conf-update', [CbftouchdownManageController::class, 'atsConfResultsUpdate'])->name('cfbAtsResults.confUpdate')->middleware('auth');
+Route::post('/cfb-ats-results/playoff-update', [CbftouchdownManageController::class, 'atsPlayoffResultsUpdate'])->name('cfbAtsResults.playoffUpdate')->middleware('auth');
 
 Route::get('/cbbgames', [CbbmadnessManageController::class, 'index'])->name('cbbgames.index')->middleware('auth');
 Route::get('/cbbgames/datatable', [CbbmadnessManageController::class, 'datatable'])->name('cbbgames.datatable')->middleware('auth');

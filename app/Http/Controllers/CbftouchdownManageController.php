@@ -977,6 +977,18 @@ $teamStats[$teamName] = $baseQuery
         'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
     ];
 
+    /** "ATS Results vs {Conference} Foes" box categories (conf_* columns). */
+    private const ATS_CONF_CATEGORIES = [
+        'home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng',
+        'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
+    ];
+
+    /** "vs CFB Playoff Teams 2014" box categories (playoff_* columns). */
+    private const ATS_PLAYOFF_CATEGORIES = [
+        'home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng',
+        'offwin', 'offloss', 'vsconf', 'nonconf',
+    ];
+
     private const ATS_TEAM_IDS = [
         'TEXAS'      => 49,
         'PENN-ST'    => 57,
@@ -1087,5 +1099,66 @@ $teamStats[$teamName] = $baseQuery
         }
 
         return redirect()->back()->with('success', 'Reverted to automated computation.');
+    }
+
+    /**
+     * "ATS Results vs {Conference} Foes" box — updates the conf_* columns
+     * plus the conference label shown in that box's header.
+     */
+    public function atsConfResultsUpdate(Request $request)
+    {
+        $rules = ['team_id' => 'required|integer', 'conference' => 'nullable|string|max:60'];
+        foreach (self::ATS_CONF_CATEGORIES as $cat) {
+            $rules["conf_{$cat}_w"] = 'required|integer|min:0';
+            $rules["conf_{$cat}_l"] = 'required|integer|min:0';
+        }
+        $request->validate($rules);
+
+        $values = ['is_manual' => true, 'conference' => $request->input('conference'), 'updated_at' => now()];
+        foreach (self::ATS_CONF_CATEGORIES as $cat) {
+            $values["conf_{$cat}_w"] = $request->input("conf_{$cat}_w");
+            $values["conf_{$cat}_l"] = $request->input("conf_{$cat}_l");
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 2],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Conference ATS results updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'Conference ATS results updated successfully!');
+    }
+
+    /**
+     * "vs CFB Playoff Teams 2014" box — updates the playoff_* columns.
+     */
+    public function atsPlayoffResultsUpdate(Request $request)
+    {
+        $rules = ['team_id' => 'required|integer'];
+        foreach (self::ATS_PLAYOFF_CATEGORIES as $cat) {
+            $rules["playoff_{$cat}_w"] = 'required|integer|min:0';
+            $rules["playoff_{$cat}_l"] = 'required|integer|min:0';
+        }
+        $request->validate($rules);
+
+        $values = ['is_manual' => true, 'updated_at' => now()];
+        foreach (self::ATS_PLAYOFF_CATEGORIES as $cat) {
+            $values["playoff_{$cat}_w"] = $request->input("playoff_{$cat}_w");
+            $values["playoff_{$cat}_l"] = $request->input("playoff_{$cat}_l");
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 2],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Playoff Teams ATS results updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'Playoff Teams ATS results updated successfully!');
     }
 }
