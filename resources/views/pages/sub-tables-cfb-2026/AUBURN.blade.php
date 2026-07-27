@@ -644,7 +644,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <div class="tendencies-purple-yellow-auburn-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2022</h6>
+            <h6>TIGERS ATS RESULTS VS {{ strtoupper($situational["conference"] ?? "CONFERENCE") }} FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -652,57 +652,57 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-purple-yellow-auburn-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-8</h6>
+                <h6>{{ $situational["conf_home_w"] ?? 0 }}-{{ $situational["conf_home_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>2-5</h6>
+                <h6>{{ $situational["conf_hfav_w"] ?? 0 }}-{{ $situational["conf_hfav_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-3</h6>
+                <h6>{{ $situational["conf_hdog_w"] ?? 0 }}-{{ $situational["conf_hdog_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>1-3</h6>
+                <h6>{{ $situational["conf_hrvng_w"] ?? 0 }}-{{ $situational["conf_hrvng_l"] ?? 0 }}</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-purple-yellow-auburn-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>7-5</h6>
+                <h6>{{ $situational["conf_away_w"] ?? 0 }}-{{ $situational["conf_away_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>1-0</h6>
+                <h6>{{ $situational["conf_afav_w"] ?? 0 }}-{{ $situational["conf_afav_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>6-5</h6>
+                <h6>{{ $situational["conf_adog_w"] ?? 0 }}-{{ $situational["conf_adog_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>3-4</h6>
+                <h6>{{ $situational["conf_arvng_w"] ?? 0 }}-{{ $situational["conf_arvng_l"] ?? 0 }}</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>4-4</h6>
+                <h6>{{ $situational["conf_hmoffaway_w"] ?? 0 }}-{{ $situational["conf_hmoffaway_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>2nd BB H</h6>
-                <h6>6-7</h6>
+                <h6>{{ $situational["conf_bbhome_w"] ?? 0 }}-{{ $situational["conf_bbhome_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>3-5</h6>
+                <h6>{{ $situational["conf_awoffhome_w"] ?? 0 }}-{{ $situational["conf_awoffhome_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>2 BB A</h6>
-                <h6>4-0</h6>
+                <h6>{{ $situational["conf_bbaway_w"] ?? 0 }}-{{ $situational["conf_bbaway_l"] ?? 0 }}</h6>
             </div>
         </div>
     </div>

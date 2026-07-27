@@ -45,6 +45,7 @@ class ComputeTeamSituationalRecords extends Command
                 $join->on('ue1.event_id', '=', 'ue2.event_id')
                      ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
             })
+            ->leftJoin('teams as t2', 'ue2.team_id', '=', 't2.team_id')
             ->where('ue1.league', $league)
             ->whereNotNull('ue1.event_id')
             ->where('ue1.su', '!=', '')
@@ -57,7 +58,11 @@ class ComputeTeamSituationalRecords extends Command
                 'ue1.role',
                 'ue1.team_name',
                 'ue2.team_id as opp_team_id',
+                't2.team_information as opp_conference_raw',
             ]);
+
+        $ownConferenceRaw = DB::table('teams')->whereIn('team_id', $rows->pluck('team_id')->unique())
+            ->pluck('team_information', 'team_id');
 
         // Index every team's own chronological game list once, reused for
         // both "this team's previous game" and "the opponent's previous
@@ -80,6 +85,8 @@ class ComputeTeamSituationalRecords extends Command
                 continue;
             }
             $stats = $this->blankStats();
+            $confStats = $this->blankConfStats();
+            $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '');
             $prevSu = null;
             $prevSite = null; // 'H' or 'A', site of the last completed game
 
@@ -102,13 +109,23 @@ class ComputeTeamSituationalRecords extends Command
 
                 if ($win || $loss) {
                     $key = $win ? 'w' : 'l';
+                    $oppConf = $this->normalizeConference($game->opp_conference_raw ?? '');
+                    $sameConf = $ownConf !== '' && $oppConf !== '' && $ownConf === $oppConf;
 
                     if ($isHome) {
                         $stats['home'][$key]++;
                         $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
+                        if ($sameConf) {
+                            $confStats['home'][$key]++;
+                            $confStats[$isFav ? 'hfav' : 'hdog'][$key]++;
+                        }
                     } else {
                         $stats['away'][$key]++;
                         $stats[$isFav ? 'afav' : 'adog'][$key]++;
+                        if ($sameConf) {
+                            $confStats['away'][$key]++;
+                            $confStats[$isFav ? 'afav' : 'adog'][$key]++;
+                        }
                     }
 
                     if ($prevSu === 'W') {
@@ -117,14 +134,21 @@ class ComputeTeamSituationalRecords extends Command
                         $stats['offloss'][$key]++;
                     }
 
+                    $transitionCat = null;
                     if ($isHome && $prevSite === 'A') {
-                        $stats['hmoffaway'][$key]++;
+                        $transitionCat = 'hmoffaway';
                     } elseif (! $isHome && $prevSite === 'H') {
-                        $stats['awoffhome'][$key]++;
+                        $transitionCat = 'awoffhome';
                     } elseif ($isHome && $prevSite === 'H') {
-                        $stats['bbhome'][$key]++;
+                        $transitionCat = 'bbhome';
                     } elseif (! $isHome && $prevSite === 'A') {
-                        $stats['bbaway'][$key]++;
+                        $transitionCat = 'bbaway';
+                    }
+                    if ($transitionCat !== null) {
+                        $stats[$transitionCat][$key]++;
+                        if ($sameConf) {
+                            $confStats[$transitionCat][$key]++;
+                        }
                     }
 
                     $foePrevSu = $this->findPrevSu($gamesByTeam, $game->opp_team_id, $game->game_date);
@@ -136,7 +160,11 @@ class ComputeTeamSituationalRecords extends Command
 
                     $priorMeetingSu = $this->findPriorMeetingSu($games, $idx, $game->opp_team_id);
                     if ($priorMeetingSu === 'L') {
-                        $stats[$isHome ? 'hrvng' : 'arvng'][$key]++;
+                        $revengeCat = $isHome ? 'hrvng' : 'arvng';
+                        $stats[$revengeCat][$key]++;
+                        if ($sameConf) {
+                            $confStats[$revengeCat][$key]++;
+                        }
                     }
                 }
 
@@ -147,6 +175,8 @@ class ComputeTeamSituationalRecords extends Command
             }
 
             $records[] = array_merge(
+                ['conference' => $ownConf !== '' ? strtoupper($ownConf) : null],
+                $this->flattenConf($confStats),
                 ['team_id' => $teamId, 'league' => $league, 'created_at' => now(), 'updated_at' => now()],
                 $this->flatten($stats)
             );
@@ -159,7 +189,11 @@ class ComputeTeamSituationalRecords extends Command
         DB::table('team_situational_records')->upsert(
             $records,
             ['team_id', 'league'],
-            array_merge(array_keys($this->flatten($this->blankStats())), ['updated_at'])
+            array_merge(
+                array_keys($this->flatten($this->blankStats())),
+                array_keys($this->flattenConf($this->blankConfStats())),
+                ['conference', 'updated_at']
+            )
         );
 
         $this->info("✅ Situational records computed for league {$league} (" . count($records) . ' teams).');
@@ -236,5 +270,52 @@ class ComputeTeamSituationalRecords extends Command
         }
 
         return $flat;
+    }
+
+    /**
+     * The 12 categories shown in the "ATS Results vs {Conference} Foes" box:
+     * same shape as blankStats() minus Off Win/Off Loss/Foe Off Win/Foe Off
+     * Loss, which that box doesn't display.
+     */
+    private function blankConfStats(): array
+    {
+        $categories = ['home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway'];
+
+        return array_fill_keys($categories, ['w' => 0, 'l' => 0]);
+    }
+
+    private function flattenConf(array $stats): array
+    {
+        $flat = [];
+        foreach ($stats as $category => $counts) {
+            $flat["conf_{$category}_w"] = $counts['w'];
+            $flat["conf_{$category}_l"] = $counts['l'];
+        }
+
+        return $flat;
+    }
+
+    /**
+     * teams.team_information carries conference+division (e.g. "sec east",
+     * "big 12 south", "acc atlantic"). Strip the division suffix to get a
+     * comparable top-level conference name; may be stale for realigned
+     * programs since this reflects whatever the teams table currently has.
+     */
+    private function normalizeConference(?string $raw): string
+    {
+        $raw = strtolower(trim((string) $raw));
+        if ($raw === '') {
+            return '';
+        }
+
+        $suffixes = ['east', 'west', 'north', 'south', 'atlantic', 'coastal'];
+        foreach ($suffixes as $suffix) {
+            if (str_ends_with($raw, " {$suffix}")) {
+                $raw = trim(substr($raw, 0, -strlen($suffix)));
+                break;
+            }
+        }
+
+        return $raw;
     }
 }

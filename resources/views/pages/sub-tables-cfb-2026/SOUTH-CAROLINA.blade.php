@@ -637,7 +637,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <div class="tendencies-purple-yellow-scarolina-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>GAMECOCKS ATS RESULTS VS SEC FOES SINCE 2022</h6>
+            <h6>GAMECOCKS ATS RESULTS VS {{ strtoupper($situational["conference"] ?? "CONFERENCE") }} FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -645,38 +645,38 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>7-6</h6>
+                <h6>{{ $situational["conf_home_w"] ?? 0 }}-{{ $situational["conf_home_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-4</h6>
+                <h6>{{ $situational["conf_hfav_w"] ?? 0 }}-{{ $situational["conf_hfav_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-2</h6>
+                <h6>{{ $situational["conf_hdog_w"] ?? 0 }}-{{ $situational["conf_hdog_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>2-2</h6>
+                <h6>{{ $situational["conf_hrvng_w"] ?? 0 }}-{{ $situational["conf_hrvng_l"] ?? 0 }}</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>9-5</h6>
+                <h6>{{ $situational["conf_away_w"] ?? 0 }}-{{ $situational["conf_away_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-0</h6>
+                <h6>{{ $situational["conf_afav_w"] ?? 0 }}-{{ $situational["conf_afav_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-5</h6>
+                <h6>{{ $situational["conf_adog_w"] ?? 0 }}-{{ $situational["conf_adog_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>2-2</h6>
+                <h6>{{ $situational["conf_arvng_w"] ?? 0 }}-{{ $situational["conf_arvng_l"] ?? 0 }}</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -687,15 +687,15 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>2nd BB H</h6>
-                <h6>2-5</h6>
+                <h6>{{ $situational["conf_bbhome_w"] ?? 0 }}-{{ $situational["conf_bbhome_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>9-4</h6>
+                <h6>{{ $situational["conf_awoffhome_w"] ?? 0 }}-{{ $situational["conf_awoffhome_l"] ?? 0 }}</h6>
             </div>
             <div class="tendecies-purple-yellow-scarolina-wrapper-table-between-inside">
                 <h6>2 BB A</h6>
-                <h6>2-4</h6>
+                <h6>{{ $situational["conf_bbaway_w"] ?? 0 }}-{{ $situational["conf_bbaway_l"] ?? 0 }}</h6>
             </div>
         </div>
     </div>
