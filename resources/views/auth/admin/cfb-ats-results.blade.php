@@ -112,7 +112,7 @@
         </table>
     </div>
 
-    <div class="ats-table-wrap mt-4">
+    <div class="ats-table-wrap mt-4" id="conf-foes-section">
         <h5 class="mb-3">ATS Results vs {Conference} Foes</h5>
         <table class="ats-table" id="atsConfResultsTable">
             <thead>
@@ -164,7 +164,7 @@
         </table>
     </div>
 
-    <div class="ats-table-wrap mt-4">
+    <div class="ats-table-wrap mt-4" id="playoff-teams-section">
         <h5 class="mb-3">vs CFB Playoff Teams 2014</h5>
         <table class="ats-table" id="atsPlayoffResultsTable">
             <thead>

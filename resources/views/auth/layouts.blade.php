@@ -647,6 +647,18 @@
               <span>ATS Results vs All Foes</span>
             </a>
           </li>
+          <li>
+            <a href="{{ route('cfbAtsResults') }}#conf-foes-section" class="nav-link">
+              <i class="fas fa-table"></i>
+              <span>ATS Results vs Conference Foes</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('cfbAtsResults') }}#playoff-teams-section" class="nav-link">
+              <i class="fas fa-table"></i>
+              <span>vs CFB Playoff Teams</span>
+            </a>
+          </li>
         </ul>
       </li>
 
