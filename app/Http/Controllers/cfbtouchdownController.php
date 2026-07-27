@@ -688,12 +688,21 @@ $teamStats[$teamName] = $baseQuery
     $weatherData = [];
     $games = [];
     $teamStats = [];
+    $situational = [];
 
     foreach ($teamIds as $teamName => $teamId) {
 
         if ($teamId == 114) { $teamId = 4580; }
 
         $weatherData[$teamName] = null;
+
+        $situational[$teamName] = (array) (
+            DB::table('team_situational_records')
+                ->where('team_id', $teamId)
+                ->where('league', 2)
+                ->first()
+            ?? []
+        );
 
         // Upcoming games (SITE/FOE strip): strictly season = 2026-2027.
         $games[$teamName] = DB::table('upcoming_events as ue1')
@@ -757,7 +766,7 @@ $teamStats[$teamName] = $baseQuery
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
     : 'Week 00';
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
     }
 
     public function index2024(){
