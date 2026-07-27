@@ -984,10 +984,19 @@ $teamStats[$teamName] = $baseQuery
         $weatherData = [];
         $games = [];
         $teamStats = [];
+        $situational = [];
 
         foreach ($teamIds as $teamName => $teamId) {
 
             $weatherData[$teamName] = null;
+
+            $situational[$teamName] = (array) (
+                DB::table('team_situational_records')
+                    ->where('team_id', $teamId)
+                    ->where('league', 1)
+                    ->first()
+                ?? []
+            );
 
             // Upcoming games (SITE/FOE strip): strictly season = 2026-2027.
             $games[$teamName] = DB::table('upcoming_events as ue1')
@@ -1049,7 +1058,7 @@ $teamStats[$teamName] = $baseQuery
             ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
             : 'Week 00';
 
-        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
     }
 
     public function destroy(Request $request, $event_id)

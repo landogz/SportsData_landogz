@@ -98,7 +98,7 @@ class ComputeTeamSituationalRecords extends Command
             $stats = $this->blankStats();
             $confStats = $this->blankConfStats();
             $playoffStats = $this->blankPlayoffStats();
-            $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '');
+            $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '', $league);
             $prevSu = null;
             $prevSite = null; // 'H' or 'A', site of the last completed game
 
@@ -121,7 +121,7 @@ class ComputeTeamSituationalRecords extends Command
 
                 if ($win || $loss) {
                     $key = $win ? 'w' : 'l';
-                    $oppConf = $this->normalizeConference($game->opp_conference_raw ?? '');
+                    $oppConf = $this->normalizeConference($game->opp_conference_raw ?? '', $league);
                     $sameConf = $ownConf !== '' && $oppConf !== '' && $ownConf === $oppConf;
                     $isPlayoffOpponent = $league === 2 && in_array((int) $game->opp_team_id, self::PLAYOFF_TEAM_IDS, true);
 
@@ -356,16 +356,25 @@ class ComputeTeamSituationalRecords extends Command
     }
 
     /**
-     * teams.team_information carries conference+division (e.g. "sec east",
-     * "big 12 south", "acc atlantic"). Strip the division suffix to get a
-     * comparable top-level conference name; may be stale for realigned
-     * programs since this reflects whatever the teams table currently has.
+     * CFB (league=2): teams.team_information carries conference+division
+     * (e.g. "sec east", "big 12 south", "acc atlantic"). Strip the division
+     * suffix to get a comparable top-level conference name; may be stale for
+     * realigned programs since this reflects whatever the teams table
+     * currently has.
+     *
+     * NFL (league=1): team_information is already the exact division
+     * grouping the "Division Data" box wants (e.g. "nfc - south") — no
+     * stripping, just clean whitespace/case.
      */
-    private function normalizeConference(?string $raw): string
+    private function normalizeConference(?string $raw, int $league = 2): string
     {
         $raw = strtolower(trim((string) $raw));
         if ($raw === '') {
             return '';
+        }
+
+        if ($league === 1) {
+            return $raw;
         }
 
         $suffixes = ['east', 'west', 'north', 'south', 'atlantic', 'coastal'];
