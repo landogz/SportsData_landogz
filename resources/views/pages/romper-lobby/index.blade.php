@@ -16,6 +16,23 @@
   $magic = $L['magic_marquee'] ?? [];
   $matchups = $L['matchups'] ?? [];
   $analyzer = $L['analyzer'] ?? [];
+  $heroImagesRaw = $marquee['hero_images'] ?? [];
+  if (! is_array($heroImagesRaw) || $heroImagesRaw === []) {
+    $heroImagesRaw = [($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg')];
+  }
+  $heroImages = collect($heroImagesRaw)->map(function ($src) {
+    $src = trim((string) $src);
+    if ($src === '') {
+      return null;
+    }
+    if (preg_match('#^https?://#i', $src)) {
+      return $src;
+    }
+    return asset(ltrim($src, '/'));
+  })->filter()->values()->all();
+  if ($heroImages === []) {
+    $heroImages = [asset('img/romper-lobby/marquee-hero.jpg')];
+  }
 @endphp
 
 @include('pages.romper-lobby.partials.styles')
@@ -133,12 +150,42 @@
           </div>
           <div class="rr-card-body">
             <div class="rr-marquee">
-              <div class="rr-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
-              <div class="rr-sub">
-                ODDS {{ $marquee['odds'] ?? '+0' }}<br>
-                STREAK {{ $marquee['streak'] ?? '0-0' }}
-                @if(!empty($marquee['trend']))
-                  <br>TREND {{ $marquee['trend'] }}
+              <div class="rr-marquee-text">
+                <div class="rr-marquee-top">
+                  <span class="rr-marquee-badge">{{ $marquee['badge'] ?? 'LIVE MARQUEE' }}</span>
+                </div>
+                <div class="rr-marquee-stats">
+                  <div>ODDS {{ $marquee['odds'] ?? '+0' }}</div>
+                  <div>STREAK {{ $marquee['streak'] ?? '0-0' }}</div>
+                  @if(!empty($marquee['trend']))
+                    <div>TREND {{ $marquee['trend'] }}</div>
+                  @endif
+                </div>
+                <div class="rr-marquee-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
+              </div>
+              <div class="rr-marquee-photo" @if(count($heroImages) > 1) data-rr-carousel @endif>
+                @if(count($heroImages) > 1)
+                  <div class="rr-marquee-slides">
+                    @foreach($heroImages as $idx => $heroSrc)
+                      <img
+                        class="rr-marquee-slide{{ $idx === 0 ? ' is-active' : '' }}"
+                        src="{{ $heroSrc }}"
+                        alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                        loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
+                      >
+                    @endforeach
+                  </div>
+                  <div class="rr-marquee-dots" aria-hidden="true">
+                    @foreach($heroImages as $idx => $heroSrc)
+                      <button type="button" class="rr-marquee-dot{{ $idx === 0 ? ' is-active' : '' }}" data-rr-dot="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
+                    @endforeach
+                  </div>
+                @else
+                  <img
+                    src="{{ $heroImages[0] }}"
+                    alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                    loading="lazy"
+                  >
                 @endif
               </div>
             </div>
@@ -233,4 +280,51 @@
 
   <div class="rr-footnote">SPORTSDATA ODDS · ROMPER ROOM LOBBY · LIGHT BUILD</div>
 </div>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-rr-carousel]');
+  if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.rr-marquee-slide'));
+  var dots = Array.prototype.slice.call(root.querySelectorAll('[data-rr-dot]'));
+  if (slides.length < 2) return;
+  var i = 0;
+  var timer = null;
+
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (el, idx) {
+      el.classList.toggle('is-active', idx === i);
+    });
+    dots.forEach(function (el, idx) {
+      el.classList.toggle('is-active', idx === i);
+    });
+  }
+
+  function next() { go(i + 1); }
+
+  function start() {
+    stop();
+    timer = setInterval(next, 4500);
+  }
+
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      var n = parseInt(dot.getAttribute('data-rr-dot'), 10);
+      if (isNaN(n)) return;
+      go(n);
+      start();
+    });
+  });
+
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  start();
+})();
+</script>
 @endsection

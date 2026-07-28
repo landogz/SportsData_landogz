@@ -749,6 +749,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('romper-lobby.marquee-heroes') }}">
+              <i class="bi bi-images"></i>
+              <span>Marquee Photos</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('teams.index') }}">
               <i class="bi bi-shield-shaded"></i>
               <span>Edit Teams</span>
@@ -998,7 +1004,7 @@
             '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
             '/email-list', '/home-settings', '/email-sender',
-            '/bobos', '/insidescore', '/mailbox'
+            '/bobos', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
         ];
 
         routePatterns.forEach(function(pattern) {

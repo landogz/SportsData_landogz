@@ -27,15 +27,22 @@ class RomperMarqueeController extends Controller
             'streak' => 'nullable|string|max:100',
             'trend' => 'nullable|string|max:100',
             'badge' => 'nullable|string|max:200',
+            'hero_image' => 'nullable|string|max:800',
+            'hero_images' => 'nullable|array|max:12',
+            'hero_images.*' => 'nullable|string|max:800',
         ]);
 
-        $hasAny = collect($validated)->filter(fn ($v) => trim((string) $v) !== '')->isNotEmpty();
+        $hasHeroes = ! empty($validated['hero_images']);
+        $hasAny = collect($validated)
+            ->except(['hero_images'])
+            ->filter(fn ($v) => trim((string) $v) !== '')
+            ->isNotEmpty() || $hasHeroes;
         if (! $hasAny) {
             return response()->json([
                 'status' => false,
                 'message' => 'Provide at least one marquee field to save.',
                 'errors' => [
-                    'headline' => ['Provide a marquee headline, odds, streak, or trend.'],
+                    'headline' => ['Provide a marquee headline, odds, streak, trend, or hero images.'],
                 ],
             ], 422);
         }

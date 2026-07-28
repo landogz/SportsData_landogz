@@ -76,6 +76,10 @@ return [
         'roi_label' => 'ROI %x.x',
     ],
     'flex_note' => 'Think of this like a Flex Box what we are selling maybe this is the product - after auth',
+    'risk_return' => [
+        // Used for ROI on capital (~$290K style) from spotlight_alltime daily picks
+        'avg_risk_per_pick' => 110,
+    ],
     'purchase_special' => [
         'title' => 'Purchase Special',
         'product' => 'Marquee',

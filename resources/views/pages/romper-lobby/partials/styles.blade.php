@@ -111,21 +111,65 @@
   .rr-kpi .rr-l{font-size:9.5px;color:var(--rr-text-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
 
   .rr-marquee{
-    position:relative;height:150px;border-radius:9px;overflow:hidden;
-    background:linear-gradient(160deg,#15294D 0%,#0B2545 60%,#C44A14 160%);
+    display:flex;align-items:stretch;min-height:168px;height:clamp(158px,22vw,200px);
+    border-radius:12px;overflow:hidden;border:1.5px solid rgba(255,255,255,.8);
+    background:#0B2545;
   }
-  .rr-marquee::after{
-    content:"LIVE MARQUEE";position:absolute;top:10px;left:12px;
-    font-family:'JetBrains Mono',monospace;font-size:10px;color:#fff;letter-spacing:.12em;
-    background:rgba(255,107,44,.85);padding:3px 8px;border-radius:5px;font-weight:700;
+  .rr-marquee-text{
+    flex:0 0 50%;width:50%;min-width:0;position:relative;
+    background:#0B2545;min-height:100%;
   }
-  .rr-marquee .rr-score{
-    position:absolute;bottom:14px;left:14px;right:40%;color:#fff;
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(16px,2vw,20px);line-height:1.15;
+  .rr-marquee-text::before{
+    content:"";position:absolute;top:10px;left:10px;width:22px;height:22px;
+    border-top:1.5px solid rgba(255,255,255,.65);border-left:1.5px solid rgba(255,255,255,.65);
+    border-radius:2px 0 0 0;pointer-events:none;z-index:2;
   }
-  .rr-marquee .rr-sub{
-    position:absolute;bottom:14px;right:14px;color:#FFD9C2;
-    font-family:'JetBrains Mono',monospace;font-size:11px;text-align:right;
+  .rr-marquee-top{
+    position:absolute;z-index:1;top:12px;left:12px;right:10px;
+  }
+  .rr-marquee-badge{
+    display:inline-flex;align-items:center;flex-shrink:1;min-width:0;
+    font-family:Inter,Arial,sans-serif;font-size:clamp(8px,.9vw,10px);color:#fff;letter-spacing:.06em;
+    text-transform:uppercase;background:var(--rr-orange);padding:4px 7px;border-radius:5px;font-weight:700;
+    line-height:1.15;white-space:nowrap;
+  }
+  .rr-marquee-stats{
+    position:absolute;z-index:1;right:12px;top:50%;transform:translateY(-50%);
+    background:rgba(0,0,0,.4);border-radius:6px;padding:6px 8px;
+    color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(8.5px,.95vw,10.5px);
+    line-height:1.4;text-align:right;font-weight:700;letter-spacing:.02em;
+  }
+  .rr-marquee-score{
+    position:absolute;z-index:1;left:12px;right:12px;bottom:12px;color:#fff;
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(14px,1.7vw,22px);
+    line-height:1.12;letter-spacing:.01em;word-break:break-word;
+  }
+  .rr-marquee-photo{
+    flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#0B2545;
+  }
+  .rr-marquee-photo img,
+  .rr-marquee-slide{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  }
+  .rr-marquee-slides{
+    position:absolute;inset:0;
+  }
+  .rr-marquee-slide{
+    position:absolute;inset:0;opacity:0;transition:opacity .55s ease;
+    pointer-events:none;
+  }
+  .rr-marquee-slide.is-active{opacity:1;pointer-events:auto;}
+  .rr-marquee-dots{
+    position:absolute;z-index:2;left:0;right:0;bottom:8px;
+    display:flex;justify-content:center;gap:6px;pointer-events:auto;
+  }
+  .rr-marquee-dot{
+    appearance:none;border:0;width:7px;height:7px;border-radius:999px;
+    background:rgba(255,255,255,.45);padding:0;cursor:pointer;
+  }
+  .rr-marquee-dot.is-active{background:#FF6B2C;width:16px;}
+  .rr-marquee-photo:not([data-rr-carousel]) img{
+    position:relative;
   }
 
   .rr-wheel-row{display:flex;gap:12px;align-items:center;}
@@ -182,5 +226,15 @@
   }
   @media (max-width:768px){
     .rr-lobby{grid-template-columns:1fr;}
+    .rr-marquee{height:auto;min-height:0;flex-direction:column;}
+    .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
+    .rr-marquee-text{min-height:148px;}
+    .rr-marquee-photo{height:170px;}
+    .rr-marquee-badge{font-size:10px;}
+    .rr-marquee-stats{font-size:10.5px;text-align:right;}
+    .rr-marquee-score{font-size:clamp(18px,5vw,24px);}
+  }
+  @media (max-width:380px){
+    .rr-marquee-stats{right:10px;left:auto;text-align:right;}
   }
 </style>

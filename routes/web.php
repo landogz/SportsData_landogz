@@ -169,6 +169,10 @@ Route::get('/brand', [BrandController::class, 'index'])->name('brand');
 Route::get('/romper-lobby', [RomperLobbyController::class, 'index'])->name('romper-lobby');
 Route::get('/romper-marquee', [RomperMarqueeController::class, 'index'])->name('romper-marquee');
 
+Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(function () {
+    Route::get('risk-return', [\App\Http\Controllers\Api\RomperMarquee\RiskReturnController::class, 'show'])->name('risk-return');
+});
+
 Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core');
 Route::get('/wnba4', [Wnba4CoreAdminController::class, 'index'])->name('wnba4')->middleware('auth');
 
@@ -704,6 +708,9 @@ Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']
 Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
 Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
 Route::get('/bobos', [BoboController::class, 'index'])->name('bobos.index')->middleware('auth');
+Route::get('/romper-lobby-marquee-photos', [\App\Http\Controllers\RomperLobby\RomperMarqueeHeroSettingsController::class, 'index'])
+    ->name('romper-lobby.marquee-heroes')
+    ->middleware('auth');
 Route::prefix('api/v1/bobos')->middleware('auth')->name('api.v1.bobos.')->group(function () {
     Route::post('/generate', [BoboController::class, 'generate'])->name('generate');
     Route::post('/download', [BoboController::class, 'download'])->name('download');
@@ -780,6 +787,10 @@ Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lo
     Route::get('marquee', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeController::class, 'show'])->name('marquee.show');
     Route::put('marquee', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeController::class, 'update'])->name('marquee.update');
     Route::post('marquee', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeController::class, 'update'])->name('marquee.store');
+    Route::get('marquee/hero-candidates', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'candidates'])->name('marquee.hero-candidates');
+    Route::get('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'show'])->name('marquee.heroes.show');
+    Route::put('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'update'])->name('marquee.heroes.update');
+    Route::post('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'update'])->name('marquee.heroes.store');
 });
 
 // Insidescore (admin)
