@@ -293,20 +293,20 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="dark-red-light-brown-table-smu">
     <div class="border-dark-red-light-brown-outline-header-smu">
         <div>
-            <h6>RUSH: 125</h6>
-            <h6>OYPR: 3.7</h6>
-            <h6>PASS: 281</h6>
+            <h6>RUSH: {{ $situational["rush_off"] ?? '-' }}</h6>
+            <h6>OYPR: {{ $situational["oypr"] ?? '-' }}</h6>
+            <h6>PASS: {{ $situational["pass_off"] ?? '-' }}</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">SMU MUSTANGS</h6>
-            <small class="team_rank">2025 Wins 8.5  •  ACC  •  Rank #13</small>
+            <small class="team_rank">{{ $situational["wins"] ?? 0 }} Wins {{ $situational["losses"] ?? 0 }} Losses  •  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  •  Rank #{{ $situational["ranking"] }}@endif</small>
         </div>
 
         <div>
-            <h6>RUSH: 107</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 330</h6>
+            <h6>RUSH: {{ $situational["rush_def"] ?? '-' }}</h6>
+            <h6>DYPR: {{ $situational["dypr"] ?? '-' }}</h6>
+            <h6>PASS: {{ $situational["pass_def"] ?? '-' }}</h6>
         </div>
     </div>
 
@@ -459,7 +459,16 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
                 <h6>{{ $situational["adog_w"] ?? 0 }}-{{ $situational["adog_l"] ?? 0 }}</h6>
-            </div>   
+            </div>
+            <div class="tendecies-score-data-flex" style="display:none;">
+                <h6 style="margin-top:0px;">N Fav</h6>
+                <h6>{{ $situational["nfav_w"] ?? 0 }}-{{ $situational["nfav_l"] ?? 0 }}</h6>
+            </div>
+            <div class="tendecies-score-data-flex" style="display:none;">
+                <h6 style="margin-top:0px;">N Dog</h6>
+                <h6>{{ $situational["ndog_w"] ?? 0 }}-{{ $situational["ndog_l"] ?? 0 }}</h6>
+            </div>
+   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6>{{ $situational["arvng_w"] ?? 0 }}-{{ $situational["arvng_l"] ?? 0 }}</h6>

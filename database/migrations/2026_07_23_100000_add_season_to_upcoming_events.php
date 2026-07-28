@@ -13,14 +13,12 @@ class AddSeasonToUpcomingEvents extends Migration
             $table->string('season', 10)->nullable()->after('league')->index();
         });
 
-        // Back-fill existing rows: Aug-Dec → year/year+1, Jan-Jul → (year-1)/year
+        // Back-fill existing rows: Aug-Dec → that year, Jan-Jul → previous year
         DB::statement("
             UPDATE upcoming_events
             SET season = CASE
-                WHEN MONTH(game_date) >= 8
-                    THEN CONCAT(YEAR(game_date), '-', YEAR(game_date) + 1)
-                ELSE
-                    CONCAT(YEAR(game_date) - 1, '-', YEAR(game_date))
+                WHEN MONTH(game_date) >= 8 THEN YEAR(game_date)
+                ELSE YEAR(game_date) - 1
             END
             WHERE game_date IS NOT NULL
         ");

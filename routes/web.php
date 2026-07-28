@@ -632,6 +632,15 @@ Route::post('/cfb-ats-results/update', [CbftouchdownManageController::class, 'at
 Route::post('/cfb-ats-results/reset-to-auto', [CbftouchdownManageController::class, 'atsResultsResetToAuto'])->name('cfbAtsResults.resetToAuto')->middleware('auth');
 Route::post('/cfb-ats-results/conf-update', [CbftouchdownManageController::class, 'atsConfResultsUpdate'])->name('cfbAtsResults.confUpdate')->middleware('auth');
 Route::post('/cfb-ats-results/playoff-update', [CbftouchdownManageController::class, 'atsPlayoffResultsUpdate'])->name('cfbAtsResults.playoffUpdate')->middleware('auth');
+Route::get('/cfb-header-stats', [CbftouchdownManageController::class, 'headerStatsIndex'])->name('cfbHeaderStats')->middleware('auth');
+Route::post('/cfb-header-stats/update', [CbftouchdownManageController::class, 'headerStatsUpdate'])->name('cfbHeaderStats.update')->middleware('auth');
+Route::get('/nfl-ats-results', [NfltouchdownManageController::class, 'nflAtsResultsIndex'])->name('nflAtsResults')->middleware('auth');
+Route::post('/nfl-ats-results/update', [NfltouchdownManageController::class, 'nflAtsResultsUpdate'])->name('nflAtsResults.update')->middleware('auth');
+Route::post('/nfl-ats-results/reset-to-auto', [NfltouchdownManageController::class, 'nflAtsResultsResetToAuto'])->name('nflAtsResults.resetToAuto')->middleware('auth');
+Route::get('/nfl-ats-results-division', [NfltouchdownManageController::class, 'nflAtsDivResultsIndex'])->name('nflAtsResults.divIndex')->middleware('auth');
+Route::post('/nfl-ats-results/div-update', [NfltouchdownManageController::class, 'nflAtsDivResultsUpdate'])->name('nflAtsResults.divUpdate')->middleware('auth');
+Route::get('/nfl-header-stats', [NfltouchdownManageController::class, 'nflHeaderStatsIndex'])->name('nflHeaderStats')->middleware('auth');
+Route::post('/nfl-header-stats/update', [NfltouchdownManageController::class, 'nflHeaderStatsUpdate'])->name('nflHeaderStats.update')->middleware('auth');
 
 Route::get('/cbbgames', [CbbmadnessManageController::class, 'index'])->name('cbbgames.index')->middleware('auth');
 Route::get('/cbbgames/datatable', [CbbmadnessManageController::class, 'datatable'])->name('cbbgames.datatable')->middleware('auth');

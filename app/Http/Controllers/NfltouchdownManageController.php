@@ -941,7 +941,7 @@ $teamStats[$teamName] = $baseQuery
     }
     public function index2026()
     {
-        // Pull every 2026-2027 game from upcoming_events in one query.
+        // Pull every 2026 game from upcoming_events in one query.
         // ue1 = focal team row (has SU/LINE/OU/ROLE).
         // ue2 = opponent row (provides SITE/FOE display name).
         $teamIds = [
@@ -998,14 +998,14 @@ $teamStats[$teamName] = $baseQuery
                 ?? []
             );
 
-            // Upcoming games (SITE/FOE strip): strictly season = 2026-2027.
+            // Upcoming games (SITE/FOE strip): strictly season = 2026.
             $games[$teamName] = DB::table('upcoming_events as ue1')
                 ->leftJoin('upcoming_events as ue2', function ($join) {
                     $join->on('ue1.event_id', '=', 'ue2.event_id')
                          ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
                 })
                 ->where('ue1.team_id', $teamId)
-                ->where('ue1.season', '2026-2027')
+                ->where('ue1.season', '2026')
                 ->select([
                     DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                     DB::raw('COALESCE(ue1.ats_series,  "") as ats_series'),
@@ -1017,14 +1017,14 @@ $teamStats[$teamName] = $baseQuery
                 ->orderBy('ue1.game_date', 'asc')
                 ->get();
 
-            // Game log (SU/PF-PA/LINE/ROLE/OU): strictly season = 2026-2027.
+            // Game log (SU/PF-PA/LINE/ROLE/OU): strictly season = 2026.
             $teamStats[$teamName] = DB::table('upcoming_events as ue1')
                 ->leftJoin('upcoming_events as ue2', function ($join) {
                     $join->on('ue1.event_id', '=', 'ue2.event_id')
                          ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
                 })
                 ->where('ue1.team_id', $teamId)
-                ->where('ue1.season', '2026-2027')
+                ->where('ue1.season', '2026')
                 ->select([
                     DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                     DB::raw('COALESCE(ue1.su,    "") as straight_up_result'),
@@ -1102,4 +1102,223 @@ $teamStats[$teamName] = $baseQuery
         }
     }
 
+    private const NFL_TEAM_IDS = [
+        'dallas-cowboys'        => 3,
+        'ny-giants'             => 4,
+        'PHILADELPHIA-EAGLES'   => 2,
+        'WASHINGTON-COMMANDERS' => 1,
+        'CHICAGO-BEARS'         => 5,
+        'DETROIT-LIONS'         => 7,
+        'GREEN-BAY-PACKERS'     => 6,
+        'MINNESOTA-VIKINGS'     => 8,
+        'ATLANTA-FALCONS'       => 11,
+        'CAROLINA-PANTHERS'     => 10,
+        'NEW-ORLEANS-SAINTS'    => 9,
+        'TAMPA-BAY-BUCANEERS'   => 12,
+        'ARIZONA-CARDINALS'     => 16,
+        'LA-RAMS'               => 14,
+        'SAN-FRANCISCO-49ERS'   => 13,
+        'SEATTLE-SEAHAWKS'      => 15,
+        'BUFFALO-BILLS'         => 20,
+        'MIAMI-DOLPHINS'        => 17,
+        'NEW-ENGLAND-PATRIOTS'  => 18,
+        'NEW-YORK-JETS'         => 19,
+        'BALTIMORE-RAVENS'      => 22,
+        'CINCINNATI-BENGALS'    => 24,
+        'CLEVELAND-BROWNS'      => 21,
+        'PITTSBURGH-STEELERS'   => 23,
+        'HOUSTON-TEXANS'        => 26,
+        'INDIANAPOLIS-COLTS'    => 25,
+        'JACKSONVILLE-JAGUARS'  => 28,
+        'TENNESSEE-TITANS'      => 27,
+        'DENVER-BRONCOS'        => 32,
+        'KANSAS-CITY-CHIEFS'    => 30,
+        'LAS-VEGAS-RAIDERS'     => 31,
+        'LOS-ANGELES-CHARGERS'  => 29,
+    ];
+
+    private const NFL_ATS_CATEGORIES = [
+        'home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog',
+        'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng',
+        'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
+    ];
+
+    private const NFL_ATS_DIV_CATEGORIES = [
+        'home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng',
+        'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
+    ];
+
+    private function nflAtsResultsRows()
+    {
+        $teamIds = array_values(self::NFL_TEAM_IDS);
+
+        $bySituational = DB::table('team_situational_records')
+            ->where('league', 1)
+            ->whereIn('team_id', $teamIds)
+            ->get()
+            ->keyBy('team_id');
+
+        $teamNames = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('team_name', 'team_id');
+
+        $blank = (object) array_merge(
+            array_fill_keys(array_map(fn ($c) => "{$c}_w", self::NFL_ATS_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "{$c}_l", self::NFL_ATS_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "conf_{$c}_w", self::NFL_ATS_DIV_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "conf_{$c}_l", self::NFL_ATS_DIV_CATEGORIES), 0),
+            ['is_manual' => false, 'conference' => '']
+        );
+
+        return collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
+            $record = $bySituational->get($teamId);
+            $row = $record ? clone $record : clone $blank;
+            $row->team_id = $teamId;
+            $row->team_name = $teamNames[$teamId] ?? $label;
+            return $row;
+        })->sortBy('team_name')->values();
+    }
+
+    public function nflAtsResultsIndex()
+    {
+        $rows = $this->nflAtsResultsRows();
+        return view('auth.admin.nfl-ats-results', compact('rows'));
+    }
+
+    public function nflAtsDivResultsIndex()
+    {
+        $rows = $this->nflAtsResultsRows();
+        return view('auth.admin.nfl-ats-div-results', compact('rows'));
+    }
+
+    public function nflAtsResultsUpdate(Request $request)
+    {
+        $rules = ['team_id' => 'required|integer'];
+        foreach (self::NFL_ATS_CATEGORIES as $cat) {
+            $rules["{$cat}_w"] = 'required|integer|min:0';
+            $rules["{$cat}_l"] = 'required|integer|min:0';
+        }
+        $request->validate($rules);
+
+        $values = ['is_manual' => true, 'updated_at' => now()];
+        foreach (self::NFL_ATS_CATEGORIES as $cat) {
+            $values["{$cat}_w"] = $request->input("{$cat}_w");
+            $values["{$cat}_l"] = $request->input("{$cat}_l");
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 1],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'NFL ATS results updated successfully!']);
+        }
+        return redirect()->back()->with('success', 'NFL ATS results updated successfully!');
+    }
+
+    public function nflAtsResultsResetToAuto(Request $request)
+    {
+        $request->validate(['team_id' => 'required|integer']);
+
+        DB::table('team_situational_records')
+            ->where('team_id', $request->team_id)
+            ->where('league', 1)
+            ->update(['is_manual' => false, 'updated_at' => now()]);
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Reverted to automated computation.']);
+        }
+        return redirect()->back()->with('success', 'Reverted to automated computation.');
+    }
+
+    public function nflAtsDivResultsUpdate(Request $request)
+    {
+        $rules = ['team_id' => 'required|integer', 'conference' => 'nullable|string|max:60'];
+        foreach (self::NFL_ATS_DIV_CATEGORIES as $cat) {
+            $rules["conf_{$cat}_w"] = 'required|integer|min:0';
+            $rules["conf_{$cat}_l"] = 'required|integer|min:0';
+        }
+        $request->validate($rules);
+
+        $values = ['is_manual' => true, 'conference' => $request->input('conference'), 'updated_at' => now()];
+        foreach (self::NFL_ATS_DIV_CATEGORIES as $cat) {
+            $values["conf_{$cat}_w"] = $request->input("conf_{$cat}_w");
+            $values["conf_{$cat}_l"] = $request->input("conf_{$cat}_l");
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 1],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'NFL Division ATS results updated successfully!']);
+        }
+        return redirect()->back()->with('success', 'NFL Division ATS results updated successfully!');
+    }
+
+    public function nflHeaderStatsIndex()
+    {
+        $teamIds = array_values(self::NFL_TEAM_IDS);
+
+        $bySituational = DB::table('team_situational_records')
+            ->where('league', 1)
+            ->whereIn('team_id', $teamIds)
+            ->get()
+            ->keyBy('team_id');
+
+        $teamNames = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('team_name', 'team_id');
+
+        $rows = collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames) {
+            $record = $bySituational->get($teamId);
+            $row = $record ? clone $record : (object) ['team_id' => $teamId];
+            $row->team_name = $teamNames[$teamId] ?? $label;
+            return $row;
+        })->sortBy('team_name')->values();
+
+        return view('auth.admin.nfl-header-stats', compact('rows'));
+    }
+
+    public function nflHeaderStatsUpdate(Request $request)
+    {
+        $request->validate([
+            'team_id' => 'required|integer',
+            'rush_off' => 'nullable|integer|min:0',
+            'oypr' => 'nullable|numeric|min:0',
+            'pass_off' => 'nullable|integer|min:0',
+            'rush_def' => 'nullable|integer|min:0',
+            'dypr' => 'nullable|numeric|min:0',
+            'pass_def' => 'nullable|integer|min:0',
+            'wins' => 'nullable|integer|min:0',
+            'losses' => 'nullable|integer|min:0',
+            'ranking' => 'nullable|integer|min:0',
+        ]);
+
+        $values = [
+            'rush_off' => $request->input('rush_off'),
+            'oypr' => $request->input('oypr'),
+            'pass_off' => $request->input('pass_off'),
+            'rush_def' => $request->input('rush_def'),
+            'dypr' => $request->input('dypr'),
+            'pass_def' => $request->input('pass_def'),
+            'wins' => $request->input('wins', 0),
+            'losses' => $request->input('losses', 0),
+            'ranking' => $request->input('ranking'),
+            'updated_at' => now(),
+        ];
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 1],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'NFL header stats updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'NFL header stats updated successfully!');
+    }
 }

@@ -541,7 +541,8 @@
                                     <table class="nfl-playoff-header-table">
                                         <tr>
                                             <td class="nfl-playoff-header-label" style="width: 100px !important;">NFL Season</td>
-                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nfltouchdown2025" class="nfl-playoff-header-link">2025</a></td>
+                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nfltouchdown2026" class="nfl-playoff-header-link">2026</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2025" class="nfl-playoff-header-link">2025</a></td>
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2024" class="nfl-playoff-header-link">2024</a></td>
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2023" class="nfl-playoff-header-link">2023</a></td>
                                         </tr>

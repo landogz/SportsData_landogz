@@ -310,20 +310,20 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="pure-yellow-with-black-color-table">
     <div class="border-pure-yellow-with-black-color-outline-header">
         <div>
-            <h6>RUSH: @auth 80 @else 🔒 @endauth</h6>
-            <h6>OYPR: @auth 3.3 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 184 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth {{ $situational["rush_off"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>OYPR: @auth {{ $situational["oypr"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>PASS: @auth {{ $situational["pass_off"] ?? '-' }} @else 🔒 @endauth</h6>
         </div>
 
         <div>
             <h6>PITTSBURGH STEELERS • AFC NORTH</h6>
-            <small>2024 • 10-7 | 2nd • Win Total: 8.5</small>
+            <small>{{ $situational["wins"] ?? 0 }}-{{ $situational["losses"] ?? 0 }}  •  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  •  Rank #{{ $situational["ranking"] }}@endif</small>
         </div>
 
         <div>
-            <h6>RUSH: @auth 122 @else 🔒 @endauth</h6>
-            <h6>DYPR: @auth 4.2 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 261 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth {{ $situational["rush_def"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>DYPR: @auth {{ $situational["dypr"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>PASS: @auth {{ $situational["pass_def"] ?? '-' }} @else 🔒 @endauth</h6>
         </div>
     </div>
 
@@ -684,6 +684,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>
                 @endauth
             </div>
+            {{-- N Fav hidden --}}
+            {{-- N Dog hidden --}}
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>@auth
                 <h6>{{ $situational["conf_away_w"] ?? 0 }}-{{ $situational["conf_away_l"] ?? 0 }}</h6>

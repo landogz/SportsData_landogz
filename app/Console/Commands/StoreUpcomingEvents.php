@@ -61,10 +61,7 @@ class StoreUpcomingEvents extends Command
 
             $season = null;
             if ($gameDate) {
-                $y = $gameDate->year;
-                $season = $gameDate->month >= 8
-                    ? "{$y}-" . ($y + 1)
-                    : ($y - 1) . "-{$y}";
+                $season = (string) ($gameDate->month >= 8 ? $gameDate->year : $gameDate->year - 1);
             }
 
             $batch[] = [

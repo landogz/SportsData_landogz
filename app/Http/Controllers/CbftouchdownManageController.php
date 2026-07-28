@@ -972,7 +972,7 @@ $teamStats[$teamName] = $baseQuery
      * scoped to exactly these teams, not every CFB team with a computed row.
      */
     private const ATS_CATEGORIES = [
-        'home', 'away', 'hfav', 'hdog', 'afav', 'adog',
+        'home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog',
         'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng',
         'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
     ];
@@ -1184,5 +1184,52 @@ $teamStats[$teamName] = $baseQuery
         }
 
         return redirect()->back()->with('success', 'Playoff Teams ATS results updated successfully!');
+    }
+
+    public function headerStatsIndex()
+    {
+        $rows = $this->atsResultsRows();
+
+        return view('auth.admin.cfb-header-stats', compact('rows'));
+    }
+
+    public function headerStatsUpdate(Request $request)
+    {
+        $request->validate([
+            'team_id' => 'required|integer',
+            'rush_off' => 'nullable|integer|min:0',
+            'oypr' => 'nullable|numeric|min:0',
+            'pass_off' => 'nullable|integer|min:0',
+            'rush_def' => 'nullable|integer|min:0',
+            'dypr' => 'nullable|numeric|min:0',
+            'pass_def' => 'nullable|integer|min:0',
+            'wins' => 'nullable|integer|min:0',
+            'losses' => 'nullable|integer|min:0',
+            'ranking' => 'nullable|integer|min:0',
+        ]);
+
+        $values = [
+            'rush_off' => $request->input('rush_off'),
+            'oypr' => $request->input('oypr'),
+            'pass_off' => $request->input('pass_off'),
+            'rush_def' => $request->input('rush_def'),
+            'dypr' => $request->input('dypr'),
+            'pass_def' => $request->input('pass_def'),
+            'wins' => $request->input('wins', 0),
+            'losses' => $request->input('losses', 0),
+            'ranking' => $request->input('ranking'),
+            'updated_at' => now(),
+        ];
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 2],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Header stats updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'Header stats updated successfully!');
     }
 }

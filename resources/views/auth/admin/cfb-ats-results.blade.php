@@ -69,6 +69,8 @@
                     <th>Away</th>
                     <th>A Fav</th>
                     <th>A Dog</th>
+                    <th>N Fav</th>
+                    <th>N Dog</th>
                     <th>AwRvg</th>
                     <th>Off Win</th>
                     <th>Off Loss</th>
@@ -90,7 +92,7 @@
                             <span class="manual-badge">MANUAL</span>
                         @endif
                     </td>
-                    @foreach(['home','hfav','hdog','hrvng','away','afav','adog','arvng','offwin','offloss','foeoffwin','foeoffloss','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
+                    @foreach(['home','hfav','hdog','hrvng','away','afav','adog','nfav','ndog','arvng','offwin','offloss','foeoffwin','foeoffloss','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
                     <td>
                         <span class="ats-pair">
                             <input type="number" min="0" class="ats-input" data-field="{{ $cat }}_w" value="{{ $row->{$cat.'_w'} }}">

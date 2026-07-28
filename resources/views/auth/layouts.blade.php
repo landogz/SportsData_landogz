@@ -589,6 +589,24 @@
               <span>NFL Upcoming Games</span>
             </a>
           </li>
+          <li>
+            <a href="{{ route('nflAtsResults') }}" class="nav-link {{ request()->routeIs('nflAtsResults') ? 'active' : '' }}">
+              <i class="fas fa-chart-bar"></i>
+              <span>NFL ATS Results vs All Foes</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('nflAtsResults.divIndex') }}" class="nav-link {{ request()->routeIs('nflAtsResults.divIndex') ? 'active' : '' }}">
+              <i class="fas fa-chart-bar"></i>
+              <span>NFL ATS Results vs Division</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('nflHeaderStats') }}" class="nav-link {{ request()->routeIs('nflHeaderStats') ? 'active' : '' }}">
+              <i class="fas fa-chart-bar"></i>
+              <span>NFL Team Header Stats</span>
+            </a>
+          </li>
         </ul>
       </li>
 
@@ -657,6 +675,12 @@
             <a href="{{ route('cfbAtsResults.playoffIndex') }}" class="nav-link {{ request()->routeIs('cfbAtsResults.playoffIndex') ? 'active' : '' }}">
               <i class="fas fa-table"></i>
               <span>vs CFB Playoff Teams</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('cfbHeaderStats') }}" class="nav-link {{ request()->routeIs('cfbHeaderStats') ? 'active' : '' }}">
+              <i class="fas fa-chart-bar"></i>
+              <span>Team Header Stats</span>
             </a>
           </li>
         </ul>

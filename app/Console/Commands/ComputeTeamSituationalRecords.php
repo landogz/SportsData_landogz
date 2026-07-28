@@ -10,16 +10,10 @@ use Illuminate\Support\Facades\DB;
  * into team_situational_records, read by the CFB/NFL 2026 pages instead of
  * the old hardcoded "ATS RESULTS VS ALL FOES" boxes.
  *
- * Site (Home/Away) is derived from the '@ ' prefix on the row's own
- * team_name (upcoming_events.side is never populated) — NOT from role's
- * first letter, which is inverted from true home/away for ~90% of rows
- * (a long-standing naming quirk in the upstream WLP formula: role starts
- * with 'H' when the team was actually AWAY, and 'R' when actually HOME).
- *
- * Favorite/Dog and the ATS result are read from role's trailing
- * "[F|D][W|L|P|T]" pattern, which IS reliable. Roughly 1.5% of rows have a
- * malformed role (stray line values, or missing the fav/dog letter) and are
- * skipped entirely rather than risk polluting the counts.
+ * Site is derived from the role code's first letter:
+ *   H = Home, R/A = Away, N = Neutral.
+ * Favorite/Dog (F/D) and result (W/L/P/T) come from the last two letters.
+ * Rows with malformed roles (~1.5%) are skipped.
  */
 class ComputeTeamSituationalRecords extends Command
 {
@@ -100,21 +94,31 @@ class ComputeTeamSituationalRecords extends Command
             $playoffStats = $this->blankPlayoffStats();
             $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '', $league);
             $prevSu = null;
-            $prevSite = null; // 'H' or 'A', site of the last completed game
+            $prevSite = null; // 'H', 'A', or 'N'
+            $seasonWins = 0;
+            $seasonLosses = 0;
 
             foreach ($games as $idx => $game) {
-                $isHome = str_starts_with(trim((string) $game->team_name), '@');
                 $hasResult = trim((string) $game->su) !== '';
+                if ($hasResult) {
+                    $su = trim((string) $game->su);
+                    if ($su === 'W') $seasonWins++;
+                    elseif ($su === 'L') $seasonLosses++;
+                }
 
                 $parsed = $this->parseRole((string) $game->role);
                 if ($parsed === null) {
                     if ($hasResult) {
                         $prevSu = trim((string) $game->su);
-                        $prevSite = $isHome ? 'H' : 'A';
+                        $prevSite = str_starts_with(trim((string) $game->team_name), '@') ? 'A' : 'H';
                     }
                     continue;
                 }
 
+                $site = $parsed['site']; // H, A, or N
+                $isHome = $site === 'H';
+                $isAway = $site === 'A';
+                $isNeutral = $site === 'N';
                 $isFav = $parsed['favdog'] === 'F';
                 $win = $parsed['result'] === 'W';
                 $loss = $parsed['result'] === 'L';
@@ -125,7 +129,9 @@ class ComputeTeamSituationalRecords extends Command
                     $sameConf = $ownConf !== '' && $oppConf !== '' && $ownConf === $oppConf;
                     $isPlayoffOpponent = $league === 2 && in_array((int) $game->opp_team_id, self::PLAYOFF_TEAM_IDS, true);
 
-                    if ($isHome) {
+                    if ($isNeutral) {
+                        $stats[$isFav ? 'nfav' : 'ndog'][$key]++;
+                    } elseif ($isHome) {
                         $stats['home'][$key]++;
                         $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
                         if ($sameConf) {
@@ -168,11 +174,11 @@ class ComputeTeamSituationalRecords extends Command
                     $transitionCat = null;
                     if ($isHome && $prevSite === 'A') {
                         $transitionCat = 'hmoffaway';
-                    } elseif (! $isHome && $prevSite === 'H') {
+                    } elseif ($isAway && $prevSite === 'H') {
                         $transitionCat = 'awoffhome';
                     } elseif ($isHome && $prevSite === 'H') {
                         $transitionCat = 'bbhome';
-                    } elseif (! $isHome && $prevSite === 'A') {
+                    } elseif ($isAway && $prevSite === 'A') {
                         $transitionCat = 'bbaway';
                     }
                     if ($transitionCat !== null) {
@@ -191,7 +197,7 @@ class ComputeTeamSituationalRecords extends Command
 
                     $priorMeetingSu = $this->findPriorMeetingSu($games, $idx, $game->opp_team_id);
                     if ($priorMeetingSu === 'L') {
-                        $revengeCat = $isHome ? 'hrvng' : 'arvng';
+                        $revengeCat = ($isHome || $isNeutral) ? 'hrvng' : 'arvng';
                         $stats[$revengeCat][$key]++;
                         if ($sameConf) {
                             $confStats[$revengeCat][$key]++;
@@ -204,12 +210,13 @@ class ComputeTeamSituationalRecords extends Command
 
                 if ($hasResult) {
                     $prevSu = trim((string) $game->su);
-                    $prevSite = $isHome ? 'H' : 'A';
+                    $prevSite = $site;
                 }
             }
 
             $records[] = array_merge(
                 ['conference' => $ownConf !== '' ? strtoupper($ownConf) : null],
+                ['wins' => $seasonWins, 'losses' => $seasonLosses],
                 $this->flattenConf($confStats),
                 $this->flattenPlayoff($playoffStats),
                 ['team_id' => $teamId, 'league' => $league, 'created_at' => now(), 'updated_at' => now()],
@@ -228,7 +235,7 @@ class ComputeTeamSituationalRecords extends Command
                 array_keys($this->flatten($this->blankStats())),
                 array_keys($this->flattenConf($this->blankConfStats())),
                 array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
-                ['conference', 'updated_at']
+                ['conference', 'wins', 'losses', 'updated_at']
             )
         );
 
@@ -236,16 +243,19 @@ class ComputeTeamSituationalRecords extends Command
     }
 
     /**
-     * @return array{favdog: string, result: string}|null
+     * @return array{site: string, favdog: string, result: string}|null
+     *   site: 'H' (home), 'A' (away/road), or 'N' (neutral)
      */
     private function parseRole(string $role): ?array
     {
         $role = trim($role);
-        if ($role === '' || ! preg_match('/^[A-Z]*([FD])([WLPT])$/', $role, $m)) {
+        if ($role === '' || ! preg_match('/^([HRAN])([FD])([WLPT])$/', $role, $m)) {
             return null;
         }
 
-        return ['favdog' => $m[1], 'result' => $m[2]];
+        $site = $m[1] === 'R' ? 'A' : $m[1]; // normalize R → A
+
+        return ['site' => $site, 'favdog' => $m[2], 'result' => $m[3]];
     }
 
     /**
@@ -292,7 +302,7 @@ class ComputeTeamSituationalRecords extends Command
 
     private function blankStats(): array
     {
-        $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway'];
+        $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway'];
 
         return array_fill_keys($categories, ['w' => 0, 'l' => 0]);
     }

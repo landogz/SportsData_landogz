@@ -200,8 +200,8 @@
                     <label for="seasonFilter" class="mb-0 fw-semibold">Season:</label>
                     <select id="seasonFilter" class="form-select form-select-sm" style="width:auto;">
                         <option value="">All Seasons</option>
-                        <option value="2026-2027">2026-2027</option>
-                        <option value="2025-2026">2025-2026</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
                     </select>
                 </div>
             </div>

@@ -310,9 +310,9 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="border-dark-blue-light-red-outline-header">
         <div>
             @auth
-            <h6>RUSH: 101</h6>
-            <h6>OYPR: 3.9</h6>
-            <h6>PASS: 235</h6>
+            <h6>RUSH: {{ $situational["rush_off"] ?? '-' }}</h6>
+            <h6>OYPR: {{ $situational["oypr"] ?? '-' }}</h6>
+            <h6>PASS: {{ $situational["pass_off"] ?? '-' }}</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">OYPR: 🔒</h6>
@@ -322,14 +322,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div>
             <h6>NEW ENGLAND PATRIOTS • AFC EAST</h6>
-            <small>2024 • 5-12 | 3rd • Win Total: 8.5</small>
+            <small>{{ $situational["wins"] ?? 0 }}-{{ $situational["losses"] ?? 0 }}  •  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  •  Rank #{{ $situational["ranking"] }}@endif</small>
         </div>
 
         <div>
             @auth
-            <h6>RUSH: 78</h6>
-            <h6>DYPR: 3.3</h6>
-            <h6>PASS: 242</h6>
+            <h6>RUSH: {{ $situational["rush_def"] ?? '-' }}</h6>
+            <h6>DYPR: {{ $situational["dypr"] ?? '-' }}</h6>
+            <h6>PASS: {{ $situational["pass_def"] ?? '-' }}</h6>
             @else
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">RUSH: 🔒</h6>
             <h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">DYPR: 🔒</h6>

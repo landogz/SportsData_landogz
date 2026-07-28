@@ -704,14 +704,14 @@ $teamStats[$teamName] = $baseQuery
             ?? []
         );
 
-        // Upcoming games (SITE/FOE strip): strictly season = 2026-2027.
+        // Upcoming games (SITE/FOE strip): strictly season = 2026.
         $games[$teamName] = DB::table('upcoming_events as ue1')
             ->leftJoin('upcoming_events as ue2', function ($join) {
                 $join->on('ue1.event_id', '=', 'ue2.event_id')
                      ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
             })
             ->where('ue1.team_id', $teamId)
-            ->where('ue1.season', '2026-2027')
+            ->where('ue1.season', '2026')
             ->select([
                 DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                 DB::raw('COALESCE(ue1.ats_series,  "") as ats_series'),
@@ -723,14 +723,14 @@ $teamStats[$teamName] = $baseQuery
             ->orderBy('ue1.game_date', 'asc')
             ->get();
 
-        // Game log (SU/PF-PA/LINE/ROLE/OU): strictly season = 2026-2027.
+        // Game log (SU/PF-PA/LINE/ROLE/OU): strictly season = 2026.
         $teamStats[$teamName] = DB::table('upcoming_events as ue1')
             ->leftJoin('upcoming_events as ue2', function ($join) {
                 $join->on('ue1.event_id', '=', 'ue2.event_id')
                      ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
             })
             ->where('ue1.team_id', $teamId)
-            ->where('ue1.season', '2026-2027')
+            ->where('ue1.season', '2026')
             ->select([
                 DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                 DB::raw('COALESCE(ue1.su,    "") as straight_up_result'),

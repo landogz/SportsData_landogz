@@ -308,20 +308,20 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="crimson-yellow-crimson-red-table">
     <div class="border-crimson-yellow-crimson-red-outline-header">
         <div>
-            <h6>RUSH: @auth 111 @else 🔒 @endauth</h6>
-            <h6>OYPR: @auth 4.3 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 222 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth {{ $situational["rush_off"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>OYPR: @auth {{ $situational["oypr"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>PASS: @auth {{ $situational["pass_off"] ?? '-' }} @else 🔒 @endauth</h6>
         </div>
 
         <div>
             <h6>KANSAS CITY CHIEFS • AFC WEST</h6>
-            <small>2024 • 15-2 | 1st • Win Total: 11.5</small>
+            <small>{{ $situational["wins"] ?? 0 }}-{{ $situational["losses"] ?? 0 }}  •  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  •  Rank #{{ $situational["ranking"] }}@endif</small>
         </div>
 
         <div>
-            <h6>RUSH: @auth 127 @else 🔒 @endauth</h6>
-            <h6>DYPR: @auth 4.9 @else 🔒 @endauth</h6>
-            <h6>PASS: @auth 186 @else 🔒 @endauth</h6>
+            <h6>RUSH: @auth {{ $situational["rush_def"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>DYPR: @auth {{ $situational["dypr"] ?? '-' }} @else 🔒 @endauth</h6>
+            <h6>PASS: @auth {{ $situational["pass_def"] ?? '-' }} @else 🔒 @endauth</h6>
         </div>
     </div>
 
