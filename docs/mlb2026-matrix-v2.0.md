@@ -51,11 +51,13 @@ Production board (Phase 2): `/mlb2026`
 | CH-3 | ~~Division standings hover~~ — implemented on Division View header bars |
 | CH-4 | Full sidecar polish (animation, black streak boxes) |
 | CH-5 | $Moves polish — **partial**: indented pill headers, section hovers, foe W-L tooltip, plateau `!` badge |
+| CH-6 | **Pokieman / 2nd Half Reverse** — pathway live on `$Moves` RH button; shared admin auto-reverse ledger still open — `docs/mlb2026-pokieman-inverse.md` |
 
 ## Open knobs (pending Mjr + Rolan)
 
 - **Zero-foe conviction**: color threshold when foe conviction = 0
 - **MRT stop rule**: stop at first vs highest qualifying streak (current: highest)
+- **Pokieman nav placement**: `$Moves` sibling tab vs separate route (lock before build)
 
 ## Key files
 

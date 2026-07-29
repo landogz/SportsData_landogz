@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokieman — MLB 2026 Matrix Inverse</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .main-header {
+    background: linear-gradient(180deg, #111 0%, #1c1c1c 100%);
+    border-bottom: 3px solid #6b21a8;
+    padding: 0;
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 14px 24px;
+    gap: 12px;
+  }
+
+  .header-left { display: flex; flex-direction: column; gap: 4px; }
+  .header-left .yday { font-size: 12px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+  .header-left .date { font-size: 20px; font-weight: 700; color: #fff; }
+
+  .header-logo {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .logo-badge {
+    background: radial-gradient(circle, #6b21a8, #3b0764);
+    border: 2px solid #a855f7;
+    border-radius: 50%;
+    width: 64px; height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 0 20px rgba(168,85,247,0.5);
+  }
+  .logo-title {
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    color: #a855f7; text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  }
+  .wl-label { font-size: 11px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+  .wl-boxes {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .wl-box {
+    width: 44px; height: 32px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: #fff;
+    background: #222;
+  }
+  .wl-box.wins { border-color: #a855f7; color: #a855f7; }
+  .wl-box.losses { border-color: #ef4444; color: #ef4444; }
+  .wl-sep { color: #666; font-size: 18px; font-weight: 300; }
+  .wl-ytd { font-size: 10px; color: #888; text-align: right; }
+
+  /* ── PAGE TITLE BAR ── */
+  .page-title-bar {
+    background: linear-gradient(90deg, #3b0764, #6b21a8, #3b0764);
+    padding: 10px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .page-title-bar h1 {
+    font-size: 18px; font-weight: 900; letter-spacing: 3px;
+    color: #fff; text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(168,85,247,0.8);
+  }
+  .page-title-bar .subtitle {
+    font-size: 12px; color: #d8b4fe; letter-spacing: 1px;
+  }
+  .inverse-badge {
+    background: #a855f7;
+    color: #fff;
+    font-size: 10px; font-weight: 800;
+    padding: 4px 10px; border-radius: 20px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: #111;
+    border-bottom: 1px solid #333;
+    padding: 0 24px;
+    display: flex; gap: 0;
+  }
+  .nav-tab {
+    padding: 10px 20px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: #888; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-tab.active { color: #a855f7; border-bottom-color: #a855f7; }
+  .nav-tab:hover { color: #d8b4fe; }
+
+  /* ── ALERT BANNER ── */
+  .alert-banner {
+    background: linear-gradient(90deg, #1a0a2e, #2d1458, #1a0a2e);
+    border-top: 1px solid #6b21a8;
+    border-bottom: 1px solid #6b21a8;
+    padding: 8px 24px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: #d8b4fe;
+  }
+  .alert-banner .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #a855f7;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* ── MAIN CONTENT ── */
+  .content { padding: 0 0 40px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: grid;
+    grid-template-columns: 120px 100px 120px 1fr 140px 140px 100px 60px;
+    align-items: center;
+    padding: 10px 24px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; color: #ddd;
+    text-transform: uppercase;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 13px; font-weight: 900;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 0 2px;
+    color: #fff;
+  }
+
+  /* ── POKIEMAN GOOD (was Bad in Matrix) ── */
+  .poki-good-header {
+    background: linear-gradient(90deg, #6b21a8, #7c3aed, #6b21a8);
+    margin-top: 16px;
+  }
+  .poki-good-label { color: #e9d5ff; }
+
+  /* ── POKIEMAN BAD (was Good in Matrix) ── */
+  .poki-bad-header {
+    background: linear-gradient(90deg, #1e3a5f, #1d4ed8, #1e3a5f);
+    margin-top: 24px;
+  }
+  .poki-bad-label { color: #bfdbfe; }
+
+  /* ── DIRTY WHITE BALLS (misc) ── */
+  .dwb-header {
+    background: linear-gradient(90deg, #292524, #44403c, #292524);
+    margin-top: 24px;
+  }
+  .dwb-label { color: #d6d3d1; }
+
+  /* ── TEAM ROWS ── */
+  .team-row {
+    display: grid;
+    grid-template-columns: 120px 100px 120px 1fr 140px 140px 100px 60px;
+    align-items: center;
+    padding: 14px 24px;
+    border-bottom: 1px solid #2a2a2a;
+    transition: background 0.15s;
+  }
+  .team-row:hover { background: rgba(168,85,247,0.05); }
+
+  .team-cell {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .team-logo {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #333;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .team-name { font-size: 10px; color: #aaa; text-align: center; }
+
+  .stat-cell { text-align: center; }
+  .stat-value { font-size: 14px; font-weight: 600; color: #fff; }
+  .stat-sub { font-size: 10px; color: #888; margin-top: 2px; }
+
+  /* conviction badges */
+  .conviction {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    margin: 0 auto;
+  }
+  .conv-poki-good { background: #6b21a8; color: #e9d5ff; border: 2px solid #a855f7; }
+  .conv-poki-bad  { background: #1d4ed8; color: #bfdbfe; border: 2px solid #60a5fa; }
+  .conv-dwb       { background: #44403c; color: #d6d3d1; border: 2px solid #78716c; }
+
+  /* icon column */
+  .icon-cell { display: flex; justify-content: center; }
+  .money-icon { font-size: 24px; }
+
+  /* series MRT cell */
+  .series-mrt {
+    font-size: 13px; font-weight: 600;
+    color: #fff; text-align: center;
+  }
+  .series-mrt span { font-size: 10px; color: #888; display: block; }
+
+  /* ── ADMIN PANEL ── */
+  .admin-panel {
+    margin: 32px 24px 0;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .admin-header {
+    background: #1e1e1e;
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #333;
+  }
+  .admin-header h3 {
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: #a855f7;
+  }
+  .admin-note {
+    font-size: 11px; color: #666;
+    background: #0a0a0a; padding: 3px 10px; border-radius: 20px;
+    border: 1px solid #222;
+  }
+  .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: #222;
+  }
+  .admin-stat {
+    background: #111;
+    padding: 16px 20px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .admin-stat-label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+  .admin-stat-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .admin-box {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 15px; font-weight: 700;
+    min-width: 40px; text-align: center;
+  }
+  .admin-box.w { background: #14532d; color: #4ade80; border: 1px solid #166534; }
+  .admin-box.l { background: #7f1d1d; color: #f87171; border: 1px solid #991b1b; }
+  .admin-vs { color: #555; font-size: 12px; }
+
+  /* ── FOOTER NOTE ── */
+  .footer-note {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px; color: #555;
+    border-top: 1px solid #222;
+    margin-top: 32px;
+  }
+  .footer-note strong { color: #a855f7; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- MAIN HEADER -->
+<div class="main-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="yday">Y'Day</span>
+      <span class="date">07/29</span>
+    </div>
+    <div class="header-logo">
+      <div class="logo-badge">🎮</div>
+      <div class="logo-title">SportsData Odds</div>
+    </div>
+    <div class="header-right">
+      <span class="wl-label">Pokieman W-L</span>
+      <div class="wl-boxes">
+        <div class="wl-box wins">7</div>
+        <span class="wl-sep">–</span>
+        <div class="wl-box losses">3</div>
+      </div>
+      <span class="wl-ytd">YTD 2026 • 2nd Half</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE TITLE BAR -->
+<div class="page-title-bar">
+  <div>
+    <h1>🎮 Pokieman</h1>
+    <div class="subtitle">MLB 2026 Matrix — Inverse Intelligence Page</div>
+  </div>
+  <div class="inverse-badge">100% Inverse of Matrix</div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab active">Core Values</div>
+  <div class="nav-tab">Streaks (MRT)</div>
+</div>
+
+<!-- ALERT BANNER -->
+<div class="alert-banner">
+  <div class="pulse"></div>
+  <span>⚡ Auto-populated from Money Moves admin — entries reverse automatically. No separate data entry required.</span>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ══════════════════════════════════════════
+       POKIEMAN GOOD — (was Matrix Bad)
+  ══════════════════════════════════════════ -->
+  <div class="section-header poki-good-header">
+    <div style="grid-column:1/-1; display:flex; align-items:center; justify-content:space-between;">
+      <div class="section-label poki-good-label">🟣 Pokieman Good &nbsp;<span style="font-size:11px;font-weight:400;color:#c084fc;">(Inverse of Matrix Bad)</span></div>
+      <div style="font-size:11px;color:#c084fc;">The teams that were LOSING in the Matrix → NOW our plays</div>
+    </div>
+  </div>
+
+  <!-- Column headers -->
+  <div class="section-header" style="background:#0f0a1a; border-bottom:1px solid #2a2a2a; padding-top:6px; padding-bottom:6px;">
+    <div style="text-align:center;">Line</div>
+    <div style="text-align:center;">Day Week</div>
+    <div style="text-align:center;">Site Day</div>
+    <div style="text-align:center;">The Good</div>
+    <div style="text-align:center;">Series MRT</div>
+    <div style="text-align:center;">Series Site</div>
+    <div style="text-align:center;">Line</div>
+    <div></div>
+  </div>
+
+  <!-- Row 1 — Pirates (was Bad in Matrix, now Pokieman Good) -->
+  <div class="team-row">
+    <div class="team-cell">
+      <div class="team-logo">⚾</div>
+      <div class="team-name">Pirates</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">+145</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">6-10</div>
+      <div class="stat-sub">Day Week</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">2-6 Aw</div>
+      <div class="stat-sub">Site Day</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">14-20 Game Two</div>
+    </div>
+    <div class="series-mrt">
+      0-5
+      <span>Series MRT</span>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">5-11 Aw G2</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">+145</div></div>
+    <div class="icon-cell"><div class="conviction conv-poki-good">–8</div></div>
+  </div>
+
+  <!-- Row 2 — Orioles -->
+  <div class="team-row">
+    <div class="team-cell">
+      <div class="team-logo">🐦</div>
+      <div class="team-name">Orioles</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">-125</div></div>
+    <div class="stat-cell">
+      <div class="stat-value">2-12</div>
+      <div class="stat-sub">Day Week</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">0-6 Hm</div>
+      <div class="stat-sub">Site Day</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">12-22 Game Two</div></div>
+    <div class="series-mrt">2-1<span>Series MRT</span></div>
+    <div class="stat-cell"><div class="stat-value">7-10 Hm G2</div></div>
+    <div class="stat-cell"><div class="stat-value">-125</div></div>
+    <div class="icon-cell"><div class="conviction conv-poki-good">–10</div></div>
+  </div>
+
+  <!-- Row 3 — Athletics -->
+  <div class="team-row">
+    <div class="team-cell">
+      <div class="team-logo">🐘</div>
+      <div class="team-name">Athletics</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">+110</div></div>
+    <div class="stat-cell">
+      <div class="stat-value">5-11</div>
+      <div class="stat-sub">Day Week</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">2-6 Hm</div>
+      <div class="stat-sub">Site Day</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">15-19 Game Two</div></div>
+    <div class="series-mrt">2-10<span>Series MRT</span></div>
+    <div class="stat-cell"><div class="stat-value">5-11 Hm G2</div></div>
+    <div class="stat-cell"><div class="stat-value">+110</div></div>
+    <div class="icon-cell"><div class="conviction conv-poki-good">–9</div></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       POKIEMAN BAD — (was Matrix Good)
+  ══════════════════════════════════════════ -->
+  <div class="section-header poki-bad-header" style="margin-top:28px;">
+    <div style="grid-column:1/-1; display:flex; align-items:center; justify-content:space-between;">
+      <div class="section-label poki-bad-label">🔵 Pokieman Bad &nbsp;<span style="font-size:11px;font-weight:400;color:#93c5fd;">(Inverse of Matrix Good)</span></div>
+      <div style="font-size:11px;color:#93c5fd;">The teams WINNING in the Matrix → Pokieman fades them</div>
+    </div>
+  </div>
+
+  <!-- Column headers -->
+  <div class="section-header" style="background:#070d1a; border-bottom:1px solid #2a2a2a; padding-top:6px; padding-bottom:6px;">
+    <div style="text-align:center;">Line</div>
+    <div style="text-align:center;">Day Week</div>
+    <div style="text-align:center;">Site Day</div>
+    <div style="text-align:center;">The Bad</div>
+    <div style="text-align:center;">Series MRT</div>
+    <div style="text-align:center;">Series Site</div>
+    <div style="text-align:center;">Line</div>
+    <div></div>
+  </div>
+
+  <!-- Row — Tigers (was Good in Matrix, now Pokieman Bad) -->
+  <div class="team-row">
+    <div class="team-cell">
+      <div class="team-logo">🐯</div>
+      <div class="team-name">Tigers</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">-135</div></div>
+    <div class="stat-cell">
+      <div class="stat-value">9-5</div>
+      <div class="stat-sub">Day Week</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">6-1 Hm</div>
+      <div class="stat-sub">Site Day</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">16-17 | 4-11 G2</div></div>
+    <div class="series-mrt">3-5<span>Series MRT</span></div>
+    <div class="stat-cell"><div class="stat-value">9-8 Hm G2</div></div>
+    <div class="stat-cell"><div class="stat-value">-135</div></div>
+    <div class="icon-cell"><div class="conviction conv-poki-bad">+6</div></div>
+  </div>
+
+  <!-- Row — Nationals -->
+  <div class="team-row">
+    <div class="team-cell">
+      <div class="team-logo">🦅</div>
+      <div class="team-name">Nationals</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">+120</div></div>
+    <div class="stat-cell">
+      <div class="stat-value">6-10 | 1-5</div>
+      <div class="stat-sub">Day Week</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value">1-7 Aw</div>
+      <div class="stat-sub">Site Day</div>
+    </div>
+    <div class="stat-cell"><div class="stat-value">18-16 Game Two</div></div>
+    <div class="series-mrt">2-1<span>Series MRT</span></div>
+    <div class="stat-cell"><div class="stat-value">9-8 Aw G2</div></div>
+    <div class="stat-cell"><div class="stat-value">+120</div></div>
+    <div class="icon-cell"><div class="conviction conv-poki-bad">+4</div></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       DIRTY WHITE BALLS INVERSE — misc
+  ══════════════════════════════════════════ -->
+  <div class="section-header dwb-header" style="margin-top:28px;">
+    <div style="grid-column:1/-1; display:flex; align-items:center; justify-content:space-between;">
+      <div class="section-label dwb-label">⚫ Pokieman DWB &nbsp;<span style="font-size:11px;font-weight:400;color:#a8a29e;">(Inverse of Dirty White Balls)</span></div>
+      <div style="font-size:11px;color:#a8a29e;">1 Good + 1 Bad qualifier — mirrored</div>
+    </div>
+  </div>
+
+  <!-- Column headers -->
+  <div class="section-header" style="background:#0c0a09; border-bottom:1px solid #2a2a2a; padding-top:6px; padding-bottom:6px;">
+    <div style="text-align:center;">Line</div>
+    <div style="text-align:center;">Day Week</div>
+    <div style="text-align:center;">Site Day</div>
+    <div style="text-align:center;">Mixed</div>
+    <div style="text-align:center;">Series MRT</div>
+    <div style="text-align:center;">Series Site</div>
+    <div style="text-align:center;">Line</div>
+    <div></div>
+  </div>
+
+  <div class="empty-state">No Pokieman DWB entries today — auto-populates from Money Moves admin</div>
+
+
+  <!-- ══════════════════════════════════════════
+       ADMIN PANEL
+  ══════════════════════════════════════════ -->
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h3>🎮 Pokieman Grading Admin</h3>
+      <div class="admin-note">Auto-inverse of Money Moves entries — no separate input needed</div>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-stat">
+        <div class="admin-stat-label">Daily</div>
+        <div class="admin-stat-row">
+          <div class="admin-box w">3</div>
+          <div class="admin-vs">–</div>
+          <div class="admin-box l">1</div>
+        </div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-label">Weekly</div>
+        <div class="admin-stat-row">
+          <div class="admin-box w">7</div>
+          <div class="admin-vs">–</div>
+          <div class="admin-box l">4</div>
+        </div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-label">YTD 2026</div>
+        <div class="admin-stat-row">
+          <div class="admin-box w">31</div>
+          <div class="admin-vs">–</div>
+          <div class="admin-box l">19</div>
+        </div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-label">2nd Half</div>
+        <div class="admin-stat-row">
+          <div class="admin-box w">7</div>
+          <div class="admin-vs">–</div>
+          <div class="admin-box l">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<div class="footer-note">
+  <strong>Pokieman</strong> is the 100% inverse of the MLB 2026 Matrix Money Moves page. 
+  All entries auto-populate from the shared Money Moves admin pipeline. 
+  Matrix WIN = Pokieman LOSS &nbsp;•&nbsp; Matrix LOSS = Pokieman WIN.
+  <br><br>
+  Format mirrors NFL inverse model • WNBA 2nd half application → Job Jar 👀
+</div>
+
+</body>
+</html>

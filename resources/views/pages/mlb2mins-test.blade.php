@@ -856,7 +856,10 @@ button.wl-cell:active{transform:scale(.96)}
 #qual-foe-tip-portal .tooltip-row{display:flex;justify-content:space-between;gap:20px;padding:2px 0;border-bottom:1px solid #f0ece6}
 #qual-foe-tip-portal .tooltip-cat{color:var(--text2)}
 .qual-foe-hover:hover .hover-tooltip,.qual-foe-hover.tooltip-open .hover-tooltip{display:none!important}
-.money-moves-sub{flex-wrap:wrap;gap:8px}
+.money-moves-sub{
+  flex-wrap:wrap;gap:8px;
+  justify-content:flex-start;
+}
 .qual-grading-toggle{
   display:inline-flex;align-items:center;gap:6px;
   padding:4px 14px;border-radius:12px;font-size:11px;font-weight:600;
@@ -865,8 +868,84 @@ button.wl-cell:active{transform:scale(.96)}
 }
 .qual-grading-toggle:hover{border-color:var(--brown)}
 .qual-grading-toggle-state{color:var(--gold);font-weight:700}
+.money-moves-sub-end{
+  margin-left:auto;
+  display:flex;align-items:center;gap:8px;
+  flex:0 0 auto;
+}
+.btn-2nd-half-reverse{
+  appearance:none;border:1.5px solid #6b21a8;
+  background:linear-gradient(90deg,#3b0764,#6b21a8);
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;
+  text-transform:uppercase;border-radius:12px;
+  padding:6px 14px;min-height:32px;cursor:pointer;
+  white-space:nowrap;box-shadow:0 0 12px rgba(168,85,247,.28);
+}
+.btn-2nd-half-reverse:hover{filter:brightness(1.08)}
+.btn-2nd-half-reverse.is-active{
+  background:#111;border-color:#a855f7;color:#e9d5ff;
+}
+.poki-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:10px 20px 0;padding:10px 14px;
+  background:linear-gradient(90deg,#3b0764,#6b21a8,#3b0764);
+  border-radius:10px;color:#fff;
+}
+.poki-banner h2{
+  margin:0;font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+}
+.poki-banner p{margin:2px 0 0;font-size:11px;color:#d8b4fe}
+.poki-banner-badge{
+  background:#a855f7;color:#fff;font-size:10px;font-weight:800;
+  padding:4px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;
+}
+.poki-alert{
+  margin:8px 20px 0;padding:8px 14px;
+  background:linear-gradient(90deg,#1a0a2e,#2d1458,#1a0a2e);
+  border:1px solid #6b21a8;border-radius:8px;
+  font-size:11px;color:#d8b4fe;
+}
+#qualContent.qual-content--pokieman .qual-section--poki-good .wd-head--qual{
+  background:linear-gradient(90deg,#6b21a8,#7c3aed,#6b21a8);
+  border-color:#a855f7;
+}
+#qualContent.qual-content--pokieman .qual-section--poki-good .wd-title,
+#qualContent.qual-content--pokieman .qual-section--poki-good .wd-dove{color:#f3e8ff}
+#qualContent.qual-content--pokieman .qual-section--poki-good .qs-btn{
+  color:#f3e8ff;border-color:rgba(255,255,255,.45);
+}
+#qualContent.qual-content--pokieman .qual-section--poki-good .qs-btn.active{
+  background:rgba(255,255,255,.2);border-color:#fff;color:#fff;
+}
+#qualContent.qual-content--pokieman .qual-section--poki-bad .wd-head--qual{
+  background:linear-gradient(90deg,#1e3a5f,#1d4ed8,#1e3a5f);
+  border-color:#60a5fa;
+}
+#qualContent.qual-content--pokieman .qual-section--poki-bad .wd-title,
+#qualContent.qual-content--pokieman .qual-section--poki-bad .wd-dove{color:#dbeafe}
+#qualContent.qual-content--pokieman .qual-section--poki-bad .qs-btn{
+  color:#dbeafe;border-color:rgba(255,255,255,.5);
+}
+#qualContent.qual-content--pokieman .qual-section--poki-bad .qs-btn.active{
+  background:rgba(255,255,255,.22);border-color:#fff;color:#fff;
+}
+#qualContent.qual-content--pokieman .team-row.row-poki-good{
+  border-left:3px solid #a855f7;
+}
+#qualContent.qual-content--pokieman .team-row.row-poki-bad{
+  border-left:3px solid #60a5fa;
+}
 .qual-ml-notice{color:var(--text2);font-size:11px;flex:1 1 100%;text-align:center;padding:4px 0}
-@media (min-width:769px){.qual-ml-notice{flex:1 1 auto;text-align:right;padding:0}}
+@media (min-width:769px){
+  .qual-ml-notice{flex:1 1 auto;text-align:left;padding:0}
+}
+@media (max-width:560px){
+  .money-moves-sub-end{margin-left:0;width:100%}
+  .btn-2nd-half-reverse{width:100%}
+  .poki-banner{margin:10px 12px 0}
+  .poki-alert{margin:8px 12px 0}
+}
 .ac-money{font-size:var(--matrix-wl-money-font);font-weight:700;color:var(--gold);text-align:center;margin-top:6px;font-family:'Barlow Condensed',sans-serif}
 .grading-board{
   margin:12px 20px 14px;
@@ -1799,6 +1878,15 @@ button.wl-cell:active{transform:scale(.96)}
       Grading Admin <span class="qual-grading-toggle-state" id="qualGradingAdminState">Open</span>
     </button>
     <span class="qual-ml-notice">Teams with ML -225 or greater are auto-disqualified</span>
+    <div class="money-moves-sub-end">
+      <button
+        type="button"
+        class="btn-2nd-half-reverse"
+        id="btn2ndHalfReverse"
+        onclick="toggleMoneyMovesReverse()"
+        aria-pressed="false"
+      >2nd Half Reverse</button>
+    </div>
   </div>
   <div class="grading-board hidden" id="qualGradingBoard">
     <div class="grading-board-head">
@@ -1821,7 +1909,7 @@ button.wl-cell:active{transform:scale(.96)}
 <script>
 window.__MLB2MINS_TEST__ = @json($mlb2minsTestData ?? ['games' => []]);
 </script>
-<script src="/js/modules/mlb2mins-test-board.js?v=69"></script>
+<script src="/js/modules/mlb2mins-test-board.js?v=70"></script>
 </div>
 </body>
 </html>

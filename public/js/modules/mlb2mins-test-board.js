@@ -1684,7 +1684,40 @@ const MONEY_MOVES_EMPTY={
   good:'No White Dove Qualifiers Today',
   bad:'No White Dove Qualifiers Today',
   misc:'No Dirty White Balls Today — Clean Slate ✓',
+  pokiGood:'No Pokieman Good plays today (Matrix Bad is empty)',
+  pokiBad:'No Pokieman Bad fades today (Matrix Good is empty)',
 };
+/** matrix = standard $Moves · pokieman = 2nd Half Reverse (white↔black) */
+let moneyMovesMode='matrix';
+
+function isMoneyMovesReverse(){
+  return moneyMovesMode==='pokieman';
+}
+
+function syncMoneyMovesReverseButton(){
+  const btn=document.getElementById('btn2ndHalfReverse');
+  if(!btn)return;
+  const reverse=isMoneyMovesReverse();
+  btn.classList.toggle('is-active',reverse);
+  btn.setAttribute('aria-pressed',reverse?'true':'false');
+  btn.textContent=reverse?'Back to $Moves':'2nd Half Reverse';
+}
+
+function setMoneyMovesMode(mode){
+  moneyMovesMode=(mode==='pokieman')?'pokieman':'matrix';
+  syncMoneyMovesReverseButton();
+  if(currentPage==='qualifications'){
+    buildMoneyMovesPage();
+    requestAnimationFrame(updateStickyLayout);
+  }
+}
+
+function toggleMoneyMovesReverse(){
+  setMoneyMovesMode(isMoneyMovesReverse()?'matrix':'pokieman');
+}
+
+window.setMoneyMovesMode=setMoneyMovesMode;
+window.toggleMoneyMovesReverse=toggleMoneyMovesReverse;
 const QUAL_CAT_KEYS=['dayWk','siteDy','gameNum','serMRT','serSite'];
 const QUAL_CAT_LABELS=['Day/Week','Site Day','Game Number','Series MRT','Series Site'];
 const QUAL_STAKE=100;
@@ -2269,12 +2302,14 @@ function qualRowDayWeekLabel(entry){
   return qualViewDayLabel();
 }
 
-function renderMoneyMovesRow(entry,mode,section){
+function renderMoneyMovesRow(entry,mode,section,opts){
+  opts=opts||{};
   const {team,ml,dayWk,siteDy,serMRT,serSite}=entry;
   const vals=[dayWk,siteDy,entry.gameNum,serMRT,serSite];
   const ctx=rowStatCtx(vals,mode);
-  const rowClass=section==='pure'?'row-pure':section==='good'?'row-orange':section==='bad'?'row-pink':'';
-  const playKind=section==='bad'?'foe':'team';
+  const metricSection=opts.metricSection||section;
+  const playKind=opts.playKind!=null?opts.playKind:(section==='bad'?'foe':'team');
+  const rowClass=opts.rowClass||(section==='pure'?'row-pure':section==='good'?'row-orange':section==='bad'?'row-pink':'');
   const adminMark=entry.adminOverride?' data-admin-override="1"':'';
   return `<div class="team-row grid-qual ${rowClass}" data-team-id="${escapeHtml(team)}"${adminMark}>
     ${teamLogoCell(team,TEAMS[team]?.name)}
@@ -2282,7 +2317,7 @@ function renderMoneyMovesRow(entry,mode,section){
     <div class="team-cell">${escapeHtml(qualRowDayWeekLabel(entry))}</div>
     <div class="team-cell stat-val">${formatStatCell(siteDy,ctx,1)}</div>
     ${formatQualFoeCell(entry,mode)}
-    <div class="game-desc qual-good-col">${formatQualMetricCell(entry,section,mode)}</div>
+    <div class="game-desc qual-good-col">${formatQualMetricCell(entry,metricSection,mode)}</div>
     <div class="team-cell">${formatStatCell(serMRT,ctx,3)}</div>
     <div class="team-cell stat-val">${formatStatCell(serSite,ctx,4)}</div>
     ${qualPlayTeamCell(entry,playKind)}
@@ -2391,6 +2426,7 @@ function renderDwbCard(entry,mode){
 function buildMoneyMovesPage(){
   const content=document.getElementById('qualContent');
   if(!content)return;
+  const reverse=isMoneyMovesReverse();
   let html='';
 
   const qualDb=runtimeMlbData.qualifications||{};
@@ -2411,53 +2447,126 @@ function buildMoneyMovesPage(){
   const goodIcon='<span class="wd-dove" aria-hidden="true">\uD83D\uDD4A</span>';
   const badIcon='<span class="wd-dove wd-dove--white" aria-hidden="true">\uD83D\uDD4A</span>';
 
-  html+=`<div class="qual-section qual-section--pure">
-    ${qualSectionHead('Pure Doves','wd-head--pure',pureIconL,pureIconR,'pure',pureTeams.length>0)}
-    <p class="pure-dove-note">Dual qualifier: play ON the team listed. Grades as one play but counts twice on the scoreboard (double $Money / double loss).</p>
-    ${qualTableStart}
-    ${qualTableHeader('pure',pureMode)}`;
-  if(!pureTeams.length){
-    html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.pure}</div>`;
-  }else{
-    pureTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,pureMode,'pure');});
-  }
-  html+=`${qualTableEnd}</div>`;
+  if(reverse){
+    html+=`<div class="poki-banner">
+      <div>
+        <h2>\uD83C\uDFAE Pokieman</h2>
+        <p>2nd Half Reverse — inverse of Matrix $Moves</p>
+      </div>
+      <span class="poki-banner-badge">100% Inverse</span>
+    </div>
+    <div class="poki-alert">Matrix Bad \u2192 Pokieman Good (play them). Matrix Good \u2192 Pokieman Bad (fade them). Same board, opposite actions.</div>`;
 
-  html+=`<div class="qual-section qual-section--good">
-    ${qualSectionHead('White Doves \u2014 The Good','wd-head--good',goodIcon,'','good',goodTeams.length>0)}
-    ${qualTableStart}
-    ${qualTableHeader('good',goodMode)}`;
-  if(!goodTeams.length){
-    html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.good}</div>`;
-  }else{
-    goodTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,goodMode,'good');});
-  }
-  html+=`${qualTableEnd}</div>`;
+    // Pokieman Good = Matrix Bad teams, but play ON the team (opposite action)
+    html+=`<div class="qual-section qual-section--poki-good">
+      ${qualSectionHead('Pokieman Good \u2014 Inverse of Black Doves','wd-head--bad',badIcon,'','bad',badTeams.length>0)}
+      <p class="pure-dove-note">Was Black / Bad on Matrix \u2192 now the play. Opposite action.</p>
+      ${qualTableStart}
+      ${qualTableHeader('bad',badMode)}`;
+    if(!badTeams.length){
+      html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.pokiGood}</div>`;
+    }else{
+      badTeams.forEach(entry=>{
+        html+=renderMoneyMovesRow(entry,badMode,'bad',{
+          metricSection:'bad',
+          playKind:'team',
+          rowClass:'row-poki-good',
+        });
+      });
+    }
+    html+=`${qualTableEnd}</div>`;
 
-  html+=`<div class="qual-section qual-section--bad">
-    ${qualSectionHead('Black Doves \u2014 The Bad','wd-head--bad','',badIcon,'bad',badTeams.length>0)}
-    ${qualTableStart}
-    ${qualTableHeader('bad',badMode)}`;
-  if(!badTeams.length){
-    html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.bad}</div>`;
-  }else{
-    badTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,badMode,'bad');});
-  }
-  html+=`${qualTableEnd}</div>`;
+    // Pokieman Bad = Matrix Good teams, fade them (play foe)
+    html+=`<div class="qual-section qual-section--poki-bad">
+      ${qualSectionHead('Pokieman Bad \u2014 Inverse of White Doves','wd-head--good',goodIcon,'','good',goodTeams.length>0)}
+      <p class="pure-dove-note">Was White / Good on Matrix \u2192 Pokieman fades them. Opposite action.</p>
+      ${qualTableStart}
+      ${qualTableHeader('good',goodMode)}`;
+    if(!goodTeams.length){
+      html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.pokiBad}</div>`;
+    }else{
+      goodTeams.forEach(entry=>{
+        html+=renderMoneyMovesRow(entry,goodMode,'good',{
+          metricSection:'good',
+          playKind:'foe',
+          rowClass:'row-poki-bad',
+        });
+      });
+    }
+    html+=`${qualTableEnd}</div>`;
 
-  html+=`<div class="dwb-section dwb-section--boys">
-    <div class="dwb-head">\uD83E\uDD37 Dirty White Balls <span style="font-weight:400;font-size:12px;margin-left:8px">1 Good + 1 Bad \u2014 you decide</span></div>
-    <div class="qual-dwb-grid">`;
-  if(!dwbTeams.length){
-    html+=`<div class="no-qual" style="grid-column:1/-1">${MONEY_MOVES_EMPTY.misc}</div>`;
+    html+=`<div class="qual-section qual-section--pure">
+      ${qualSectionHead('Pure Doves (unchanged duals)','wd-head--pure',pureIconL,pureIconR,'pure',pureTeams.length>0)}
+      <p class="pure-dove-note">Duals stay duals on reverse — still grade both sides.</p>
+      ${qualTableStart}
+      ${qualTableHeader('pure',pureMode)}`;
+    if(!pureTeams.length){
+      html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.pure}</div>`;
+    }else{
+      pureTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,pureMode,'pure');});
+    }
+    html+=`${qualTableEnd}</div>`;
+
+    html+=`<div class="dwb-section dwb-section--boys">
+      <div class="dwb-head">\uD83E\uDD37 Dirty White Balls <span style="font-weight:400;font-size:12px;margin-left:8px">Still 1 Good + 1 Bad \u2014 you decide</span></div>
+      <div class="qual-dwb-grid">`;
+    if(!dwbTeams.length){
+      html+=`<div class="no-qual" style="grid-column:1/-1">${MONEY_MOVES_EMPTY.misc}</div>`;
+    }else{
+      dwbTeams.forEach(entry=>{html+=renderDwbCard(entry,miscMode);});
+    }
+    html+=`</div></div>`;
   }else{
-    dwbTeams.forEach(entry=>{html+=renderDwbCard(entry,miscMode);});
+    html+=`<div class="qual-section qual-section--pure">
+      ${qualSectionHead('Pure Doves','wd-head--pure',pureIconL,pureIconR,'pure',pureTeams.length>0)}
+      <p class="pure-dove-note">Dual qualifier: play ON the team listed. Grades as one play but counts twice on the scoreboard (double $Money / double loss).</p>
+      ${qualTableStart}
+      ${qualTableHeader('pure',pureMode)}`;
+    if(!pureTeams.length){
+      html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.pure}</div>`;
+    }else{
+      pureTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,pureMode,'pure');});
+    }
+    html+=`${qualTableEnd}</div>`;
+
+    html+=`<div class="qual-section qual-section--good">
+      ${qualSectionHead('White Doves \u2014 The Good','wd-head--good',goodIcon,'','good',goodTeams.length>0)}
+      ${qualTableStart}
+      ${qualTableHeader('good',goodMode)}`;
+    if(!goodTeams.length){
+      html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.good}</div>`;
+    }else{
+      goodTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,goodMode,'good');});
+    }
+    html+=`${qualTableEnd}</div>`;
+
+    html+=`<div class="qual-section qual-section--bad">
+      ${qualSectionHead('Black Doves \u2014 The Bad','wd-head--bad','',badIcon,'bad',badTeams.length>0)}
+      ${qualTableStart}
+      ${qualTableHeader('bad',badMode)}`;
+    if(!badTeams.length){
+      html+=`<div class="no-qual">${MONEY_MOVES_EMPTY.bad}</div>`;
+    }else{
+      badTeams.forEach(entry=>{html+=renderMoneyMovesRow(entry,badMode,'bad');});
+    }
+    html+=`${qualTableEnd}</div>`;
+
+    html+=`<div class="dwb-section dwb-section--boys">
+      <div class="dwb-head">\uD83E\uDD37 Dirty White Balls <span style="font-weight:400;font-size:12px;margin-left:8px">1 Good + 1 Bad \u2014 you decide</span></div>
+      <div class="qual-dwb-grid">`;
+    if(!dwbTeams.length){
+      html+=`<div class="no-qual" style="grid-column:1/-1">${MONEY_MOVES_EMPTY.misc}</div>`;
+    }else{
+      dwbTeams.forEach(entry=>{html+=renderDwbCard(entry,miscMode);});
+    }
+    html+=`</div></div>`;
   }
-  html+=`</div></div>`;
 
   content.classList.toggle('qual-view-today',isViewingToday());
   content.classList.toggle('qual-view-yday',!isViewingToday());
+  content.classList.toggle('qual-content--pokieman',reverse);
   content.innerHTML=html;
+  syncMoneyMovesReverseButton();
   bindQualFoeHoverCells();
   bindQualFoeScrollHide();
   if(qualFoeTipActiveCell&&!document.getElementById('qualContent')?.contains(qualFoeTipActiveCell)){
@@ -2496,6 +2605,7 @@ function switchPage(page,el){
   if(page==='qualifications'){
     fetchGradingMetrics();
     ensureQualGradingBoardForView();
+    syncMoneyMovesReverseButton();
     buildMoneyMovesPage();
     qualBuilt=true;
   }
