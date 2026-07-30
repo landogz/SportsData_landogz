@@ -779,6 +779,14 @@ Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']
 Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
 Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
 Route::get('/bobos', [BoboController::class, 'index'])->name('bobos.index')->middleware('auth');
+Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
+    ->name('twominutes-4d.index')
+    ->middleware('auth');
+Route::prefix('api/v1/twominutes-4d')->middleware('auth')->name('api.v1.twominutes-4d.')->group(function () {
+    Route::post('/datatable', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'datatable'])->name('datatable');
+    Route::post('/import', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'import'])->name('import');
+    Route::get('/meta', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'meta'])->name('meta');
+});
 Route::get('/romper-lobby-marquee-photos', [\App\Http\Controllers\RomperLobby\RomperMarqueeHeroSettingsController::class, 'index'])
     ->name('romper-lobby.marquee-heroes')
     ->middleware('auth');

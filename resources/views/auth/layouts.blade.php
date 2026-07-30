@@ -735,6 +735,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('twominutes-4d.index') }}">
+              <i class="bi bi-table"></i>
+              <span>2MINS FROM 4D</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('fourcore_football') }}">
               <i class="bi bi-card-list"></i>
               <span>4 CORE FOOTBALL</span>
@@ -1040,7 +1046,7 @@
             '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
             '/email-list', '/home-settings', '/email-sender',
-            '/bobos', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
+            '/bobos', '/twominutes-4d', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
         ];
 
         routePatterns.forEach(function(pattern) {
