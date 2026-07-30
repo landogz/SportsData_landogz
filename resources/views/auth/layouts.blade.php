@@ -952,6 +952,147 @@
   <main id="main" class="main">
 
 @yield('content')
+
+{{-- Unified admin page headers (matches 2mins from 4D). Loaded after content so it wins over per-page styles. --}}
+<style>
+  #main .admin-page-header,
+  #main .page-header,
+  #main .t4d-header,
+  #main .bobo-header,
+  #main .rmh-header,
+  #main .ie-page-header,
+  #main .lc-header,
+  #main .pagetitle {
+    background: linear-gradient(135deg, #0b2545 0%, #15294d 100%) !important;
+    color: #fff !important;
+    padding: 1.35rem 0 !important;
+    margin-bottom: 1.25rem !important;
+    border-radius: 0 0 16px 16px !important;
+    border-left: 4px solid #ff6b2c !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #main .page-header::before,
+  #main .admin-page-header::before,
+  #main .ie-page-header::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  #main .lc-header {
+    margin-bottom: 0 !important;
+  }
+
+  #main .admin-page-header h1,
+  #main .page-header h1,
+  #main .page-header .page-title,
+  #main .t4d-header h1,
+  #main .bobo-header h1,
+  #main .rmh-header h1,
+  #main .ie-page-header h1,
+  #main .lc-header h1,
+  #main .pagetitle h1 {
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem) !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    color: #fff !important;
+    text-shadow: none !important;
+    line-height: 1.25 !important;
+  }
+
+  #main .page-header .page-title-icon,
+  #main .page-header .page-title i {
+    color: #ff6b2c !important;
+  }
+
+  #main .admin-page-header .breadcrumb,
+  #main .page-header .breadcrumb,
+  #main .t4d-header .breadcrumb,
+  #main .bobo-header .breadcrumb,
+  #main .rmh-header .breadcrumb,
+  #main .ie-page-header .breadcrumb,
+  #main .lc-header .breadcrumb,
+  #main .pagetitle .breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 0 0.4rem !important;
+    font-size: 0.8rem !important;
+    opacity: 1 !important;
+  }
+
+  #main .admin-page-header .breadcrumb-item a,
+  #main .page-header .breadcrumb-item a,
+  #main .t4d-header .breadcrumb-item a,
+  #main .bobo-header .breadcrumb-item a,
+  #main .rmh-header .breadcrumb-item a,
+  #main .ie-page-header .breadcrumb-item a,
+  #main .lc-header .breadcrumb-item a,
+  #main .pagetitle .breadcrumb-item a,
+  #main .lc-header .breadcrumb-item a.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none !important;
+  }
+
+  #main .admin-page-header .breadcrumb-item a:hover,
+  #main .page-header .breadcrumb-item a:hover,
+  #main .t4d-header .breadcrumb-item a:hover,
+  #main .bobo-header .breadcrumb-item a:hover,
+  #main .rmh-header .breadcrumb-item a:hover,
+  #main .ie-page-header .breadcrumb-item a:hover,
+  #main .lc-header .breadcrumb-item a:hover,
+  #main .pagetitle .breadcrumb-item a:hover {
+    color: #fff !important;
+  }
+
+  #main .admin-page-header .breadcrumb-item.active,
+  #main .page-header .breadcrumb-item.active,
+  #main .t4d-header .breadcrumb-item.active,
+  #main .bobo-header .breadcrumb-item.active,
+  #main .rmh-header .breadcrumb-item.active,
+  #main .ie-page-header .breadcrumb-item.active,
+  #main .lc-header .breadcrumb-item.active,
+  #main .pagetitle .breadcrumb-item.active,
+  #main .lc-header .breadcrumb-item.active.text-white {
+    color: #fff !important;
+    font-weight: 500 !important;
+  }
+
+  #main .admin-page-header .breadcrumb-item + .breadcrumb-item::before,
+  #main .page-header .breadcrumb-item + .breadcrumb-item::before,
+  #main .t4d-header .breadcrumb-item + .breadcrumb-item::before,
+  #main .bobo-header .breadcrumb-item + .breadcrumb-item::before,
+  #main .rmh-header .breadcrumb-item + .breadcrumb-item::before,
+  #main .ie-page-header .breadcrumb-item + .breadcrumb-item::before,
+  #main .lc-header .breadcrumb-item + .breadcrumb-item::before,
+  #main .pagetitle .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.45) !important;
+  }
+
+  #main .admin-page-header-sub,
+  #main .t4d-header > .container-fluid > p,
+  #main .page-header > .container-fluid > p,
+  #main .page-header > .p-2 > p {
+    margin: 0.5rem 0 0 !important;
+    opacity: 0.85 !important;
+    font-size: 0.95rem !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  #main .pagetitle {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  @media (min-width: 768px) {
+    #main .pagetitle {
+      padding-left: 1.5rem !important;
+      padding-right: 1.5rem !important;
+    }
+  }
+</style>
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->

@@ -6,15 +6,6 @@
 @endphp
 
 <style>
-  .t4d-header{
-    background:linear-gradient(135deg,#0b2545 0%,#15294d 100%);
-    color:#fff;padding:1.35rem 0;margin-bottom:1.25rem;
-    border-radius:0 0 16px 16px;border-left:4px solid #ff6b2c;
-  }
-  .t4d-header h1{font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:700;margin:0}
-  .t4d-header .breadcrumb{background:transparent;padding:0;margin:0 0 .4rem;font-size:.8rem}
-  .t4d-header .breadcrumb-item a{color:rgba(255,255,255,.7);text-decoration:none}
-  .t4d-header .breadcrumb-item.active{color:#fff}
   .t4d-card{
     background:#fff;border:1px solid #e5e7eb;border-radius:14px;
     box-shadow:0 2px 12px rgba(0,0,0,.06);padding:1.15rem 1.25rem;margin-bottom:1.1rem;
@@ -64,7 +55,7 @@
   }
 </style>
 
-<div class="t4d-header">
+<div class="admin-page-header t4d-header">
   <div class="container-fluid px-3 px-md-4">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -74,7 +65,7 @@
       </ol>
     </nav>
     <h1>2mins from 4D</h1>
-    <p class="mb-0 mt-2" style="opacity:.85;font-size:.95rem;">
+    <p class="admin-page-header-sub">
       Daily TXT import → DataTables. Premium view = pretty sorted board (Rot → Team → TC → Criteria#).
     </p>
   </div>

@@ -150,7 +150,7 @@
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
-<div class="bobo-header">
+<div class="admin-page-header bobo-header">
   <div class="container-fluid px-3 px-md-4">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">

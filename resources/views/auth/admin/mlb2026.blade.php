@@ -255,6 +255,15 @@
     }
 </style>
 
+@include('auth.partials.admin-page-header', [
+  'title' => 'MLB 2026 Admin',
+  'crumbs' => [
+    ['label' => 'Dashboard', 'url' => route('dashboard')],
+    ['label' => 'MLB 2026 Admin'],
+  ],
+  'subtitle' => 'Season stats, ATS boards, and admin tools for MLB 2026.',
+])
+
 <div class="container-fluid py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>

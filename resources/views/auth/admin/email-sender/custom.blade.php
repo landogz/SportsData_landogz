@@ -99,16 +99,15 @@
   .email-phone-board-modal .ec-pb-td .form-control-sm{min-width:2.5rem;}
 </style>
 
-<div class="pagetitle">
-  <h1>Custom Email Template Preview</h1>
-  <nav>
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-      <li class="breadcrumb-item"><a href="{{ route('email-sender.index') }}">Email Sender</a></li>
-      <li class="breadcrumb-item active">Custom Template Preview</li>
-    </ol>
-  </nav>
-</div>
+@include('auth.partials.admin-page-header', [
+  'title' => 'Custom Email Template Preview',
+  'crumbs' => [
+    ['label' => 'Dashboard', 'url' => route('dashboard')],
+    ['label' => 'Email Sender', 'url' => route('email-sender.index')],
+    ['label' => 'Custom Template Preview'],
+  ],
+  'subtitle' => 'Update fields to preview the custom email template live.',
+])
 
 <section class="section email-custom-wrap">
   <div class="email-custom-grid">

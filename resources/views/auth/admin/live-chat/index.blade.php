@@ -38,7 +38,7 @@
     .lc-msg-row.host-msg td { background: #f0fdf4; }
 </style>
 
-<div class="lc-header">
+<div class="admin-page-header lc-header">
     <div class="container-fluid px-4">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0" style="background:transparent;font-size:0.8rem;">

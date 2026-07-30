@@ -247,7 +247,7 @@
   }
 </style>
 
-<div class="rmh-header">
+<div class="admin-page-header rmh-header">
   <div class="container-fluid px-3 px-md-4">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
@@ -257,7 +257,7 @@
       </ol>
     </nav>
     <h1>Romper Lobby · Marquee Photos</h1>
-    <p class="mb-0 mt-2" style="opacity:.85;font-size:.95rem;">
+    <p class="admin-page-header-sub">
       Morning list (~6am ET): free sports photos from last night’s games. Multi-select → carousel on <code>/romper-lobby</code>.
     </p>
   </div>
