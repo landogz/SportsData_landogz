@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Mins Reports — Inside Scores Preview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #060e1c;
+    color: #fff;
+    min-height: 100vh;
+    padding: 32px 20px 48px;
+  }
+
+  .container { max-width: 780px; margin: 0 auto; }
+
+  /* ── PREVIEW LABEL ── */
+  .preview-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,93,36,0.15);
+    border: 1px solid rgba(232,93,36,0.4);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #e85d24;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .preview-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #e85d24;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── MASTER HEADER ── */
+  .master-header {
+    background: #0a1628;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid #1e3a5f;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    background: #0d1f3c;
+    border-bottom: 2px solid #e85d24;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .shield-svg { width: 56px; height: 56px; flex-shrink: 0; }
+  .brand-text h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+  }
+  .brand-text .sub {
+    font-size: 11px;
+    color: #e85d24;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .stopwatch-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e85d24;
+    border-radius: 12px;
+    padding: 10px 20px;
+    flex-shrink: 0;
+  }
+  .stopwatch-badge .num {
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+  .stopwatch-badge .mins-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .header-stats {
+    display: flex;
+    gap: 0;
+    background: #0d1f3c;
+    flex-wrap: wrap;
+  }
+  .hstat {
+    padding: 12px 28px;
+    border-right: 1px solid #1e3a5f;
+    flex: 1;
+    min-width: 140px;
+  }
+  .hstat:last-child { border-right: none; }
+  .hstat .hl { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.8px; margin-bottom: 4px; }
+  .hstat .hv { font-size: 16px; font-weight: 700; color: #fff; }
+  .hstat .hv.pos { color: #3ecf6a; }
+
+  /* ── SECTION LABEL ── */
+  .sec-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 20px 0 8px 2px;
+  }
+
+  /* ── SPORT NAV ── */
+  .sport-nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) {
+    .sport-nav { grid-template-columns: repeat(3, 1fr); }
+  }
+  .sport-tab {
+    background: #0a1628;
+    border: 1.5px solid #1e3a5f;
+    border-radius: 12px;
+    padding: 12px 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+  }
+  .sport-tab:hover { border-color: rgba(232,93,36,0.6); transform: translateY(-1px); }
+  .sport-tab.active {
+    border-color: #e85d24;
+    background: #12243d;
+  }
+  .sport-tab .s-icon {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .sport-tab .s-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+  .sport-tab .s-rec {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.3;
+  }
+  .sport-tab.active .s-rec { color: #3ecf6a; }
+
+  /* ── SCOREBOARD ── */
+  .scoreboard {
+    background: #0a1628;
+    border-radius: 14px;
+    border: 1.5px solid #1e3a5f;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .sb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    background: #0d1f3c;
+    border-bottom: 1px solid #1e3a5f;
+  }
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #3ecf6a;
+    animation: blink 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .sb-date { font-size: 12px; color: rgba(255,255,255,0.4); }
+  .sb-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid #1e3a5f;
+  }
+  .sb-row:last-child { border-bottom: none; }
+  .sb-row-label {
+    grid-column: 1 / -1;
+    padding: 8px 22px 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.02);
+  }
+  .sb-cell {
+    padding: 16px 22px;
+    text-align: center;
+    border-right: 1px solid #1e3a5f;
+  }
+  .sb-cell:last-child { border-right: none; }
+  .cell-lbl {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cell-val {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .v-win { color: #3ecf6a; }
+  .v-loss { color: #e85d24; }
+  .v-profit { color: #fff; }
+  .v-pos { color: #3ecf6a; }
+  .v-neg { color: #e85d24; }
+
+  /* ── WHEEL CALLOUT ── */
+  .wheel-note {
+    background: #0a1628;
+    border: 1.5px dashed rgba(30,58,95,0.8);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .wheel-icon {
+    width: 48px; height: 48px;
+    background: #122847;
+    border-radius: 50%;
+    border: 1.5px solid #e85d24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .wheel-text h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .wheel-text p { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer p { font-size: 11px; color: rgba(255,255,255,0.25); }
+  .footer .brand { font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="preview-badge">Inside Scores · 2 Mins Complex Preview</div>
+
+  <!-- MASTER HEADER -->
+  <div class="master-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <svg class="shield-svg" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 2L4 13V30C4 42 15 51 28 53C41 51 52 42 52 30V13L28 2Z" fill="#0d3b7a" stroke="#e85d24" stroke-width="1.5"/>
+          <path d="M28 8L8 18V30C8 40 17 47 28 49C39 47 48 40 48 30V18L28 8Z" fill="#0a2d60"/>
+          <text x="28" y="33" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff" font-family="sans-serif">2M</text>
+          <text x="28" y="42" text-anchor="middle" font-size="5.5" fill="#e85d24" font-family="sans-serif" letter-spacing="1.2">REPORTS</text>
+        </svg>
+        <div class="brand-text">
+          <h1>2 Mins Reports</h1>
+          <div class="sub">Inside Scores · SportsData Odds</div>
+        </div>
+      </div>
+      <div class="stopwatch-badge">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <circle cx="15" cy="18" r="11" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
+          <path d="M15 9V6M12 6h6" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M15 18L20 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="15" cy="18" r="1.5" fill="#fff"/>
+        </svg>
+        <div>
+          <div class="num">2</div>
+          <div class="mins-label">Minutes</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hl">Season W-L</div>
+        <div class="hv">242 · 249</div>
+      </div>
+      <div class="hstat">
+        <div class="hl">Last 30 Days</div>
+        <div class="hv pos">+925</div>
+      </div>
+      <div class="hstat">
+        <div class="hl">30-Day W-L</div>
+        <div class="hv">114 · 96</div>
+      </div>
+      <div class="hstat">
+        <div class="hl">Status</div>
+        <div class="hv pos">● Live 06/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPORT NAV TABS -->
+  <p class="sec-lbl">Sport P&amp;L Navigator</p>
+  <div class="sport-nav" id="sportNav">
+    <div class="sport-tab active" onclick="selectSport(this,'MLB')">
+      <div class="s-icon" style="background:#0f2a0f;">⚾</div>
+      <div class="s-name">MLB</div>
+      <div class="s-rec">114-96 · +925</div>
+    </div>
+    <div class="sport-tab" onclick="selectSport(this,'NBA')">
+      <div class="s-icon" style="background:#0f0f2a;">🏀</div>
+      <div class="s-name">NBA</div>
+      <div class="s-rec">62-58 · +340</div>
+    </div>
+    <div class="sport-tab" onclick="selectSport(this,'NFL')">
+      <div class="s-icon" style="background:#0f1e0f;">🏈</div>
+      <div class="s-name">NFL</div>
+      <div class="s-rec">Wk 1 Coming</div>
+    </div>
+    <div class="sport-tab" onclick="selectSport(this,'CBB')">
+      <div class="s-icon" style="background:#0f0f1e;">🏀</div>
+      <div class="s-name">CBB</div>
+      <div class="s-rec">Off-Season</div>
+    </div>
+    <div class="sport-tab" onclick="selectSport(this,'CFB')">
+      <div class="s-icon" style="background:#1e0f0f;">🏈</div>
+      <div class="s-name">CFB</div>
+      <div class="s-rec">Off-Season</div>
+    </div>
+    <div class="sport-tab" onclick="selectSport(this,'ALL TIME')">
+      <div class="s-icon" style="background:#1a1a1a;">📊</div>
+      <div class="s-name">All Time</div>
+      <div class="s-rec">Full Records</div>
+    </div>
+  </div>
+
+  <!-- SCOREBOARD PANEL -->
+  <div class="scoreboard">
+    <div class="sb-header">
+      <div class="sb-title">
+        <div class="live-dot"></div>
+        <span id="sbTitle">2 Mins Reports — MLB</span>
+      </div>
+      <div class="sb-date">06/10/2026</div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-row-label">Yesterday</div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Wins</div>
+        <div class="cell-val v-win" id="ydW">4</div>
+      </div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Loss</div>
+        <div class="cell-val v-loss" id="ydL">4</div>
+      </div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Profit</div>
+        <div class="cell-val v-profit" id="ydP"><span class="v-pos">+55</span></div>
+      </div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-row-label">Last 7 Days</div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Wins</div>
+        <div class="cell-val v-win" id="w7W">26</div>
+      </div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Loss</div>
+        <div class="cell-val v-loss" id="w7L">17</div>
+      </div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Profit</div>
+        <div class="cell-val v-profit"><span id="w7P" class="v-pos">+780</span></div>
+      </div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-row-label">Last 30 Days</div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Wins</div>
+        <div class="cell-val v-win" id="s30W">114</div>
+      </div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Loss</div>
+        <div class="cell-val v-loss" id="s30L">96</div>
+      </div>
+      <div class="sb-cell">
+        <div class="cell-lbl">Profit</div>
+        <div class="cell-val v-profit"><span id="s30P" class="v-pos">+925</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHEEL / CORE 4 NOTE -->
+  <p class="sec-lbl">Architecture Layer</p>
+  <div class="wheel-note">
+    <div class="wheel-icon">⚙️</div>
+    <div class="wheel-text">
+      <h3>Core 4 Wheel — Strategy &amp; Architecture</h3>
+      <p>Stays as a separate element. Powers the NFL · NBA · MLB · CBB multi-sport structure layer. Not a navigation tab — a foundation piece for platform marketing and storytelling. The wheel lives at the complex level, the shields live at the sport level.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Inside Scores · 2 Mins Complex · Design Preview · June 2026</p>
+    <p class="brand">SportsData Odds .com</p>
+  </div>
+
+</div>
+
+<script>
+  const data = {
+    MLB:       { yd:[4,4,'+55'],     w7:[26,17,'+780'],  s30:[114,96,'+925'] },
+    NBA:       { yd:[2,1,'+110'],    w7:[14,9,'+420'],   s30:[62,58,'+340'] },
+    NFL:       { yd:['—','—','—'],  w7:['—','—','—'],  s30:['Wk1','TBD','TBD'] },
+    CBB:       { yd:['—','—','—'],  w7:['—','—','—'],  s30:['Off','Season','—'] },
+    CFB:       { yd:['—','—','—'],  w7:['—','—','—'],  s30:['Off','Season','—'] },
+    'ALL TIME':{ yd:[7,6,'+125'],    w7:[40,26,'+1200'], s30:[242,249,'-500'] }
+  };
+
+  function setVal(id, val, pos) {
+    const el = document.getElementById(id);
+    if (id === 'ydP' || id === 'w7P' || id === 's30P') {
+      const cls = String(val).startsWith('+') ? 'v-pos' : (String(val).startsWith('-') ? 'v-neg' : 'v-profit');
+      el.innerHTML = `<span class="${cls}">${val}</span>`;
+    } else {
+      el.textContent = val;
+    }
+  }
+
+  function selectSport(el, sport) {
+    document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const d = data[sport];
+    document.getElementById('sbTitle').textContent = '2 Mins Reports — ' + sport;
+    document.getElementById('ydW').textContent  = d.yd[0];
+    document.getElementById('ydL').textContent  = d.yd[1];
+    setVal('ydP', d.yd[2]);
+    document.getElementById('w7W').textContent  = d.w7[0];
+    document.getElementById('w7L').textContent  = d.w7[1];
+    setVal('w7P', d.w7[2]);
+    document.getElementById('s30W').textContent = d.s30[0];
+    document.getElementById('s30L').textContent = d.s30[1];
+    setVal('s30P', d.s30[2]);
+  }
+</script>
+</body>
+</html>

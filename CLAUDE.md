@@ -25,6 +25,13 @@ Pathway live: `/mlb2026` → **$Moves** → RH **2nd Half Reverse**.
 - **Master spec:** `docs/4D_Sports_Analyzer_Master_Spec.md`
 - Multi-sport singularity engine (NBA / CBB / NFL / CFB) — Free / Member / Premium dove filters + P&L grading
 
+## 2 Mins Complex
+
+- **Public page:** `/2mins-complex`
+- **API:** `GET /api/v1/twominutes-complex`
+- **Data source:** `alltimes` where `sport=2minutes` + `category=2minutes` (same as `/twominutes_overall`)
+- **Mock:** `docs/2mins_complex_preview.html`
+
 ## Stack conventions (this repo)
 
 - Laravel API-style features under `/api/v1/` when adding new modules
