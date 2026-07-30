@@ -1,3 +1,9 @@
+@php
+$resultIcon = function($val) {
+    $map = ["win" => "money.png", "loss" => "trash.png", "push" => "push.png"];
+    return $map[$val] ?? "noimage.png";
+};
+@endphp
 <style>
     /* RVNG Overlay Styles */
     .light-red-light-blue-table-indiana {
@@ -451,8 +457,8 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
-        <h6 class="fourteen-px">HOOSIERS Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-1 • FAVS: 3-0 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana"style="    padding: 10px 0px !important;">
@@ -462,7 +468,7 @@
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 5px;">
-                    <h6>HOOSIERS Q3 TENDENCIES</h6>
+                    <h6>{{ $situational["q3_nickname"] ?? "" }} {{ $situational["tend_quarter"] ?? "Q3" }} TENDENCIES</h6>
                 </div>
 
                 <!-- G1 Tendencies Data -->
@@ -492,15 +498,15 @@
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:20px;">{{ $situational["tend_g2_line1"] ?? "" }}</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:20px;">{{ $situational["tend_g2_line2"] ?? "" }}</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:20px;">{{ $situational["tend_g2_line3"] ?? "" }}</h6>
                 </div>
             </div>
             
@@ -509,7 +515,7 @@
             @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
+                    <h6>{{ $situational["tend_results_year"] ?? "2025" }} RESULTS</h6>
                 </div>
 
                 <!-- G1 and G2 Columns -->
@@ -520,15 +526,15 @@
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
                         </div>
                         <div id="indiana-g1-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g1_r1\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="indiana-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g1_r2\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="indiana-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g1_r3\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                     
@@ -541,15 +547,15 @@
                         
                         <!-- Data Rows for G2 -->
                         <div id="indiana-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g2_r1\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="indiana-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g2_r2\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="indiana-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g2_r3\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
