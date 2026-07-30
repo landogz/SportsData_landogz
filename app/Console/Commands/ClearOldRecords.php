@@ -19,6 +19,11 @@ class ClearOldRecords extends Command
         $threeDaysAgo = Carbon::now()->subDays(3);
         $sevenDaysAgo = Carbon::now()->subDays(7);
 
+        // Daily sports (MLB=5, NHL=7, WNBA=8): free up recycled rot numbers
+        // by deleting FINAL games from before today so the upsert can insert
+        // today's games on the same rot without colliding with stale rows.
+        $this->clearFinishedDailyGames();
+
         // ✅ Step 1: Find event_ids in Odds that are old
         $eventIdsToDelete = Odds::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
                 $query->where(function ($q) use ($sevenDaysAgo) {
@@ -68,5 +73,44 @@ class ClearOldRecords extends Command
         }
 
         $this->info('✅ Old records deleted from Odds, OpenOdds, Scores, and LastHour successfully.');
+    }
+
+    /**
+     * Delete finished games from daily sports (MLB, NHL, WNBA) whose
+     * event_datetime_input is before today. These leagues recycle rot
+     * numbers daily, so stale rows block the upsert from inserting
+     * today's games on the same rot.
+     */
+    protected function clearFinishedDailyGames()
+    {
+        $yesterdayStart = Carbon::now('America/New_York')->subDay()->startOfDay();
+        $dailyLeagues = [5, 7, 8]; // MLB, NHL, WNBA
+
+        // Delete finished games from 2+ days ago (keeps yesterday for the "Yesterday" tab)
+        $staleEventIds = Odds::whereIn('league_id', $dailyLeagues)
+            ->whereRaw("STR_TO_DATE(event_datetime_input, '%Y-%m-%d %H:%i:%s') < ?", [$yesterdayStart])
+            ->distinct()
+            ->pluck('event_id');
+
+        if ($staleEventIds->isEmpty()) {
+            return;
+        }
+
+        // Only delete events that are actually FINAL (have a score with period=FINAL)
+        $finalEventIds = Scores::whereIn('event_id', $staleEventIds)
+            ->where('period', 'FINAL')
+            ->pluck('event_id');
+
+        if ($finalEventIds->isEmpty()) {
+            return;
+        }
+
+        $count = $finalEventIds->count();
+        LastHour::whereIn('event_id', $finalEventIds)->delete();
+        Odds::whereIn('event_id', $finalEventIds)->delete();
+        OpenOdds::whereIn('event_id', $finalEventIds)->delete();
+        Scores::whereIn('event_id', $finalEventIds)->delete();
+
+        $this->info("🧹 Cleared {$count} finished daily-sport events (MLB/NHL/WNBA) older than yesterday.");
     }
 }

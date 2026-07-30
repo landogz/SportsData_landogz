@@ -1232,4 +1232,107 @@ $teamStats[$teamName] = $baseQuery
 
         return redirect()->back()->with('success', 'Header stats updated successfully!');
     }
+
+    public function q3HeaderIndex()
+    {
+        $rows = $this->atsResultsRows();
+
+        return view('auth.admin.cfb-q3-header', compact('rows'));
+    }
+
+    public function q3HeaderUpdate(Request $request)
+    {
+        $request->validate([
+            'team_id' => 'required|integer',
+            'q3_nickname' => 'nullable|string|max:40',
+            'q3_game_range' => 'nullable|string|max:20',
+            'q3_year' => 'nullable|string|max:10',
+            'q3_home_w' => 'nullable|integer|min:0',
+            'q3_home_l' => 'nullable|integer|min:0',
+            'q3_away_w' => 'nullable|integer|min:0',
+            'q3_away_l' => 'nullable|integer|min:0',
+            'q3_favs_w' => 'nullable|integer|min:0',
+            'q3_favs_l' => 'nullable|integer|min:0',
+            'q3_dogs_w' => 'nullable|integer|min:0',
+            'q3_dogs_l' => 'nullable|integer|min:0',
+        ]);
+
+        $values = [
+            'q3_nickname' => $request->input('q3_nickname'),
+            'q3_game_range' => $request->input('q3_game_range'),
+            'q3_year' => $request->input('q3_year'),
+            'q3_home_w' => $request->input('q3_home_w', 0),
+            'q3_home_l' => $request->input('q3_home_l', 0),
+            'q3_away_w' => $request->input('q3_away_w', 0),
+            'q3_away_l' => $request->input('q3_away_l', 0),
+            'q3_favs_w' => $request->input('q3_favs_w', 0),
+            'q3_favs_l' => $request->input('q3_favs_l', 0),
+            'q3_dogs_w' => $request->input('q3_dogs_w', 0),
+            'q3_dogs_l' => $request->input('q3_dogs_l', 0),
+            'updated_at' => now(),
+        ];
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 2],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Q3 header updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'Q3 header updated successfully!');
+    }
+
+    public function tendenciesIndex()
+    {
+        $rows = $this->atsResultsRows();
+
+        return view('auth.admin.cfb-tendencies', compact('rows'));
+    }
+
+    public function tendenciesUpdate(Request $request)
+    {
+        $request->validate([
+            'team_id' => 'required|integer',
+            'tend_quarter' => 'nullable|string|max:5',
+            'tend_results_year' => 'nullable|string|max:10',
+            'tend_g1_line1' => 'nullable|string|max:100',
+            'tend_g1_line2' => 'nullable|string|max:100',
+            'tend_g1_line3' => 'nullable|string|max:100',
+            'tend_g2_line1' => 'nullable|string|max:100',
+            'tend_g2_line2' => 'nullable|string|max:100',
+            'tend_g2_line3' => 'nullable|string|max:100',
+            'tend_g1_r1' => 'nullable|string|max:10',
+            'tend_g1_r2' => 'nullable|string|max:10',
+            'tend_g1_r3' => 'nullable|string|max:10',
+            'tend_g2_r1' => 'nullable|string|max:10',
+            'tend_g2_r2' => 'nullable|string|max:10',
+            'tend_g2_r3' => 'nullable|string|max:10',
+        ]);
+
+        $fields = [
+            'tend_quarter', 'tend_results_year',
+            'tend_g1_line1', 'tend_g1_line2', 'tend_g1_line3',
+            'tend_g2_line1', 'tend_g2_line2', 'tend_g2_line3',
+            'tend_g1_r1', 'tend_g1_r2', 'tend_g1_r3',
+            'tend_g2_r1', 'tend_g2_r2', 'tend_g2_r3',
+        ];
+
+        $values = ['updated_at' => now()];
+        foreach ($fields as $f) {
+            $values[$f] = $request->input($f);
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 2],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Tendencies updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'Tendencies updated successfully!');
+    }
 }

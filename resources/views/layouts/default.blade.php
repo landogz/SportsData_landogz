@@ -7,9 +7,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <script src="{{ asset('js/csrf-token-manager.js') }}"></script>
-        <title>SPORTSDATA ODDS</title>
+        <title>@yield('seo_title', 'SPORTSDATA ODDS')</title>
          <!-- Meta Description -->
-         <meta name="description" content="A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!">
+         <meta name="description" content="@yield('seo_desc', 'A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!')">
+         @stack('seo')
 
          <!-- Open Graph Meta Tags for Facebook/LinkedIn -->
          <meta property="og:title" content="SPORTSDATA ODDS">
