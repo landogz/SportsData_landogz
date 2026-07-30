@@ -498,8 +498,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-clemson">
-        <h6 class="fourteen-px">TIGERS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-3 • FAVS: 2-6 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson" style="padding: 10px 0px !important;">
@@ -509,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>TIGERS Q3 TENDENCIES</h6>
+                    <h6>{{ $situational["q3_nickname"] ?? "" }} {{ $situational["tend_quarter"] ?? "Q3" }} TENDENCIES</h6>
                 </div>
 
                 <!-- OLD DATA COMMENTED OUT
@@ -532,17 +532,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">8-0 aft 35+ pts & Under Result</h6>
+                            <h6 style="height:20px;">{{ $situational["tend_g1_line1"] ?? "" }}</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">5-17 Ø SuW vs F Ø $Fav Win</h6>
+                            <h6 style="height:20px;">{{ $situational["tend_g1_line2"] ?? "" }}</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:22px;">10-2 Ou vs Foe scor'd 30+ pts</h6>
+                            <h6 style="height:20px;">{{ $situational["tend_g1_line3"] ?? "" }}</h6>
                         </div>
 
+                </div>
 
                 </div>
 
@@ -568,7 +569,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
+                    <h6>{{ $situational["tend_results_year"] ?? "2025" }} RESULTS</h6>
                 </div>
 
                 <!-- G1 and G2 Columns -->
@@ -581,38 +582,19 @@ document.addEventListener('DOMContentLoaded', function() {
                    
                         
                         <!-- Data Rows for G1 -->
-                        <div id="clemson-g1-data" class="tendecies-score-data-flex" style="justify-content: center;    margin-top: 7px;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">{{ $situational["tend_g2_line1"] ?? "" }}</h6>
                         </div>
                         
-                        <div id="clemson-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;margin: 2px 0px;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">{{ $situational["tend_g2_line2"] ?? "" }}</h6>
                         </div>
                         
-                        <div id="clemson-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;margin: 2px 0px;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">{{ $situational["tend_g2_line3"] ?? "" }}</h6>
                         </div>
-                    </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="clemson-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex clemson-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsClemson('g2')">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
-                        </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
-                        <div id="clemson-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="clemson-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="clemson-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
+
+                </div>
                         
                     </div>
                 </div>

@@ -634,6 +634,10 @@ Route::post('/cfb-ats-results/conf-update', [CbftouchdownManageController::class
 Route::post('/cfb-ats-results/playoff-update', [CbftouchdownManageController::class, 'atsPlayoffResultsUpdate'])->name('cfbAtsResults.playoffUpdate')->middleware('auth');
 Route::get('/cfb-header-stats', [CbftouchdownManageController::class, 'headerStatsIndex'])->name('cfbHeaderStats')->middleware('auth');
 Route::post('/cfb-header-stats/update', [CbftouchdownManageController::class, 'headerStatsUpdate'])->name('cfbHeaderStats.update')->middleware('auth');
+Route::get('/cfb-q3-header', [CbftouchdownManageController::class, 'q3HeaderIndex'])->name('cfbQ3Header')->middleware('auth');
+Route::post('/cfb-q3-header/update', [CbftouchdownManageController::class, 'q3HeaderUpdate'])->name('cfbQ3Header.update')->middleware('auth');
+Route::get('/cfb-tendencies', [CbftouchdownManageController::class, 'tendenciesIndex'])->name('cfbTendencies')->middleware('auth');
+Route::post('/cfb-tendencies/update', [CbftouchdownManageController::class, 'tendenciesUpdate'])->name('cfbTendencies.update')->middleware('auth');
 Route::get('/nfl-ats-results', [NfltouchdownManageController::class, 'nflAtsResultsIndex'])->name('nflAtsResults')->middleware('auth');
 Route::post('/nfl-ats-results/update', [NfltouchdownManageController::class, 'nflAtsResultsUpdate'])->name('nflAtsResults.update')->middleware('auth');
 Route::post('/nfl-ats-results/reset-to-auto', [NfltouchdownManageController::class, 'nflAtsResultsResetToAuto'])->name('nflAtsResults.resetToAuto')->middleware('auth');
@@ -681,6 +685,64 @@ Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 Route::get('/cfbplayoffs2024', 'cfbtouchdownController@index2024');
 Route::get('/cfbplayoffs2025', 'cfbtouchdownController@index2025');
 Route::get('/cfbplayoffs2026', 'cfbtouchdownController@index2026');
+
+// Diagnostic: check DonBest API for MLB rots (remove after debugging)
+Route::get('/debug-mlb-rots', function () {
+    $rr = new \App\Libraries\RequestResponse();
+    $token = $rr->get_access_token();
+    if (!$token) return response('AUTH FAILED', 500);
+
+    $url = $token->host . config('odds_api.current_lines_all_books') . '/mlb';
+    $response = $rr->get_request($url, [
+        'headers' => ['Accept' => 'application/json', 'Authorization' => $token->token_type . ' ' . $token->access_token]
+    ]);
+    if (!$response) return response('API REQUEST FAILED', 500);
+
+    $data = json_decode($response->getBody());
+    $rots = [];
+    foreach ($data->data->sports ?? [] as $sport) {
+        foreach ($sport->leagues ?? [] as $league) {
+            foreach ($league->groups ?? [] as $group) {
+                foreach ($group->events ?? [] as $event) {
+                    foreach ($event->event_participant ?? [] as $part) {
+                        foreach ($part as $t) {
+                            $v = $t->event_value;
+                            $rots[$v->rot] = [
+                                'team' => $v->team_name,
+                                'date' => $v->event_datetime_input,
+                                'event_id' => $v->event_id ?? $event->event_id ?? null,
+                                'pitcher' => $v->pitcher_full_name ?? 'UNDECIDED',
+                                'side' => $v->side ?? '',
+                            ];
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ksort($rots);
+
+    // Compare with what's in DB
+    $dbRots = \App\Models\Odds::where('league_id', 5)->pluck('team_name', 'rot')->toArray();
+
+    $output = "=== DonBest API MLB Rots (" . count($rots) . " total) ===\n\n";
+    foreach ($rots as $rot => $info) {
+        $inDb = isset($dbRots[$rot]) ? "✅ DB: {$dbRots[$rot]}" : "❌ MISSING FROM DB";
+        $output .= sprintf("%-4s %-25s %-22s %-20s %s\n", $rot, $info['team'], $info['date'], $info['pitcher'], $inDb);
+    }
+
+    $output .= "\n=== In DB but NOT in API ===\n";
+    foreach ($dbRots as $rot => $team) {
+        if (!isset($rots[$rot])) {
+            $output .= "{$rot} {$team} (stale — in DB but API no longer has it)\n";
+        }
+    }
+
+    return response($output, 200)->header('Content-Type', 'text/plain');
+})->middleware('auth');
+
+Route::get('/cfb-matchups', [MatchupController::class, 'cfbMatchupIndex'])->name('cfb.matchups');
+Route::get('/cfb-matchup/{slugs}', [MatchupController::class, 'cfbMatchup'])->name('cfb.matchup');
 
 Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 Route::get('/fetch-matchuphelper', [ProxyController::class, 'fetchMatchHelper']);

@@ -683,6 +683,18 @@
               <span>Team Header Stats</span>
             </a>
           </li>
+          <li class="nav-item">
+            <a href="{{ route('cfbQ3Header') }}" class="nav-link {{ request()->routeIs('cfbQ3Header') ? 'active' : '' }}">
+              <i class="fas fa-layer-group"></i>
+              <span>Q3 ATS Header</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ route('cfbTendencies') }}" class="nav-link {{ request()->routeIs('cfbTendencies') ? 'active' : '' }}">
+              <i class="fas fa-chart-line"></i>
+              <span>Tendencies & Results</span>
+            </a>
+          </li>
         </ul>
       </li>
 

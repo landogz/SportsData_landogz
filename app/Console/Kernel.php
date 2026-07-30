@@ -35,7 +35,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         $schedule->command('oddsscores:store')->everyMinute()->runInBackground();
-        $schedule->command('clear:old_records')->daily()->runInBackground();
+        $schedule->command('clear:old_records')->twiceDaily(4, 10)->runInBackground();
         $schedule->command('cache:clear')->hourly()->runInBackground();
         $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
         $schedule->command('compute:situational-records')->everyFiveMinutes()->runInBackground();
