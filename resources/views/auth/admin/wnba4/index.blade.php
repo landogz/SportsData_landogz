@@ -3,15 +3,14 @@
 @section('content')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
-<div class="pagetitle">
-  <h1>WBA 4 Core — Game Log</h1>
-  <nav>
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ url('/home') }}">Home</a></li>
-      <li class="breadcrumb-item active">WBA 4 Core Admin</li>
-    </ol>
-  </nav>
-</div>
+@include('auth.partials.admin-page-header', [
+  'title' => 'WBA 4 Core — Game Log',
+  'crumbs' => [
+    ['label' => 'Dashboard', 'url' => route('dashboard')],
+    ['label' => 'WBA 4 Core Admin'],
+  ],
+  'subtitle' => 'Manage raw WNBA/WBA game log rows for the public 4 Core board.',
+])
 
 <section class="section">
   <div class="row">
