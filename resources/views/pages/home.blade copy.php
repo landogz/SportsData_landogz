@@ -318,7 +318,7 @@
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-3">
-										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="https://devexperts.sportsdataodds.com/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
 									</div>
 									<div class="col-md-3">
 										<a href="#" id="CapperUrl3"><span class="team-name"><b  id="sdx3FirstName"></b><br><b  id="sdx3LastName"></b></span></a>

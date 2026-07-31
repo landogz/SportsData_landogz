@@ -10,7 +10,7 @@ class ProxyController extends Controller
 {
     public function fetchData()
     {
-        $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_featured?req_from=odds';
+        $targetUrl = 'https://devexperts.sportsdataodds.com/api/get_featured?req_from=odds';
         
         // Use Laravel's HTTP client to fetch data
         $response = Http::get($targetUrl);

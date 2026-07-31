@@ -6,7 +6,7 @@ class GameModel {
     try {
       const url = pageUrl + searchParams.jsonFolder + searchParams.jsonFileName;
       console.log("url: " + url);
-      // const response = await fetch("http://18.235.249.51/sportsdata-experts/api/get_matchuphelper");
+      // const response = await fetch("https://devexperts.sportsdataodds.com/api/get_matchuphelper");
       const response = await fetch(url);
       if (!response.ok) {
         throw new Error("Can not open the JSON file!");

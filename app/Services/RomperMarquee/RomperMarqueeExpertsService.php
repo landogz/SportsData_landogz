@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Http;
  */
 class RomperMarqueeExpertsService
 {
-    private const FEATURED_URL = 'http://18.235.249.51/sportsdata-experts/api/get_featured';
+    private const FEATURED_URL = 'https://devexperts.sportsdataodds.com/api/get_featured';
     private const YESTERDAY_URL = 'https://www.playbooksports.com/sdexperts/api.php';
 
     public function get(): array
