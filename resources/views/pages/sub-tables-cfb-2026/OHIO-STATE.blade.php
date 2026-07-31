@@ -516,6 +516,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <img src="{{ asset('img/CFB_Helmets/ohiostate.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            @auth
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
                     <h6>{{ $situational["q3_nickname"] ?? "" }} {{ $situational["tend_quarter"] ?? "Q3" }} TENDENCIES</h6>

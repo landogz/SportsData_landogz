@@ -588,7 +588,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <!-- <div id="texas-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g1_r1\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g1_r1'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
@@ -596,14 +596,14 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                         
                         <div id="texas-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g1_r3\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g1_r3'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div> -->
                         <div id="texas-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
                         <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g1_r2\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g1_r2'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
@@ -620,15 +620,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G2 -->
                         <div id="texas-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g2_r1\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g2_r1'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g2_r2\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g2_r2'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texas-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational[\"tend_g2_r3\"] ?? \"\") }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g2_r3'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
