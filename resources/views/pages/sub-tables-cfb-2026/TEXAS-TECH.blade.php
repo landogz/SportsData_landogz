@@ -1,9 +1,3 @@
-@php
-$resultIcon = function($val) {
-    $map = ["win" => "money.png", "loss" => "trash.png", "push" => "push.png"];
-    return $map[$val] ?? "noimage.png";
-};
-@endphp
 @if(!auth()->check())
 <style>
 /* Single overlay for entire RVNG column */
@@ -446,24 +440,18 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-texastech">
     <div class="border-dark-red-light-brown-solid-header-texastech" >
-        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
-        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
+        <h6 class="fourteen-px">RED RAIDERS Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 2-2 • FAVS: 1-4 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-texastech" style="    padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/texastech.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        @php
-            $resultIcon = function($result) {
-                $imageMap = ['win' => 'money.png', 'loss' => 'trash.png', 'push' => 'push.png'];
-                return $imageMap[$result] ?? 'noimage.png';
-            };
-        @endphp
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 5px;">
-                    <h6>{{ $situational["q3_nickname"] ?? "" }} {{ $situational["tend_quarter"] ?? "Q3" }} TENDENCIES</h6>
+                    <h6>RED RAIDERS Q3 TENDENCIES</h6>
                 </div>
 
                 <!-- G1 Tendencies Data -->
@@ -472,15 +460,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <!-- <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line1"] ?? "" }}</h6>
+                            <h6 style="height:21px;">2-10 off DD Su Win & $ATS Loss</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line2"] ?? "" }}</h6>
+                            <h6 style="height:21px;">4-10 ( 0-6 Won ) aft 1st Conf Gm</h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line3"] ?? "" }}</h6>
+                            <h6 style="height:21px;">24-44 vs Foe off Home Game</h6>
                         </div> -->
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:21px;">9-25 w Revenge
@@ -504,15 +492,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line1"] ?? "" }}</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line2"] ?? "" }}</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line3"] ?? "" }}</h6>
+                            <h6 style="height:21px;"></h6>
                         </div>
                 </div>
 
@@ -521,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>{{ $situational["tend_results_year"] ?? "2025" }} RESULTS</h6>
+                    <h6>2025 RESULTS</h6>
                 </div>
 
                 <!-- G1 and G2 Columns -->
@@ -535,15 +523,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G1 -->
                         <!-- <div id="texastech-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g1_r1'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texastech-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g1_r2'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texastech-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g1_r3'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div> -->
                         <div id="texastech-g1-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
                         <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
@@ -567,15 +555,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Data Rows for G2 -->
                         <div id="texastech-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g2_r1'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texastech-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g2_r2'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                         
                         <div id="texastech-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/{{ $resultIcon($situational['tend_g2_r3'] ?? '') }}" class="nba-image1 image-right" style="width:20px"></h6>
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>

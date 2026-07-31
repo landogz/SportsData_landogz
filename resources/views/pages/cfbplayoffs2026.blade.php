@@ -102,10 +102,10 @@
         white-space: nowrap;
     }
 
+    
 
-
-    .border-dark-red-light-brown-solid-header-memphis .fourteen-px,.border-dark-red-light-brown-solid-header-texastech .fourteen-px,.border-dark-red-light-brown-solid-header-unlv .fourteen-px,.border-blue-solid-header .fourteen-px, .border-red-solid-header .fourteen-px, .border-dark-light-green-solid-header .fourteen-px, .border-red-yellow-solid-header .fourteen-px, .border-orange-violet-solid-header .fourteen-px, .border-sky-blue-solid-header .fourteen-px, .border-green-yellow-solid-header .fourteen-px, .border-purple-yellow-solid-header .fourteen-px, .border-red-black-solid-header .fourteen-px, .border-sky-blue-black-solid-header .fourteen-px, .border-gold-black-solid-header .fourteen-px, .border-red-brown-solid-header .fourteen-px, .border-light-gold-red-solid-header .fourteen-px, .border-light-blue-yellow-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header .fourteen-px, .border-light-green-dark-blue-solid-header .fourteen-px, .border-light-red-light-blue-solid-header .fourteen-px, .border-light-blue-orange-blue-green-solid-header .fourteen-px, .border-dark-blue-light-red-solid-header .fourteen-px, .border-medium-green-solid-header .fourteen-px,
-    .border-medium-green-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header-georgiatech
+    .border-blue-solid-header .fourteen-px, .border-red-solid-header .fourteen-px, .border-dark-light-green-solid-header .fourteen-px, .border-red-yellow-solid-header .fourteen-px, .border-orange-violet-solid-header .fourteen-px, .border-sky-blue-solid-header .fourteen-px, .border-green-yellow-solid-header .fourteen-px, .border-purple-yellow-solid-header .fourteen-px, .border-red-black-solid-header .fourteen-px, .border-sky-blue-black-solid-header .fourteen-px, .border-gold-black-solid-header .fourteen-px, .border-red-brown-solid-header .fourteen-px, .border-light-gold-red-solid-header .fourteen-px, .border-light-blue-yellow-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header .fourteen-px, .border-light-green-dark-blue-solid-header .fourteen-px, .border-light-red-light-blue-solid-header .fourteen-px, .border-light-blue-orange-blue-green-solid-header .fourteen-px, .border-dark-blue-light-red-solid-header .fourteen-px, .border-medium-green-solid-header .fourteen-px, 
+    .border-medium-green-solid-header .fourteen-px,
     .border-purple-yellow-auburn-solid-header .fourteen-px,
     .border-purple-yellow-floridagators-solid-header .fourteen-px,
     .border-purple-yellow-scarolina-solid-header .fourteen-px,
@@ -127,7 +127,7 @@
     ,.border-dark-red-light-brown-solid-header-usc-t .fourteen-px ,.border-dark-red-light-brown-solid-header-kansas-j .fourteen-px
     ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px,.border-light-red-light-blue-solid-header-boise .fourteen-px,.border-light-red-light-blue-solid-header-byu .fourteen-px
     ,.border-light-red-light-blue-solid-header-ill .fourteen-px,.border-light-red-light-blue-solid-header-indiana .fourteen-px,.border-light-red-light-blue-solid-header-iowa-st .fourteen-px,.border-light-red-light-blue-solid-header-pitt .fourteen-px
-    ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px,.border-dark-red-light-brown-solid-header-georgiatech .fourteen-px{
+    ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px{
         font-size: 13px !important;
     }
 
@@ -138,14 +138,14 @@
     .title_align{
         display: flex;    align-items: center;    flex-direction: column;    justify-content: center;
     }
-
+    
 
     @media only screen and (max-width: 1439px){
         .column-span-every-division {
             grid-column: span 2;
         }
 
-
+        
     }
 
     @media only screen and (min-width: 768px) and (max-width: 992px){
@@ -159,7 +159,7 @@
         .every-division-wrapper {
             grid-template-columns: 1fr !important;
         }
-
+        
         .every-division-column-middle {
             padding: 5rem 0 !important;
         }
@@ -188,14 +188,14 @@
 
     @media only screen and (max-width: 767px){
 
-
-        .breadcrumb-content li,.breadcrumb-content a {
+            
+        .breadcrumb-content li,.breadcrumb-content a {            
            font-size: 12px !important;
         }
-
+        
         .column-span-every-division {
             grid-column: unset !important;
-        }
+        } 
 
         .every-division-column-middle h6, .every-division-column-middle h3 {
             font-size: 10px;
@@ -224,17 +224,17 @@
          .bulk-various-color-table-wrapper table tr .first-column {
             color: white !important;
         }
-
+        
         /* .dark-light-green-solid-table {
             grid-area: 2;
         } */
 
-
+        
         /* First Four - TEXAS, PENN-ST, GEORGIA, OHIO-STATE */
         .dark-red-light-brown-table {
             grid-area: 3;
         }
-
+        
         .red-brown-table {
             grid-area: 5;
         }
@@ -280,11 +280,11 @@
         .purple-yellow-floridagators-table-floridagators {
             grid-area: 32;
         }
-
+        
         .light-red-light-blue-table-wildcats {
             grid-area: 34;
         }
-
+        
         .red-yellow-table {
             grid-area: 36;
         }
@@ -308,7 +308,7 @@
         .purple-yellow-auburn-table-auburn{
             grid-area: 49;
         }
-
+        
         .dark-red-light-brown-table-usc-t {
             grid-area: 51;
         }
@@ -316,67 +316,44 @@
             grid-area: 53;
         }
 
-
-
-        /* Dirty Dozen - Second Six - INDIANA, MEMPHIS, OLE-MISS, TEXAS-TECH, UNLV, GEORGIA-TECH */
-           .sky-blue-table {
-            grid-area: 56;
-        }
-        .light-red-light-blue-table-indiana {
-            grid-area: 58;
-        }
-        .dark-red-light-brown-table-texastech {
-            grid-area: 60;
-        }
-        .dark-red-light-brown-table-unlv{
-            grid-area: 62;
-        }
-
-        .dark-red-light-brown-table-memphis {
-            grid-area: 64;
-        }
-        .dark-red-light-brown-table-georgiatech {
-            grid-area: 66;
-        }
-
         .first-col{
-   width: 50% !important;
+   width: 40% !important;
 }
 .second-col{
    width: 30%;
 }
 
-
+       
     }
     .categories-border-right{
         border-right: 1px solid black !important;
     }
-
+    
     /* Mobile-specific border fixes for iPhone */
     @media (max-width: 768px) {
         .table_ou {
             border-collapse: collapse !important;
             border-spacing: 0 !important;
         }
-
+        
         .table_ou td,
         .table_ou th {
             border: 1px solid black !important;
             -webkit-border-image: none !important;
             border-image: none !important;
         }
-
+        
         .categories-border-right {
             border-right: 1px solid black !important;
             -webkit-border-right: 1px solid black !important;
         }
-
+        
         .categories-border-right-header {
             border-right: 1px solid white !important;
             -webkit-border-right: 1px solid white !important;
         }
     }
-
+    
     /* iPhone-specific fixes */
     @media screen and (-webkit-min-device-pixel-ratio: 2) {
         .table_ou td,
@@ -385,7 +362,7 @@
             -webkit-transform: translateZ(0) !important;
             transform: translateZ(0) !important;
         }
-
+        
         .categories-border-right {
             border-right: 1px solid black !important;
             -webkit-transform: translateZ(0) !important;
@@ -403,8 +380,8 @@
 }
 
   .table_ou tr td:nth-child(7) {
-    text-align: left !important;
-    padding: 0px 5px !important;
+    text-align: left !important;    
+    padding: 0px 10px !important;
 }
 .vertical-line-custom {
     height: 58px !important;
@@ -424,7 +401,7 @@
     }
 
 
-
+    
 
     /* Custom NFL/Playoff Header Styles */
     .nfl-playoff-header-outer {
@@ -498,7 +475,7 @@
         #doublebox{
             width: 100% !important;
         }
-
+        
     }
 
     /* Mobile optimization for Q1 Tendencies section */
@@ -506,12 +483,12 @@
         .outline-tendencies-wrapper {
             gap: 10px !important;
         }
-
+        
         .outline-tendencies h6 {
             font-size: 12px !important;
             line-height: 1.2 !important;
         }
-
+        
         .tendecies-score-data-flex h6 {
             font-size: 10px !important;
             line-height: 1.1 !important;
@@ -522,12 +499,12 @@
         .outline-tendencies-wrapper {
             gap: 5px !important;
         }
-
+        
         .outline-tendencies h6 {
             font-size: 10px !important;
             padding: 5px 2px !important;
         }
-
+        
         .tendecies-score-data-flex h6 {
             font-size: 9px !important;
             padding: 3px 1px !important;
@@ -539,11 +516,11 @@
             flex-direction: column !important;
             gap: 5px !important;
         }
-
+        
         .outline-tendencies h6 {
             font-size: 9px !important;
         }
-
+        
         .tendecies-score-data-flex h6 {
             font-size: 8px !important;
         }
@@ -577,7 +554,7 @@
                                         <tr>
                                             <td class="nfl-playoff-header-label"  style="width: 100px !important;">Playoffs</td>
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet"></span> <a href="#" class="nfl-playoff-header-link"></a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">&nbsp;|</span> <a href="/cfbplayoffs" class="nfl-playoff-header-link">2024</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">&nbsp;|</span> <a href="/cfbplayoffs" class="nfl-playoff-header-link">2024</a></td>                                            
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">| </span></td>
                                             <!-- <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="javascript:void(0)" class="nfl-playoff-header-link">2023</a></td> -->
                                         </tr>
@@ -615,7 +592,7 @@
         @include('pages.sub-tables-cfb-2026.GEORGIA',['data' => $weatherData['GEORGIA'],
        'games'   => $games['GEORGIA'],'teamStats' => $teamStats['GEORGIA'],'situational' => $situational['GEORGIA'] ?? []])
         @include('pages.sub-tables-cfb-2026.OHIO-STATE',['data' => $weatherData['OHIO-STATE'],
-       'games'   => $games['OHIO-STATE'],'teamStats' => $teamStats['OHIO-STATE'],'situational' => $situational['OHIO-STATE'] ?? []])
+       'games'   => $games['OHIO-STATE'],'teamStats' => $teamStats['OHIO-STATE'],'situational' => $situational['OHIO-STATE'] ?? []])  
 
 
 
@@ -623,7 +600,7 @@
             @include('pages.sub-title-division-cfb-2026.two-every-division-cfb')
         </div>
 
-
+        
         @include('pages.sub-tables-cfb-2026.CLEMSON',['data' => $weatherData['CLEMSON'],
        'games'   => $games['CLEMSON'],'teamStats' => $teamStats['CLEMSON'],'situational' => $situational['CLEMSON'] ?? []])
         @include('pages.sub-tables-cfb-2026.LSU',['data' => $weatherData['LSU'],
@@ -633,14 +610,14 @@
         @include('pages.sub-tables-cfb-2026.NOTRE-DAME',['data' => $weatherData['NOTRE-DAME'],
        'games'   => $games['NOTRE-DAME'],'teamStats' => $teamStats['NOTRE-DAME'],'situational' => $situational['NOTRE-DAME'] ?? []])
 
-
+      
 
 
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2026.three-every-division-cfb')
-        </div>
+        </div> 
 
-
+        
         @include('pages.sub-tables-cfb-2026.ALABAMA',['data' => $weatherData['ALABAMA'],
        'games'   => $games['ALABAMA'],'teamStats' => $teamStats['ALABAMA'],'situational' => $situational['ALABAMA'] ?? []])
         @include('pages.sub-tables-cfb-2026.OREGON',['data' => $weatherData['OREGON'],
@@ -649,17 +626,17 @@
        'games'   => $games['SOUTH-CAROLINA'],'teamStats' => $teamStats['SOUTH-CAROLINA'],'situational' => $situational['SOUTH-CAROLINA'] ?? []])
         @include('pages.sub-tables-cfb-2026.TEXAS-A-M',['data' => $weatherData['TEXAS-A-M'],
        'games'   => $games['TEXAS-A-M'],'teamStats' => $teamStats['TEXAS-A-M'],'situational' => $situational['TEXAS-A-M'] ?? []])
-
+        
 
           <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2026.four-every-division-cfb')
-        </div>
+        </div> 
 
-
+        
         @include('pages.sub-tables-cfb-2026.SMU',['data' => $weatherData['SMU'],
-       'games'   => $games['SMU'],'teamStats' => $teamStats['SMU'],'situational' => $situational['SMU'] ?? []])
+       'games'   => $games['SMU'],'teamStats' => $teamStats['SMU'],'situational' => $situational['SMU'] ?? []])        
         @include('pages.sub-tables-cfb-2026.FLORIDA1',['data' => $weatherData['FLORIDA1'],
-       'games'   => $games['FLORIDA1'],'teamStats' => $teamStats['FLORIDA1'],'situational' => $situational['FLORIDA1'] ?? []])
+       'games'   => $games['FLORIDA1'],'teamStats' => $teamStats['FLORIDA1'],'situational' => $situational['FLORIDA1'] ?? []])        
         @include('pages.sub-tables-cfb-2026.KANSAS-ST',['data' => $weatherData['KANSAS-ST'],
        'games'   => $games['KANSAS-ST'],'teamStats' => $teamStats['KANSAS-ST'],'situational' => $situational['KANSAS-ST'] ?? []])
         @include('pages.sub-tables-cfb-2026.MICHIGAN',['data' => $weatherData['MICHIGAN'],
@@ -669,12 +646,12 @@
         @include('pages.sub-tables-cfb-2026.ILLINOIS',['data' => $weatherData['ILLINOIS'],
        'games'   => $games['ILLINOIS'],'teamStats' => $teamStats['ILLINOIS'],'situational' => $situational['ILLINOIS'] ?? []])
 
-
+        
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2026.five-every-division-cfb')
         </div>
 
-
+        
         @include('pages.sub-tables-cfb-2026.IOWA',['data' => $weatherData['IOWA'],
        'games'   => $games['IOWA'],'teamStats' => $teamStats['IOWA'],'situational' => $situational['IOWA'] ?? []])
         @include('pages.sub-tables-cfb-2026.MISSOURI',['data' => $weatherData['MISSOURI'],

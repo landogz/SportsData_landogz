@@ -507,25 +507,18 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
-        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
+        <h6 class="fourteen-px">BUCKEYES Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 1-3 • FAVS: 4-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper" style="padding: 10px 0px !important;">
         <div>
             <img src="{{ asset('img/CFB_Helmets/ohiostate.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        @php
-            $resultIcon = function($result) {
-                $imageMap = ['win' => 'money.png', 'loss' => 'trash.png', 'push' => 'push.png'];
-                return $imageMap[$result] ?? 'noimage.png';
-            };
-        @endphp
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            @auth
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>{{ $situational["q3_nickname"] ?? "" }} {{ $situational["tend_quarter"] ?? "Q3" }} TENDENCIES</h6>
+                    <h6>BUCKEYES Q3 TENDENCIES</h6>
                 </div>
 
                 <!-- G1 Tendencies Data -->
@@ -536,18 +529,19 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                      <!-- Data Rows for G1 -->
                      <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line1"] ?? "" }}</h6>
+                            <h6 style="height:20px;">RFs:   -21 < 6-1 • -21 > 0-10
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line2"] ?? "" }}</h6>
+                            <h6 style="height:20px;">22-9 off Under Results
+                            </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line3"] ?? "" }}</h6>
+                            <h6 style="height:20px;">1-8 oU off $AFW vs Revenge
+                            </h6>
                         </div>
-
-                </div>
                 
                 </div>
 
@@ -558,18 +552,76 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                      <!-- Data Rows for G1 -->
                      <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line1"] ?? "" }}</h6>
+                            <h6 style="height:20px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line2"] ?? "" }}</h6>
+                            <h6 style="height:20px;"></h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line3"] ?? "" }}</h6>
+                            <h6 style="height:20px;"></h6>
                         </div>
-
                 </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6></h6>
+                </div>
+            </div>
+            
+            @auth
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
+                    <h6>2025 RESULTS</h6>
+                </div>
+
+                <!-- G1 and G2 Columns -->
+                <div style="display: flex; gap: 20px;">
+                    <!-- G1 Column -->
+                    <div id="ohio-state-g1-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex ohio-state-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsOhioState('g1')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                        </div>
+                        
+                   
+                        
+                        <!-- Data Rows for G1 -->
+                        <div id="ohio-state-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="ohio-state-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="ohio-state-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="ohio-state-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex ohio-state-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsOhioState('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="ohio-state-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="ohio-state-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div id="ohio-state-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
                     </div>
                 </div>
 

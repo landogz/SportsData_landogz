@@ -491,8 +491,8 @@ padding: 0px 5px !important;
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
-        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
+        <h6 class="fourteen-px">ROLL TIDE Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 1-3 • FAVS: 5-4 • DOGS: 0-0</h6>
         
     </div>
 
@@ -503,7 +503,7 @@ padding: 0px 5px !important;
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>{{ $situational["q3_nickname"] ?? "" }} {{ $situational["tend_quarter"] ?? "Q3" }} TENDENCIES</h6>
+                    <h6>ROLL TIDE Q3 TENDENCIES</h6>
                 </div>
 
                 <!-- OLD DATA COMMENTED OUT
@@ -525,19 +525,20 @@ padding: 0px 5px !important;
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line1"] ?? "" }}</h6>
+                        <div  class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:21px;">8-2 Hm vs Foe off DD Fav Role
+                        </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line2"] ?? "" }}</h6>
+                        <h6 style="height:21px;">34-17 L51 ( 28-12 vs 500+ )
+                        </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g1_line3"] ?? "" }}</h6>
+                        <h6 style="height:21px;">13-1 off Away vs 500+ Foes
+                        </h6>
                         </div>
-
-                </div>
 
                 </div>
 
@@ -563,7 +564,7 @@ padding: 0px 5px !important;
             @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>{{ $situational["tend_results_year"] ?? "2025" }} RESULTS</h6>
+                    <h6>2025 RESULTS</h6>
                 </div>
 
                 <!-- G1 and G2 Columns -->
@@ -576,19 +577,38 @@ padding: 0px 5px !important;
                    
                         
                         <!-- Data Rows for G1 -->
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line1"] ?? "" }}</h6>
+                        <div id="alabama-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line2"] ?? "" }}</h6>
+                        <div id="alabama-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
                         
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{{ $situational["tend_g2_line3"] ?? "" }}</h6>
+                        <div id="alabama-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
                         </div>
-
-                </div>
+                    </div>
+                    
+                    <!-- G2 Column -->
+                    <div id="alabama-g2-column" style="flex: 1;">
+                        <div class="tendecies-score-data-flex alabama-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsAlabama('g2')">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+                        </div>
+                        
+                        
+                        <!-- Data Rows for G2 -->
+                        <div id="alabama-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        </div>
+                        
+                        <div id="alabama-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        </div>
+                        
+                        <div id="alabama-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        </div>
                         
                     </div>
                 </div>
