@@ -616,7 +616,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                     <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 16px;">🔒</span>`
+                        <span style="font-size: 16px;">🔒</span>
                         <span>Login Required</span>
                     </h6>
                 </div>
