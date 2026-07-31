@@ -157,7 +157,7 @@ $resultIcon = function($val) {
         margin-inline: auto;
     }
 
-    .light-red-light-blue-solid-table h6{
+    .light-red-light-blue-solid-table-indiana h6{
         text-align: center;
         font-size: 10px;
         font-weight: 700;
@@ -455,7 +455,7 @@ $resultIcon = function($val) {
 
 
 <!--### light-red-light-blue TABLE SOLID COLOR-->
-<div class="light-red-light-blue-solid-table">
+<div class="light-red-light-blue-solid-table-indiana">
     <div class="border-light-red-light-blue-solid-header-indiana">
         <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
         <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>

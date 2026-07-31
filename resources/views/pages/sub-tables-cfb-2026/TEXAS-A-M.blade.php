@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function() {
         margin-inline: auto;
     }
 
-    .dark-red-light-brown-solid-table h6{
+    .dark-red-light-brown-solid-table-texas-a-m h6{
         text-align: center;
         font-size: 10px;
         font-weight: 700;
@@ -496,7 +496,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
-<div class="dark-red-light-brown-solid-table">
+<div class="dark-red-light-brown-solid-table-texas-a-m">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
         <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
         <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>

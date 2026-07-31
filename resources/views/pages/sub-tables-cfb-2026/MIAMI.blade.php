@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function() {
         margin-inline: auto;
     }
 
-    .orange-violet-solid-table h6{
+    .orange-violet-solid-table-miami h6{
         text-align: center;
         font-size: 10px;
         font-weight: 700;
@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
  
 <!--### orange-violet TABLE SOLID COLOR-->
-<div class="orange-violet-solid-table">
+<div class="orange-violet-solid-table-miami">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">HURRICANES Q2 • ATS RESULTS Games 4-6 • 2022</h6>
         <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
