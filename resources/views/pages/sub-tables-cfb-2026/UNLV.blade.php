@@ -1,4 +1,4 @@
-﻿@php
+@php
 $resultIcon = function($val) {
     $map = ["win" => "money.png", "loss" => "trash.png", "push" => "push.png"];
     return $map[$val] ?? "noimage.png";
@@ -27,7 +27,7 @@ $resultIcon = function($val) {
 }
 
 .rvng-overlay::before {
-    content: "ðŸ”’";
+    content: "🔒";
     font-size: 25px;
 }
 
@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div class="title_align">
             <h6 class="team_name">UNLV REBELS</h6>
-            <small class="team_rank">{{ $situational["wins"] ?? 0 }} Wins {{ $situational["losses"] ?? 0 }} Losses  â€¢  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  â€¢  Rank #{{ $situational["ranking"] }}@endif</small>
+            <small class="team_rank">{{ $situational["wins"] ?? 0 }} Wins {{ $situational["losses"] ?? 0 }} Losses  •  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  •  Rank #{{ $situational["ranking"] }}@endif</small>
         </div>
 
         <div>
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <!-- START AUTOMATION -->
                @foreach ($teamStats as $stat)
               <tr>
-                <td class="first-column">{{  $stat->team_name }} â€¢</td>
+                <td class="first-column">{{  $stat->team_name }} •</td>
                 <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
            <!--  MODIFIED FOR IDLE -->
                 @if(Auth::check())
@@ -311,18 +311,18 @@ document.addEventListener('DOMContentLoaded', function() {
     <td class="categories-border-right locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-        <span style="font-size: 14px;">ðŸ”’</span>
+        <span style="font-size: 14px;">🔒</span>
     </td>
     <td class="locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-        <span style="font-size: 14px;">ðŸ”’</span>
+        <span style="font-size: 14px;">🔒</span>
     </td>
     <td style="text-align: center;">&nbsp;&nbsp;-12</td>
     <td class="categories-border-right locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-        <span style="font-size: 14px;">ðŸ”’</span>
+        <span style="font-size: 14px;">🔒</span>
     </td>
 @endif
 <!-- END MODIFIED FOR IDLE -->
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', function() {
               
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">ðŸ”’</span>
+                    <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function() {
        <!-- START AUTOMATION -->
     @forelse($games as $game)
         <tr>
-                <td class="first-column">{{ $game->team_name }} â€¢</td>
+                <td class="first-column">{{ $game->team_name }} •</td>
                 <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>
@@ -443,8 +443,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-unlv" >
-        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 â€¢ ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} â€¢ {{ $situational["q3_year"] ?? "" }}</h6>
-        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} â€¢ AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} â€¢ FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} â€¢ DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
+        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-unlv" style="    padding: 10px 0px !important;">
@@ -466,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <!-- G1 Tendencies Data -->
                 <div id="unlvendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">â€Ž </h6>
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <!-- <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;">{{ $situational["tend_g1_line1"] ?? "" }}</h6>
@@ -485,12 +485,12 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">10-1 Dogs allwd 30+ Foe Ã˜ $W
+                            <h6 style="height:21px;">10-1 Dogs allwd 30+ Foe Ø $W
                             </h6>
                         </div>
                         
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">9-2 Dogs Ã˜ $ATS L vs $ATS W
+                            <h6 style="height:21px;">9-2 Dogs Ø $ATS L vs $ATS W
                             </h6>
                         </div>
                 </div>
@@ -498,7 +498,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <!-- G2 Tendencies Data -->
                 <div id="unlvendencies-g2-data" style="display: none;">
                 <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">â€Ž </h6>
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
                 <h6 style="height:20px;">{{ $situational["tend_g2_line1"] ?? "" }}</h6>
@@ -582,7 +582,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                     <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 16px;">ðŸ”’</span>
+                        <span style="font-size: 16px;">🔒</span>
                         <span>Login Required</span>
                     </h6>
                 </div>
@@ -605,7 +605,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="color: #6c757d; margin: 0;">and data</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">ðŸ”’</h6>
+                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
                         </div>
                     </div>
                 </div>

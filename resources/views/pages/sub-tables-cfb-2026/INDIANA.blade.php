@@ -1,4 +1,4 @@
-﻿@php
+@php
 $resultIcon = function($val) {
     $map = ["win" => "money.png", "loss" => "trash.png", "push" => "push.png"];
     return $map[$val] ?? "noimage.png";
@@ -26,7 +26,7 @@ $resultIcon = function($val) {
     }
 
     .rvng-overlay::before {
-        content: "ðŸ”’";
+        content: "🔒";
         font-size: 25px;
     }
 
@@ -261,7 +261,7 @@ $resultIcon = function($val) {
 
         <div class="title_align">
             <h6 class="team_name">INDIANA HOOSIERS</h6>
-            <small class="team_rank">{{ $situational["wins"] ?? 0 }} Wins {{ $situational["losses"] ?? 0 }} Losses  â€¢  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  â€¢  Rank #{{ $situational["ranking"] }}@endif</small>
+            <small class="team_rank">{{ $situational["wins"] ?? 0 }} Wins {{ $situational["losses"] ?? 0 }} Losses  •  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  •  Rank #{{ $situational["ranking"] }}@endif</small>
         </div>
 
         <div>
@@ -291,7 +291,7 @@ $resultIcon = function($val) {
                   <!-- START AUTOMATION -->
                @foreach ($teamStats as $stat)
               <tr>
-                <td class="first-column">{{  $stat->team_name }} â€¢</td>
+                <td class="first-column">{{  $stat->team_name }} •</td>
                 <td class="categories-border-right">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
            <!--  MODIFIED FOR IDLE -->
                 @if(Auth::check())
@@ -325,18 +325,18 @@ $resultIcon = function($val) {
     <td class="categories-border-right locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-        <span style="font-size: 14px;">ðŸ”’</span>
+        <span style="font-size: 14px;">🔒</span>
     </td>
     <td class="locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-        <span style="font-size: 14px;">ðŸ”’</span>
+        <span style="font-size: 14px;">🔒</span>
     </td>
     <td style="text-align: center;">&nbsp;&nbsp;-12</td>
     <td class="categories-border-right locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-        <span style="font-size: 14px;">ðŸ”’</span>
+        <span style="font-size: 14px;">🔒</span>
     </td>
 @endif
 <!-- END MODIFIED FOR IDLE -->
@@ -347,7 +347,7 @@ $resultIcon = function($val) {
               
                 @else
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">ðŸ”’</span>
+                    <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
                 <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
@@ -364,7 +364,7 @@ $resultIcon = function($val) {
        <!-- START AUTOMATION -->
     @forelse($games as $game)
         <tr>
-                <td class="first-column">{{ $game->team_name }} â€¢</td>
+                <td class="first-column">{{ $game->team_name }} •</td>
                 <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
             <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>
@@ -457,8 +457,8 @@ $resultIcon = function($val) {
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
-        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 â€¢ ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} â€¢ {{ $situational["q3_year"] ?? "" }}</h6>
-        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} â€¢ AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} â€¢ FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} â€¢ DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
+        <h6 class="fourteen-px">{{ $situational["q3_nickname"] ?? "" }} Q3 • ATS RESULTS {{ $situational["q3_game_range"] ?? "" }} • {{ $situational["q3_year"] ?? "" }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $situational["q3_home_w"] ?? 0 }}-{{ $situational["q3_home_l"] ?? 0 }} • AWAY: {{ $situational["q3_away_w"] ?? 0 }}-{{ $situational["q3_away_l"] ?? 0 }} • FAVS: {{ $situational["q3_favs_w"] ?? 0 }}-{{ $situational["q3_favs_l"] ?? 0 }} • DOGS: {{ $situational["q3_dogs_w"] ?? 0 }}-{{ $situational["q3_dogs_l"] ?? 0 }}</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana"style="    padding: 10px 0px !important;">
@@ -480,10 +480,10 @@ $resultIcon = function($val) {
                 <!-- G1 Tendencies Data -->
                 <div id="indianatendencies-g1-data">
                 <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">â€Ž </h6>
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">6-1 Ou vs Foe Ã˜ Hm Fav $Loss
+                            <h6 style="height:21px;">6-1 Ou vs Foe Ø Hm Fav $Loss
                             </h6>
                 </div>
 
@@ -501,7 +501,7 @@ $resultIcon = function($val) {
                 <!-- G2 Tendencies Data -->
                 <div id="indianatendencies-g2-data" style="display: none;">
                 <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">â€Ž </h6>
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;">{{ $situational["tend_g2_line1"] ?? "" }}</h6>
@@ -571,7 +571,7 @@ $resultIcon = function($val) {
             <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                     <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 16px;">ðŸ”’</span>
+                        <span style="font-size: 16px;">🔒</span>
                         <span>Login Required</span>
                     </h6>
                 </div>
@@ -594,7 +594,7 @@ $resultIcon = function($val) {
                             <h6 style="color: #6c757d; margin: 0;">and data</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">ðŸ”’</h6>
+                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
                 </div>
             </div>
                 </div>
