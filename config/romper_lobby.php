@@ -2,13 +2,13 @@
 
 return [
     'feeds' => [
-        ['label' => 'CFB Playoffs', 'url' => '/cfbplayoffs2025'],
-        ['label' => 'NFL Touchdown', 'url' => '/nfltouchdown2025'],
+        ['label' => 'CFB Playoffs', 'url' => '/cfbplayoffs2025', 'icon' => '🏈'],
+        ['label' => 'NFL Touchdown', 'url' => '/nfltouchdown2025', 'icon' => ''],
     ],
     // Fallback only when the odds table has no spread rows (same source as /odds).
     'live_odds' => [
-        ['label' => 'Lakers -5.5', 'url' => '/odds'],
-        ['label' => 'Cowboys +3', 'url' => '/odds'],
+        ['label' => 'Denver Nuggets -4.5', 'line' => '-4.5', 'url' => '/odds'],
+        ['label' => 'Boston Celtics -3', 'line' => '-3', 'url' => '/odds'],
     ],
     'live_odds_limit' => 2,
     'live_odds_url' => '/odds',

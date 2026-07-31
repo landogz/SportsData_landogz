@@ -10,6 +10,15 @@
   $buzz = $L['buzz'] ?? [];
   $kpis = $L['kpis'] ?? [];
   $recap = $L['recap'] ?? [];
+  $weather = $L['weather'] ?? [];
+  $weatherMood = in_array(($L['weather_mood'] ?? ''), ['morning', 'afternoon', 'evening'], true)
+    ? $L['weather_mood']
+    : 'morning';
+  $weatherGreeting = (string) ($weather['greeting'] ?? 'Good Morning');
+  $weatherName = trim((string) ($weather['name'] ?? ''));
+  if ($weatherName !== '') {
+    $weatherName = explode(' ', $weatherName)[0] ?? $weatherName;
+  }
   $marquee = $L['marquee_ui'] ?? [];
   $deepDive = $L['deep_dive'] ?? [];
   $results = $L['results'] ?? [];
@@ -54,7 +63,11 @@
             <div class="rr-icon-row">
               @foreach($feeds as $feed)
                 <a class="rr-icon-pill" href="{{ url($feed['url'] ?? '#') }}">
-                  <span class="rr-dot"></span>{{ $feed['label'] ?? '' }}
+                  <span class="rr-dot"></span>
+                  <span class="rr-pill-text">{{ $feed['label'] ?? '' }}</span>
+                  @if(!empty($feed['icon']))
+                    <span class="rr-pill-icon" aria-hidden="true">{{ $feed['icon'] }}</span>
+                  @endif
                 </a>
               @endforeach
             </div>
@@ -62,14 +75,29 @@
         </div>
 
         <div class="rr-card rr-mood-live">
-          <div class="rr-card-head">
+          <div class="rr-card-head rr-card-head--live-odds">
             <span class="rr-label">Live Odds</span>
+            <span class="rr-head-logo" aria-hidden="true" title="Live Odds">
+              <svg class="rr-dunk-logo" viewBox="0 0 64 64" width="30" height="30" focusable="false">
+                <g fill="#FF6B2C">
+                  <circle cx="34" cy="9.5" r="5"/>
+                  <path d="M29.8 15.2c2.4.3 4.5 1.4 6 3.2l6.8-4.2 2.4 3.8-6.4 4c.5 1.4.7 2.9.5 4.4l8 1.1-.8 4.4-8-.1c-.8 1.8-2.1 3.3-3.8 4.3l2.6 9.2-4.4 1.2-2.8-9.8c-1.2.2-2.5.2-3.7 0l-3.1 9.5-4.4-1.4 3.2-9.9c-1.8-1.1-3.1-2.8-3.7-4.8l-7.8.7-.5-4.5 7.6-.7c.1-1 .3-2 .7-2.9l-5.6-4.2 2.8-3.7 5.9 4.4c1.7-2 4.2-3.3 7-3.6z"/>
+                  <path d="M15.5 40.2c2-.8 4.3-.6 6.1.6l2.9 1.9c1.4-1.7 3.3-2.9 5.5-3.4l1.4 4.3c-1.8.4-3.3 1.6-4.2 3.2l9.3 10.9-3.6 3.1-8.3-9.8-2.7 3.4 6.6 7.9-3.4 2.8-12.2-14.6c-1.8-2.2-1.9-5.3-.3-7.6l3.1-2.7z"/>
+                  <circle cx="52" cy="17" r="4.2"/>
+                </g>
+                <path d="M48.2 19.4c-1.7 2.5-2.4 5.5-2 8.4" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              </svg>
+            </span>
             <span class="rr-tag">Live</span>
           </div>
           <div class="rr-card-body rr-icon-row">
             @foreach($liveOdds as $odd)
-              <a class="rr-icon-pill" href="{{ url($odd['url'] ?? '/odds') }}">
-                <span class="rr-dot"></span>{{ $odd['label'] ?? '' }}
+              <a class="rr-icon-pill rr-odds-pill" href="{{ url($odd['url'] ?? '/odds') }}">
+                @if(!empty($odd['line']))
+                  <span class="rr-odds-line">{{ $odd['line'] }}</span>
+                @endif
+                <span class="rr-dot"></span>
+                <span class="rr-pill-text">{{ $odd['label'] ?? '' }}</span>
               </a>
             @endforeach
           </div>
@@ -101,11 +129,34 @@
       <div class="rr-stack">
         <div class="rr-card rr-mood-recap">
           <div class="rr-card-head">
-            <span class="rr-label">Recap</span>
-            <span class="rr-tag">Y'Day</span>
+            <span class="rr-label">Local Weather</span>
+            <span class="rr-tag">{{ ucfirst($weatherMood) }}</span>
           </div>
-          <div class="rr-card-body">
-            <div class="rr-recap-hero">{{ $recap['line'] ?? 'RECAP · 0-0 · 0' }}</div>
+          <div class="rr-card-body rr-weather-body-wrap">
+            <div class="rr-weather-banner is-{{ $weatherMood }}">
+              <div class="rm-weather-card">
+                <div class="rm-weather-icon" aria-hidden="true">
+                  <span class="rm-weather-emoji">{{ $weather['icon_emoji'] ?? '⛅' }}</span>
+                </div>
+                <div class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</div>
+                <div class="rm-weather-body">
+                  <div class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</div>
+                  @if(!empty($weather['location']))
+                    <div class="rm-weather-forecast">{{ $weather['location'] }}</div>
+                  @endif
+                  @if(!empty($weather['datetime']))
+                    <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
+                  @endif
+                </div>
+              </div>
+
+              <div class="rr-weather-welcome">
+                <div class="rr-weather-hello">{{ $weatherGreeting }}</div>
+                @if($weatherName !== '')
+                  <div class="rr-weather-name">{{ $weatherName }}</div>
+                @endif
+              </div>
+            </div>
           </div>
         </div>
 
@@ -127,13 +178,16 @@
           </div>
         </div>
 
-        <div class="rr-card rr-mood-neutral">
-          <div class="rr-card-head"><span class="rr-label">Key Performance Indicators</span></div>
+        <div class="rr-card rr-mood-neutral rr-kpi-card">
+          <div class="rr-card-head rr-kpi-head">
+            <span class="rr-label">Key Performance Indicators</span>
+            <span class="rr-kpi-sub">Marquee Indications</span>
+          </div>
           <div class="rr-card-body rr-kpi-grid">
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['wins'] ?? 0 }}</div><div class="rr-l">Wins · 30D</div></div>
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['losses'] ?? 0 }}</div><div class="rr-l">Loss · 30D</div></div>
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['profit'] ?? '0' }}</div><div class="rr-l">Profit · 30D</div></div>
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['hit_rate'] ?? '0%' }}</div><div class="rr-l">Hit Rate</div></div>
+            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">Risk</span></div>
+            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">ROI</span></div>
+            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">Potential</span></div>
+            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">Actual</span></div>
           </div>
         </div>
       </div>

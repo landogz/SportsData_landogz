@@ -26,8 +26,15 @@ class RomperLiveOddsService
         }
 
         return array_map(static function ($row) use ($url) {
+            $label = (string) ($row['label'] ?? '');
+            $line = (string) ($row['line'] ?? '');
+            if ($line === '' && preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', $label, $m)) {
+                $line = $m[1];
+            }
+
             return [
-                'label' => (string) ($row['label'] ?? ''),
+                'label' => $label,
+                'line' => $line,
                 'url' => (string) ($row['url'] ?? $url),
             ];
         }, array_slice($fallback, 0, $limit));
@@ -80,6 +87,7 @@ class RomperLiveOddsService
             }
             $items[] = [
                 'label' => $label,
+                'line' => $this->lineFromLabel($label, $pair),
                 'url' => $url,
             ];
             if (count($items) >= $limit) {
@@ -88,6 +96,22 @@ class RomperLiveOddsService
         }
 
         return $items;
+    }
+
+    /**
+     * @param  array<int, object>  $pair
+     */
+    private function lineFromLabel(string $label, array $pair): string
+    {
+        if (preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', $label, $m)) {
+            return $m[1];
+        }
+        $pick = $pair[0] ?? null;
+        if ($pick) {
+            return $this->formatLine($pick->game ?? null);
+        }
+
+        return '';
     }
 
     private function queryOddsRows(int $sportsbook, array $leagueIds, ?Carbon $from)

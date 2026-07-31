@@ -64,6 +64,21 @@
     padding:10px 14px;border-left:4px solid var(--rr-mood,var(--rr-navy));
     background:var(--rr-mood-soft,#F2F4F7);
   }
+  .rr-card-head--live-odds{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:8px;
+  }
+  .rr-card-head--live-odds .rr-label{justify-self:start;}
+  .rr-card-head--live-odds .rr-head-logo{
+    justify-self:center;display:inline-flex;align-items:center;justify-content:center;
+    color:var(--rr-orange);line-height:0;
+  }
+  .rr-card-head--live-odds .rr-dunk-logo{
+    width:30px;height:30px;display:block;
+    filter:drop-shadow(0 1px 1px rgba(230,81,0,.25));
+  }
+  .rr-card-head--live-odds .rr-tag{justify-self:end;}
   .rr-card-head .rr-label{
     font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:13px;
     letter-spacing:.02em;color:var(--rr-text);
@@ -89,6 +104,12 @@
   }
   a.rr-icon-pill:hover{background:#E8EBF0;}
   .rr-icon-pill .rr-dot{width:7px;height:7px;border-radius:50%;background:var(--rr-orange);flex-shrink:0;}
+  .rr-pill-text{flex:1;min-width:0;line-height:1.25;}
+  .rr-pill-icon{font-size:15px;line-height:1;flex-shrink:0;}
+  .rr-odds-pill .rr-odds-line{
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;
+    color:var(--rr-text);flex-shrink:0;min-width:2.4em;
+  }
   .rr-menu-btn{
     width:36px;height:36px;border-radius:9px;background:var(--rr-navy);
     display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;
@@ -101,6 +122,113 @@
     color:#fff;font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;
     padding:0 10px;
   }
+
+  /* Weather banner (same chip as /romper-marquee) */
+  .rr-weather-body-wrap{padding:10px;}
+  .rr-weather-banner{
+    display:grid;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+    align-items:center;gap:10px 12px;
+    padding:12px 12px 12px 10px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 10px 24px rgba(11,37,69,.18);
+    overflow:visible;
+    background:linear-gradient(90deg,#1a1428 0%,#3d1f45 22%,#a83204 48%,#ec5d11 72%,#fbc54b 100%);
+  }
+  .rr-weather-banner.is-afternoon{
+    background:linear-gradient(90deg,#3d375f 0%,#552f60 20%,#6d2b60 40%,#85275b 60%,#a0235c 80%,#b32959 100%);
+  }
+  .rr-weather-banner.is-evening{
+    background:linear-gradient(135deg,#c11b72 0%,#8a1860 22%,#0b0b3b 50%,#1a1450 72%,#c11b72 100%);
+  }
+  .rr-weather-banner .rm-weather-card{
+    justify-self:start;align-self:center;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;gap:4px 10px;
+    position:relative;isolation:isolate;overflow:visible;
+    min-width:0;max-width:100%;width:100%;
+    padding:12px 14px 12px 58px;margin:6px 0 6px 18px;
+    border-radius:16px;
+    color:#fff;
+    background:
+      radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 45%),
+      linear-gradient(135deg,rgba(120,170,255,.42) 0%,rgba(90,130,230,.38) 45%,rgba(100,90,200,.36) 100%);
+    border:1px solid rgba(255,255,255,.42);
+    box-shadow:
+      0 8px 20px rgba(8,16,40,.28),
+      inset 0 1px 0 rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    backdrop-filter:blur(14px) saturate(1.25);
+  }
+  .rr-weather-banner .rm-weather-card::before{
+    content:"";
+    position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(circle at 18% 120%,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 42%),
+      radial-gradient(circle at 92% -10%,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 40%);
+  }
+  .rr-weather-banner .rm-weather-icon{
+    position:absolute;z-index:3;
+    left:-18px;top:50%;transform:translateY(-62%);
+    width:72px;height:72px;
+    display:inline-flex;align-items:center;justify-content:center;
+    pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(15,23,42,.45));
+  }
+  .rr-weather-banner .rm-weather-emoji{
+    font-size:62px;line-height:1;display:block;
+    filter:drop-shadow(0 6px 12px rgba(15,23,42,.35));
+  }
+  .rr-weather-banner .rm-weather-temp{
+    position:relative;z-index:1;
+    font-family:Inter,Arial,sans-serif;
+    font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1;color:#fff;
+    letter-spacing:-.02em;text-shadow:0 2px 10px rgba(15,23,42,.25);
+    padding-left:2px;
+  }
+  .rr-weather-banner .rm-weather-body{
+    position:relative;z-index:1;
+    min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;
+  }
+  .rr-weather-banner .rm-weather-desc{
+    font-size:13px;font-weight:700;color:#fff;line-height:1.2;
+    text-shadow:0 1px 6px rgba(15,23,42,.2);
+  }
+  .rr-weather-banner .rm-weather-forecast{
+    font-size:12px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.2;
+  }
+  .rr-weather-banner .rm-weather-when{
+    font-size:10.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.2;margin-top:1px;
+  }
+  .rr-weather-welcome{
+    justify-self:center;align-self:center;text-align:center;min-width:0;padding:4px 6px;
+  }
+  .rr-weather-hello{
+    font-family:Inter,Arial,sans-serif;font-style:italic;font-weight:700;
+    font-size:clamp(18px,2.6vw,24px);line-height:1.15;color:#fff8ec;
+    text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.4);
+  }
+  .rr-weather-name{
+    font-family:Inter,Arial,sans-serif;font-weight:800;
+    font-size:clamp(18px,2.4vw,24px);line-height:1.05;color:#fff;
+    letter-spacing:-.02em;margin-top:2px;
+    text-shadow:0 1px 2px rgba(0,0,0,.5),0 3px 14px rgba(0,0,0,.45);
+  }
+  @media (max-width:640px){
+    .rr-weather-banner{
+      grid-template-columns:1fr;
+      justify-items:stretch;
+      padding:10px 10px 12px;
+    }
+    .rr-weather-banner .rm-weather-card{
+      margin-left:14px;padding-left:52px;max-width:none;
+    }
+    .rr-weather-banner .rm-weather-icon{width:60px;height:60px;left:-14px;}
+    .rr-weather-banner .rm-weather-emoji{font-size:52px;}
+    .rr-weather-welcome{order:2;padding-top:2px;}
+  }
+
   .rr-ticker-row{
     display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--rr-text-soft);
     font-family:'JetBrains Mono',monospace;padding-top:8px;flex-wrap:wrap;
@@ -109,6 +237,22 @@
   .rr-kpi{background:#F2F4F7;border-radius:8px;padding:9px;text-align:center;}
   .rr-kpi .rr-n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;color:var(--rr-navy);}
   .rr-kpi .rr-l{font-size:9.5px;color:var(--rr-text-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+  .rr-kpi-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .rr-kpi-sub{
+    font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+    font-size:12px;color:#7A1F2B;letter-spacing:.01em;white-space:nowrap;
+  }
+  .rr-kpi--label{
+    min-height:52px;padding:14px 10px;
+    display:flex;align-items:center;justify-content:center;
+    background:#F3F4F6;border:1px solid #ECEEF2;
+  }
+  .rr-kpi-name{
+    font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+    font-size:15px;color:#7A1F2B;line-height:1.1;
+  }
 
   .rr-marquee{
     display:flex;align-items:stretch;min-height:168px;height:clamp(158px,22vw,200px);

@@ -3,6 +3,7 @@
 namespace App\Services\RomperLobby;
 
 use App\Services\Email\ResultsCenterDataService;
+use App\Services\RomperMarquee\RomperMarqueePageService;
 
 class RomperLobbyPageService
 {
@@ -10,7 +11,8 @@ class RomperLobbyPageService
         private ResultsCenterDataService $resultsCenter,
         private RomperBuzzContentService $buzzContent,
         private RomperMarqueeContentService $marqueeContent,
-        private RomperLiveOddsService $liveOdds
+        private RomperLiveOddsService $liveOdds,
+        private RomperMarqueePageService $marqueePage
     ) {}
 
     public function build(): array
@@ -20,6 +22,7 @@ class RomperLobbyPageService
         $buzz = $this->buzzContent->get();
         $marqueeUi = $this->marqueeContent->get();
         $liveOdds = $this->liveOdds->forLobby();
+        $weatherBanner = $this->marqueePage->weatherBanner();
 
         $core = $rc['core'] ?? [];
         $kpis = $rc['kpis'] ?? [];
@@ -43,6 +46,8 @@ class RomperLobbyPageService
             'matchups' => $cfg['matchups'] ?? [],
             'analyzer' => $cfg['analyzer'] ?? [],
             'marquee_ui' => $marqueeUi,
+            'weather' => $weatherBanner['weather'] ?? [],
+            'weather_mood' => $weatherBanner['mood'] ?? 'morning',
             'deep_dive' => [
                 'philosophy' => $cfg['deep_dive']['philosophy'] ?? 'Set',
                 'profit' => $core['profit'] ?? ($cfg['deep_dive']['profit'] ?? '+0'),

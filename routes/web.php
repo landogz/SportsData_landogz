@@ -168,6 +168,10 @@ Route::get('/nba4corey', 'NBAmins@nba4corey');
 Route::get('/brand', [BrandController::class, 'index'])->name('brand');
 Route::get('/romper-lobby', [RomperLobbyController::class, 'index'])->name('romper-lobby');
 Route::get('/romper-marquee', [RomperMarqueeController::class, 'index'])->name('romper-marquee');
+Route::get('/2mins-complex', [\App\Http\Controllers\TwominutesComplex\TwominutesComplexPageController::class, 'index'])
+    ->name('twominutes-complex');
+Route::get('/api/v1/twominutes-complex/board', [\App\Http\Controllers\Api\TwominutesComplex\TwominutesComplexController::class, 'board'])
+    ->name('api.v1.twominutes-complex.board');
 
 Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(function () {
     Route::get('risk-return', [\App\Http\Controllers\Api\RomperMarquee\RiskReturnController::class, 'show'])->name('risk-return');
