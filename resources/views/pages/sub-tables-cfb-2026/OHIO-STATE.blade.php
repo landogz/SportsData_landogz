@@ -515,6 +515,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <div>
             <img src="{{ asset('img/CFB_Helmets/ohiostate.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
+        @php
+            $resultIcon = function($result) {
+                $imageMap = ['win' => 'money.png', 'loss' => 'trash.png', 'push' => 'push.png'];
+                return $imageMap[$result] ?? 'noimage.png';
+            };
+        @endphp
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
             @auth
             <div style="flex: 0.7;">
