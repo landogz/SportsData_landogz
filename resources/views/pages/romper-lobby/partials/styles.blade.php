@@ -329,11 +329,13 @@
     background:#122445;min-height:100%;padding:0;
   }
   .rr-marquee-band{
-    display:block;width:calc(100% - 20px);box-sizing:border-box;margin:10px 10px 0;
-    background:transparent;color:#fff;text-align:center;
-    font-family:Inter,Arial,sans-serif;font-size:clamp(13px,1.35vw,16px);font-weight:700;
-    letter-spacing:.01em;line-height:1.25;padding:9px 11px;
-    border:1.5px solid #FF6B2C;border-radius:4px;
+    display:inline-block;align-self:flex-start;box-sizing:border-box;
+    max-width:calc(100% - 20px);margin:12px 10px 0;
+    background:#FF6B2C;color:#fff;text-align:center;
+    font-family:Inter,Arial,sans-serif;font-size:clamp(11px,1.15vw,13px);font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;line-height:1.2;
+    padding:7px 12px;border:0;border-radius:6px;
+    box-shadow:0 2px 8px rgba(255,107,44,.35);
   }
   .rr-marquee-mid{
     flex:1 1 auto;position:relative;min-height:44px;
@@ -430,7 +432,7 @@
     .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
     .rr-marquee-text{min-height:148px;}
     .rr-marquee-photo{height:170px;}
-    .rr-marquee-band{font-size:14px;padding:9px 11px;}
+    .rr-marquee-band{font-size:11px;padding:6px 10px;}
     .rr-marquee-body{font-size:14px;}
     .rr-marquee-score{font-size:clamp(18px,5.2vw,24px);padding-bottom:12px;}
   }
