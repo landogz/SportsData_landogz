@@ -5,8 +5,18 @@
   $L = $lobby ?? [];
   $feeds = $L['feeds'] ?? [];
   $liveOdds = $L['live_odds'] ?? [];
+  $liveOddsLeague = (string) ($L['live_odds_league'] ?? 'Odds');
+  $liveOddsLogo = (string) ($L['live_odds_logo'] ?? 'img/logos/default.png');
+  if ($liveOddsLogo !== '' && ! preg_match('#^https?://#i', $liveOddsLogo)) {
+    $liveOddsLogoUrl = asset(ltrim($liveOddsLogo, '/'));
+  } else {
+    $liveOddsLogoUrl = $liveOddsLogo !== '' ? $liveOddsLogo : asset('img/logos/default.png');
+  }
   $livePicks = $L['live_picks'] ?? [];
+  $livePicksBrand = (string) ($L['live_picks_brand'] ?? 'SPORTSDATA EXPERTS');
   $chat = $L['chat'] ?? [];
+  $matchups = $L['matchups'] ?? [];
+  $analyzer = $L['analyzer'] ?? [];
   $buzz = $L['buzz'] ?? [];
   $kpis = $L['kpis'] ?? [];
   $recap = $L['recap'] ?? [];
@@ -22,9 +32,6 @@
   $marquee = $L['marquee_ui'] ?? [];
   $deepDive = $L['deep_dive'] ?? [];
   $results = $L['results'] ?? [];
-  $magic = $L['magic_marquee'] ?? [];
-  $matchups = $L['matchups'] ?? [];
-  $analyzer = $L['analyzer'] ?? [];
   $heroImagesRaw = $marquee['hero_images'] ?? [];
   if (! is_array($heroImagesRaw) || $heroImagesRaw === []) {
     $heroImagesRaw = [($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg')];
@@ -58,8 +65,12 @@
       <div class="rr-col-label">Nav · Live Feeds</div>
       <div class="rr-stack">
         <div class="rr-card">
-          <div class="rr-card-body" style="display:flex;flex-direction:column;gap:10px;">
-            <div class="rr-menu-btn" aria-hidden="true">☰</div>
+          <div class="rr-card-body rr-updates-body">
+            <div class="rr-updates-top">
+              <div class="rr-menu-btn" aria-hidden="true">☰</div>
+              <span class="rr-updates-label">Updates</span>
+              <span class="rr-bell" aria-hidden="true">🔔</span>
+            </div>
             <div class="rr-icon-row">
               @foreach($feeds as $feed)
                 <a class="rr-icon-pill" href="{{ url($feed['url'] ?? '#') }}">
@@ -77,25 +88,40 @@
         <div class="rr-card rr-mood-live">
           <div class="rr-card-head rr-card-head--live-odds">
             <span class="rr-label">Live Odds</span>
-            <span class="rr-head-logo" aria-hidden="true" title="Live Odds">
-              <svg class="rr-dunk-logo" viewBox="0 0 64 64" width="30" height="30" focusable="false">
-                <g fill="#FF6B2C">
-                  <circle cx="34" cy="9.5" r="5"/>
-                  <path d="M29.8 15.2c2.4.3 4.5 1.4 6 3.2l6.8-4.2 2.4 3.8-6.4 4c.5 1.4.7 2.9.5 4.4l8 1.1-.8 4.4-8-.1c-.8 1.8-2.1 3.3-3.8 4.3l2.6 9.2-4.4 1.2-2.8-9.8c-1.2.2-2.5.2-3.7 0l-3.1 9.5-4.4-1.4 3.2-9.9c-1.8-1.1-3.1-2.8-3.7-4.8l-7.8.7-.5-4.5 7.6-.7c.1-1 .3-2 .7-2.9l-5.6-4.2 2.8-3.7 5.9 4.4c1.7-2 4.2-3.3 7-3.6z"/>
-                  <path d="M15.5 40.2c2-.8 4.3-.6 6.1.6l2.9 1.9c1.4-1.7 3.3-2.9 5.5-3.4l1.4 4.3c-1.8.4-3.3 1.6-4.2 3.2l9.3 10.9-3.6 3.1-8.3-9.8-2.7 3.4 6.6 7.9-3.4 2.8-12.2-14.6c-1.8-2.2-1.9-5.3-.3-7.6l3.1-2.7z"/>
-                  <circle cx="52" cy="17" r="4.2"/>
-                </g>
-                <path d="M48.2 19.4c-1.7 2.5-2.4 5.5-2 8.4" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-              </svg>
+            <span class="rr-head-logo" title="{{ $liveOddsLeague }}">
+              <img
+                class="rr-league-logo"
+                src="{{ $liveOddsLogoUrl }}"
+                alt="{{ $liveOddsLeague }}"
+                width="34"
+                height="34"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='{{ asset('img/logos/default.png') }}';"
+              >
             </span>
             <span class="rr-tag">Live</span>
           </div>
           <div class="rr-card-body rr-icon-row">
             @foreach($liveOdds as $odd)
+              @php
+                $lineRaw = strtolower(trim((string) ($odd['line'] ?? '')));
+                if ($lineRaw === '' && preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', (string) ($odd['label'] ?? ''), $m)) {
+                  $lineRaw = strtolower($m[1]);
+                }
+                if ($lineRaw === 'pk' || $lineRaw === '0' || $lineRaw === '+0' || $lineRaw === '-0') {
+                  $markIcon = 'push.png';
+                } elseif (str_starts_with($lineRaw, '-')) {
+                  $markIcon = 'money.png';
+                } else {
+                  $markIcon = 'trash.png';
+                }
+                $markUrl = asset('img/adds/' . $markIcon);
+              @endphp
               <a class="rr-icon-pill rr-odds-pill" href="{{ url($odd['url'] ?? '/odds') }}">
-                @if(!empty($odd['line']))
-                  <span class="rr-odds-line">{{ $odd['line'] }}</span>
-                @endif
+                <span class="rr-odds-mark" aria-hidden="true">
+                  <img src="{{ $markUrl }}" alt="" width="18" height="18" loading="lazy"
+                    onerror="this.onerror=null;this.src='{{ asset('img/logos/' . $markIcon) }}';">
+                </span>
                 <span class="rr-dot"></span>
                 <span class="rr-pill-text">{{ $odd['label'] ?? '' }}</span>
               </a>
@@ -104,11 +130,18 @@
         </div>
 
         <div class="rr-card rr-mood-neutral">
-          <div class="rr-card-head"><span class="rr-label">Live Picks</span></div>
+          <div class="rr-card-head">
+            <span class="rr-label">Live Picks</span>
+            <span class="rr-experts-brand">{{ $livePicksBrand }}</span>
+          </div>
           <div class="rr-card-body rr-icon-row">
             @foreach($livePicks as $pick)
               <a class="rr-icon-pill" href="{{ url($pick['url'] ?? '/picks') }}">
-                <span class="rr-dot"></span>{{ $pick['label'] ?? '' }}
+                <span class="rr-dot"></span>
+                <span class="rr-pill-text">{{ $pick['label'] ?? '' }}</span>
+                @if(!empty($pick['time']))
+                  <span class="rr-pick-time">{{ $pick['time'] }}</span>
+                @endif
               </a>
             @endforeach
           </div>
@@ -116,10 +149,33 @@
 
         <div class="rr-card rr-mood-neutral">
           <div class="rr-card-head"><span class="rr-label">Live Chat</span></div>
-          <div class="rr-card-body" style="font-size:11px;color:var(--rr-text-soft);">
+          <div class="rr-card-body rr-chat-body">
             <a href="{{ url($chat['url'] ?? '/live-chat') }}">{{ $chat['status'] ?? 'VIP room active' }}</a>
           </div>
         </div>
+
+        <a class="rr-card rr-mood-neutral rr-card-link" href="{{ url($matchups['url'] ?? '/matchup') }}">
+          <div class="rr-card-head"><span class="rr-label">Interactive Matchups</span></div>
+          <div class="rr-card-body">
+            <div class="rr-upd-item">
+              <div class="rr-t">{{ $matchups['title'] ?? "Today's Board" }}</div>
+              <div class="rr-s">{{ $matchups['subtitle'] ?? 'Tap to expand' }}</div>
+            </div>
+          </div>
+        </a>
+
+        <a class="rr-card rr-mood-neutral rr-card-link" href="{{ url($analyzer['url'] ?? '/lobby') }}">
+          <div class="rr-card-head">
+            <span class="rr-label">Sd4D Analyzer</span>
+            <span class="rr-tag">{{ $analyzer['badge'] ?? 'BlackBook' }}</span>
+          </div>
+          <div class="rr-card-body">
+            <div class="rr-upd-item">
+              <div class="rr-t">{{ $analyzer['title'] ?? 'Club Access' }}</div>
+              <div class="rr-s">{{ $analyzer['subtitle'] ?? 'Member only' }}</div>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
 
@@ -134,6 +190,21 @@
           </div>
           <div class="rr-card-body rr-weather-body-wrap">
             <div class="rr-weather-banner is-{{ $weatherMood }}">
+              <div class="rr-weather-welcome">
+                @if($weatherName !== '')
+                  <div class="rr-weather-name">{{ $weatherName }}</div>
+                @endif
+                @php
+                  $helloParts = preg_split('/\s+/', trim($weatherGreeting), 2) ?: [];
+                  $helloLead = $helloParts[0] ?? $weatherGreeting;
+                  $helloTail = $helloParts[1] ?? '';
+                @endphp
+                <div class="rr-weather-hello">{{ $helloLead }}</div>
+                @if($helloTail !== '')
+                  <div class="rr-weather-hello-tail">{{ $helloTail }}</div>
+                @endif
+              </div>
+
               <div class="rm-weather-card">
                 <div class="rm-weather-icon" aria-hidden="true">
                   <span class="rm-weather-emoji">{{ $weather['icon_emoji'] ?? '⛅' }}</span>
@@ -148,13 +219,6 @@
                     <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
                   @endif
                 </div>
-              </div>
-
-              <div class="rr-weather-welcome">
-                <div class="rr-weather-hello">{{ $weatherGreeting }}</div>
-                @if($weatherName !== '')
-                  <div class="rr-weather-name">{{ $weatherName }}</div>
-                @endif
               </div>
             </div>
           </div>
@@ -199,20 +263,18 @@
       <div class="rr-stack">
         <div class="rr-card rr-mood-live">
           <div class="rr-card-head">
-            <span class="rr-label">Live Sports Marquee</span>
+            <span class="rr-label">Sports Marquee</span>
             <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
           </div>
           <div class="rr-card-body">
             <div class="rr-marquee">
               <div class="rr-marquee-text">
-                <div class="rr-marquee-top">
-                  <span class="rr-marquee-badge">{{ $marquee['badge'] ?? 'LIVE MARQUEE' }}</span>
-                </div>
-                <div class="rr-marquee-stats">
-                  <div>ODDS {{ $marquee['odds'] ?? '+0' }}</div>
-                  <div>STREAK {{ $marquee['streak'] ?? '0-0' }}</div>
-                  @if(!empty($marquee['trend']))
-                    <div>TREND {{ $marquee['trend'] }}</div>
+                @if(!empty($marquee['badge']))
+                  <div class="rr-marquee-band">{{ $marquee['badge'] }}</div>
+                @endif
+                <div class="rr-marquee-mid">
+                  @if(!empty($marquee['body']))
+                    <p class="rr-marquee-body">{{ $marquee['body'] }}</p>
                   @endif
                 </div>
                 <div class="rr-marquee-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
@@ -279,55 +341,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    {{-- COLUMN 4 — Updates --}}
-    <div>
-      <div class="rr-col-label">Updates</div>
-      <div class="rr-stack">
-        <div class="rr-card">
-          <div class="rr-card-body" style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:12px;">Updates</span>
-            <div class="rr-bell" aria-hidden="true">🔔</div>
-          </div>
-        </div>
-
-        <div class="rr-card rr-mood-rundown">
-          <div class="rr-card-head">
-            <span class="rr-label">Magic Marquee</span>
-            <span class="rr-tag">M</span>
-          </div>
-          <div class="rr-card-body">
-            <div class="rr-upd-item">
-              <div class="rr-t">{{ $magic['time'] ?? 'Update aft 4:20pm' }}</div>
-              <div class="rr-s">{{ $magic['subtitle'] ?? 'Roster lock window' }}</div>
-            </div>
-          </div>
-        </div>
-
-        <a class="rr-card rr-mood-neutral" href="{{ url($matchups['url'] ?? '/matchup') }}" style="display:block;">
-          <div class="rr-card-head"><span class="rr-label">Interactive Matchups</span></div>
-          <div class="rr-card-body">
-            <div class="rr-upd-item">
-              <div class="rr-t">{{ $matchups['title'] ?? "Today's Board" }}</div>
-              <div class="rr-s">{{ $matchups['subtitle'] ?? 'Tap to expand' }}</div>
-            </div>
-          </div>
-        </a>
-
-        <a class="rr-card rr-mood-neutral" href="{{ url($analyzer['url'] ?? '/lobby') }}" style="display:block;">
-          <div class="rr-card-head">
-            <span class="rr-label">Sd4D Analyzer</span>
-            <span class="rr-tag">BlackBook</span>
-          </div>
-          <div class="rr-card-body">
-            <div class="rr-upd-item">
-              <div class="rr-t">{{ $analyzer['title'] ?? 'Club Access' }}</div>
-              <div class="rr-s">{{ $analyzer['subtitle'] ?? 'Member only' }}</div>
-            </div>
-          </div>
-        </a>
       </div>
     </div>
   </div>

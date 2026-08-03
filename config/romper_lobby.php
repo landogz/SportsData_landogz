@@ -7,17 +7,25 @@ return [
     ],
     // Fallback only when the odds table has no spread rows (same source as /odds).
     'live_odds' => [
-        ['label' => 'Denver Nuggets -4.5', 'line' => '-4.5', 'url' => '/odds'],
-        ['label' => 'Boston Celtics -3', 'line' => '-3', 'url' => '/odds'],
+        ['label' => 'Denver Nuggets -4.5', 'line' => '-4.5', 'url' => '/odds', 'league_id' => 3],
+        ['label' => 'Boston Celtics -3', 'line' => '-3', 'url' => '/odds', 'league_id' => 3],
     ],
     'live_odds_limit' => 2,
     'live_odds_url' => '/odds',
     'live_odds_sportsbook' => 158,
     // NFL, CFB, NBA, NCAAB, WNBA
     'live_odds_league_ids' => [1, 2, 3, 4, 8],
-    'live_picks' => [
-        ['label' => 'Marquee Lock', 'url' => '/picks'],
+    'live_odds_league_logos' => [
+        1 => ['league' => 'NFL', 'logo' => 'img/logos/NFL.png'],
+        2 => ['league' => 'CFB', 'logo' => 'img/logos/ncaafb_logo.png'],
+        3 => ['league' => 'NBA', 'logo' => 'img/logos/nba.png'],
+        4 => ['league' => 'NCAAB', 'logo' => 'img/logos/ncaab.png'],
+        8 => ['league' => 'WNBA', 'logo' => 'img/logos/wnba.png'],
     ],
+    'live_picks' => [
+        ['label' => 'Marquee Lock', 'url' => '/picks', 'time' => '4:20m'],
+    ],
+    'live_picks_brand' => 'SPORTSDATA EXPERTS',
     'buzz' => [
         'greeting' => '🌅 Good Morning Everyone 🌿 Taco Tue, March 17th 🍀',
         'body' => "An Absolute Double Mint Double Take on this Taco Tuesday… Happy St. Patrick's Day Everyone (( Irish & All - Green Eggs & Ham !! ))\n\nThe 🐊 Gators are feeling the Heat — Vanderbilt train wreak beatdown last week. Florida HC:\n\n\"If we have to run into that issue, there's worse problems in the world\" Gators HC Todd Golden said earlier this week.\n\n\"[But] I would enjoy somebody else in Houston [rather] than Houston.\"\n\nHouston… Do we have a problem? Florida finished the season 1-7 when trailing at the Half… guess who they came back to defeat 98-94 earlier in Tennessee 🌅\n\nPotential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calendar",
@@ -25,7 +33,11 @@ return [
         'ticker_right' => 'Today · Tomorrow',
     ],
     'marquee' => [
-        'score' => 'FALCONS WIN 108–99',
+        // When true, red band + score come from last night's ESPN games/news.
+        // Save Marquee to Lobby with custom text turns auto_copy off.
+        'auto_copy' => true,
+        'score' => 'Check today\'s top play',
+        'body' => 'Fever Fuels Storms Ire winning by 10 pulling away from the Seattle in the late stages of the 4th quarter to cash',
         'odds' => '+450',
         'streak' => '12-1',
         'trend' => '98% UP',
@@ -39,10 +51,6 @@ return [
         'philosophy' => 'Set',
         'cash_flow' => 'On Track',
     ],
-    'magic_marquee' => [
-        'time' => 'Update aft 4:20pm',
-        'subtitle' => 'Roster lock window',
-    ],
     'matchups' => [
         'title' => "Today's Board",
         'subtitle' => 'Tap to expand',
@@ -52,6 +60,7 @@ return [
         'title' => 'Club Access',
         'subtitle' => 'Member only',
         'url' => '/lobby',
+        'badge' => 'BlackBook',
     ],
     'chat' => [
         'status' => 'VIP room active',

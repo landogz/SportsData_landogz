@@ -4,6 +4,10 @@
 @php
   $selected = $selected ?? [];
   $updatedAt = $updatedAt ?? null;
+  $badge = $badge ?? '';
+  $body = $body ?? '';
+  $score = $score ?? '';
+  $autoCopy = (bool) ($autoCopy ?? true);
 @endphp
 
 <style>
@@ -65,7 +69,8 @@
     color: #64748b;
   }
   .rmh-field input,
-  .rmh-field select {
+  .rmh-field select,
+  .rmh-field textarea {
     min-height: 42px;
     border: 1px solid #d0d5dd;
     border-radius: 10px;
@@ -73,6 +78,13 @@
     font-weight: 600;
     color: #0b2545;
     background: #f8fafc;
+  }
+  .rmh-field textarea {
+    min-height: 84px;
+    resize: vertical;
+    font-family: Georgia,'Times New Roman',serif;
+    font-weight: 400;
+    line-height: 1.4;
   }
   .rmh-actions {
     display: flex;
@@ -155,7 +167,6 @@
     border-radius: 12px;
     overflow: hidden;
     background: #0b2545;
-    cursor: pointer;
     text-align: left;
     padding: 0;
     min-height: 190px;
@@ -165,6 +176,10 @@
   .rmh-card-photo.is-selected {
     border-color: #ff6b2c;
     box-shadow: 0 0 0 3px rgba(255,107,44,.22);
+  }
+  .rmh-card-photo-hit {
+    appearance: none; border: 0; padding: 0; margin: 0; width: 100%;
+    display: block; background: transparent; cursor: pointer; position: relative;
   }
   .rmh-card-photo img {
     display: block;
@@ -239,7 +254,33 @@
     font-size: 11px;
     font-weight: 700;
     color: #334155;
+    cursor: pointer;
   }
+  .rmh-game-pill:hover { border-color: #ff6b2c; color: #0b2545; }
+  .rmh-auto-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #0b2545;
+    cursor: pointer;
+    flex: 1 1 240px;
+  }
+  .rmh-auto-toggle input { width: 18px; height: 18px; accent-color: #ff6b2c; }
+  .rmh-use-band {
+    appearance: none;
+    border: 0;
+    margin-top: .4rem;
+    padding: .25rem .5rem;
+    border-radius: 7px;
+    background: #0b2545;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rmh-use-band:hover { background: #14325c; }
   @media (max-width: 560px) {
     .rmh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
     .rmh-card-photo { min-height: 170px; }
@@ -258,7 +299,7 @@
     </nav>
     <h1>Romper Lobby · Marquee Photos</h1>
     <p class="admin-page-header-sub">
-      Morning list (~6am ET): free sports photos from last night’s games. Multi-select → carousel on <code>/romper-lobby</code>.
+      Customize the Sports Marquee red band + score, and pick carousel photos for <code>/romper-lobby</code>.
     </p>
   </div>
 </div>
@@ -269,6 +310,39 @@
   data-heroes-url="{{ url('/api/v1/romper-lobby/marquee/heroes') }}"
   data-selected='@json($selected)'
 >
+  <div class="rmh-card">
+    <div class="rmh-card-title">Sports Marquee copy</div>
+    <div class="rmh-toolbar">
+      <div class="rmh-field" style="flex:1 1 240px;">
+        <label for="rmh-badge">Red band (top)</label>
+        <input type="text" id="rmh-badge" data-rmh-badge maxlength="160" value="{{ $badge }}" placeholder="e.g. Rocketman Pirates Implode">
+      </div>
+      <div class="rmh-field" style="flex:1 1 240px;">
+        <label for="rmh-score">Score line (bottom)</label>
+        <input type="text" id="rmh-score" data-rmh-score maxlength="160" value="{{ $score }}" placeholder="e.g. Reds Win 8-7">
+      </div>
+    </div>
+    <div class="rmh-toolbar" style="margin-top:.85rem;">
+      <div class="rmh-field" style="flex:1 1 100%;">
+        <label for="rmh-body">Middle blurb (serif)</label>
+        <textarea id="rmh-body" data-rmh-body maxlength="400" rows="3" placeholder="e.g. Fever Fuels Storms Ire winning by 10…">{{ $body }}</textarea>
+      </div>
+    </div>
+    <div class="rmh-toolbar" style="margin-top:.85rem;align-items:center;">
+      <label class="rmh-auto-toggle" for="rmh-auto-copy">
+        <input type="checkbox" id="rmh-auto-copy" data-rmh-auto-copy {{ $autoCopy ? 'checked' : '' }}>
+        <span>Auto-fill from ESPN (last night’s headlines / finals)</span>
+      </label>
+      <div class="rmh-actions">
+        <button type="button" class="rmh-btn rmh-btn-ghost" data-rmh-fill-auto>Preview auto fill</button>
+      </div>
+    </div>
+    <p class="rmh-meta">
+      Tip: tap a <strong>game pill</strong> to fill the score line, or tap <strong>Use as band</strong> on a photo to fill the red band.
+      Uncheck auto if you want your custom text to stick on the lobby.
+    </p>
+  </div>
+
   <div class="rmh-card">
     <div class="rmh-card-title">Night &amp; filters</div>
     <div class="rmh-toolbar">
@@ -326,6 +400,10 @@
   window.rmhMarqueeHeroConfig = {
     selected: @json($selected),
     updatedAt: @json($updatedAt),
+    badge: @json($badge),
+    body: @json($body),
+    score: @json($score),
+    autoCopy: @json($autoCopy),
     candidatesUrl: @json(url('/api/v1/romper-lobby/marquee/hero-candidates')),
     heroesUrl: @json(url('/api/v1/romper-lobby/marquee/heroes')),
     csrfToken: @json(csrf_token()),
@@ -336,5 +414,5 @@
     window.axios.defaults.headers.common['Accept'] = 'application/json';
   }
 </script>
-<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=4"></script>
 @endpush

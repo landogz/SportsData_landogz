@@ -21,7 +21,7 @@ class RomperLobbyPageService
         $rc = $this->resultsCenter->get();
         $buzz = $this->buzzContent->get();
         $marqueeUi = $this->marqueeContent->get();
-        $liveOdds = $this->liveOdds->forLobby();
+        $liveOddsPayload = $this->liveOdds->forLobby();
         $weatherBanner = $this->marqueePage->weatherBanner();
 
         $core = $rc['core'] ?? [];
@@ -38,13 +38,15 @@ class RomperLobbyPageService
 
         return [
             'feeds' => $cfg['feeds'] ?? [],
-            'live_odds' => $liveOdds,
+            'live_odds' => $liveOddsPayload['items'] ?? [],
+            'live_odds_league' => $liveOddsPayload['league'] ?? 'Odds',
+            'live_odds_logo' => $liveOddsPayload['logo'] ?? 'img/logos/default.png',
             'live_picks' => $cfg['live_picks'] ?? [],
+            'live_picks_brand' => $cfg['live_picks_brand'] ?? 'SPORTSDATA EXPERTS',
             'chat' => $cfg['chat'] ?? [],
-            'buzz' => $buzz,
-            'magic_marquee' => $cfg['magic_marquee'] ?? [],
             'matchups' => $cfg['matchups'] ?? [],
             'analyzer' => $cfg['analyzer'] ?? [],
+            'buzz' => $buzz,
             'marquee_ui' => $marqueeUi,
             'weather' => $weatherBanner['weather'] ?? [],
             'weather_mood' => $weatherBanner['mood'] ?? 'morning',

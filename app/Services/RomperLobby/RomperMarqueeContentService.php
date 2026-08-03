@@ -8,7 +8,40 @@ class RomperMarqueeContentService
 {
     private const STORAGE_PATH = 'romper_marquee.json';
 
+    public function __construct(
+        private RomperMarqueeAutoCopyService $autoCopy
+    ) {}
+
     public function get(): array
+    {
+        $stored = $this->getStored();
+        $autoEnabled = $this->autoCopyEnabled($stored);
+
+        if (! $autoEnabled) {
+            return $stored;
+        }
+
+        $auto = $this->autoCopy->resolve();
+        if (! empty($auto['badge'])) {
+            $stored['badge'] = $auto['badge'];
+        }
+        if (! empty($auto['body'])) {
+            $stored['body'] = $auto['body'];
+        }
+        if (! empty($auto['score'])) {
+            $stored['score'] = $auto['score'];
+            $stored['headline'] = $auto['score'];
+        }
+        $stored['auto_copy'] = true;
+        $stored['auto_night_date'] = $auto['night_date'] ?? null;
+
+        return $stored;
+    }
+
+    /**
+     * Raw stored/default payload without ESPN auto overlay.
+     */
+    public function getStored(): array
     {
         $defaults = $this->defaults();
 
@@ -31,7 +64,11 @@ class RomperMarqueeContentService
         $streak = trim((string) ($data['streak'] ?? ''));
         $trend = trim((string) ($data['trend'] ?? ''));
         $badge = trim((string) ($data['badge'] ?? ''));
+        $body = trim((string) ($data['body'] ?? ''));
         $heroImages = $this->normalizeHeroImages($data, $defaults);
+        $autoCopy = array_key_exists('auto_copy', $data)
+            ? (bool) $data['auto_copy']
+            : (bool) config('romper_lobby.marquee.auto_copy', true);
 
         return [
             'score' => $score !== '' ? $score : $defaults['score'],
@@ -40,21 +77,26 @@ class RomperMarqueeContentService
             'streak' => $streak !== '' ? $streak : $defaults['streak'],
             'trend' => $trend !== '' ? $trend : $defaults['trend'],
             'badge' => $badge !== '' ? $badge : $defaults['badge'],
+            'body' => $body !== '' ? $body : $defaults['body'],
             'hero_image' => $heroImages[0] ?? $defaults['hero_image'],
             'hero_images' => $heroImages,
+            'auto_copy' => $autoCopy,
             'updated_at' => $data['updated_at'] ?? null,
         ];
     }
 
     public function save(array $fields): array
     {
-        $current = $this->get();
+        $current = $this->getStored();
 
         $score = trim((string) ($fields['score'] ?? $fields['headline'] ?? ''));
         $odds = trim((string) ($fields['odds'] ?? ''));
         $streak = trim((string) ($fields['streak'] ?? ''));
         $trend = trim((string) ($fields['trend'] ?? ''));
         $badge = trim((string) ($fields['badge'] ?? ''));
+        $body = array_key_exists('body', $fields)
+            ? trim((string) $fields['body'])
+            : null;
 
         $heroImages = $current['hero_images'] ?? [$current['hero_image']];
         if (array_key_exists('hero_images', $fields)) {
@@ -66,14 +108,23 @@ class RomperMarqueeContentService
             $heroImages = [$this->defaults()['hero_image']];
         }
 
+        // Saving explicit badge/score/body from admin turns off auto unless they pass auto_copy=true.
+        $autoCopy = array_key_exists('auto_copy', $fields)
+            ? (bool) $fields['auto_copy']
+            : ((array_key_exists('score', $fields) || array_key_exists('headline', $fields) || array_key_exists('badge', $fields) || array_key_exists('body', $fields))
+                ? false
+                : (bool) ($current['auto_copy'] ?? true));
+
         $payload = [
             'score' => $score !== '' ? $score : $current['score'],
             'odds' => $odds !== '' ? $odds : $current['odds'],
             'streak' => $streak !== '' ? $streak : $current['streak'],
             'trend' => $trend !== '' ? $trend : $current['trend'],
             'badge' => $badge !== '' ? $badge : $current['badge'],
+            'body' => $body !== null ? $body : ($current['body'] ?? ''),
             'hero_image' => $heroImages[0],
             'hero_images' => $heroImages,
+            'auto_copy' => $autoCopy,
             'updated_at' => now()->toIso8601String(),
         ];
         $payload['headline'] = $payload['score'];
@@ -83,17 +134,30 @@ class RomperMarqueeContentService
             json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
         );
 
-        return $payload;
+        // Return stored payload for admin editors (avoid live ESPN overlay swapping fields after save).
+        return $this->getStored();
     }
 
     /**
-     * Save only hero images (admin Settings).
+     * Save only hero images (admin Settings) — keeps auto_copy as-is.
      *
      * @param  array<int, string>  $images
      */
     public function saveHeroImages(array $images): array
     {
-        return $this->save(['hero_images' => $images]);
+        return $this->save([
+            'hero_images' => $images,
+            'auto_copy' => (bool) ($this->getStored()['auto_copy'] ?? true),
+        ]);
+    }
+
+    private function autoCopyEnabled(array $stored): bool
+    {
+        if (array_key_exists('auto_copy', $stored)) {
+            return (bool) $stored['auto_copy'];
+        }
+
+        return (bool) config('romper_lobby.marquee.auto_copy', true);
     }
 
     /**
@@ -140,7 +204,6 @@ class RomperMarqueeContentService
             if (strlen($url) > 800) {
                 continue;
             }
-            // Allow relative public paths or absolute http(s) URLs
             if (! preg_match('#^(https?://|/?(img|storage)/)#i', $url)) {
                 continue;
             }
@@ -177,8 +240,10 @@ class RomperMarqueeContentService
             'streak' => (string) ($cfg['streak'] ?? $email['streak'] ?? '12-1'),
             'trend' => (string) ($cfg['trend'] ?? $email['trend'] ?? '98% UP'),
             'badge' => (string) ($cfg['badge'] ?? $email['badge'] ?? 'LIVE MARQUEE'),
+            'body' => (string) ($cfg['body'] ?? ''),
             'hero_image' => $heroes[0],
             'hero_images' => $heroes,
+            'auto_copy' => (bool) ($cfg['auto_copy'] ?? true),
             'updated_at' => null,
         ];
     }

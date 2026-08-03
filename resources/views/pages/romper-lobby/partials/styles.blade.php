@@ -44,7 +44,7 @@
 
   .rr-lobby{
     display:grid;
-    grid-template-columns:0.62fr 1.15fr 1.3fr 0.7fr;
+    grid-template-columns:0.7fr 1.15fr 1.35fr;
     gap:18px;
     align-items:start;
   }
@@ -72,11 +72,11 @@
   .rr-card-head--live-odds .rr-label{justify-self:start;}
   .rr-card-head--live-odds .rr-head-logo{
     justify-self:center;display:inline-flex;align-items:center;justify-content:center;
-    color:var(--rr-orange);line-height:0;
+    line-height:0;
   }
-  .rr-card-head--live-odds .rr-dunk-logo{
-    width:30px;height:30px;display:block;
-    filter:drop-shadow(0 1px 1px rgba(230,81,0,.25));
+  .rr-card-head--live-odds .rr-league-logo{
+    width:34px;height:34px;object-fit:contain;display:block;
+    filter:drop-shadow(0 1px 1px rgba(16,24,40,.12));
   }
   .rr-card-head--live-odds .rr-tag{justify-self:end;}
   .rr-card-head .rr-label{
@@ -88,9 +88,35 @@
     letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;
     background:var(--rr-mood,var(--rr-navy));color:#fff;display:inline-flex;align-items:center;gap:4px;
   }
+  .rr-experts-brand{
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:10px;
+    letter-spacing:.04em;color:var(--rr-navy);text-transform:uppercase;white-space:nowrap;
+  }
   .rr-card-body{padding:14px;}
+  .rr-card-link{display:block;color:inherit;}
+  .rr-updates-body{display:flex;flex-direction:column;gap:10px;}
+  .rr-updates-top{
+    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;
+    width:100%;
+  }
+  .rr-updates-top .rr-menu-btn{flex:0 0 auto;}
+  .rr-updates-label{
+    font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:12px;color:var(--rr-text);
+    flex:1 1 auto;min-width:0;line-height:1;
+  }
+  .rr-bell{
+    width:28px;height:28px;border-radius:8px;background:var(--rr-orange-soft);
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto;
+  }
+  .rr-upd-item{background:#F2F4F7;border-radius:9px;padding:9px 10px;}
+  .rr-upd-item .rr-t{font-size:11px;font-weight:700;color:var(--rr-navy);}
+  .rr-upd-item .rr-s{font-size:10px;color:var(--rr-text-soft);margin-top:2px;}
+  .rr-chat-body{font-size:11px;color:var(--rr-text-soft);}
+  .rr-pick-time{
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+    color:var(--rr-orange);flex-shrink:0;
+  }
 
-  .rr-mood-rundown{--rr-mood:var(--rr-loss);--rr-mood-soft:var(--rr-loss-soft);}
   .rr-mood-recap{--rr-mood:var(--rr-gold);--rr-mood-soft:var(--rr-gold-soft);}
   .rr-mood-live{--rr-mood:var(--rr-orange);--rr-mood-soft:var(--rr-orange-soft);}
   .rr-mood-win{--rr-mood:var(--rr-win);--rr-mood-soft:var(--rr-win-soft);}
@@ -106,9 +132,12 @@
   .rr-icon-pill .rr-dot{width:7px;height:7px;border-radius:50%;background:var(--rr-orange);flex-shrink:0;}
   .rr-pill-text{flex:1;min-width:0;line-height:1.25;}
   .rr-pill-icon{font-size:15px;line-height:1;flex-shrink:0;}
-  .rr-odds-pill .rr-odds-line{
-    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;
-    color:var(--rr-text);flex-shrink:0;min-width:2.4em;
+  .rr-odds-pill .rr-odds-mark{
+    width:20px;height:20px;border-radius:5px;background:#E8EBF0;
+    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;
+  }
+  .rr-odds-pill .rr-odds-mark img{
+    width:16px;height:16px;object-fit:contain;display:block;
   }
   .rr-menu-btn{
     width:36px;height:36px;border-radius:9px;background:var(--rr-navy);
@@ -127,9 +156,9 @@
   .rr-weather-body-wrap{padding:10px;}
   .rr-weather-banner{
     display:grid;
-    grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
-    align-items:center;gap:10px 12px;
-    padding:12px 12px 12px 10px;border-radius:12px;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);
+    align-items:center;gap:10px 14px;
+    padding:12px 12px 12px 14px;border-radius:12px;
     border:1px solid rgba(255,255,255,.18);
     box-shadow:0 10px 24px rgba(11,37,69,.18);
     overflow:visible;
@@ -142,13 +171,13 @@
     background:linear-gradient(135deg,#c11b72 0%,#8a1860 22%,#0b0b3b 50%,#1a1450 72%,#c11b72 100%);
   }
   .rr-weather-banner .rm-weather-card{
-    justify-self:start;align-self:center;
+    justify-self:end;align-self:center;
     display:grid;
     grid-template-columns:auto minmax(0,1fr);
     align-items:center;gap:4px 10px;
     position:relative;isolation:isolate;overflow:visible;
     min-width:0;max-width:100%;width:100%;
-    padding:12px 14px 12px 58px;margin:6px 0 6px 18px;
+    padding:12px 14px 12px 58px;margin:6px 18px 6px 0;
     border-radius:16px;
     color:#fff;
     background:
@@ -202,18 +231,28 @@
     font-size:10.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.2;margin-top:1px;
   }
   .rr-weather-welcome{
-    justify-self:center;align-self:center;text-align:center;min-width:0;padding:4px 6px;
+    justify-self:start;align-self:center;text-align:left;min-width:0;
+    display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+    padding:2px 4px;
   }
-  .rr-weather-hello{
-    font-family:Inter,Arial,sans-serif;font-style:italic;font-weight:700;
-    font-size:clamp(18px,2.6vw,24px);line-height:1.15;color:#fff8ec;
-    text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.4);
+  .rr-weather-name,
+  .rr-weather-hello,
+  .rr-weather-hello-tail{
+    display:inline-block;
+    font-family:Inter,Arial,sans-serif;
+    line-height:1.1;color:#fff;
+    background:rgba(12,10,28,.55);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:6px;
+    padding:5px 10px;
+    text-shadow:0 1px 2px rgba(0,0,0,.45);
   }
   .rr-weather-name{
-    font-family:Inter,Arial,sans-serif;font-weight:800;
-    font-size:clamp(18px,2.4vw,24px);line-height:1.05;color:#fff;
-    letter-spacing:-.02em;margin-top:2px;
-    text-shadow:0 1px 2px rgba(0,0,0,.5),0 3px 14px rgba(0,0,0,.45);
+    font-weight:800;font-size:clamp(18px,2.4vw,24px);letter-spacing:-.02em;
+  }
+  .rr-weather-hello,
+  .rr-weather-hello-tail{
+    font-style:italic;font-weight:700;font-size:clamp(16px,2.2vw,22px);color:#fff8ec;
   }
   @media (max-width:640px){
     .rr-weather-banner{
@@ -221,12 +260,12 @@
       justify-items:stretch;
       padding:10px 10px 12px;
     }
+    .rr-weather-welcome{order:1;padding-top:2px;}
     .rr-weather-banner .rm-weather-card{
-      margin-left:14px;padding-left:52px;max-width:none;
+      order:2;justify-self:stretch;margin:6px 8px 6px 14px;padding-left:52px;max-width:none;
     }
     .rr-weather-banner .rm-weather-icon{width:60px;height:60px;left:-14px;}
     .rr-weather-banner .rm-weather-emoji{font-size:52px;}
-    .rr-weather-welcome{order:2;padding-top:2px;}
   }
 
   .rr-ticker-row{
@@ -255,41 +294,40 @@
   }
 
   .rr-marquee{
-    display:flex;align-items:stretch;min-height:168px;height:clamp(158px,22vw,200px);
-    border-radius:12px;overflow:hidden;border:1.5px solid rgba(255,255,255,.8);
-    background:#0B2545;
+    display:flex;align-items:stretch;min-height:198px;height:clamp(188px,25vw,232px);
+    border-radius:12px;overflow:hidden;border:1px solid var(--rr-line);
+    background:#122445;
   }
   .rr-marquee-text{
     flex:0 0 50%;width:50%;min-width:0;position:relative;
-    background:#0B2545;min-height:100%;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:#122445;min-height:100%;padding:0;
   }
-  .rr-marquee-text::before{
-    content:"";position:absolute;top:10px;left:10px;width:22px;height:22px;
-    border-top:1.5px solid rgba(255,255,255,.65);border-left:1.5px solid rgba(255,255,255,.65);
-    border-radius:2px 0 0 0;pointer-events:none;z-index:2;
+  .rr-marquee-band{
+    display:block;width:calc(100% - 20px);box-sizing:border-box;margin:10px 10px 0;
+    background:transparent;color:#fff;text-align:center;
+    font-family:Inter,Arial,sans-serif;font-size:clamp(13px,1.35vw,16px);font-weight:700;
+    letter-spacing:.01em;line-height:1.25;padding:9px 11px;
+    border:1.5px solid #FF6B2C;border-radius:4px;
   }
-  .rr-marquee-top{
-    position:absolute;z-index:1;top:12px;left:12px;right:10px;
+  .rr-marquee-mid{
+    flex:1 1 auto;position:relative;min-height:44px;
+    display:flex;align-items:center;justify-content:center;
+    padding:10px 14px;
   }
-  .rr-marquee-badge{
-    display:inline-flex;align-items:center;flex-shrink:1;min-width:0;
-    font-family:Inter,Arial,sans-serif;font-size:clamp(8px,.9vw,10px);color:#fff;letter-spacing:.06em;
-    text-transform:uppercase;background:var(--rr-orange);padding:4px 7px;border-radius:5px;font-weight:700;
-    line-height:1.15;white-space:nowrap;
-  }
-  .rr-marquee-stats{
-    position:absolute;z-index:1;right:12px;top:50%;transform:translateY(-50%);
-    background:rgba(0,0,0,.4);border-radius:6px;padding:6px 8px;
-    color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(8.5px,.95vw,10.5px);
-    line-height:1.4;text-align:right;font-weight:700;letter-spacing:.02em;
+  .rr-marquee-body{
+    margin:0;color:#fff;text-align:center;
+    font-family:Georgia,'Times New Roman',Times,serif;
+    font-size:clamp(13px,1.45vw,17px);font-weight:400;line-height:1.35;
+    letter-spacing:.01em;
   }
   .rr-marquee-score{
-    position:absolute;z-index:1;left:12px;right:12px;bottom:12px;color:#fff;
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(14px,1.7vw,22px);
-    line-height:1.12;letter-spacing:.01em;word-break:break-word;
+    color:#fff;text-align:center;padding:8px 12px 14px;
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(18px,2.1vw,26px);
+    line-height:1.15;letter-spacing:.01em;word-break:break-word;
   }
   .rr-marquee-photo{
-    flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#0B2545;
+    flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#122445;
   }
   .rr-marquee-photo img,
   .rr-marquee-slide{
@@ -343,13 +381,6 @@
   .rr-profit{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--rr-win);margin-top:6px;}
   .rr-profit.is-loss{color:var(--rr-loss);}
 
-  .rr-bell{
-    width:36px;height:36px;border-radius:9px;background:var(--rr-orange-soft);
-    display:flex;align-items:center;justify-content:center;color:var(--rr-orange);font-size:16px;flex-shrink:0;
-  }
-  .rr-upd-item{background:#F2F4F7;border-radius:9px;padding:9px 10px;}
-  .rr-upd-item .rr-t{font-size:11px;font-weight:700;color:var(--rr-navy);}
-  .rr-upd-item .rr-s{font-size:10px;color:var(--rr-text-soft);margin-top:2px;}
   .rr-pulse{
     display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rr-win);
     box-shadow:0 0 0 0 rgba(30,158,91,.5);animation:rr-pulse 1.8s infinite;
@@ -374,11 +405,12 @@
     .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
     .rr-marquee-text{min-height:148px;}
     .rr-marquee-photo{height:170px;}
-    .rr-marquee-badge{font-size:10px;}
-    .rr-marquee-stats{font-size:10.5px;text-align:right;}
-    .rr-marquee-score{font-size:clamp(18px,5vw,24px);}
+    .rr-marquee-band{font-size:14px;padding:9px 11px;}
+    .rr-marquee-body{font-size:14px;}
+    .rr-marquee-score{font-size:clamp(18px,5.2vw,24px);padding-bottom:12px;}
   }
   @media (max-width:380px){
-    .rr-marquee-stats{right:10px;left:auto;text-align:right;}
+    .rr-marquee-band{font-size:13px;}
+    .rr-marquee-body{font-size:13px;}
   }
 </style>

@@ -10,11 +10,16 @@ class RomperMarqueeHeroSettingsController extends Controller
 {
     public function index(RomperMarqueeContentService $marquee): View
     {
-        $content = $marquee->get();
+        // Editable fields come from storage (not live ESPN overlay).
+        $content = $marquee->getStored();
 
         return view('auth.admin.romper-lobby.marquee-heroes', [
             'selected' => $content['hero_images'] ?? [],
             'updatedAt' => $content['updated_at'] ?? null,
+            'badge' => $content['badge'] ?? '',
+            'body' => $content['body'] ?? '',
+            'score' => $content['score'] ?? '',
+            'autoCopy' => (bool) ($content['auto_copy'] ?? true),
         ]);
     }
 }
