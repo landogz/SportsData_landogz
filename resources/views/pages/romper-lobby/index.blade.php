@@ -19,6 +19,16 @@
   $analyzer = $L['analyzer'] ?? [];
   $buzz = $L['buzz'] ?? [];
   $kpis = $L['kpis'] ?? [];
+  $marqueeIndications = $L['marquee_indications'] ?? [];
+  $indicationTabs = $L['indication_tabs'] ?? [];
+  if ($indicationTabs === []) {
+    $indicationTabs = [[
+      'id' => 'marquee',
+      'label' => 'Marquee',
+      'ready' => true,
+      'kpis' => $marqueeIndications,
+    ]];
+  }
   $recap = $L['recap'] ?? [];
   $weather = $L['weather'] ?? [];
   $weatherMood = in_array(($L['weather_mood'] ?? ''), ['morning', 'afternoon', 'evening'], true)
@@ -242,17 +252,78 @@
           </div>
         </div>
 
-        <div class="rr-card rr-mood-neutral rr-kpi-card">
+        <div class="rr-card rr-mood-neutral rr-kpi-card" data-rr-kpi-tabs>
           <div class="rr-card-head rr-kpi-head">
             <span class="rr-label">Key Performance Indicators</span>
-            <span class="rr-kpi-sub">Marquee Indications</span>
+            <span class="rr-kpi-models-hint">Energy · Pleasure</span>
           </div>
-          <div class="rr-card-body rr-kpi-grid">
-            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">Risk</span></div>
-            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">ROI</span></div>
-            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">Potential</span></div>
-            <div class="rr-kpi rr-kpi--label"><span class="rr-kpi-name">Actual</span></div>
+          <div class="rr-kpi-tablist" role="tablist" aria-label="KPI products">
+            @foreach($indicationTabs as $ti => $tab)
+              <button
+                type="button"
+                class="rr-kpi-tab {{ $ti === 0 ? 'is-active' : '' }}"
+                role="tab"
+                id="rr-kpi-tab-{{ $tab['id'] }}"
+                aria-selected="{{ $ti === 0 ? 'true' : 'false' }}"
+                aria-controls="rr-kpi-panel-{{ $tab['id'] }}"
+                data-rr-kpi-tab="{{ $tab['id'] }}"
+              >{{ $tab['label'] }}</button>
+            @endforeach
           </div>
+          @foreach($indicationTabs as $ti => $tab)
+            @php
+              $k = $tab['kpis'] ?? [];
+              $miRisk = $k['risk_display'] ?? '$0';
+              $miRoi = $k['roi_display'] ?? '0.0%';
+              $miPotential = $k['potential_display'] ?? '$0';
+              $miActual = $k['actual_display'] ?? '$0';
+              $miRoiRaw = (float) ($k['roi'] ?? 0);
+              $miActualRaw = (float) ($k['actual'] ?? 0);
+              $ready = !empty($tab['ready']);
+            @endphp
+            <div
+              class="rr-kpi-panel {{ $ti === 0 ? 'is-active' : '' }}"
+              role="tabpanel"
+              id="rr-kpi-panel-{{ $tab['id'] }}"
+              aria-labelledby="rr-kpi-tab-{{ $tab['id'] }}"
+              data-rr-kpi-panel="{{ $tab['id'] }}"
+              @if($ti !== 0) hidden @endif
+            >
+              <div class="rr-card-body rr-kpi-models">
+                <div class="rr-kpi-model rr-kpi-model--energy">
+                  <div class="rr-kpi-model-label">Energy</div>
+                  <div class="rr-kpi-grid">
+                    <div class="rr-kpi">
+                      <div class="rr-n">{{ $miRisk }}</div>
+                      <div class="rr-l">Risk</div>
+                    </div>
+                    <div class="rr-kpi">
+                      <div class="rr-n">{{ $miPotential }}</div>
+                      <div class="rr-l">Potential</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rr-kpi-model rr-kpi-model--pleasure">
+                  <div class="rr-kpi-model-label">Pleasure</div>
+                  <div class="rr-kpi-grid">
+                    <div class="rr-kpi">
+                      <div class="rr-n {{ $miActualRaw > 0 ? 'is-win' : ($miActualRaw < 0 ? 'is-loss' : '') }}">{{ $miActual }}</div>
+                      <div class="rr-l">Actual</div>
+                    </div>
+                    <div class="rr-kpi">
+                      <div class="rr-n {{ $miRoiRaw > 0 ? 'is-win' : ($miRoiRaw < 0 ? 'is-loss' : '') }}">{{ $miRoi }}</div>
+                      <div class="rr-l">ROI</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              @if($ready && !empty($k['week_label']))
+                <div class="rr-kpi-week">{{ $k['week_label'] }}</div>
+              @elseif(!$ready)
+                <div class="rr-kpi-week rr-kpi-week--soon">Ledger coming soon · same Energy / Pleasure model</div>
+              @endif
+            </div>
+          @endforeach
         </div>
       </div>
     </div>
@@ -394,4 +465,5 @@
   start();
 })();
 </script>
+<script src="{{ asset('js/modules/romper-lobby/kpi-tabs.js') }}?v=1"></script>
 @endsection

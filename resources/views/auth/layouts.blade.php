@@ -792,8 +792,8 @@
           </li>
           <li>
             <a class="nav-link collapsed" href="{{ route('romper-lobby.marquee-heroes') }}">
-              <i class="bi bi-images"></i>
-              <span>Marquee Photos</span>
+              <i class="bi bi-door-open"></i>
+              <span>Romper Lobby</span>
             </a>
           </li>
           <li>

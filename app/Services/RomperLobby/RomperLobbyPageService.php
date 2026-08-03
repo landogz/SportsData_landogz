@@ -12,7 +12,8 @@ class RomperLobbyPageService
         private RomperBuzzContentService $buzzContent,
         private RomperMarqueeContentService $marqueeContent,
         private RomperLiveOddsService $liveOdds,
-        private RomperMarqueePageService $marqueePage
+        private RomperMarqueePageService $marqueePage,
+        private MarqueeIndicationsService $marqueeIndications
     ) {}
 
     public function build(): array
@@ -23,6 +24,7 @@ class RomperLobbyPageService
         $marqueeUi = $this->marqueeContent->get();
         $liveOddsPayload = $this->liveOdds->forLobby();
         $weatherBanner = $this->marqueePage->weatherBanner();
+        $indicationKpis = $this->marqueeIndications->lobbyKpis();
 
         $core = $rc['core'] ?? [];
         $kpis = $rc['kpis'] ?? [];
@@ -64,6 +66,9 @@ class RomperLobbyPageService
                 'profit' => $kpis['profit'] ?? '0',
                 'hit_rate' => $kpis['hit_rate'] ?? '0%',
             ],
+            'marquee_indications' => $indicationKpis,
+            // Tabbed KPI ledgers — Marquee live; others reserved for same Risk/ROI/Potential/Actual model.
+            'indication_tabs' => $this->buildIndicationTabs($indicationKpis),
             'results' => [
                 [
                     'title' => 'SDXperts',
@@ -89,6 +94,52 @@ class RomperLobbyPageService
                     'loss' => $core['loss'] ?? 0,
                     'profit' => $core['profit'] ?? '0',
                 ],
+            ],
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $marquee
+     * @return array<int, array<string, mixed>>
+     */
+    private function buildIndicationTabs(array $marquee): array
+    {
+        $empty = [
+            'risk_display' => '$0',
+            'roi_display' => '0.0%',
+            'potential_display' => '$0',
+            'actual_display' => '$0',
+            'risk' => 0,
+            'roi' => 0,
+            'actual' => 0,
+            'week_label' => null,
+            'ready' => false,
+        ];
+
+        return [
+            [
+                'id' => 'marquee',
+                'label' => 'Marquee',
+                'ready' => true,
+                'kpis' => $marquee + ['ready' => true],
+            ],
+            [
+                'id' => '2mins',
+                'label' => '2 Mins',
+                'ready' => false,
+                'kpis' => $empty,
+            ],
+            [
+                'id' => '4core',
+                'label' => '4 Core',
+                'ready' => false,
+                'kpis' => $empty,
+            ],
+            [
+                'id' => 'tendencies',
+                'label' => 'Tendencies',
+                'ready' => false,
+                'kpis' => $empty,
             ],
         ];
     }

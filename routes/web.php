@@ -874,6 +874,11 @@ Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lo
     Route::get('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'show'])->name('marquee.heroes.show');
     Route::put('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'update'])->name('marquee.heroes.update');
     Route::post('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'update'])->name('marquee.heroes.store');
+
+    Route::get('marquee-indications', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'index'])->name('marquee-indications.index');
+    Route::post('marquee-indications', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'store'])->name('marquee-indications.store');
+    Route::put('marquee-indications/{uuid}', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'update'])->name('marquee-indications.update');
+    Route::delete('marquee-indications/{uuid}', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'destroy'])->name('marquee-indications.destroy');
 });
 
 // Insidescore (admin)

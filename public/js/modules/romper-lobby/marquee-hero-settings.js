@@ -70,6 +70,7 @@
     var btnRefresh = root.querySelector('[data-rmh-refresh]');
     var btnClear = root.querySelector('[data-rmh-clear]');
     var btnSave = root.querySelector('[data-rmh-save]');
+    var btnSaveCopy = root.querySelector('[data-rmh-save-copy]');
     var customUrlInput = root.querySelector('[data-rmh-custom-url]');
     var btnAddUrl = root.querySelector('[data-rmh-add-url]');
     var badgeInput = root.querySelector('[data-rmh-badge]');
@@ -109,7 +110,7 @@
 
     function setBusy(busy) {
       state.loading = busy;
-      [btnRefresh, btnClear, btnSave, dateInput, leagueSel, badgeInput, bodyInput, scoreInput, autoCopyInput, btnFillAuto].forEach(function (el) {
+      [btnRefresh, btnClear, btnSave, btnSaveCopy, dateInput, leagueSel, badgeInput, bodyInput, scoreInput, autoCopyInput, btnFillAuto].forEach(function (el) {
         if (el) el.disabled = !!busy;
       });
     }
@@ -302,9 +303,41 @@
       });
     }
 
+    function applySavedCopy(data) {
+      if (badgeInput && data.badge != null) badgeInput.value = data.badge;
+      if (bodyInput && data.body != null) bodyInput.value = data.body;
+      if (scoreInput && data.score != null) scoreInput.value = data.score;
+      if (autoCopyInput && typeof data.auto_copy === 'boolean') autoCopyInput.checked = data.auto_copy;
+    }
+
+    function saveCopyOnly() {
+      setBusy(true);
+      axios.put(heroesUrl, {
+        badge: badgeInput ? String(badgeInput.value || '').trim() : '',
+        body: bodyInput ? String(bodyInput.value || '').trim() : '',
+        score: scoreInput ? String(scoreInput.value || '').trim() : '',
+        auto_copy: !!(autoCopyInput && autoCopyInput.checked),
+      }, {
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      }).then(function (res) {
+        if (!res.data || !res.data.status) {
+          throw new Error((res.data && res.data.message) || 'Save failed');
+        }
+        applySavedCopy(res.data.data || {});
+        toast('success', res.data.message || 'Copy saved to Romper Lobby');
+      }).catch(function (err) {
+        var msg = (err.response && err.response.data && err.response.data.message) ||
+          err.message ||
+          'Unable to save copy';
+        toast('error', msg);
+      }).finally(function () {
+        setBusy(false);
+      });
+    }
+
     function save() {
       if (!state.selected.length) {
-        toast('error', 'Select at least one photo.');
+        toast('error', 'Select at least one photo — or use Save copy to Lobby for text only.');
         return;
       }
       setBusy(true);
@@ -322,10 +355,7 @@
         }
         var data = res.data.data || {};
         state.selected = Array.isArray(data.hero_images) ? data.hero_images : state.selected;
-        if (badgeInput && data.badge != null) badgeInput.value = data.badge;
-        if (bodyInput && data.body != null) bodyInput.value = data.body;
-        if (scoreInput && data.score != null) scoreInput.value = data.score;
-        if (autoCopyInput && typeof data.auto_copy === 'boolean') autoCopyInput.checked = data.auto_copy;
+        applySavedCopy(data);
         renderSelected();
         updateMeta();
         toast('success', res.data.message || 'Saved to Romper Lobby');
@@ -402,6 +432,7 @@
       });
     }
     if (btnSave) btnSave.addEventListener('click', save);
+    if (btnSaveCopy) btnSaveCopy.addEventListener('click', saveCopyOnly);
     if (btnFillAuto) btnFillAuto.addEventListener('click', applyAutoPreview);
 
     if (btnAddUrl) {
