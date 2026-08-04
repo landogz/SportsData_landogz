@@ -384,7 +384,7 @@ padding: 0px 5px !important;
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
-                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
+                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
@@ -402,7 +402,7 @@ padding: 0px 5px !important;
                 <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
                 <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>
-                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">N1</td>
+                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
             </tr>
                    @empty
         

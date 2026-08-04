@@ -95,6 +95,13 @@ class StoreUpcomingEvents extends Command
     }
 
     /**
+     * How close a provisional row's date must be to a real row's date to be
+     * considered "the same week" and therefore superseded. Mirrors the
+     * window used by schedule:fill-from-prior-season.
+     */
+    private const PROVISIONAL_WEEK_WINDOW_DAYS = 4;
+
+    /**
      * Write a batch in a single INSERT ... ON DUPLICATE KEY UPDATE, replacing
      * the previous per-row SELECT + UPDATE/INSERT (2 queries per record).
      *
@@ -113,7 +120,33 @@ class StoreUpcomingEvents extends Command
             self::UPDATE_COLUMNS
         );
 
+        $this->clearSupersededProvisionalRows($batch);
+
         return count($batch);
+    }
+
+    /**
+     * Once a real game lands for a team, any schedule:fill-from-prior-season
+     * placeholder for that team in the same week is now known to be wrong
+     * (or confirmed) and should be removed rather than shown alongside it.
+     */
+    private function clearSupersededProvisionalRows(array $batch): void
+    {
+        foreach ($batch as $record) {
+            if (! $record['game_date'] || ! $record['team_id'] || ! $record['season']) {
+                continue;
+            }
+
+            $from = (clone $record['game_date'])->subDays(self::PROVISIONAL_WEEK_WINDOW_DAYS);
+            $to = (clone $record['game_date'])->addDays(self::PROVISIONAL_WEEK_WINDOW_DAYS);
+
+            DB::table('upcoming_events')
+                ->where('team_id', $record['team_id'])
+                ->where('season', $record['season'])
+                ->where('is_provisional', 1)
+                ->whereBetween('game_date', [$from, $to])
+                ->delete();
+        }
     }
 
     /**

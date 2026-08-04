@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
 use App\Https\Controller\nfltouchdownController;
 use App\Http\Controllers\ProxyController;
 use App\Http\Controllers\AdminController;
@@ -685,6 +686,52 @@ Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 Route::get('/cfbplayoffs2024', 'cfbtouchdownController@index2024');
 Route::get('/cfbplayoffs2025', 'cfbtouchdownController@index2025');
 Route::get('/cfbplayoffs2026', 'cfbtouchdownController@index2026');
+
+// One-time: run the pending migration + schedule fill-in + revenge flag
+// computation for NFL/CFB 2026 on a server with no CLI access.
+// Requires ?token=... matching AUTOMATION_TOKEN in .env. Remove this route
+// once you've confirmed the output looks right.
+Route::get('/run-2026-schedule-automation', function () {
+    $expected = env('AUTOMATION_TOKEN');
+    if (!$expected || request('token') !== $expected) {
+        abort(403);
+    }
+
+    $out = [];
+
+    // Scoped to this one migration only — there are unrelated broken
+    // migrations already sitting pending in this repo, and a blanket
+    // `migrate --force` would try (and fail) to run those too.
+    Artisan::call('migrate', [
+        '--path' => 'database/migrations/2026_08_04_120000_add_is_provisional_to_upcoming_events.php',
+        '--force' => true,
+    ]);
+    $out['migrate'] = Artisan::output();
+
+    foreach ([1 => 'NFL', 2 => 'CFB'] as $league => $name) {
+        Artisan::call('schedule:fill-from-prior-season', [
+            '--league' => $league,
+            '--season' => '2026',
+            '--prior-season' => '2025',
+        ]);
+        $out["fill_{$name}"] = Artisan::output();
+    }
+
+    foreach ([1 => 'NFL', 2 => 'CFB'] as $league => $name) {
+        Artisan::call('compute:revenge-flags', [
+            '--league' => $league,
+            '--season' => '2026',
+        ]);
+        $out["revenge_{$name}"] = Artisan::output();
+    }
+
+    $text = '';
+    foreach ($out as $label => $output) {
+        $text .= strtoupper($label) . ":\n" . $output . "\n";
+    }
+
+    return response($text, 200)->header('Content-Type', 'text/plain');
+});
 
 // Diagnostic: check DonBest API for MLB rots (remove after debugging)
 Route::get('/debug-mlb-rots', function () {
