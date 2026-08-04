@@ -345,7 +345,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <tr>
             <td class="first-column">{{  $stat->team_name }}</td>
-            <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
+            <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                 <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
         @auth
             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 @forelse($games as $game)
             <tr>
                  <td class="first-column">{{ $game->team_name }} •</td>
-                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
+                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $game->rvng ?? '' }}</td>
                 <td class="categories-border-right">   
                     {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
@@ -398,124 +398,6 @@ document.addEventListener('DOMContentLoaded', function() {
         @empty
         
         @endforelse
-
-            <tr>
-                <td class="first-column">n LA Rams *</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y3</td>
-                <td class="categories-border-right">10/19</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">&nbsp;</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Las Vegas</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">11/2</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Eight</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Houston •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">LA CHARGERS</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
-                <td class="categories-border-right">11/16</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Arizona</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y4</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Tennessee •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N2</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">INDIANAPOLIS •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">12/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">NY JETS</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">12/14</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Denver</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
-                <td class="categories-border-right">12/21</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-5 SUATS Game Fifteen</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Indianapolis •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
-                <td class="categories-border-right">12/28</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">TENNESSEE •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
-                <td class="categories-border-right">1/4</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-       
-         
-      
-    
-       
-            <!-- <tr>
-                <td class="first-column">@Tennessee •</td>
-                <td>1/7</td>
-                <td colspan="3">^1-4 L5</td>
-                <td colspan="3">0-2 oU Game 17</td>
-            </tr> -->
 
         </tbody>
     </table>

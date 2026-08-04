@@ -11,6 +11,12 @@ class ComputeRevengeFlags extends Command
 
     protected $description = 'Auto-assign RVNG column (Y1/N1/Z) on upcoming_events based on prior meetings';
 
+    /**
+     * The 4D team's manual RVNG convention resets after this many seasons —
+     * a prior meeting older than this no longer counts as revenge context.
+     */
+    private const MAX_SEASONS_BACK = 3;
+
     public function handle(): int
     {
         $leagues = $this->option('league')
@@ -95,10 +101,14 @@ class ComputeRevengeFlags extends Command
                 }
             }
 
-            if ($priorSu === null) {
+            $seasonsBack = $priorSu !== null ? $this->seasonDiff($row->season, $priorSeason) : null;
+
+            // Matches the 4D team's manual convention: a meeting more than
+            // 3 seasons back no longer counts as revenge context — treated
+            // the same as no prior meeting at all.
+            if ($priorSu === null || $seasonsBack > self::MAX_SEASONS_BACK) {
                 $rvng = 'Z';
             } else {
-                $seasonsBack = $this->seasonDiff($row->season, $priorSeason);
                 $prefix = ($priorSu === 'L') ? 'Y' : 'N';
                 $rvng = $prefix . ($seasonsBack > 0 ? $seasonsBack : '1');
             }
