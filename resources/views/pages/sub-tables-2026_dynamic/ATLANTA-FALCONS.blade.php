@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <tr>
             <td class="first-column">{{  $stat->team_name }}</td>
-            <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
+            <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                 <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
         @auth
             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @forelse($games as $game)
             <tr>
                  <td class="first-column">{{ $game->team_name }} •</td>
-                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
+                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $game->rvng ?? '' }}</td>
                 <td class="categories-border-right">   
                     {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
@@ -412,136 +412,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         @endforelse
 
-
-            <tr>
-                <td class="first-column">@ San Francisco</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">10/19</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">MIAMI</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-11 ATS Game Seven</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ New England</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y7</td>
-                <td class="categories-border-right">11/2</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">n Indianapolis •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N1</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">CAROLINA •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
-                <td class="categories-border-right">11/16</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">0-5 ATS Game Ten</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ New Orleans •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ NY Jets</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">N3</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">1-9 ATS Game Twelve</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">SEATTLE</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">12/7</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Tampa Bay • T</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">12/11</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Arizona</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y1</td>
-                <td class="categories-border-right">12/21</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">0-8 OU Game Fifteen</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">LA Rams M</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Y2</td>
-                <td class="categories-border-right">12/29</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">NEW ORLEANS •</td>
-                <td class="categories-border-right text-center second-column-background" style="text-align: center !important;">Z</td>
-                <td class="categories-border-right">1/4</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-       
-         
-        
-         
-           
-            <!-- <tr>
-                <td class="first-column">CAROLINA •</td>
-                <td class="categories-border-right">1/5</td>
-                <td class="categories-border-right" style="text-align: center !important;">^0-3 L3 </td>
-                <td>0-0</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> -->
-
-            <!-- <tr style="background-color: black;color:white;">
-                <td class="first-column"></td>
-                <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
-                
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr> -->
         </tbody>
     </table>
 </div>

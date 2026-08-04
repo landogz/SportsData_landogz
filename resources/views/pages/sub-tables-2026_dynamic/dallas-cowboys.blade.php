@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <tr>
             <td class="first-column">{{  $stat->team_name }}</td>
-            <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
+            <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                 <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
         @auth
             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
             @forelse($games as $game)
             <tr>
                  <td class="first-column">{{ $game->team_name }} •</td>
-                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
+                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $game->rvng ?? '' }}</td>
                 <td class="categories-border-right">   
                     {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
                 <td colspan="2" style="color: black !important;"></td>
@@ -301,119 +301,6 @@ document.addEventListener('DOMContentLoaded', function() {
         @empty
         
         @endforelse
-
-            
-
-          
-            
-
-          
-
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">&nbsp;</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Las Vegas M</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
-                <td class="categories-border-right">11/17</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">PHILADELPHIA •</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y3</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">5-0 OU Game Eleven</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">KANSAS CITY T</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
-                <td class="categories-border-right">11/27</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Detroit T</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Y1</td>
-                <td class="categories-border-right">12/4</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">MINNESOTA</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">N3</td>
-                <td class="categories-border-right">12/14</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">LA CHARGERS</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">N2</td>
-                <td class="categories-border-right">12/21</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ Washington • T</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">Z</td>
-                <td class="categories-border-right">12/25</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">@ NY Giants •</td>
-                <td class="categories-border-right second-column-background" style=" text-align: center !important;">N9</td>
-                <td class="categories-border-right">1/4</td>
-                <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
-            </tr>
-       
-     
-     
-            <!-- <tr class="site-foe">
-                <td class="first-column"></td>
-                <td>DATE</td>
-                <td colspan="3">ATS SERIES</td>
-                <td colspan="3">GAME NO. MRT</td>
-            </tr> -->
-         
-            <!-- <tr>
-                <td class="first-column">@Washington •</td>
-                <td>1/7</td>
-                <td colspan="6">^3-1 L4</td>
-            </tr> -->
-
-            <!-- <tr>
-            <td class="first-column"> WASHINGTON •</td>
-            <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;">L</td>
-            <td>&lrm; &lrm; 0 - 0</td>
-            <td style="text-align: center;">&nbsp;7</td>
-            <td class="categories-border-right">HDW</td>
-            <td>43'</td>
-            <td class="categories-border-right">Und</td>
-        </tr> -->
 
         </tbody>
     </table>
