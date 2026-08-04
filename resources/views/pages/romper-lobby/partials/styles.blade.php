@@ -268,9 +268,23 @@
     .rr-weather-banner .rm-weather-emoji{font-size:52px;}
   }
 
+  .rr-buzz-greeting{
+    font-size:clamp(14px,1.45vw,15px);font-weight:600;color:var(--rr-text);
+    line-height:1.4;margin:0 0 9px;
+  }
+  .rr-buzz-body{
+    font-size:clamp(13px,1.35vw,14px);line-height:1.55;color:var(--rr-text-soft);
+  }
   .rr-ticker-row{
     display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--rr-text-soft);
-    font-family:'JetBrains Mono',monospace;padding-top:8px;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;padding-top:9px;flex-wrap:wrap;
+  }
+  .rr-kpi-row-layout{
+    display:flex;align-items:center;gap:12px;padding-top:10px;
+  }
+  .rr-kpi-row-layout .rr-mini-wheel{flex:0 0 auto;}
+  .rr-kpi-row-layout .rr-kpi-models{
+    flex:1 1 auto;min-width:0;padding-top:0;
   }
   .rr-kpi-models{display:flex;flex-direction:column;gap:10px;padding-top:10px;}
   .rr-kpi-model{border-radius:10px;padding:8px;background:#F8F9FB;border:1px solid #EEF0F4;}
@@ -319,42 +333,44 @@
   .rr-kpi-panel .rr-card-body{padding-top:10px;}
 
   .rr-marquee{
-    display:flex;align-items:stretch;min-height:198px;height:clamp(188px,25vw,232px);
+    display:flex;align-items:stretch;min-height:220px;height:auto;
     border-radius:12px;overflow:hidden;border:1px solid var(--rr-line);
     background:#122445;
   }
   .rr-marquee-text{
     flex:0 0 50%;width:50%;min-width:0;position:relative;
-    display:flex;flex-direction:column;justify-content:space-between;
-    background:#122445;min-height:100%;padding:0;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:10px;
+    background:#122445;min-height:100%;padding:12px 12px 14px;box-sizing:border-box;
   }
   .rr-marquee-band{
     display:inline-block;align-self:flex-start;box-sizing:border-box;
-    max-width:calc(100% - 20px);margin:12px 10px 0;
-    background:#FF6B2C;color:#fff;text-align:center;
-    font-family:Inter,Arial,sans-serif;font-size:clamp(11px,1.15vw,13px);font-weight:800;
-    letter-spacing:.06em;text-transform:uppercase;line-height:1.2;
-    padding:7px 12px;border:0;border-radius:6px;
+    max-width:100%;margin:0;flex:0 0 auto;
+    background:#FF6B2C;color:#fff;text-align:left;
+    font-family:Inter,Arial,sans-serif;font-size:clamp(10px,1.05vw,12px);font-weight:800;
+    letter-spacing:.05em;text-transform:uppercase;line-height:1.25;
+    padding:6px 10px;border:0;border-radius:6px;
     box-shadow:0 2px 8px rgba(255,107,44,.35);
   }
   .rr-marquee-mid{
-    flex:1 1 auto;position:relative;min-height:44px;
+    flex:1 1 auto;position:relative;min-height:0;
     display:flex;align-items:center;justify-content:center;
-    padding:10px 14px;
+    padding:2px 4px;
   }
   .rr-marquee-body{
     margin:0;color:#fff;text-align:center;
     font-family:Georgia,'Times New Roman',Times,serif;
-    font-size:clamp(13px,1.45vw,17px);font-weight:400;line-height:1.35;
+    font-size:clamp(12px,1.25vw,14px);font-weight:400;line-height:1.45;
     letter-spacing:.01em;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;
   }
   .rr-marquee-score{
-    color:#fff;text-align:center;padding:8px 12px 14px;
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(18px,2.1vw,26px);
-    line-height:1.15;letter-spacing:.01em;word-break:break-word;
+    color:#fff;text-align:center;padding:0 4px;margin-top:auto;flex:0 0 auto;
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(16px,1.85vw,22px);
+    line-height:1.2;letter-spacing:.01em;word-break:break-word;
   }
   .rr-marquee-photo{
     flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#122445;
+    min-height:220px;
   }
   .rr-marquee-photo img,
   .rr-marquee-slide{
@@ -430,11 +446,12 @@
     .rr-lobby{grid-template-columns:1fr;}
     .rr-marquee{height:auto;min-height:0;flex-direction:column;}
     .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
-    .rr-marquee-text{min-height:148px;}
-    .rr-marquee-photo{height:170px;}
+    .rr-marquee-text{min-height:0;padding:12px;}
+    .rr-marquee-photo{height:170px;min-height:170px;}
     .rr-marquee-band{font-size:11px;padding:6px 10px;}
-    .rr-marquee-body{font-size:14px;}
-    .rr-marquee-score{font-size:clamp(18px,5.2vw,24px);padding-bottom:12px;}
+    .rr-marquee-body{font-size:13px;-webkit-line-clamp:5;}
+    .rr-marquee-score{font-size:clamp(16px,4.8vw,20px);}
+    .rr-kpi-row-layout{align-items:flex-start;gap:10px;}
   }
   @media (max-width:380px){
     .rr-marquee-band{font-size:13px;}
