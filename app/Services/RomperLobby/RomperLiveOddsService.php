@@ -19,18 +19,76 @@ class RomperLiveOddsService
         try {
             $fromDb = $this->fetchFromOddsTable($limit, $url);
             if ($fromDb !== []) {
-                return $fromDb;
+                return $this->withFeatured($fromDb);
             }
         } catch (\Throwable $e) {
             // Fall through to config placeholders.
         }
 
-        return array_map(static function ($row) use ($url) {
+        $items = array_map(function ($row) use ($url) {
+            $label = (string) ($row['label'] ?? '');
+            $line = (string) ($row['line'] ?? '');
+            if ($line === '' && preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', $label, $m)) {
+                $line = $m[1];
+            }
+            $leagueId = (int) ($row['league_id'] ?? 0);
+            $meta = $this->leagueMeta($leagueId, (string) ($row['league'] ?? ''), (string) ($row['logo'] ?? ''));
+
             return [
-                'label' => (string) ($row['label'] ?? ''),
+                'label' => $label,
+                'line' => $line,
                 'url' => (string) ($row['url'] ?? $url),
+                'league_id' => $meta['league_id'],
+                'league' => $meta['league'],
+                'logo' => $meta['logo'],
             ];
         }, array_slice($fallback, 0, $limit));
+
+        return $this->withFeatured($items);
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $items
+     * @return array{items: array<int, array<string, mixed>>, league: string, logo: string, league_id: int}
+     */
+    private function withFeatured(array $items): array
+    {
+        $first = $items[0] ?? [];
+        $leagueId = (int) ($first['league_id'] ?? 0);
+        $meta = $this->leagueMeta(
+            $leagueId,
+            (string) ($first['league'] ?? ''),
+            (string) ($first['logo'] ?? '')
+        );
+
+        return [
+            'items' => $items,
+            'league_id' => $meta['league_id'],
+            'league' => $meta['league'],
+            'logo' => $meta['logo'],
+        ];
+    }
+
+    /**
+     * @return array{league_id: int, league: string, logo: string}
+     */
+    private function leagueMeta(int $leagueId, string $league = '', string $logo = ''): array
+    {
+        $map = config('romper_lobby.live_odds_league_logos', []);
+        $defaults = is_array($map[$leagueId] ?? null) ? $map[$leagueId] : [];
+
+        if ($league === '') {
+            $league = (string) ($defaults['league'] ?? '');
+        }
+        if ($logo === '') {
+            $logo = (string) ($defaults['logo'] ?? 'img/logos/default.png');
+        }
+
+        return [
+            'league_id' => $leagueId,
+            'league' => $league !== '' ? $league : 'Odds',
+            'logo' => $logo,
+        ];
     }
 
     private function fetchFromOddsTable(int $limit, string $url): array
@@ -78,9 +136,19 @@ class RomperLiveOddsService
             if ($label === '') {
                 continue;
             }
+            $pick = $pair[0];
+            $leagueId = (int) ($pick->league_id ?? 0);
+            $league = strtoupper(trim((string) ($pick->league_abbreviation ?? $pick->league_name ?? '')));
+            $logo = trim((string) ($pick->logo_one ?? ''));
+            $meta = $this->leagueMeta($leagueId, $league, $logo);
+
             $items[] = [
                 'label' => $label,
+                'line' => $this->lineFromLabel($label, $pair),
                 'url' => $url,
+                'league_id' => $meta['league_id'],
+                'league' => $meta['league'],
+                'logo' => $meta['logo'],
             ];
             if (count($items) >= $limit) {
                 break;
@@ -88,6 +156,22 @@ class RomperLiveOddsService
         }
 
         return $items;
+    }
+
+    /**
+     * @param  array<int, object>  $pair
+     */
+    private function lineFromLabel(string $label, array $pair): string
+    {
+        if (preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', $label, $m)) {
+            return $m[1];
+        }
+        $pick = $pair[0] ?? null;
+        if ($pick) {
+            return $this->formatLine($pick->game ?? null);
+        }
+
+        return '';
     }
 
     private function queryOddsRows(int $sportsbook, array $leagueIds, ?Carbon $from)
@@ -105,6 +189,9 @@ class RomperLiveOddsService
                 'odds.side',
                 'odds.event_datetime_input',
                 'odds.league_id',
+                'leagues.league_name',
+                'leagues.league_abbreviation',
+                'leagues.logo_one',
                 'teams.team_abbreviation',
                 'teams.team_fullname',
             ])
@@ -142,7 +229,6 @@ class RomperLiveOddsService
         }
 
         $pick = $favorite ?? $pair[0];
-        // Same label source as /odds details blade: odds.team_name (e.g. "Portland Fire").
         $name = $this->oddsPageTeamName($pick);
         $line = $this->formatLine($pick->game ?? null);
 

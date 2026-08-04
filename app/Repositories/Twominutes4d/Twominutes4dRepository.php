@@ -3,6 +3,7 @@
 namespace App\Repositories\Twominutes4d;
 
 use App\Models\Twominutes4dRecord;
+use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -132,5 +133,87 @@ class Twominutes4dRepository
         return Twominutes4dRecord::query()
             ->when($sport, fn ($q) => $q->where('sport', $sport))
             ->count();
+    }
+
+    public function latestGameDate(?string $sport = null): ?string
+    {
+        $q = Twominutes4dRecord::query()->whereNotNull('game_date');
+        if ($sport && $sport !== 'all') {
+            $q->where('sport', $sport);
+        }
+        $date = $q->orderByDesc('game_date')->value('game_date');
+
+        return $date ? Carbon::parse($date)->format('Y-m-d') : null;
+    }
+
+    /**
+     * Premium board rows for public grading (pretty sort, latest slate).
+     *
+     * @return Collection<int, Twominutes4dRecord>
+     */
+    public function premiumBoardRows(?string $sport, ?string $gameDate, int $limit = 120): Collection
+    {
+        $query = Twominutes4dRecord::query();
+
+        if ($sport && $sport !== 'all') {
+            $query->where('sport', $sport);
+        }
+        if ($gameDate) {
+            $query->whereDate('game_date', $gameDate);
+        }
+
+        return $query
+            ->orderBy('rot')
+            ->orderBy('team')
+            ->orderByRaw("FIELD(tc, 'Overall', 'Site', 'Series', 'Situational', 'Schedule', 'Game', 'Line')")
+            ->orderBy('criteria_num')
+            ->orderBy('id')
+            ->limit(max(1, $limit))
+            ->get();
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function countsBySport(): array
+    {
+        return Twominutes4dRecord::query()
+            ->selectRaw('sport, COUNT(*) as c')
+            ->groupBy('sport')
+            ->pluck('c', 'sport')
+            ->map(fn ($c) => (int) $c)
+            ->all();
+    }
+
+    /**
+     * Rows for scoreboard windows (preferred TC only).
+     *
+     * @param  list<string>  $preferredTc
+     * @return Collection<int, Twominutes4dRecord>
+     */
+    public function scoreboardRows(?string $sport, ?string $from, ?string $to, array $preferredTc = [], int $limit = 8000): Collection
+    {
+        $query = Twominutes4dRecord::query()->whereNotNull('game_date');
+
+        if ($sport && $sport !== 'all') {
+            $query->where('sport', $sport);
+        }
+        if ($preferredTc !== []) {
+            $query->whereIn('tc', $preferredTc);
+        }
+        if ($from) {
+            $query->whereDate('game_date', '>=', $from);
+        }
+        if ($to) {
+            $query->whereDate('game_date', '<=', $to);
+        }
+
+        return $query
+            ->select(['id', 'uuid', 'sport', 'rot', 'tc', 'team', 'pct', 'game_date'])
+            ->orderBy('game_date')
+            ->orderBy('rot')
+            ->orderBy('id')
+            ->limit(max(1, $limit))
+            ->get();
     }
 }

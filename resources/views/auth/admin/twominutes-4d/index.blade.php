@@ -65,8 +65,9 @@
       </ol>
     </nav>
     <h1>2mins from 4D</h1>
-    <p class="admin-page-header-sub">
+    <p class="mb-0 mt-2 admin-page-header-sub">
       Daily TXT import → DataTables. Premium view = pretty sorted board (Rot → Team → TC → Criteria#).
+      <a href="{{ url('/2mins-complex') }}" target="_blank" rel="noopener" style="color:#ffb08a;margin-left:.35rem;">Open public grades →</a>
     </p>
   </div>
 </div>

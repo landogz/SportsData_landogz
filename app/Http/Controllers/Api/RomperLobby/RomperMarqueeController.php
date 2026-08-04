@@ -27,6 +27,7 @@ class RomperMarqueeController extends Controller
             'streak' => 'nullable|string|max:100',
             'trend' => 'nullable|string|max:100',
             'badge' => 'nullable|string|max:200',
+            'body' => 'nullable|string|max:400',
             'hero_image' => 'nullable|string|max:800',
             'hero_images' => 'nullable|array|max:12',
             'hero_images.*' => 'nullable|string|max:800',

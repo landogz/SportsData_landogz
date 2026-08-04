@@ -120,6 +120,34 @@ class RomperMarqueePageService
     }
 
     /**
+     * Weather + daypart greeting for lobby/marquee UI chips (same source as /romper-marquee).
+     *
+     * @return array{weather: array<string, mixed>, mood: string}
+     */
+    public function weatherBanner(?string $forcedDaypart = null): array
+    {
+        $cfg = config('romper_marquee', []);
+        $weather = $this->buildWeather($cfg['weather'] ?? []);
+        $nowNy = Carbon::now('America/New_York');
+        $forcedDaypart = strtolower(trim((string) $forcedDaypart));
+        if (! in_array($forcedDaypart, ['morning', 'afternoon', 'evening'], true)) {
+            $forcedDaypart = null;
+        }
+        $daypart = $this->buildDaypart($cfg, $nowNy, $forcedDaypart);
+        $daypartKey = (string) ($daypart['current']['key'] ?? 'morning');
+        $weather['greeting'] = match ($daypartKey) {
+            'evening' => 'Good Evening',
+            'afternoon' => 'Good Afternoon',
+            default => 'Good Morning',
+        };
+
+        return [
+            'weather' => $weather,
+            'mood' => $daypartKey,
+        ];
+    }
+
+    /**
      * Same WeatherAPI + greeting rules as /email-custom (EmailSenderController).
      */
     private function buildWeather(array $weatherCfg): array

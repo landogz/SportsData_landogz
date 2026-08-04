@@ -169,6 +169,10 @@ Route::get('/nba4corey', 'NBAmins@nba4corey');
 Route::get('/brand', [BrandController::class, 'index'])->name('brand');
 Route::get('/romper-lobby', [RomperLobbyController::class, 'index'])->name('romper-lobby');
 Route::get('/romper-marquee', [RomperMarqueeController::class, 'index'])->name('romper-marquee');
+Route::get('/2mins-complex', [\App\Http\Controllers\TwominutesComplex\TwominutesComplexPageController::class, 'index'])
+    ->name('twominutes-complex');
+Route::get('/api/v1/twominutes-complex/board', [\App\Http\Controllers\Api\TwominutesComplex\TwominutesComplexController::class, 'board'])
+    ->name('api.v1.twominutes-complex.board');
 
 Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(function () {
     Route::get('risk-return', [\App\Http\Controllers\Api\RomperMarquee\RiskReturnController::class, 'show'])->name('risk-return');
@@ -917,6 +921,11 @@ Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lo
     Route::get('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'show'])->name('marquee.heroes.show');
     Route::put('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'update'])->name('marquee.heroes.update');
     Route::post('marquee/heroes', [\App\Http\Controllers\Api\RomperLobby\RomperMarqueeHeroController::class, 'update'])->name('marquee.heroes.store');
+
+    Route::get('marquee-indications', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'index'])->name('marquee-indications.index');
+    Route::post('marquee-indications', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'store'])->name('marquee-indications.store');
+    Route::put('marquee-indications/{uuid}', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'update'])->name('marquee-indications.update');
+    Route::delete('marquee-indications/{uuid}', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'destroy'])->name('marquee-indications.destroy');
 });
 
 // Insidescore (admin)

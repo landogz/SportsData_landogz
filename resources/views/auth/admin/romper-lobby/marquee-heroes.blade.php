@@ -4,6 +4,10 @@
 @php
   $selected = $selected ?? [];
   $updatedAt = $updatedAt ?? null;
+  $badge = $badge ?? '';
+  $body = $body ?? '';
+  $score = $score ?? '';
+  $autoCopy = (bool) ($autoCopy ?? true);
 @endphp
 
 <style>
@@ -65,7 +69,8 @@
     color: #64748b;
   }
   .rmh-field input,
-  .rmh-field select {
+  .rmh-field select,
+  .rmh-field textarea {
     min-height: 42px;
     border: 1px solid #d0d5dd;
     border-radius: 10px;
@@ -73,6 +78,13 @@
     font-weight: 600;
     color: #0b2545;
     background: #f8fafc;
+  }
+  .rmh-field textarea {
+    min-height: 84px;
+    resize: vertical;
+    font-family: Georgia,'Times New Roman',serif;
+    font-weight: 400;
+    line-height: 1.4;
   }
   .rmh-actions {
     display: flex;
@@ -155,7 +167,6 @@
     border-radius: 12px;
     overflow: hidden;
     background: #0b2545;
-    cursor: pointer;
     text-align: left;
     padding: 0;
     min-height: 190px;
@@ -165,6 +176,10 @@
   .rmh-card-photo.is-selected {
     border-color: #ff6b2c;
     box-shadow: 0 0 0 3px rgba(255,107,44,.22);
+  }
+  .rmh-card-photo-hit {
+    appearance: none; border: 0; padding: 0; margin: 0; width: 100%;
+    display: block; background: transparent; cursor: pointer; position: relative;
   }
   .rmh-card-photo img {
     display: block;
@@ -239,11 +254,86 @@
     font-size: 11px;
     font-weight: 700;
     color: #334155;
+    cursor: pointer;
   }
+  .rmh-game-pill:hover { border-color: #ff6b2c; color: #0b2545; }
+  .rmh-auto-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #0b2545;
+    cursor: pointer;
+    flex: 1 1 240px;
+  }
+  .rmh-auto-toggle input { width: 18px; height: 18px; accent-color: #ff6b2c; }
+  .rmh-use-band {
+    appearance: none;
+    border: 0;
+    margin-top: .4rem;
+    padding: .25rem .5rem;
+    border-radius: 7px;
+    background: #0b2545;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rmh-use-band:hover { background: #14325c; }
+  .rmi-kpi-row{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin-bottom:.9rem;
+  }
+  .rmi-kpi{
+    background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.7rem .6rem;text-align:center;
+  }
+  .rmi-kpi-n{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;font-size:1rem;color:#0b2545;line-height:1.1;}
+  .rmi-kpi-n.is-win{color:#15803d;}
+  .rmi-kpi-n.is-loss{color:#b91c1c;}
+  .rmi-kpi-l{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-top:4px;}
+  .rmi-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e8f0;border-radius:10px;}
+  .rmi-table{width:100%;border-collapse:collapse;min-width:720px;background:#fff;}
+  .rmi-table th,.rmi-table td{padding:.55rem .6rem;border-bottom:1px solid #eef2f7;font-size:12px;text-align:left;}
+  .rmi-table th{background:#f8fafc;color:#64748b;font-size:10px;letter-spacing:.05em;text-transform:uppercase;}
+  .rmi-table td{color:#0b2545;font-weight:600;}
+  .rmi-table .rmi-mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;}
+  .rmi-actions-cell{white-space:nowrap;}
+  .rmi-link-btn{
+    appearance:none;border:0;background:#f1f5f9;color:#0b2545;border-radius:7px;
+    padding:.3rem .55rem;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;
+  }
+  .rmi-link-btn.is-danger{background:#fee2e2;color:#b91c1c;}
+  .rmi-modal{
+    position:fixed;inset:0;z-index:1050;display:none;align-items:center;justify-content:center;
+    padding:16px;background:rgba(11,37,69,.45);
+  }
+  .rmi-modal.is-open{display:flex;}
+  .rmi-modal-card{
+    width:min(560px,100%);background:#fff;border-radius:14px;border:1px solid #e5e7eb;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);padding:1.1rem 1.2rem;max-height:90vh;overflow:auto;
+  }
+  .rmi-modal-title{font-weight:800;font-size:1.05rem;color:#0b2545;margin:0 0 .85rem;}
+  .rmi-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+  .rmi-modal-grid .rmi-span-2{grid-column:1 / -1;}
+  .rmi-modal-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem;flex-wrap:wrap;}
+  .rmh-page-tabs{
+    display:flex;gap:6px;flex-wrap:wrap;margin:0 0 1rem;
+    padding:.35rem;background:#f1f5f9;border-radius:12px;border:1px solid #e2e8f0;
+  }
+  .rmh-page-tab{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font-weight:800;font-size:.9rem;color:#64748b;padding:.55rem 1rem;border-radius:9px;
+    transition:background .15s ease,color .15s ease;
+  }
+  .rmh-page-tab.is-active{background:#fff;color:#0b2545;box-shadow:0 1px 3px rgba(15,23,42,.08);}
+  .rmh-page-panel{display:none;}
+  .rmh-page-panel.is-active{display:block;}
   @media (max-width: 560px) {
     .rmh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
     .rmh-card-photo { min-height: 170px; }
     .rmh-card-photo img { height: 100px; }
+    .rmi-kpi-row{grid-template-columns:1fr 1fr;}
+    .rmi-modal-grid{grid-template-columns:1fr;}
   }
 </style>
 
@@ -253,12 +343,12 @@
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="{{ url('/dashboard') }}">Dashboard</a></li>
         <li class="breadcrumb-item"><a href="{{ route('home.settings') }}">Settings</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Marquee Photos</li>
+        <li class="breadcrumb-item active" aria-current="page">Romper Lobby</li>
       </ol>
     </nav>
-    <h1>Romper Lobby · Marquee Photos</h1>
+    <h1>Romper Lobby</h1>
     <p class="admin-page-header-sub">
-      Morning list (~6am ET): free sports photos from last night’s games. Multi-select → carousel on <code>/romper-lobby</code>.
+      Sports Marquee copy + photos, and Marquee Indications (Risk / ROI / Potential / Actual) for <code>/romper-lobby</code>.
     </p>
   </div>
 </div>
@@ -267,8 +357,90 @@
   id="rmh-root"
   data-candidates-url="{{ url('/api/v1/romper-lobby/marquee/hero-candidates') }}"
   data-heroes-url="{{ url('/api/v1/romper-lobby/marquee/heroes') }}"
+  data-indications-url="{{ url('/api/v1/romper-lobby/marquee-indications') }}"
   data-selected='@json($selected)'
 >
+  <div class="rmh-page-tabs" role="tablist" aria-label="Marquee admin sections" data-rmh-page-tabs>
+    <button type="button" class="rmh-page-tab is-active" role="tab" aria-selected="true" data-rmh-page-tab="indications">Indications</button>
+    <button type="button" class="rmh-page-tab" role="tab" aria-selected="false" data-rmh-page-tab="photos">Photos &amp; copy</button>
+  </div>
+
+  <div class="rmh-page-panel is-active" data-rmh-page-panel="indications" role="tabpanel">
+  <div class="rmh-card" id="rmi-root">
+    <div class="rmh-card-title">Marquee Indications (week)</div>
+    <div class="rmh-toolbar">
+      <div class="rmh-field">
+        <label for="rmi-week">Week start (Friday ET)</label>
+        <input type="date" id="rmi-week" data-rmi-week>
+      </div>
+      <div class="rmh-actions">
+        <button type="button" class="rmh-btn rmh-btn-ghost" data-rmi-refresh>Refresh</button>
+        <button type="button" class="rmh-btn rmh-btn-primary" data-rmi-add>Add pick</button>
+      </div>
+    </div>
+    <p class="rmh-meta" data-rmi-week-label>Loading week…</p>
+    <div class="rmi-kpi-row" data-rmi-kpis>
+      <div class="rmi-kpi"><div class="rmi-kpi-n" data-rmi-kpi="risk">—</div><div class="rmi-kpi-l">Risk</div></div>
+      <div class="rmi-kpi"><div class="rmi-kpi-n" data-rmi-kpi="roi">—</div><div class="rmi-kpi-l">ROI</div></div>
+      <div class="rmi-kpi"><div class="rmi-kpi-n" data-rmi-kpi="potential">—</div><div class="rmi-kpi-l">Potential</div></div>
+      <div class="rmi-kpi"><div class="rmi-kpi-n" data-rmi-kpi="actual">—</div><div class="rmi-kpi-l">Actual</div></div>
+    </div>
+    <div class="rmi-table-wrap">
+      <table class="rmi-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Slot</th>
+            <th>Capper</th>
+            <th>Play</th>
+            <th>Risk</th>
+            <th>Potential</th>
+            <th>Actual</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody data-rmi-tbody>
+          <tr><td colspan="8" class="rmh-selected-empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+
+  <div class="rmh-page-panel" data-rmh-page-panel="photos" role="tabpanel" hidden>
+  <div class="rmh-card">
+    <div class="rmh-card-title">Sports Marquee copy</div>
+    <div class="rmh-toolbar">
+      <div class="rmh-field" style="flex:1 1 240px;">
+        <label for="rmh-badge">Red band (top)</label>
+        <input type="text" id="rmh-badge" data-rmh-badge maxlength="160" value="{{ $badge }}" placeholder="e.g. Rocketman Pirates Implode">
+      </div>
+      <div class="rmh-field" style="flex:1 1 240px;">
+        <label for="rmh-score">Score line (bottom)</label>
+        <input type="text" id="rmh-score" data-rmh-score maxlength="160" value="{{ $score }}" placeholder="e.g. Reds Win 8-7">
+      </div>
+    </div>
+    <div class="rmh-toolbar" style="margin-top:.85rem;">
+      <div class="rmh-field" style="flex:1 1 100%;">
+        <label for="rmh-body">Middle blurb (serif)</label>
+        <textarea id="rmh-body" data-rmh-body maxlength="400" rows="3" placeholder="e.g. Fever Fuels Storms Ire winning by 10…">{{ $body }}</textarea>
+      </div>
+    </div>
+    <div class="rmh-toolbar" style="margin-top:.85rem;align-items:center;">
+      <label class="rmh-auto-toggle" for="rmh-auto-copy">
+        <input type="checkbox" id="rmh-auto-copy" data-rmh-auto-copy {{ $autoCopy ? 'checked' : '' }}>
+        <span>Auto-fill from ESPN (last night’s headlines / finals)</span>
+      </label>
+      <div class="rmh-actions">
+        <button type="button" class="rmh-btn rmh-btn-ghost" data-rmh-fill-auto>Preview auto fill</button>
+        <button type="button" class="rmh-btn rmh-btn-primary" data-rmh-save-copy>Save copy to Lobby</button>
+      </div>
+    </div>
+    <p class="rmh-meta">
+      Tip: tap a <strong>game pill</strong> to fill the score line, or tap <strong>Use as band</strong> on a photo to fill the red band.
+      Uncheck auto if you want your custom text to stick on the lobby. Use <strong>Save copy to Lobby</strong> here for text only — photos use <strong>Save to Lobby</strong> below.
+    </p>
+  </div>
   <div class="rmh-card">
     <div class="rmh-card-title">Night &amp; filters</div>
     <div class="rmh-toolbar">
@@ -317,6 +489,60 @@
     <div class="rmh-status" data-rmh-status>Loading…</div>
     <div class="rmh-grid" data-rmh-grid hidden></div>
   </div>
+  </div>
+</div>
+
+<div class="rmi-modal" id="rmi-modal" aria-hidden="true">
+  <div class="rmi-modal-card" role="dialog" aria-modal="true" aria-labelledby="rmi-modal-title">
+    <h3 class="rmi-modal-title" id="rmi-modal-title">Add pick</h3>
+    <form id="rmi-form" data-rmi-form>
+      <input type="hidden" data-rmi-uuid>
+      <div class="rmi-modal-grid">
+        <div class="rmh-field">
+          <label for="rmi-date">Date</label>
+          <input type="date" id="rmi-date" data-rmi-field="game_date" required>
+        </div>
+        <div class="rmh-field">
+          <label for="rmi-slot">Slot</label>
+          <select id="rmi-slot" data-rmi-field="slot" required>
+            <option value="F">F (Feature)</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="rmh-field">
+          <label for="rmi-capper">Capper</label>
+          <input type="text" id="rmi-capper" data-rmi-field="capper" maxlength="120" placeholder="e.g. kevin">
+        </div>
+        <div class="rmh-field">
+          <label for="rmi-play">Play</label>
+          <input type="text" id="rmi-play" data-rmi-field="play" maxlength="255" placeholder="e.g. cubs und">
+        </div>
+        <div class="rmh-field">
+          <label for="rmi-risk">Risk</label>
+          <input type="number" step="0.01" id="rmi-risk" data-rmi-field="risk" required placeholder="-110">
+        </div>
+        <div class="rmh-field">
+          <label for="rmi-potential">Potential</label>
+          <input type="number" step="0.01" id="rmi-potential" data-rmi-field="potential" required placeholder="100">
+        </div>
+        <div class="rmh-field">
+          <label for="rmi-actual">Actual (number)</label>
+          <input type="number" step="0.01" id="rmi-actual" data-rmi-field="actual" placeholder="100 or -110">
+        </div>
+        <div class="rmh-field">
+          <label for="rmi-note">Actual note</label>
+          <input type="text" id="rmi-note" data-rmi-field="actual_note" maxlength="64" placeholder="rain / push / blank">
+        </div>
+      </div>
+      <div class="rmi-modal-actions">
+        <button type="button" class="rmh-btn rmh-btn-ghost" data-rmi-cancel>Cancel</button>
+        <button type="submit" class="rmh-btn rmh-btn-primary">Save pick</button>
+      </div>
+    </form>
+  </div>
 </div>
 @endsection
 
@@ -326,8 +552,16 @@
   window.rmhMarqueeHeroConfig = {
     selected: @json($selected),
     updatedAt: @json($updatedAt),
+    badge: @json($badge),
+    body: @json($body),
+    score: @json($score),
+    autoCopy: @json($autoCopy),
     candidatesUrl: @json(url('/api/v1/romper-lobby/marquee/hero-candidates')),
     heroesUrl: @json(url('/api/v1/romper-lobby/marquee/heroes')),
+    csrfToken: @json(csrf_token()),
+  };
+  window.rmiIndicationsConfig = {
+    baseUrl: @json(url('/api/v1/romper-lobby/marquee-indications')),
     csrfToken: @json(csrf_token()),
   };
   if (window.axios && window.rmhMarqueeHeroConfig.csrfToken) {
@@ -336,5 +570,32 @@
     window.axios.defaults.headers.common['Accept'] = 'application/json';
   }
 </script>
-<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=5"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
+<script>
+(function () {
+  var root = document.querySelector('[data-rmh-page-tabs]');
+  if (!root) return;
+  var tabs = root.querySelectorAll('[data-rmh-page-tab]');
+  var panels = document.querySelectorAll('[data-rmh-page-panel]');
+  function activate(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-rmh-page-tab') === id;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-rmh-page-panel') === id;
+      p.classList.toggle('is-active', on);
+      if (on) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', 'hidden');
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      activate(t.getAttribute('data-rmh-page-tab'));
+    });
+  });
+})();
+</script>
 @endpush

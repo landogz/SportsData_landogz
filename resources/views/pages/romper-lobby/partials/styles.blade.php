@@ -44,7 +44,7 @@
 
   .rr-lobby{
     display:grid;
-    grid-template-columns:0.62fr 1.15fr 1.3fr 0.7fr;
+    grid-template-columns:0.7fr 1.15fr 1.35fr;
     gap:18px;
     align-items:start;
   }
@@ -64,6 +64,21 @@
     padding:10px 14px;border-left:4px solid var(--rr-mood,var(--rr-navy));
     background:var(--rr-mood-soft,#F2F4F7);
   }
+  .rr-card-head--live-odds{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:8px;
+  }
+  .rr-card-head--live-odds .rr-label{justify-self:start;}
+  .rr-card-head--live-odds .rr-head-logo{
+    justify-self:center;display:inline-flex;align-items:center;justify-content:center;
+    line-height:0;
+  }
+  .rr-card-head--live-odds .rr-league-logo{
+    width:34px;height:34px;object-fit:contain;display:block;
+    filter:drop-shadow(0 1px 1px rgba(16,24,40,.12));
+  }
+  .rr-card-head--live-odds .rr-tag{justify-self:end;}
   .rr-card-head .rr-label{
     font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:13px;
     letter-spacing:.02em;color:var(--rr-text);
@@ -73,9 +88,35 @@
     letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;
     background:var(--rr-mood,var(--rr-navy));color:#fff;display:inline-flex;align-items:center;gap:4px;
   }
+  .rr-experts-brand{
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:10px;
+    letter-spacing:.04em;color:var(--rr-navy);text-transform:uppercase;white-space:nowrap;
+  }
   .rr-card-body{padding:14px;}
+  .rr-card-link{display:block;color:inherit;}
+  .rr-updates-body{display:flex;flex-direction:column;gap:10px;}
+  .rr-updates-top{
+    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;
+    width:100%;
+  }
+  .rr-updates-top .rr-menu-btn{flex:0 0 auto;}
+  .rr-updates-label{
+    font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:12px;color:var(--rr-text);
+    flex:1 1 auto;min-width:0;line-height:1;
+  }
+  .rr-bell{
+    width:28px;height:28px;border-radius:8px;background:var(--rr-orange-soft);
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto;
+  }
+  .rr-upd-item{background:#F2F4F7;border-radius:9px;padding:9px 10px;}
+  .rr-upd-item .rr-t{font-size:11px;font-weight:700;color:var(--rr-navy);}
+  .rr-upd-item .rr-s{font-size:10px;color:var(--rr-text-soft);margin-top:2px;}
+  .rr-chat-body{font-size:11px;color:var(--rr-text-soft);}
+  .rr-pick-time{
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+    color:var(--rr-orange);flex-shrink:0;
+  }
 
-  .rr-mood-rundown{--rr-mood:var(--rr-loss);--rr-mood-soft:var(--rr-loss-soft);}
   .rr-mood-recap{--rr-mood:var(--rr-gold);--rr-mood-soft:var(--rr-gold-soft);}
   .rr-mood-live{--rr-mood:var(--rr-orange);--rr-mood-soft:var(--rr-orange-soft);}
   .rr-mood-win{--rr-mood:var(--rr-win);--rr-mood-soft:var(--rr-win-soft);}
@@ -89,6 +130,15 @@
   }
   a.rr-icon-pill:hover{background:#E8EBF0;}
   .rr-icon-pill .rr-dot{width:7px;height:7px;border-radius:50%;background:var(--rr-orange);flex-shrink:0;}
+  .rr-pill-text{flex:1;min-width:0;line-height:1.25;}
+  .rr-pill-icon{font-size:15px;line-height:1;flex-shrink:0;}
+  .rr-odds-pill .rr-odds-mark{
+    width:20px;height:20px;border-radius:5px;background:#E8EBF0;
+    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;
+  }
+  .rr-odds-pill .rr-odds-mark img{
+    width:16px;height:16px;object-fit:contain;display:block;
+  }
   .rr-menu-btn{
     width:36px;height:36px;border-radius:9px;background:var(--rr-navy);
     display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;
@@ -101,51 +151,210 @@
     color:#fff;font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;
     padding:0 10px;
   }
+
+  /* Weather banner (same chip as /romper-marquee) */
+  .rr-weather-body-wrap{padding:10px;}
+  .rr-weather-banner{
+    display:grid;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);
+    align-items:center;gap:10px 14px;
+    padding:12px 12px 12px 14px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 10px 24px rgba(11,37,69,.18);
+    overflow:visible;
+    background:linear-gradient(90deg,#1a1428 0%,#3d1f45 22%,#a83204 48%,#ec5d11 72%,#fbc54b 100%);
+  }
+  .rr-weather-banner.is-afternoon{
+    background:linear-gradient(90deg,#3d375f 0%,#552f60 20%,#6d2b60 40%,#85275b 60%,#a0235c 80%,#b32959 100%);
+  }
+  .rr-weather-banner.is-evening{
+    background:linear-gradient(135deg,#c11b72 0%,#8a1860 22%,#0b0b3b 50%,#1a1450 72%,#c11b72 100%);
+  }
+  .rr-weather-banner .rm-weather-card{
+    justify-self:end;align-self:center;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;gap:4px 10px;
+    position:relative;isolation:isolate;overflow:visible;
+    min-width:0;max-width:100%;width:100%;
+    padding:12px 14px 12px 58px;margin:6px 18px 6px 0;
+    border-radius:16px;
+    color:#fff;
+    background:
+      radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 45%),
+      linear-gradient(135deg,rgba(120,170,255,.42) 0%,rgba(90,130,230,.38) 45%,rgba(100,90,200,.36) 100%);
+    border:1px solid rgba(255,255,255,.42);
+    box-shadow:
+      0 8px 20px rgba(8,16,40,.28),
+      inset 0 1px 0 rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    backdrop-filter:blur(14px) saturate(1.25);
+  }
+  .rr-weather-banner .rm-weather-card::before{
+    content:"";
+    position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(circle at 18% 120%,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 42%),
+      radial-gradient(circle at 92% -10%,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 40%);
+  }
+  .rr-weather-banner .rm-weather-icon{
+    position:absolute;z-index:3;
+    left:-18px;top:50%;transform:translateY(-62%);
+    width:72px;height:72px;
+    display:inline-flex;align-items:center;justify-content:center;
+    pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(15,23,42,.45));
+  }
+  .rr-weather-banner .rm-weather-emoji{
+    font-size:62px;line-height:1;display:block;
+    filter:drop-shadow(0 6px 12px rgba(15,23,42,.35));
+  }
+  .rr-weather-banner .rm-weather-temp{
+    position:relative;z-index:1;
+    font-family:Inter,Arial,sans-serif;
+    font-size:clamp(28px,4vw,36px);font-weight:800;line-height:1;color:#fff;
+    letter-spacing:-.02em;text-shadow:0 2px 10px rgba(15,23,42,.25);
+    padding-left:2px;
+  }
+  .rr-weather-banner .rm-weather-body{
+    position:relative;z-index:1;
+    min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;
+  }
+  .rr-weather-banner .rm-weather-desc{
+    font-size:13px;font-weight:700;color:#fff;line-height:1.2;
+    text-shadow:0 1px 6px rgba(15,23,42,.2);
+  }
+  .rr-weather-banner .rm-weather-forecast{
+    font-size:12px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.2;
+  }
+  .rr-weather-banner .rm-weather-when{
+    font-size:10.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.2;margin-top:1px;
+  }
+  .rr-weather-welcome{
+    justify-self:start;align-self:center;text-align:left;min-width:0;
+    display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+    padding:2px 4px;
+  }
+  .rr-weather-name,
+  .rr-weather-hello,
+  .rr-weather-hello-tail{
+    display:inline-block;
+    font-family:Inter,Arial,sans-serif;
+    line-height:1.1;color:#fff;
+    background:rgba(12,10,28,.55);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:6px;
+    padding:5px 10px;
+    text-shadow:0 1px 2px rgba(0,0,0,.45);
+  }
+  .rr-weather-name{
+    font-weight:800;font-size:clamp(18px,2.4vw,24px);letter-spacing:-.02em;
+  }
+  .rr-weather-hello,
+  .rr-weather-hello-tail{
+    font-style:italic;font-weight:700;font-size:clamp(16px,2.2vw,22px);color:#fff8ec;
+  }
+  @media (max-width:640px){
+    .rr-weather-banner{
+      grid-template-columns:1fr;
+      justify-items:stretch;
+      padding:10px 10px 12px;
+    }
+    .rr-weather-welcome{order:1;padding-top:2px;}
+    .rr-weather-banner .rm-weather-card{
+      order:2;justify-self:stretch;margin:6px 8px 6px 14px;padding-left:52px;max-width:none;
+    }
+    .rr-weather-banner .rm-weather-icon{width:60px;height:60px;left:-14px;}
+    .rr-weather-banner .rm-weather-emoji{font-size:52px;}
+  }
+
   .rr-ticker-row{
     display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--rr-text-soft);
     font-family:'JetBrains Mono',monospace;padding-top:8px;flex-wrap:wrap;
   }
+  .rr-kpi-models{display:flex;flex-direction:column;gap:10px;padding-top:10px;}
+  .rr-kpi-model{border-radius:10px;padding:8px;background:#F8F9FB;border:1px solid #EEF0F4;}
+  .rr-kpi-model--energy{border-left:3px solid #C9A227;}
+  .rr-kpi-model--pleasure{border-left:3px solid #1E9E5B;}
+  .rr-kpi-model-label{
+    font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+    font-size:11px;color:#5A6478;letter-spacing:.02em;margin:0 2px 6px;
+  }
+  .rr-kpi-model--energy .rr-kpi-model-label{color:#8A7020;}
+  .rr-kpi-model--pleasure .rr-kpi-model-label{color:#1A7A48;}
   .rr-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   .rr-kpi{background:#F2F4F7;border-radius:8px;padding:9px;text-align:center;}
   .rr-kpi .rr-n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;color:var(--rr-navy);}
+  .rr-kpi .rr-n.is-win{color:var(--rr-win);}
+  .rr-kpi .rr-n.is-loss{color:var(--rr-loss);}
   .rr-kpi .rr-l{font-size:9.5px;color:var(--rr-text-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+  .rr-kpi-week{
+    padding:0 14px 12px;font-size:10px;color:var(--rr-text-soft);
+    font-family:'JetBrains Mono',monospace;letter-spacing:.02em;
+  }
+  .rr-kpi-week--soon{font-style:italic;opacity:.85;}
+  .rr-kpi-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .rr-kpi-models-hint{
+    font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+    font-size:11px;color:#7A1F2B;letter-spacing:.01em;white-space:nowrap;
+  }
+  .rr-kpi-tablist{
+    display:flex;gap:4px;padding:0 12px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .rr-kpi-tablist::-webkit-scrollbar{display:none;}
+  .rr-kpi-tab{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+    font-size:12px;color:#8B93A7;letter-spacing:.01em;white-space:nowrap;
+    padding:6px 10px 8px;border-bottom:2px solid transparent;border-radius:0;
+    transition:color .15s ease,border-color .15s ease;
+  }
+  .rr-kpi-tab:hover{color:#4A5568;}
+  .rr-kpi-tab.is-active{color:#7A1F2B;border-bottom-color:#7A1F2B;}
+  .rr-kpi-panel{display:none;}
+  .rr-kpi-panel.is-active{display:block;}
+  .rr-kpi-panel .rr-card-body{padding-top:10px;}
 
   .rr-marquee{
-    display:flex;align-items:stretch;min-height:168px;height:clamp(158px,22vw,200px);
-    border-radius:12px;overflow:hidden;border:1.5px solid rgba(255,255,255,.8);
-    background:#0B2545;
+    display:flex;align-items:stretch;min-height:198px;height:clamp(188px,25vw,232px);
+    border-radius:12px;overflow:hidden;border:1px solid var(--rr-line);
+    background:#122445;
   }
   .rr-marquee-text{
     flex:0 0 50%;width:50%;min-width:0;position:relative;
-    background:#0B2545;min-height:100%;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:#122445;min-height:100%;padding:0;
   }
-  .rr-marquee-text::before{
-    content:"";position:absolute;top:10px;left:10px;width:22px;height:22px;
-    border-top:1.5px solid rgba(255,255,255,.65);border-left:1.5px solid rgba(255,255,255,.65);
-    border-radius:2px 0 0 0;pointer-events:none;z-index:2;
+  .rr-marquee-band{
+    display:inline-block;align-self:flex-start;box-sizing:border-box;
+    max-width:calc(100% - 20px);margin:12px 10px 0;
+    background:#FF6B2C;color:#fff;text-align:center;
+    font-family:Inter,Arial,sans-serif;font-size:clamp(11px,1.15vw,13px);font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;line-height:1.2;
+    padding:7px 12px;border:0;border-radius:6px;
+    box-shadow:0 2px 8px rgba(255,107,44,.35);
   }
-  .rr-marquee-top{
-    position:absolute;z-index:1;top:12px;left:12px;right:10px;
+  .rr-marquee-mid{
+    flex:1 1 auto;position:relative;min-height:44px;
+    display:flex;align-items:center;justify-content:center;
+    padding:10px 14px;
   }
-  .rr-marquee-badge{
-    display:inline-flex;align-items:center;flex-shrink:1;min-width:0;
-    font-family:Inter,Arial,sans-serif;font-size:clamp(8px,.9vw,10px);color:#fff;letter-spacing:.06em;
-    text-transform:uppercase;background:var(--rr-orange);padding:4px 7px;border-radius:5px;font-weight:700;
-    line-height:1.15;white-space:nowrap;
-  }
-  .rr-marquee-stats{
-    position:absolute;z-index:1;right:12px;top:50%;transform:translateY(-50%);
-    background:rgba(0,0,0,.4);border-radius:6px;padding:6px 8px;
-    color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(8.5px,.95vw,10.5px);
-    line-height:1.4;text-align:right;font-weight:700;letter-spacing:.02em;
+  .rr-marquee-body{
+    margin:0;color:#fff;text-align:center;
+    font-family:Georgia,'Times New Roman',Times,serif;
+    font-size:clamp(13px,1.45vw,17px);font-weight:400;line-height:1.35;
+    letter-spacing:.01em;
   }
   .rr-marquee-score{
-    position:absolute;z-index:1;left:12px;right:12px;bottom:12px;color:#fff;
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(14px,1.7vw,22px);
-    line-height:1.12;letter-spacing:.01em;word-break:break-word;
+    color:#fff;text-align:center;padding:8px 12px 14px;
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(18px,2.1vw,26px);
+    line-height:1.15;letter-spacing:.01em;word-break:break-word;
   }
   .rr-marquee-photo{
-    flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#0B2545;
+    flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#122445;
   }
   .rr-marquee-photo img,
   .rr-marquee-slide{
@@ -199,13 +408,6 @@
   .rr-profit{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--rr-win);margin-top:6px;}
   .rr-profit.is-loss{color:var(--rr-loss);}
 
-  .rr-bell{
-    width:36px;height:36px;border-radius:9px;background:var(--rr-orange-soft);
-    display:flex;align-items:center;justify-content:center;color:var(--rr-orange);font-size:16px;flex-shrink:0;
-  }
-  .rr-upd-item{background:#F2F4F7;border-radius:9px;padding:9px 10px;}
-  .rr-upd-item .rr-t{font-size:11px;font-weight:700;color:var(--rr-navy);}
-  .rr-upd-item .rr-s{font-size:10px;color:var(--rr-text-soft);margin-top:2px;}
   .rr-pulse{
     display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rr-win);
     box-shadow:0 0 0 0 rgba(30,158,91,.5);animation:rr-pulse 1.8s infinite;
@@ -230,11 +432,12 @@
     .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
     .rr-marquee-text{min-height:148px;}
     .rr-marquee-photo{height:170px;}
-    .rr-marquee-badge{font-size:10px;}
-    .rr-marquee-stats{font-size:10.5px;text-align:right;}
-    .rr-marquee-score{font-size:clamp(18px,5vw,24px);}
+    .rr-marquee-band{font-size:11px;padding:6px 10px;}
+    .rr-marquee-body{font-size:14px;}
+    .rr-marquee-score{font-size:clamp(18px,5.2vw,24px);padding-bottom:12px;}
   }
   @media (max-width:380px){
-    .rr-marquee-stats{right:10px;left:auto;text-align:right;}
+    .rr-marquee-band{font-size:13px;}
+    .rr-marquee-body{font-size:13px;}
   }
 </style>

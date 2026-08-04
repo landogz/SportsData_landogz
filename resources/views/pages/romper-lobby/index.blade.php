@@ -5,17 +5,43 @@
   $L = $lobby ?? [];
   $feeds = $L['feeds'] ?? [];
   $liveOdds = $L['live_odds'] ?? [];
+  $liveOddsLeague = (string) ($L['live_odds_league'] ?? 'Odds');
+  $liveOddsLogo = (string) ($L['live_odds_logo'] ?? 'img/logos/default.png');
+  if ($liveOddsLogo !== '' && ! preg_match('#^https?://#i', $liveOddsLogo)) {
+    $liveOddsLogoUrl = asset(ltrim($liveOddsLogo, '/'));
+  } else {
+    $liveOddsLogoUrl = $liveOddsLogo !== '' ? $liveOddsLogo : asset('img/logos/default.png');
+  }
   $livePicks = $L['live_picks'] ?? [];
+  $livePicksBrand = (string) ($L['live_picks_brand'] ?? 'SPORTSDATA EXPERTS');
   $chat = $L['chat'] ?? [];
+  $matchups = $L['matchups'] ?? [];
+  $analyzer = $L['analyzer'] ?? [];
   $buzz = $L['buzz'] ?? [];
   $kpis = $L['kpis'] ?? [];
+  $marqueeIndications = $L['marquee_indications'] ?? [];
+  $indicationTabs = $L['indication_tabs'] ?? [];
+  if ($indicationTabs === []) {
+    $indicationTabs = [[
+      'id' => 'marquee',
+      'label' => 'Marquee',
+      'ready' => true,
+      'kpis' => $marqueeIndications,
+    ]];
+  }
   $recap = $L['recap'] ?? [];
+  $weather = $L['weather'] ?? [];
+  $weatherMood = in_array(($L['weather_mood'] ?? ''), ['morning', 'afternoon', 'evening'], true)
+    ? $L['weather_mood']
+    : 'morning';
+  $weatherGreeting = (string) ($weather['greeting'] ?? 'Good Morning');
+  $weatherName = trim((string) ($weather['name'] ?? ''));
+  if ($weatherName !== '') {
+    $weatherName = explode(' ', $weatherName)[0] ?? $weatherName;
+  }
   $marquee = $L['marquee_ui'] ?? [];
   $deepDive = $L['deep_dive'] ?? [];
   $results = $L['results'] ?? [];
-  $magic = $L['magic_marquee'] ?? [];
-  $matchups = $L['matchups'] ?? [];
-  $analyzer = $L['analyzer'] ?? [];
   $heroImagesRaw = $marquee['hero_images'] ?? [];
   if (! is_array($heroImagesRaw) || $heroImagesRaw === []) {
     $heroImagesRaw = [($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg')];
@@ -49,12 +75,20 @@
       <div class="rr-col-label">Nav · Live Feeds</div>
       <div class="rr-stack">
         <div class="rr-card">
-          <div class="rr-card-body" style="display:flex;flex-direction:column;gap:10px;">
-            <div class="rr-menu-btn" aria-hidden="true">☰</div>
+          <div class="rr-card-body rr-updates-body">
+            <div class="rr-updates-top">
+              <div class="rr-menu-btn" aria-hidden="true">☰</div>
+              <span class="rr-updates-label">Updates</span>
+              <span class="rr-bell" aria-hidden="true">🔔</span>
+            </div>
             <div class="rr-icon-row">
               @foreach($feeds as $feed)
                 <a class="rr-icon-pill" href="{{ url($feed['url'] ?? '#') }}">
-                  <span class="rr-dot"></span>{{ $feed['label'] ?? '' }}
+                  <span class="rr-dot"></span>
+                  <span class="rr-pill-text">{{ $feed['label'] ?? '' }}</span>
+                  @if(!empty($feed['icon']))
+                    <span class="rr-pill-icon" aria-hidden="true">{{ $feed['icon'] }}</span>
+                  @endif
                 </a>
               @endforeach
             </div>
@@ -62,25 +96,62 @@
         </div>
 
         <div class="rr-card rr-mood-live">
-          <div class="rr-card-head">
+          <div class="rr-card-head rr-card-head--live-odds">
             <span class="rr-label">Live Odds</span>
+            <span class="rr-head-logo" title="{{ $liveOddsLeague }}">
+              <img
+                class="rr-league-logo"
+                src="{{ $liveOddsLogoUrl }}"
+                alt="{{ $liveOddsLeague }}"
+                width="34"
+                height="34"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='{{ asset('img/logos/default.png') }}';"
+              >
+            </span>
             <span class="rr-tag">Live</span>
           </div>
           <div class="rr-card-body rr-icon-row">
             @foreach($liveOdds as $odd)
-              <a class="rr-icon-pill" href="{{ url($odd['url'] ?? '/odds') }}">
-                <span class="rr-dot"></span>{{ $odd['label'] ?? '' }}
+              @php
+                $lineRaw = strtolower(trim((string) ($odd['line'] ?? '')));
+                if ($lineRaw === '' && preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', (string) ($odd['label'] ?? ''), $m)) {
+                  $lineRaw = strtolower($m[1]);
+                }
+                if ($lineRaw === 'pk' || $lineRaw === '0' || $lineRaw === '+0' || $lineRaw === '-0') {
+                  $markIcon = 'push.png';
+                } elseif (str_starts_with($lineRaw, '-')) {
+                  $markIcon = 'money.png';
+                } else {
+                  $markIcon = 'trash.png';
+                }
+                $markUrl = asset('img/adds/' . $markIcon);
+              @endphp
+              <a class="rr-icon-pill rr-odds-pill" href="{{ url($odd['url'] ?? '/odds') }}">
+                <span class="rr-odds-mark" aria-hidden="true">
+                  <img src="{{ $markUrl }}" alt="" width="18" height="18" loading="lazy"
+                    onerror="this.onerror=null;this.src='{{ asset('img/logos/' . $markIcon) }}';">
+                </span>
+                <span class="rr-dot"></span>
+                <span class="rr-pill-text">{{ $odd['label'] ?? '' }}</span>
               </a>
             @endforeach
           </div>
         </div>
 
         <div class="rr-card rr-mood-neutral">
-          <div class="rr-card-head"><span class="rr-label">Live Picks</span></div>
+          <div class="rr-card-head">
+            <span class="rr-label">Live Picks</span>
+            <span class="rr-experts-brand">{{ $livePicksBrand }}</span>
+          </div>
           <div class="rr-card-body rr-icon-row">
             @foreach($livePicks as $pick)
               <a class="rr-icon-pill" href="{{ url($pick['url'] ?? '/picks') }}">
-                <span class="rr-dot"></span>{{ $pick['label'] ?? '' }}
+                <span class="rr-dot"></span>
+                <span class="rr-pill-text">{{ $pick['label'] ?? '' }}</span>
+                @if(!empty($pick['time']))
+                  <span class="rr-pick-time">{{ $pick['time'] }}</span>
+                @endif
               </a>
             @endforeach
           </div>
@@ -88,10 +159,33 @@
 
         <div class="rr-card rr-mood-neutral">
           <div class="rr-card-head"><span class="rr-label">Live Chat</span></div>
-          <div class="rr-card-body" style="font-size:11px;color:var(--rr-text-soft);">
+          <div class="rr-card-body rr-chat-body">
             <a href="{{ url($chat['url'] ?? '/live-chat') }}">{{ $chat['status'] ?? 'VIP room active' }}</a>
           </div>
         </div>
+
+        <a class="rr-card rr-mood-neutral rr-card-link" href="{{ url($matchups['url'] ?? '/matchup') }}">
+          <div class="rr-card-head"><span class="rr-label">Interactive Matchups</span></div>
+          <div class="rr-card-body">
+            <div class="rr-upd-item">
+              <div class="rr-t">{{ $matchups['title'] ?? "Today's Board" }}</div>
+              <div class="rr-s">{{ $matchups['subtitle'] ?? 'Tap to expand' }}</div>
+            </div>
+          </div>
+        </a>
+
+        <a class="rr-card rr-mood-neutral rr-card-link" href="{{ url($analyzer['url'] ?? '/lobby') }}">
+          <div class="rr-card-head">
+            <span class="rr-label">Sd4D Analyzer</span>
+            <span class="rr-tag">{{ $analyzer['badge'] ?? 'BlackBook' }}</span>
+          </div>
+          <div class="rr-card-body">
+            <div class="rr-upd-item">
+              <div class="rr-t">{{ $analyzer['title'] ?? 'Club Access' }}</div>
+              <div class="rr-s">{{ $analyzer['subtitle'] ?? 'Member only' }}</div>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
 
@@ -101,11 +195,42 @@
       <div class="rr-stack">
         <div class="rr-card rr-mood-recap">
           <div class="rr-card-head">
-            <span class="rr-label">Recap</span>
-            <span class="rr-tag">Y'Day</span>
+            <span class="rr-label">Local Weather</span>
+            <span class="rr-tag">{{ ucfirst($weatherMood) }}</span>
           </div>
-          <div class="rr-card-body">
-            <div class="rr-recap-hero">{{ $recap['line'] ?? 'RECAP · 0-0 · 0' }}</div>
+          <div class="rr-card-body rr-weather-body-wrap">
+            <div class="rr-weather-banner is-{{ $weatherMood }}">
+              <div class="rr-weather-welcome">
+                @if($weatherName !== '')
+                  <div class="rr-weather-name">{{ $weatherName }}</div>
+                @endif
+                @php
+                  $helloParts = preg_split('/\s+/', trim($weatherGreeting), 2) ?: [];
+                  $helloLead = $helloParts[0] ?? $weatherGreeting;
+                  $helloTail = $helloParts[1] ?? '';
+                @endphp
+                <div class="rr-weather-hello">{{ $helloLead }}</div>
+                @if($helloTail !== '')
+                  <div class="rr-weather-hello-tail">{{ $helloTail }}</div>
+                @endif
+              </div>
+
+              <div class="rm-weather-card">
+                <div class="rm-weather-icon" aria-hidden="true">
+                  <span class="rm-weather-emoji">{{ $weather['icon_emoji'] ?? '⛅' }}</span>
+                </div>
+                <div class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</div>
+                <div class="rm-weather-body">
+                  <div class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</div>
+                  @if(!empty($weather['location']))
+                    <div class="rm-weather-forecast">{{ $weather['location'] }}</div>
+                  @endif
+                  @if(!empty($weather['datetime']))
+                    <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
+                  @endif
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -127,14 +252,78 @@
           </div>
         </div>
 
-        <div class="rr-card rr-mood-neutral">
-          <div class="rr-card-head"><span class="rr-label">Key Performance Indicators</span></div>
-          <div class="rr-card-body rr-kpi-grid">
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['wins'] ?? 0 }}</div><div class="rr-l">Wins · 30D</div></div>
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['losses'] ?? 0 }}</div><div class="rr-l">Loss · 30D</div></div>
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['profit'] ?? '0' }}</div><div class="rr-l">Profit · 30D</div></div>
-            <div class="rr-kpi"><div class="rr-n">{{ $kpis['hit_rate'] ?? '0%' }}</div><div class="rr-l">Hit Rate</div></div>
+        <div class="rr-card rr-mood-neutral rr-kpi-card" data-rr-kpi-tabs>
+          <div class="rr-card-head rr-kpi-head">
+            <span class="rr-label">Key Performance Indicators</span>
+            <span class="rr-kpi-models-hint">Energy · Pleasure</span>
           </div>
+          <div class="rr-kpi-tablist" role="tablist" aria-label="KPI products">
+            @foreach($indicationTabs as $ti => $tab)
+              <button
+                type="button"
+                class="rr-kpi-tab {{ $ti === 0 ? 'is-active' : '' }}"
+                role="tab"
+                id="rr-kpi-tab-{{ $tab['id'] }}"
+                aria-selected="{{ $ti === 0 ? 'true' : 'false' }}"
+                aria-controls="rr-kpi-panel-{{ $tab['id'] }}"
+                data-rr-kpi-tab="{{ $tab['id'] }}"
+              >{{ $tab['label'] }}</button>
+            @endforeach
+          </div>
+          @foreach($indicationTabs as $ti => $tab)
+            @php
+              $k = $tab['kpis'] ?? [];
+              $miRisk = $k['risk_display'] ?? '$0';
+              $miRoi = $k['roi_display'] ?? '0.0%';
+              $miPotential = $k['potential_display'] ?? '$0';
+              $miActual = $k['actual_display'] ?? '$0';
+              $miRoiRaw = (float) ($k['roi'] ?? 0);
+              $miActualRaw = (float) ($k['actual'] ?? 0);
+              $ready = !empty($tab['ready']);
+            @endphp
+            <div
+              class="rr-kpi-panel {{ $ti === 0 ? 'is-active' : '' }}"
+              role="tabpanel"
+              id="rr-kpi-panel-{{ $tab['id'] }}"
+              aria-labelledby="rr-kpi-tab-{{ $tab['id'] }}"
+              data-rr-kpi-panel="{{ $tab['id'] }}"
+              @if($ti !== 0) hidden @endif
+            >
+              <div class="rr-card-body rr-kpi-models">
+                <div class="rr-kpi-model rr-kpi-model--energy">
+                  <div class="rr-kpi-model-label">Energy</div>
+                  <div class="rr-kpi-grid">
+                    <div class="rr-kpi">
+                      <div class="rr-n">{{ $miRisk }}</div>
+                      <div class="rr-l">Risk</div>
+                    </div>
+                    <div class="rr-kpi">
+                      <div class="rr-n">{{ $miPotential }}</div>
+                      <div class="rr-l">Potential</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rr-kpi-model rr-kpi-model--pleasure">
+                  <div class="rr-kpi-model-label">Pleasure</div>
+                  <div class="rr-kpi-grid">
+                    <div class="rr-kpi">
+                      <div class="rr-n {{ $miActualRaw > 0 ? 'is-win' : ($miActualRaw < 0 ? 'is-loss' : '') }}">{{ $miActual }}</div>
+                      <div class="rr-l">Actual</div>
+                    </div>
+                    <div class="rr-kpi">
+                      <div class="rr-n {{ $miRoiRaw > 0 ? 'is-win' : ($miRoiRaw < 0 ? 'is-loss' : '') }}">{{ $miRoi }}</div>
+                      <div class="rr-l">ROI</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              @if($ready && !empty($k['week_label']))
+                <div class="rr-kpi-week">{{ $k['week_label'] }}</div>
+              @elseif(!$ready)
+                <div class="rr-kpi-week rr-kpi-week--soon">Ledger coming soon · same Energy / Pleasure model</div>
+              @endif
+            </div>
+          @endforeach
         </div>
       </div>
     </div>
@@ -145,20 +334,18 @@
       <div class="rr-stack">
         <div class="rr-card rr-mood-live">
           <div class="rr-card-head">
-            <span class="rr-label">Live Sports Marquee</span>
+            <span class="rr-label">Sports Marquee</span>
             <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
           </div>
           <div class="rr-card-body">
             <div class="rr-marquee">
               <div class="rr-marquee-text">
-                <div class="rr-marquee-top">
-                  <span class="rr-marquee-badge">{{ $marquee['badge'] ?? 'LIVE MARQUEE' }}</span>
-                </div>
-                <div class="rr-marquee-stats">
-                  <div>ODDS {{ $marquee['odds'] ?? '+0' }}</div>
-                  <div>STREAK {{ $marquee['streak'] ?? '0-0' }}</div>
-                  @if(!empty($marquee['trend']))
-                    <div>TREND {{ $marquee['trend'] }}</div>
+                @if(!empty($marquee['badge']))
+                  <div class="rr-marquee-band">{{ $marquee['badge'] }}</div>
+                @endif
+                <div class="rr-marquee-mid">
+                  @if(!empty($marquee['body']))
+                    <p class="rr-marquee-body">{{ $marquee['body'] }}</p>
                   @endif
                 </div>
                 <div class="rr-marquee-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
@@ -227,55 +414,6 @@
         </div>
       </div>
     </div>
-
-    {{-- COLUMN 4 — Updates --}}
-    <div>
-      <div class="rr-col-label">Updates</div>
-      <div class="rr-stack">
-        <div class="rr-card">
-          <div class="rr-card-body" style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:12px;">Updates</span>
-            <div class="rr-bell" aria-hidden="true">🔔</div>
-          </div>
-        </div>
-
-        <div class="rr-card rr-mood-rundown">
-          <div class="rr-card-head">
-            <span class="rr-label">Magic Marquee</span>
-            <span class="rr-tag">M</span>
-          </div>
-          <div class="rr-card-body">
-            <div class="rr-upd-item">
-              <div class="rr-t">{{ $magic['time'] ?? 'Update aft 4:20pm' }}</div>
-              <div class="rr-s">{{ $magic['subtitle'] ?? 'Roster lock window' }}</div>
-            </div>
-          </div>
-        </div>
-
-        <a class="rr-card rr-mood-neutral" href="{{ url($matchups['url'] ?? '/matchup') }}" style="display:block;">
-          <div class="rr-card-head"><span class="rr-label">Interactive Matchups</span></div>
-          <div class="rr-card-body">
-            <div class="rr-upd-item">
-              <div class="rr-t">{{ $matchups['title'] ?? "Today's Board" }}</div>
-              <div class="rr-s">{{ $matchups['subtitle'] ?? 'Tap to expand' }}</div>
-            </div>
-          </div>
-        </a>
-
-        <a class="rr-card rr-mood-neutral" href="{{ url($analyzer['url'] ?? '/lobby') }}" style="display:block;">
-          <div class="rr-card-head">
-            <span class="rr-label">Sd4D Analyzer</span>
-            <span class="rr-tag">BlackBook</span>
-          </div>
-          <div class="rr-card-body">
-            <div class="rr-upd-item">
-              <div class="rr-t">{{ $analyzer['title'] ?? 'Club Access' }}</div>
-              <div class="rr-s">{{ $analyzer['subtitle'] ?? 'Member only' }}</div>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
   </div>
 
   <div class="rr-footnote">SPORTSDATA ODDS · ROMPER ROOM LOBBY · LIGHT BUILD</div>
@@ -327,4 +465,5 @@
   start();
 })();
 </script>
+<script src="{{ asset('js/modules/romper-lobby/kpi-tabs.js') }}?v=1"></script>
 @endsection

@@ -3,6 +3,7 @@
 namespace App\Services\RomperLobby;
 
 use App\Services\Email\ResultsCenterDataService;
+use App\Services\RomperMarquee\RomperMarqueePageService;
 
 class RomperLobbyPageService
 {
@@ -10,7 +11,9 @@ class RomperLobbyPageService
         private ResultsCenterDataService $resultsCenter,
         private RomperBuzzContentService $buzzContent,
         private RomperMarqueeContentService $marqueeContent,
-        private RomperLiveOddsService $liveOdds
+        private RomperLiveOddsService $liveOdds,
+        private RomperMarqueePageService $marqueePage,
+        private MarqueeIndicationsService $marqueeIndications
     ) {}
 
     public function build(): array
@@ -19,7 +22,9 @@ class RomperLobbyPageService
         $rc = $this->resultsCenter->get();
         $buzz = $this->buzzContent->get();
         $marqueeUi = $this->marqueeContent->get();
-        $liveOdds = $this->liveOdds->forLobby();
+        $liveOddsPayload = $this->liveOdds->forLobby();
+        $weatherBanner = $this->marqueePage->weatherBanner();
+        $indicationKpis = $this->marqueeIndications->lobbyKpis();
 
         $core = $rc['core'] ?? [];
         $kpis = $rc['kpis'] ?? [];
@@ -35,14 +40,18 @@ class RomperLobbyPageService
 
         return [
             'feeds' => $cfg['feeds'] ?? [],
-            'live_odds' => $liveOdds,
+            'live_odds' => $liveOddsPayload['items'] ?? [],
+            'live_odds_league' => $liveOddsPayload['league'] ?? 'Odds',
+            'live_odds_logo' => $liveOddsPayload['logo'] ?? 'img/logos/default.png',
             'live_picks' => $cfg['live_picks'] ?? [],
+            'live_picks_brand' => $cfg['live_picks_brand'] ?? 'SPORTSDATA EXPERTS',
             'chat' => $cfg['chat'] ?? [],
-            'buzz' => $buzz,
-            'magic_marquee' => $cfg['magic_marquee'] ?? [],
             'matchups' => $cfg['matchups'] ?? [],
             'analyzer' => $cfg['analyzer'] ?? [],
+            'buzz' => $buzz,
             'marquee_ui' => $marqueeUi,
+            'weather' => $weatherBanner['weather'] ?? [],
+            'weather_mood' => $weatherBanner['mood'] ?? 'morning',
             'deep_dive' => [
                 'philosophy' => $cfg['deep_dive']['philosophy'] ?? 'Set',
                 'profit' => $core['profit'] ?? ($cfg['deep_dive']['profit'] ?? '+0'),
@@ -57,6 +66,9 @@ class RomperLobbyPageService
                 'profit' => $kpis['profit'] ?? '0',
                 'hit_rate' => $kpis['hit_rate'] ?? '0%',
             ],
+            'marquee_indications' => $indicationKpis,
+            // Tabbed KPI ledgers — Marquee live; others reserved for same Risk/ROI/Potential/Actual model.
+            'indication_tabs' => $this->buildIndicationTabs($indicationKpis),
             'results' => [
                 [
                     'title' => 'SDXperts',
@@ -82,6 +94,52 @@ class RomperLobbyPageService
                     'loss' => $core['loss'] ?? 0,
                     'profit' => $core['profit'] ?? '0',
                 ],
+            ],
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $marquee
+     * @return array<int, array<string, mixed>>
+     */
+    private function buildIndicationTabs(array $marquee): array
+    {
+        $empty = [
+            'risk_display' => '$0',
+            'roi_display' => '0.0%',
+            'potential_display' => '$0',
+            'actual_display' => '$0',
+            'risk' => 0,
+            'roi' => 0,
+            'actual' => 0,
+            'week_label' => null,
+            'ready' => false,
+        ];
+
+        return [
+            [
+                'id' => 'marquee',
+                'label' => 'Marquee',
+                'ready' => true,
+                'kpis' => $marquee + ['ready' => true],
+            ],
+            [
+                'id' => '2mins',
+                'label' => '2 Mins',
+                'ready' => false,
+                'kpis' => $empty,
+            ],
+            [
+                'id' => '4core',
+                'label' => '4 Core',
+                'ready' => false,
+                'kpis' => $empty,
+            ],
+            [
+                'id' => 'tendencies',
+                'label' => 'Tendencies',
+                'ready' => false,
+                'kpis' => $empty,
             ],
         ];
     }
