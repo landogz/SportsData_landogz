@@ -1119,6 +1119,22 @@ $teamStats[$teamName] = $baseQuery
             ->get()
             ->keyBy('division_name');
 
+        // Fall back to most recent available year if no 2026 data exists yet
+        if ($divisions->isEmpty()) {
+            $fallbackYear = DB::table('header_wings')
+                ->where('season_type', $seasonType)
+                ->orderBy('year', 'desc')
+                ->value('year');
+            if ($fallbackYear) {
+                $divisions = DB::table('header_wings')
+                    ->where('season_type', $seasonType)
+                    ->where('year', $fallbackYear)
+                    ->orderByRaw("FIELD(division_name, 'NFC East', 'NFC North', 'NFC South', 'NFC West', 'AFC East', 'AFC North', 'AFC South', 'AFC West')")
+                    ->get()
+                    ->keyBy('division_name');
+            }
+        }
+
         $divisionMapping = [
             'one'   => 'NFC East',
             'two'   => 'NFC North',
