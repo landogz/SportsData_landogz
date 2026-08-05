@@ -721,6 +721,17 @@ Route::get('/run-2026-schedule-automation', function () {
         $out["fill_{$name}"] = Artisan::output();
     }
 
+    // Must run before compute:revenge-flags — repairs upcoming_events rows
+    // where both teams in the same event were stored with the same su
+    // (both W or both L), which otherwise produces symmetric-but-wrong
+    // revenge flags (e.g. both teams showing N1 for the same rematch).
+    foreach ([1 => 'NFL', 2 => 'CFB'] as $league => $name) {
+        Artisan::call('fix:su-contradictions', [
+            '--league' => $league,
+        ]);
+        $out["fix_su_{$name}"] = Artisan::output();
+    }
+
     foreach ([1 => 'NFL', 2 => 'CFB'] as $league => $name) {
         Artisan::call('compute:revenge-flags', [
             '--league' => $league,

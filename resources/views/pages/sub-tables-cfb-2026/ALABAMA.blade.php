@@ -486,6 +486,12 @@ padding: 0px 5px !important;
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'alabama',
+    'teamDisplayName' => 'Alabama',
+    'teamId'          => 116,
+])
 </div>
 
 <!--### BLUE TABLE SOLID COLOR-->
@@ -771,7 +777,16 @@ padding: 0px 5px !important;
             </div>
         </div>
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'alabama',
+    'teamDisplayName' => 'Alabama',
+    'teamId'          => 116,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsAlabama(selectedColumn) {

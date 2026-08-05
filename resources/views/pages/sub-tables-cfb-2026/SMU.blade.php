@@ -494,6 +494,12 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'smu',
+    'teamDisplayName' => 'SMU',
+    'teamId'          => 133,
+])
 </div>
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
@@ -809,7 +815,16 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
   </div>
      <!-- End Added -->
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'smu',
+    'teamDisplayName' => 'SMU',
+    'teamId'          => 133,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsSmu(selectedColumn) {

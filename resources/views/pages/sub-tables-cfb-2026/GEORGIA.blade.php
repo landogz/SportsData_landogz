@@ -500,6 +500,12 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'georgia',
+    'teamDisplayName' => 'Georgia',
+    'teamId'          => 107,
+])
 </div>
 
 <!--### GREEN GREEN TABLE SOLID COLOR-->
@@ -775,7 +781,16 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'georgia',
+    'teamDisplayName' => 'Georgia',
+    'teamId'          => 107,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsGeorgia(selectedColumn) {

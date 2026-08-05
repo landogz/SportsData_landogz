@@ -445,6 +445,12 @@
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'indiana',
+    'teamDisplayName' => 'Indiana',
+    'teamId'          => 60,
+])
 </div>
 
 
@@ -721,7 +727,16 @@
 
         
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'indiana',
+    'teamDisplayName' => 'Indiana',
+    'teamId'          => 60,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsindiana(selectedColumn) {

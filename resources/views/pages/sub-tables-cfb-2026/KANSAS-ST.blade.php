@@ -505,6 +505,12 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'kansas-st',
+    'teamDisplayName' => 'Kansas State',
+    'teamId'          => 43,
+])
 </div>
 
 <!--### light-red-light-blue TABLE SOLID COLOR-->
@@ -820,7 +826,16 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
   </div>
      <!-- End Added -->
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'kansas-st',
+    'teamDisplayName' => 'Kansas State',
+    'teamId'          => 43,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsKansasSt(selectedColumn) {
