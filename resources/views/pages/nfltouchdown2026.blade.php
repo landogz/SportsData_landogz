@@ -759,13 +759,23 @@ document.addEventListener('DOMContentLoaded', function () {
         var nextFound = false;
         var inAtsSection = false;
 
+        var seenAts = {};
         table.querySelectorAll('tbody tr').forEach(function (row) {
-            /* Once we hit the ATS SERIES header, stop filtering — show all rows below it */
+            /* Once we hit the ATS SERIES header, stop G1 filtering */
             if (row.textContent.indexOf('ATS SERIES') !== -1) {
                 inAtsSection = true;
                 return;
             }
-            if (inAtsSection) return;
+            /* ATS section: deduplicate rows with same opponent+date */
+            if (inAtsSection) {
+                var key = (row.cells[0] ? row.cells[0].textContent.trim() : '') + '|' +
+                          (row.cells[2] ? row.cells[2].textContent.trim() : '');
+                if (key !== '|') {
+                    if (seenAts[key]) { row.style.display = 'none'; return; }
+                    seenAts[key] = true;
+                }
+                return;
+            }
 
             /* G1 schedule section: hide future games beyond the next one */
             /* NFL columns: SITE/FOE | RVNG | DATE | ... so date is cells[2] */
