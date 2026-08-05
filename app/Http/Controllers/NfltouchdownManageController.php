@@ -1109,7 +1109,33 @@ $teamStats[$teamName] = $baseQuery
             ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
             : 'Week 00';
 
-        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+        $seasonType = request()->input('season_type', 'regseason');
+        $year = request()->input('year', '2026');
+
+        $divisions = DB::table('header_wings')
+            ->where('season_type', $seasonType)
+            ->where('year', $year)
+            ->orderByRaw("FIELD(division_name, 'NFC East', 'NFC North', 'NFC South', 'NFC West', 'AFC East', 'AFC North', 'AFC South', 'AFC West')")
+            ->get()
+            ->keyBy('division_name');
+
+        $divisionMapping = [
+            'one'   => 'NFC East',
+            'two'   => 'NFC North',
+            'three' => 'NFC South',
+            'four'  => 'NFC West',
+            'five'  => 'AFC East',
+            'six'   => 'AFC North',
+            'seven' => 'AFC South',
+            'eight' => 'AFC West',
+        ];
+
+        $headerWingsData = [];
+        foreach ($divisionMapping as $fileKey => $divisionName) {
+            $headerWingsData[$fileKey] = $divisions->get($divisionName);
+        }
+
+        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData'));
     }
 
     public function destroy(Request $request, $event_id)
