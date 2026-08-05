@@ -444,6 +444,12 @@
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'ole-miss',
+    'teamDisplayName' => 'Ole Miss',
+    'teamId'          => 4580,
+])
 </div>
 
 <!--### sky-blue TABLE SOLID COLOR-->
@@ -685,7 +691,16 @@
             </div>
         </div>
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'ole-miss',
+    'teamDisplayName' => 'Ole Miss',
+    'teamId'          => 4580,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 <script>
 function toggleColumnsolemiss(selectedColumn) {
     const g1Data = document.getElementById('olemiss-g1-data');

@@ -509,6 +509,12 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'auburn',
+    'teamDisplayName' => 'Auburn',
+    'teamId'          => 113,
+])
 </div>
 
 <!--### purple-yellow-auburn TABLE SOLID COLOR-->
@@ -780,7 +786,16 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'auburn',
+    'teamDisplayName' => 'Auburn',
+    'teamId'          => 113,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsAuburn(selectedColumn) {

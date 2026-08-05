@@ -277,11 +277,19 @@ b.text-danger {
     font-size: 10px;
 }
 
-.bulk-various-color-table-wrapper { 
+.bulk-various-color-table-wrapper {
     display: grid;
     grid-template-columns: repeat(4, 385px);
     column-gap: 20px;
     row-gap: 50px;
+}
+
+/* Prevent <style>/<script> direct children from consuming grid column slots */
+.bulk-various-color-table-wrapper > style,
+.bulk-various-color-table-wrapper > script {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: none;
 }
 
 /********  Blue  **********/

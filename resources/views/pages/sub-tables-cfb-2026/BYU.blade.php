@@ -494,6 +494,12 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'byu',
+    'teamDisplayName' => 'BYU',
+    'teamId'          => 121,
+])
 </div>
 
 
@@ -770,7 +776,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
         
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'byu',
+    'teamDisplayName' => 'BYU',
+    'teamId'          => 121,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsByu(selectedColumn) {

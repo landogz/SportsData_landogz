@@ -982,6 +982,8 @@ $teamStats[$teamName] = $baseQuery
         $fourcore = DB::table('alltimes')->where('id', '343')->orderBy('id', 'desc')->limit(1)->first();
 
         $weatherData = [];
+        $injuriesData = [];
+        $marginsData = [];
         $games = [];
         $teamStats = [];
         $situational = [];
@@ -989,6 +991,55 @@ $teamStats[$teamName] = $baseQuery
         foreach ($teamIds as $teamName => $teamId) {
 
             $weatherData[$teamName] = null;
+
+            $injuries = DB::table('injuries')
+                ->where('team_id', $teamId)
+                ->where('Active', 'yes')
+                ->where('sport', 'NFL')
+                ->get();
+
+            $injuriesData[$teamName] = [
+                'injured_players' => $injuries->map(function($injury) {
+                    return [
+                        'name' => $injury->first_name . ' ' . $injury->last_name,
+                        'position' => $injury->position,
+                        'status' => $injury->status,
+                        'id' => $injury->id
+                    ];
+                })->toArray(),
+                'total_injured' => $injuries->count()
+            ];
+
+            $marginsRaw = DB::table('margins')
+                ->where(function($q) use ($teamId) {
+                    $q->where('team_id', $teamId)->orWhere('opposite_team_id', $teamId);
+                })
+                ->where('sport', 'NFL')
+                ->where('Active', 1)
+                ->orderBy('id', 'desc')
+                ->get();
+
+            $marginsData[$teamName] = $marginsRaw->map(function($margin) use ($teamId) {
+                $image_display = match($margin->result) {
+                    'Win'   => 'money.png',
+                    'Loss'  => 'trash.png',
+                    'Rain'  => 'rain.png',
+                    'Rain1' => 'rain1.png',
+                    'Push'  => 'push.png',
+                    'Ghost' => 'ghost.png',
+                    default => 'noimage.png',
+                };
+                $team = DB::table('teams')->where('team_id', $margin->logo)->first();
+                return [
+                    'id' => $margin->id, 'team_id' => $margin->team_id,
+                    'opposite_team_id' => $margin->opposite_team_id,
+                    'team_logo' => ($team && isset($team->logo)) ? $team->logo : '',
+                    'result' => $margin->result, 'rating' => $margin->rating,
+                    'title' => $margin->team_id == $teamId ? $margin->text1 : $margin->text3,
+                    'synopsis' => $margin->team_id == $teamId ? $margin->text2 : $margin->text4,
+                    'image_display' => $image_display, 'Active' => $margin->Active,
+                ];
+            })->toArray();
 
             $situational[$teamName] = (array) (
                 DB::table('team_situational_records')
@@ -1058,7 +1109,7 @@ $teamStats[$teamName] = $baseQuery
             ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
             : 'Week 00';
 
-        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
     }
 
     public function destroy(Request $request, $event_id)

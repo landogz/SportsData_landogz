@@ -16,6 +16,12 @@ class ScheduleFillFromPriorSeason extends Command
      * overwrites an already-known game for that team/week, and every row it
      * writes is flagged is_provisional so it's visually distinguishable and
      * gets auto-replaced once store:upcoming_events lands the real matchup.
+     *
+     * Both teams of a historical matchup are inserted together under a
+     * shared synthetic (negative) event_id, so the SITE/FOE opponent-name
+     * join in the page controllers resolves correctly instead of showing
+     * "TBD" — a real event_id is never negative, so this can't collide with
+     * whatever store:upcoming_events later inserts for the same week.
      */
     protected $signature = 'schedule:fill-from-prior-season
         {--league= : 1=NFL, 2=CFB, omit for both}
@@ -55,8 +61,10 @@ class ScheduleFillFromPriorSeason extends Command
         $priorGames = DB::table('upcoming_events')
             ->where('league', $league)
             ->where('season', $priorSeason)
+            ->whereNotNull('event_id')
             ->orderBy('game_date')
-            ->get(['team_id', 'team_name', 'event_id', 'game_date']);
+            ->get(['team_id', 'team_name', 'event_id', 'game_date'])
+            ->groupBy('event_id');
 
         if ($priorGames->isEmpty()) {
             $this->warn("⚠️  {$leagueName}: no {$priorSeason} data to use as a template, skipping.");
@@ -70,42 +78,59 @@ class ScheduleFillFromPriorSeason extends Command
             ->groupBy('team_id');
 
         $inserted = 0;
-        $skipped = 0;
+        $skippedPairs = 0;
+        $skippedIncomplete = 0;
         $now = Carbon::now();
         $rows = [];
 
-        foreach ($priorGames as $prior) {
-            $estimatedDate = Carbon::parse($prior->game_date)->addYear();
-            $teamExisting = $existing->get($prior->team_id, collect());
-
-            $alreadyCovered = $teamExisting->contains(function ($row) use ($estimatedDate) {
-                return abs(Carbon::parse($row->game_date)->diffInDays($estimatedDate, false)) <= self::WEEK_WINDOW_DAYS;
-            });
-
-            if ($alreadyCovered) {
-                $skipped++;
+        foreach ($priorGames as $priorEventId => $pair) {
+            // Only fill genuine two-team matchups — a lone row (bye week,
+            // orphaned data) has no opponent to pair against.
+            if ($pair->count() !== 2) {
+                $skippedIncomplete++;
                 continue;
             }
 
-            $rows[] = [
-                'event_id' => null,
-                'team_id' => $prior->team_id,
-                'team_name' => $prior->team_name,
-                'game_date' => $estimatedDate,
-                'su' => '',
-                'pf_pa' => '',
-                'line' => '',
-                'role' => '',
-                'ou' => '',
-                'rvng' => null,
-                'league' => $league,
-                'season' => $season,
-                'is_manual' => 1,
-                'is_provisional' => 1,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ];
-            $inserted++;
+            $estimatedDate = Carbon::parse($pair->first()->game_date)->addYear();
+
+            $eitherAlreadyCovered = $pair->contains(function ($prior) use ($existing, $estimatedDate) {
+                $teamExisting = $existing->get($prior->team_id, collect());
+                return $teamExisting->contains(function ($row) use ($estimatedDate) {
+                    return abs(Carbon::parse($row->game_date)->diffInDays($estimatedDate, false)) <= self::WEEK_WINDOW_DAYS;
+                });
+            });
+
+            if ($eitherAlreadyCovered) {
+                $skippedPairs++;
+                continue;
+            }
+
+            // Negative synthetic id derived from the original event_id —
+            // real feed event_ids are always positive, so this never
+            // collides with a genuine game store:upcoming_events inserts.
+            $syntheticEventId = -1 * (int) $priorEventId;
+
+            foreach ($pair as $prior) {
+                $rows[] = [
+                    'event_id' => $syntheticEventId,
+                    'team_id' => $prior->team_id,
+                    'team_name' => $prior->team_name,
+                    'game_date' => $estimatedDate,
+                    'su' => '',
+                    'pf_pa' => '',
+                    'line' => '',
+                    'role' => '',
+                    'ou' => '',
+                    'rvng' => null,
+                    'league' => $league,
+                    'season' => $season,
+                    'is_manual' => 1,
+                    'is_provisional' => 1,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+            $inserted += 2;
         }
 
         if ($rows !== []) {
@@ -114,6 +139,6 @@ class ScheduleFillFromPriorSeason extends Command
             }
         }
 
-        $this->info("✅ {$leagueName}: inserted {$inserted} provisional rows from {$priorSeason}, skipped {$skipped} (already covered).");
+        $this->info("✅ {$leagueName}: inserted {$inserted} provisional rows ({$inserted}/2 games) from {$priorSeason}, skipped {$skippedPairs} pairs (already covered), {$skippedIncomplete} incomplete pairs.");
     }
 }

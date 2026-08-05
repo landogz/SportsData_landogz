@@ -404,6 +404,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'las-vegas-raiders',
+    'teamDisplayName' => 'Las Vegas Raiders',
+    'teamId'          => 31,
+])
 </div>
 
 <!--### blue-light-gray-with-darker TABLE SOLID COLOR-->
@@ -686,56 +692,16 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-                <!-- Added by Ian -->
 
-    @if(!empty($data) && !empty($data['team']))
-<div class="weather-card">
-        <header class="weather-header">
-            <h2 class="weather-team">{{ $data['team'] }} Weather</h2>
-        </header>
 
-        <div class="weather-content">
-            <p class="weather-forecast">
-                <span class="label">Short Forecast:</span>
-                <span class="value">{{ $data['shortForecast'] ?? '' }}</span>
-                @if(!empty($data['weatherIcon']))
-                    <img src="{{ asset($data['weatherIcon']) }}" 
-                         alt="Weather Icon" 
-                         class="weather-icon">
-                @endif
-            </p>
 
-            <p class="weather-detail">
-                <span class="label">Temp:</span>
-                <span class="value">{{ $data['temperature'] ?? '' }}</span>
-            </p>
-
-            <p class="weather-detail">
-                <span class="label">Chance of Rain:</span>
-                <span class="value">{{ $data['chanceofrain'] ?? '' }}</span>
-            </p>
-
-            <p class="weather-detail">
-                <span class="label">Wind Speed:</span>
-                <span class="value">{{ $data['windSpeed'] ?? '' }}</span>
-            </p>
-
-            <p class="weather-detail">
-                <span class="label">Wind Direction:</span>
-                <span class="value">{{ $data['windDirection'] ?? '' }}</span>
-            </p>
-
-            <p class="weather-detail">
-                <span class="label">Detailed Forecast:</span>
-                <span class="value">{{ $data['detailedForecast'] ?? '' }}</span>
-            </p>
-        </div>
-    </div>
-    @else
-        <!-- <h2>No Weather Data</h2> -->
-    @endif
-
-<!-- End Added -->
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'las-vegas-raiders',
+    'teamDisplayName' => 'Las Vegas Raiders',
+    'teamId'          => 31,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
 
 

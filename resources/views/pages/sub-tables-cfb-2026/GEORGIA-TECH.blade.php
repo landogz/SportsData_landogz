@@ -435,6 +435,12 @@ document.addEventListener('DOMContentLoaded', function() {
             </div> 
         </div> 
    </div>
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'georgia-tech',
+    'teamDisplayName' => 'Georgia Tech',
+    'teamId'          => 37,
+])
 </div>
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
@@ -733,7 +739,16 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'georgia-tech',
+    'teamDisplayName' => 'Georgia Tech',
+    'teamId'          => 37,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 <script>
 function toggleColumnsgeorgiatech(selectedColumn) {
     const g1Data = document.getElementById('georgiatech-g1-data');

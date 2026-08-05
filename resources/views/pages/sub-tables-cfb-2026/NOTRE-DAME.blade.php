@@ -498,6 +498,12 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
     
+
+@include('pages._game_weather_btn', [
+    'teamSlug'        => 'notre-dame',
+    'teamDisplayName' => 'Notre Dame',
+    'teamId'          => 137,
+])
 </div>
 
 <!--### red-black TABLE SOLID COLOR-->
@@ -772,7 +778,16 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+
+@include('pages._game_insights_btn', [
+    'teamSlug'        => 'notre-dame',
+    'teamDisplayName' => 'Notre Dame',
+    'teamId'          => 137,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+])
 </div>
+
 
 <script>
 function toggleColumnsNotreDame(selectedColumn) {
