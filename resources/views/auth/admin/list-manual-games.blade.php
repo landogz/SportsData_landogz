@@ -170,10 +170,10 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{{ route('cbfgames.index') }}">Home</a></li>
-                    <li class="breadcrumb-item active">CFB Upcoming Games</li>
+                    <li class="breadcrumb-item active">CFB Schedules</li>
                 </ol>
             </nav>
-            <h1>CFB Upcoming Games</h1>
+            <h1>CFB Schedules</h1>
         </div>
     </div>
 

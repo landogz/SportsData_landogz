@@ -224,10 +224,10 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{{ route('nflgames.index') }}">Home</a></li>
-                    <li class="breadcrumb-item active">NFL Upcoming Games</li>
+                    <li class="breadcrumb-item active">NFL Schedules</li>
                 </ol>
             </nav>
-            <h1>NFL Upcoming Games</h1>
+            <h1>NFL Schedules</h1>
         </div>
     </div>
 
