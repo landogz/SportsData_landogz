@@ -768,7 +768,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (inAtsSection) return;
 
             /* G1 schedule section: hide future games beyond the next one */
-            var dateCell = row.cells[1];
+            /* NFL columns: SITE/FOE | RVNG | DATE | ... so date is cells[2] */
+            var dateCell = row.cells[2];
             if (!dateCell) return;
             var parts = dateCell.textContent.trim().split('/');
             if (parts.length < 2) return;
