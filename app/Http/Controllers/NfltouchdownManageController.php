@@ -1372,4 +1372,139 @@ $teamStats[$teamName] = $baseQuery
 
         return redirect()->back()->with('success', 'NFL header stats updated successfully!');
     }
+
+    /* ── Box 2: Quarterly Stats ─────────────────────────────────────────── */
+
+    public function nflQuarterlyStatsIndex()
+    {
+        $teamIds = array_values(self::NFL_TEAM_IDS);
+
+        $bySituational = DB::table('team_situational_records')
+            ->where('league', 1)
+            ->whereIn('team_id', $teamIds)
+            ->get()->keyBy('team_id');
+
+        $teamNames = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('team_name', 'team_id');
+
+        $rows = collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames) {
+            $record = $bySituational->get($teamId);
+            $row = $record ? clone $record : (object) ['team_id' => $teamId];
+            $row->team_name = $teamNames[$teamId] ?? $label;
+            return $row;
+        })->sortBy('team_name')->values();
+
+        return view('auth.admin.nfl-quarterly-stats', compact('rows'));
+    }
+
+    public function nflQuarterlyStatsUpdate(Request $request)
+    {
+        $request->validate([
+            'team_id'      => 'required|integer',
+            'q3_nickname'  => 'nullable|string|max:40',
+            'q3_game_range'=> 'nullable|string|max:20',
+            'q3_year'      => 'nullable|string|max:10',
+            'q3_home_w'    => 'nullable|integer|min:0',
+            'q3_home_l'    => 'nullable|integer|min:0',
+            'q3_away_w'    => 'nullable|integer|min:0',
+            'q3_away_l'    => 'nullable|integer|min:0',
+            'q3_favs_w'    => 'nullable|integer|min:0',
+            'q3_favs_l'    => 'nullable|integer|min:0',
+            'q3_dogs_w'    => 'nullable|integer|min:0',
+            'q3_dogs_l'    => 'nullable|integer|min:0',
+        ]);
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 1],
+            [
+                'q3_nickname'   => $request->input('q3_nickname'),
+                'q3_game_range' => $request->input('q3_game_range'),
+                'q3_year'       => $request->input('q3_year'),
+                'q3_home_w'     => $request->input('q3_home_w', 0),
+                'q3_home_l'     => $request->input('q3_home_l', 0),
+                'q3_away_w'     => $request->input('q3_away_w', 0),
+                'q3_away_l'     => $request->input('q3_away_l', 0),
+                'q3_favs_w'     => $request->input('q3_favs_w', 0),
+                'q3_favs_l'     => $request->input('q3_favs_l', 0),
+                'q3_dogs_w'     => $request->input('q3_dogs_w', 0),
+                'q3_dogs_l'     => $request->input('q3_dogs_l', 0),
+                'updated_at'    => now(),
+            ]
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'NFL quarterly stats updated!']);
+        }
+        return redirect()->back()->with('success', 'NFL quarterly stats updated!');
+    }
+
+    /* ── Box 4: Tendencies ──────────────────────────────────────────────── */
+
+    public function nflTendenciesIndex()
+    {
+        $teamIds = array_values(self::NFL_TEAM_IDS);
+
+        $bySituational = DB::table('team_situational_records')
+            ->where('league', 1)
+            ->whereIn('team_id', $teamIds)
+            ->get()->keyBy('team_id');
+
+        $teamNames = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('team_name', 'team_id');
+
+        $rows = collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames) {
+            $record = $bySituational->get($teamId);
+            $row = $record ? clone $record : (object) ['team_id' => $teamId];
+            $row->team_name = $teamNames[$teamId] ?? $label;
+            return $row;
+        })->sortBy('team_name')->values();
+
+        return view('auth.admin.nfl-tendencies', compact('rows'));
+    }
+
+    public function nflTendenciesUpdate(Request $request)
+    {
+        $request->validate([
+            'team_id'           => 'required|integer',
+            'tend_quarter'      => 'nullable|string|max:5',
+            'tend_results_year' => 'nullable|string|max:10',
+            'tend_g1_line1'     => 'nullable|string|max:100',
+            'tend_g1_line2'     => 'nullable|string|max:100',
+            'tend_g1_line3'     => 'nullable|string|max:100',
+            'tend_g2_line1'     => 'nullable|string|max:100',
+            'tend_g2_line2'     => 'nullable|string|max:100',
+            'tend_g2_line3'     => 'nullable|string|max:100',
+            'tend_g1_r1'        => 'nullable|string|max:10',
+            'tend_g1_r2'        => 'nullable|string|max:10',
+            'tend_g1_r3'        => 'nullable|string|max:10',
+            'tend_g2_r1'        => 'nullable|string|max:10',
+            'tend_g2_r2'        => 'nullable|string|max:10',
+            'tend_g2_r3'        => 'nullable|string|max:10',
+        ]);
+
+        $fields = [
+            'tend_quarter', 'tend_results_year',
+            'tend_g1_line1', 'tend_g1_line2', 'tend_g1_line3',
+            'tend_g2_line1', 'tend_g2_line2', 'tend_g2_line3',
+            'tend_g1_r1', 'tend_g1_r2', 'tend_g1_r3',
+            'tend_g2_r1', 'tend_g2_r2', 'tend_g2_r3',
+        ];
+
+        $values = ['updated_at' => now()];
+        foreach ($fields as $f) {
+            $values[$f] = $request->input($f);
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 1],
+            $values
+        );
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'NFL tendencies updated!']);
+        }
+        return redirect()->back()->with('success', 'NFL tendencies updated!');
+    }
 }
