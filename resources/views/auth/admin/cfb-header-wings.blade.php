@@ -129,11 +129,25 @@
                     <li class="breadcrumb-item active" aria-current="page">CFB Header Wings</li>
                 </ol>
             </nav>
-            <h1><i class="fas fa-table me-2"></i>CFB Header Wings Management</h1>
+            <h1><i class="fas fa-table me-2"></i>CFB Header Wings &amp; Quarterly Stats</h1>
         </div>
     </div>
 
     <div class="container-fluid">
+
+        {{-- Tabs --}}
+        <ul class="nav nav-tabs mb-3" id="cfbAdminTabs">
+            <li class="nav-item">
+                <a class="nav-link active" id="wings-tab" data-bs-toggle="tab" href="#wings">Header Wings</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="q3-tab" data-bs-toggle="tab" href="#q3">Quarterly Stats (Q3)</a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+        <div class="tab-pane fade show active" id="wings">
+
         {{-- Filter Section --}}
         <div class="card mb-4 d-none">
             <div class="card-body">
@@ -248,7 +262,59 @@
                 </div>
             </div>
             @endforeach
-        </div>
+        </div>{{-- #categories-container --}}
+        </div>{{-- #wings tab-pane --}}
+
+        {{-- Q3 Quarterly Stats Tab --}}
+        <div class="tab-pane fade" id="q3">
+            <div style="background:#fff;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,.08);overflow-x:auto;padding:1rem;">
+                <table class="stats-table" id="q3Table" style="white-space:nowrap;font-size:.85rem;">
+                    <thead>
+                        <tr style="background:#1a1a2e;color:#fff;">
+                            <th style="text-align:left;padding-left:10px;">Team</th>
+                            <th colspan="3" style="background:#8a4500;">Q3 Info</th>
+                            <th colspan="2" style="background:#2a5a2a;border-left:2px solid #555;">Home</th>
+                            <th colspan="2" style="background:#2a2a8a;border-left:2px solid #555;">Away</th>
+                            <th colspan="2" style="background:#5a2a2a;border-left:2px solid #555;">Favs</th>
+                            <th colspan="2" style="background:#555;border-left:2px solid #555;">Dogs</th>
+                            <th></th>
+                        </tr>
+                        <tr style="background:#1a1a2e;color:#fff;">
+                            <th></th>
+                            <th>Nickname</th><th>Game Range</th><th>Year</th>
+                            <th style="border-left:2px solid #555;">W</th><th>L</th>
+                            <th style="border-left:2px solid #555;">W</th><th>L</th>
+                            <th style="border-left:2px solid #555;">W</th><th>L</th>
+                            <th style="border-left:2px solid #555;">W</th><th>L</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($q3Rows as $row)
+                        <tr data-team-id="{{ $row->team_id }}" style="border-bottom:1px solid #eee;">
+                            <td style="text-align:left;font-weight:600;padding-left:10px;">{{ $row->team_name }}</td>
+                            <td><input type="text" class="q3-input" name="q3_nickname"   value="{{ $row->q3_nickname   ?? '' }}" placeholder="Q3" style="width:70px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td><input type="text" class="q3-input" name="q3_game_range" value="{{ $row->q3_game_range ?? '' }}" placeholder="Games 7-9" style="width:80px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td><input type="text" class="q3-input" name="q3_year"       value="{{ $row->q3_year      ?? '' }}" placeholder="2022" style="width:50px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td style="border-left:2px solid #ddd;"><input type="number" class="q3-input" name="q3_home_w" value="{{ $row->q3_home_w ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td><input type="number" class="q3-input" name="q3_home_l" value="{{ $row->q3_home_l ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td style="border-left:2px solid #ddd;"><input type="number" class="q3-input" name="q3_away_w" value="{{ $row->q3_away_w ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td><input type="number" class="q3-input" name="q3_away_l" value="{{ $row->q3_away_l ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td style="border-left:2px solid #ddd;"><input type="number" class="q3-input" name="q3_favs_w" value="{{ $row->q3_favs_w ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td><input type="number" class="q3-input" name="q3_favs_l" value="{{ $row->q3_favs_l ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td style="border-left:2px solid #ddd;"><input type="number" class="q3-input" name="q3_dogs_w" value="{{ $row->q3_dogs_w ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td><input type="number" class="q3-input" name="q3_dogs_l" value="{{ $row->q3_dogs_l ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                            <td style="padding:4px 8px;">
+                                <button class="btn btn-sm btn-primary" style="padding:2px 8px;font-size:.75rem;" onclick="saveQ3Row(this)">Save</button>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>{{-- #q3 tab-pane --}}
+
+        </div>{{-- .tab-content --}}
     </div>
 </div>
 
@@ -453,6 +519,43 @@ $(document).on('click', '#create-new-btn', function() {
         }
     });
 });
+</script>
+
+
+<script>
+function saveQ3Row(btn) {
+    const row = btn.closest('tr');
+    const teamId = row.dataset.teamId;
+    const data = {
+        _token: '{{ csrf_token() }}',
+        team_id: teamId,
+        q3_nickname:   row.querySelector('[name=q3_nickname]').value,
+        q3_game_range: row.querySelector('[name=q3_game_range]').value,
+        q3_year:       row.querySelector('[name=q3_year]').value,
+        q3_home_w:     row.querySelector('[name=q3_home_w]').value,
+        q3_home_l:     row.querySelector('[name=q3_home_l]').value,
+        q3_away_w:     row.querySelector('[name=q3_away_w]').value,
+        q3_away_l:     row.querySelector('[name=q3_away_l]').value,
+        q3_favs_w:     row.querySelector('[name=q3_favs_w]').value,
+        q3_favs_l:     row.querySelector('[name=q3_favs_l]').value,
+        q3_dogs_w:     row.querySelector('[name=q3_dogs_w]').value,
+        q3_dogs_l:     row.querySelector('[name=q3_dogs_l]').value,
+    };
+    fetch('{{ route("cfbQ3Header.update") }}', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': data._token },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            Toast.fire({ icon: 'success', title: 'Q3 stats saved!' });
+        } else {
+            Toast.fire({ icon: 'error', title: res.message || 'Save failed' });
+        }
+    })
+    .catch(() => Toast.fire({ icon: 'error', title: 'Network error' }));
+}
 </script>
 
 @endsection

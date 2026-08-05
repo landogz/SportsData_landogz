@@ -2360,24 +2360,19 @@ public function headerWingsUpdate(Request $request){
         }
     }
     
-    $updated = DB::table('header_wings')
+    $exists = DB::table('header_wings')->where('id', $id)->exists();
+    if (!$exists) {
+        return response()->json(['status' => 404, 'message' => 'Record not found.']);
+    }
+
+    DB::table('header_wings')
         ->where('id', $id)
         ->update([
             $field => $value,
             'updated_at' => now()
         ]);
-    
-    if ($updated) {
-        return response()->json([
-            'status' => 200,
-            'message' => 'Updated successfully.'
-        ]);
-    } else {
-        return response()->json([
-            'status' => 500,
-            'message' => 'Failed to update.'
-        ]);
-    }
+
+    return response()->json(['status' => 200, 'message' => 'Updated successfully.']);
 }
 
 public function headerWingsGet(Request $request){
@@ -11738,6 +11733,23 @@ public function cfbHeaderWings(Request $request){
             ];
         });
     
+    // Q3 rows for the combined tab
+    $q3TeamIds = DB::table('team_situational_records')
+        ->where('league', 2)->pluck('team_id')->toArray();
+    $allCfbTeamIds = DB::table('teams')->where('league_id', 2)
+        ->pluck('team_id')->toArray();
+    $teamIds = !empty($q3TeamIds) ? $q3TeamIds : $allCfbTeamIds;
+    $bySituational = DB::table('team_situational_records')
+        ->where('league', 2)->get()->keyBy('team_id');
+    $teamNames = DB::table('teams')->where('league_id', 2)
+        ->pluck('team_name', 'team_id');
+    $q3Rows = collect($teamNames)->map(function ($name, $teamId) use ($bySituational) {
+        $record = $bySituational->get($teamId);
+        $row = $record ? clone $record : (object)['team_id' => $teamId];
+        $row->team_name = $name;
+        return $row;
+    })->sortBy('team_name')->values();
+
     return view('auth.admin.cfb-header-wings', [
         'categories' => $categoriesOrdered,
         'allCategories' => $allCategories,
@@ -11745,7 +11757,8 @@ public function cfbHeaderWings(Request $request){
         'currentYear' => $year,
         'availableSeasons' => $availableSeasons,
         'availableYears' => $availableYears,
-        'existingCombinations' => $existingCombinations
+        'existingCombinations' => $existingCombinations,
+        'q3Rows' => $q3Rows,
     ]);
 }
 

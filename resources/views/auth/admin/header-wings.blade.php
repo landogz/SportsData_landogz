@@ -126,7 +126,7 @@
 
     <div class="container-fluid">
         {{-- Filter Section --}}
-        <div class="card mb-4 d-none">
+        <div class="card mb-4">
             <div class="card-body">
                 <div class="row align-items-end">
                     <div class="col-md-3">
@@ -539,8 +539,20 @@ $(document).on('keypress', '#filter-year', function(e) {
 });
 
 $(document).ready(function() {
-    // Handle editable cell changes
-    $('.editable-cell').on('blur', function() {
+    // Select all text when clicking an editable cell so user replaces rather than appends
+    $(document).on('focus', '.editable-cell', function() {
+        const el = this;
+        setTimeout(function() {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }, 10);
+    });
+
+    // Handle editable cell changes — use delegation so AJAX-loaded cells also save
+    $(document).on('blur', '.editable-cell', function() {
         const $cell = $(this);
         const id = $cell.data('id');
         const field = $cell.data('field');
