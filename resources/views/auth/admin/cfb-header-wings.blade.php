@@ -149,7 +149,7 @@
         <div class="tab-pane fade show active" id="wings">
 
         {{-- Filter Section --}}
-        <div class="card mb-4 d-none">
+        <div class="card mb-4">
             <div class="card-body">
                 <div class="row align-items-end">
                     <div class="col-md-3">
@@ -334,6 +334,18 @@ const Toast = Swal.mixin({
         toast.addEventListener('mouseenter', Swal.stopTimer)
         toast.addEventListener('mouseleave', Swal.resumeTimer)
     }
+});
+
+// Select all text on focus so edits replace rather than append
+$(document).on('focus', '.editable-cell', function() {
+    const el = this;
+    setTimeout(function() {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+    }, 10);
 });
 
 // Handle cell editing
