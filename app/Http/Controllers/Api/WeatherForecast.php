@@ -104,21 +104,27 @@ class WeatherForecast extends Controller
     // }
 
        if ($eventDate) {
-    $startOfDay = Carbon::parse($eventDate)->startOfDay();
-    $endOfDay   = Carbon::parse($eventDate)->endOfDay();
+    $gameTime   = Carbon::parse($eventDate);
+    $startOfDay = $gameTime->copy()->startOfDay();
 
-    $periods = collect($periods)->filter(function ($period) use ($startOfDay, $endOfDay) {
+    // Hourly: match the period that contains the exact kickoff time
+    $periods = collect($periods)->filter(function ($period) use ($gameTime) {
         $pStart = Carbon::parse($period['startTime']);
         $pEnd   = Carbon::parse($period['endTime']);
-
-        // ✅ Check if the event day is within the forecast period range
-        return $startOfDay->between($pStart, $pEnd);
+        return $gameTime->between($pStart, $pEnd);
     })->values();
-      $periods2 = collect($periods2)->filter(function ($period2) use ($startOfDay, $endOfDay) {
+
+    // If exact hour not in forecast window (game > 7 days out), fall back to same day
+    if ($periods->isEmpty()) {
+        $periods = collect($forecast['properties']['periods'] ?? [])->filter(function ($period) use ($startOfDay) {
+            return Carbon::parse($period['startTime'])->isSameDay($startOfDay);
+        })->values();
+    }
+
+    // Daily forecast: match the period whose day contains the game date
+    $periods2 = collect($periods2)->filter(function ($period2) use ($startOfDay) {
         $pStart2 = Carbon::parse($period2['startTime']);
         $pEnd2   = Carbon::parse($period2['endTime']);
-
-        // ✅ Check if the event day is within the forecast period range
         return $startOfDay->between($pStart2, $pEnd2);
     })->values();
     }
