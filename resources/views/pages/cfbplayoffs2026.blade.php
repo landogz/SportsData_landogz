@@ -530,6 +530,63 @@
     .table-of-contents-grid.collapsible-content.collapsed {
         display: none !important;
     }
+
+    /* Page-level SU / ATS / OU mode (Texas pilot → all teams later) */
+    .cfb-mode-selector{
+      display:flex;align-items:stretch;justify-content:center;gap:4px;
+      width:100%;background:transparent;border-radius:0;
+      border:0;overflow:visible;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cfb-mode-tab{
+      flex:1 1 0;appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
+      font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:700;
+      letter-spacing:.03em;text-transform:uppercase;color:#6b5e52;
+      padding:6px 4px 5px;border-bottom:3px solid transparent;line-height:1.1;
+      min-width:0;min-height:36px;border-radius:6px 6px 0 0;
+      transition:color .15s ease,border-color .15s ease,background .15s ease;
+      touch-action:manipulation;
+    }
+    .cfb-mode-tab:hover{color:#3b2f26;background:rgba(197,94,24,.08);}
+    .cfb-mode-tab.is-active{
+      color:#fff;font-weight:800;
+      background:#C55E18;
+      border-bottom-color:#8a3f0f;
+      box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    /* Schedule column emphasis by page mode */
+    [data-cfb-page-mode="su"] .cfb-col-su,
+    [data-cfb-page-mode="ats"] .cfb-col-ats,
+    [data-cfb-page-mode="ou"] .cfb-col-ou{
+      background:rgba(197,94,24,.12);
+      font-weight:700;
+    }
+
+    /* Mobile + Apple: tap-friendly mode tabs + no hover-only cues */
+    @media (max-width: 767px) {
+      .cfb-mode-selector{ gap: 3px; }
+      .cfb-mode-tab{
+        min-height: 44px;
+        font-size: 12px;
+        letter-spacing: .04em;
+        padding: 10px 6px 8px;
+        border-radius: 8px;
+        border-bottom-width: 0;
+      }
+      .cfb-mode-tab.is-active{
+        border-bottom-width: 0;
+        box-shadow: none;
+      }
+      .cfb-mode-tab:hover{ background: transparent; color: #6b5e52; }
+      .cfb-mode-tab.is-active:hover{ background: #C55E18; color: #fff; }
+    }
+    @media (max-width: 380px) {
+      .cfb-mode-tab{ font-size: 11px; padding: 10px 4px 8px; }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .cfb-mode-tab:hover{ background: transparent; color: #6b5e52; }
+      .cfb-mode-tab.is-active:hover{ background: #C55E18; color: #fff; }
+    }
 </style>
 
 <!-- breadcrumb begin -->
@@ -570,7 +627,7 @@
 </div>
 <!-- breadcrumb end -->
 
-<div class="container container-max-width-custom">
+<div class="container container-max-width-custom" data-cfb-page-mode="ats">
 
     <!--TABLE OF CONTENTS-->
     @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents_cfb')
@@ -690,6 +747,7 @@
     </div>
 </div>
 
+<script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=2"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var today = new Date();
@@ -701,7 +759,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         table.querySelectorAll('tbody tr').forEach(function (row) {
             /* Once we hit the ATS SERIES header, stop filtering — show all rows below it */
-            if (row.textContent.indexOf('ATS SERIES') !== -1) {
+            if (row.textContent.indexOf('ATS SERIES') !== -1 || row.textContent.indexOf('SERIES') !== -1) {
                 inAtsSection = true;
                 return;
             }
