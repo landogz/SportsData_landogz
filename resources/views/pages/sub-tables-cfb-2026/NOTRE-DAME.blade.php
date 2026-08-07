@@ -285,7 +285,294 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .team_name{
+    
+    .red-black-solid-table-mode {
+        max-width: 100%;
+        min-width: 0;
+        overflow: visible;
+        box-sizing: border-box;
+        padding-inline: 2px;
+    }
+
+    .red-black-table[data-cfb-team-card="NOTRE-DAME"] {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    .cfb-notre-dame-q3-row {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+    .cfb-notre-dame-q3-mode-col {
+        flex: 0 0 auto;
+        width: 112px;
+        max-width: 112px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+    .cfb-notre-dame-mode-box {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        width: auto;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px !important;
+        box-sizing: border-box;
+        margin-bottom: 0;
+    }
+    .cfb-notre-dame-helmet {
+        width: 100px;
+        height: auto;
+        max-width: 100%;
+        display: block;
+    }
+    .cfb-notre-dame-q3-row .outline-tendencies-wrapper {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 120px);
+        overflow: visible;
+        align-items: flex-start;
+        gap: 6px !important;
+    }
+    .cfb-notre-dame-q3-row .outline-tendencies-wrapper > div { min-width: 0; }
+    .cfb-notre-dame-q3-row .cfb-notre-dame-tendencies-col {
+        flex: 1 1 60%;
+        max-width: calc(60% - 3px);
+        min-width: 0;
+    }
+    .cfb-notre-dame-q3-row .cfb-notre-dame-results-col {
+        flex: 1 1 40%;
+        width: auto;
+        min-width: 0;
+        max-width: calc(40% - 3px);
+        overflow: visible;
+    }
+    .cfb-notre-dame-q3-row .outline-tendencies {
+        width: 100%;
+        max-width: 100%;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        padding: 0.15rem 0.35rem !important;
+        margin-inline: auto;
+        margin-bottom: 5px;
+        box-sizing: border-box;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .cfb-notre-dame-q3-row .outline-tendencies h6 {
+        font-size: 9px !important;
+        white-space: normal;
+        line-height: 1.1;
+        text-align: center;
+        margin: 0;
+        max-width: 100%;
+    }
+    .cfb-notre-dame-q3-row .cfb-mode-selector {
+        height: 100%;
+        width: 100%;
+        align-items: stretch;
+    }
+    .cfb-notre-dame-q3-row .cfb-mode-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 0;
+        padding: 0 4px;
+        border-radius: 6px;
+        border-bottom-width: 0;
+    }
+    .cfb-notre-dame-q3-row .cfb-mode-tab.is-active {
+        border-bottom-width: 0;
+        box-shadow: none;
+        background: #0C2340;
+        border-bottom-color: #071629;
+        color: #fff;
+    }
+    .cfb-notre-dame-q3-row .tendecies-score-data-flex h6 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.2;
+    }
+    #notre-tendencies-g1-data .tendecies-score-data-flex h6,
+    #notre-tendencies-g2-data .tendecies-score-data-flex h6 {
+        font-size: 11px !important;
+    }
+    @media (max-width: 767px) {
+        .cfb-notre-dame-tendencies-spacer {
+            display: flex !important;
+            margin-bottom: 10px !important;
+        }
+    }
+    .cfb-notre-dame-g-tabs {
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        overflow: visible;
+        margin-top: 6px;
+    }
+    .cfb-notre-dame-g-tabs > div {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .cfb-notre-dame-g-tab {
+        width: 100%;
+        max-width: 40px;
+        min-width: 34px;
+        min-height: 34px;
+        margin-inline: auto;
+        white-space: nowrap;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 4px 6px;
+        margin-bottom: -1px;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .cfb-notre-dame-g-tab h6 {
+        white-space: nowrap !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        font-weight: 700 !important;
+        color: #333 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        display: block;
+    }
+    .cfb-notre-dame-g-tab.is-active {
+        background: #0C2340;
+        border-color: #071629;
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    .cfb-notre-dame-g-tab.is-active h6 {
+        color: #fff !important;
+        font-weight: 800 !important;
+    }
+    @media (max-width: 767px) {
+        .cfb-notre-dame-g-tab {
+            min-width: 28px;
+            max-width: 32px;
+            min-height: 28px;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        .cfb-notre-dame-g-tab h6 { font-size: 10px !important; }
+        .red-black-table[data-cfb-team-card="NOTRE-DAME"],
+        .red-black-solid-table-mode {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            overflow-x: hidden;
+                    }
+        .red-black-table[data-cfb-team-card="NOTRE-DAME"] table {
+            width: 100%;
+            min-width: 0;
+        }
+        .cfb-notre-dame-q3-row {
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+            overflow: visible;
+        }
+        .cfb-notre-dame-q3-mode-col {
+            flex: 1 1 100%;
+            width: 100%;
+            max-width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .cfb-notre-dame-mode-box {
+            flex: 1 1 auto;
+            width: auto;
+            max-width: calc(100% - 88px);
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+            padding: 4px 6px !important;
+        }
+        .cfb-notre-dame-q3-row .outline-tendencies {
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .cfb-notre-dame-helmet {
+            width: 72px;
+            flex: 0 0 72px;
+        }
+        .cfb-notre-dame-q3-row .outline-tendencies-wrapper {
+            flex: 1 1 100%;
+            max-width: 100%;
+            width: 100%;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 6px;
+            overflow: visible;
+            align-items: flex-start;
+        }
+        .cfb-notre-dame-q3-row .cfb-notre-dame-tendencies-col {
+            flex: 1 1 60% !important;
+            max-width: calc(60% - 3px) !important;
+            min-width: 0;
+            width: auto !important;
+            overflow: visible;
+        }
+        .cfb-notre-dame-q3-row .cfb-notre-dame-results-col {
+            flex: 1 1 40% !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: calc(40% - 3px) !important;
+        }
+    }
+    @media (max-width: 420px) {
+        .cfb-notre-dame-q3-mode-col {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .cfb-notre-dame-mode-box {
+            max-width: 100%;
+            width: 100%;
+        }
+        .cfb-notre-dame-helmet {
+            width: 64px;
+            flex: 0 0 auto;
+            margin-inline: auto;
+        }
+    }
+
+.team_name{
         font-size:13px !important;
     }
     .team_rank{
@@ -296,7 +583,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <!--red-black TABLE OUTLINE COLOR-->
-<div class="red-black-table">
+<div class="red-black-table" data-cfb-team-card="NOTRE-DAME" data-cfb-card-mode="ats">
     <div class="border-red-black-outline-header">
         <div>
             <h6>RUSH: {{ $situational["rush_off"] ?? '-' }}</h6>
@@ -321,12 +608,12 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr>
                 <th>SITE/FOE</th>
                 <th>DATE</th>
-                <th>SU</th>
+                <th class="cfb-col-su">SU</th>
                 <th>PF-PA</th>
-                <th>LINE</th>
-                <th>ROLE</th>
-                <th style="text-align: center !important;">OU</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
+                <th class="cfb-col-ats">LINE</th>
+                <th class="cfb-col-ats">ROLE</th>
+                <th class="cfb-col-ou" class="cfb-col-ou" style="text-align: center !important;">OU</th>
+                <th class="first-column" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
 
             </tr>
         </thead>
@@ -342,10 +629,10 @@ document.addEventListener('DOMContentLoaded', function() {
            <!--  MODIFIED FOR IDLE -->
                 @if(Auth::check())
     
-    <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+    <td class="categories-border-right cfb-col-su" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
     <td>{{ $stat->points_summary }}</td>
-    <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
-    <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
+    <td class="cfb-col-ats" style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
+    <td class="categories-border-right cfb-col-ats">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
 
 @elseif(!Auth::check() && (int)$stat->team_id === 13510)
   
@@ -387,12 +674,12 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 <!-- END MODIFIED FOR IDLE -->
                 @auth
-                <td style="text-align: center; vertical-align: middle;">
+                <td class="cfb-col-ou" style="text-align: center; vertical-align: middle;">
                 <span>{{ $stat->over_under_result}}</span>
                 </td>
               
                 @else
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="locked-table-cell" cfb-col-ou" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
@@ -403,7 +690,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <tr style="background-color: #001641;color: white;">
                 <td style="color: white !important;"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="2" style="color: white !important;"
+                    data-cfb-mode-label
+                    data-label-su="SU SERIES"
+                    data-label-ats="ATS SERIES"
+                    data-label-ou="OU SERIES">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 <td class="first-column"></td>
             </tr>
@@ -427,7 +718,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <div class="tendencies-red-black-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">IRISH ATS RESULTS vs ALL FOES SINCE 2022</h6>
+            <h6 style="text-align:center;"
+                data-cfb-mode-label
+                data-label-su="IRISH SU RESULTS vs ALL FOES SINCE 2022"
+                data-label-ats="IRISH ATS RESULTS vs ALL FOES SINCE 2022"
+                data-label-ou="IRISH OU RESULTS vs ALL FOES SINCE 2022">IRISH ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-red-black-wrapper-table-between">
@@ -507,122 +802,111 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!--### red-black TABLE SOLID COLOR-->
-<div class="red-black-solid-table">
+<div class="red-black-solid-table red-black-solid-table-mode" data-cfb-team-card="NOTRE-DAME" data-cfb-card-mode="ats">
     <div class="border-red-black-solid-header">
-        <h6 class="fourteen-px">IRISH Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        <h6 class="fourteen-px"
+            data-cfb-mode-label
+            data-label-su="IRISH Q3 • SU RESULTS Games 7-9 • 2022"
+            data-label-ats="IRISH Q3 • ATS RESULTS Games 7-9 • 2022"
+            data-label-ou="IRISH Q3 • OU RESULTS Games 7-9 • 2022">IRISH Q3 • ATS RESULTS Games 7-9 • 2022</h6>
         <h6 class="fourteen-px">HOME: 4-1 • AWAY: 3-1 • FAVS: 6-2 • DOGS: 1-0</h6>
     </div>
 
-    <div class="tendencies-red-black-wrapper" style="padding: 10px 0px !important;">
-        <div>
-            <img src="{{ asset('img/CFB_Helmets/ndame.png') }}" width="175" height="175" class="img-fluid" alt="">
-        </div>
-        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>IRISH Q3 TENDENCIES</h6>
-                </div>
-
-                <!-- G1 Tendencies Data -->
-                <div id="notre-tendencies-g1-data">
-
-                 <!-- Data Rows for G1 -->
-
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">11-1 vs Foe off Fav Role
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">12-2 500+ W/loss ( 8-1 Hm )
-                            </h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">9-2 Ou vs Foes off Home Gm
-                            </h6>
-                        </div>
-
-                </div>
-
-                <!-- G2 Tendencies Data -->
-                <div id="notre-tendencies-g2-data" style="display: none;">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
-                        </div>
-                        
+    <div class="tendencies-red-black-wrapper cfb-notre-dame-q3-row" style="padding: 10px 0 !important;">
+        <div class="cfb-notre-dame-q3-mode-col">
+            <div class="outline-tendencies cfb-notre-dame-mode-box">
+                <div class="cfb-mode-selector" role="tablist" aria-label="NOTRE DAME FIGHTING IRISH mode SU ATS OU" data-cfb-mode-selector>
+                    <button type="button" class="cfb-mode-tab" role="tab" data-cfb-mode="su" aria-selected="false">SU</button>
+                    <button type="button" class="cfb-mode-tab is-active" role="tab" data-cfb-mode="ats" aria-selected="true">ATS</button>
+                    <button type="button" class="cfb-mode-tab" role="tab" data-cfb-mode="ou" aria-selected="false">OU</button>
                 </div>
             </div>
-            
-            @auth
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
+            <img src="{{ asset('img/CFB_Helmets/ndame.png') }}" width="100" height="100" class="img-fluid cfb-notre-dame-helmet" alt="NOTRE DAME FIGHTING IRISH">
+        </div>
+
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
+            <div class="cfb-notre-dame-tendencies-col">
+                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
+                    <h6>IRISH Q3<br>TENDENCIES</h6>
                 </div>
 
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div id="notre-dame-g1-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex notre-dame-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsNotreDame('g1')">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                <div id="notre-tendencies-g1-data">
+                        <div class="tendecies-score-data-flex cfb-notre-dame-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
-                   
-                        
-                        <!-- Data Rows for G1 -->
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">11-1 vs Foe off Fav Role</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">12-2 500+ W/loss ( 8-1 Hm )</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">9-2 Ou vs Foes off Home Gm</h6>
+                        </div>
+                </div>
+
+                <div id="notre-tendencies-g2-data" style="display: none;">
+                        <div class="tendecies-score-data-flex cfb-notre-dame-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
+                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;"></h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;"></h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;"></h6>
+                        </div>
+                </div>
+            </div>
+
+            @auth
+            <div class="cfb-notre-dame-results-col">
+                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
+                    <h6>2025<br>RESULTS</h6>
+                </div>
+
+                <div class="cfb-notre-dame-g-tabs">
+                    <div id="notre-dame-g1-column">
+                        <div class="tendecies-score-data-flex notre-dame-g1-header cfb-notre-dame-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsNotreDame('g1')">
+                            <h6>G1</h6>
+                        </div>
+
                         <div id="notre-dame-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
+
                         <div id="notre-dame-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
+
                         <div id="notre-dame-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="notre-dame-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex notre-dame-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsNotreDame('g2')">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+
+                    <div id="notre-dame-g2-column">
+                        <div class="tendecies-score-data-flex notre-dame-g2-header cfb-notre-dame-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsNotreDame('g2')">
+                            <h6>G2</h6>
                         </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
+
                         <div id="notre-dame-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
                         <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
+
                         <div id="notre-dame-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        
-                        <div id="notre-dame-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
+
+                        <div id="notre-dame-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
                     </div>
                 </div>
-
             </div>
             @else
-            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+            <div class="locked-content cfb-notre-dame-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                     <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
                         <span style="font-size: 16px;">🔒</span>
@@ -630,20 +914,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     </h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                <div style="display: flex; gap: 12px;">
+                    <div style="flex: 1;">
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                        </div>
+                    </div>
                 </div>
             </div>
             @endauth
@@ -798,35 +1083,38 @@ function toggleColumnsNotreDame(selectedColumn) {
     const g2Data2 = document.getElementById('notre-dame-g2-data-2');
     const g2Data3 = document.getElementById('notre-dame-g2-data-3');
 
-
-    // Tendencies data
     const tendenciesG1Data = document.getElementById('notre-tendencies-g1-data');
     const tendenciesG2Data = document.getElementById('notre-tendencies-g2-data');
-    
+
+    const g1Tab = document.querySelector('#notre-dame-g1-column .notre-dame-g1-header');
+    const g2Tab = document.querySelector('#notre-dame-g2-column .notre-dame-g2-header');
+
     if (selectedColumn === 'g1') {
-        // Show G1 data, hide G2 data
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
+        if (g1Data) g1Data.style.display = 'flex';
+        if (g1Data2) g1Data2.style.display = 'flex';
+        if (g1Data3) g1Data3.style.display = 'flex';
+        if (g2Data) g2Data.style.display = 'none';
+        if (g2Data2) g2Data2.style.display = 'none';
+        if (g2Data3) g2Data3.style.display = 'none';
 
-        // Show G1 tendencies, hide G2 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
+        if (tendenciesG1Data) tendenciesG1Data.style.display = 'block';
+        if (tendenciesG2Data) tendenciesG2Data.style.display = 'none';
+
+        if (g1Tab) { g1Tab.classList.add('is-active'); g1Tab.setAttribute('aria-pressed', 'true'); }
+        if (g2Tab) { g2Tab.classList.remove('is-active'); g2Tab.setAttribute('aria-pressed', 'false'); }
     } else if (selectedColumn === 'g2') {
-        // Show G2 data, hide G1 data
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
+        if (g2Data) g2Data.style.display = 'flex';
+        if (g2Data2) g2Data2.style.display = 'flex';
+        if (g2Data3) g2Data3.style.display = 'flex';
+        if (g1Data) g1Data.style.display = 'none';
+        if (g1Data2) g1Data2.style.display = 'none';
+        if (g1Data3) g1Data3.style.display = 'none';
 
-        // Show G2 tendencies, hide G1 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
+        if (tendenciesG2Data) tendenciesG2Data.style.display = 'block';
+        if (tendenciesG1Data) tendenciesG1Data.style.display = 'none';
+
+        if (g2Tab) { g2Tab.classList.add('is-active'); g2Tab.setAttribute('aria-pressed', 'true'); }
+        if (g1Tab) { g1Tab.classList.remove('is-active'); g1Tab.setAttribute('aria-pressed', 'false'); }
     }
 }
 

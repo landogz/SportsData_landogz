@@ -127,7 +127,11 @@
     ,.border-dark-red-light-brown-solid-header-usc-t .fourteen-px ,.border-dark-red-light-brown-solid-header-kansas-j .fourteen-px
     ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px,.border-light-red-light-blue-solid-header-boise .fourteen-px,.border-light-red-light-blue-solid-header-byu .fourteen-px
     ,.border-light-red-light-blue-solid-header-ill .fourteen-px,.border-light-red-light-blue-solid-header-indiana .fourteen-px,.border-light-red-light-blue-solid-header-iowa-st .fourteen-px,.border-light-red-light-blue-solid-header-pitt .fourteen-px
-    ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px{
+    ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-texastech .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-unlv .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-memphis .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-georgiatech .fourteen-px{
         font-size: 13px !important;
     }
 
@@ -531,7 +535,7 @@
         display: none !important;
     }
 
-    /* Page-level SU / ATS / OU mode (Texas pilot → all teams later) */
+    /* Per-team card SU / ATS / OU mode */
     .cfb-mode-selector{
       display:flex;align-items:stretch;justify-content:center;gap:4px;
       width:100%;background:transparent;border-radius:0;
@@ -554,11 +558,203 @@
       border-bottom-color:#8a3f0f;
       box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
     }
-    /* Schedule column emphasis by page mode */
-    [data-cfb-page-mode="su"] .cfb-col-su,
-    [data-cfb-page-mode="ats"] .cfb-col-ats,
-    [data-cfb-page-mode="ou"] .cfb-col-ou{
+    /* Brand mode-tab colors for First Four (override default Texas orange) */
+    [data-cfb-team-card="PENN-ST"] .cfb-mode-tab.is-active{
+      background:#00325B;border-bottom-color:#001f3a;color:#fff;
+    }
+    [data-cfb-team-card="GEORGIA"] .cfb-mode-tab.is-active{
+      background:#CD1735;border-bottom-color:#8a0f24;color:#fff;
+    }
+    [data-cfb-team-card="OHIO-STATE"] .cfb-mode-tab.is-active{
+      background:#CD1446;border-bottom-color:#8a0d2e;color:#fff;
+    }
+    [data-cfb-team-card="OLE-MISS"] .cfb-mode-tab{
+      color:#fff !important;
+    }
+    [data-cfb-team-card="OLE-MISS"] .cfb-mode-tab:hover{
+      color:#fff !important;
+      background:rgba(255,255,255,.16);
+    }
+
+    /* Schedule column emphasis by per-team card mode */
+    [data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-card-mode="ou"] .cfb-col-ou{
       background:rgba(197,94,24,.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="ALABAMA"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="ALABAMA"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="ALABAMA"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(159,28,52,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="ARIZONA-STATE"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="ARIZONA-STATE"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="ARIZONA-STATE"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(140,29,64,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="AUBURN"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="AUBURN"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="AUBURN"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(12,35,64,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="BYU"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="BYU"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="BYU"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(0,46,93,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="CLEMSON"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="CLEMSON"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="CLEMSON"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(245,130,31,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="FLORIDA1"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="FLORIDA1"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="FLORIDA1"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(0,33,165,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="GEORGIA"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="GEORGIA"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="GEORGIA"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(205,23,53,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="GEORGIA-TECH"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="GEORGIA-TECH"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="GEORGIA-TECH"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(179,163,105,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="ILLINOIS"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="ILLINOIS"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="ILLINOIS"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(232,74,39,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="INDIANA"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="INDIANA"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="INDIANA"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(153,0,0,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="IOWA"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="IOWA"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="IOWA"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(0,0,0,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="KANSAS-ST"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="KANSAS-ST"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="KANSAS-ST"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(81,40,136,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="LSU"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="LSU"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="LSU"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(70,29,124,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="MEMPHIS"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="MEMPHIS"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="MEMPHIS"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(0,48,135,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="MIAMI"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="MIAMI"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="MIAMI"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(244,116,33,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="MICHIGAN"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="MICHIGAN"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="MICHIGAN"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(0,39,76,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="MISSOURI"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="MISSOURI"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="MISSOURI"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(0,0,0,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="NOTRE-DAME"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="NOTRE-DAME"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="NOTRE-DAME"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(12,35,64,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="OHIO-STATE"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="OHIO-STATE"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="OHIO-STATE"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(205,20,70,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="OKLAHOMA"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="OKLAHOMA"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="OKLAHOMA"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(132,22,23,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="OLE-MISS"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="OLE-MISS"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="OLE-MISS"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(206,17,38,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="OREGON"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="OREGON"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="OREGON"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(21,71,51,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="PENN-ST"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="PENN-ST"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="PENN-ST"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(0,50,91,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="SMU"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="SMU"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="SMU"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(200,16,46,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="SOUTH-CAROLINA"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="SOUTH-CAROLINA"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="SOUTH-CAROLINA"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(115,0,10,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="TEXAS-A-M"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="TEXAS-A-M"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="TEXAS-A-M"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(80,0,0,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="TEXAS-TECH"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="TEXAS-TECH"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="TEXAS-TECH"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(204,0,0,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="UNLV"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="UNLV"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="UNLV"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(207,10,44,0.12);
+      font-weight:700;
+    }
+    [data-cfb-team-card="USC"][data-cfb-card-mode="su"] .cfb-col-su,
+    [data-cfb-team-card="USC"][data-cfb-card-mode="ats"] .cfb-col-ats,
+    [data-cfb-team-card="USC"][data-cfb-card-mode="ou"] .cfb-col-ou{
+      background:rgba(153,0,0,0.12);
       font-weight:700;
     }
 
@@ -747,7 +943,7 @@
     </div>
 </div>
 
-<script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=5"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var today = new Date();

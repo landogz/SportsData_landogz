@@ -1,34 +1,38 @@
 /**
- * CFB Playoffs 2026 — page-level SU / ATS / OU mode.
- * One flag on the page. Boxes only read it (no per-box mode state).
+ * CFB Playoffs 2026 — per-team-card SU / ATS / OU mode.
+ * Each [data-cfb-team-card] keeps its own mode; selectors do not sync across teams.
  */
 (function () {
-  var STORAGE_KEY = 'cfbplayoffs2026_page_mode';
+  var STORAGE_PREFIX = 'cfbplayoffs2026_card_mode:';
   var MODES = { su: true, ats: true, ou: true };
-
-  function root() {
-    return document.querySelector('[data-cfb-page-mode]');
-  }
 
   function normalize(mode) {
     mode = String(mode || 'ats').toLowerCase();
     return MODES[mode] ? mode : 'ats';
   }
 
-  function applyLabels(mode) {
-    document.querySelectorAll('[data-cfb-mode-label]').forEach(function (el) {
-      var key = 'label' + mode.charAt(0).toUpperCase() + mode.slice(1);
-      // data-label-su / data-label-ats / data-label-ou
-      var attr = 'data-label-' + mode;
-      var text = el.getAttribute(attr);
+  function teamKey(el) {
+    return String(el.getAttribute('data-cfb-team-card') || '').trim();
+  }
+
+  function cardsForTeam(team) {
+    if (!team) return [];
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-cfb-team-card="' + team + '"]')
+    );
+  }
+
+  function applyLabels(scope, mode) {
+    scope.querySelectorAll('[data-cfb-mode-label]').forEach(function (el) {
+      var text = el.getAttribute('data-label-' + mode);
       if (text != null && text !== '') {
         el.textContent = text;
       }
     });
   }
 
-  function applyTabs(mode) {
-    document.querySelectorAll('[data-cfb-mode-selector]').forEach(function (group) {
+  function applyTabs(scope, mode) {
+    scope.querySelectorAll('[data-cfb-mode-selector]').forEach(function (group) {
       group.querySelectorAll('[data-cfb-mode]').forEach(function (tab) {
         var on = tab.getAttribute('data-cfb-mode') === mode;
         tab.classList.toggle('is-active', on);
@@ -37,49 +41,84 @@
     });
   }
 
-  function setMode(mode, opts) {
+  function setCardMode(team, mode, opts) {
     opts = opts || {};
     mode = normalize(mode);
-    var el = root();
-    if (!el) return;
-    el.setAttribute('data-cfb-page-mode', mode);
-    document.documentElement.setAttribute('data-cfb-page-mode', mode);
-    applyTabs(mode);
-    applyLabels(mode);
+    team = String(team || '').trim();
+    if (!team) return;
+
+    cardsForTeam(team).forEach(function (card) {
+      card.setAttribute('data-cfb-card-mode', mode);
+      applyTabs(card, mode);
+      applyLabels(card, mode);
+    });
+
     if (!opts.skipStore) {
       try {
-        sessionStorage.setItem(STORAGE_KEY, mode);
+        sessionStorage.setItem(STORAGE_PREFIX + team, mode);
       } catch (e) {}
     }
+
     try {
-      document.dispatchEvent(new CustomEvent('cfb:page-mode', { detail: { mode: mode } }));
+      document.dispatchEvent(
+        new CustomEvent('cfb:card-mode', { detail: { team: team, mode: mode } })
+      );
     } catch (e) {}
   }
 
-  function init() {
-    var el = root();
-    if (!el) return;
+  function initCard(card) {
+    var team = teamKey(card);
+    if (!team) return;
 
     var stored = null;
     try {
-      stored = sessionStorage.getItem(STORAGE_KEY);
+      stored = sessionStorage.getItem(STORAGE_PREFIX + team);
     } catch (e) {}
-    var initial = normalize(stored || el.getAttribute('data-cfb-page-mode') || 'ats');
-    setMode(initial, { skipStore: !stored });
+
+    var initial = normalize(
+      stored || card.getAttribute('data-cfb-card-mode') || 'ats'
+    );
+    setCardMode(team, initial, { skipStore: !stored });
+  }
+
+  function init() {
+    var seen = {};
+    document.querySelectorAll('[data-cfb-team-card]').forEach(function (card) {
+      var team = teamKey(card);
+      if (!team || seen[team]) return;
+      seen[team] = true;
+      initCard(card);
+    });
 
     document.addEventListener('click', function (e) {
       var tab = e.target.closest('[data-cfb-mode-selector] [data-cfb-mode]');
       if (!tab) return;
+
+      var card = tab.closest('[data-cfb-team-card]');
+      if (!card) return;
+
       e.preventDefault();
-      setMode(tab.getAttribute('data-cfb-mode'));
+      setCardMode(teamKey(card), tab.getAttribute('data-cfb-mode'));
     });
   }
 
   window.CfbPageMode = {
-    set: setMode,
-    get: function () {
-      var el = root();
-      return normalize(el ? el.getAttribute('data-cfb-page-mode') : 'ats');
+    set: function (mode, team) {
+      if (team) {
+        setCardMode(team, mode);
+        return;
+      }
+      document.querySelectorAll('[data-cfb-team-card]').forEach(function (card) {
+        var t = teamKey(card);
+        if (t) setCardMode(t, mode);
+      });
+    },
+    get: function (team) {
+      if (team) {
+        var card = document.querySelector('[data-cfb-team-card="' + team + '"]');
+        return normalize(card ? card.getAttribute('data-cfb-card-mode') : 'ats');
+      }
+      return 'ats';
     },
   };
 

@@ -284,7 +284,294 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .team_name{
+    
+    .gold-black-solid-table-mode {
+        max-width: 100%;
+        min-width: 0;
+        overflow: visible;
+        box-sizing: border-box;
+        padding-inline: 2px;
+    }
+
+    .gold-black-table[data-cfb-team-card="OREGON"] {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    .cfb-oregon-q3-row {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+    .cfb-oregon-q3-mode-col {
+        flex: 0 0 auto;
+        width: 112px;
+        max-width: 112px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+    .cfb-oregon-mode-box {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        width: auto;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px !important;
+        box-sizing: border-box;
+        margin-bottom: 0;
+    }
+    .cfb-oregon-helmet {
+        width: 100px;
+        height: auto;
+        max-width: 100%;
+        display: block;
+    }
+    .cfb-oregon-q3-row .outline-tendencies-wrapper {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 120px);
+        overflow: visible;
+        align-items: flex-start;
+        gap: 6px !important;
+    }
+    .cfb-oregon-q3-row .outline-tendencies-wrapper > div { min-width: 0; }
+    .cfb-oregon-q3-row .cfb-oregon-tendencies-col {
+        flex: 1 1 60%;
+        max-width: calc(60% - 3px);
+        min-width: 0;
+    }
+    .cfb-oregon-q3-row .cfb-oregon-results-col {
+        flex: 1 1 40%;
+        width: auto;
+        min-width: 0;
+        max-width: calc(40% - 3px);
+        overflow: visible;
+    }
+    .cfb-oregon-q3-row .outline-tendencies {
+        width: 100%;
+        max-width: 100%;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        padding: 0.15rem 0.35rem !important;
+        margin-inline: auto;
+        margin-bottom: 5px;
+        box-sizing: border-box;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .cfb-oregon-q3-row .outline-tendencies h6 {
+        font-size: 9px !important;
+        white-space: normal;
+        line-height: 1.1;
+        text-align: center;
+        margin: 0;
+        max-width: 100%;
+    }
+    .cfb-oregon-q3-row .cfb-mode-selector {
+        height: 100%;
+        width: 100%;
+        align-items: stretch;
+    }
+    .cfb-oregon-q3-row .cfb-mode-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 0;
+        padding: 0 4px;
+        border-radius: 6px;
+        border-bottom-width: 0;
+    }
+    .cfb-oregon-q3-row .cfb-mode-tab.is-active {
+        border-bottom-width: 0;
+        box-shadow: none;
+        background: #154733;
+        border-bottom-color: #0d2e21;
+        color: #fff;
+    }
+    .cfb-oregon-q3-row .tendecies-score-data-flex h6 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.2;
+    }
+    #oregon-tendencies-g1-data .tendecies-score-data-flex h6,
+    #oregon-tendencies-g2-data .tendecies-score-data-flex h6 {
+        font-size: 11px !important;
+    }
+    @media (max-width: 767px) {
+        .cfb-oregon-tendencies-spacer {
+            display: flex !important;
+            margin-bottom: 10px !important;
+        }
+    }
+    .cfb-oregon-g-tabs {
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        overflow: visible;
+        margin-top: 6px;
+    }
+    .cfb-oregon-g-tabs > div {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .cfb-oregon-g-tab {
+        width: 100%;
+        max-width: 40px;
+        min-width: 34px;
+        min-height: 34px;
+        margin-inline: auto;
+        white-space: nowrap;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 4px 6px;
+        margin-bottom: -1px;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .cfb-oregon-g-tab h6 {
+        white-space: nowrap !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        font-weight: 700 !important;
+        color: #333 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        display: block;
+    }
+    .cfb-oregon-g-tab.is-active {
+        background: #154733;
+        border-color: #0d2e21;
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    .cfb-oregon-g-tab.is-active h6 {
+        color: #fff !important;
+        font-weight: 800 !important;
+    }
+    @media (max-width: 767px) {
+        .cfb-oregon-g-tab {
+            min-width: 28px;
+            max-width: 32px;
+            min-height: 28px;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        .cfb-oregon-g-tab h6 { font-size: 10px !important; }
+        .gold-black-table[data-cfb-team-card="OREGON"],
+        .gold-black-solid-table-mode {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            overflow-x: hidden;
+                    }
+        .gold-black-table[data-cfb-team-card="OREGON"] table {
+            width: 100%;
+            min-width: 0;
+        }
+        .cfb-oregon-q3-row {
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+            overflow: visible;
+        }
+        .cfb-oregon-q3-mode-col {
+            flex: 1 1 100%;
+            width: 100%;
+            max-width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .cfb-oregon-mode-box {
+            flex: 1 1 auto;
+            width: auto;
+            max-width: calc(100% - 88px);
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+            padding: 4px 6px !important;
+        }
+        .cfb-oregon-q3-row .outline-tendencies {
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .cfb-oregon-helmet {
+            width: 72px;
+            flex: 0 0 72px;
+        }
+        .cfb-oregon-q3-row .outline-tendencies-wrapper {
+            flex: 1 1 100%;
+            max-width: 100%;
+            width: 100%;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 6px;
+            overflow: visible;
+            align-items: flex-start;
+        }
+        .cfb-oregon-q3-row .cfb-oregon-tendencies-col {
+            flex: 1 1 60% !important;
+            max-width: calc(60% - 3px) !important;
+            min-width: 0;
+            width: auto !important;
+            overflow: visible;
+        }
+        .cfb-oregon-q3-row .cfb-oregon-results-col {
+            flex: 1 1 40% !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: calc(40% - 3px) !important;
+        }
+    }
+    @media (max-width: 420px) {
+        .cfb-oregon-q3-mode-col {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .cfb-oregon-mode-box {
+            max-width: 100%;
+            width: 100%;
+        }
+        .cfb-oregon-helmet {
+            width: 64px;
+            flex: 0 0 auto;
+            margin-inline: auto;
+        }
+    }
+
+.team_name{
         font-size:13px !important;
     }
     .team_rank{
@@ -293,7 +580,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <!--GREEN GREEN TABLE OUTLINE COLOR-->
-<div class="gold-black-table">
+<div class="gold-black-table" data-cfb-team-card="OREGON" data-cfb-card-mode="ats">
     <div class="border-gold-black-outline-header">
         <div>
             <h6>RUSH: {{ $situational["rush_off"] ?? '-' }}</h6>
@@ -318,12 +605,12 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr>
                 <th>SITE/FOE</th>
                 <th>DATE</th>
-                <th>SU</th>
+                <th class="cfb-col-su">SU</th>
                 <th>PF-PA</th>
-                <th>LINE</th>
-                <th>ROLE</th>
-                <th style="text-align: center !important;">OU</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
+                <th class="cfb-col-ats">LINE</th>
+                <th class="cfb-col-ats">ROLE</th>
+                <th class="cfb-col-ou" class="cfb-col-ou" style="text-align: center !important;">OU</th>
+                <th class="first-column" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
 
             </tr>
         </thead>
@@ -339,10 +626,10 @@ document.addEventListener('DOMContentLoaded', function() {
            <!--  MODIFIED FOR IDLE -->
                 @if(Auth::check())
     
-    <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+    <td class="categories-border-right cfb-col-su" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
     <td>{{ $stat->points_summary }}</td>
-    <td style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
-    <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
+    <td class="cfb-col-ats" style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
+    <td class="categories-border-right cfb-col-ats">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
 
 @elseif(!Auth::check() && (int)$stat->team_id === 13510)
   
@@ -384,12 +671,12 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 <!-- END MODIFIED FOR IDLE -->
                 @auth
-                <td style="text-align: center; vertical-align: middle;">
+                <td class="cfb-col-ou" style="text-align: center; vertical-align: middle;">
                 <span>{{ $stat->over_under_result}}</span>
                 </td>
               
                 @else
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="locked-table-cell" cfb-col-ou" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 @endauth
@@ -426,7 +713,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <div class="tendencies-gold-black-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">DUCKS ATS RESULTS vs ALL FOES SINCE 2022</h6>
+            <h6 style="text-align:center;"
+                data-cfb-mode-label
+                data-label-su="DUCKS SU RESULTS vs ALL FOES SINCE 2022"
+                data-label-ats="DUCKS ATS RESULTS vs ALL FOES SINCE 2022"
+                data-label-ou="DUCKS OU RESULTS vs ALL FOES SINCE 2022">DUCKS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-gold-black-wrapper-table-between">
@@ -505,165 +796,120 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!--### GREEN GREEN TABLE SOLID COLOR-->
-<div class="gold-black-solid-table">
+<div class="gold-black-solid-table gold-black-solid-table-mode" data-cfb-team-card="OREGON" data-cfb-card-mode="ats">
     <div class="border-gold-black-solid-header">
-        <h6 class="fourteen-px">DUCKS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
+        <h6 class="fourteen-px"
+            data-cfb-mode-label
+            data-label-su="DUCKS Q3 • SU RESULTS Games 7-9 • 2022"
+            data-label-ats="DUCKS Q3 • ATS RESULTS Games 7-9 • 2022"
+            data-label-ou="DUCKS Q3 • OU RESULTS Games 7-9 • 2022">DUCKS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-1 • AWAY: 5-0 • FAVS: 6-1 • DOGS: 0-0</h6>
     </div>
 
-    <div class="tendencies-gold-black-wrapper" style="padding: 10px 0px !important;">
-        <div>
-            <img src="{{ asset('img/CFB_Helmets/oregon.png') }}" width="175" height="175" class="img-fluid" alt="">
+    <div class="tendencies-gold-black-wrapper cfb-oregon-q3-row" style="padding: 10px 0 !important;">
+        <div class="cfb-oregon-q3-mode-col">
+            <div class="outline-tendencies cfb-oregon-mode-box">
+                <div class="cfb-mode-selector" role="tablist" aria-label="OREGON DUCKS mode SU ATS OU" data-cfb-mode-selector>
+                    <button type="button" class="cfb-mode-tab" role="tab" data-cfb-mode="su" aria-selected="false">SU</button>
+                    <button type="button" class="cfb-mode-tab is-active" role="tab" data-cfb-mode="ats" aria-selected="true">ATS</button>
+                    <button type="button" class="cfb-mode-tab" role="tab" data-cfb-mode="ou" aria-selected="false">OU</button>
+                </div>
+            </div>
+            <img src="{{ asset('img/CFB_Helmets/oregon.png') }}" width="100" height="100" class="img-fluid cfb-oregon-helmet" alt="OREGON DUCKS">
         </div>
-        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>DUCKS Q3 TENDENCIES</h6>
+
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
+            <div class="cfb-oregon-tendencies-col">
+                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
+                    <h6>DUCKS Q3<br>TENDENCIES</h6>
                 </div>
 
-                <!-- OLD DATA COMMENTED OUT
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>6-1 Away Games</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>3-1 vs B12 Foes</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
-                    <h6>10-2 vs Same Conf</h6>
-                </div>
-                -->
-                
-                <!-- G1 Tendencies Data -->
                 <div id="oregon-tendencies-g1-data">
-                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                        <div class="tendecies-score-data-flex cfb-oregon-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
-                        <!-- <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">15-6 off 1st Conf Gm</h6>
-                        </div>
-                        
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">2-8 DD Favs both Ø Aw</h6>
+                            <h6 style="height:20px;">15-6 off 1st Conf Gm</h6>
                         </div>
-                        
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">1-6 oU Ø $L vs F Ø BB Ls</h6>
-                        </div> -->
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">8-0 off Home Fav Loss
-                            </h6>
+                            <h6 style="height:20px;">2-8 DD Favs both Ø Aw</h6>
                         </div>
-                        
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">9-0 Away Games
-                            </h6>
+                            <h6 style="height:20px;">1-6 oU Ø $L vs F Ø BB Ls</h6>
                         </div>
-                        
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;">17-4 Favs -7 > vs Foe off Loss
-                            </h6>
+                            <h6 style="height:20px;">8-0 off Home Fav Loss</h6>
                         </div>
-
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">9-0 Away Games</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6 style="height:20px;">17-4 Favs -7 > vs Foe off Loss</h6>
+                        </div>
                 </div>
 
-                <!-- G2 Tendencies Data -->
                 <div id="oregon-tendencies-g2-data" style="display: none;">
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 17px; cursor: pointer; transition: all 0.3s ease;">
+                        <div class="tendecies-score-data-flex cfb-oregon-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
                             <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:20px;"></h6>
                         </div>
-                        
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:20px;"></h6>
                         </div>
-                        
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:21px;"></h6>
+                            <h6 style="height:20px;"></h6>
                         </div>
                 </div>
             </div>
-            
+
             @auth
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025 RESULTS</h6>
+            <div class="cfb-oregon-results-col">
+                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
+                    <h6>2025<br>RESULTS</h6>
                 </div>
 
-                <!-- G1 and G2 Columns -->
-                <div style="display: flex; gap: 20px;">
-                    <!-- G1 Column -->
-                    <div id="oregon-g1-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex oregon-g1-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsOregon('g1')">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G1</h6>
+                <div class="cfb-oregon-g-tabs">
+                    <div id="oregon-g1-column">
+                        <div class="tendecies-score-data-flex oregon-g1-header cfb-oregon-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsOregon('g1')">
+                            <h6>G1</h6>
                         </div>
-                   
-                        
-                        <!-- Data Rows for G1 -->
-                        <!-- <div id="oregon-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="oregon-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/push.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="oregon-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div> -->
+
                         <div id="oregon-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
+
                         <div id="oregon-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
+
                         <div id="oregon-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
-                    
-                    <!-- G2 Column -->
-                    <div id="oregon-g2-column" style="flex: 1;">
-                        <div class="tendecies-score-data-flex oregon-g2-header" style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s ease;" onclick="toggleColumnsOregon('g2')">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">G2</h6>
+
+                    <div id="oregon-g2-column">
+                        <div class="tendecies-score-data-flex oregon-g2-header cfb-oregon-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsOregon('g2')">
+                            <h6>G2</h6>
                         </div>
-                        
-                        
-                        <!-- Data Rows for G2 -->
-                        <!-- <div id="oregon-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="oregon-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div>
-                        
-                        <div id="oregon-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6> 
-                        </div> -->
+
                         <div id="oregon-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
-                        <div id="oregon-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+
+                        <div id="oregon-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
+
                         <div id="oregon-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6> 
+                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-                        
                     </div>
                 </div>
-
             </div>
             @else
-            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+            <div class="locked-content cfb-oregon-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
                     <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
                         <span style="font-size: 16px;">🔒</span>
@@ -671,29 +917,36 @@ document.addEventListener('DOMContentLoaded', function() {
                     </h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                <div style="display: flex; gap: 12px;">
+                    <div style="flex: 1;">
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                        </div>
+                        <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                            <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                        </div>
+                    </div>
                 </div>
             </div>
             @endauth
         </div>
     </div>
 
-    <div class="tendencies-gold-black-wrapper" >
+<div class="tendencies-gold-black-wrapper" >
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS {{ strtoupper($situational["conference"] ?? "CONFERENCE") }} FOES SINCE 2022</h6>
+            @php $cfbConf = strtoupper($situational["conference"] ?? "CONFERENCE"); @endphp
+            <h6
+                data-cfb-mode-label
+                data-label-su="DUCKS SU RESULTS VS {{ $cfbConf }} FOES SINCE 2022"
+                data-label-ats="DUCKS ATS RESULTS VS {{ $cfbConf }} FOES SINCE 2022"
+                data-label-ou="DUCKS OU RESULTS VS {{ $cfbConf }} FOES SINCE 2022"
+            >DUCKS ATS RESULTS VS {{ $cfbConf }} FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -839,34 +1092,38 @@ function toggleColumnsOregon(selectedColumn) {
     const g2Data2 = document.getElementById('oregon-g2-data-2');
     const g2Data3 = document.getElementById('oregon-g2-data-3');
 
-    // Tendencies data
     const tendenciesG1Data = document.getElementById('oregon-tendencies-g1-data');
     const tendenciesG2Data = document.getElementById('oregon-tendencies-g2-data');
-    
+
+    const g1Tab = document.querySelector('#oregon-g1-column .oregon-g1-header');
+    const g2Tab = document.querySelector('#oregon-g2-column .oregon-g2-header');
+
     if (selectedColumn === 'g1') {
-        // Show G1 data, hide G2 data
-        g1Data.style.display = 'flex';
-        g1Data2.style.display = 'flex';
-        g1Data3.style.display = 'flex';
-        g2Data.style.display = 'none';
-        g2Data2.style.display = 'none';
-        g2Data3.style.display = 'none';
+        if (g1Data) g1Data.style.display = 'flex';
+        if (g1Data2) g1Data2.style.display = 'flex';
+        if (g1Data3) g1Data3.style.display = 'flex';
+        if (g2Data) g2Data.style.display = 'none';
+        if (g2Data2) g2Data2.style.display = 'none';
+        if (g2Data3) g2Data3.style.display = 'none';
 
-        // Show G1 tendencies, hide G2 tendencies
-        tendenciesG1Data.style.display = 'block';
-        tendenciesG2Data.style.display = 'none';
+        if (tendenciesG1Data) tendenciesG1Data.style.display = 'block';
+        if (tendenciesG2Data) tendenciesG2Data.style.display = 'none';
+
+        if (g1Tab) { g1Tab.classList.add('is-active'); g1Tab.setAttribute('aria-pressed', 'true'); }
+        if (g2Tab) { g2Tab.classList.remove('is-active'); g2Tab.setAttribute('aria-pressed', 'false'); }
     } else if (selectedColumn === 'g2') {
-        // Show G2 data, hide G1 data
-        g2Data.style.display = 'flex';
-        g2Data2.style.display = 'flex';
-        g2Data3.style.display = 'flex';
-        g1Data.style.display = 'none';
-        g1Data2.style.display = 'none';
-        g1Data3.style.display = 'none';
+        if (g2Data) g2Data.style.display = 'flex';
+        if (g2Data2) g2Data2.style.display = 'flex';
+        if (g2Data3) g2Data3.style.display = 'flex';
+        if (g1Data) g1Data.style.display = 'none';
+        if (g1Data2) g1Data2.style.display = 'none';
+        if (g1Data3) g1Data3.style.display = 'none';
 
-        // Show G2 tendencies, hide G1 tendencies
-        tendenciesG2Data.style.display = 'block';
-        tendenciesG1Data.style.display = 'none';
+        if (tendenciesG2Data) tendenciesG2Data.style.display = 'block';
+        if (tendenciesG1Data) tendenciesG1Data.style.display = 'none';
+
+        if (g2Tab) { g2Tab.classList.add('is-active'); g2Tab.setAttribute('aria-pressed', 'true'); }
+        if (g1Tab) { g1Tab.classList.remove('is-active'); g1Tab.setAttribute('aria-pressed', 'false'); }
     }
 }
 

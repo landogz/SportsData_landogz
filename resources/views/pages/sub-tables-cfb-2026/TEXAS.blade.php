@@ -205,10 +205,10 @@ document.addEventListener('DOMContentLoaded', function() {
         padding-inline: 2px;
     }
 
-    .dark-red-light-brown-table[data-cfb-team-card="TEXAS"] {
+    .dark-red-light-brown-table[data-cfb-team-card="TEXAS" data-cfb-card-mode="ats"] {
         max-width: 100%;
         min-width: 0;
-        overflow-x: auto;
+        overflow-x: hidden;
         box-sizing: border-box;
     }
 
@@ -427,17 +427,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* Mobile: stack Q3 (mode/helmet → tendencies → results), scroll schedule */
     @media (max-width: 767px) {
-        .dark-red-light-brown-table[data-cfb-team-card="TEXAS"],
+        .dark-red-light-brown-table[data-cfb-team-card="TEXAS" data-cfb-card-mode="ats"],
         .dark-red-light-brown-solid-table-texas {
             width: 100%;
             max-width: 100%;
             min-width: 0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        .dark-red-light-brown-table[data-cfb-team-card="TEXAS"] table {
+            overflow-x: hidden;
+                    }
+        .dark-red-light-brown-table[data-cfb-team-card="TEXAS" data-cfb-card-mode="ats"] table {
             width: 100%;
-            min-width: 320px;
+            min-width: 0;
         }
         .cfb-texas-q3-row {
             flex-wrap: wrap !important;
@@ -624,7 +623,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
-<div class="dark-red-light-brown-table" data-cfb-team-card="TEXAS">
+<div class="dark-red-light-brown-table" data-cfb-team-card="TEXAS" data-cfb-card-mode="ats">
     <div class="border-dark-red-light-brown-outline-header">
         <div>
             <h6>RUSH: {{ $situational["rush_off"] ?? '-' }}</h6>
@@ -846,7 +845,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
-<div class="dark-red-light-brown-solid-table-texas">
+<div class="dark-red-light-brown-solid-table-texas" data-cfb-team-card="TEXAS" data-cfb-card-mode="ats">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px"
             data-cfb-mode-label
