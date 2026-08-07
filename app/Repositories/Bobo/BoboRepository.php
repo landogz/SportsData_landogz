@@ -45,11 +45,18 @@ class BoboRepository
                 'page' => $page,
             ]);
 
+            $apiKey = trim((string) config('bobo.api_key', ''));
+            if ($apiKey === '') {
+                throw new RuntimeException('BettingPros API key is not configured (BETTINGPROS_API_KEY).');
+            }
+
             $response = Http::timeout(25)
                 ->withHeaders([
                     'Accept' => 'application/json',
-                    'User-Agent' => 'Mozilla/5.0 (compatible; SportsDataOdds/1.0)',
+                    'User-Agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                    'Origin' => 'https://www.bettingpros.com',
                     'Referer' => 'https://www.bettingpros.com/',
+                    'x-api-key' => $apiKey,
                 ])
                 ->get($base, $params);
 
