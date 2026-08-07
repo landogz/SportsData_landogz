@@ -164,10 +164,10 @@
                             <a href="#">STANDINGS</a>
                         </li> -->
                         <li>
-                                    <a  href="{{url('cfbplayoffs')}}">CFB PLAYOFFS</a>
+                                    <a  href="{{url('cfbplayoffs2026')}}">CFB PLAYOFFS</a>
                                 </li>
                                 <li>
-                                    <a href="{{url('nfltouchdown')}}">NFL TOUCHDOWN</a>
+                                    <a href="{{url('nfltouchdown2026')}}">NFL TOUCHDOWN</a>
                                 </li>
                                 <li>
                                     <a id="magic_modal_1" href="javascript:void();">MAGIC MARQUEE</a>
