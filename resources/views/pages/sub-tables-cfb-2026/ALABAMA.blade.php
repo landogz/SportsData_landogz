@@ -373,6 +373,39 @@ padding: 0px 5px !important;
         margin: 0;
         max-width: 100%;
     }
+    /* Keep title clear of the rounded pill border */
+    .cfb-alabama-tendencies-col > .outline-tendencies {
+        padding: 0.2rem 1rem !important;
+        overflow: hidden;
+    }
+    .cfb-alabama-tendencies-col > .outline-tendencies h6 {
+        color: #9F1C34 !important;
+        font-weight: 700 !important;
+        font-size: 9px !important;
+        white-space: normal;
+        letter-spacing: 0;
+        line-height: 1.15;
+        padding: 0 2px;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+    /* G1 / G2 live inside the right outline box (mockup) */
+    .cfb-alabama-g-header-box {
+        gap: 8px !important;
+        padding: 4px 8px !important;
+    }
+    .cfb-alabama-g-header-box .cfb-alabama-g-tab {
+        flex: 0 0 auto;
+        width: 36px;
+        max-width: 40px;
+        min-width: 34px;
+        height: 32px;
+        min-height: 32px;
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+    }
     .cfb-alabama-q3-row .cfb-mode-selector {
         height: 100%;
         width: 100%;
@@ -405,7 +438,24 @@ padding: 0px 5px !important;
     #alabama-tendencies-g2-data .tendecies-score-data-flex h6 {
         font-size: 11px !important;
     }
+    /* Desktop: drop tendencies + G images to vertically center with helmet */
+    @media (min-width: 768px) {
+        #alabama-tendencies-g1-data,
+        #alabama-tendencies-g2-data {
+            margin-top: 53px;
+        }
+        .cfb-alabama-results-col .cfb-alabama-g-tabs {
+            margin-top: 53px;
+        }
+    }
     @media (max-width: 767px) {
+        #alabama-tendencies-g1-data,
+        #alabama-tendencies-g2-data {
+            margin-top: 0;
+        }
+        .cfb-alabama-results-col .cfb-alabama-g-tabs {
+            margin-top: 2px;
+        }
         .cfb-alabama-tendencies-spacer {
             display: flex !important;
             margin-bottom: 10px !important;
@@ -413,21 +463,24 @@ padding: 0px 5px !important;
     }
     .cfb-alabama-g-tabs {
         display: flex !important;
-        flex-direction: row;
+        flex-direction: column;
         flex-wrap: nowrap;
-        gap: 6px;
-        justify-content: center;
-        align-items: flex-start;
+        gap: 0;
+        justify-content: flex-start;
+        align-items: center;
         width: 100%;
         overflow: visible;
-        margin-top: 6px;
+        margin-top: 2px;
     }
     .cfb-alabama-g-tabs > div {
-        flex: 1 1 0;
+        width: 100%;
         min-width: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
+    }
+    .cfb-alabama-g-tabs > div.is-hidden {
+        display: none !important;
     }
     .cfb-alabama-g-tab {
         width: 100%;
@@ -479,7 +532,16 @@ padding: 0px 5px !important;
             padding: 4px 6px;
             border-radius: 6px;
         }
+        .cfb-alabama-g-header-box .cfb-alabama-g-tab {
+            width: 32px;
+            height: 28px;
+            min-height: 28px;
+        }
         .cfb-alabama-g-tab h6 { font-size: 10px !important; }
+        .cfb-alabama-tendencies-col > .outline-tendencies h6 {
+            font-size: 8px !important;
+            white-space: normal;
+        }
         .blue-table[data-cfb-team-card="ALABAMA"],
         .blue-solid-table-mode {
             width: 100%;
@@ -819,9 +881,6 @@ padding: 0px 5px !important;
                 </div>
 
                 <div id="alabama-tendencies-g1-data">
-                        <div class="tendecies-score-data-flex cfb-alabama-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;">34-17 L51 ( 28-12 vs 500+ )</h6>
                         </div>
@@ -834,9 +893,6 @@ padding: 0px 5px !important;
                 </div>
 
                 <div id="alabama-tendencies-g2-data" style="display: none;">
-                        <div class="tendecies-score-data-flex cfb-alabama-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;"></h6>
                         </div>
@@ -851,44 +907,37 @@ padding: 0px 5px !important;
 
             @auth
             <div class="cfb-alabama-results-col">
-                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025<br>RESULTS</h6>
+                <div class="outline-tendencies cfb-alabama-g-header-box" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 5px;">
+                    <div class="tendecies-score-data-flex alabama-g1-header cfb-alabama-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsAlabama('g1')">
+                        <h6>G1</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex alabama-g2-header cfb-alabama-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsAlabama('g2')">
+                        <h6>G2</h6>
+                    </div>
                 </div>
 
                 <div class="cfb-alabama-g-tabs">
                     <div id="alabama-g1-column">
-                        <div class="tendecies-score-data-flex alabama-g1-header cfb-alabama-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsAlabama('g1')">
-                            <h6>G1</h6>
-                        </div>
-
                         <div id="alabama-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
                         <div id="alabama-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
                         <div id="alabama-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
 
-                    <div id="alabama-g2-column">
-                        <div class="tendecies-score-data-flex alabama-g2-header cfb-alabama-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsAlabama('g2')">
-                            <h6>G2</h6>
-                        </div>
-
+                    <div id="alabama-g2-column" class="is-hidden">
                         <div id="alabama-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-
-                        <div id="alabama-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
+                        <div id="alabama-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
                         <div id="alabama-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
@@ -908,7 +957,7 @@ padding: 0px 5px !important;
                             <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                            <h6 style="color: #6c757d; margin: 0;">G1 / G2</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                             <h6 style="color: #6c757d; margin: 0;">and data</h6>
@@ -1070,6 +1119,8 @@ padding: 0px 5px !important;
 
 <script>
 function toggleColumnsAlabama(selectedColumn) {
+    const g1Column = document.getElementById('alabama-g1-column');
+    const g2Column = document.getElementById('alabama-g2-column');
     const g1Data = document.getElementById('alabama-g1-data');
     const g1Data2 = document.getElementById('alabama-g1-data-2');
     const g1Data3 = document.getElementById('alabama-g1-data-3');
@@ -1080,10 +1131,12 @@ function toggleColumnsAlabama(selectedColumn) {
     const tendenciesG1Data = document.getElementById('alabama-tendencies-g1-data');
     const tendenciesG2Data = document.getElementById('alabama-tendencies-g2-data');
 
-    const g1Tab = document.querySelector('#alabama-g1-column .alabama-g1-header');
-    const g2Tab = document.querySelector('#alabama-g2-column .alabama-g2-header');
+    const g1Tab = document.querySelector('.alabama-g1-header');
+    const g2Tab = document.querySelector('.alabama-g2-header');
 
     if (selectedColumn === 'g1') {
+        if (g1Column) g1Column.classList.remove('is-hidden');
+        if (g2Column) g2Column.classList.add('is-hidden');
         if (g1Data) g1Data.style.display = 'flex';
         if (g1Data2) g1Data2.style.display = 'flex';
         if (g1Data3) g1Data3.style.display = 'flex';
@@ -1097,6 +1150,8 @@ function toggleColumnsAlabama(selectedColumn) {
         if (g1Tab) { g1Tab.classList.add('is-active'); g1Tab.setAttribute('aria-pressed', 'true'); }
         if (g2Tab) { g2Tab.classList.remove('is-active'); g2Tab.setAttribute('aria-pressed', 'false'); }
     } else if (selectedColumn === 'g2') {
+        if (g2Column) g2Column.classList.remove('is-hidden');
+        if (g1Column) g1Column.classList.add('is-hidden');
         if (g2Data) g2Data.style.display = 'flex';
         if (g2Data2) g2Data2.style.display = 'flex';
         if (g2Data3) g2Data3.style.display = 'flex';

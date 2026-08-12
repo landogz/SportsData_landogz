@@ -379,6 +379,35 @@ document.addEventListener('DOMContentLoaded', function() {
         margin: 0;
         max-width: 100%;
     }
+    .cfb-illinois-tendencies-col > .outline-tendencies {
+        padding: 0.2rem 1rem !important;
+        overflow: hidden;
+    }
+    .cfb-illinois-tendencies-col > .outline-tendencies h6 {
+        color: #E84A27 !important;
+        font-weight: 700 !important;
+        font-size: 9px !important;
+        white-space: normal;
+        letter-spacing: 0;
+        line-height: 1.15;
+        padding: 0 2px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .cfb-illinois-g-header-box {
+        gap: 8px !important;
+        padding: 4px 8px !important;
+    }
+    .cfb-illinois-g-header-box .cfb-illinois-g-tab {
+        flex: 0 0 auto;
+        width: 36px;
+        max-width: 40px;
+        min-width: 34px;
+        height: 32px;
+        min-height: 32px;
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+    }
     .cfb-illinois-q3-row .cfb-mode-selector {
         height: 100%;
         width: 100%;
@@ -411,7 +440,23 @@ document.addEventListener('DOMContentLoaded', function() {
     #illinois-tendencies-g2-data .tendecies-score-data-flex h6 {
         font-size: 11px !important;
     }
+    @media (min-width: 768px) {
+        #illinois-tendencies-g1-data,
+        #illinois-tendencies-g2-data {
+            margin-top: 53px;
+        }
+        .cfb-illinois-results-col .cfb-illinois-g-tabs {
+            margin-top: 53px;
+        }
+    }
     @media (max-width: 767px) {
+        #illinois-tendencies-g1-data,
+        #illinois-tendencies-g2-data {
+            margin-top: 0;
+        }
+        .cfb-illinois-results-col .cfb-illinois-g-tabs {
+            margin-top: 2px;
+        }
         .cfb-illinois-tendencies-spacer {
             display: flex !important;
             margin-bottom: 10px !important;
@@ -419,21 +464,24 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     .cfb-illinois-g-tabs {
         display: flex !important;
-        flex-direction: row;
+        flex-direction: column;
         flex-wrap: nowrap;
-        gap: 6px;
-        justify-content: center;
-        align-items: flex-start;
+        gap: 0;
+        justify-content: flex-start;
+        align-items: center;
         width: 100%;
         overflow: visible;
-        margin-top: 6px;
+        margin-top: 2px;
     }
     .cfb-illinois-g-tabs > div {
-        flex: 1 1 0;
+        width: 100%;
         min-width: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
+    }
+    .cfb-illinois-g-tabs > div.is-hidden {
+        display: none !important;
     }
     .cfb-illinois-g-tab {
         width: 100%;
@@ -486,6 +534,14 @@ document.addEventListener('DOMContentLoaded', function() {
             border-radius: 6px;
         }
         .cfb-illinois-g-tab h6 { font-size: 10px !important; }
+        .cfb-illinois-g-header-box .cfb-illinois-g-tab {
+            width: 32px;
+            height: 28px;
+            min-height: 28px;
+        }
+        .cfb-illinois-tendencies-col > .outline-tendencies h6 {
+            font-size: 8px !important;
+        }
         .light-red-light-blue-table-ill[data-cfb-team-card="ILLINOIS"],
         .light-red-light-blue-solid-table-ill-mode {
             width: 100%;
@@ -828,9 +884,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div id="illinois-tendencies-g1-data">
-                        <div class="tendecies-score-data-flex cfb-illinois-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;">8-1 off DD $ATS Loss</h6>
                         </div>
@@ -843,9 +896,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div id="illinois-tendencies-g2-data" style="display: none;">
-                        <div class="tendecies-score-data-flex cfb-illinois-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;"></h6>
                         </div>
@@ -860,44 +910,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
             @auth
             <div class="cfb-illinois-results-col">
-                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025<br>RESULTS</h6>
+                <div class="outline-tendencies cfb-illinois-g-header-box" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 5px;">
+                    <div class="tendecies-score-data-flex illinois-g1-header cfb-illinois-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsIllinois('g1')">
+                        <h6>G1</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex illinois-g2-header cfb-illinois-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsIllinois('g2')">
+                        <h6>G2</h6>
+                    </div>
                 </div>
 
                 <div class="cfb-illinois-g-tabs">
                     <div id="illinois-g1-column">
-                        <div class="tendecies-score-data-flex illinois-g1-header cfb-illinois-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsIllinois('g1')">
-                            <h6>G1</h6>
-                        </div>
-
                         <div id="illinois-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
                         <div id="illinois-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
                         <div id="illinois-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
 
-                    <div id="illinois-g2-column">
-                        <div class="tendecies-score-data-flex illinois-g2-header cfb-illinois-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsIllinois('g2')">
-                            <h6>G2</h6>
-                        </div>
-
+                    <div id="illinois-g2-column" class="is-hidden">
                         <div id="illinois-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-
-                        <div id="illinois-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
+                        <div id="illinois-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
                         <div id="illinois-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
@@ -917,7 +960,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                            <h6 style="color: #6c757d; margin: 0;">G1 / G2</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                             <h6 style="color: #6c757d; margin: 0;">and data</h6>
@@ -1081,6 +1124,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 function toggleColumnsIllinois(selectedColumn) {
+    const g1Column = document.getElementById('illinois-g1-column');
+    const g2Column = document.getElementById('illinois-g2-column');
     const g1Data = document.getElementById('illinois-g1-data');
     const g1Data2 = document.getElementById('illinois-g1-data-2');
     const g1Data3 = document.getElementById('illinois-g1-data-3');
@@ -1091,10 +1136,12 @@ function toggleColumnsIllinois(selectedColumn) {
     const tendenciesG1Data = document.getElementById('illinois-tendencies-g1-data');
     const tendenciesG2Data = document.getElementById('illinois-tendencies-g2-data');
 
-    const g1Tab = document.querySelector('#illinois-g1-column .illinois-g1-header');
-    const g2Tab = document.querySelector('#illinois-g2-column .illinois-g2-header');
+    const g1Tab = document.querySelector('.illinois-g1-header');
+    const g2Tab = document.querySelector('.illinois-g2-header');
 
     if (selectedColumn === 'g1') {
+        if (g1Column) g1Column.classList.remove('is-hidden');
+        if (g2Column) g2Column.classList.add('is-hidden');
         if (g1Data) g1Data.style.display = 'flex';
         if (g1Data2) g1Data2.style.display = 'flex';
         if (g1Data3) g1Data3.style.display = 'flex';
@@ -1108,6 +1155,8 @@ function toggleColumnsIllinois(selectedColumn) {
         if (g1Tab) { g1Tab.classList.add('is-active'); g1Tab.setAttribute('aria-pressed', 'true'); }
         if (g2Tab) { g2Tab.classList.remove('is-active'); g2Tab.setAttribute('aria-pressed', 'false'); }
     } else if (selectedColumn === 'g2') {
+        if (g2Column) g2Column.classList.remove('is-hidden');
+        if (g1Column) g1Column.classList.add('is-hidden');
         if (g2Data) g2Data.style.display = 'flex';
         if (g2Data2) g2Data2.style.display = 'flex';
         if (g2Data3) g2Data3.style.display = 'flex';

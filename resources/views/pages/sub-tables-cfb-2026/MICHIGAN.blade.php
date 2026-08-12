@@ -380,6 +380,39 @@ document.addEventListener('DOMContentLoaded', function() {
         margin: 0;
         max-width: 100%;
     }
+    /* Keep title clear of the rounded pill border */
+    .cfb-michigan-tendencies-col > .outline-tendencies {
+        padding: 0.2rem 1rem !important;
+        overflow: hidden;
+    }
+    .cfb-michigan-tendencies-col > .outline-tendencies h6 {
+        color: #00274C !important;
+        font-weight: 700 !important;
+        font-size: 9px !important;
+        white-space: normal;
+        letter-spacing: 0;
+        line-height: 1.15;
+        padding: 0 2px;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+    /* G1 / G2 live inside the right outline box (mockup) */
+    .cfb-michigan-g-header-box {
+        gap: 8px !important;
+        padding: 4px 8px !important;
+    }
+    .cfb-michigan-g-header-box .cfb-michigan-g-tab {
+        flex: 0 0 auto;
+        width: 36px;
+        max-width: 40px;
+        min-width: 34px;
+        height: 32px;
+        min-height: 32px;
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+    }
     .cfb-michigan-q3-row .cfb-mode-selector {
         height: 100%;
         width: 100%;
@@ -412,7 +445,24 @@ document.addEventListener('DOMContentLoaded', function() {
     #michigan-tendencies-g2-data .tendecies-score-data-flex h6 {
         font-size: 11px !important;
     }
+    /* Desktop: drop tendencies + G images to vertically center with helmet */
+    @media (min-width: 768px) {
+        #michigan-tendencies-g1-data,
+        #michigan-tendencies-g2-data {
+            margin-top: 53px;
+        }
+        .cfb-michigan-results-col .cfb-michigan-g-tabs {
+            margin-top: 53px;
+        }
+    }
     @media (max-width: 767px) {
+        #michigan-tendencies-g1-data,
+        #michigan-tendencies-g2-data {
+            margin-top: 0;
+        }
+        .cfb-michigan-results-col .cfb-michigan-g-tabs {
+            margin-top: 2px;
+        }
         .cfb-michigan-tendencies-spacer {
             display: flex !important;
             margin-bottom: 10px !important;
@@ -420,21 +470,24 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     .cfb-michigan-g-tabs {
         display: flex !important;
-        flex-direction: row;
+        flex-direction: column;
         flex-wrap: nowrap;
-        gap: 6px;
-        justify-content: center;
-        align-items: flex-start;
+        gap: 0;
+        justify-content: flex-start;
+        align-items: center;
         width: 100%;
         overflow: visible;
-        margin-top: 6px;
+        margin-top: 2px;
     }
     .cfb-michigan-g-tabs > div {
-        flex: 1 1 0;
+        width: 100%;
         min-width: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
+    }
+    .cfb-michigan-g-tabs > div.is-hidden {
+        display: none !important;
     }
     .cfb-michigan-g-tab {
         width: 100%;
@@ -486,7 +539,21 @@ document.addEventListener('DOMContentLoaded', function() {
             padding: 4px 6px;
             border-radius: 6px;
         }
+        .cfb-michigan-g-header-box .cfb-michigan-g-tab {
+            width: 32px;
+            height: 28px;
+            min-height: 28px;
+        }
         .cfb-michigan-g-tab h6 { font-size: 10px !important; }
+        .cfb-michigan-q3-row .cfb-michigan-results-col {
+            width: auto;
+            min-width: 0;
+            max-width: calc(40% - 3px);
+        }
+        .cfb-michigan-tendencies-col > .outline-tendencies h6 {
+            font-size: 8px !important;
+            white-space: normal;
+        }
         .red-yellow-table[data-cfb-team-card="MICHIGAN"],
         .red-yellow-solid-table-mode {
             width: 100%;
@@ -828,9 +895,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div id="michigan-tendencies-g1-data">
-                        <div class="tendecies-score-data-flex cfb-michigan-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;">2-9 vs Foes off BB Su$ Wins</h6>
                         </div>
@@ -843,9 +907,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 <div id="michigan-tendencies-g2-data" style="display: none;">
-                        <div class="tendecies-score-data-flex cfb-michigan-tendencies-spacer" style="justify-content: center; background-color: white; border: 0px solid #ccc; padding: 4px 8px; border-radius: 4px; margin-bottom: 30px;">
-                            <h6 style="margin: 0; font-weight: bold; color: #333; font-size: 11px;">‎ </h6>
-                        </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6 style="height:20px;"></h6>
                         </div>
@@ -860,44 +921,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
             @auth
             <div class="cfb-michigan-results-col">
-                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center;margin-bottom: 5px;">
-                    <h6>2025<br>RESULTS</h6>
+                <div class="outline-tendencies cfb-michigan-g-header-box" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 5px;">
+                    <div class="tendecies-score-data-flex michigan-g1-header cfb-michigan-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsMichigan('g1')">
+                        <h6>G1</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex michigan-g2-header cfb-michigan-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsMichigan('g2')">
+                        <h6>G2</h6>
+                    </div>
                 </div>
 
                 <div class="cfb-michigan-g-tabs">
                     <div id="michigan-g1-column">
-                        <div class="tendecies-score-data-flex michigan-g1-header cfb-michigan-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsMichigan('g1')">
-                            <h6>G1</h6>
-                        </div>
-
                         <div id="michigan-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
                         <div id="michigan-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
                         <div id="michigan-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
 
-                    <div id="michigan-g2-column">
-                        <div class="tendecies-score-data-flex michigan-g2-header cfb-michigan-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsMichigan('g2')">
-                            <h6>G2</h6>
-                        </div>
-
+                    <div id="michigan-g2-column" class="is-hidden">
                         <div id="michigan-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-
-                        <div id="michigan-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px; display: none;">
                             <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
-
+                        <div id="michigan-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
                         <div id="michigan-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                        <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
                         </div>
                     </div>
                 </div>
@@ -917,7 +971,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                            <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                            <h6 style="color: #6c757d; margin: 0;">G1 / G2</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
                             <h6 style="color: #6c757d; margin: 0;">and data</h6>
@@ -1073,6 +1127,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 function toggleColumnsMichigan(selectedColumn) {
+    const g1Column = document.getElementById('michigan-g1-column');
+    const g2Column = document.getElementById('michigan-g2-column');
     const g1Data = document.getElementById('michigan-g1-data');
     const g1Data2 = document.getElementById('michigan-g1-data-2');
     const g1Data3 = document.getElementById('michigan-g1-data-3');
@@ -1083,10 +1139,12 @@ function toggleColumnsMichigan(selectedColumn) {
     const tendenciesG1Data = document.getElementById('michigan-tendencies-g1-data');
     const tendenciesG2Data = document.getElementById('michigan-tendencies-g2-data');
 
-    const g1Tab = document.querySelector('#michigan-g1-column .michigan-g1-header');
-    const g2Tab = document.querySelector('#michigan-g2-column .michigan-g2-header');
+    const g1Tab = document.querySelector('.michigan-g1-header');
+    const g2Tab = document.querySelector('.michigan-g2-header');
 
     if (selectedColumn === 'g1') {
+        if (g1Column) g1Column.classList.remove('is-hidden');
+        if (g2Column) g2Column.classList.add('is-hidden');
         if (g1Data) g1Data.style.display = 'flex';
         if (g1Data2) g1Data2.style.display = 'flex';
         if (g1Data3) g1Data3.style.display = 'flex';
@@ -1100,6 +1158,8 @@ function toggleColumnsMichigan(selectedColumn) {
         if (g1Tab) { g1Tab.classList.add('is-active'); g1Tab.setAttribute('aria-pressed', 'true'); }
         if (g2Tab) { g2Tab.classList.remove('is-active'); g2Tab.setAttribute('aria-pressed', 'false'); }
     } else if (selectedColumn === 'g2') {
+        if (g2Column) g2Column.classList.remove('is-hidden');
+        if (g1Column) g1Column.classList.add('is-hidden');
         if (g2Data) g2Data.style.display = 'flex';
         if (g2Data2) g2Data2.style.display = 'flex';
         if (g2Data3) g2Data3.style.display = 'flex';
