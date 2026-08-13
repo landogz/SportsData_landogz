@@ -189,148 +189,9 @@
       </div>
     </div>
 
-    {{-- COLUMN 2 — Overview · Recap --}}
+    {{-- COLUMN 2 — Overview · Recap (Marquee + Buzz) --}}
     <div>
       <div class="rr-col-label">Overview · Recap</div>
-      <div class="rr-stack">
-        <div class="rr-card rr-mood-recap">
-          <div class="rr-card-head">
-            <span class="rr-label">Local Weather</span>
-            <span class="rr-tag">{{ ucfirst($weatherMood) }}</span>
-          </div>
-          <div class="rr-card-body rr-weather-body-wrap">
-            <div class="rr-weather-banner is-{{ $weatherMood }}">
-              <div class="rr-weather-welcome">
-                @if($weatherName !== '')
-                  <div class="rr-weather-name">{{ $weatherName }}</div>
-                @endif
-                @php
-                  $helloParts = preg_split('/\s+/', trim($weatherGreeting), 2) ?: [];
-                  $helloLead = $helloParts[0] ?? $weatherGreeting;
-                  $helloTail = $helloParts[1] ?? '';
-                @endphp
-                <div class="rr-weather-hello">{{ $helloLead }}</div>
-                @if($helloTail !== '')
-                  <div class="rr-weather-hello-tail">{{ $helloTail }}</div>
-                @endif
-              </div>
-
-              <div class="rm-weather-card">
-                <div class="rm-weather-icon" aria-hidden="true">
-                  <span class="rm-weather-emoji">{{ $weather['icon_emoji'] ?? '⛅' }}</span>
-                </div>
-                <div class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</div>
-                <div class="rm-weather-body">
-                  <div class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</div>
-                  @if(!empty($weather['location']))
-                    <div class="rm-weather-forecast">{{ $weather['location'] }}</div>
-                  @endif
-                  @if(!empty($weather['datetime']))
-                    <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
-                  @endif
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="rr-card rr-mood-neutral">
-          <div class="rr-card-head"><span class="rr-label">What's Buzzing</span></div>
-          <div class="rr-card-body">
-            @if(!empty($buzz['greeting']))
-              <p class="rr-buzz-greeting" style="font-size:13px;font-weight:600;color:var(--rr-text);line-height:1.35;margin:0 0 8px;">
-                {{ $buzz['greeting'] }}
-              </p>
-            @endif
-            <div class="rr-buzz-body" style="font-size:12px;line-height:1.5;color:var(--rr-text-soft);">
-              {!! nl2br(e($buzz['body'] ?? '')) !!}
-            </div>
-            <div class="rr-ticker-row">
-              <span>{{ $buzz['ticker_left'] ?? 'Real-Time Overview' }}</span>
-              <span>{{ $buzz['ticker_right'] ?? 'Today · Tomorrow' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="rr-card rr-mood-neutral rr-kpi-card" data-rr-kpi-tabs>
-          <div class="rr-card-head rr-kpi-head">
-            <span class="rr-label">Key Performance Indicators</span>
-            <span class="rr-kpi-models-hint">Energy · Pleasure</span>
-          </div>
-          <div class="rr-kpi-tablist" role="tablist" aria-label="KPI products">
-            @foreach($indicationTabs as $ti => $tab)
-              <button
-                type="button"
-                class="rr-kpi-tab {{ $ti === 0 ? 'is-active' : '' }}"
-                role="tab"
-                id="rr-kpi-tab-{{ $tab['id'] }}"
-                aria-selected="{{ $ti === 0 ? 'true' : 'false' }}"
-                aria-controls="rr-kpi-panel-{{ $tab['id'] }}"
-                data-rr-kpi-tab="{{ $tab['id'] }}"
-              >{{ $tab['label'] }}</button>
-            @endforeach
-          </div>
-          @foreach($indicationTabs as $ti => $tab)
-            @php
-              $k = $tab['kpis'] ?? [];
-              $miRisk = $k['risk_display'] ?? '$0';
-              $miRoi = $k['roi_display'] ?? '0.0%';
-              $miPotential = $k['potential_display'] ?? '$0';
-              $miActual = $k['actual_display'] ?? '$0';
-              $miRoiRaw = (float) ($k['roi'] ?? 0);
-              $miActualRaw = (float) ($k['actual'] ?? 0);
-              $ready = !empty($tab['ready']);
-            @endphp
-            <div
-              class="rr-kpi-panel {{ $ti === 0 ? 'is-active' : '' }}"
-              role="tabpanel"
-              id="rr-kpi-panel-{{ $tab['id'] }}"
-              aria-labelledby="rr-kpi-tab-{{ $tab['id'] }}"
-              data-rr-kpi-panel="{{ $tab['id'] }}"
-              @if($ti !== 0) hidden @endif
-            >
-              <div class="rr-card-body rr-kpi-models">
-                <div class="rr-kpi-model rr-kpi-model--energy">
-                  <div class="rr-kpi-model-label">Energy</div>
-                  <div class="rr-kpi-grid">
-                    <div class="rr-kpi">
-                      <div class="rr-n">{{ $miRisk }}</div>
-                      <div class="rr-l">Risk</div>
-                    </div>
-                    <div class="rr-kpi">
-                      <div class="rr-n">{{ $miPotential }}</div>
-                      <div class="rr-l">Potential</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="rr-kpi-model rr-kpi-model--pleasure">
-                  <div class="rr-kpi-model-label">Pleasure</div>
-                  <div class="rr-kpi-grid">
-                    <div class="rr-kpi">
-                      <div class="rr-n {{ $miActualRaw > 0 ? 'is-win' : ($miActualRaw < 0 ? 'is-loss' : '') }}">{{ $miActual }}</div>
-                      <div class="rr-l">Actual</div>
-                    </div>
-                    <div class="rr-kpi">
-                      <div class="rr-n {{ $miRoiRaw > 0 ? 'is-win' : ($miRoiRaw < 0 ? 'is-loss' : '') }}">{{ $miRoi }}</div>
-                      <div class="rr-l">ROI</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              @if($ready && !empty($k['week_label']))
-                <div class="rr-kpi-week">{{ $k['week_label'] }}</div>
-              @elseif(!$ready)
-                <div class="rr-kpi-week rr-kpi-week--soon">Ledger coming soon · same Energy / Pleasure model</div>
-              @endif
-            </div>
-          @endforeach
-        </div>
-      </div>
-    </div>
-
-    {{-- COLUMN 3 — Game Day · Deep Dive --}}
-    <div>
-      <div class="rr-col-label">Game Day Odds · Deep Dive</div>
       <div class="rr-stack">
         <div class="rr-card rr-mood-live">
           <div class="rr-card-head">
@@ -380,18 +241,145 @@
         </div>
 
         <div class="rr-card rr-mood-neutral">
-          <div class="rr-card-head">
-            <span class="rr-label">Deep Dive Analysis</span>
-            <span class="rr-tag">4 Core</span>
-          </div>
-          <div class="rr-card-body rr-wheel-row">
-            <div class="rr-mini-wheel"><span>4C</span></div>
-            <div class="rr-report-list">
-              <div class="rr-report-row"><span>Philosophy</span><span class="rr-w">{{ $deepDive['philosophy'] ?? 'Set' }}</span></div>
-              <div class="rr-report-row"><span>Profit</span><span class="rr-w">{{ $deepDive['profit'] ?? '+0' }}</span></div>
-              <div class="rr-report-row"><span>Cash Flow</span><span class="rr-w">{{ $deepDive['cash_flow'] ?? 'On Track' }}</span></div>
+          <div class="rr-card-head"><span class="rr-label">What's Buzzing</span></div>
+          <div class="rr-card-body">
+            @if(!empty($buzz['greeting']))
+              <p class="rr-buzz-greeting">
+                {{ $buzz['greeting'] }}
+              </p>
+            @endif
+            <div class="rr-buzz-body">
+              {!! nl2br(e($buzz['body'] ?? '')) !!}
+            </div>
+            <div class="rr-ticker-row">
+              <span>{{ $buzz['ticker_left'] ?? 'Real-Time Overview' }}</span>
+              <span>{{ $buzz['ticker_right'] ?? 'Today · Tomorrow' }}</span>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    {{-- COLUMN 3 — Game Day · Deep Dive (Weather + KPI + Deep Dive + Reports) --}}
+    <div>
+      <div class="rr-col-label">Game Day Odds · Deep Dive</div>
+      <div class="rr-stack">
+        <div class="rr-card rr-mood-recap">
+          <div class="rr-card-head">
+            <span class="rr-label">Local Weather</span>
+            <span class="rr-tag">{{ ucfirst($weatherMood) }}</span>
+          </div>
+          <div class="rr-card-body rr-weather-body-wrap">
+            <div class="rr-weather-banner is-{{ $weatherMood }}">
+              <div class="rr-weather-welcome">
+                @if($weatherName !== '')
+                  <div class="rr-weather-name">{{ $weatherName }}</div>
+                @endif
+                @php
+                  $helloParts = preg_split('/\s+/', trim($weatherGreeting), 2) ?: [];
+                  $helloLead = $helloParts[0] ?? $weatherGreeting;
+                  $helloTail = $helloParts[1] ?? '';
+                @endphp
+                <div class="rr-weather-hello">{{ $helloLead }}</div>
+                @if($helloTail !== '')
+                  <div class="rr-weather-hello-tail">{{ $helloTail }}</div>
+                @endif
+              </div>
+
+              <div class="rm-weather-card">
+                <div class="rm-weather-icon" aria-hidden="true">
+                  <span class="rm-weather-emoji">{{ $weather['icon_emoji'] ?? '⛅' }}</span>
+                </div>
+                <div class="rm-weather-temp">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25') . '°') }}</div>
+                <div class="rm-weather-body">
+                  <div class="rm-weather-desc">{{ $weather['condition'] ?? 'Partly Cloudy' }}</div>
+                  @if(!empty($weather['location']))
+                    <div class="rm-weather-forecast">{{ $weather['location'] }}</div>
+                  @endif
+                  @if(!empty($weather['datetime']))
+                    <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
+                  @endif
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rr-card rr-mood-neutral rr-kpi-card" data-rr-kpi-tabs>
+          <div class="rr-card-head rr-kpi-head">
+            <span class="rr-label">Key Performance Indicators</span>
+            <span class="rr-kpi-models-hint">Energy · Pleasure</span>
+          </div>
+          <div class="rr-kpi-tablist" role="tablist" aria-label="KPI products">
+            @foreach($indicationTabs as $ti => $tab)
+              <button
+                type="button"
+                class="rr-kpi-tab {{ $ti === 0 ? 'is-active' : '' }}"
+                role="tab"
+                id="rr-kpi-tab-{{ $tab['id'] }}"
+                aria-selected="{{ $ti === 0 ? 'true' : 'false' }}"
+                aria-controls="rr-kpi-panel-{{ $tab['id'] }}"
+                data-rr-kpi-tab="{{ $tab['id'] }}"
+              >{{ $tab['label'] }}</button>
+            @endforeach
+          </div>
+          @foreach($indicationTabs as $ti => $tab)
+            @php
+              $k = $tab['kpis'] ?? [];
+              $miRisk = $k['risk_display'] ?? '$0';
+              $miRoi = $k['roi_display'] ?? '0.0%';
+              $miPotential = $k['potential_display'] ?? '$0';
+              $miActual = $k['actual_display'] ?? '$0';
+              $miRoiRaw = (float) ($k['roi'] ?? 0);
+              $miActualRaw = (float) ($k['actual'] ?? 0);
+              $ready = !empty($tab['ready']);
+            @endphp
+            <div
+              class="rr-kpi-panel {{ $ti === 0 ? 'is-active' : '' }}"
+              role="tabpanel"
+              id="rr-kpi-panel-{{ $tab['id'] }}"
+              aria-labelledby="rr-kpi-tab-{{ $tab['id'] }}"
+              data-rr-kpi-panel="{{ $tab['id'] }}"
+              @if($ti !== 0) hidden @endif
+            >
+              <div class="rr-card-body rr-kpi-row-layout">
+                <div class="rr-mini-wheel" aria-hidden="true"><span>4C</span></div>
+                <div class="rr-kpi-models">
+                  <div class="rr-kpi-model rr-kpi-model--energy">
+                    <div class="rr-kpi-model-label">Energy</div>
+                    <div class="rr-kpi-grid">
+                      <div class="rr-kpi">
+                        <div class="rr-n">{{ $miRisk }}</div>
+                        <div class="rr-l">Risk</div>
+                      </div>
+                      <div class="rr-kpi">
+                        <div class="rr-n">{{ $miPotential }}</div>
+                        <div class="rr-l">Potential</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rr-kpi-model rr-kpi-model--pleasure">
+                    <div class="rr-kpi-model-label">Pleasure</div>
+                    <div class="rr-kpi-grid">
+                      <div class="rr-kpi">
+                        <div class="rr-n {{ $miActualRaw > 0 ? 'is-win' : ($miActualRaw < 0 ? 'is-loss' : '') }}">{{ $miActual }}</div>
+                        <div class="rr-l">Actual</div>
+                      </div>
+                      <div class="rr-kpi">
+                        <div class="rr-n {{ $miRoiRaw > 0 ? 'is-win' : ($miRoiRaw < 0 ? 'is-loss' : '') }}">{{ $miRoi }}</div>
+                        <div class="rr-l">ROI</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              @if($ready && !empty($k['week_label']))
+                <div class="rr-kpi-week">{{ $k['week_label'] }}</div>
+              @elseif(!$ready)
+                <div class="rr-kpi-week rr-kpi-week--soon">Ledger coming soon · same Energy / Pleasure model</div>
+              @endif
+            </div>
+          @endforeach
         </div>
 
         <div class="rr-card rr-mood-neutral">

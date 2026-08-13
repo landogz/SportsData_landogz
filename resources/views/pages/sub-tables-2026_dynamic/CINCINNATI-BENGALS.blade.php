@@ -304,10 +304,319 @@ document.addEventListener('DOMContentLoaded', function() {
     background-color: white;
     color: black;
 }
+
+    /* Q2: mode+helmet | tendencies | G1/G2 (Texas mockup) */
+    .nfl-bengals-q2-row {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+    .nfl-bengals-q2-mode-col {
+        flex: 0 0 auto;
+        width: 112px;
+        max-width: 112px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+    .nfl-bengals-mode-box {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        width: auto;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px !important;
+        box-sizing: border-box;
+        margin-bottom: 0;
+    }
+    .nfl-bengals-helmet {
+        width: 100px;
+        height: auto;
+        max-width: 100%;
+        display: block;
+    }
+    .nfl-bengals-q2-row .outline-tendencies-wrapper {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 120px);
+        overflow: visible;
+        align-items: flex-start;
+        gap: 6px !important;
+    }
+    .nfl-bengals-q2-row .outline-tendencies-wrapper > div {
+        min-width: 0;
+    }
+    .nfl-bengals-q2-row .nfl-bengals-tendencies-col {
+        flex: 1 1 60%;
+        max-width: calc(60% - 3px);
+        min-width: 0;
+    }
+    .nfl-bengals-q2-row .nfl-bengals-results-col {
+        flex: 1 1 40%;
+        width: auto;
+        min-width: 0;
+        max-width: calc(40% - 3px);
+        overflow: visible;
+    }
+    .nfl-bengals-q2-row .outline-tendencies {
+        width: 100%;
+        max-width: 100%;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        padding: 0.15rem 0.35rem !important;
+        margin-inline: auto;
+        margin-bottom: 5px;
+        box-sizing: border-box;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .nfl-bengals-q2-row .outline-tendencies h6 {
+        font-size: 9px !important;
+        white-space: normal;
+        line-height: 1.1;
+        text-align: center;
+        margin: 0;
+        max-width: 100%;
+    }
+    .nfl-bengals-tendencies-col > .outline-tendencies {
+        padding: 0.2rem 1rem !important;
+        overflow: hidden;
+    }
+    .nfl-bengals-tendencies-col > .outline-tendencies h6 {
+        color: #FB4F14 !important;
+        font-weight: 700 !important;
+        font-size: 9px !important;
+        white-space: normal;
+        letter-spacing: 0;
+        line-height: 1.15;
+        padding: 0 2px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .nfl-bengals-g-header-box {
+        gap: 4px !important;
+        padding: 4px 6px !important;
+    }
+    .nfl-bengals-g-header-box .nfl-bengals-g-tab {
+        flex: 0 0 auto;
+        width: 30px;
+        max-width: 32px;
+        min-width: 28px;
+        height: 30px;
+        min-height: 30px;
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+    }
+    .nfl-bengals-q2-row .nfl-mode-selector {
+        height: 100%;
+        width: 100%;
+        align-items: stretch;
+    }
+    .nfl-bengals-q2-row .nfl-mode-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 0;
+        padding: 0 4px;
+        border-radius: 6px;
+        border-bottom-width: 0;
+    }
+    .nfl-bengals-q2-row .nfl-mode-tab.is-active {
+        border-bottom-width: 0;
+        box-shadow: none;
+        background: #FB4F14;
+        color: #fff;
+    }
+    .nfl-bengals-q2-row .tendecies-score-data-flex h6 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.2;
+    }
+    #bengals-tendencies-g1-data .tendecies-score-data-flex h6,
+    #bengals-tendencies-g2-data .tendecies-score-data-flex h6,
+    #bengals-tendencies-g3-data .tendecies-score-data-flex h6 {
+        font-size: 11px !important;
+    }
+    @media (min-width: 768px) {
+        #bengals-tendencies-g1-data,
+        #bengals-tendencies-g2-data,
+        #bengals-tendencies-g3-data {
+            margin-top: 53px;
+        }
+        .nfl-bengals-results-col .nfl-bengals-g-tabs {
+            margin-top: 53px;
+        }
+    }
+    @media (max-width: 767px) {
+        #bengals-tendencies-g1-data,
+        #bengals-tendencies-g2-data,
+        #bengals-tendencies-g3-data {
+            margin-top: 0;
+        }
+        .nfl-bengals-results-col .nfl-bengals-g-tabs {
+            margin-top: 2px;
+        }
+    }
+    .nfl-bengals-g-tabs {
+        display: flex !important;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        overflow: visible;
+        margin-top: 2px;
+    }
+    .nfl-bengals-g-tabs > div {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .nfl-bengals-g-tabs > div.is-hidden {
+        display: none !important;
+    }
+    .nfl-bengals-g-tab {
+        width: 100%;
+        max-width: 40px;
+        min-width: 34px;
+        min-height: 34px;
+        margin-inline: auto;
+        white-space: nowrap;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 4px 6px;
+        margin-bottom: -1px;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .nfl-bengals-g-tab h6 {
+        white-space: nowrap !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        font-weight: 700 !important;
+        color: #333 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        display: block;
+    }
+    .nfl-bengals-g-tab.is-active {
+        background: #FB4F14;
+        border-color: #FB4F14;
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    .nfl-bengals-g-tab.is-active h6 {
+        color: #fff !important;
+        font-weight: 800 !important;
+    }
+    @media (max-width: 767px) {
+        .nfl-bengals-g-tab {
+            min-width: 28px;
+            max-width: 32px;
+            min-height: 28px;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        .nfl-bengals-g-header-box .nfl-bengals-g-tab {
+            width: 32px;
+            height: 28px;
+            min-height: 28px;
+        }
+        .nfl-bengals-g-tab h6 {
+            font-size: 10px !important;
+        }
+        .nfl-bengals-q2-row {
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+        }
+        .nfl-bengals-q2-mode-col {
+            flex: 1 1 100%;
+            width: 100%;
+            max-width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .nfl-bengals-mode-box {
+            flex: 1 1 auto;
+            max-width: calc(100% - 88px);
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .nfl-bengals-q2-row .outline-tendencies {
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .nfl-bengals-helmet {
+            width: 72px;
+            flex: 0 0 72px;
+        }
+        .nfl-bengals-q2-row .outline-tendencies-wrapper {
+            flex: 1 1 100%;
+            max-width: 100%;
+            width: 100%;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 6px;
+        }
+        .nfl-bengals-q2-row .nfl-bengals-tendencies-col {
+            flex: 1 1 60% !important;
+            max-width: calc(60% - 3px) !important;
+        }
+        .nfl-bengals-q2-row .nfl-bengals-results-col {
+            flex: 1 1 40% !important;
+            max-width: calc(40% - 3px) !important;
+        }
+        .nfl-bengals-tendencies-col > .outline-tendencies h6 {
+            font-size: 8px !important;
+        }
+    }
+    @media (max-width: 420px) {
+        .nfl-bengals-q2-mode-col {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .nfl-bengals-mode-box {
+            max-width: 100%;
+            width: 100%;
+        }
+        .nfl-bengals-helmet {
+            width: 64px;
+            flex: 0 0 auto;
+            margin-inline: auto;
+        }
+    }
 </style>
 
 <!--light-orange-with-dark-color TABLE OUTLINE COLOR-->
-<div class="light-orange-with-dark-color-table">
+<div class="light-orange-with-dark-color-table" data-nfl-team-card="CINCINNATI-BENGALS" data-nfl-card-mode="ats">
     <div class="border-light-orange-with-dark-color-outline-header">
         <div>
             <h6>RUSH: @auth {{ $situational["rush_off"] ?? '-' }} @else 🔒 @endauth</h6>
@@ -333,11 +642,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th class="categories-border-right-header">SITE/FOE</th>
                 <th class="categories-border-right-header" style="padding-inline: 0px !important;">RVNG</th>
                 <th class="categories-border-right-header">DATE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
+                <th class="categories-border-right-header nfl-col-su" style="text-align: center !important;">SU</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
-                <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">ROLE</th>
-                <th style="text-align: center !important;">OU</th>
+                <th class="categories-border-right-header nfl-col-ats" style="padding: 0px !important;text-align: center !important;">LINE</th>
+                <th class="categories-border-right-header nfl-col-ats" style="text-align: center !important;">ROLE</th>
+                <th class="nfl-col-ou" style="text-align: center !important;">OU</th>
 
             </tr>
         </thead>
@@ -350,25 +659,25 @@ document.addEventListener('DOMContentLoaded', function() {
             <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                 <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
         @auth
-            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+            <td class="categories-border-right nfl-col-su" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
            
             <td>{{ $stat->points_summary }}</td>
-            <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;{{ $stat->game_line }}</td>
-             <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
-             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
+            <td class="nfl-col-ats" style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;{{ $stat->game_line }}</td>
+             <td class="categories-border-right nfl-col-ats">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
+             <td class="categories-border-right nfl-col-ou" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
                @else
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="categories-border-right locked-table-cell nfl-col-su" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td  style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="nfl-col-ats" style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
+                <td class="categories-border-right locked-table-cell nfl-col-ats" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                
-             <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+             <td class="categories-border-right locked-table-cell nfl-col-ou" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                    @endauth   
@@ -381,7 +690,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column"></td>
                 <td style="color: white !important;"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="2"
+                    style="color: white !important;"
+                    data-nfl-mode-label
+                    data-label-su="SU SERIES"
+                    data-label-ats="ATS SERIES"
+                    data-label-ou="OU SERIES">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
@@ -412,9 +726,13 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!--### light-orange-with-dark-color TABLE SOLID COLOR-->
-<div class="light-orange-with-dark-color-solid-table">
+<div class="light-orange-with-dark-color-solid-table" data-nfl-team-card="CINCINNATI-BENGALS" data-nfl-card-mode="ats">
     <div class="border-light-orange-with-dark-color-solid-header">
-        <h6 class="fourteen-px">BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
+        <h6 class="fourteen-px"
+            data-nfl-mode-label
+            data-label-su="BENGALS Q2 • SU RESULTS GAMES 5-8 • 2022"
+            data-label-ats="BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2022"
+            data-label-ou="BENGALS Q2 • OU RESULTS GAMES 5-8 • 2022">BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         @auth
         <h6 class="fourteen-px">HOME: 3-3 • AWAY: 9-2 • FAVS: 8-3 • DOGS: 4-2</h6>
         @else
@@ -422,103 +740,171 @@ document.addEventListener('DOMContentLoaded', function() {
         @endauth
     </div>
 
-    <div class="tendencies-light-orange-with-dark-color-wrapper" style="    padding: 10px;">
-        <div>
-            <img src="{{ asset('img/helmets/CINCINNATI BENGALS.png') }}" width="175" height="175" class="img-fluid" alt="">
+    <div class="tendencies-light-orange-with-dark-color-wrapper nfl-bengals-q2-row" style="padding: 10px 0 !important;">
+        <div class="nfl-bengals-q2-mode-col">
+            <div class="outline-tendencies nfl-bengals-mode-box">
+                <div class="nfl-mode-selector" role="tablist" aria-label="Cincinnati Bengals mode SU ATS OU" data-nfl-mode-selector>
+                    <button type="button" class="nfl-mode-tab" role="tab" data-nfl-mode="su" aria-selected="false">SU</button>
+                    <button type="button" class="nfl-mode-tab is-active" role="tab" data-nfl-mode="ats" aria-selected="true">ATS</button>
+                    <button type="button" class="nfl-mode-tab" role="tab" data-nfl-mode="ou" aria-selected="false">OU</button>
+                </div>
+            </div>
+            <img src="{{ asset('img/helmets/CINCINNATI BENGALS.png') }}" width="100" height="100" class="img-fluid nfl-bengals-helmet" alt="Cincinnati Bengals">
         </div>
-        @auth
-        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
-                    <h6>BENGALS Q2 TENDENCIES</h6>
+
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
+            <div class="nfl-bengals-tendencies-col">
+                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
+                    <h6>BENGALS Q2<br>TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>12-2 vs Foe Ø NDv Gm</h6>
+                @auth
+                <div id="bengals-tendencies-g1-data">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">12-2 vs Foe Ø NDv Gm</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">15-5 L20 Gm ( 9-2 -500 )</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">14-2 Ou 46 < pts vs NFC</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">14-2 Ou vs F Ø Ls -3 < pts</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>15-5 L20 Gm ( 9-2 -500 )</h6>
+                <div id="bengals-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>14-2 Ou 46 < pts vs NFC</h6>
+                <div id="bengals-tendencies-g3-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
                 </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>14-2 Ou vs F Ø Ls -3 < pts</h6>
-                </div>
-            </div>
-            
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; margin-bottom: 0px !important;">
-                    <h6>2025 RESULTS</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G1</h6>
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G2</h6>
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G3</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>                   
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-            </div>
-        </div>
-        @else
-        <div class="locked-content" style="cursor: pointer;width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
-                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 16px;">🔒</span>
-                    <span>Login Required</span>
-                </h6>
-            </div>
-            <!-- G1, G2, G3 Columns -->
-            <div style="display: flex; gap: 20px;">
-                <!-- G1 Column -->
-                <div style="flex: 1;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                @else
+                <div class="locked-content" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                        <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">tendencies</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                        <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+                @endauth
+            </div>
+
+            @auth
+            <div class="nfl-bengals-results-col">
+                <div class="outline-tendencies nfl-bengals-g-header-box" style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 5px;">
+                    <div class="tendecies-score-data-flex bengals-g1-header nfl-bengals-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsBengals('g1')">
+                        <h6>G1</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                        <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                    <div class="tendecies-score-data-flex bengals-g2-header nfl-bengals-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsBengals('g2')">
+                        <h6>G2</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex bengals-g3-header nfl-bengals-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsBengals('g3')">
+                        <h6>G3</h6>
+                    </div>
+                </div>
+
+                <div class="nfl-bengals-g-tabs">
+                    <div id="bengals-g1-column">
+                        <div id="bengals-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g1-data-4" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+
+                    <div id="bengals-g2-column" class="is-hidden">
+                        <div id="bengals-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g2-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+
+                    <div id="bengals-g3-column" class="is-hidden">
+                        <div id="bengals-g3-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="bengals-g3-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
                     </div>
                 </div>
             </div>
+            @else
+            <div class="locked-content nfl-bengals-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">G1 / G2 / G3</h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+            </div>
+            @endauth
         </div>
-        @endauth
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BENGALS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6
+                data-nfl-mode-label
+                data-label-su="BENGALS SU RESULTS VS ALL FOES SINCE 2021"
+                data-label-ats="BENGALS ATS RESULTS VS ALL FOES SINCE 2021"
+                data-label-ou="BENGALS OU RESULTS VS ALL FOES SINCE 2021">BENGALS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -623,8 +1009,62 @@ document.addEventListener('DOMContentLoaded', function() {
 ])
 </div>
 
+<script>
+function toggleColumnsBengals(selectedColumn) {
+    const columns = {
+        g1: document.getElementById('bengals-g1-column'),
+        g2: document.getElementById('bengals-g2-column'),
+        g3: document.getElementById('bengals-g3-column'),
+    };
+    const rows = {
+        g1: [
+            document.getElementById('bengals-g1-data'),
+            document.getElementById('bengals-g1-data-2'),
+            document.getElementById('bengals-g1-data-3'),
+            document.getElementById('bengals-g1-data-4'),
+        ],
+        g2: [
+            document.getElementById('bengals-g2-data'),
+            document.getElementById('bengals-g2-data-2'),
+            document.getElementById('bengals-g2-data-3'),
+            document.getElementById('bengals-g2-data-4'),
+        ],
+        g3: [
+            document.getElementById('bengals-g3-data'),
+            document.getElementById('bengals-g3-data-2'),
+            document.getElementById('bengals-g3-data-3'),
+            document.getElementById('bengals-g3-data-4'),
+        ],
+    };
+    const tendencies = {
+        g1: document.getElementById('bengals-tendencies-g1-data'),
+        g2: document.getElementById('bengals-tendencies-g2-data'),
+        g3: document.getElementById('bengals-tendencies-g3-data'),
+    };
+    const tabs = {
+        g1: document.querySelector('.bengals-g1-header'),
+        g2: document.querySelector('.bengals-g2-header'),
+        g3: document.querySelector('.bengals-g3-header'),
+    };
+    const keys = ['g1', 'g2', 'g3'];
+    if (keys.indexOf(selectedColumn) === -1) return;
 
+    keys.forEach(function (key) {
+        const on = key === selectedColumn;
+        if (columns[key]) columns[key].classList.toggle('is-hidden', !on);
+        (rows[key] || []).forEach(function (el) {
+            if (el) el.style.display = on ? 'flex' : 'none';
+        });
+        if (tendencies[key]) tendencies[key].style.display = on ? 'block' : 'none';
+        if (tabs[key]) {
+            tabs[key].classList.toggle('is-active', on);
+            tabs[key].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    });
+}
 
-
-
+document.addEventListener('DOMContentLoaded', function () {
+    toggleColumnsBengals('g1');
+});
+</script>
 

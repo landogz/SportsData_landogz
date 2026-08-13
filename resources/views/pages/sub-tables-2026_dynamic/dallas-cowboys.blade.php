@@ -119,6 +119,315 @@ div.blue-table table tbody tr td.first-column {
     font-size: 16px;
     z-index: 10;
 }
+
+    /* Q2: mode+helmet | tendencies | G1/G2 (Texas mockup) */
+    .nfl-dallas-q2-row {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+    .nfl-dallas-q2-mode-col {
+        flex: 0 0 auto;
+        width: 112px;
+        max-width: 112px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+    .nfl-dallas-mode-box {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        width: auto;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px !important;
+        box-sizing: border-box;
+        margin-bottom: 0;
+    }
+    .nfl-dallas-helmet {
+        width: 100px;
+        height: auto;
+        max-width: 100%;
+        display: block;
+    }
+    .nfl-dallas-q2-row .outline-tendencies-wrapper {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 120px);
+        overflow: visible;
+        align-items: flex-start;
+        gap: 6px !important;
+    }
+    .nfl-dallas-q2-row .outline-tendencies-wrapper > div {
+        min-width: 0;
+    }
+    .nfl-dallas-q2-row .nfl-dallas-tendencies-col {
+        flex: 1 1 60%;
+        max-width: calc(60% - 3px);
+        min-width: 0;
+    }
+    .nfl-dallas-q2-row .nfl-dallas-results-col {
+        flex: 1 1 40%;
+        width: auto;
+        min-width: 0;
+        max-width: calc(40% - 3px);
+        overflow: visible;
+    }
+    .nfl-dallas-q2-row .outline-tendencies {
+        width: 100%;
+        max-width: 100%;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        padding: 0.15rem 0.35rem !important;
+        margin-inline: auto;
+        margin-bottom: 5px;
+        box-sizing: border-box;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .nfl-dallas-q2-row .outline-tendencies h6 {
+        font-size: 9px !important;
+        white-space: normal;
+        line-height: 1.1;
+        text-align: center;
+        margin: 0;
+        max-width: 100%;
+    }
+    .nfl-dallas-tendencies-col > .outline-tendencies {
+        padding: 0.2rem 1rem !important;
+        overflow: hidden;
+    }
+    .nfl-dallas-tendencies-col > .outline-tendencies h6 {
+        color: #003594 !important;
+        font-weight: 700 !important;
+        font-size: 9px !important;
+        white-space: normal;
+        letter-spacing: 0;
+        line-height: 1.15;
+        padding: 0 2px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .nfl-dallas-g-header-box {
+        gap: 4px !important;
+        padding: 4px 6px !important;
+    }
+    .nfl-dallas-g-header-box .nfl-dallas-g-tab {
+        flex: 0 0 auto;
+        width: 30px;
+        max-width: 32px;
+        min-width: 28px;
+        height: 30px;
+        min-height: 30px;
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+    }
+    .nfl-dallas-q2-row .nfl-mode-selector {
+        height: 100%;
+        width: 100%;
+        align-items: stretch;
+    }
+    .nfl-dallas-q2-row .nfl-mode-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 0;
+        padding: 0 4px;
+        border-radius: 6px;
+        border-bottom-width: 0;
+    }
+    .nfl-dallas-q2-row .nfl-mode-tab.is-active {
+        border-bottom-width: 0;
+        box-shadow: none;
+        background: #003594;
+        color: #fff;
+    }
+    .nfl-dallas-q2-row .tendecies-score-data-flex h6 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.2;
+    }
+    #dallas-tendencies-g1-data .tendecies-score-data-flex h6,
+    #dallas-tendencies-g2-data .tendecies-score-data-flex h6,
+    #dallas-tendencies-g3-data .tendecies-score-data-flex h6 {
+        font-size: 11px !important;
+    }
+    @media (min-width: 768px) {
+        #dallas-tendencies-g1-data,
+        #dallas-tendencies-g2-data,
+        #dallas-tendencies-g3-data {
+            margin-top: 53px;
+        }
+        .nfl-dallas-results-col .nfl-dallas-g-tabs {
+            margin-top: 53px;
+        }
+    }
+    @media (max-width: 767px) {
+        #dallas-tendencies-g1-data,
+        #dallas-tendencies-g2-data,
+        #dallas-tendencies-g3-data {
+            margin-top: 0;
+        }
+        .nfl-dallas-results-col .nfl-dallas-g-tabs {
+            margin-top: 2px;
+        }
+    }
+    .nfl-dallas-g-tabs {
+        display: flex !important;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        overflow: visible;
+        margin-top: 2px;
+    }
+    .nfl-dallas-g-tabs > div {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .nfl-dallas-g-tabs > div.is-hidden {
+        display: none !important;
+    }
+    .nfl-dallas-g-tab {
+        width: 100%;
+        max-width: 40px;
+        min-width: 34px;
+        min-height: 34px;
+        margin-inline: auto;
+        white-space: nowrap;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 4px 6px;
+        margin-bottom: -1px;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .nfl-dallas-g-tab h6 {
+        white-space: nowrap !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        font-weight: 700 !important;
+        color: #333 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        display: block;
+    }
+    .nfl-dallas-g-tab.is-active {
+        background: #003594;
+        border-color: #041E42;
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    .nfl-dallas-g-tab.is-active h6 {
+        color: #fff !important;
+        font-weight: 800 !important;
+    }
+    @media (max-width: 767px) {
+        .nfl-dallas-g-tab {
+            min-width: 28px;
+            max-width: 32px;
+            min-height: 28px;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        .nfl-dallas-g-header-box .nfl-dallas-g-tab {
+            width: 32px;
+            height: 28px;
+            min-height: 28px;
+        }
+        .nfl-dallas-g-tab h6 {
+            font-size: 10px !important;
+        }
+        .nfl-dallas-q2-row {
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+        }
+        .nfl-dallas-q2-mode-col {
+            flex: 1 1 100%;
+            width: 100%;
+            max-width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .nfl-dallas-mode-box {
+            flex: 1 1 auto;
+            max-width: calc(100% - 88px);
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .nfl-dallas-q2-row .outline-tendencies {
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .nfl-dallas-helmet {
+            width: 72px;
+            flex: 0 0 72px;
+        }
+        .nfl-dallas-q2-row .outline-tendencies-wrapper {
+            flex: 1 1 100%;
+            max-width: 100%;
+            width: 100%;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 6px;
+        }
+        .nfl-dallas-q2-row .nfl-dallas-tendencies-col {
+            flex: 1 1 60% !important;
+            max-width: calc(60% - 3px) !important;
+        }
+        .nfl-dallas-q2-row .nfl-dallas-results-col {
+            flex: 1 1 40% !important;
+            max-width: calc(40% - 3px) !important;
+        }
+        .nfl-dallas-tendencies-col > .outline-tendencies h6 {
+            font-size: 8px !important;
+        }
+    }
+    @media (max-width: 420px) {
+        .nfl-dallas-q2-mode-col {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .nfl-dallas-mode-box {
+            max-width: 100%;
+            width: 100%;
+        }
+        .nfl-dallas-helmet {
+            width: 64px;
+            flex: 0 0 auto;
+            margin-inline: auto;
+        }
+    }
     </style>
 
 @if(!auth()->check())
@@ -197,7 +506,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 @endif
 
-<div class="blue-table">
+<div class="blue-table" data-nfl-team-card="DALLAS-COWBOYS" data-nfl-card-mode="ats">
     <div class="border-blue-outline-header">
         <div>
             @auth
@@ -234,11 +543,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th class="categories-border-right-header">SITE/FOE</th>
                 <th class="categories-border-right-header" style="padding-inline: 0px !important;text-align: center !important;">RVNG</th>
                 <th class="categories-border-right-header">DATE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
+                <th class="categories-border-right-header nfl-col-su" style="text-align: center !important;">SU</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
-                <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">ROLE</th>
-                <th style="text-align: center !important;">OU</th>
+                <th class="categories-border-right-header nfl-col-ats" style="padding: 0px !important;text-align: center !important;">LINE</th>
+                <th class="categories-border-right-header nfl-col-ats" style="text-align: center !important;">ROLE</th>
+                <th class="nfl-col-ou" style="text-align: center !important;">OU</th>
 
             </tr>
         </thead>
@@ -251,25 +560,25 @@ document.addEventListener('DOMContentLoaded', function() {
             <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                 <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
         @auth
-            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+            <td class="categories-border-right nfl-col-su" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
            
             <td>{{ $stat->points_summary }}</td>
-            <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;{{ $stat->game_line }}</td>
-             <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
-             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
+            <td class="nfl-col-ats" style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;{{ $stat->game_line }}</td>
+             <td class="categories-border-right nfl-col-ats">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
+             <td class="categories-border-right nfl-col-ou" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
                @else
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="categories-border-right locked-table-cell nfl-col-su" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td  style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="nfl-col-ats" style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
+                <td class="categories-border-right locked-table-cell nfl-col-ats" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                
-             <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+             <td class="categories-border-right locked-table-cell nfl-col-ou" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                    @endauth   
@@ -281,7 +590,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column"></td>
                 <td class="categories-border-right text-center"></td>
                 <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
+                <td colspan="2"
+                    data-nfl-mode-label
+                    data-label-su="SU SERIES"
+                    data-label-ats="ATS SERIES"
+                    data-label-ou="OU SERIES">ATS SERIES</td>
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
 
@@ -313,9 +626,13 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!--### BLUE TABLE SOLID COLOR-->
-<div class="blue-solid-table">
+<div class="blue-solid-table" data-nfl-team-card="DALLAS-COWBOYS" data-nfl-card-mode="ats">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
+        <h6 class="fourteen-px"
+            data-nfl-mode-label
+            data-label-su="COWBOYS Q2 • SU RESULTS GAMES 5-8 • 2022"
+            data-label-ats="COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2022"
+            data-label-ou="COWBOYS Q2 • OU RESULTS GAMES 5-8 • 2022">COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
         @auth
         <h6 class="fourteen-px">HOME: 6-4 • AWAY: 5-5 • FAVS: 7-2 • DOGS: 3-5</h6>
         @else
@@ -324,108 +641,171 @@ document.addEventListener('DOMContentLoaded', function() {
         
     </div>
 
-    <div class="tendencies-blue-wrapper" style="    padding: 10px;">
-        <div>
-            <img src="{{ asset('img/helmets/helmet-grey.png') }}" width="175" height="175" class="img-fluid" alt="">
+    <div class="tendencies-blue-wrapper nfl-dallas-q2-row" style="padding: 10px 0 !important;">
+        <div class="nfl-dallas-q2-mode-col">
+            <div class="outline-tendencies nfl-dallas-mode-box">
+                <div class="nfl-mode-selector" role="tablist" aria-label="Dallas Cowboys mode SU ATS OU" data-nfl-mode-selector>
+                    <button type="button" class="nfl-mode-tab" role="tab" data-nfl-mode="su" aria-selected="false">SU</button>
+                    <button type="button" class="nfl-mode-tab is-active" role="tab" data-nfl-mode="ats" aria-selected="true">ATS</button>
+                    <button type="button" class="nfl-mode-tab" role="tab" data-nfl-mode="ou" aria-selected="false">OU</button>
+                </div>
+            </div>
+            <img src="{{ asset('img/helmets/helmet-grey.png') }}" width="100" height="100" class="img-fluid nfl-dallas-helmet" alt="Dallas Cowboys">
         </div>
-        @auth
-        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center;margin-bottom: 0px;">
-                    <h6>COWBOYS Q2 TENDENCIES</h6>
+
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
+            <div class="nfl-dallas-tendencies-col">
+                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
+                    <h6>COWBOYS Q2<br>TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6 style="justify-content: center;color:white; border: 1px solid; border-radius: 4px; transition: all 0.3s ease;">‎ </h6>
-                    <h6 style="justify-content: center;color:white; border: 1px solid; border-radius: 4px; transition: all 0.3s ease;">‎ </h6>
-                    <h6 style="justify-content: center;color:white; border: 1px solid; border-radius: 4px; transition: all 0.3s ease;">‎ </h6>
+                @auth
+                <div id="dallas-tendencies-g1-data">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">10-2 +500 vs Foe Ø Su Ws</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">10-2 Aw ØDvison Gm</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">F Ø Dog: 18-7 +500 | 5-13 -500</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">1-10 Ø Su Fav Ls vs -500</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                <h6 style="height: 20px;">10-2 +500 vs Foe Ø Su Ws</h6>
-                </div>                   
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                <h6 style="height: 20px;">10-2 Aw ØDvison Gm</h6>
+                <div id="dallas-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                <h6 style="height: 20px;">F Ø Dog:  18-7 +500 | 5-13 -500</h6>
+                <div id="dallas-tendencies-g3-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
                 </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                <h6 style="height: 20px;">1-10 Ø Su Fav Ls vs -500</h6>
+                @else
+                <div class="locked-content" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">tendencies</h6>
+                    </div>
                 </div>
-
+                @endauth
             </div>
-            
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;    margin-bottom: 0px !important;">
-                    <h6>2025 RESULTS</h6>
+
+            @auth
+            <div class="nfl-dallas-results-col">
+                <div class="outline-tendencies nfl-dallas-g-header-box" style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 5px;">
+                    <div class="tendecies-score-data-flex dallas-g1-header nfl-dallas-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsDallas('g1')">
+                        <h6>G1</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex dallas-g2-header nfl-dallas-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsDallas('g2')">
+                        <h6>G2</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex dallas-g3-header nfl-dallas-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsDallas('g3')">
+                        <h6>G3</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G1</h6>
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G2</h6>
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G3</h6>
-                </div>
+                <div class="nfl-dallas-g-tabs">
+                    <div id="dallas-g1-column">
+                        <div id="dallas-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g1-data-4" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>                   
+                    <div id="dallas-g2-column" class="is-hidden">
+                        <div id="dallas-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g2-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                    <div id="dallas-g3-column" class="is-hidden">
+                        <div id="dallas-g3-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="dallas-g3-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
                 </div>
             </div>
+            @else
+            <div class="locked-content nfl-dallas-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">G1 / G2 / G3</h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+            </div>
+            @endauth
         </div>
-        @else
-        <div class="locked-content" style="cursor: pointer; width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
-                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 16px;">🔒</span>
-                    <span>Login Required</span>
-                </h6>
-            </div>
-
-            <!-- Data Rows -->
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
-            </div>
-            
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
-            </div>
-            
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #6c757d; margin: 0;">and data</h6>
-            </div>
-            <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                <h6 style="color: #6c757d; margin: 0;">🔒</h6>
-            </div>
-        </div>
-        @endauth
     </div>
 
     <div class="tendencies-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>COWBOYS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6
+                data-nfl-mode-label
+                data-label-su="COWBOYS SU RESULTS VS ALL FOES SINCE 2021"
+                data-label-ats="COWBOYS ATS RESULTS VS ALL FOES SINCE 2021"
+                data-label-ou="COWBOYS OU RESULTS VS ALL FOES SINCE 2021">COWBOYS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -636,6 +1016,65 @@ document.addEventListener('DOMContentLoaded', function() {
     'margins'         => $margins ?? [],
 ])
 </div>
+
+<script>
+function toggleColumnsDallas(selectedColumn) {
+    const columns = {
+        g1: document.getElementById('dallas-g1-column'),
+        g2: document.getElementById('dallas-g2-column'),
+        g3: document.getElementById('dallas-g3-column'),
+    };
+    const rows = {
+        g1: [
+            document.getElementById('dallas-g1-data'),
+            document.getElementById('dallas-g1-data-2'),
+            document.getElementById('dallas-g1-data-3'),
+            document.getElementById('dallas-g1-data-4'),
+        ],
+        g2: [
+            document.getElementById('dallas-g2-data'),
+            document.getElementById('dallas-g2-data-2'),
+            document.getElementById('dallas-g2-data-3'),
+            document.getElementById('dallas-g2-data-4'),
+        ],
+        g3: [
+            document.getElementById('dallas-g3-data'),
+            document.getElementById('dallas-g3-data-2'),
+            document.getElementById('dallas-g3-data-3'),
+            document.getElementById('dallas-g3-data-4'),
+        ],
+    };
+    const tendencies = {
+        g1: document.getElementById('dallas-tendencies-g1-data'),
+        g2: document.getElementById('dallas-tendencies-g2-data'),
+        g3: document.getElementById('dallas-tendencies-g3-data'),
+    };
+    const tabs = {
+        g1: document.querySelector('.dallas-g1-header'),
+        g2: document.querySelector('.dallas-g2-header'),
+        g3: document.querySelector('.dallas-g3-header'),
+    };
+    const keys = ['g1', 'g2', 'g3'];
+    if (keys.indexOf(selectedColumn) === -1) return;
+
+    keys.forEach(function (key) {
+        const on = key === selectedColumn;
+        if (columns[key]) columns[key].classList.toggle('is-hidden', !on);
+        (rows[key] || []).forEach(function (el) {
+            if (el) el.style.display = on ? 'flex' : 'none';
+        });
+        if (tendencies[key]) tendencies[key].style.display = on ? 'block' : 'none';
+        if (tabs[key]) {
+            tabs[key].classList.toggle('is-active', on);
+            tabs[key].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    toggleColumnsDallas('g1');
+});
+</script>
 
 
 

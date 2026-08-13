@@ -525,6 +525,220 @@
     content: "🔒";
     font-size: 25px !important;
 }
+
+    /* Per-team card SU / ATS / OU mode */
+    .nfl-mode-selector{
+      display:flex;align-items:stretch;justify-content:center;gap:4px;
+      width:100%;background:transparent;border-radius:0;
+      border:0;overflow:visible;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nfl-mode-tab{
+      flex:1 1 0;appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
+      font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:700;
+      letter-spacing:.03em;text-transform:uppercase;color:#6b5e52;
+      padding:6px 4px 5px;border-bottom:3px solid transparent;line-height:1.1;
+      min-width:0;min-height:36px;border-radius:6px;
+      transition:color .15s ease,border-color .15s ease,background .15s ease;
+      touch-action:manipulation;
+    }
+    .nfl-mode-tab:hover{color:#041E42;background:rgba(0,53,148,.08);}
+    .nfl-mode-tab.is-active{
+      color:#fff;font-weight:800;
+      background:#003594;
+      border-bottom-color:#041E42;
+      box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    [data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,53,148,.12);
+      font-weight:700;
+    }
+    [data-nfl-team-card="DALLAS-COWBOYS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="DALLAS-COWBOYS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="DALLAS-COWBOYS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,53,148,.16);
+    }
+    [data-nfl-team-card="NY-GIANTS"] .nfl-mode-tab.is-active{background:#0B2265;border-bottom-color:#061433;}
+    [data-nfl-team-card="NY-GIANTS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="NY-GIANTS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="NY-GIANTS"][data-nfl-card-mode="ou"] .nfl-col-ou{background:rgba(11,34,101,.16);}
+    [data-nfl-team-card="PHILADELPHIA-EAGLES"] .nfl-mode-tab.is-active{background:#004C54;border-bottom-color:#00363c;}
+    [data-nfl-team-card="PHILADELPHIA-EAGLES"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="PHILADELPHIA-EAGLES"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="PHILADELPHIA-EAGLES"][data-nfl-card-mode="ou"] .nfl-col-ou{background:rgba(0,76,84,.16);}
+    [data-nfl-team-card="WASHINGTON-COMMANDERS"] .nfl-mode-tab.is-active{background:#5A1414;border-bottom-color:#3d0e0e;}
+    [data-nfl-team-card="WASHINGTON-COMMANDERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="WASHINGTON-COMMANDERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="WASHINGTON-COMMANDERS"][data-nfl-card-mode="ou"] .nfl-col-ou{background:rgba(90,20,20,.16);}
+    [data-nfl-team-card="CHICAGO-BEARS"] .nfl-mode-tab.is-active{background:#0B162A;border-bottom-color:#070e1b;}
+    [data-nfl-team-card="CHICAGO-BEARS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="CHICAGO-BEARS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="CHICAGO-BEARS"][data-nfl-card-mode="ou"] .nfl-col-ou{background:rgba(11,22,42,.16);}
+    [data-nfl-team-card="DETROIT-LIONS"] .nfl-mode-tab.is-active{background:#0076B6;border-bottom-color:#005585;}
+    [data-nfl-team-card="DETROIT-LIONS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="DETROIT-LIONS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="DETROIT-LIONS"][data-nfl-card-mode="ou"] .nfl-col-ou{background:rgba(0,118,182,.16);}
+    [data-nfl-team-card="GREEN-BAY-PACKERS"] .nfl-mode-tab.is-active{background:#203731;border-bottom-color:#152420;}
+    [data-nfl-team-card="GREEN-BAY-PACKERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="GREEN-BAY-PACKERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="GREEN-BAY-PACKERS"][data-nfl-card-mode="ou"] .nfl-col-ou{background:rgba(32,55,49,.16);}
+    [data-nfl-team-card="MINNESOTA-VIKINGS"] .nfl-mode-tab.is-active{background:#4F2683;border-bottom-color:#371b5c;}
+    [data-nfl-team-card="MINNESOTA-VIKINGS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="MINNESOTA-VIKINGS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="MINNESOTA-VIKINGS"][data-nfl-card-mode="ou"] .nfl-col-ou{background:rgba(79,38,131,.16);}
+    [data-nfl-team-card="BUFFALO-BILLS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="BUFFALO-BILLS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="BUFFALO-BILLS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,51,141,.16);
+    }
+    [data-nfl-team-card="MIAMI-DOLPHINS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="MIAMI-DOLPHINS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="MIAMI-DOLPHINS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,142,151,.16);
+    }
+    [data-nfl-team-card="NEW-ENGLAND-PATRIOTS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="NEW-ENGLAND-PATRIOTS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="NEW-ENGLAND-PATRIOTS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,34,68,.16);
+    }
+    [data-nfl-team-card="NEW-YORK-JETS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="NEW-YORK-JETS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="NEW-YORK-JETS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(18,87,64,.16);
+    }
+    [data-nfl-team-card="BALTIMORE-RAVENS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="BALTIMORE-RAVENS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="BALTIMORE-RAVENS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(36,23,115,.16);
+    }
+    [data-nfl-team-card="CINCINNATI-BENGALS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="CINCINNATI-BENGALS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="CINCINNATI-BENGALS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(251,79,20,.16);
+    }
+    [data-nfl-team-card="CLEVELAND-BROWNS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="CLEVELAND-BROWNS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="CLEVELAND-BROWNS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(49,29,0,.16);
+    }
+    [data-nfl-team-card="PITTSBURGH-STEELERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="PITTSBURGH-STEELERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="PITTSBURGH-STEELERS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,0,0,.16);
+    }
+    [data-nfl-team-card="HOUSTON-TEXANS"] .nfl-mode-tab.is-active{
+      background:#03202F;border-bottom-color:#02141F;color:#fff;
+    }
+    [data-nfl-team-card="HOUSTON-TEXANS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="HOUSTON-TEXANS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="HOUSTON-TEXANS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(3,32,47,.16);
+    }
+    [data-nfl-team-card="INDIANAPOLIS-COLTS"] .nfl-mode-tab.is-active{
+      background:#002C5F;border-bottom-color:#001A38;color:#fff;
+    }
+    [data-nfl-team-card="INDIANAPOLIS-COLTS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="INDIANAPOLIS-COLTS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="INDIANAPOLIS-COLTS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,44,95,.16);
+    }
+    [data-nfl-team-card="JACKSONVILLE-JAGUARS"] .nfl-mode-tab.is-active{
+      background:#006778;border-bottom-color:#004A56;color:#fff;
+    }
+    [data-nfl-team-card="JACKSONVILLE-JAGUARS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="JACKSONVILLE-JAGUARS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="JACKSONVILLE-JAGUARS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,103,120,.16);
+    }
+    [data-nfl-team-card="TENNESSEE-TITANS"] .nfl-mode-tab.is-active{
+      background:#0C2340;border-bottom-color:#071628;color:#fff;
+    }
+    [data-nfl-team-card="TENNESSEE-TITANS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="TENNESSEE-TITANS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="TENNESSEE-TITANS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(12,35,64,.16);
+    }
+    [data-nfl-team-card="DENVER-BRONCOS"] .nfl-mode-tab.is-active{
+      background:#FB4F14;border-bottom-color:#C43D0F;color:#fff;
+    }
+    [data-nfl-team-card="DENVER-BRONCOS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="DENVER-BRONCOS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="DENVER-BRONCOS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(251,79,20,.16);
+    }
+    [data-nfl-team-card="KANSAS-CITY-CHIEFS"] .nfl-mode-tab.is-active{
+      background:#E31837;border-bottom-color:#B0122C;color:#fff;
+    }
+    [data-nfl-team-card="KANSAS-CITY-CHIEFS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="KANSAS-CITY-CHIEFS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="KANSAS-CITY-CHIEFS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(227,24,55,.16);
+    }
+    [data-nfl-team-card="LAS-VEGAS-RAIDERS"] .nfl-mode-tab.is-active{
+      background:#000000;border-bottom-color:#000000;color:#fff;
+    }
+    [data-nfl-team-card="LAS-VEGAS-RAIDERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="LAS-VEGAS-RAIDERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="LAS-VEGAS-RAIDERS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,0,0,.16);
+    }
+    [data-nfl-team-card="LOS-ANGELES-CHARGERS"] .nfl-mode-tab.is-active{
+      background:#0080C6;border-bottom-color:#005F94;color:#fff;
+    }
+    [data-nfl-team-card="LOS-ANGELES-CHARGERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="LOS-ANGELES-CHARGERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="LOS-ANGELES-CHARGERS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,128,198,.16);
+    }
+    [data-nfl-team-card="ATLANTA-FALCONS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="ATLANTA-FALCONS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="ATLANTA-FALCONS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(167,25,48,.16);
+    }
+    [data-nfl-team-card="CAROLINA-PANTHERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="CAROLINA-PANTHERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="CAROLINA-PANTHERS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,133,202,.16);
+    }
+    [data-nfl-team-card="NEW-ORLEANS-SAINTS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="NEW-ORLEANS-SAINTS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="NEW-ORLEANS-SAINTS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(211,188,141,.28);
+    }
+    [data-nfl-team-card="TAMPA-BAY-BUCCANEERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="TAMPA-BAY-BUCCANEERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="TAMPA-BAY-BUCCANEERS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(213,10,10,.16);
+    }
+    [data-nfl-team-card="ARIZONA-CARDINALS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="ARIZONA-CARDINALS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="ARIZONA-CARDINALS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(151,35,63,.16);
+    }
+    [data-nfl-team-card="LA-RAMS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="LA-RAMS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="LA-RAMS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,53,148,.16);
+    }
+    [data-nfl-team-card="SAN-FRANCISCO-49ERS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="SAN-FRANCISCO-49ERS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="SAN-FRANCISCO-49ERS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(170,0,0,.16);
+    }
+    [data-nfl-team-card="SEATTLE-SEAHAWKS"][data-nfl-card-mode="su"] .nfl-col-su,
+    [data-nfl-team-card="SEATTLE-SEAHAWKS"][data-nfl-card-mode="ats"] .nfl-col-ats,
+    [data-nfl-team-card="SEATTLE-SEAHAWKS"][data-nfl-card-mode="ou"] .nfl-col-ou{
+      background:rgba(0,34,68,.16);
+    }
+    @media (max-width: 767px) {
+      .nfl-mode-tab{
+        font-size:9px;
+        min-height:32px;
+        padding:4px 2px;
+      }
+    }
 </style>
 
 <!-- breadcrumb begin -->
@@ -759,16 +973,27 @@ document.addEventListener('DOMContentLoaded', function () {
         var nextFound = false;
         var inAtsSection = false;
 
+        var seenAts = {};
         table.querySelectorAll('tbody tr').forEach(function (row) {
-            /* Once we hit the ATS SERIES header, stop filtering — show all rows below it */
+            /* Once we hit the ATS SERIES header, stop G1 filtering */
             if (row.textContent.indexOf('ATS SERIES') !== -1) {
                 inAtsSection = true;
                 return;
             }
-            if (inAtsSection) return;
+            /* ATS section: deduplicate rows with same opponent+date */
+            if (inAtsSection) {
+                var key = (row.cells[0] ? row.cells[0].textContent.trim() : '') + '|' +
+                          (row.cells[2] ? row.cells[2].textContent.trim() : '');
+                if (key !== '|') {
+                    if (seenAts[key]) { row.style.display = 'none'; return; }
+                    seenAts[key] = true;
+                }
+                return;
+            }
 
             /* G1 schedule section: hide future games beyond the next one */
-            var dateCell = row.cells[1];
+            /* NFL columns: SITE/FOE | RVNG | DATE | ... so date is cells[2] */
+            var dateCell = row.cells[2];
             if (!dateCell) return;
             var parts = dateCell.textContent.trim().split('/');
             if (parts.length < 2) return;
@@ -786,5 +1011,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+<script src="{{ asset('js/modules/nfl-touchdown/page-mode.js') }}?v=1"></script>
 
 @endsection

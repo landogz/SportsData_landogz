@@ -187,10 +187,10 @@ select option:disabled {
                                 <!-- CFB PLAYOFFS -->
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                        <a class="nav-link" href="{{url('cfbplayoffs2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 3px;">
+                                        <a class="nav-link" href="{{url('cfbplayoffs2026')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 3px;">
                                             CFB
                                         </a>
-                                        <a class="nav-link" href="{{url('cfbplayoffs2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
+                                        <a class="nav-link" href="{{url('cfbplayoffs2026')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             PLAYOFFS
                                         </a>
                                         <div style="font-size: 20px; line-height: 1; margin-top: 8px;">🏈</div>
@@ -243,10 +243,10 @@ select option:disabled {
                                 <!-- NFL TOUCHDOWN -->
                                 <li class="nav-item" style="display: flex; align-items: center; margin-right: 15px;">
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                        <a class="nav-link" href="{{url('nfltouchdown2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 3px;">
+                                        <a class="nav-link" href="{{url('nfltouchdown2026')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 3px;">
                                             NFL
                                         </a>
-                                        <a class="nav-link" href="{{url('nfltouchdown2025')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
+                                        <a class="nav-link" href="{{url('nfltouchdown2026')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2; margin-bottom: 5px;">
                                             TOUCHDOWN
                                         </a>
                                         <div style="line-height: 1; margin-top: 0px;">
@@ -307,9 +307,9 @@ select option:disabled {
         }else if (selectedValue === 'NCAAB') {
             window.location.href = "{{url('cbb2mins')}}";
         }else if (selectedValue === 'CFB') {
-            window.location.href = "{{url('cfbplayoffs2025')}}";
+            window.location.href = "{{url('cfbplayoffs2026')}}";
         }else if (selectedValue === 'NFLt') {
-            window.location.href = "{{url('nfltouchdown2025')}}";
+            window.location.href = "{{url('nfltouchdown2026')}}";
         }else if (selectedValue === 'NBA4core') {
             window.location.href = "{{url('nba4core')}}";
         }else if (selectedValue === 'WNBA4core') {

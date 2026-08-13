@@ -650,6 +650,12 @@ Route::get('/nfl-ats-results-division', [NfltouchdownManageController::class, 'n
 Route::post('/nfl-ats-results/div-update', [NfltouchdownManageController::class, 'nflAtsDivResultsUpdate'])->name('nflAtsResults.divUpdate')->middleware('auth');
 Route::get('/nfl-header-stats', [NfltouchdownManageController::class, 'nflHeaderStatsIndex'])->name('nflHeaderStats')->middleware('auth');
 Route::post('/nfl-header-stats/update', [NfltouchdownManageController::class, 'nflHeaderStatsUpdate'])->name('nflHeaderStats.update')->middleware('auth');
+// Box 2 — Quarterly Stats
+Route::get('/nfl-quarterly-stats', [NfltouchdownManageController::class, 'nflQuarterlyStatsIndex'])->name('nflQuarterlyStats')->middleware('auth');
+Route::post('/nfl-quarterly-stats/update', [NfltouchdownManageController::class, 'nflQuarterlyStatsUpdate'])->name('nflQuarterlyStats.update')->middleware('auth');
+// Box 4 — Tendencies
+Route::get('/nfl-tendencies', [NfltouchdownManageController::class, 'nflTendenciesIndex'])->name('nflTendencies')->middleware('auth');
+Route::post('/nfl-tendencies/update', [NfltouchdownManageController::class, 'nflTendenciesUpdate'])->name('nflTendencies.update')->middleware('auth');
 
 Route::get('/cbbgames', [CbbmadnessManageController::class, 'index'])->name('cbbgames.index')->middleware('auth');
 Route::get('/cbbgames/datatable', [CbbmadnessManageController::class, 'datatable'])->name('cbbgames.datatable')->middleware('auth');

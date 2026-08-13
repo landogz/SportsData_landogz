@@ -817,7 +817,47 @@ $teamStats[$teamName] = $baseQuery
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
     : 'Week 00';
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+    $seasonType = request()->input('season_type', 'regseason');
+    $year = request()->input('year', '2026');
+
+    $categories = DB::table('cfb_header_wings')
+        ->where('season_type', $seasonType)
+        ->where('year', $year)
+        ->orderByRaw("FIELD(category_name, 'First Four', 'Knockin On The Door', 'Best Of the Rest', 'Dirty Dozen', 'Dirty Dozen 2', 'Sleeper Cell')")
+        ->get()
+        ->keyBy('category_name');
+
+    // Fall back to most recent available year if no 2026 data exists yet
+    if ($categories->isEmpty()) {
+        $fallbackYear = DB::table('cfb_header_wings')
+            ->where('season_type', $seasonType)
+            ->orderBy('year', 'desc')
+            ->value('year');
+        if ($fallbackYear) {
+            $categories = DB::table('cfb_header_wings')
+                ->where('season_type', $seasonType)
+                ->where('year', $fallbackYear)
+                ->orderByRaw("FIELD(category_name, 'First Four', 'Knockin On The Door', 'Best Of the Rest', 'Dirty Dozen', 'Dirty Dozen 2', 'Sleeper Cell')")
+                ->get()
+                ->keyBy('category_name');
+        }
+    }
+
+    $categoryMapping = [
+        'one'   => 'First Four',
+        'two'   => 'Knockin On The Door',
+        'three' => 'Best Of the Rest',
+        'four'  => 'Dirty Dozen',
+        'five'  => 'Dirty Dozen 2',
+        'six'   => 'Sleeper Cell',
+    ];
+
+    $cfbHeaderWingsData = [];
+    foreach ($categoryMapping as $fileKey => $categoryName) {
+        $cfbHeaderWingsData[$fileKey] = $categories->get($categoryName);
+    }
+
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData'));
     }
 
     public function index2024(){

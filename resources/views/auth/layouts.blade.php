@@ -586,7 +586,7 @@
           <li>
             <a class="nav-link collapsed" href="{{ route('nflgames.index') }}">
               <i class="bi bi-calendar-event"></i>
-              <span>NFL Upcoming Games</span>
+              <span>NFL Schedules</span>
             </a>
           </li>
           <li>
@@ -656,7 +656,7 @@
           <li>
             <a class="nav-link collapsed" href="{{ route('cbfgames.index') }}">
               <i class="bi bi-card-list"></i>
-              <span>CFB Upcoming Games</span>
+              <span>CFB Schedules</span>
             </a>
           </li>
           <li>

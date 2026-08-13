@@ -25,6 +25,12 @@ Pathway live: `/mlb2026` → **$Moves** → RH **2nd Half Reverse**.
 - **Master spec:** `docs/4D_Sports_Analyzer_Master_Spec.md`
 - Multi-sport singularity engine (NBA / CBB / NFL / CFB) — Free / Member / Premium dove filters + P&L grading
 
+## CFB / NFL 2026
+
+- **Master project brief:** `docs/CFB_NFL_2026_Master.md`
+- Pages: `/nfltouchdown2026` · `/cfbplayoffs2026`
+- Related year docs: `docs/nfltouchdown2025.md` · `docs/cfbplayoffs2025.md`
+
 ## Stack conventions (this repo)
 
 - Laravel API-style features under `/api/v1/` when adding new modules

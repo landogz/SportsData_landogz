@@ -3,6 +3,8 @@
 return [
     'brand' => "bobos",
     'api_base' => 'https://api.bettingpros.com/v3/props',
+    // Public key embedded in BettingPros web client (required by API Gateway).
+    'api_key' => env('BETTINGPROS_API_KEY', 'CHi8Hy5CEE4khd46XNYL23dCFX96oUdw6qOt1Dnh'),
     'page_limit' => 100,
     'request' => [
         'sort' => 'diff',
