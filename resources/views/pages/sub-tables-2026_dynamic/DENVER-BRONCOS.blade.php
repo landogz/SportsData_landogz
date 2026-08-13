@@ -302,10 +302,322 @@ document.addEventListener('DOMContentLoaded', function() {
     background-color: white;
     color: black;
 }
+
+    /* Q2: mode+helmet | tendencies | G1/G2/G3 (Dallas mockup) */
+    .nfl-broncos-q2-row {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        width: 100%;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+    .nfl-broncos-q2-mode-col {
+        flex: 0 0 auto;
+        width: 112px;
+        max-width: 112px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+    .nfl-broncos-mode-box {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        width: auto;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px !important;
+        box-sizing: border-box;
+        margin-bottom: 0;
+    }
+    .nfl-broncos-helmet {
+        width: 100px;
+        height: auto;
+        max-width: 100%;
+        display: block;
+    }
+    .nfl-broncos-q2-row .outline-tendencies-wrapper {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 120px);
+        overflow: visible;
+        align-items: flex-start;
+        gap: 6px !important;
+    }
+    .nfl-broncos-q2-row .outline-tendencies-wrapper > div {
+        min-width: 0;
+    }
+    .nfl-broncos-q2-row .nfl-broncos-tendencies-col {
+        flex: 1 1 60%;
+        max-width: calc(60% - 3px);
+        min-width: 0;
+    }
+    .nfl-broncos-q2-row .nfl-broncos-results-col {
+        flex: 1 1 40%;
+        width: auto;
+        min-width: 0;
+        max-width: calc(40% - 3px);
+        overflow: visible;
+    }
+    .nfl-broncos-q2-row .outline-tendencies {
+        width: 100%;
+        max-width: 100%;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px;
+        padding: 0.15rem 0.35rem !important;
+        margin-inline: auto;
+        margin-bottom: 5px;
+        box-sizing: border-box;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        background-color: #D3DAE4 !important;
+        border: 1px solid #FB4F14 !important;
+    }
+    .nfl-broncos-q2-row .outline-tendencies h6 {
+        font-size: 9px !important;
+        white-space: normal;
+        line-height: 1.1;
+        text-align: center;
+        margin: 0;
+        max-width: 100%;
+    }
+    .nfl-broncos-tendencies-col > .outline-tendencies {
+        padding: 0.2rem 1rem !important;
+        overflow: hidden;
+    }
+    .nfl-broncos-tendencies-col > .outline-tendencies h6 {
+        color: #FB4F14 !important;
+        font-weight: 700 !important;
+        font-size: 9px !important;
+        white-space: normal;
+        letter-spacing: 0;
+        line-height: 1.15;
+        padding: 0 2px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .nfl-broncos-g-header-box {
+        gap: 4px !important;
+        padding: 4px 6px !important;
+    }
+    .nfl-broncos-g-header-box .nfl-broncos-g-tab {
+        flex: 0 0 auto;
+        width: 30px;
+        max-width: 32px;
+        min-width: 28px;
+        height: 30px;
+        min-height: 30px;
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+    }
+    .nfl-broncos-q2-row .nfl-mode-selector {
+        height: 100%;
+        width: 100%;
+        align-items: stretch;
+    }
+    .nfl-broncos-q2-row .nfl-mode-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 0;
+        padding: 0 4px;
+        border-radius: 6px;
+        border-bottom-width: 0;
+    }
+    .nfl-broncos-q2-row .nfl-mode-tab.is-active {
+        border-bottom-width: 0;
+        box-shadow: none;
+        background: #FB4F14;
+        color: #fff;
+    }
+    .nfl-broncos-q2-row .tendecies-score-data-flex h6 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.2;
+    }
+    #broncos-tendencies-g1-data .tendecies-score-data-flex h6,
+    #broncos-tendencies-g2-data .tendecies-score-data-flex h6,
+    #broncos-tendencies-g3-data .tendecies-score-data-flex h6 {
+        font-size: 11px !important;
+    }
+    @media (min-width: 768px) {
+        #broncos-tendencies-g1-data,
+        #broncos-tendencies-g2-data,
+        #broncos-tendencies-g3-data {
+            margin-top: 53px;
+        }
+        .nfl-broncos-results-col .nfl-broncos-g-tabs {
+            margin-top: 53px;
+        }
+    }
+    @media (max-width: 767px) {
+        #broncos-tendencies-g1-data,
+        #broncos-tendencies-g2-data,
+        #broncos-tendencies-g3-data {
+            margin-top: 0;
+        }
+        .nfl-broncos-results-col .nfl-broncos-g-tabs {
+            margin-top: 2px;
+        }
+    }
+    .nfl-broncos-g-tabs {
+        display: flex !important;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        overflow: visible;
+        margin-top: 2px;
+    }
+    .nfl-broncos-g-tabs > div {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .nfl-broncos-g-tabs > div.is-hidden {
+        display: none !important;
+    }
+    .nfl-broncos-g-tab {
+        width: 100%;
+        max-width: 40px;
+        min-width: 34px;
+        min-height: 34px;
+        margin-inline: auto;
+        white-space: nowrap;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 4px 6px;
+        margin-bottom: -1px;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .nfl-broncos-g-tab h6 {
+        white-space: nowrap !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        font-weight: 700 !important;
+        color: #333 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        display: block;
+    }
+    .nfl-broncos-g-tab.is-active {
+        background: #FB4F14;
+        border-color: #C43D0F;
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+    }
+    .nfl-broncos-g-tab.is-active h6 {
+        color: #fff !important;
+        font-weight: 800 !important;
+    }
+    @media (max-width: 767px) {
+        .nfl-broncos-g-tab {
+            min-width: 28px;
+            max-width: 32px;
+            min-height: 28px;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        .nfl-broncos-g-header-box .nfl-broncos-g-tab {
+            width: 32px;
+            height: 28px;
+            min-height: 28px;
+        }
+        .nfl-broncos-g-tab h6 {
+            font-size: 10px !important;
+        }
+        .nfl-broncos-q2-row {
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+        }
+        .nfl-broncos-q2-mode-col {
+            flex: 1 1 100%;
+            width: 100%;
+            max-width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .nfl-broncos-mode-box {
+            flex: 1 1 auto;
+            max-width: calc(100% - 88px);
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .nfl-broncos-q2-row .outline-tendencies {
+            height: 48px !important;
+            min-height: 48px !important;
+            max-height: 48px;
+        }
+        .nfl-broncos-helmet {
+            width: 72px;
+            flex: 0 0 72px;
+        }
+        .nfl-broncos-q2-row .outline-tendencies-wrapper {
+            flex: 1 1 100%;
+            max-width: 100%;
+            width: 100%;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 6px;
+        }
+        .nfl-broncos-q2-row .nfl-broncos-tendencies-col {
+            flex: 1 1 60% !important;
+            max-width: calc(60% - 3px) !important;
+        }
+        .nfl-broncos-q2-row .nfl-broncos-results-col {
+            flex: 1 1 40% !important;
+            max-width: calc(40% - 3px) !important;
+        }
+        .nfl-broncos-tendencies-col > .outline-tendencies h6 {
+            font-size: 8px !important;
+        }
+    }
+    @media (max-width: 420px) {
+        .nfl-broncos-q2-mode-col {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .nfl-broncos-mode-box {
+            max-width: 100%;
+            width: 100%;
+        }
+        .nfl-broncos-helmet {
+            width: 64px;
+            flex: 0 0 auto;
+            margin-inline: auto;
+        }
+    }
+
 </style>
 
 <!--crimson-orange-with-darky-blue TABLE OUTLINE COLOR-->
-<div class="crimson-orange-with-darky-blue-table">
+<div class="crimson-orange-with-darky-blue-table" data-nfl-team-card="DENVER-BRONCOS" data-nfl-card-mode="ats">
     <div class="border-crimson-orange-with-darky-blue-outline-header">
         <div>
             <h6>RUSH: @auth {{ $situational["rush_off"] ?? '-' }} @else 🔒 @endauth</h6>
@@ -331,11 +643,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 <th class="categories-border-right-header">SITE/FOE</th>
                 <th class="categories-border-right-header" style="padding-inline: 0px !important;">RVNG</th>
                 <th class="categories-border-right-header">DATE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">SU</th>
+                <th class="categories-border-right-header nfl-col-su" style="text-align: center !important;">SU</th>
                 <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
-                <th class="categories-border-right-header" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">ROLE</th>
-                <th style="text-align: center !important;">OU</th>
+                <th class="categories-border-right-header nfl-col-ats" style="padding: 0px !important;text-align: center !important;">LINE</th>
+                <th class="categories-border-right-header nfl-col-ats" style="text-align: center !important;">ROLE</th>
+                <th class="nfl-col-ou" style="text-align: center !important;">OU</th>
 
             </tr>
         </thead>
@@ -348,25 +660,25 @@ document.addEventListener('DOMContentLoaded', function() {
             <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
                 <td class="categories-border-right"> {{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
         @auth
-            <td class="categories-border-right" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
+            <td class="categories-border-right nfl-col-su" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
            
             <td>{{ $stat->points_summary }}</td>
-            <td style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;{{ $stat->game_line }}</td>
-             <td class="categories-border-right">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
-             <td class="categories-border-right" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
+            <td class="nfl-col-ats" style="padding: 0px !important;">&nbsp;&nbsp;&nbsp;{{ $stat->game_line }}</td>
+             <td class="categories-border-right nfl-col-ats">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
+             <td class="categories-border-right nfl-col-ou" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
                @else
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="categories-border-right locked-table-cell nfl-col-su" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                 <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
-                <td  style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
-                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <td class="nfl-col-ats" style="text-align: center;">&nbsp;&nbsp;{{ $stat->game_line }}</td>
+                <td class="categories-border-right locked-table-cell nfl-col-ats" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                
-             <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+             <td class="categories-border-right locked-table-cell nfl-col-ou" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <span style="font-size: 14px;">🔒</span>
                 </td>
                    @endauth   
@@ -378,7 +690,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 <td class="first-column"></td>
                 <td style="color: white !important;"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="2"
+                    style="color: white !important;"
+                    data-nfl-mode-label
+                    data-label-su="SU SERIES"
+                    data-label-ats="ATS SERIES"
+                    data-label-ou="OU SERIES">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
@@ -410,109 +727,185 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!--### crimson-orange-with-darky-blue TABLE SOLID COLOR-->
-<div class="crimson-orange-with-darky-blue-solid-table">
+<div class="crimson-orange-with-darky-blue-solid-table" data-nfl-team-card="DENVER-BRONCOS" data-nfl-card-mode="ats">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
-        <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
-        <h6 class="fourteen-px">HOME: @auth 5-5 @else 🔒 @endauth • AWAY: @auth 4-4 @else 🔒 @endauth • FAVS: @auth 4-5 @else 🔒 @endauth • DOGS: @auth 5-4 @else 🔒 @endauth</h6>
+        <h6 class="fourteen-px"
+            data-nfl-mode-label
+            data-label-su="BRONCOS Q2 • SU RESULTS GAMES 5-8 • 2022"
+            data-label-ats="BRONCOS Q2 • ATS RESULTS GAMES 5-8 • 2022"
+            data-label-ou="BRONCOS Q2 • OU RESULTS GAMES 5-8 • 2022">BRONCOS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
+        @auth
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-4 • FAVS: 4-5 • DOGS: 5-4</h6>
+        @else
+        <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
+        @endauth
     </div>
 
-    <div class="tendencies-crimson-orange-with-darky-blue-wrapper" style="    padding: 10px;">
-        <div>
-            <img src="{{ asset('img/helmets/DENVER BRONCOS.png') }}" width="175" height="175" class="img-fluid" alt="">
+    <div class="tendencies-crimson-orange-with-darky-blue-wrapper nfl-broncos-q2-row" style="padding: 10px 0 !important;">
+        <div class="nfl-broncos-q2-mode-col">
+            <div class="outline-tendencies nfl-broncos-mode-box">
+                <div class="nfl-mode-selector" role="tablist" aria-label="Denver Broncos mode SU ATS OU" data-nfl-mode-selector>
+                    <button type="button" class="nfl-mode-tab" role="tab" data-nfl-mode="su" aria-selected="false">SU</button>
+                    <button type="button" class="nfl-mode-tab is-active" role="tab" data-nfl-mode="ats" aria-selected="true">ATS</button>
+                    <button type="button" class="nfl-mode-tab" role="tab" data-nfl-mode="ou" aria-selected="false">OU</button>
+                </div>
+            </div>
+            <img src="{{ asset('img/helmets/DENVER BRONCOS.png') }}" width="100" height="100" class="img-fluid nfl-broncos-helmet" alt="Denver Broncos">
         </div>
-        @auth
-        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 0.7;">
-                <div class="outline-tendencies" style="height: 45px; display: flex; align-items: center; justify-content: center; padding: 5px 0px;">
-                    <h6>BRONCOS Q2 TENDENCIES</h6>
+
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
+            <div class="nfl-broncos-tendencies-col">
+                <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
+                    <h6>BRONCOS Q2<br>TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>12-2 -500 vs +600 < Foes</h6>
+                @auth
+                <div id="broncos-tendencies-g1-data">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">12-2 -500 vs +600 < Foes</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">2-11 of $ATS Ls -7 > pts</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">11-2 Ou +500 Ø W 7 > pts</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;">2-12 oU Doggies vs +500</h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>2-11 of $ATS Ls -7 > pts</h6>
+                <div id="broncos-tendencies-g2-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
-                    <h6>11-2 Ou +500 Ø W 7 > pts</h6>
+                <div id="broncos-tendencies-g3-data" style="display: none;">
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
+                    <div class="tendecies-score-data-flex" style="justify-content: center;">
+                        <h6 style="height:20px;"></h6>
+                    </div>
                 </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 3px 0px;">
-                    <h6>2-12 oU Doggies vs +500</h6>
-                </div>
-            </div>
-            
-            <div style="flex: 0.3;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; margin-bottom: 0px !important;">
-                    <h6>2025 RESULTS</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G1</h6>
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G2</h6>
-                    <h6 style="justify-content: center; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; transition: all 0.3s ease;">G3</h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>                   
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px; padding: 2px 0px;">
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center; gap: 10px;">
-                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                    <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                </div>
-            </div>
-        </div>
-        @else
-        <div class="locked-content" style="cursor: pointer;width: 59%;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-            <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
-                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 16px;">🔒</span>
-                    <span>Login Required</span>
-                </h6>
-            </div>
-            <!-- G1, G2, G3 Columns -->
-            <div style="display: flex; gap: 20px;">
-                <!-- G1 Column -->
-                <div style="flex: 1;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                @else
+                <div class="locked-content" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; padding: 5px 0px;">
                         <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                        <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                    <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                        <h6 style="color: #6c757d; margin: 0;">tendencies</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                        <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+                @endauth
+            </div>
+
+            @auth
+            <div class="nfl-broncos-results-col">
+                <div class="outline-tendencies nfl-broncos-g-header-box" style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 5px;">
+                    <div class="tendecies-score-data-flex broncos-g1-header nfl-broncos-g-tab is-active" role="button" tabindex="0" aria-pressed="true" onclick="toggleColumnsBroncos('g1')">
+                        <h6>G1</h6>
                     </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
-                        <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                    <div class="tendecies-score-data-flex broncos-g2-header nfl-broncos-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsBroncos('g2')">
+                        <h6>G2</h6>
+                    </div>
+                    <div class="tendecies-score-data-flex broncos-g3-header nfl-broncos-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsBroncos('g3')">
+                        <h6>G3</h6>
+                    </div>
+                </div>
+
+                <div class="nfl-broncos-g-tabs">
+                    <div id="broncos-g1-column">
+                        <div id="broncos-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g1-data-4" class="tendecies-score-data-flex" style="justify-content: center;">
+                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+
+                    <div id="broncos-g2-column" class="is-hidden">
+                        <div id="broncos-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g2-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                    </div>
+
+                    <div id="broncos-g3-column" class="is-hidden">
+                        <div id="broncos-g3-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
+                        <div id="broncos-g3-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
+                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
+                        </div>
                     </div>
                 </div>
             </div>
+            @else
+            <div class="locked-content nfl-broncos-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">G1 / G2 / G3</h6>
+                </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+            </div>
+            @endauth
         </div>
-        @endauth
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BRONCOS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6
+                data-nfl-mode-label
+                data-label-su="BRONCOS SU RESULTS VS ALL FOES SINCE 2021"
+                data-label-ats="BRONCOS ATS RESULTS VS ALL FOES SINCE 2021"
+                data-label-ou="BRONCOS OU RESULTS VS ALL FOES SINCE 2021">BRONCOS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -701,8 +1094,62 @@ document.addEventListener('DOMContentLoaded', function() {
 ])
 </div>
 
+<script>
+function toggleColumnsBroncos(selectedColumn) {
+    const columns = {
+        g1: document.getElementById('broncos-g1-column'),
+        g2: document.getElementById('broncos-g2-column'),
+        g3: document.getElementById('broncos-g3-column'),
+    };
+    const rows = {
+        g1: [
+            document.getElementById('broncos-g1-data'),
+            document.getElementById('broncos-g1-data-2'),
+            document.getElementById('broncos-g1-data-3'),
+            document.getElementById('broncos-g1-data-4'),
+        ],
+        g2: [
+            document.getElementById('broncos-g2-data'),
+            document.getElementById('broncos-g2-data-2'),
+            document.getElementById('broncos-g2-data-3'),
+            document.getElementById('broncos-g2-data-4'),
+        ],
+        g3: [
+            document.getElementById('broncos-g3-data'),
+            document.getElementById('broncos-g3-data-2'),
+            document.getElementById('broncos-g3-data-3'),
+            document.getElementById('broncos-g3-data-4'),
+        ],
+    };
+    const tendencies = {
+        g1: document.getElementById('broncos-tendencies-g1-data'),
+        g2: document.getElementById('broncos-tendencies-g2-data'),
+        g3: document.getElementById('broncos-tendencies-g3-data'),
+    };
+    const tabs = {
+        g1: document.querySelector('.broncos-g1-header'),
+        g2: document.querySelector('.broncos-g2-header'),
+        g3: document.querySelector('.broncos-g3-header'),
+    };
+    const keys = ['g1', 'g2', 'g3'];
+    if (keys.indexOf(selectedColumn) === -1) return;
 
+    keys.forEach(function (key) {
+        const on = key === selectedColumn;
+        if (columns[key]) columns[key].classList.toggle('is-hidden', !on);
+        (rows[key] || []).forEach(function (el) {
+            if (el) el.style.display = on ? 'flex' : 'none';
+        });
+        if (tendencies[key]) tendencies[key].style.display = on ? 'block' : 'none';
+        if (tabs[key]) {
+            tabs[key].classList.toggle('is-active', on);
+            tabs[key].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    });
+}
 
-
-
+document.addEventListener('DOMContentLoaded', function () {
+    toggleColumnsBroncos('g1');
+});
+</script>
 
