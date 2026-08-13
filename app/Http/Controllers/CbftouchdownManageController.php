@@ -1329,7 +1329,9 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        // ajax() alone only catches X-Requested-With; a plain fetch() posting JSON
+        // sets neither that nor Accept, and would otherwise get an HTML redirect.
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Tendencies updated successfully!']);
         }
 

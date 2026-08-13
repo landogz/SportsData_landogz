@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Models\Teams;
@@ -8,10 +9,28 @@ use Illuminate\Support\Facades\DB;
 
 class ProxyController extends Controller
 {
-    public function fetchData()
+    /** Card sets the featured API exposes. Anything else falls back to recent. */
+    private const FEATURED_STATUSES = ['recent', 'previous'];
+
+    /**
+     * Featured endpoint. Override with FEATURED_API_URL in .env to point at a
+     * different host (e.g. http://test.sdxperts.com/api/get_featuredv2) without
+     * a code change.
+     */
+    private const FEATURED_URL_DEFAULT = 'https://devexperts.sportsdataodds.com/api/get_featuredv2';
+
+    public function fetchData(Request $request)
     {
-        $targetUrl = 'https://devexperts.sportsdataodds.com/api/get_featured?req_from=odds';
-        
+        // ?status=recent (default) | previous — whitelisted so the value can't be
+        // used to reshape the upstream query string.
+        $status = strtolower(trim((string) $request->query('status', 'recent')));
+        if (! in_array($status, self::FEATURED_STATUSES, true)) {
+            $status = 'recent';
+        }
+
+        $base = rtrim((string) env('FEATURED_API_URL', self::FEATURED_URL_DEFAULT), '?&');
+        $targetUrl = $base.'?req_from=odds&status='.$status;
+
         // Use Laravel's HTTP client to fetch data
         $response = Http::get($targetUrl);
 
@@ -19,6 +38,17 @@ class ProxyController extends Controller
         if ($response->successful()) {
             // Decode JSON data into PHP array
             $decodedData = $response->json();
+
+            // The upstream answers 200 with {"error": "..."} when it has no
+            // cards for this status. Surface that instead of handing the page a
+            // body it will read as response[0] and render blank.
+            if (is_array($decodedData) && isset($decodedData['error'])) {
+                return response()->json([
+                    'error' => $decodedData['error'],
+                    'status' => $status,
+                    'endpoint' => $base,
+                ], 502);
+            }
 
             // Resolve each team's logo from the local `teams` table (by team_id),
             // falling back to the external API's folder+image path when a team
@@ -137,9 +167,9 @@ class ProxyController extends Controller
                 ->join('teams', 'odds.team_id', '=', 'teams.team_id')
                 ->where('odds.sport_id', $sportId)
                 ->where('odds.league_id', $leagueId)
-                ->where(function($query) use ($today, $todayFormatted) {
+                ->where(function ($query) use ($today, $todayFormatted) {
                     $query->where('odds.event_date', $today)
-                          ->orWhere('odds.event_date', $todayFormatted);
+                        ->orWhere('odds.event_date', $todayFormatted);
                 })
                 ->select('odds.*', 'teams.team_abbreviation', 'teams.team_name', 'teams.logo')
                 ->orderBy('odds.event_id')
@@ -201,7 +231,6 @@ class ProxyController extends Controller
                     'formatted_games' => count($formattedGames)
                 ]
             ]);
-
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,

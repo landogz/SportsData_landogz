@@ -80,6 +80,14 @@ return [
         // Used for ROI on capital (~$290K style) from spotlight_alltime daily picks
         'avg_risk_per_pick' => 110,
     ],
+    'kpi' => [
+        // Energy/Pleasure panel. risk, actual and roi are computed from the
+        // spotlight rows; "potential" has no source in the data, so it is
+        // expressed as a multiple of risk. Adjust once the intended
+        // definition is confirmed.
+        'potential_multiplier' => 1.2926,
+        'window_days' => 7,
+    ],
     'purchase_special' => [
         'title' => 'Purchase Special',
         'product' => 'Marquee',

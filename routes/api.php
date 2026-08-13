@@ -25,3 +25,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get('/mlb/poll', [App\Http\Controllers\Mlb2026Controller::class, 'poll']);
 Route::get('/mlb/snapshot', [App\Http\Controllers\Mlb2026Controller::class, 'snapshot']);
 Route::get('/mlb/matrix-snapshot', [App\Http\Controllers\MLBmins::class, 'matrixSnapshot']);
+
+/* SDX Schedule Book — current-quarter game selection (3 games for the quarter in play). */
+Route::post('/cfb/schedule-quarter', [App\Http\Controllers\CfbScheduleQuarterController::class, 'fromPayload']);
+Route::get('/cfb/schedule-quarter/{teamId}', [App\Http\Controllers\CfbScheduleQuarterController::class, 'forTeam'])
+    ->whereNumber('teamId');

@@ -857,7 +857,28 @@ $teamStats[$teamName] = $baseQuery
         $cfbHeaderWingsData[$fileKey] = $categories->get($categoryName);
     }
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData'));
+    // Admin-managed Q3 tendencies (/cfb4/{id}/edit-tendencies writes cfb4s.Gdata).
+    // Shape: {g1|g2|g3: [ {description, image_url, active} ]}. Cards fall back to
+    // their hardcoded lines when a team has no row or the descriptions are blank.
+    $tendenciesData = [];
+    $gRows = DB::table('cfb4s')
+        ->where('game', 'today')
+        ->whereNotNull('Gdata')
+        ->where('Gdata', '<>', '')
+        ->pluck('Gdata', 'team_id');
+
+    foreach ($teamIds as $teamName => $teamId) {
+        $tendenciesData[$teamName] = null;
+        if (! isset($gRows[$teamId])) {
+            continue;
+        }
+        $decoded = json_decode($gRows[$teamId], true);
+        if (is_array($decoded) && isset($decoded['g1']) && is_array($decoded['g1'])) {
+            $tendenciesData[$teamName] = $decoded;
+        }
+    }
+
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData'));
     }
 
     public function index2024(){
