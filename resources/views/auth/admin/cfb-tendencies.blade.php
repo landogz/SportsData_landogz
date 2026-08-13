@@ -177,7 +177,14 @@ function saveTendRow(btn) {
 
     fetch('{{ route("cfbTendencies.update") }}', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': data._token },
+        headers: {
+            'Content-Type': 'application/json',
+            // Without these the controller's $request->ajax() is false and it
+            // answers with a 302 redirect (HTML), which r.json() then chokes on.
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRF-TOKEN': data._token
+        },
         body: JSON.stringify(data)
     })
     .then(r => r.json())

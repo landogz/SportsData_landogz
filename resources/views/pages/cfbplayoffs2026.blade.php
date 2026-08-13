@@ -838,14 +838,14 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2026.one-every-division-cfb')
         </div>
-       @include('pages.sub-tables-cfb-2026.TEXAS', ['weather' => $weatherData['TEXAS'],
-       'games'   => $games['TEXAS'],'teamStats' => $teamStats['TEXAS'],'situational' => $situational['TEXAS'] ?? [], 'injuries' => $injuriesData['TEXAS'] ?? null, 'margins' => $marginsData['TEXAS'] ?? []])
+       @include('pages.sub-tables-cfb-2026.TEXAS',['weather' => $weatherData['TEXAS'],
+       'games'   => $games['TEXAS'],'teamStats' => $teamStats['TEXAS'],'situational' => $situational['TEXAS'] ?? [], 'injuries' => $injuriesData['TEXAS'] ?? null, 'margins' => $marginsData['TEXAS'] ?? [], 'tendencies' => $tendenciesData['TEXAS'] ?? null])
         @include('pages.sub-tables-cfb-2026.PENN-ST',['data' => $weatherData['PENN-ST'],
-       'games'   => $games['PENN-ST'],'teamStats' => $teamStats['PENN-ST'],'situational' => $situational['PENN-ST'] ?? [], 'injuries' => $injuriesData['PENN-ST'] ?? null, 'margins' => $marginsData['PENN-ST'] ?? []])
+       'games'   => $games['PENN-ST'],'teamStats' => $teamStats['PENN-ST'],'situational' => $situational['PENN-ST'] ?? [], 'injuries' => $injuriesData['PENN-ST'] ?? null, 'margins' => $marginsData['PENN-ST'] ?? [], 'tendencies' => $tendenciesData['PENN-ST'] ?? null])
         @include('pages.sub-tables-cfb-2026.GEORGIA',['data' => $weatherData['GEORGIA'],
-       'games'   => $games['GEORGIA'],'teamStats' => $teamStats['GEORGIA'],'situational' => $situational['GEORGIA'] ?? [], 'injuries' => $injuriesData['GEORGIA'] ?? null, 'margins' => $marginsData['GEORGIA'] ?? []])
+       'games'   => $games['GEORGIA'],'teamStats' => $teamStats['GEORGIA'],'situational' => $situational['GEORGIA'] ?? [], 'injuries' => $injuriesData['GEORGIA'] ?? null, 'margins' => $marginsData['GEORGIA'] ?? [], 'tendencies' => $tendenciesData['GEORGIA'] ?? null])
         @include('pages.sub-tables-cfb-2026.OHIO-STATE',['data' => $weatherData['OHIO-STATE'],
-       'games'   => $games['OHIO-STATE'],'teamStats' => $teamStats['OHIO-STATE'],'situational' => $situational['OHIO-STATE'] ?? [], 'injuries' => $injuriesData['OHIO-STATE'] ?? null, 'margins' => $marginsData['OHIO-STATE'] ?? []])  
+       'games'   => $games['OHIO-STATE'],'teamStats' => $teamStats['OHIO-STATE'],'situational' => $situational['OHIO-STATE'] ?? [], 'injuries' => $injuriesData['OHIO-STATE'] ?? null, 'margins' => $marginsData['OHIO-STATE'] ?? [], 'tendencies' => $tendenciesData['OHIO-STATE'] ?? null])  
 
 
 
@@ -855,13 +855,13 @@
 
         
         @include('pages.sub-tables-cfb-2026.CLEMSON',['data' => $weatherData['CLEMSON'],
-       'games'   => $games['CLEMSON'],'teamStats' => $teamStats['CLEMSON'],'situational' => $situational['CLEMSON'] ?? [], 'injuries' => $injuriesData['CLEMSON'] ?? null, 'margins' => $marginsData['CLEMSON'] ?? []])
+       'games'   => $games['CLEMSON'],'teamStats' => $teamStats['CLEMSON'],'situational' => $situational['CLEMSON'] ?? [], 'injuries' => $injuriesData['CLEMSON'] ?? null, 'margins' => $marginsData['CLEMSON'] ?? [], 'tendencies' => $tendenciesData['CLEMSON'] ?? null])
         @include('pages.sub-tables-cfb-2026.LSU',['data' => $weatherData['LSU'],
-       'games'   => $games['LSU'],'teamStats' => $teamStats['LSU'],'situational' => $situational['LSU'] ?? [], 'injuries' => $injuriesData['LSU'] ?? null, 'margins' => $marginsData['LSU'] ?? []])
+       'games'   => $games['LSU'],'teamStats' => $teamStats['LSU'],'situational' => $situational['LSU'] ?? [], 'injuries' => $injuriesData['LSU'] ?? null, 'margins' => $marginsData['LSU'] ?? [], 'tendencies' => $tendenciesData['LSU'] ?? null])
         @include('pages.sub-tables-cfb-2026.MIAMI',['data' => $weatherData['MIAMI'],
-       'games'   => $games['MIAMI'],'teamStats' => $teamStats['MIAMI'],'situational' => $situational['MIAMI'] ?? [], 'injuries' => $injuriesData['MIAMI'] ?? null, 'margins' => $marginsData['MIAMI'] ?? []])
+       'games'   => $games['MIAMI'],'teamStats' => $teamStats['MIAMI'],'situational' => $situational['MIAMI'] ?? [], 'injuries' => $injuriesData['MIAMI'] ?? null, 'margins' => $marginsData['MIAMI'] ?? [], 'tendencies' => $tendenciesData['MIAMI'] ?? null])
         @include('pages.sub-tables-cfb-2026.NOTRE-DAME',['data' => $weatherData['NOTRE-DAME'],
-       'games'   => $games['NOTRE-DAME'],'teamStats' => $teamStats['NOTRE-DAME'],'situational' => $situational['NOTRE-DAME'] ?? [], 'injuries' => $injuriesData['NOTRE-DAME'] ?? null, 'margins' => $marginsData['NOTRE-DAME'] ?? []])
+       'games'   => $games['NOTRE-DAME'],'teamStats' => $teamStats['NOTRE-DAME'],'situational' => $situational['NOTRE-DAME'] ?? [], 'injuries' => $injuriesData['NOTRE-DAME'] ?? null, 'margins' => $marginsData['NOTRE-DAME'] ?? [], 'tendencies' => $tendenciesData['NOTRE-DAME'] ?? null])
 
       
 
@@ -872,13 +872,13 @@
 
         
         @include('pages.sub-tables-cfb-2026.ALABAMA',['data' => $weatherData['ALABAMA'],
-       'games'   => $games['ALABAMA'],'teamStats' => $teamStats['ALABAMA'],'situational' => $situational['ALABAMA'] ?? [], 'injuries' => $injuriesData['ALABAMA'] ?? null, 'margins' => $marginsData['ALABAMA'] ?? []])
+       'games'   => $games['ALABAMA'],'teamStats' => $teamStats['ALABAMA'],'situational' => $situational['ALABAMA'] ?? [], 'injuries' => $injuriesData['ALABAMA'] ?? null, 'margins' => $marginsData['ALABAMA'] ?? [], 'tendencies' => $tendenciesData['ALABAMA'] ?? null])
         @include('pages.sub-tables-cfb-2026.OREGON',['data' => $weatherData['OREGON'],
-       'games'   => $games['OREGON'],'teamStats' => $teamStats['OREGON'],'situational' => $situational['OREGON'] ?? [], 'injuries' => $injuriesData['OREGON'] ?? null, 'margins' => $marginsData['OREGON'] ?? []])
+       'games'   => $games['OREGON'],'teamStats' => $teamStats['OREGON'],'situational' => $situational['OREGON'] ?? [], 'injuries' => $injuriesData['OREGON'] ?? null, 'margins' => $marginsData['OREGON'] ?? [], 'tendencies' => $tendenciesData['OREGON'] ?? null])
         @include('pages.sub-tables-cfb-2026.SOUTH-CAROLINA',['data' => $weatherData['SOUTH-CAROLINA'],
-       'games'   => $games['SOUTH-CAROLINA'],'teamStats' => $teamStats['SOUTH-CAROLINA'],'situational' => $situational['SOUTH-CAROLINA'] ?? [], 'injuries' => $injuriesData['SOUTH-CAROLINA'] ?? null, 'margins' => $marginsData['SOUTH-CAROLINA'] ?? []])
+       'games'   => $games['SOUTH-CAROLINA'],'teamStats' => $teamStats['SOUTH-CAROLINA'],'situational' => $situational['SOUTH-CAROLINA'] ?? [], 'injuries' => $injuriesData['SOUTH-CAROLINA'] ?? null, 'margins' => $marginsData['SOUTH-CAROLINA'] ?? [], 'tendencies' => $tendenciesData['SOUTH-CAROLINA'] ?? null])
         @include('pages.sub-tables-cfb-2026.TEXAS-A-M',['data' => $weatherData['TEXAS-A-M'],
-       'games'   => $games['TEXAS-A-M'],'teamStats' => $teamStats['TEXAS-A-M'],'situational' => $situational['TEXAS-A-M'] ?? [], 'injuries' => $injuriesData['TEXAS-A-M'] ?? null, 'margins' => $marginsData['TEXAS-A-M'] ?? []])
+       'games'   => $games['TEXAS-A-M'],'teamStats' => $teamStats['TEXAS-A-M'],'situational' => $situational['TEXAS-A-M'] ?? [], 'injuries' => $injuriesData['TEXAS-A-M'] ?? null, 'margins' => $marginsData['TEXAS-A-M'] ?? [], 'tendencies' => $tendenciesData['TEXAS-A-M'] ?? null])
         
 
           <div class="column-span-every-division">
@@ -887,17 +887,17 @@
 
         
         @include('pages.sub-tables-cfb-2026.SMU',['data' => $weatherData['SMU'],
-       'games'   => $games['SMU'],'teamStats' => $teamStats['SMU'],'situational' => $situational['SMU'] ?? [], 'injuries' => $injuriesData['SMU'] ?? null, 'margins' => $marginsData['SMU'] ?? []])        
+       'games'   => $games['SMU'],'teamStats' => $teamStats['SMU'],'situational' => $situational['SMU'] ?? [], 'injuries' => $injuriesData['SMU'] ?? null, 'margins' => $marginsData['SMU'] ?? [], 'tendencies' => $tendenciesData['SMU'] ?? null])        
         @include('pages.sub-tables-cfb-2026.FLORIDA1',['data' => $weatherData['FLORIDA1'],
-       'games'   => $games['FLORIDA1'],'teamStats' => $teamStats['FLORIDA1'],'situational' => $situational['FLORIDA1'] ?? [], 'injuries' => $injuriesData['FLORIDA1'] ?? null, 'margins' => $marginsData['FLORIDA1'] ?? []])        
+       'games'   => $games['FLORIDA1'],'teamStats' => $teamStats['FLORIDA1'],'situational' => $situational['FLORIDA1'] ?? [], 'injuries' => $injuriesData['FLORIDA1'] ?? null, 'margins' => $marginsData['FLORIDA1'] ?? [], 'tendencies' => $tendenciesData['FLORIDA1'] ?? null])        
         @include('pages.sub-tables-cfb-2026.KANSAS-ST',['data' => $weatherData['KANSAS-ST'],
-       'games'   => $games['KANSAS-ST'],'teamStats' => $teamStats['KANSAS-ST'],'situational' => $situational['KANSAS-ST'] ?? [], 'injuries' => $injuriesData['KANSAS-ST'] ?? null, 'margins' => $marginsData['KANSAS-ST'] ?? []])
+       'games'   => $games['KANSAS-ST'],'teamStats' => $teamStats['KANSAS-ST'],'situational' => $situational['KANSAS-ST'] ?? [], 'injuries' => $injuriesData['KANSAS-ST'] ?? null, 'margins' => $marginsData['KANSAS-ST'] ?? [], 'tendencies' => $tendenciesData['KANSAS-ST'] ?? null])
         @include('pages.sub-tables-cfb-2026.MICHIGAN',['data' => $weatherData['MICHIGAN'],
-       'games'   => $games['MICHIGAN'],'teamStats' => $teamStats['MICHIGAN'],'situational' => $situational['MICHIGAN'] ?? [], 'injuries' => $injuriesData['MICHIGAN'] ?? null, 'margins' => $marginsData['MICHIGAN'] ?? []])
+       'games'   => $games['MICHIGAN'],'teamStats' => $teamStats['MICHIGAN'],'situational' => $situational['MICHIGAN'] ?? [], 'injuries' => $injuriesData['MICHIGAN'] ?? null, 'margins' => $marginsData['MICHIGAN'] ?? [], 'tendencies' => $tendenciesData['MICHIGAN'] ?? null])
         @include('pages.sub-tables-cfb-2026.BYU',['data' => $weatherData['BYU'],
-       'games'   => $games['BYU'],'teamStats' => $teamStats['BYU'],'situational' => $situational['BYU'] ?? [], 'injuries' => $injuriesData['BYU'] ?? null, 'margins' => $marginsData['BYU'] ?? []])
+       'games'   => $games['BYU'],'teamStats' => $teamStats['BYU'],'situational' => $situational['BYU'] ?? [], 'injuries' => $injuriesData['BYU'] ?? null, 'margins' => $marginsData['BYU'] ?? [], 'tendencies' => $tendenciesData['BYU'] ?? null])
         @include('pages.sub-tables-cfb-2026.ILLINOIS',['data' => $weatherData['ILLINOIS'],
-       'games'   => $games['ILLINOIS'],'teamStats' => $teamStats['ILLINOIS'],'situational' => $situational['ILLINOIS'] ?? [], 'injuries' => $injuriesData['ILLINOIS'] ?? null, 'margins' => $marginsData['ILLINOIS'] ?? []])
+       'games'   => $games['ILLINOIS'],'teamStats' => $teamStats['ILLINOIS'],'situational' => $situational['ILLINOIS'] ?? [], 'injuries' => $injuriesData['ILLINOIS'] ?? null, 'margins' => $marginsData['ILLINOIS'] ?? [], 'tendencies' => $tendenciesData['ILLINOIS'] ?? null])
 
         
         <div class="column-span-every-division">
@@ -906,17 +906,17 @@
 
         
         @include('pages.sub-tables-cfb-2026.IOWA',['data' => $weatherData['IOWA'],
-       'games'   => $games['IOWA'],'teamStats' => $teamStats['IOWA'],'situational' => $situational['IOWA'] ?? [], 'injuries' => $injuriesData['IOWA'] ?? null, 'margins' => $marginsData['IOWA'] ?? []])
+       'games'   => $games['IOWA'],'teamStats' => $teamStats['IOWA'],'situational' => $situational['IOWA'] ?? [], 'injuries' => $injuriesData['IOWA'] ?? null, 'margins' => $marginsData['IOWA'] ?? [], 'tendencies' => $tendenciesData['IOWA'] ?? null])
         @include('pages.sub-tables-cfb-2026.MISSOURI',['data' => $weatherData['MISSOURI'],
-       'games'   => $games['MISSOURI'],'teamStats' => $teamStats['MISSOURI'],'situational' => $situational['MISSOURI'] ?? [], 'injuries' => $injuriesData['MISSOURI'] ?? null, 'margins' => $marginsData['MISSOURI'] ?? []])
+       'games'   => $games['MISSOURI'],'teamStats' => $teamStats['MISSOURI'],'situational' => $situational['MISSOURI'] ?? [], 'injuries' => $injuriesData['MISSOURI'] ?? null, 'margins' => $marginsData['MISSOURI'] ?? [], 'tendencies' => $tendenciesData['MISSOURI'] ?? null])
         @include('pages.sub-tables-cfb-2026.OKLAHOMA',['data' => $weatherData['OKLAHOMA'],
-       'games'   => $games['OKLAHOMA'],'teamStats' => $teamStats['OKLAHOMA'],'situational' => $situational['OKLAHOMA'] ?? [], 'injuries' => $injuriesData['OKLAHOMA'] ?? null, 'margins' => $marginsData['OKLAHOMA'] ?? []])
+       'games'   => $games['OKLAHOMA'],'teamStats' => $teamStats['OKLAHOMA'],'situational' => $situational['OKLAHOMA'] ?? [], 'injuries' => $injuriesData['OKLAHOMA'] ?? null, 'margins' => $marginsData['OKLAHOMA'] ?? [], 'tendencies' => $tendenciesData['OKLAHOMA'] ?? null])
         @include('pages.sub-tables-cfb-2026.AUBURN',['data' => $weatherData['AUBURN'],
-       'games'   => $games['AUBURN'],'teamStats' => $teamStats['AUBURN'],'situational' => $situational['AUBURN'] ?? [], 'injuries' => $injuriesData['AUBURN'] ?? null, 'margins' => $marginsData['AUBURN'] ?? []])
+       'games'   => $games['AUBURN'],'teamStats' => $teamStats['AUBURN'],'situational' => $situational['AUBURN'] ?? [], 'injuries' => $injuriesData['AUBURN'] ?? null, 'margins' => $marginsData['AUBURN'] ?? [], 'tendencies' => $tendenciesData['AUBURN'] ?? null])
         @include('pages.sub-tables-cfb-2026.USC',['data' => $weatherData['USC'],
-       'games'   => $games['USC'],'teamStats' => $teamStats['USC'],'situational' => $situational['USC'] ?? [], 'injuries' => $injuriesData['USC'] ?? null, 'margins' => $marginsData['USC'] ?? []])
+       'games'   => $games['USC'],'teamStats' => $teamStats['USC'],'situational' => $situational['USC'] ?? [], 'injuries' => $injuriesData['USC'] ?? null, 'margins' => $marginsData['USC'] ?? [], 'tendencies' => $tendenciesData['USC'] ?? null])
         @include('pages.sub-tables-cfb-2026.ARIZONA-STATE',['data' => $weatherData['ARIZONA-STATE'],
-       'games'   => $games['ARIZONA-STATE'],'teamStats' => $teamStats['ARIZONA-STATE'],'situational' => $situational['ARIZONA-STATE'] ?? [], 'injuries' => $injuriesData['ARIZONA-STATE'] ?? null, 'margins' => $marginsData['ARIZONA-STATE'] ?? []])
+       'games'   => $games['ARIZONA-STATE'],'teamStats' => $teamStats['ARIZONA-STATE'],'situational' => $situational['ARIZONA-STATE'] ?? [], 'injuries' => $injuriesData['ARIZONA-STATE'] ?? null, 'margins' => $marginsData['ARIZONA-STATE'] ?? [], 'tendencies' => $tendenciesData['ARIZONA-STATE'] ?? null])
 
         <!-- <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2026.six-every-division-cfb')
@@ -925,18 +925,18 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2026.six-every-division-cfb')
         </div>
-        @include('pages.sub-tables-cfb-2026.OLE-MISS', ['data' => $weatherData['OLE-MISS'],
-       'games'   => $games['OLE-MISS'],'teamStats' => $teamStats['OLE-MISS'],'situational' => $situational['OLE-MISS'] ?? [], 'injuries' => $injuriesData['OLE-MISS'] ?? null, 'margins' => $marginsData['OLE-MISS'] ?? []])
-        @include('pages.sub-tables-cfb-2026.INDIANA', ['data' => $weatherData['INDIANA'],
-       'games'   => $games['INDIANA'],'teamStats' => $teamStats['INDIANA'],'situational' => $situational['INDIANA'] ?? [], 'injuries' => $injuriesData['INDIANA'] ?? null, 'margins' => $marginsData['INDIANA'] ?? []])
-        @include('pages.sub-tables-cfb-2026.TEXAS-TECH', ['data' => $weatherData['TEXAS-TECH'],
-       'games'   => $games['TEXAS-TECH'],'teamStats' => $teamStats['TEXAS-TECH'],'situational' => $situational['TEXAS-TECH'] ?? [], 'injuries' => $injuriesData['TEXAS-TECH'] ?? null, 'margins' => $marginsData['TEXAS-TECH'] ?? []])
-        @include('pages.sub-tables-cfb-2026.UNLV', ['data' => $weatherData['UNLV'],
-       'games'   => $games['UNLV'],'teamStats' => $teamStats['UNLV'],'situational' => $situational['UNLV'] ?? [], 'injuries' => $injuriesData['UNLV'] ?? null, 'margins' => $marginsData['UNLV'] ?? []])
-        @include('pages.sub-tables-cfb-2026.MEMPHIS', ['data' => $weatherData['MEMPHIS'],
-       'games'   => $games['MEMPHIS'],'teamStats' => $teamStats['MEMPHIS'],'situational' => $situational['MEMPHIS'] ?? [], 'injuries' => $injuriesData['MEMPHIS'] ?? null, 'margins' => $marginsData['MEMPHIS'] ?? []])
-        @include('pages.sub-tables-cfb-2026.GEORGIA-TECH', ['data' => $weatherData['GEORGIA-TECH'],
-       'games'   => $games['GEORGIA-TECH'],'teamStats' => $teamStats['GEORGIA-TECH'],'situational' => $situational['GEORGIA-TECH'] ?? [], 'injuries' => $injuriesData['GEORGIA-TECH'] ?? null, 'margins' => $marginsData['GEORGIA-TECH'] ?? []])
+        @include('pages.sub-tables-cfb-2026.OLE-MISS',['data' => $weatherData['OLE-MISS'],
+       'games'   => $games['OLE-MISS'],'teamStats' => $teamStats['OLE-MISS'],'situational' => $situational['OLE-MISS'] ?? [], 'injuries' => $injuriesData['OLE-MISS'] ?? null, 'margins' => $marginsData['OLE-MISS'] ?? [], 'tendencies' => $tendenciesData['OLE-MISS'] ?? null])
+        @include('pages.sub-tables-cfb-2026.INDIANA',['data' => $weatherData['INDIANA'],
+       'games'   => $games['INDIANA'],'teamStats' => $teamStats['INDIANA'],'situational' => $situational['INDIANA'] ?? [], 'injuries' => $injuriesData['INDIANA'] ?? null, 'margins' => $marginsData['INDIANA'] ?? [], 'tendencies' => $tendenciesData['INDIANA'] ?? null])
+        @include('pages.sub-tables-cfb-2026.TEXAS-TECH',['data' => $weatherData['TEXAS-TECH'],
+       'games'   => $games['TEXAS-TECH'],'teamStats' => $teamStats['TEXAS-TECH'],'situational' => $situational['TEXAS-TECH'] ?? [], 'injuries' => $injuriesData['TEXAS-TECH'] ?? null, 'margins' => $marginsData['TEXAS-TECH'] ?? [], 'tendencies' => $tendenciesData['TEXAS-TECH'] ?? null])
+        @include('pages.sub-tables-cfb-2026.UNLV',['data' => $weatherData['UNLV'],
+       'games'   => $games['UNLV'],'teamStats' => $teamStats['UNLV'],'situational' => $situational['UNLV'] ?? [], 'injuries' => $injuriesData['UNLV'] ?? null, 'margins' => $marginsData['UNLV'] ?? [], 'tendencies' => $tendenciesData['UNLV'] ?? null])
+        @include('pages.sub-tables-cfb-2026.MEMPHIS',['data' => $weatherData['MEMPHIS'],
+       'games'   => $games['MEMPHIS'],'teamStats' => $teamStats['MEMPHIS'],'situational' => $situational['MEMPHIS'] ?? [], 'injuries' => $injuriesData['MEMPHIS'] ?? null, 'margins' => $marginsData['MEMPHIS'] ?? [], 'tendencies' => $tendenciesData['MEMPHIS'] ?? null])
+        @include('pages.sub-tables-cfb-2026.GEORGIA-TECH',['data' => $weatherData['GEORGIA-TECH'],
+       'games'   => $games['GEORGIA-TECH'],'teamStats' => $teamStats['GEORGIA-TECH'],'situational' => $situational['GEORGIA-TECH'] ?? [], 'injuries' => $injuriesData['GEORGIA-TECH'] ?? null, 'margins' => $marginsData['GEORGIA-TECH'] ?? [], 'tendencies' => $tendenciesData['GEORGIA-TECH'] ?? null])
 
 
 

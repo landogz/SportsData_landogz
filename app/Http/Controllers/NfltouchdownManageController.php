@@ -1151,7 +1151,29 @@ $teamStats[$teamName] = $baseQuery
             $headerWingsData[$fileKey] = $divisions->get($divisionName);
         }
 
-        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData'));
+        // Admin-managed Q2 tendencies (/nfl4/{id}/edit-tendencies writes nfl4s.Gdata).
+        // Shape: {g1|g2|g3: [ {description, image_url, active} x4 ]}. The four
+        // descriptions are the tendency lines; g1/g2/g3 differ only by result
+        // icon. Teams with no row keep whatever their blade hardcodes.
+        $tendenciesData = [];
+        $gRows = DB::table('nfl4s')
+            ->where('game', 'today')
+            ->whereNotNull('Gdata')
+            ->where('Gdata', '<>', '')
+            ->pluck('Gdata', 'team_id');
+
+        foreach ($teamIds as $teamName => $teamId) {
+            $tendenciesData[$teamName] = null;
+            if (! isset($gRows[$teamId])) {
+                continue;
+            }
+            $decoded = json_decode($gRows[$teamId], true);
+            if (is_array($decoded) && isset($decoded['g1']) && is_array($decoded['g1'])) {
+                $tendenciesData[$teamName] = $decoded;
+            }
+        }
+
+        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData','tendenciesData'));
     }
 
     public function destroy(Request $request, $event_id)

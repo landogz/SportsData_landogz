@@ -777,7 +777,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
-    <div class="tendencies-purple-yellow-scarolina-wrapper"  style="margin-top:10px;">
+    
+@include('pages._game_tabs', [
+    'teamSlug'        => 'south-carolina',
+    'teamDisplayName' => 'South Carolina',
+    'teamId'          => 111,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+    'games'           => $games ?? [],
+    'accent'          => '#000000',
+])
+
+<div class="tendencies-purple-yellow-scarolina-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;"
                 data-cfb-mode-label
@@ -854,11 +865,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
-@include('pages._game_weather_btn', [
-    'teamSlug'        => 'south-carolina',
-    'teamDisplayName' => 'South Carolina',
-    'teamId'          => 111,
-])
 </div>
 
 <!--### purple-yellow-scarolina TABLE SOLID COLOR-->
@@ -890,27 +896,52 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>GAMECOCKS Q3<br>TENDENCIES</h6>
                 </div>
 
+                @php
+    // Admin-managed lines (cfb4s.Gdata via /cfb4/{id}/edit-tendencies);
+    // falls back to the text this card shipped with when blank.
+    $cfbTendFallback = [
+        'g1' => [
+            '8-1 both off Aw vs Revenge',
+            '1-8 both off DD Losses',
+            '8-0 vs 500+ aft scor\'d < 14 pts',
+        ],
+        'g2' => [
+            '',
+            '',
+            '',
+        ],
+    ];
+    $cfbTend = [];
+    foreach (['g1', 'g2'] as $gKey) {
+        $count = count($cfbTendFallback[$gKey]);
+        for ($i = 0; $i < $count; $i++) {
+            $d = $tendencies[$gKey][$i]['description'] ?? null;
+            $d = is_string($d) ? trim($d) : '';
+            $cfbTend[$gKey][$i] = $d !== '' ? $d : ($cfbTendFallback[$gKey][$i] ?? '');
+        }
+    }
+@endphp
                 <div id="south-tendencies-g1-data">
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">8-1 both off Aw vs Revenge</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][0] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">1-8 both off DD Losses</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][1] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">8-0 vs 500+ aft scor'd < 14 pts</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][2] ?? '' !!}</h6>
                         </div>
                 </div>
 
                 <div id="south-tendencies-g2-data" style="display: none;">
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][0] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][1] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][2] ?? '' !!}</h6>
                         </div>
                 </div>
             </div>
@@ -1118,13 +1149,8 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-@include('pages._game_insights_btn', [
-    'teamSlug'        => 'south-carolina',
-    'teamDisplayName' => 'South Carolina',
-    'teamId'          => 111,
-    'injuries'        => $injuries ?? null,
-    'margins'         => $margins ?? [],
-])
+{{-- Game Insights button removed: its injuries + synopsis content now lives
+     in the Weather|Injuries|Synopsis|Live Odds|Schedule tab strip above. --}}
 </div>
 
 

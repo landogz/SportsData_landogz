@@ -767,7 +767,18 @@ padding: 0px 5px !important;
         
         </tbody>
     </table>
-    <div class="tendencies-blue-wrapper" style="margin-top:10px;">
+    
+@include('pages._game_tabs', [
+    'teamSlug'        => 'alabama',
+    'teamDisplayName' => 'Alabama',
+    'teamId'          => 116,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+    'games'           => $games ?? [],
+    'accent'          => '#9F1C34',
+])
+
+<div class="tendencies-blue-wrapper" style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;"
                 data-cfb-mode-label
@@ -844,11 +855,6 @@ padding: 0px 5px !important;
         </div> 
    </div>
 
-@include('pages._game_weather_btn', [
-    'teamSlug'        => 'alabama',
-    'teamDisplayName' => 'Alabama',
-    'teamId'          => 116,
-])
 </div>
 
 <!--### BLUE TABLE SOLID COLOR-->
@@ -880,27 +886,52 @@ padding: 0px 5px !important;
                     <h6>ROLL TIDE Q3<br>TENDENCIES</h6>
                 </div>
 
+                @php
+    // Admin-managed lines (cfb4s.Gdata via /cfb4/{id}/edit-tendencies);
+    // falls back to the text this card shipped with when blank.
+    $cfbTendFallback = [
+        'g1' => [
+            '34-17 L51 ( 28-12 vs 500+ )',
+            '13-1 off Away vs 500+ Foes',
+            '',
+        ],
+        'g2' => [
+            '',
+            '',
+            '',
+        ],
+    ];
+    $cfbTend = [];
+    foreach (['g1', 'g2'] as $gKey) {
+        $count = count($cfbTendFallback[$gKey]);
+        for ($i = 0; $i < $count; $i++) {
+            $d = $tendencies[$gKey][$i]['description'] ?? null;
+            $d = is_string($d) ? trim($d) : '';
+            $cfbTend[$gKey][$i] = $d !== '' ? $d : ($cfbTendFallback[$gKey][$i] ?? '');
+        }
+    }
+@endphp
                 <div id="alabama-tendencies-g1-data">
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">34-17 L51 ( 28-12 vs 500+ )</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][0] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">13-1 off Away vs 500+ Foes</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][1] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][2] ?? '' !!}</h6>
                         </div>
                 </div>
 
                 <div id="alabama-tendencies-g2-data" style="display: none;">
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][0] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][1] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][2] ?? '' !!}</h6>
                         </div>
                 </div>
             </div>
@@ -1107,13 +1138,8 @@ padding: 0px 5px !important;
         </div>
     </div>
 
-@include('pages._game_insights_btn', [
-    'teamSlug'        => 'alabama',
-    'teamDisplayName' => 'Alabama',
-    'teamId'          => 116,
-    'injuries'        => $injuries ?? null,
-    'margins'         => $margins ?? [],
-])
+{{-- Game Insights button removed: its injuries + synopsis content now lives
+     in the Weather|Injuries|Synopsis|Live Odds|Schedule tab strip above. --}}
 </div>
 
 

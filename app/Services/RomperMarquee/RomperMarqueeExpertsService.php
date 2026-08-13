@@ -93,6 +93,95 @@ class RomperMarqueeExpertsService
         ];
     }
 
+    /**
+     * Rows for the "Today's Picks" list.
+     *
+     * Featured slot + sdx1..4, each with the capper's full name, the play title
+     * (short_desc / sdx{n}_position), the matchup and the streak badge.
+     * The money/trash icon and badge colour come from result{n} (win|loss),
+     * mirroring how the home page paints its result icons.
+     *
+     * @return list<array{name:string,title:string,matchup:string,badge:string,result:string}>
+     */
+    public function picks(): array
+    {
+        $f = $this->fetchFeatured();
+        if ($f === null) {
+            return [];
+        }
+
+        $rows = [];
+
+        $mainName = trim((string) ($f['EcapersName'] ?? ''));
+        if ($mainName !== '' && ! $this->looksLikeAds($mainName)) {
+            $rows[] = [
+                'name' => $mainName,
+                'title' => $this->firstLine((string) ($f['short_desc'] ?? '')),
+                'matchup' => $this->matchupFor($f, ''),
+                'badge' => trim((string) ($f['streak'] ?? '')),
+                'result' => strtolower(trim((string) ($f['result'] ?? ''))),
+            ];
+        }
+
+        for ($i = 1; $i <= 4; $i++) {
+            $name = trim(((string) ($f["sdx{$i}FirstName"] ?? '')).' '.((string) ($f["sdx{$i}LastName"] ?? '')));
+            if ($name === '') {
+                $name = trim((string) ($f["EcapersName{$i}"] ?? ''));
+            }
+            if ($name === '' || $this->looksLikeAds($name)) {
+                continue;
+            }
+
+            $rows[] = [
+                'name' => $name,
+                'title' => trim((string) ($f["sdx{$i}_position"] ?? '')),
+                'matchup' => $this->matchupFor($f, (string) $i),
+                'badge' => trim((string) ($f["sdx{$i}streak"] ?? '')),
+                'result' => strtolower(trim((string) ($f["result{$i}"] ?? ''))),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /** "away @ home" from away{n}location / home{n}location; '' when absent. */
+    private function matchupFor(array $f, string $n): string
+    {
+        $away = trim((string) ($f["away{$n}location"] ?? ''));
+        $home = trim((string) ($f["home{$n}location"] ?? ''));
+
+        if ($away === '' && $home === '') {
+            return '';
+        }
+        // some slots carry a sport name in both fields ("Basketball @ Basketball")
+        if ($away !== '' && strcasecmp($away, $home) === 0) {
+            return $away;
+        }
+
+        return trim($away.' @ '.$home, ' @');
+    }
+
+    /** short_desc arrives as HTML paragraphs; take the first meaningful line. */
+    private function firstLine(string $html): string
+    {
+        $text = preg_replace('/<[^>]+>/', "\n", $html);
+        foreach (preg_split('/\r?\n/', (string) $text) as $line) {
+            // \s misses the non-breaking spaces this feed uses, hence \x{00A0}
+            $line = html_entity_decode($line, ENT_QUOTES, 'UTF-8');
+            $line = trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $line));
+            if ($line !== '' && $line !== '[' && $line !== ']') {
+                return $line;
+            }
+        }
+
+        return '';
+    }
+
+    private function looksLikeAds(string $name): bool
+    {
+        return (bool) preg_match('/^ADS\d*$/i', trim($name));
+    }
+
     private function fetchFeatured(): ?array
     {
         try {

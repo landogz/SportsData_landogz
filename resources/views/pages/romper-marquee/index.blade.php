@@ -222,6 +222,12 @@
       </section>
     </div>
 
+    {{-- Today's Picks + Key Performance Indicators, below the marquee --}}
+    @include('pages.romper-marquee.partials.kpi-picks', [
+        'kpi' => $kpi ?? [],
+        'picks' => $picks ?? [],
+    ])
+
     @include('pages.romper-marquee.partials.badge-cards')
 
     <footer class="rm-authbar">

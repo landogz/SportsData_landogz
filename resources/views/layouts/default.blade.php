@@ -63,7 +63,9 @@
         <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
 
         <!-- nfltouchdown page stylesheet -->
-        <link rel="stylesheet" href="{{ asset('css/nfltouchdown2.css') }}">
+        {{-- ?v=<mtime> so edits to this file reach browsers instead of sitting behind
+     a cached copy. Updates automatically whenever the file changes. --}}
+<link rel="stylesheet" href="{{ asset('css/nfltouchdown2.css') }}?v={{ @filemtime(public_path('css/nfltouchdown2.css')) ?: 1 }}">
         <script src="{{ asset('js/jquery-3.6.0.min.js') }}"></script>
     </head>
 

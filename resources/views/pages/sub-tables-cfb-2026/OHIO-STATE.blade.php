@@ -783,7 +783,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
-    <div class="tendencies-purple-yellow-wrapper"  style="margin-top:10px;">
+    
+@include('pages._game_tabs', [
+    'teamSlug'        => 'ohio-state',
+    'teamDisplayName' => 'Ohio State',
+    'teamId'          => 56,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+    'games'           => $games ?? [],
+    'accent'          => '#CD1446',
+])
+
+<div class="tendencies-purple-yellow-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;"
                 data-cfb-mode-label
@@ -860,11 +871,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
-@include('pages._game_weather_btn', [
-    'teamSlug'        => 'ohio-state',
-    'teamDisplayName' => 'Ohio State',
-    'teamId'          => 56,
-])
 </div>
 
 <!--### purple-yellow TABLE SOLID COLOR-->
@@ -896,27 +902,52 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>BUCKEYES Q3<br>TENDENCIES</h6>
                 </div>
 
+                @php
+    // Admin-managed lines (cfb4s.Gdata via /cfb4/{id}/edit-tendencies);
+    // falls back to the text this card shipped with when blank.
+    $cfbTendFallback = [
+        'g1' => [
+            'RFs: -21 < 6-1 • -21 > 0-10',
+            '22-9 off Under Results',
+            '1-8 oU off $AFW vs Revenge',
+        ],
+        'g2' => [
+            '',
+            '',
+            '',
+        ],
+    ];
+    $cfbTend = [];
+    foreach (['g1', 'g2'] as $gKey) {
+        $count = count($cfbTendFallback[$gKey]);
+        for ($i = 0; $i < $count; $i++) {
+            $d = $tendencies[$gKey][$i]['description'] ?? null;
+            $d = is_string($d) ? trim($d) : '';
+            $cfbTend[$gKey][$i] = $d !== '' ? $d : ($cfbTendFallback[$gKey][$i] ?? '');
+        }
+    }
+@endphp
                 <div id="ohio-tendencies-g1-data">
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">RFs: -21 < 6-1 • -21 > 0-10</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][0] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">22-9 off Under Results</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][1] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">1-8 oU off $AFW vs Revenge</h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g1'][2] ?? '' !!}</h6>
                         </div>
                 </div>
 
                 <div id="ohio-tendencies-g2-data" style="display: none;">
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][0] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][1] ?? '' !!}</h6>
                         </div>
                         <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
+                            <h6 style="height:20px;">{!! $cfbTend['g2'][2] ?? '' !!}</h6>
                         </div>
                 </div>
             </div>
@@ -1128,13 +1159,8 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-@include('pages._game_insights_btn', [
-    'teamSlug'        => 'ohio-state',
-    'teamDisplayName' => 'Ohio State',
-    'teamId'          => 56,
-    'injuries'        => $injuries ?? null,
-    'margins'         => $margins ?? [],
-])
+{{-- Game Insights button removed: its injuries + synopsis content now lives
+     in the Weather|Injuries|Synopsis|Live Odds|Schedule tab strip above. --}}
 </div>
 
 

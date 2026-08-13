@@ -9,13 +9,7 @@ class ComputeRevengeFlags extends Command
 {
     protected $signature = 'compute:revenge-flags {--league= : 1=NFL, 2=CFB, omit for both} {--season= : e.g. 2025, omit for all}';
 
-    protected $description = 'Auto-assign RVNG column (Y1/N1/Z) on upcoming_events based on prior meetings';
-
-    /**
-     * The 4D team's manual RVNG convention resets after this many seasons —
-     * a prior meeting older than this no longer counts as revenge context.
-     */
-    private const MAX_SEASONS_BACK = 3;
+    protected $description = 'Auto-assign RVNG column (Y<n>/N<n>/Z0) on upcoming_events based on prior meetings';
 
     public function handle(): int
     {
@@ -103,11 +97,16 @@ class ComputeRevengeFlags extends Command
 
             $seasonsBack = $priorSu !== null ? $this->seasonDiff($row->season, $priorSeason) : null;
 
-            // Matches the 4D team's manual convention: a meeting more than
-            // 3 seasons back no longer counts as revenge context — treated
-            // the same as no prior meeting at all.
-            if ($priorSu === null || $seasonsBack > self::MAX_SEASONS_BACK) {
-                $rvng = 'Z';
+            // Convention taken from the 4D team's authored schedule
+            // (docs/samples/cfb-2026/CFB_2026Claude_schedule.txt):
+            //   Y<n> = this team LOST the last meeting, n seasons back — out for revenge
+            //   N<n> = this team WON it — the opponent is the one seeking revenge
+            //   Z0   = the two have never met
+            // The paired rows of a game are always Y<n>/N<n> with the same n, or
+            // Z0/Z0. There is NO age cutoff: that file carries gaps as large as 18
+            // seasons, so an old meeting still counts as revenge context.
+            if ($priorSu === null) {
+                $rvng = 'Z0';
             } else {
                 $prefix = ($priorSu === 'L') ? 'Y' : 'N';
                 $rvng = $prefix . ($seasonsBack > 0 ? $seasonsBack : '1');
