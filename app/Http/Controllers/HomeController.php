@@ -295,4 +295,15 @@ if ($fourcoreprofit > 0) {
         
         return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCounts','sdxlossCounts','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominsport','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit','homeSettings','teamData'));
     }
+
+    /**
+     * /homev2 — work-in-progress home page (featured TODAY/YDAY card-set tabs).
+     *
+     * Same data as index(); only the view differs, so the two pages cannot
+     * drift apart as the home query changes.
+     */
+    public function indexV2()
+    {
+        return view('pages.homev2', $this->index()->getData());
+    }
 }
