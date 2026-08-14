@@ -80,43 +80,9 @@
     margin-right: unset;
 }
 .banner .banner-content .banner-button ul li a {
-
+    
     margin: 10px 20px;
 }
-}
-
-/* ── Featured card-set tabs (recent / previous) ───────────────────── */
-.sdx-status-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin: 0 0 14px;
-}
-.sdx-status-tab {
-    appearance: none;
-    -webkit-appearance: none;
-    background: #fff;
-    border: 1px solid #d6dae0;
-    border-radius: 999px;
-    padding: 7px 22px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .02em;
-    color: #56606e;
-    cursor: pointer;
-    transition: background .15s ease, color .15s ease, border-color .15s ease;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-}
-.sdx-status-tab:hover { border-color: #f26522; color: #f26522; }
-.sdx-status-tab.is-active {
-    background: #f26522;
-    border-color: #f26522;
-    color: #fff;
-}
-.sdx-status-tab[disabled] { opacity: .55; cursor: default; }
-@media (max-width: 767px) {
-    .sdx-status-tab { padding: 6px 16px; font-size: 12px; }
 }
 
 </style>
@@ -220,15 +186,6 @@
 
 				
 	        </div>
-			{{-- Card-set switcher: recent (today's board) vs previous --}}
-			<div class="sdx-status-tabs" role="tablist" aria-label="Featured card set">
-				{{-- labels are display-only; data-sdx-status stays recent/previous
-					 because those are the upstream API values --}}
-				<button type="button" class="sdx-status-tab is-active" role="tab"
-						aria-selected="true" data-sdx-status="recent">TODAY</button>
-				<button type="button" class="sdx-status-tab" role="tab"
-						aria-selected="false" data-sdx-status="previous">YDAY</button>
-			</div>
 			<div style="text-align:center;" id="featured_loading"></div>
 			<div class="row"  id="featured">
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6">
@@ -1890,15 +1847,9 @@ function formatDateToMMDD(dateString) {
 			}
 		}
 
-		// Wrapped so the recent/previous tabs can re-run it with a different
-		// card set. Exposed on window because the tab handler is bound outside
-		// this scope.
-		window.sdxLoadFeatured = function (status) {
-		var sdxStatus = (status === 'previous') ? 'previous' : 'recent';
 		$.ajax({
 		    url: '/fetch-data',
 		    type: 'GET',
-		    data: { status: sdxStatus },
     		dataType: 'json', // expected data type of the response
 		    success: function(response) {
 				// Assuming response is an array with one item
@@ -2006,13 +1957,10 @@ function formatDateToMMDD(dateString) {
 				}); 
 
 
-				// `!= null` catches both null and undefined. Without it a null
-				// result passes `!== ''`, hides Y Day and paints a broken
-				// <img src="/img/adds/">, leaving the cell blank.
-				if (data.result !== '' && data.result != null) {
+				if (data.result !== '') {
 			    $(".ydays").css("display", "none");
 			    $("#result").css("display", "block");
-
+			    
 			    var resultImage = '';
 			    if (data.result === 'win') {
 				    resultImage = 'money.png';
@@ -2037,9 +1985,7 @@ function formatDateToMMDD(dateString) {
 			}
 
 
-			// `!= null` so a null result falls through to the PAW label
-			// instead of painting a broken <img src="/img/adds/">.
-			if (data.result1 !== '' && data.result1 != null) {
+			if (data.result1 !== '') {
 			    $("#result1_text").css("display", "none");
 			    $("#sdx1paw_mobile").css("display", "none");
 			    $("#result1").css("display", "block");
@@ -2072,7 +2018,7 @@ function formatDateToMMDD(dateString) {
 
 			// Repeat the same pattern for other blocks
 
-			if (data.result2 !== '' && data.result2 != null) {
+			if (data.result2 !== '') {
 			    $("#result2_text").css("display", "none");
 			    $("#sdx2paw_mobile").css("display", "none");
 			    $("#result2").css("display", "block");
@@ -2105,7 +2051,7 @@ function formatDateToMMDD(dateString) {
 
 			// Repeat the same pattern for other blocks
 
-			if (data.result3 !== '' && data.result3 != null) {
+			if (data.result3 !== '') {
 			    $("#result3_text").css("display", "none");
 			    $("#sdx3paw_mobile").css("display", "none");
 			    $("#result3").css("display", "block");
@@ -2139,7 +2085,7 @@ function formatDateToMMDD(dateString) {
 
 			// Repeat the same pattern for other blocks
 
-			if (data.result4 !== '' && data.result4 != null) {
+			if (data.result4 !== '') {
 			    $("#result4_text").css("display", "none");
 			    $("#sdx4paw_mobile").css("display", "none");
 			    $("#result4").css("display", "block");
@@ -2444,27 +2390,12 @@ function formatDateToMMDD(dateString) {
 				
 		$("#featured_loading").hide();
 		$("#featured").show();
-		$(".sdx-status-tab").prop("disabled", false);
 		    },
 		    error: function(xhr, status, error) {
         // Handle error response
         console.error(xhr.responseText); // Log the error response to the console
-        $("#featured_loading").hide();
-        $(".sdx-status-tab").prop("disabled", false);
+        // You can display an error message or take other actions as needed
     }
-		});
-		}; // end sdxLoadFeatured
-
-		// Initial paint, then let the tabs swap card sets.
-		window.sdxLoadFeatured('recent');
-
-		$(document).off('click.sdxStatus').on('click.sdxStatus', '.sdx-status-tab', function () {
-		    var btn = $(this);
-		    if (btn.hasClass('is-active')) { return; }
-		    $('.sdx-status-tab').removeClass('is-active').attr('aria-selected', 'false').prop('disabled', true);
-		    btn.addClass('is-active').attr('aria-selected', 'true');
-		    $('#featured_loading').text('Loading…').show();
-		    window.sdxLoadFeatured(btn.data('sdx-status'));
 		});
 
 		

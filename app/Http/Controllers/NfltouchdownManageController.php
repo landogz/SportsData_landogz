@@ -1173,7 +1173,11 @@ $teamStats[$teamName] = $baseQuery
             }
         }
 
-        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData','tendenciesData'));
+        // Live Odds tab on each team card. Loaded once for the whole league and
+        // keyed by team_id; _game_tabs picks its own row out of it.
+        $liveOdds = \App\Services\TeamLiveOdds::forLeague(1);
+
+        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData','tendenciesData','liveOdds'));
     }
 
     public function destroy(Request $request, $event_id)

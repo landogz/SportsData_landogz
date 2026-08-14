@@ -12,6 +12,10 @@
     $slug   = $teamSlug;
     $accent = $accent ?? '#C55E18';
 
+    // $liveOdds is shared by the page controller (keyed by team_id) rather than
+    // passed per card, so no card file needs to know about it.
+    $odds = ($liveOdds ?? [])[(string) $teamId] ?? null;
+
     $injuredPlayers = $injuries['injured_players'] ?? [];
     $marginRows     = $margins ?? [];
     $scheduleRows   = $games   ?? [];
@@ -140,6 +144,57 @@
     .gt-row .gt-pos  { color: #666; margin-left: 6px; font-size: 11px; }
     .gt-row .gt-stat { font-size: 11px; font-weight: 600; white-space: nowrap; }
 
+    /* Live Odds: five equal columns, headers over values, with the accent rule
+       between them — same shape as the /odds page block. */
+    .gt-odds-head, .gt-odds-vals {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        text-align: center;
+    }
+    .gt-odds-head span {
+        font-family: var(--gt-tab-font);
+        font-weight: var(--gt-tab-weight);
+        font-size: var(--gt-tab-size);
+        color: #111;
+        line-height: 1.1;
+        padding-bottom: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .gt-odds-by {
+        text-align: center;
+        font-family: var(--gt-font);
+        font-size: 11px;
+        color: #555;
+        padding: 6px 0 5px;
+        border-top: 1px solid #e6e6e6;
+    }
+    .gt-odds-rule {
+        height: 2px;
+        background: var(--gt-accent, #C55E18);
+        margin: 0 auto 8px;
+        width: 88%;
+    }
+    .gt-odds-vals span {
+        font-family: var(--gt-font);
+        font-size: 13px;
+        font-weight: 700;
+        color: #111;
+        line-height: 1.1;
+    }
+    .gt-odds-foot {
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px solid #e6e6e6;
+        text-align: center;
+        font-size: 10px;
+        color: #6c757d;
+    }
+    .gt-odds-foot span { margin-left: 6px; }
+    @media (min-width: 1440px) { .gt-odds-vals span { font-size: 11px; } .gt-odds-by { font-size: 9px; } }
+    @media (max-width: 767px)  { .gt-odds-vals span { font-size: 11px; } .gt-odds-by { font-size: 9px; } }
+
     .gt-syn { border-bottom: 1px solid #eee; padding: 6px 0; }
     .gt-syn:last-child { border-bottom: 0; }
     .gt-syn-title { font-weight: 700; font-size: 12px; color: #222; }
@@ -256,9 +311,45 @@ function gtLoadWeather(wrap) {
 
     <div class="gt-body">
 
-        {{-- Live Odds — default view. No data source wired yet. --}}
+        {{-- Live Odds — default view. Row for this team's next upcoming game,
+             picked out of the league-wide set loaded by TeamLiveOdds. --}}
         <div class="gt-panel is-active" data-gt-panel="odds" role="tabpanel">
-            <p class="gt-empty">No live odds available.</p>
+            @if($odds && ! $odds['live'])
+                {{-- Between game days: point at the next one. --}}
+                <p class="gt-empty">
+                    Next Live odds will be on
+                    {{ \Carbon\Carbon::parse($odds['next_date'])->format('D, M j') }}
+                    @if($odds['opponent'])<br>vs {{ $odds['opponent'] }}@endif
+                </p>
+            @elseif($odds)
+                <div class="gt-odds-head">
+                    <span>Open</span>
+                    <span>Last Hour</span>
+                    <span>Current</span>
+                    <span>1st Half</span>
+                    <span>M Line</span>
+                </div>
+                <div class="gt-odds-by">ODDS Presented By : Consensus Lines</div>
+                <div class="gt-odds-rule"></div>
+                <div class="gt-odds-vals">
+                    <span>{{ $odds['open']       ?: '—' }}</span>
+                    <span>{{ $odds['last_hour']  ?: '—' }}</span>
+                    <span>{{ $odds['current']    ?: '—' }}</span>
+                    <span>{{ $odds['first_half'] ?: '—' }}</span>
+                    <span>{{ $odds['money_line'] ?: '—' }}</span>
+                </div>
+                @if($odds['opponent'] || $odds['game_date'])
+                    <div class="gt-odds-foot">
+                        @if($odds['opponent'])vs {{ $odds['opponent'] }}@endif
+                        @if($odds['game_date'])
+                            <span>{{ \Carbon\Carbon::parse($odds['game_date'])->format('D m/d') }}</span>
+                        @endif
+                        @if($odds['kickoff'])<span>{{ $odds['kickoff'] }}</span>@endif
+                    </div>
+                @endif
+            @else
+                <p class="gt-empty">No live odds available.</p>
+            @endif
         </div>
 
         {{-- Weather — fetched the first time this tab is opened --}}

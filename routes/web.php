@@ -76,6 +76,7 @@ Route::middleware('auth')->group(function () {
 
 Route::redirect('/','/home');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/homev2', [App\Http\Controllers\HomeController::class, 'indexV2'])->name('homev2');
 // Route::get('/blog','HomeController@blog')->name('blog');
 Route::get('/blogdetails','HomeController@blogdetails')->name('blogdetails');
 Route::get('/blogdetails1','HomeController@blogdetails1')->name('blogdetails1');

@@ -721,10 +721,13 @@ document.addEventListener('DOMContentLoaded', function() {
         </tbody>
     </table>
 
-@include('pages._game_weather_btn', [
+@include('pages._game_tabs', [
     'teamSlug'        => 'tennessee-titans',
     'teamDisplayName' => 'Tennessee Titans',
     'teamId'          => 27,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+    'games'           => $games ?? [],
 ])
 </div>
 
@@ -1105,13 +1108,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 
-@include('pages._game_insights_btn', [
-    'teamSlug'        => 'tennessee-titans',
-    'teamDisplayName' => 'Tennessee Titans',
-    'teamId'          => 27,
-    'injuries'        => $injuries ?? null,
-    'margins'         => $margins ?? [],
-])
 </div>
 
 <script>

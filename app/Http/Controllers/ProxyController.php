@@ -14,10 +14,13 @@ class ProxyController extends Controller
 
     /**
      * Featured endpoint. Override with FEATURED_API_URL in .env to point at a
-     * different host (e.g. http://test.sdxperts.com/api/get_featuredv2) without
-     * a code change.
+     * different host without a code change.
+     *
+     * Stay on v1 (get_featured): the v2 endpoint answers
+     * {"error":"No featured found"} even with req_from=odds, so pointing here
+     * at v2 blanks the /home marquee.
      */
-    private const FEATURED_URL_DEFAULT = 'https://devexperts.sportsdataodds.com/api/get_featuredv2';
+    private const FEATURED_URL_DEFAULT = 'https://devexperts.sportsdataodds.com/api/get_featured';
 
     public function fetchData(Request $request)
     {

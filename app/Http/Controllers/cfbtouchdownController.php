@@ -878,7 +878,11 @@ $teamStats[$teamName] = $baseQuery
         }
     }
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData'));
+    // Live Odds tab on each team card. Loaded once for the whole league and
+    // keyed by team_id; _game_tabs picks its own row out of it.
+    $liveOdds = \App\Services\TeamLiveOdds::forLeague(2);
+
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData','liveOdds'));
     }
 
     public function index2024(){
