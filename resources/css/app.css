@@ -258,6 +258,14 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   display: none !important;
 }
 
+.container-max-width-custom[data-cfb-page-mode] {
+  margin-top: 2rem;
+}
+
+.container-max-width-custom[data-cfb-page-mode][data-cfb-active-conference]:not([data-cfb-active-conference="playoff"]) {
+  margin-top: 5rem;
+}
+
 [data-cfb-access="free"] .cfb-mode-tab[data-cfb-mode="ats"],
 [data-cfb-access="free"] .cfb-mode-tab[data-cfb-mode="ou"] {
   opacity: 0.55;
@@ -281,6 +289,10 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
 }
 
 @media (max-width: 767px) {
+  .container-max-width-custom[data-cfb-page-mode][data-cfb-active-conference]:not([data-cfb-active-conference="playoff"]) {
+    margin-top: 2.5rem;
+  }
+
   .cfb-conf-hero__row {
     grid-template-columns: 1fr;
   }

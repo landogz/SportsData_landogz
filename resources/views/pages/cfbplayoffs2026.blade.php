@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-11">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-12">
 
 <style>
     .sports-data-header {
@@ -149,7 +149,95 @@
     ,.border-dark-red-light-brown-solid-header-syracuse .fourteen-px
     ,.border-dark-red-light-brown-solid-header-virginia .fourteen-px
     ,.border-dark-red-light-brown-solid-header-virginiatech .fourteen-px
-    ,.border-dark-red-light-brown-solid-header-wakeforest .fourteen-px{
+    ,.border-dark-red-light-brown-solid-header-wakeforest .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-airforce .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-akron .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-appalachianst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-arizona .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-arkansasst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-army .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-ballst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-baylor .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-boisest .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-bowlinggreen .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-buffalo .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-centralmichigan .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-charlotte .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-cincinnati .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-coastalcarolina .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-colorado .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-coloradost .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-delaware .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-eastcarolina .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-easternmichigan .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-fiu .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-floridaatlantic .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-fresnost .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-georgiasouthern .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-georgiast .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-hawaii .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-houston .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-iowastate .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-jacksonvillestate .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-jamesmadison .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-kansas .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-kennesawstate .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-kentst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-liberty .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-louisiana .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-louisianatech .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-marshall .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-maryland .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-miamioh .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-michiganstate .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-middletennessee .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-minnesota .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-missouristate .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-navy .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-nebraska .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-nevada .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-newmexico .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-newmexicostate .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-northtexas .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-northernillinois .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-northwestern .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-ohiou .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-oklahomast .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-olddominion .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-oregonst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-purdue .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-rice .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-rutgers .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-sacramentostate .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-samhouston .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-sandiegost .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-southalabama .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-southflorida .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-southernmiss .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-tcu .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-temple .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-texasst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-toledo .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-troy .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-tulane .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-tulsa .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-uab .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-ucf .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-ucla .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-uconn .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-ulm .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-umass .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-utah .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-utahst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-utep .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-utsa .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-washington .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-washingtonst .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-westvirginia .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-westernkentucky .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-westernmichigan .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-wisconsin .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-wyoming .fourteen-px{
         font-size: 13px !important;
     }
 
@@ -873,10 +961,12 @@
 </div>
 <!-- breadcrumb end -->
 
-<div class="container container-max-width-custom" data-cfb-page-mode="{{ auth()->check() ? 'ats' : 'su' }}" data-cfb-access="{{ auth()->check() ? 'paid' : 'free' }}">
+<div class="container container-max-width-custom mt-8" data-cfb-page-mode="{{ auth()->check() ? 'ats' : 'su' }}" data-cfb-access="{{ auth()->check() ? 'paid' : 'free' }}">
 
-    <!--TABLE OF CONTENTS-->
-    @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents_cfb')
+    <!--TABLE OF CONTENTS (hidden for now)-->
+    <div class="hidden" aria-hidden="true">
+        @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents_cfb')
+    </div>
 
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
@@ -1474,7 +1564,7 @@
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=6"></script>
-<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=7"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=8"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var today = new Date();

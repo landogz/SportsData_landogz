@@ -12,11 +12,11 @@
 
 <div class="cfb-conf-hero" data-cfb-conference-bar data-cfb-access="{{ $cfbAccess }}">
     <div class="cfb-conf-hero__nav">
-        <a href="#table-contents-wrapper">Introduction</a>
-        <span aria-hidden="true">•</span>
+        <a href="#table-contents-wrapper" class="hidden">Introduction</a>
+        <span class="hidden" aria-hidden="true">•</span>
         <a href="#cfb-conf-rules">Rules</a>
-        <span aria-hidden="true">•</span>
-        <a href="#abbreviations-legend-wrapper">Legend</a>
+        <span class="hidden" aria-hidden="true">•</span>
+        <a href="#abbreviations-legend-wrapper" class="hidden">Legend</a>
     </div>
 
     <div class="cfb-conf-hero__row">

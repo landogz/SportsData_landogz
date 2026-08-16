@@ -87,8 +87,8 @@
     id = conf.id;
 
     var isPlayoff = !!conf.is_playoff;
-    document.querySelectorAll('[data-cfb-conference-bar]').forEach(function (bar) {
-      bar.setAttribute('data-cfb-active-conference', id);
+    document.querySelectorAll('[data-cfb-conference-bar], [data-cfb-page-mode]').forEach(function (el) {
+      el.setAttribute('data-cfb-active-conference', id);
     });
 
     document.querySelectorAll('.cfb-team-bundle').forEach(function (bundle) {
