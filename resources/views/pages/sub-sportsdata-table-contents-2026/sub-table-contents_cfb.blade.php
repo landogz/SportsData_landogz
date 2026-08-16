@@ -522,6 +522,36 @@ h4.interactive {
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">DIRTY DOZEN - SECOND SIX</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Iowa • Missouri • Oklahoma • Auburn • USC • Arizona St</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">ACC</h6>
+                <a href="#division_acc"><h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Boston College • Cal • Duke • Florida St • Louisville • NC State • North Carolina • Pitt • Stanford • Syracuse • Virginia • Virginia Tech • Wake Forest</h6></a>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">AMERICAN</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Army • Charlotte • East Carolina • Florida Atlantic • Navy • North Texas • Rice • South Florida • Temple • Tulane • Tulsa • UAB • UTSA</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">BIG 12</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Arizona • Baylor • Cincinnati • Colorado • Houston • Iowa St • Kansas • Oklahoma St • TCU • UCF • Utah • West Virginia</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">BIG TEN</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Maryland • Michigan St • Minnesota • Nebraska • Northwestern • Purdue • Rutgers • UCLA • Washington • Wisconsin</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">CONFERENCE USA</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Delaware • FIU • Jacksonville St • Kennesaw St • Liberty • Middle Tennessee • Missouri St • New Mexico St • Sam Houston • Western Kentucky</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">INDEPENDENTS</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">UConn</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">MAC</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Akron • Ball St • Bowling Green • Buffalo • Central Michigan • Eastern Michigan • Kent St • Miami OH • Ohio • Sacramento St • Toledo • UMass • Western Michigan</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">SUN BELT</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">App State • Arkansas St • Coastal Carolina • Georgia Southern • Georgia St • James Madison • Louisiana • ULM • Louisiana Tech • Marshall • Old Dominion • South Alabama • Southern Miss • Troy</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">PAC-12</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Boise St • Colorado St • Fresno St • Oregon St • San Diego St • Texas St • Utah St • Washington St</h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">MOUNTAIN WEST</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Air Force • Hawaii • Nevada • New Mexico • Wyoming • UTEP • Northern Illinois</h6>
                 
                
             </div>

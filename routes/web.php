@@ -179,6 +179,9 @@ Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(fu
     Route::get('risk-return', [\App\Http\Controllers\Api\RomperMarquee\RiskReturnController::class, 'show'])->name('risk-return');
 });
 
+Route::get('/api/v1/cfb-playoffs-2026/conferences', [\App\Http\Controllers\Api\CfbPlayoffs2026\CfbConferenceController::class, 'index'])
+    ->name('api.v1.cfb-playoffs-2026.conferences');
+
 Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core');
 Route::get('/wnba4', [Wnba4CoreAdminController::class, 'index'])->name('wnba4')->middleware('auth');
 
