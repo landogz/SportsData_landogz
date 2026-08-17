@@ -70,6 +70,19 @@
     if (name) name.textContent = conf.label || conf.code;
     if (code) code.textContent = conf.short || conf.code || 'CFB';
     if (badge) badge.classList.toggle('is-prestige', !!conf.is_playoff);
+
+    document.querySelectorAll('[data-cfb-conf-banner-name]').forEach(function (el) {
+      el.textContent = conf.label || conf.code;
+    });
+    document.querySelectorAll('[data-cfb-conf-banner-code]').forEach(function (el) {
+      el.textContent = conf.short || conf.code || 'CFB';
+    });
+    document.querySelectorAll('[data-cfb-conf-banner-logo]').forEach(function (img) {
+      var src = conf.banner_logo || conf.logo;
+      if (!src) return;
+      img.src = src;
+      img.alt = conf.label || conf.code || 'Conference';
+    });
   }
 
   function applyStrip(id) {
@@ -102,7 +115,12 @@
     });
 
     document.querySelectorAll('[data-cfb-playoff-banner]').forEach(function (banner) {
-      banner.classList.toggle('is-hidden', !isPlayoff);
+      banner.classList.add('is-hidden');
+    });
+    document.querySelectorAll('[data-cfb-conference-banner]').forEach(function (banner) {
+      var target = String(banner.getAttribute('data-cfb-conference-banner') || '').toLowerCase();
+      var match = target === '' || target === 'all' || target === '1' || target === id;
+      banner.classList.toggle('is-hidden', !match);
     });
 
     var empty = document.querySelector('[data-cfb-empty-state]');
@@ -158,7 +176,24 @@
       btn.className = 'cfb-conf-strip__btn' + (conf.is_playoff ? ' is-prestige' : '');
       btn.setAttribute('data-cfb-conf-chip', conf.id);
       btn.setAttribute('aria-pressed', 'false');
-      btn.textContent = conf.short || conf.code || conf.label;
+      btn.setAttribute('aria-label', conf.label || conf.short || conf.code);
+
+      var label = document.createElement('span');
+      label.className = 'cfb-conf-strip__label';
+      label.textContent = conf.short || conf.code || conf.label;
+      btn.appendChild(label);
+
+      if (conf.logo) {
+        btn.classList.add('has-logo');
+        var img = document.createElement('img');
+        img.className = 'cfb-conf-strip__logo';
+        img.src = conf.logo;
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.loading = 'lazy';
+        btn.appendChild(img);
+      }
+
       btn.addEventListener('click', function () {
         applyFilter(conf.id);
       });

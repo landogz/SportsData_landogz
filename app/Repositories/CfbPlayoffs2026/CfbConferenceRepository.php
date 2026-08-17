@@ -4,6 +4,18 @@ namespace App\Repositories\CfbPlayoffs2026;
 
 class CfbConferenceRepository
 {
+    public function find(string $id): ?array
+    {
+        $id = strtolower(trim($id));
+        foreach ($this->all() as $conference) {
+            if ($conference['id'] === $id) {
+                return $conference;
+            }
+        }
+
+        return null;
+    }
+
     public function all(): array
     {
         return [
@@ -13,7 +25,8 @@ class CfbConferenceRepository
                 'label' => 'CFB Playoff · Top 24',
                 'short' => 'TOP 24',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/playoff.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/playoff.png',
+                'banner_logo' => '/img/SportsData_NFL.png',
                 'is_playoff' => true,
             ],
             [
@@ -22,7 +35,7 @@ class CfbConferenceRepository
                 'label' => 'ACC',
                 'short' => 'ACC',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/acc.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/acc.png',
                 'is_playoff' => false,
             ],
             [
@@ -31,7 +44,7 @@ class CfbConferenceRepository
                 'label' => 'American',
                 'short' => 'AAC',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/aac.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/aac.png',
                 'is_playoff' => false,
             ],
             [
@@ -40,7 +53,7 @@ class CfbConferenceRepository
                 'label' => 'Big 12',
                 'short' => 'BIG12',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/big12.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/big12.png',
                 'is_playoff' => false,
             ],
             [
@@ -49,7 +62,7 @@ class CfbConferenceRepository
                 'label' => 'Big Ten',
                 'short' => 'B1G',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/big10.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/big10.png',
                 'is_playoff' => false,
             ],
             [
@@ -58,7 +71,7 @@ class CfbConferenceRepository
                 'label' => 'CUSA',
                 'short' => 'CUSA',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/cusa.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/cusa.png',
                 'is_playoff' => false,
             ],
             [
@@ -67,7 +80,7 @@ class CfbConferenceRepository
                 'label' => 'FBS Indep.',
                 'short' => 'IND',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/indep.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/indep.png',
                 'is_playoff' => false,
             ],
             [
@@ -76,7 +89,7 @@ class CfbConferenceRepository
                 'label' => 'MAC',
                 'short' => 'MAC',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/mac.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/mac.png',
                 'is_playoff' => false,
             ],
             [
@@ -85,7 +98,7 @@ class CfbConferenceRepository
                 'label' => 'Mountain West',
                 'short' => 'MW',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/mwst.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/mwst.png',
                 'is_playoff' => false,
             ],
             [
@@ -94,7 +107,7 @@ class CfbConferenceRepository
                 'label' => 'Pac-12',
                 'short' => 'PAC',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/pac10.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/pac10.png',
                 'is_playoff' => false,
             ],
             [
@@ -103,7 +116,7 @@ class CfbConferenceRepository
                 'label' => 'SEC',
                 'short' => 'SEC',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/sec.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/sec.png',
                 'is_playoff' => false,
             ],
             [
@@ -112,7 +125,7 @@ class CfbConferenceRepository
                 'label' => 'Sun Belt',
                 'short' => 'SBT',
                 'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/sbt.svg',
+                'logo' => '/img/cfb-playoffs-2026/conferences/sbt.png',
                 'is_playoff' => false,
             ],
         ];

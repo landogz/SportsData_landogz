@@ -15,6 +15,7 @@ Same team-card layout and actions on every view. Filter only changes **which tea
 | **Conference dropdown** | Defaults to **CFB Playoff · Top 24**. Axios filter, no page reload. |
 | **Gold badge** | Prestige pill on Top 24. Conference pages drop gold and use ember. |
 | **Conference strip** | Bottom nav. Active conference lit, others dim. Same Axios filter as the dropdown. |
+| **Conference header** | Logo · conference name · SU/ATS/OU. Same banner on Top 24 and every conference page. Top 24 left icon is `/img/SportsData_NFL.png`. |
 | **SU free / ATS+OU paid** | Guests see SU results. ATS and OU stay locked until login. |
 | **URL** | `/cfbplayoffs2026` always opens Top 24. `?conference=acc` is shareable. Back/forward works. |
 
@@ -28,19 +29,20 @@ Master roster (ESPN order): ACC · American · Big 12 · Big Ten · CUSA · FBS 
 | File | Role |
 |------|------|
 | `resources/views/pages/cfb-playoffs-2026/conference-branding.blade.php` | Dark scoreboard card: gold badge, year + conference selects, strip |
+| `resources/views/pages/cfb-playoffs-2026/conference-header.blade.php` | Shared conference banner: logo · badge · SU/ATS/OU (all 11 conferences) |
 | `public/js/modules/cfb-playoffs/conference-filter.js` | Axios filter + branding. Default is Top 24 unless `?conference=` is set. |
 | `public/js/modules/cfb-playoffs/page-mode.js` | Blocks ATS/OU for guests; defaults them to SU |
 | `app/Http/Controllers/Api/CfbPlayoffs2026/CfbConferenceController.php` | `GET /api/v1/cfb-playoffs-2026/conferences` |
 | `app/Services/CfbPlayoffs2026/CfbConferenceService.php` | Catalog + access flags |
 | `app/Repositories/CfbPlayoffs2026/CfbConferenceRepository.php` | 11 conferences + team keys |
-| `public/img/cfb-playoffs-2026/conferences/*.svg` | Conference wordmarks (swap for official logos anytime) |
+| `public/img/cfb-playoffs-2026/conferences/*.png` | Official conference logos shown on the selected strip chip |
 | `resources/css/app.css` | Conference bar + hide utilities |
 
 ---
 
 ## Dropdown options
 
-1. **CFB Playoff · Top 24** (`playoff`) — **default view**. Original 30 cards + division headers  
+1. **CFB Playoff · Top 24** (`playoff`) — **default view**. Original 30 cards. Same 3-column header as conferences (SportsData mark · TOP 24 · SU/ATS/OU). Old First Four / division banners are removed.  
 2. ACC · American · Big 12 · Big Ten · CUSA · FBS Indep. · MAC · Mountain West · Pac-12 · SEC · Sun Belt  
 
 Conference extras appear **only** on that conference page, not on Top 24.
@@ -80,6 +82,8 @@ Default mode: **SU** for guests, **ATS** for members.
 
 Drop an official file at:
 
-`public/img/cfb-playoffs-2026/conferences/{id}.svg`
+`public/img/cfb-playoffs-2026/conferences/{id}.png`
 
 IDs: `playoff` `acc` `sec` `big10` `big12` `aac` `cusa` `indep` `mac` `mwst` `sbt` `pac10`
+
+Selected strip chips swap the short label for that logo, including Top 24 (CFP football).

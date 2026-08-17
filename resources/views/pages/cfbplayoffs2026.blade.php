@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-12">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-21">
 
 <style>
     .sports-data-header {
@@ -975,8 +975,8 @@
         <!-- <div class="column-span-every-division">
             @include('pages.sub-title-division.one-every-division')
         </div> -->
-        <div class="column-span-every-division" data-cfb-playoff-banner="1">
-            @include('pages.sub-title-division-cfb-2026.one-every-division-cfb')
+        <div class="column-span-every-division" data-cfb-conference-banner="all">
+            @include('pages.cfb-playoffs-2026.conference-header')
         </div>
        <div class="cfb-team-bundle" data-cfb-conference="sec" data-cfb-playoff="1">
        @include('pages.sub-tables-cfb-2026.TEXAS', ['weather' => $weatherData['TEXAS'],
@@ -997,10 +997,6 @@
 
 
 
-        <div class="column-span-every-division" data-cfb-playoff-banner="1">
-            @include('pages.sub-title-division-cfb-2026.two-every-division-cfb')
-        </div>
-
         
         <div class="cfb-team-bundle" data-cfb-conference="acc" data-cfb-playoff="1">
         @include('pages.sub-tables-cfb-2026.CLEMSON',['data' => $weatherData['CLEMSON'],
@@ -1019,13 +1015,6 @@
        'games'   => $games['NOTRE-DAME'],'teamStats' => $teamStats['NOTRE-DAME'],'situational' => $situational['NOTRE-DAME'] ?? [], 'injuries' => $injuriesData['NOTRE-DAME'] ?? null, 'margins' => $marginsData['NOTRE-DAME'] ?? [], 'tendencies' => $tendenciesData['NOTRE-DAME'] ?? null])
         </div>
 
-      
-
-
-        <div class="column-span-every-division" data-cfb-playoff-banner="1">
-            @include('pages.sub-title-division-cfb-2026.three-every-division-cfb')
-        </div> 
-
         
         <div class="cfb-team-bundle" data-cfb-conference="sec" data-cfb-playoff="1">
         @include('pages.sub-tables-cfb-2026.ALABAMA',['data' => $weatherData['ALABAMA'],
@@ -1043,12 +1032,6 @@
         @include('pages.sub-tables-cfb-2026.TEXAS-A-M',['data' => $weatherData['TEXAS-A-M'],
        'games'   => $games['TEXAS-A-M'],'teamStats' => $teamStats['TEXAS-A-M'],'situational' => $situational['TEXAS-A-M'] ?? [], 'injuries' => $injuriesData['TEXAS-A-M'] ?? null, 'margins' => $marginsData['TEXAS-A-M'] ?? [], 'tendencies' => $tendenciesData['TEXAS-A-M'] ?? null])
         </div>
-        
-
-          <div class="column-span-every-division" data-cfb-playoff-banner="1">
-            @include('pages.sub-title-division-cfb-2026.four-every-division-cfb')
-        </div> 
-
         
         <div class="cfb-team-bundle" data-cfb-conference="acc" data-cfb-playoff="1">
         @include('pages.sub-tables-cfb-2026.SMU',['data' => $weatherData['SMU'],
@@ -1073,11 +1056,6 @@
         <div class="cfb-team-bundle" data-cfb-conference="big10" data-cfb-playoff="1">
         @include('pages.sub-tables-cfb-2026.ILLINOIS',['data' => $weatherData['ILLINOIS'],
        'games'   => $games['ILLINOIS'],'teamStats' => $teamStats['ILLINOIS'],'situational' => $situational['ILLINOIS'] ?? [], 'injuries' => $injuriesData['ILLINOIS'] ?? null, 'margins' => $marginsData['ILLINOIS'] ?? [], 'tendencies' => $tendenciesData['ILLINOIS'] ?? null])
-        </div>
-
-        
-        <div class="column-span-every-division" data-cfb-playoff-banner="1">
-            @include('pages.sub-title-division-cfb-2026.five-every-division-cfb')
         </div>
 
         
@@ -1106,13 +1084,6 @@
        'games'   => $games['ARIZONA-STATE'],'teamStats' => $teamStats['ARIZONA-STATE'],'situational' => $situational['ARIZONA-STATE'] ?? [], 'injuries' => $injuriesData['ARIZONA-STATE'] ?? null, 'margins' => $marginsData['ARIZONA-STATE'] ?? [], 'tendencies' => $tendenciesData['ARIZONA-STATE'] ?? null])
         </div>
 
-        <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2026.six-every-division-cfb')
-        </div> -->
-
-        <div class="column-span-every-division" data-cfb-playoff-banner="1">
-            @include('pages.sub-title-division-cfb-2026.six-every-division-cfb')
-        </div>
         <div class="cfb-team-bundle" data-cfb-conference="sec" data-cfb-playoff="1">
         @include('pages.sub-tables-cfb-2026.OLE-MISS', ['data' => $weatherData['OLE-MISS'],
        'games'   => $games['OLE-MISS'],'teamStats' => $teamStats['OLE-MISS'],'situational' => $situational['OLE-MISS'] ?? [], 'injuries' => $injuriesData['OLE-MISS'] ?? null, 'margins' => $marginsData['OLE-MISS'] ?? [], 'tendencies' => $tendenciesData['OLE-MISS'] ?? null])
@@ -1564,7 +1535,8 @@
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=6"></script>
-<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=8"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=13"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/rvng-lock.js') }}?v=2"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var today = new Date();
