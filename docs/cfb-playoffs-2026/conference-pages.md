@@ -37,6 +37,7 @@ Master roster (ESPN order): ACC · American · Big 12 · Big Ten · CUSA · FBS 
 | `app/Repositories/CfbPlayoffs2026/CfbConferenceRepository.php` | 11 conferences + team keys |
 | `public/img/cfb-playoffs-2026/conferences/*.png` | Official conference logos shown on the selected strip chip |
 | `resources/css/app.css` | Conference bar + hide utilities |
+| `docs/cfb-playoffs-2026/helmet-audit.md` | Manual list of **79** cards that still need a proper helmet |
 
 ---
 

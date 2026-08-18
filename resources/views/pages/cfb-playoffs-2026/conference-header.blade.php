@@ -6,6 +6,7 @@
     $bannerCode = $bannerConf['short'] ?? $bannerConf['code'] ?? 'TOP 24';
     $bannerName = $bannerConf['label'] ?? $bannerCode;
     $bannerLogo = $bannerConf['banner_logo'] ?? $bannerConf['logo'] ?? '/img/SportsData_NFL.png';
+    $isPlayoff = !empty($bannerConf['is_playoff']);
 @endphp
 
 <div class="every-division-wrapper cfb-conf-banner items-stretch" id="cfb-conf-banner">
@@ -21,9 +22,9 @@
     </div>
 
     <div class="every-division-column-middle cfb-conf-banner__mid">
-        <div class="cfb-conf-banner__badge" data-cfb-conf-banner-badge>
-            <span class="cfb-conf-banner__code" data-cfb-conf-banner-code>{{ $bannerCode }}</span>
-            <span class="cfb-conf-banner__name" data-cfb-conf-banner-name>{{ $bannerName }}</span>
+        <div class="cfb-conf-badge {{ $isPlayoff ? 'is-prestige' : '' }}" data-cfb-conf-banner-badge>
+            <span class="cfb-conf-badge__mark" data-cfb-conf-banner-code>{{ $bannerCode }}</span>
+            <span class="cfb-conf-badge__name" data-cfb-conf-banner-name>{{ $bannerName }}</span>
         </div>
     </div>
 

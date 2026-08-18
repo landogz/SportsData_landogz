@@ -71,6 +71,9 @@
     if (code) code.textContent = conf.short || conf.code || 'CFB';
     if (badge) badge.classList.toggle('is-prestige', !!conf.is_playoff);
 
+    document.querySelectorAll('[data-cfb-conf-banner-badge]').forEach(function (el) {
+      el.classList.toggle('is-prestige', !!conf.is_playoff);
+    });
     document.querySelectorAll('[data-cfb-conf-banner-name]').forEach(function (el) {
       el.textContent = conf.label || conf.code;
     });

@@ -365,28 +365,12 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   justify-content: center;
 }
 
-.cfb-conf-banner__badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  text-align: center;
+.cfb-conf-banner__mid .cfb-conf-badge {
+  justify-self: center;
 }
 
-.cfb-conf-banner__code {
-  font-family: var(--cfb-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fff;
-  text-transform: uppercase;
-}
-
-.cfb-conf-banner__name {
-  font-family: var(--cfb-ui);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #fff;
+.cfb-conf-banner__mid .cfb-conf-badge__name {
+  color: var(--cfb-text);
 }
 
 .cfb-conf-banner__stats {
@@ -445,8 +429,15 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
     height: 56px;
   }
 
-  .cfb-conf-banner__code {
-    font-size: 1.1rem;
+  .cfb-conf-banner__mid .cfb-conf-badge {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cfb-conf-banner__mid .cfb-conf-badge__name {
+    white-space: normal;
+    text-align: center;
   }
 
   .cfb-conf-banner__lock {
