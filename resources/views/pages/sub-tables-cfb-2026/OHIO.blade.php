@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div class="title_align">
-            <h6 class="team_name">OHIO BOBCATS</h6>
+            <h6 class="team_name">OHIO UNIVERSITY BOBCATS</h6>
             <small class="team_rank">{{ $situational["wins"] ?? 0 }} Wins {{ $situational["losses"] ?? 0 }} Losses  •  {{ $situational["conference"] ?? '-' }}@if(!empty($situational["ranking"]))  •  Rank #{{ $situational["ranking"] }}@endif</small>
         </div>
 
@@ -804,13 +804,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="tendencies-dark-red-light-brown-wrapper-ohiou cfb-ohio-q3-row" style="padding: 10px 0 !important;">
         <div class="cfb-ohio-q3-mode-col">
             <div class="outline-tendencies cfb-ohio-mode-box">
-                <div class="cfb-mode-selector" role="tablist" aria-label="OHIO BOBCATS mode SU ATS OU" data-cfb-mode-selector>
+                <div class="cfb-mode-selector" role="tablist" aria-label="OHIO UNIVERSITY BOBCATS mode SU ATS OU" data-cfb-mode-selector>
                     <button type="button" class="cfb-mode-tab" role="tab" data-cfb-mode="su" aria-selected="false">SU</button>
                     <button type="button" class="cfb-mode-tab is-active" role="tab" data-cfb-mode="ats" aria-selected="true">ATS</button>
                     <button type="button" class="cfb-mode-tab" role="tab" data-cfb-mode="ou" aria-selected="false">OU</button>
                 </div>
             </div>
-            <img src="{{ asset('img/CFB_Helmets/ohiou.png') }}" width="100" height="100" class="img-fluid cfb-ohio-helmet" alt="OHIO BOBCATS">
+            <img src="{{ asset('img/CFB_Helmets/ohiou.png') }}" width="100" height="100" class="img-fluid cfb-ohio-helmet" alt="OHIO UNIVERSITY BOBCATS">
         </div>
 
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
