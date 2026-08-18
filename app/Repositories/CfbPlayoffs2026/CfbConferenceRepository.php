@@ -32,7 +32,7 @@ class CfbConferenceRepository
             [
                 'id' => 'acc',
                 'code' => 'ACC',
-                'label' => 'ACC',
+                'label' => 'Atlantic Coast',
                 'short' => 'ACC',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/acc.png',
@@ -68,7 +68,7 @@ class CfbConferenceRepository
             [
                 'id' => 'cusa',
                 'code' => 'CUSA',
-                'label' => 'CUSA',
+                'label' => 'Conference USA',
                 'short' => 'CUSA',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/cusa.png',
@@ -86,7 +86,7 @@ class CfbConferenceRepository
             [
                 'id' => 'mac',
                 'code' => 'MAC',
-                'label' => 'MAC',
+                'label' => 'Mid-American',
                 'short' => 'MAC',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/mac.png',
@@ -113,7 +113,7 @@ class CfbConferenceRepository
             [
                 'id' => 'sec',
                 'code' => 'SEC',
-                'label' => 'SEC',
+                'label' => 'Southeastern',
                 'short' => 'SEC',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/sec.png',

@@ -7,6 +7,8 @@
     $bannerName = $bannerConf['label'] ?? $bannerCode;
     $bannerLogo = $bannerConf['banner_logo'] ?? $bannerConf['logo'] ?? '/img/SportsData_NFL.png';
     $isPlayoff = !empty($bannerConf['is_playoff']);
+    $isGuest = !auth()->check();
+    $isCodeOnly = strcasecmp((string) $bannerCode, (string) $bannerName) === 0;
 @endphp
 
 <div class="every-division-wrapper cfb-conf-banner items-stretch" id="cfb-conf-banner">
@@ -22,38 +24,88 @@
     </div>
 
     <div class="every-division-column-middle cfb-conf-banner__mid">
-        <div class="cfb-conf-badge {{ $isPlayoff ? 'is-prestige' : '' }}" data-cfb-conf-banner-badge>
+        <div class="cfb-conf-banner__su" aria-label="Straight up, against the spread, and over under">
+            <div class="cfb-conf-banner__stat">
+                <span>SU</span>
+                <strong>{{ optional($stats)->su ?? '—' }}</strong>
+            </div>
+            <div class="cfb-conf-banner__stat">
+                <span>ATS</span>
+                @if ($isGuest)
+                    <a href="{{ $loginUrl }}" class="cfb-conf-banner__lock" data-cfb-lock-stat="ATS" aria-label="Login to view ATS">🔒</a>
+                @else
+                    <strong>{{ optional($stats)->ats ?? '—' }}</strong>
+                @endif
+            </div>
+            <div class="cfb-conf-banner__stat">
+                <span>OU</span>
+                @if ($isGuest)
+                    <a href="{{ $loginUrl }}" class="cfb-conf-banner__lock" data-cfb-lock-stat="OU" aria-label="Login to view OU">🔒</a>
+                @else
+                    <strong>{{ optional($stats)->ou ?? '—' }}</strong>
+                @endif
+            </div>
+        </div>
+
+        <div class="cfb-conf-badge {{ $isPlayoff ? 'is-prestige' : '' }} {{ $isCodeOnly ? 'is-code-only' : '' }}" data-cfb-conf-banner-badge>
             <span class="cfb-conf-badge__mark" data-cfb-conf-banner-code>{{ $bannerCode }}</span>
             <span class="cfb-conf-badge__name" data-cfb-conf-banner-name>{{ $bannerName }}</span>
         </div>
     </div>
 
-    <div class="every-division-column-right cfb-conf-banner__stats">
-        <div class="cfb-conf-banner__su">
-            <div class="cfb-conf-banner__stat">
-                <span>SU</span>
-                @auth
-                    <strong>{{ $stats->su ?? '—' }}</strong>
-                @else
-                    <a href="{{ $loginUrl }}" class="cfb-conf-banner__lock" aria-label="Login to view SU">🔒</a>
-                @endauth
+    <div
+        class="every-division-column-right cfb-conf-banner__wings"
+        data-cfb-banner-stats
+        data-cfb-banner-interval="11000"
+    >
+        <div class="cfb-conf-banner__tabs" role="tablist" aria-label="Home or away stats">
+            <button
+                type="button"
+                class="cfb-conf-banner__tab is-active"
+                role="tab"
+                id="cfb-banner-tab-home"
+                data-cfb-banner-tab="home"
+                aria-selected="true"
+                aria-controls="cfb-banner-panel-home"
+            >HOME</button>
+            <button
+                type="button"
+                class="cfb-conf-banner__tab"
+                role="tab"
+                id="cfb-banner-tab-away"
+                data-cfb-banner-tab="away"
+                aria-selected="false"
+                aria-controls="cfb-banner-panel-away"
+            >AWAY</button>
+        </div>
+
+        <div class="cfb-conf-banner__panels" aria-live="polite">
+            <div
+                class="cfb-conf-banner__panel"
+                id="cfb-banner-panel-home"
+                role="tabpanel"
+                data-cfb-banner-panel="home"
+                aria-labelledby="cfb-banner-tab-home"
+            >
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'HF', 'value' => optional($stats)->h_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'DD HF', 'value' => optional($stats)->dd_hf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'H Dogs', 'value' => optional($stats)->h_dogs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
             </div>
-            <div class="cfb-conf-banner__stat">
-                <span>ATS</span>
-                @auth
-                    <strong>{{ $stats->ats ?? '—' }}</strong>
-                @else
-                    <a href="{{ $loginUrl }}" class="cfb-conf-banner__lock" aria-label="Login to view ATS">🔒</a>
-                @endauth
-            </div>
-            <div class="cfb-conf-banner__stat">
-                <span>OU</span>
-                @auth
-                    <strong>{{ $stats->ou ?? '—' }}</strong>
-                @else
-                    <a href="{{ $loginUrl }}" class="cfb-conf-banner__lock" aria-label="Login to view OU">🔒</a>
-                @endauth
+
+            <div
+                class="cfb-conf-banner__panel is-hidden"
+                id="cfb-banner-panel-away"
+                role="tabpanel"
+                data-cfb-banner-panel="away"
+                aria-labelledby="cfb-banner-tab-away"
+                hidden
+            >
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'NH Favs', 'value' => optional($stats)->r_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'NH Dogs', 'value' => optional($stats)->r_dog, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'NH DD', 'value' => optional($stats)->dd_rf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
             </div>
         </div>
+
+        <p class="cfb-conf-banner__hint">Tap HOME or AWAY — or tap the records to step through</p>
     </div>
 </div>

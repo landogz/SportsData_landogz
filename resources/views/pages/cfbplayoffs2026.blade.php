@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-22">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-31">
 
 <style>
     .sports-data-header {
@@ -1535,7 +1535,8 @@
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=6"></script>
-<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=14"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=15"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=1"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/rvng-lock.js') }}?v=2"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

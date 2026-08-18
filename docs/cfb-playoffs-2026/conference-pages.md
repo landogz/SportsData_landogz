@@ -15,7 +15,7 @@ Same team-card layout and actions on every view. Filter only changes **which tea
 | **Conference dropdown** | Defaults to **CFB Playoff · Top 24**. Axios filter, no page reload. |
 | **Gold badge** | Prestige pill on Top 24. Conference pages drop gold and use ember. |
 | **Conference strip** | Bottom nav. Active conference lit, others dim. Same Axios filter as the dropdown. |
-| **Conference header** | Logo · conference name · SU/ATS/OU. Same banner on Top 24 and every conference page. Top 24 left icon is `/img/SportsData_NFL.png`. |
+| **Conference header** | 3 boxes. Left = conference logo (Top 24 uses `/img/SportsData_NFL.png`). Middle = SU/ATS/OU + gold **TOP 24** badge. Right = Home vs Away stats stepper (HF / DD HF / H Dogs, then NH Favs / NH Dogs / NH DD). |
 | **SU free / ATS+OU paid** | Guests see SU results. ATS and OU stay locked until login. |
 | **URL** | `/cfbplayoffs2026` always opens Top 24. `?conference=acc` is shareable. Back/forward works. |
 
@@ -29,8 +29,10 @@ Master roster (ESPN order): ACC · American · Big 12 · Big Ten · CUSA · FBS 
 | File | Role |
 |------|------|
 | `resources/views/pages/cfb-playoffs-2026/conference-branding.blade.php` | Dark scoreboard card: gold badge, year + conference selects, strip |
-| `resources/views/pages/cfb-playoffs-2026/conference-header.blade.php` | Shared conference banner: logo · badge · SU/ATS/OU (all 11 conferences) |
+| `resources/views/pages/cfb-playoffs-2026/conference-header.blade.php` | Shared 3-box turf banner: logo · SU/ATS/OU + badge · Home/Away stepper |
+| `resources/views/pages/cfb-playoffs-2026/conference-header-stat.blade.php` | Reusable banner stat cell (record or guest lock) |
 | `public/js/modules/cfb-playoffs/conference-filter.js` | Axios filter + branding. Default is Top 24 unless `?conference=` is set. |
+| `public/js/modules/cfb-playoffs/banner-stats.js` | Home / Away stepper (tap tabs, tap records, or auto-cycle ~11s) |
 | `public/js/modules/cfb-playoffs/page-mode.js` | Blocks ATS/OU for guests; defaults them to SU |
 | `app/Http/Controllers/Api/CfbPlayoffs2026/CfbConferenceController.php` | `GET /api/v1/cfb-playoffs-2026/conferences` |
 | `app/Services/CfbPlayoffs2026/CfbConferenceService.php` | Catalog + access flags |
@@ -43,7 +45,7 @@ Master roster (ESPN order): ACC · American · Big 12 · Big Ten · CUSA · FBS 
 
 ## Dropdown options
 
-1. **CFB Playoff · Top 24** (`playoff`) — **default view**. Original 30 cards. Same 3-column header as conferences (SportsData mark · TOP 24 · SU/ATS/OU). Old First Four / division banners are removed.  
+1. **CFB Playoff · Top 24** (`playoff`) — **default view**. Original 30 cards. Same 3-column header as conferences (SportsData mark · SU/ATS/OU + gold TOP 24 · Home/Away stepper). Old First Four / division banners are removed.  
 2. ACC · American · Big 12 · Big Ten · CUSA · FBS Indep. · MAC · Mountain West · Pac-12 · SEC · Sun Belt  
 
 Conference extras appear **only** on that conference page, not on Top 24.
@@ -57,9 +59,21 @@ Conference extras appear **only** on that conference page, not on Top 24.
 | **SU** | Visible on the schedule | Visible |
 | **ATS** | Locked + toast → login | Full |
 | **OU** | Locked + toast → login | Full |
+| Home / Away wings | Locked + toast → login | HF, DD HF, H Dogs · NH Favs, NH Dogs, NH DD |
 | Tendencies / G1 G2 | Still login-gated | Full |
 
 Default mode: **SU** for guests, **ATS** for members.
+
+Right-box mapping from `cfb_header_wings` (First Four / `one` until conference-specific rows exist):
+
+| Panel | Label | Column |
+|-------|--------|--------|
+| HOME | HF | `h_favs` |
+| HOME | DD HF | `dd_hf` |
+| HOME | H Dogs | `h_dogs` |
+| AWAY | NH Favs | `r_favs` |
+| AWAY | NH Dogs | `r_dog` |
+| AWAY | NH DD | `dd_rf` |
 
 ---
 

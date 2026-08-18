@@ -73,6 +73,9 @@
 
     document.querySelectorAll('[data-cfb-conf-banner-badge]').forEach(function (el) {
       el.classList.toggle('is-prestige', !!conf.is_playoff);
+      var short = String(conf.short || conf.code || '').trim();
+      var label = String(conf.label || conf.code || '').trim();
+      el.classList.toggle('is-code-only', short.toLowerCase() === label.toLowerCase());
     });
     document.querySelectorAll('[data-cfb-conf-banner-name]').forEach(function (el) {
       el.textContent = conf.label || conf.code;
