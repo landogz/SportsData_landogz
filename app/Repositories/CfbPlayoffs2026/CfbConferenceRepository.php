@@ -26,7 +26,7 @@ class CfbConferenceRepository
                 'short' => 'TOP 24',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/playoff.png',
-                'banner_logo' => '/img/SportsData_NFL.png',
+                'banner_logo' => '/img/cfb-playoffs-2026/sportsdata-orange.png',
                 'is_playoff' => true,
             ],
             [

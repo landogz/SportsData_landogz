@@ -21,15 +21,15 @@ class CfbConferenceService
                 'label' => 'CFB Playoff · Top 24',
                 'short' => 'TOP 24',
                 'logo' => '/img/cfb-playoffs-2026/conferences/playoff.png',
-                'banner_logo' => '/img/SportsData_NFL.png',
+                'banner_logo' => '/img/cfb-playoffs-2026/sportsdata-orange.png',
                 'is_playoff' => true,
             ];
         }
 
         $conference['banner_logo'] = $conference['banner_logo']
             ?? (!empty($conference['is_playoff'])
-                ? '/img/SportsData_NFL.png'
-                : ($conference['logo'] ?? '/img/SportsData_NFL.png'));
+                ? '/img/cfb-playoffs-2026/sportsdata-orange.png'
+                : ($conference['logo'] ?? '/img/cfb-playoffs-2026/sportsdata-orange.png'));
 
         return $conference;
     }
@@ -50,7 +50,7 @@ class CfbConferenceService
             $conference['ready'] = count($teams) > 0;
             $conference['banner_logo'] = $conference['banner_logo']
                 ?? (!empty($conference['is_playoff'])
-                    ? '/img/SportsData_NFL.png'
+                    ? '/img/cfb-playoffs-2026/sportsdata-orange.png'
                     : ($conference['logo'] ?? ''));
 
             return $conference;

@@ -5,7 +5,7 @@
         ->bannerConference(request('conference'));
     $bannerCode = $bannerConf['short'] ?? $bannerConf['code'] ?? 'TOP 24';
     $bannerName = $bannerConf['label'] ?? $bannerCode;
-    $bannerLogo = $bannerConf['banner_logo'] ?? $bannerConf['logo'] ?? '/img/SportsData_NFL.png';
+    $bannerLogo = $bannerConf['banner_logo'] ?? $bannerConf['logo'] ?? '/img/cfb-playoffs-2026/sportsdata-orange.png';
     $isPlayoff = !empty($bannerConf['is_playoff']);
     $isGuest = !auth()->check();
     $isCodeOnly = strcasecmp((string) $bannerCode, (string) $bannerName) === 0;
@@ -18,8 +18,8 @@
             alt="{{ $bannerName }}"
             class="cfb-conf-banner__logo"
             data-cfb-conf-banner-logo
-            width="150"
-            height="100"
+            width="132"
+            height="164"
         >
     </div>
 

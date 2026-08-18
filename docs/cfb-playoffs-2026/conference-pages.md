@@ -15,7 +15,7 @@ Same team-card layout and actions on every view. Filter only changes **which tea
 | **Conference dropdown** | Defaults to **CFB Playoff · Top 24**. Axios filter, no page reload. |
 | **Gold badge** | Prestige pill on Top 24. Conference pages drop gold and use ember. |
 | **Conference strip** | Bottom nav. Active conference lit, others dim. Same Axios filter as the dropdown. |
-| **Conference header** | 3 boxes. Left = conference logo (Top 24 uses `/img/SportsData_NFL.png`). Middle = SU/ATS/OU + gold **TOP 24** badge. Right = Home vs Away stats stepper (HF / DD HF / H Dogs, then NH Favs / NH Dogs / NH DD). |
+| **Conference header** | 3 boxes. Left = conference logo (Top 24 uses `/img/cfb-playoffs-2026/sportsdata-orange.png`). Middle = SU/ATS/OU + gold **TOP 24** badge. Right = Home vs Away stats stepper (HF / DD HF / H Dogs, then NH Favs / NH Dogs / NH DD). |
 | **SU free / ATS+OU paid** | Guests see SU results. ATS and OU stay locked until login. |
 | **URL** | `/cfbplayoffs2026` always opens Top 24. `?conference=acc` is shareable. Back/forward works. |
 

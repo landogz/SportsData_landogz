@@ -22,7 +22,7 @@
     <div class="cfb-conf-hero__row">
         <div class="cfb-conf-hero__logo-box">
             <img
-                src="{{ asset('img/SportsData_NFL.png') }}"
+                src="{{ asset('img/cfb-playoffs-2026/sportsdata-orange.png') }}"
                 alt="SportsData Odds"
                 class="cfb-conf-hero__logo"
                 width="72"
