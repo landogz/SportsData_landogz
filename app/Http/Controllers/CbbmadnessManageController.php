@@ -73,9 +73,7 @@ public function update(Request $request, $event_id)
             $sameConference = ($teamAInfo && $teamAInfo === $teamBInfo);
 
         $gameDate = Carbon::parse($request->game_date);
-        $season = $gameDate->month >= 8
-            ? $gameDate->year . '-' . ($gameDate->year + 1)
-            : ($gameDate->year - 1) . '-' . $gameDate->year;
+        $season = (string) ($gameDate->month >= 8 ? $gameDate->year : $gameDate->year - 1);
 
         foreach ($request->event as $data) {
             // 🧩 Get team name safely
@@ -404,9 +402,7 @@ public function datatable(Request $request)
             // belongs to the season starting that year, Jan-Jul to the one
             // starting the previous year.
             $gameDate = Carbon::parse($request->game_date);
-            $season = $gameDate->month >= 8
-                ? $gameDate->year . '-' . ($gameDate->year + 1)
-                : ($gameDate->year - 1) . '-' . $gameDate->year;
+            $season = (string) ($gameDate->month >= 8 ? $gameDate->year : $gameDate->year - 1);
 
             $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
             $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();

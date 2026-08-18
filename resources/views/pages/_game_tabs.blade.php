@@ -20,7 +20,6 @@
     $marginRows     = $margins ?? [];
     $scheduleRows   = $games   ?? [];
 
-    // Order matters: the first entry is the default view.
     $tabs = [
         'odds'     => 'Live Odds',
         'weather'  => 'Weather',
@@ -28,6 +27,23 @@
         'synopsis' => 'Synopsis',
         'schedule' => 'Schedule',
     ];
+
+    // Schedule is public; everything else needs an account. Locked panels are
+    // not just disabled — their contents are never rendered, so the data does
+    // not reach a guest's page source.
+    $signedIn     = auth()->check();
+    $unlockedTabs = $signedIn ? array_keys($tabs) : ['schedule'];
+    $isLocked     = fn (string $key) => ! in_array($key, $unlockedTabs, true);
+
+    // Schedule shows this many games per page, arrows step through the rest.
+    $schedulePageSize = 3;
+
+    // Words of synopsis shown on the card before "Continue Reading".
+    $synopsisPreviewWords = 55;
+
+    // First unlocked tab is the default view.
+    $defaultTab = collect(array_keys($tabs))->first(fn ($k) => in_array($k, $unlockedTabs, true))
+        ?? array_key_first($tabs);
 @endphp
 
 @once
@@ -110,6 +126,14 @@
         touch-action: manipulation;
     }
     .gt-tab:hover { color: var(--gt-accent, #C55E18); }
+    /* Locked tabs stay in place so the strip keeps its width, but read as
+       unavailable and cannot be focused or clicked. */
+    .gt-tab.is-locked,
+    .gt-tab.is-locked:hover {
+        color: #b3b8bf;
+        cursor: default;
+        border-bottom-color: transparent;
+    }
     .gt-tab.is-active {
         color: #111;
         border-bottom-color: var(--gt-accent, #C55E18);
@@ -195,6 +219,149 @@
     @media (min-width: 1440px) { .gt-odds-vals span { font-size: 11px; } .gt-odds-by { font-size: 9px; } }
     @media (max-width: 767px)  { .gt-odds-vals span { font-size: 11px; } .gt-odds-by { font-size: 9px; } }
 
+    /* Synopsis: the 2025 margin-line card — rating + stars, logo, title,
+       result badge — over the opening paragraph, ported to card width. */
+    .gt-mgn { margin-bottom: 10px; }
+    .gt-mgn:last-child { margin-bottom: 0; }
+    .gt-mgn-head {
+        background: #fff;
+        border: 1px solid #e8e9ea;
+        border-radius: 8px;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,.05);
+        transition: box-shadow .3s ease, transform .3s ease;
+    }
+    .gt-mgn-head:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,.1);
+        transform: translateY(-1px);
+    }
+    .gt-mgn-rating { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .gt-mgn-num {
+        font-weight: 700;
+        font-size: 13px;
+        color: #2c3e50;
+        width: 20px; height: 20px;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .gt-mgn-stars { display: flex; gap: 1px; }
+    .gt-mgn-stars i { color: #ffc107; font-size: 11px; }
+    .gt-mgn-pass {
+        background: #6c757d; color: #fff;
+        padding: 2px 7px; border-radius: 12px;
+        font-weight: 600; font-size: 10px;
+        text-transform: uppercase; letter-spacing: .5px;
+    }
+    .gt-mgn-logo {
+        width: 24px; height: 24px; border-radius: 50%;
+        object-fit: cover; border: 2px solid #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,.1); flex-shrink: 0;
+    }
+    .gt-mgn-title {
+        flex: 1; min-width: 0;
+        font-weight: 600; color: #2c3e50;
+        font-size: 12px; line-height: 1.3;
+    }
+    .gt-mgn-result { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; }
+    .gt-mgn-result img { width: 100%; height: auto; }
+    .gt-mgn-body { font-size: 11px; color: #555; line-height: 1.45; text-align: justify; padding: 6px 2px 0; }
+    .gt-mgn-body p { margin: 0; }
+    .gt-mgn-more {
+        appearance: none; -webkit-appearance: none;
+        margin-top: 6px;
+        font-size: 10px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+        border: 1px solid var(--gt-accent, #C55E18);
+        background: transparent;
+        color: var(--gt-accent, #C55E18);
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+    .gt-mgn-more:hover {
+        background: var(--gt-accent, #C55E18);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    /* Theatre spotlight: the page dims to #3a3a3a a beat AFTER the modal
+       opens, not with it — same values as the 2025 page fog overlay. */
+    .gt-fog {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: #3a3a3a;
+        z-index: 1040;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+    }
+    .gt-fog.is-on { opacity: 1; }
+
+    /* One modal shared by every card. Sits above the fog, and starts with no
+       backdrop of its own so the page stays lit for that first second. */
+    .gt-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: transparent;
+        padding: 24px 16px;
+        overflow-y: auto;
+    }
+    .gt-modal.is-open { display: block; }
+    .gt-modal-box {
+        background: #fff;
+        max-width: 620px;
+        margin: 0 auto;
+        border-radius: 10px;
+        padding: 18px 22px 22px;
+        position: relative;
+        z-index: 10000;
+        box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+
+    /* Margin header inside the modal — the 2025 .modal-margin-header. */
+    .gt-modal-mgn {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: 1px solid #e3e6ea;
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,.08);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+    .gt-modal-mgn h3 { font-size: 1.6rem; font-weight: 700; color: #2c3e50; margin: 0; }
+    .gt-modal-mgn .gt-modal-stars i { color: #ffc107; font-size: 2.2rem; }
+    .gt-modal-mgn .gt-modal-logo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+    .gt-modal-mgn .gt-modal-name { flex: 1; min-width: 140px; }
+    .gt-modal-mgn .gt-modal-resimg { width: 40px; height: auto; }
+    .gt-modal-pass {
+        background: #6c757d; color: #fff;
+        padding: 4px 10px; border-radius: 12px;
+        font-weight: 600; font-size: .8rem;
+        text-transform: uppercase; letter-spacing: .5px;
+    }
+    .gt-modal-head {
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 12px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .gt-modal-title { font-weight: 700; font-size: 15px; color: #2c3e50; }
+    .gt-modal-x {
+        appearance: none; -webkit-appearance: none;
+        background: transparent; border: 0; cursor: pointer;
+        font-size: 22px; line-height: 1; color: #888; padding: 0 4px;
+    }
+    .gt-modal-x:hover { color: #222; }
+    .gt-modal-body { font-size: 13px; line-height: 1.6; color: #333; text-align: justify; }
+    .gt-modal-body p { margin: 0 0 10px; }
+
     .gt-syn { border-bottom: 1px solid #eee; padding: 6px 0; }
     .gt-syn:last-child { border-bottom: 0; }
     .gt-syn-title { font-weight: 700; font-size: 12px; color: #222; }
@@ -220,6 +387,51 @@
         text-overflow: ellipsis;
     }
     .gt-sched th { font-weight: 700; color: #444; }
+
+    /* Schedule pager: chevrons either side of one dot per page. */
+    .gt-pager {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding-top: 8px;
+    }
+    .gt-pg {
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: 0;
+        /* 24px keeps a usable touch target at any tab-label size. */
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        color: var(--gt-accent, #C55E18);
+        cursor: pointer;
+        border-radius: 50%;
+        transition: background-color .15s ease, color .15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .gt-pg svg { width: 11px; height: 11px; display: block; }
+    .gt-pg:hover:not(:disabled) { background: rgba(0, 0, 0, .05); }
+    .gt-pg:disabled { color: #cfd4da; cursor: default; }
+
+    .gt-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .gt-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ddd3cb;
+        transition: background-color .15s ease;
+    }
+    .gt-dot.is-on { background: var(--gt-accent, #C55E18); }
     /* same track as .gt-bar */
     .gt-sched th:nth-child(1), .gt-sched td:nth-child(1) { width: var(--gt-col1); }
     .gt-sched th:nth-child(2), .gt-sched td:nth-child(2) { width: var(--gt-col2); }
@@ -252,6 +464,9 @@
 document.addEventListener('click', function (e) {
     var tab = e.target.closest('.gt-tab');
     if (!tab) return;
+    // Disabled buttons swallow clicks in most browsers, but not all — and a
+    // click can land on the strip itself. Guard explicitly.
+    if (tab.disabled || tab.classList.contains('is-locked')) return;
     var wrap = tab.closest('.gt-wrap');
     if (!wrap) return;
     var key = tab.getAttribute('data-gt-tab');
@@ -270,6 +485,124 @@ document.addEventListener('click', function (e) {
     if (key === 'weather') { gtLoadWeather(wrap); }
 });
 
+/* Schedule paging — one delegated handler for every card's arrows. */
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.gt-pg');
+    if (!btn || btn.disabled) return;
+    var panel = btn.closest('.gt-panel');
+    var table = panel && panel.querySelector('.gt-sched');
+    if (!table) return;
+
+    var step = parseInt(btn.getAttribute('data-gt-page-step'), 10) || 0;
+    gtRenderPage(table, (parseInt(table.getAttribute('data-gt-page'), 10) || 0) + step);
+});
+
+function gtRenderPage(table, page) {
+    var rows = table.querySelectorAll('tbody tr');
+    var size = parseInt(table.getAttribute('data-gt-page-size'), 10) || 3;
+    var last = Math.max(0, Math.ceil(rows.length / size) - 1);
+
+    if (page < 0) { page = 0; }
+    if (page > last) { page = last; }
+    table.setAttribute('data-gt-page', page);
+
+    var from = page * size;
+    rows.forEach(function (row, i) {
+        row.style.display = (i >= from && i < from + size) ? '' : 'none';
+    });
+
+    var pager = table.closest('.gt-panel').querySelector('.gt-pager');
+    if (pager) {
+        pager.querySelector('[data-gt-page-step="-1"]').disabled = (page === 0);
+        pager.querySelector('[data-gt-page-step="1"]').disabled = (page === last);
+        pager.querySelectorAll('.gt-dot').forEach(function (dot, i) {
+            dot.classList.toggle('is-on', i === page);
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.gt-sched[data-gt-page-size]').forEach(function (table) {
+        gtRenderPage(table, 0);
+    });
+
+    // One modal for every card, appended once.
+    var modal = document.createElement('div');
+    modal.className = 'gt-modal';
+    modal.innerHTML =
+        '<div class="gt-modal-box" role="dialog" aria-modal="true" aria-labelledby="gt-modal-title">' +
+            '<div class="gt-modal-head">' +
+                '<div class="gt-modal-title" id="gt-modal-title"></div>' +
+                '<button type="button" class="gt-modal-x" aria-label="Close">&times;</button>' +
+            '</div>' +
+            '<div class="gt-modal-body"></div>' +
+        '</div>';
+    document.body.appendChild(modal);
+
+    var fog = document.createElement('div');
+    fog.className = 'gt-fog';
+    document.body.appendChild(fog);
+    var fogTimer = null;
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        clearTimeout(fogTimer);
+        fog.classList.remove('is-on');
+    }
+
+    /* The 2025 margin header: rating (or PASS), stars, logo, title, result. */
+    function gtMarginHeader(btn) {
+        var rating = (btn.getAttribute('data-gt-rating') || '').trim();
+        var logo = btn.getAttribute('data-gt-logo') || '';
+        var resultImg = btn.getAttribute('data-gt-result-img') || '';
+        var result = btn.getAttribute('data-gt-result') || '';
+        var title = btn.getAttribute('data-gt-syn-title') || '';
+        var isPass = /^pass$/i.test(rating);
+
+        var stars = '';
+        var n = parseInt(rating, 10) || 0;
+        for (var i = 0; i < n; i++) { stars += '<i class="fas fa-star"></i>'; }
+
+        if (logo && logo.indexOf('http') !== 0 && logo.charAt(0) !== '/') { logo = '/' + logo; }
+
+        return '<div class="gt-modal-mgn">' +
+            (isPass ? '<span class="gt-modal-pass">PASS</span>' : '<h3>' + rating + '</h3>') +
+            (stars ? '<span class="gt-modal-stars">' + stars + '</span>' : '') +
+            (logo ? '<img src="' + logo + '" alt="" class="gt-modal-logo">' : '') +
+            '<div class="gt-modal-name"><h3>' + title + '</h3></div>' +
+            (resultImg ? '<img src="/img/adds/' + resultImg + '" alt="' + result + '" class="gt-modal-resimg">' : '') +
+        '</div>';
+    }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.gt-mgn-more');
+        if (btn) {
+            modal.querySelector('.gt-modal-title').textContent = btn.getAttribute('data-gt-syn-title') || '';
+            /* data-gt-synopsis holds escaped markup; the browser has already
+               decoded the entities by the time we read the attribute. */
+            modal.querySelector('.gt-modal-body').innerHTML =
+                gtMarginHeader(btn) +
+                (btn.getAttribute('data-gt-synopsis') || '<p>No synopsis available.</p>');
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+
+            /* Theatre spotlight: page dims a second after the modal opens. */
+            clearTimeout(fogTimer);
+            fogTimer = setTimeout(function () {
+                if (modal.classList.contains('is-open')) { fog.classList.add('is-on'); }
+            }, 1000);
+            return;
+        }
+        // Backdrop or close button.
+        if (e.target.closest('.gt-modal-x') || e.target === modal) { closeModal(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) { closeModal(); }
+    });
+});
+
 /* Weather is fetched the first time its tab is opened. Live Odds is the
    default view, so a page of 60+ cards issues no weather requests at all
    until someone actually asks for one. */
@@ -286,7 +619,7 @@ function gtLoadWeather(wrap) {
 </script>
 @endonce
 
-<div class="gt-wrap"
+<div class="gt-wrap {{ $defaultTab === 'schedule' ? 'gt-on-schedule' : '' }}"
      style="--gt-accent: {{ $accent }};"
      data-gt-team-id="{{ $teamId }}"
      data-gt-team-name="{{ $teamDisplayName }}"
@@ -300,10 +633,12 @@ function gtLoadWeather(wrap) {
 
     <div class="gt-tabs" role="tablist" aria-label="{{ $teamDisplayName }} game info">
         @foreach($tabs as $key => $label)
+            @php $locked = $isLocked($key); @endphp
             <button type="button"
-                    class="gt-tab {{ $loop->first ? 'is-active' : '' }}"
+                    class="gt-tab {{ $key === $defaultTab ? 'is-active' : '' }} {{ $locked ? 'is-locked' : '' }}"
                     role="tab"
-                    aria-selected="{{ $loop->first ? 'true' : 'false' }}"
+                    aria-selected="{{ $key === $defaultTab ? 'true' : 'false' }}"
+                    @if($locked) disabled aria-disabled="true" tabindex="-1" title="Sign in to view" @endif
                     data-gt-tab="{{ $key }}">{{ $label }}</button>
             @if(! $loop->last)<span class="gt-sep" aria-hidden="true">|</span>@endif
         @endforeach
@@ -313,8 +648,10 @@ function gtLoadWeather(wrap) {
 
         {{-- Live Odds — default view. Row for this team's next upcoming game,
              picked out of the league-wide set loaded by TeamLiveOdds. --}}
-        <div class="gt-panel is-active" data-gt-panel="odds" role="tabpanel">
-            @if($odds && ! $odds['live'])
+        <div class="gt-panel {{ $defaultTab === 'odds' ? 'is-active' : '' }}" data-gt-panel="odds" role="tabpanel">
+            @if($isLocked('odds'))
+                <p class="gt-empty">Sign in to view live odds.</p>
+            @elseif($odds && ! $odds['live'])
                 {{-- Between game days: point at the next one. --}}
                 <p class="gt-empty">
                     Next Live odds will be on
@@ -353,14 +690,21 @@ function gtLoadWeather(wrap) {
         </div>
 
         {{-- Weather — fetched the first time this tab is opened --}}
-        <div class="gt-panel" data-gt-panel="weather" role="tabpanel">
-            <div id="gt-weather-{{ $slug }}" class="text-center">
-                <p class="gt-empty">Loading weather…</p>
-            </div>
+        <div class="gt-panel {{ $defaultTab === 'weather' ? 'is-active' : '' }}" data-gt-panel="weather" role="tabpanel">
+            @if($isLocked('weather'))
+                <p class="gt-empty">Sign in to view weather.</p>
+            @else
+                <div id="gt-weather-{{ $slug }}" class="text-center">
+                    <p class="gt-empty">Loading weather…</p>
+                </div>
+            @endif
         </div>
 
         {{-- Injuries --}}
-        <div class="gt-panel" data-gt-panel="injuries" role="tabpanel">
+        <div class="gt-panel {{ $defaultTab === 'injuries' ? 'is-active' : '' }}" data-gt-panel="injuries" role="tabpanel">
+            @if($isLocked('injuries'))
+                <p class="gt-empty">Sign in to view injuries.</p>
+            @else
             @forelse($injuredPlayers as $player)
                 @php
                     $sc = match($player['status'] ?? '') {
@@ -381,29 +725,94 @@ function gtLoadWeather(wrap) {
             @empty
                 <p class="gt-empty">No current injury reports.</p>
             @endforelse
+            @endif
         </div>
 
         {{-- Synopsis --}}
-        <div class="gt-panel" data-gt-panel="synopsis" role="tabpanel">
+        <div class="gt-panel {{ $defaultTab === 'synopsis' ? 'is-active' : '' }}" data-gt-panel="synopsis" role="tabpanel">
+            @if($isLocked('synopsis'))
+                <p class="gt-empty">Sign in to view synopsis.</p>
+            @else
             @forelse($marginRows as $margin)
                 @if(!empty($margin['title']) || !empty($margin['synopsis']))
-                    <div class="gt-syn">
-                        <div class="gt-syn-title">{{ $margin['title'] }}</div>
-                        @if(!empty($margin['synopsis']))
-                            <p class="gt-syn-text">{{ $margin['synopsis'] }}</p>
+                    @php
+                        // Teaser only — the full text lives in the modal. The
+                        // opening paragraph alone can run many hundreds of
+                        // words, which stretched the card well past the tables
+                        // beside it, so it is clipped to a fixed word count.
+                        $synopsis = (string) ($margin['synopsis'] ?? '');
+                        $firstParagraph = '';
+                        $remaining = '';
+                        if (preg_match('/<p[^>]*>(.*?)<\/p>/s', $synopsis, $m)) {
+                            $firstParagraph = $m[1];
+                            $remaining = trim(str_replace($m[0], '', $synopsis));
+                        } else {
+                            $firstParagraph = $synopsis;
+                        }
+
+                        // Decode first: "word&nbsp;word" is one token to
+                        // Str::words but two words on screen.
+                        $plain = html_entity_decode(strip_tags($firstParagraph), ENT_QUOTES, 'UTF-8');
+                        $plain = trim(preg_replace('/\s+/u', ' ', $plain));
+                        $preview = \Illuminate\Support\Str::words($plain, $synopsisPreviewWords, '…');
+                        $wasClipped = $preview !== $plain;
+
+                        $rating = $margin['rating'] ?? '';
+                    @endphp
+                    <div class="gt-mgn">
+                        <div class="gt-mgn-head">
+                            <div class="gt-mgn-rating">
+                                @if($rating === 'Pass')
+                                    <span class="gt-mgn-pass">PASS</span>
+                                @else
+                                    <span class="gt-mgn-num">{{ $rating }}</span>
+                                    <span class="gt-mgn-stars">
+                                        @for($i = 1; $i <= (int) $rating; $i++)<i class="fas fa-star"></i>@endfor
+                                    </span>
+                                @endif
+                            </div>
+
+                            @if(!empty($margin['team_logo']))
+                                <img src="{{ $margin['team_logo'] }}" alt="" class="gt-mgn-logo">
+                            @endif
+
+                            <div class="gt-mgn-title">{{ $margin['title'] }}</div>
+
+                            @if(!empty($margin['image_display']))
+                                <span class="gt-mgn-result">
+                                    <img src="/img/adds/{{ $margin['image_display'] }}" alt="{{ $margin['result'] ?? '' }}">
+                                </span>
+                            @endif
+                        </div>
+
+                        <div class="gt-mgn-body"><p>{{ $preview }}</p></div>
+
+                        @if($remaining !== '' || $wasClipped)
+                            <button type="button" class="gt-mgn-more"
+                                    data-gt-synopsis="{{ htmlspecialchars($synopsis, ENT_QUOTES, 'UTF-8') }}"
+                                    data-gt-syn-title="{{ $margin['title'] }}"
+                                    data-gt-rating="{{ $rating }}"
+                                    data-gt-logo="{{ $margin['team_logo'] ?? '' }}"
+                                    data-gt-result="{{ $margin['result'] ?? '' }}"
+                                    data-gt-result-img="{{ $margin['image_display'] ?? '' }}">
+                                <i class="fas fa-arrow-right"></i> Continue Reading
+                            </button>
                         @endif
                     </div>
                 @endif
             @empty
                 <p class="gt-empty">No synopsis available.</p>
             @endforelse
+            @endif
         </div>
 
         {{-- Schedule --}}
-        <div class="gt-panel" data-gt-panel="schedule" role="tabpanel">
+        <div class="gt-panel {{ $defaultTab === 'schedule' ? 'is-active' : '' }}" data-gt-panel="schedule" role="tabpanel">
             @if(count($scheduleRows) > 0)
                 <div style="overflow-x:auto;">
-                    <table class="gt-sched">
+                    {{-- Rows are all rendered; gtPage() shows one window of
+                         $schedulePageSize at a time. --}}
+                    <table class="gt-sched" data-gt-page-size="{{ $schedulePageSize }}" data-gt-page="0">
                         <thead>
                             <tr><th>Date</th><th>Opponent</th><th>RVNG</th></tr>
                         </thead>
@@ -418,6 +827,28 @@ function gtLoadWeather(wrap) {
                         </tbody>
                     </table>
                 </div>
+                @if(count($scheduleRows) > $schedulePageSize)
+                    @php $pageCount = (int) ceil(count($scheduleRows) / $schedulePageSize); @endphp
+                    <div class="gt-pager">
+                        <button type="button" class="gt-pg" data-gt-page-step="-1" aria-label="Previous games">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <span class="gt-dots" aria-hidden="true">
+                            @for($i = 0; $i < $pageCount; $i++)
+                                <span class="gt-dot {{ $i === 0 ? 'is-on' : '' }}"></span>
+                            @endfor
+                        </span>
+                        <button type="button" class="gt-pg" data-gt-page-step="1" aria-label="Next games">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                @endif
             @else
                 <p class="gt-empty">No schedule available.</p>
             @endif

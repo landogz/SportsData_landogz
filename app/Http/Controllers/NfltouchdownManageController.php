@@ -73,9 +73,7 @@ public function update(Request $request, $event_id)
             $sameConference = ($teamAInfo && $teamAInfo === $teamBInfo);
 
         $gameDate = Carbon::parse($request->game_date);
-        $season = $gameDate->month >= 8
-            ? $gameDate->year . '-' . ($gameDate->year + 1)
-            : ($gameDate->year - 1) . '-' . $gameDate->year;
+        $season = (string) ($gameDate->month >= 8 ? $gameDate->year : $gameDate->year - 1);
 
         foreach ($request->event as $data) {
             // 🧩 Get team name safely
@@ -435,9 +433,7 @@ public function datatable(Request $request)
         // belongs to the season starting that year, Jan-Jul to the one
         // starting the previous year.
         $gameDate = Carbon::parse($request->game_date);
-        $season = $gameDate->month >= 8
-            ? $gameDate->year . '-' . ($gameDate->year + 1)
-            : ($gameDate->year - 1) . '-' . $gameDate->year;
+        $season = (string) ($gameDate->month >= 8 ? $gameDate->year : $gameDate->year - 1);
 
             $mainTeam = DB::table('teams')->where('team_id', $request->team1_id)->first();
             $vsTeam   = DB::table('teams')->where('team_id', $request->team2_id)->first();
@@ -1086,10 +1082,24 @@ $teamStats[$teamName] = $baseQuery
                     // ue1's own team_name prefix ('@ ' = HOME) and the line's sign.
                     // Post-game (su populated): use the trusted precomputed role.
                     DB::raw('CASE
-                        WHEN COALESCE(ue1.su, "") != "" THEN COALESCE(ue1.role, "")
+                        WHEN COALESCE(ue1.su, "") != "" THEN
+                            /* Settled games use the stored role, except that a
+                               pick em was recorded without a fav/dog letter
+                               ("RW"); fill that slot with P -> "RPW". */
+                            CASE WHEN CHAR_LENGTH(TRIM(COALESCE(ue1.role, ""))) = 2
+                                THEN CONCAT(LEFT(TRIM(ue1.role), 1), "P", RIGHT(TRIM(ue1.role), 1))
+                                ELSE COALESCE(ue1.role, "")
+                            END
                         ELSE CONCAT(
                             CASE WHEN LEFT(TRIM(COALESCE(ue1.team_name, "")), 2) = "@ " THEN "H" ELSE "R" END,
-                            CASE WHEN CAST(COALESCE(NULLIF(ue1.line, ""), "0") AS DECIMAL(10,2)) < 0 THEN "F" ELSE "D" END
+                            /* No line yet (NULL/blank/whitespace) or a line of 0
+                               both read as a pick em. */
+                            CASE
+                                WHEN NULLIF(TRIM(COALESCE(ue1.line, "")), "") IS NULL THEN "P"
+                                WHEN CAST(ue1.line AS DECIMAL(10,2)) = 0 THEN "P"
+                                WHEN CAST(ue1.line AS DECIMAL(10,2)) < 0 THEN "F"
+                                ELSE "D"
+                            END
                         )
                     END as RH'),
                     DB::raw("'' as DF"),
