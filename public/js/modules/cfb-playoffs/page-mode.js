@@ -5,10 +5,34 @@
 (function () {
   var STORAGE_PREFIX = 'cfbplayoffs2026_card_mode:';
   var MODES = { su: true, ats: true, ou: true };
+  var cfg = window.CFB_PLAYOFFS_2026 || {};
+  var isPaid = String(cfg.access || '').toLowerCase() === 'paid';
+
+  function toastPaidOnly(mode) {
+    var label = String(mode || '').toUpperCase();
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'info',
+        title: label + ' is members only. SU is free.',
+        showConfirmButton: false,
+        timer: 2600,
+        timerProgressBar: true,
+      });
+    }
+    if (cfg.loginUrl) {
+      window.setTimeout(function () {
+        window.location.href = cfg.loginUrl;
+      }, 700);
+    }
+  }
 
   function normalize(mode) {
-    mode = String(mode || 'ats').toLowerCase();
-    return MODES[mode] ? mode : 'ats';
+    mode = String(mode || (isPaid ? 'ats' : 'su')).toLowerCase();
+    if (!MODES[mode]) mode = isPaid ? 'ats' : 'su';
+    if (!isPaid && mode !== 'su') mode = 'su';
+    return mode;
   }
 
   function teamKey(el) {
@@ -98,7 +122,13 @@
       if (!card) return;
 
       e.preventDefault();
-      setCardMode(teamKey(card), tab.getAttribute('data-cfb-mode'));
+      var mode = tab.getAttribute('data-cfb-mode');
+      if (!isPaid && mode !== 'su') {
+        toastPaidOnly(mode);
+        setCardMode(teamKey(card), 'su');
+        return;
+      }
+      setCardMode(teamKey(card), mode);
     });
   }
 

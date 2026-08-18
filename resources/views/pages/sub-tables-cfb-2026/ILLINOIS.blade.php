@@ -707,11 +707,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 @else
  
-    <td class="categories-border-right locked-table-cell" 
-        style="text-align: center !important; color: #6c757d; cursor: pointer;" 
-        onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-        <span style="font-size: 14px;">🔒</span>
-    </td>
+    <td class="categories-border-right cfb-col-su" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
     <td class="locked-table-cell" 
         style="text-align: center !important; color: #6c757d; cursor: pointer;" 
         onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -880,7 +876,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <button type="button" class="cfb-mode-tab" role="tab" data-cfb-mode="ou" aria-selected="false">OU</button>
                 </div>
             </div>
-            <img src="{{ asset('img/CFB_Helmets/2020 Illinois.jpg') }}" width="100" height="100" class="img-fluid cfb-illinois-helmet" alt="ILLINOIS ILLINI">
+            <img src="{{ asset('img/CFB_Helmets/illinois.png') }}" width="100" height="100" class="img-fluid cfb-illinois-helmet" alt="ILLINOIS ILLINI">
         </div>
 
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
