@@ -92,20 +92,35 @@ class CfbScheduleQuarter
      */
     private function splitIntoQuarters(array $games): array
     {
-        $total     = count($games);
-        $base      = intdiv($total, self::QUARTERS);
-        $remainder = $total % self::QUARTERS;
-
         $quarters = [];
         $offset   = 0;
-        for ($q = 0; $q < self::QUARTERS; $q++) {
-            $size = $base + ($q < $remainder ? 1 : 0);
+        foreach (self::quarterSizes(count($games)) as $q => $size) {
             // A season shorter than 4 games leaves trailing quarters empty.
             $quarters[$q] = $size > 0 ? array_slice($games, $offset, $size) : [];
             $offset += $size;
         }
 
         return $quarters;
+    }
+
+    /**
+     * Games per quarter for a season of $total games, remainder to the
+     * earliest quarters. Shared so anything splitting a season by quarter
+     * (e.g. compute:quarter-records) draws the same boundaries.
+     *
+     * @return array<int,int>
+     */
+    public static function quarterSizes(int $total): array
+    {
+        $base      = intdiv($total, self::QUARTERS);
+        $remainder = $total % self::QUARTERS;
+
+        $sizes = [];
+        for ($q = 0; $q < self::QUARTERS; $q++) {
+            $sizes[$q] = $base + ($q < $remainder ? 1 : 0);
+        }
+
+        return $sizes;
     }
 
     /** Quarter containing today; else the upcoming one; else the last played. */

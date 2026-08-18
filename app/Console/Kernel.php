@@ -40,6 +40,9 @@ class Kernel extends ConsoleKernel
         $schedule->command('store:upcoming_events')->everyFiveMinutes()->runInBackground();
         $schedule->command('compute:revenge-flags')->everyFiveMinutes()->runInBackground();
         $schedule->command('compute:situational-records')->everyFiveMinutes()->runInBackground();
+        // Both read played games, so they follow store:upcoming_events.
+        $schedule->command('compute:quarter-records')->everyFiveMinutes()->runInBackground();
+        $schedule->command('compute:header-wings')->everyFiveMinutes()->runInBackground();
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
 

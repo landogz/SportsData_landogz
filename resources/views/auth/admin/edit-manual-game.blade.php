@@ -359,10 +359,17 @@
                                 </div>
                                 <div class="col-md-1">
                                     <label class="form-label">SIDE</label>
+                                    @php
+                                        // `side` is NULL on most rows; the home team is marked by a
+                                        // leading '@' on team_name, which is what the team cards read.
+                                        // Falling back to it keeps the form from flipping a home team
+                                        // to AWAY and stripping that '@' on save.
+                                        $sideValue = $team->side
+                                            ?: (str_starts_with(ltrim((string) $team->team_name), '@') ? 'HOME' : 'AWAY');
+                                    @endphp
                                     <select name="event[{{ $index }}][side]" class="form-control team-side">
-                                         <option value="{{ $team->side }}" {{ $team->side  }}>
-                                        <option value="HOME">HOME</option>
-                                        <option value="AWAY">AWAY</option>
+                                        <option value="HOME" {{ $sideValue === 'HOME' ? 'selected' : '' }}>HOME</option>
+                                        <option value="AWAY" {{ $sideValue === 'AWAY' ? 'selected' : '' }}>AWAY</option>
                                     </select>
                                 </div>
                                 <div class="col-md-1">
