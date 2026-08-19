@@ -119,7 +119,7 @@ public function update(Request $request, $event_id)
     }
 
         // ✅ Response handling
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json([
                 'success' => true,
                 'message' => 'Game updated successfully!',
@@ -129,7 +129,7 @@ public function update(Request $request, $event_id)
 
         return redirect()->back()->with('success', 'Game pair updated successfully!');
     } catch (\Exception $e) {
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Error updating game: ' . $e->getMessage()
@@ -618,7 +618,7 @@ public function datatable(Request $request)
 
             DB::table('upcoming_events')->insert($records);
 
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                 return response()->json([
                     'success' => true,
                     'message' => 'Game successfully created!',
@@ -629,7 +629,7 @@ public function datatable(Request $request)
 
             return redirect()->back()->with('success', 'Game successfully added!');
         } catch (\Exception $e) {
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Error creating game: ' . $e->getMessage()
@@ -1126,7 +1126,7 @@ $teamStats[$teamName] = $baseQuery
                 ->delete();
 
             if ($deletedCount > 0) {
-                if ($request->ajax()) {
+                if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                     return response()->json([
                         'success' => true,
                         'message' => 'Game deleted successfully!',
@@ -1136,7 +1136,7 @@ $teamStats[$teamName] = $baseQuery
 
                 return redirect()->back()->with('success', 'Game deleted successfully!');
             } else {
-                if ($request->ajax()) {
+                if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                     return response()->json([
                         'success' => false,
                         'message' => 'Game not found or already deleted.'
@@ -1146,7 +1146,7 @@ $teamStats[$teamName] = $baseQuery
                 return redirect()->back()->with('error', 'Game not found or already deleted.');
             }
         } catch (\Exception $e) {
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Error deleting game: ' . $e->getMessage()
@@ -1185,137 +1185,36 @@ $teamStats[$teamName] = $baseQuery
     ];
 
     private const ATS_TEAM_IDS = [
-        'TEXAS'      => 49,
-        'PENN-ST'    => 57,
-        'GEORGIA'    => 107,
-        'OHIO-STATE' => 56,
-        'CLEMSON'    => 35,
-        'LSU'        => 117,
-        'MIAMI'      => 65,
-        'NOTRE-DAME' => 137,
-        'ALABAMA'    => 116,
-        'OREGON'     => 97,
+        'TEXAS'          => 49,
+        'PENN-ST'        => 57,
+        'GEORGIA'        => 107,
+        'OHIO-STATE'     => 56,
+        'CLEMSON'        => 35,
+        'LSU'            => 117,
+        'MIAMI'          => 65,
+        'NOTRE-DAME'     => 137,
+        'ALABAMA'        => 116,
+        'OREGON'         => 97,
         'SOUTH-CAROLINA' => 111,
-        'TEXAS-A-M'  => 50,
-        'SMU'        => 133,
-        'FLORIDA1'   => 108,
-        'KANSAS-ST'  => 43,
-        'MICHIGAN'   => 59,
-        'BYU'        => 121,
-        'ILLINOIS'   => 64,
-        'IOWA'       => 58,
-        'MISSOURI'   => 45,
-        'OKLAHOMA'   => 48,
-        'AUBURN'     => 113,
-        'USC'        => 104,
-        'ARIZONA-STATE' => 99,
-        'OLE-MISS'     => 114,
-        'INDIANA'     => 60,
+        'TEXAS-A-M'      => 50,
+        'SMU'            => 133,
+        'FLORIDA1'       => 108,
+        'KANSAS-ST'      => 43,
+        'MICHIGAN'       => 59,
+        'BYU'            => 121,
+        'ILLINOIS'       => 64,
+        'IOWA'           => 58,
+        'MISSOURI'       => 45,
+        'OKLAHOMA'       => 48,
+        'AUBURN'         => 113,
+        'USC'            => 104,
+        'ARIZONA-STATE'  => 99,
+        'OLE-MISS'       => 114,
+        'INDIANA'        => 60,
         'TEXAS-TECH'     => 53,
-        'UNLV'     => 123,
-        'MEMPHIS'     => 77,
-        'GEORGIA-TECH'     => 37,
-        'BOSTON-COLLEGE' => 70,
-        'CALIFORNIA'     => 100,
-        'DUKE'           => 41,
-        'FLORIDA-STATE'  => 33,
-        'LOUISVILLE'     => 74,
-        'NC-STATE'       => 34,
-        'NORTH-CAROLINA' => 36,
-        'PITTSBURGH'     => 66,
-        'STANFORD'       => 106,
-        'SYRACUSE'       => 69,
-        'VIRGINIA'       => 39,
-        'VIRGINIA-TECH'  => 67,
-        'WAKE-FOREST'    => 40,
-        'ARMY' => 82,
-        'CHARLOTTE' => 6486,
-        'EAST-CAROLINA' => 76,
-        'FLORIDA-ATLANTIC' => 178,
-        'NAVY' => 140,
-        'NORTH-TEXAS' => 147,
-        'RICE' => 134,
-        'SOUTH-FLORIDA' => 138,
-        'TEMPLE' => 72,
-        'TULANE' => 79,
-        'TULSA' => 136,
-        'UAB' => 78,
-        'UTSA' => 6183,
-        'ARIZONA' => 102,
-        'BAYLOR' => 52,
-        'CINCINNATI' => 75,
-        'COLORADO' => 46,
-        'HOUSTON' => 81,
-        'IOWA-STATE' => 42,
-        'KANSAS' => 47,
-        'OKLAHOMA-ST' => 51,
-        'TCU' => 80,
-        'UCF' => 88,
-        'UTAH' => 122,
-        'WEST-VIRGINIA' => 68,
-        'MARYLAND' => 38,
-        'MICHIGAN-STATE' => 61,
-        'MINNESOTA' => 55,
-        'NEBRASKA' => 44,
-        'NORTHWESTERN' => 62,
-        'PURDUE' => 63,
-        'RUTGERS' => 71,
-        'UCLA' => 103,
-        'WASHINGTON' => 105,
-        'WISCONSIN' => 54,
-        'DELAWARE' => 150,
-        'FIU' => 179,
-        'JACKSONVILLE-STATE' => 252,
-        'KENNESAW-STATE' => 16418,
-        'LIBERTY' => 280,
-        'MIDDLE-TENNESSEE' => 148,
-        'MISSOURI-STATE' => 3165,
-        'NEW-MEXICO-STATE' => 144,
-        'SAM-HOUSTON' => 256,
-        'WESTERN-KENTUCKY' => 175,
-        'UCONN' => 139,
-        'AKRON' => 89,
-        'BALL-ST' => 93,
-        'BOWLING-GREEN' => 92,
-        'BUFFALO' => 85,
-        'CENTRAL-MICHIGAN' => 90,
-        'EASTERN-MICHIGAN' => 96,
-        'KENT-ST' => 87,
-        'MIAMI-OH' => 84,
-        'OHIO' => 86,
-        'SACRAMENTO-STATE' => 15905,
-        'TOLEDO' => 91,
-        'UMASS' => 154,
-        'WESTERN-MICHIGAN' => 94,
-        'APPALACHIAN-ST' => 243,
-        'ARKANSAS-ST' => 143,
-        'COASTAL-CAROLINA' => 4571,
-        'GEORGIA-SOUTHERN' => 246,
-        'GEORGIA-ST' => 5247,
-        'JAMES-MADISON' => 152,
-        'LOUISIANA' => 145,
-        'ULM' => 149,
-        'LOUISIANA-TECH' => 129,
-        'MARSHALL' => 83,
-        'OLD-DOMINION' => 6037,
-        'SOUTH-ALABAMA' => 5819,
-        'SOUTHERN-MISS' => 73,
-        'TROY' => 142,
-        'BOISE-ST' => 130,
-        'COLORADO-ST' => 120,
-        'FRESNO-ST' => 132,
-        'OREGON-ST' => 98,
-        'SAN-DIEGO-ST' => 124,
-        'TEXAS-ST' => 258,
-        'UTAH-ST' => 141,
-        'WASHINGTON-ST' => 101,
-        'AIR-FORCE' => 119,
-        'HAWAII' => 127,
-        'NEVADA' => 128,
-        'NEW-MEXICO' => 126,
-        'WYOMING' => 125,
-        'UTEP' => 135,
-        'NORTHERN-ILLINOIS' => 95,
+        'UNLV'           => 123,
+        'MEMPHIS'        => 77,
+        'GEORGIA-TECH'   => 37,
     ];
 
     /**
@@ -1394,7 +1293,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'ATS results updated successfully!']);
         }
 
@@ -1414,7 +1313,7 @@ $teamStats[$teamName] = $baseQuery
             ->where('league', 2)
             ->update(['is_manual' => false, 'updated_at' => now()]);
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Reverted to automated computation.']);
         }
 
@@ -1445,7 +1344,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Conference ATS results updated successfully!']);
         }
 
@@ -1475,7 +1374,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Playoff Teams ATS results updated successfully!']);
         }
 
@@ -1522,7 +1421,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Header stats updated successfully!']);
         }
 
@@ -1540,7 +1439,6 @@ $teamStats[$teamName] = $baseQuery
     {
         $request->validate([
             'team_id' => 'required|integer',
-            'q3_nickname' => 'nullable|string|max:40',
             'q3_game_range' => 'nullable|string|max:20',
             'q3_year' => 'nullable|string|max:10',
             'q3_home_w' => 'nullable|integer|min:0',
@@ -1554,7 +1452,6 @@ $teamStats[$teamName] = $baseQuery
         ]);
 
         $values = [
-            'q3_nickname' => $request->input('q3_nickname'),
             'q3_game_range' => $request->input('q3_game_range'),
             'q3_year' => $request->input('q3_year'),
             'q3_home_w' => $request->input('q3_home_w', 0),
@@ -1573,7 +1470,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Q3 header updated successfully!']);
         }
 

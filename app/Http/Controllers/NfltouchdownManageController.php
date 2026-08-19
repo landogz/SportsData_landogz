@@ -116,7 +116,7 @@ public function update(Request $request, $event_id)
     }
 
         // ✅ Response handling
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json([
                 'success' => true,
                 'message' => 'Game updated successfully!',
@@ -126,7 +126,7 @@ public function update(Request $request, $event_id)
 
         return redirect()->back()->with('success', 'Game pair updated successfully!');
     } catch (\Exception $e) {
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Error updating game: ' . $e->getMessage()
@@ -1200,7 +1200,7 @@ $teamStats[$teamName] = $baseQuery
                 ->delete();
 
             if ($deletedCount > 0) {
-                if ($request->ajax()) {
+                if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                     return response()->json([
                         'success' => true,
                         'message' => 'Game deleted successfully!',
@@ -1210,7 +1210,7 @@ $teamStats[$teamName] = $baseQuery
 
                 return redirect()->back()->with('success', 'Game deleted successfully!');
             } else {
-                if ($request->ajax()) {
+                if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                     return response()->json([
                         'success' => false,
                         'message' => 'Game not found or already deleted.'
@@ -1220,7 +1220,7 @@ $teamStats[$teamName] = $baseQuery
                 return redirect()->back()->with('error', 'Game not found or already deleted.');
             }
         } catch (\Exception $e) {
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Error deleting game: ' . $e->getMessage()
@@ -1340,7 +1340,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'NFL ATS results updated successfully!']);
         }
         return redirect()->back()->with('success', 'NFL ATS results updated successfully!');
@@ -1355,7 +1355,7 @@ $teamStats[$teamName] = $baseQuery
             ->where('league', 1)
             ->update(['is_manual' => false, 'updated_at' => now()]);
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Reverted to automated computation.']);
         }
         return redirect()->back()->with('success', 'Reverted to automated computation.');
@@ -1381,7 +1381,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'NFL Division ATS results updated successfully!']);
         }
         return redirect()->back()->with('success', 'NFL Division ATS results updated successfully!');
@@ -1444,7 +1444,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'NFL header stats updated successfully!']);
         }
 
@@ -1480,7 +1480,6 @@ $teamStats[$teamName] = $baseQuery
     {
         $request->validate([
             'team_id'      => 'required|integer',
-            'q3_nickname'  => 'nullable|string|max:40',
             'q3_game_range'=> 'nullable|string|max:20',
             'q3_year'      => 'nullable|string|max:10',
             'q3_home_w'    => 'nullable|integer|min:0',
@@ -1496,7 +1495,6 @@ $teamStats[$teamName] = $baseQuery
         DB::table('team_situational_records')->updateOrInsert(
             ['team_id' => $request->team_id, 'league' => 1],
             [
-                'q3_nickname'   => $request->input('q3_nickname'),
                 'q3_game_range' => $request->input('q3_game_range'),
                 'q3_year'       => $request->input('q3_year'),
                 'q3_home_w'     => $request->input('q3_home_w', 0),
@@ -1511,7 +1509,7 @@ $teamStats[$teamName] = $baseQuery
             ]
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'NFL quarterly stats updated!']);
         }
         return redirect()->back()->with('success', 'NFL quarterly stats updated!');
@@ -1580,7 +1578,7 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'NFL tendencies updated!']);
         }
         return redirect()->back()->with('success', 'NFL tendencies updated!');

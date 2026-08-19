@@ -997,7 +997,11 @@ $teamStats[$teamName] = $baseQuery
     // keyed by team_id; _game_tabs picks its own row out of it.
     $liveOdds = \App\Services\TeamLiveOdds::forLeague(2);
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData','liveOdds'));
+    // Q3 results header. Computed from team_quarter_records, with the admin's
+    // q3_* columns winning when they have been filled in.
+    $quarterHeaders = \App\Services\TeamQuarterHeader::forLeague(2, $teamIds);
+
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData','liveOdds','quarterHeaders'));
     }
 
     public function index2024(){

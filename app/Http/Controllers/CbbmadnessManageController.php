@@ -119,7 +119,7 @@ public function update(Request $request, $event_id)
     }
 
         // ✅ Response handling
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json([
                 'success' => true,
                 'message' => 'Game updated successfully!',
@@ -129,7 +129,7 @@ public function update(Request $request, $event_id)
 
         return redirect()->back()->with('success', 'Game pair updated successfully!');
     } catch (\Exception $e) {
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Error updating game: ' . $e->getMessage()
@@ -496,7 +496,7 @@ public function datatable(Request $request)
 
             DB::table('upcoming_events')->insert($records);
 
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                 return response()->json([
                     'success' => true,
                     'message' => 'Game successfully created!',
@@ -507,7 +507,7 @@ public function datatable(Request $request)
 
             return redirect()->back()->with('success', 'Game successfully added!');
         } catch (\Exception $e) {
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Error creating game: ' . $e->getMessage()
@@ -897,7 +897,7 @@ $teamStats[$teamName] = $baseQuery
                 ->delete();
 
             if ($deletedCount > 0) {
-                if ($request->ajax()) {
+                if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                     return response()->json([
                         'success' => true,
                         'message' => 'Game deleted successfully!',
@@ -907,7 +907,7 @@ $teamStats[$teamName] = $baseQuery
 
                 return redirect()->back()->with('success', 'Game deleted successfully!');
             } else {
-                if ($request->ajax()) {
+                if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                     return response()->json([
                         'success' => false,
                         'message' => 'Game not found or already deleted.'
@@ -917,7 +917,7 @@ $teamStats[$teamName] = $baseQuery
                 return redirect()->back()->with('error', 'Game not found or already deleted.');
             }
         } catch (\Exception $e) {
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Error deleting game: ' . $e->getMessage()

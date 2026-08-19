@@ -216,6 +216,49 @@
         color: #6c757d;
     }
     .gt-odds-foot span { margin-left: 6px; }
+
+    /* Live/final scoreboard under the odds. */
+    .gt-score { margin-top: 8px; padding-top: 8px; border-top: 1px solid #e6e6e6; }
+    .gt-score-status {
+        text-align: center;
+        font-family: var(--gt-tab-font);
+        font-weight: var(--gt-tab-weight);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #111;
+        margin-bottom: 4px;
+    }
+    /* The card styles bare `table`; opt out like .gt-sched does. */
+    .gt-wrap .gt-score-tbl {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+    .gt-score-tbl th, .gt-score-tbl td {
+        font-family: var(--gt-font);
+        font-size: 11px;
+        text-align: center;
+        padding: 2px 1px !important;
+        border: 0;
+    }
+    .gt-score-tbl th { color: #888; font-weight: 400; font-size: 9px; }
+    .gt-score-tbl .gt-score-team {
+        text-align: left;
+        font-weight: 700;
+        color: #444;
+        width: 32%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .gt-score-tbl .gt-score-total { font-weight: 700; color: #111; }
+    /* Winner marked with a caret, matching the scoreboard convention. */
+    .gt-score-tbl tr.is-won .gt-score-team::before { content: '\25B8'; margin-right: 3px; color: #111; }
+    .gt-score-tbl tr.is-won td { color: #111; }
     @media (min-width: 1440px) { .gt-odds-vals span { font-size: 11px; } .gt-odds-by { font-size: 9px; } }
     @media (max-width: 767px)  { .gt-odds-vals span { font-size: 11px; } .gt-odds-by { font-size: 9px; } }
 
@@ -682,6 +725,39 @@ function gtLoadWeather(wrap) {
                             <span>{{ \Carbon\Carbon::parse($odds['game_date'])->format('D m/d') }}</span>
                         @endif
                         @if($odds['kickoff'])<span>{{ $odds['kickoff'] }}</span>@endif
+                    </div>
+                @endif
+
+                @php $score = $odds['score'] ?? null; @endphp
+                @if($score)
+                    {{-- Live/final scoreboard for this same game. --}}
+                    <div class="gt-score">
+                        <div class="gt-score-status">{{ $score['status'] }}</div>
+                        <table class="gt-score-tbl">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    @foreach($score['periods'] as $i => $p)<th>{{ $i + 1 }}</th>@endforeach
+                                    <th>T</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="{{ $score['away_won'] ? 'is-won' : '' }}">
+                                    <td class="gt-score-team">
+                                        {{ $score['away_abbr'] ?: \Illuminate\Support\Str::limit($score['away_name'], 10, '') }}
+                                    </td>
+                                    @foreach($score['periods'] as $p)<td>{{ $p['away'] }}</td>@endforeach
+                                    <td class="gt-score-total">{{ $score['away_score'] }}</td>
+                                </tr>
+                                <tr class="{{ $score['home_won'] ? 'is-won' : '' }}">
+                                    <td class="gt-score-team">
+                                        {{ $score['home_abbr'] ?: \Illuminate\Support\Str::limit($score['home_name'], 10, '') }}
+                                    </td>
+                                    @foreach($score['periods'] as $p)<td>{{ $p['home'] }}</td>@endforeach
+                                    <td class="gt-score-total">{{ $score['home_score'] }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 @endif
             @else
