@@ -30,6 +30,8 @@
         position: sticky; top: 0;
     }
     table.ats-table td { padding: 4px 5px; text-align: center; border-bottom: 1px solid #eee; }
+    table.ats-table tbody tr:nth-child(even) { background: #f6f7f9; }
+    table.ats-table tbody tr:hover { background: #eaf1f8; }
     table.ats-table td.team-name-cell { text-align: left; font-weight: 600; padding-left: 10px; }
     .stat-input {
         width: 70px; text-align: center; border: 1px solid #ccc; border-radius: 4px;

@@ -39,12 +39,26 @@ class TeamLiveOdds
                 $join->on('foe.event_id', '=', 'odds.event_id')
                      ->whereColumn('foe.team_id', '!=', 'odds.team_id');
             })
+            // Live/final score for the same event. Sides are identified by rot,
+            // not team_id, so the card works out which row is its own below.
+            ->leftJoin('scores', 'scores.event_id', '=', 'odds.event_id')
+            ->leftJoin('teams as t_self', 't_self.team_id', '=', 'odds.team_id')
+            ->leftJoin('teams as t_foe', 't_foe.team_id', '=', 'foe.team_id')
             ->where('odds.league_id', $leagueId)
             ->select([
                 'odds.team_id',
                 'odds.event_id',
                 'odds.team_name',
                 'odds.rot',
+                'scores.away_rot',
+                'scores.home_rot',
+                'scores.away_score',
+                'scores.home_score',
+                'scores.period as score_period',
+                'scores.description as score_description',
+                'scores.period_summary',
+                DB::raw('t_self.team_abbreviation as self_abbr'),
+                DB::raw('t_foe.team_abbreviation as foe_abbr'),
                 'odds.game',
                 'odds.ov_un',
                 'odds.first_half_game',
@@ -88,6 +102,7 @@ class TeamLiveOdds
                     'current'    => self::pick($r->game, $r->ov_un),
                     'first_half' => self::pick($r->first_half_game, $r->first_half_ov_un),
                     'money_line' => self::clean($r->money_line),
+                    'score'      => self::score($r),
                 ];
                 continue;
             }
@@ -105,6 +120,58 @@ class TeamLiveOdds
         }
 
         return $out;
+    }
+
+    /**
+     * Scoreboard for the row's event, or null when the game has no score yet.
+     *
+     * The scores table names its sides by rotation number, so the team's own
+     * rot decides which column belongs to it. period_summary holds one entry
+     * per quarter, giving the 1/2/3/4 columns.
+     *
+     * @return array<string,mixed>|null
+     */
+    private static function score($r): ?array
+    {
+        $away = self::clean($r->away_score ?? null);
+        $home = self::clean($r->home_score ?? null);
+
+        if ($away === '' && $home === '') {
+            return null;
+        }
+
+        $isAway = (string) $r->rot !== '' && (string) $r->rot === (string) ($r->away_rot ?? '');
+
+        $periods = [];
+        foreach (json_decode((string) ($r->period_summary ?? ''), true) ?: [] as $p) {
+            if (! is_array($p)) {
+                continue;
+            }
+            $periods[] = [
+                'name' => self::clean($p['name'] ?? ''),
+                'away' => self::clean($p['away_score'] ?? ''),
+                'home' => self::clean($p['home_score'] ?? ''),
+            ];
+        }
+
+        $period = self::clean($r->score_period ?? null);
+        $final = strcasecmp($period, 'FINAL') === 0;
+
+        return [
+            'final'      => $final,
+            // "FINAL", or the live period e.g. "3rd".
+            'status'     => $final ? 'Final' : ($period !== '' ? $period : self::clean($r->score_description ?? null)),
+            'away_abbr'  => self::clean($isAway ? $r->self_abbr : $r->foe_abbr),
+            'home_abbr'  => self::clean($isAway ? $r->foe_abbr : $r->self_abbr),
+            'away_name'  => $isAway ? self::clean($r->team_name) : self::clean($r->opponent_name),
+            'home_name'  => $isAway ? self::clean($r->opponent_name) : self::clean($r->team_name),
+            'away_score' => $away,
+            'home_score' => $home,
+            'self_is_away' => $isAway,
+            'away_won'   => $away !== '' && $home !== '' && (int) $away > (int) $home,
+            'home_won'   => $away !== '' && $home !== '' && (int) $home > (int) $away,
+            'periods'    => $periods,
+        ];
     }
 
     /**

@@ -864,12 +864,13 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table sky-blue-black-solid-table-mode" data-cfb-team-card="OKLAHOMA" data-cfb-card-mode="ats">
     <div class="border-sky-blue-black-solid-header">
+        @php $qh = ($quarterHeaders ?? [])['OKLAHOMA'] ?? null; $qNick = 'SOONERS'; @endphp
         <h6 class="fourteen-px"
             data-cfb-mode-label
-            data-label-su="SOONERS Q3 • SU RESULTS Games 7-9 • 2022"
-            data-label-ats="SOONERS Q3 • ATS RESULTS Games 7-9 • 2022"
-            data-label-ou="SOONERS Q3 • OU RESULTS Games 7-9 • 2022">SOONERS Q3 • ATS RESULTS Games 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 3-2 • FAVS: 3-5 • DOGS: 1-0</h6>
+            data-label-su="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'SU') }}"
+            data-label-ats="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}"
+            data-label-ou="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'OU') }}">{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $qh['home'] ?? '0-0' }} &bull; AWAY: {{ $qh['away'] ?? '0-0' }} &bull; FAVS: {{ $qh['favs'] ?? '0-0' }} &bull; DOGS: {{ $qh['dogs'] ?? '0-0' }}</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper cfb-oklahoma-q3-row" style="padding: 10px 0 !important;">

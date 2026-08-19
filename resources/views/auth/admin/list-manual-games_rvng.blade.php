@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 fetch('{{ route('update.rvng') }}', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
+                        'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest',
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
                     body: JSON.stringify({

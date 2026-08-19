@@ -272,7 +272,7 @@
                     <thead>
                         <tr style="background:#1a1a2e;color:#fff;">
                             <th style="text-align:left;padding-left:10px;">Team</th>
-                            <th colspan="3" style="background:#8a4500;">Q3 Info</th>
+                            <th colspan="2" style="background:#8a4500;">Q3 Info</th>
                             <th colspan="2" style="background:#2a5a2a;border-left:2px solid #555;">Home</th>
                             <th colspan="2" style="background:#2a2a8a;border-left:2px solid #555;">Away</th>
                             <th colspan="2" style="background:#5a2a2a;border-left:2px solid #555;">Favs</th>
@@ -281,7 +281,7 @@
                         </tr>
                         <tr style="background:#1a1a2e;color:#fff;">
                             <th></th>
-                            <th>Nickname</th><th>Game Range</th><th>Year</th>
+                            <th>Game Range</th><th>Year</th>
                             <th style="border-left:2px solid #555;">W</th><th>L</th>
                             <th style="border-left:2px solid #555;">W</th><th>L</th>
                             <th style="border-left:2px solid #555;">W</th><th>L</th>
@@ -293,8 +293,7 @@
                         @foreach ($q3Rows as $row)
                         <tr data-team-id="{{ $row->team_id }}" style="border-bottom:1px solid #eee;">
                             <td style="text-align:left;font-weight:600;padding-left:10px;">{{ $row->team_name }}</td>
-                            <td><input type="text" class="q3-input" name="q3_nickname"   value="{{ $row->q3_nickname   ?? '' }}" placeholder="Q3" style="width:70px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
-                            <td><input type="text" class="q3-input" name="q3_game_range" value="{{ $row->q3_game_range ?? '' }}" placeholder="Games 7-9" style="width:80px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
+                                    <td><input type="text" class="q3-input" name="q3_game_range" value="{{ $row->q3_game_range ?? '' }}" placeholder="Games 7-9" style="width:80px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
                             <td><input type="text" class="q3-input" name="q3_year"       value="{{ $row->q3_year      ?? '' }}" placeholder="2022" style="width:50px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
                             <td style="border-left:2px solid #ddd;"><input type="number" class="q3-input" name="q3_home_w" value="{{ $row->q3_home_w ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
                             <td><input type="number" class="q3-input" name="q3_home_l" value="{{ $row->q3_home_l ?? 0 }}" min="0" style="width:45px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-size:.85rem;"></td>
@@ -541,7 +540,6 @@ function saveQ3Row(btn) {
     const data = {
         _token: '{{ csrf_token() }}',
         team_id: teamId,
-        q3_nickname:   row.querySelector('[name=q3_nickname]').value,
         q3_game_range: row.querySelector('[name=q3_game_range]').value,
         q3_year:       row.querySelector('[name=q3_year]').value,
         q3_home_w:     row.querySelector('[name=q3_home_w]').value,

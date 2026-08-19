@@ -856,12 +856,13 @@ padding: 0px 5px !important;
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table blue-solid-table-mode" data-cfb-team-card="ALABAMA" data-cfb-card-mode="ats">
     <div class="border-blue-solid-header">
+        @php $qh = ($quarterHeaders ?? [])['ALABAMA'] ?? null; $qNick = 'ROLL TIDE'; @endphp
         <h6 class="fourteen-px"
             data-cfb-mode-label
-            data-label-su="ROLL TIDE Q3 • SU RESULTS Games 7-9 • 2022"
-            data-label-ats="ROLL TIDE Q3 • ATS RESULTS Games 7-9 • 2022"
-            data-label-ou="ROLL TIDE Q3 • OU RESULTS Games 7-9 • 2022">ROLL TIDE Q3 • ATS RESULTS Games 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 1-3 • FAVS: 5-4 • DOGS: 0-0</h6>
+            data-label-su="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'SU') }}"
+            data-label-ats="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}"
+            data-label-ou="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'OU') }}">{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $qh['home'] ?? '0-0' }} &bull; AWAY: {{ $qh['away'] ?? '0-0' }} &bull; FAVS: {{ $qh['favs'] ?? '0-0' }} &bull; DOGS: {{ $qh['dogs'] ?? '0-0' }}</h6>
     </div>
 
     <div class="tendencies-blue-wrapper cfb-alabama-q3-row" style="padding: 10px 0 !important;">
