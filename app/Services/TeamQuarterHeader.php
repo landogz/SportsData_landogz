@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * The "Q3 • ATS RESULTS Games 7-9 • 2022" header on each team card.
@@ -29,6 +30,13 @@ class TeamQuarterHeader
         $ids = array_values($teamIds);
         if ($ids === []) {
             return [];
+        }
+
+        // The computed source is optional: if the migration has not run on this
+        // environment yet, fall through to the manual q3_* columns rather than
+        // taking the whole page down with a missing-table error.
+        if (! Schema::hasTable('team_quarter_records')) {
+            return self::manualOnly($league, $teamIds);
         }
 
         // Most recent season we hold quarter data for, unless pinned.
@@ -93,6 +101,43 @@ class TeamQuarterHeader
                 'favs' => $c->favs_w.'-'.$c->favs_l,
                 'dogs' => $c->dogs_w.'-'.$c->dogs_l,
             ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Manual q3_* values only, for environments without team_quarter_records.
+     *
+     * @param  array<string,int>  $teamIds
+     * @return array<string,array<string,string>|null>
+     */
+    private static function manualOnly(int $league, array $teamIds): array
+    {
+        $manual = DB::table('team_situational_records')
+            ->where('league', $league)
+            ->whereIn('team_id', array_values($teamIds))
+            ->get()
+            ->keyBy('team_id');
+
+        $out = [];
+
+        foreach ($teamIds as $label => $teamId) {
+            $m = $manual->get($teamId);
+            $total = $m
+                ? (int) $m->q3_home_w + (int) $m->q3_home_l + (int) $m->q3_away_w + (int) $m->q3_away_l
+                    + (int) $m->q3_favs_w + (int) $m->q3_favs_l + (int) $m->q3_dogs_w + (int) $m->q3_dogs_l
+                : 0;
+
+            $out[$label] = $total > 0 ? [
+                'source' => 'manual',
+                'range' => trim((string) ($m->q3_game_range ?? '')),
+                'year' => trim((string) ($m->q3_year ?? '')),
+                'home' => $m->q3_home_w.'-'.$m->q3_home_l,
+                'away' => $m->q3_away_w.'-'.$m->q3_away_l,
+                'favs' => $m->q3_favs_w.'-'.$m->q3_favs_l,
+                'dogs' => $m->q3_dogs_w.'-'.$m->q3_dogs_l,
+            ] : null;
         }
 
         return $out;
