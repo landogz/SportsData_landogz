@@ -3,11 +3,13 @@
 namespace App\Services\CfbPlayoffs2026;
 
 use App\Repositories\CfbPlayoffs2026\CfbConferenceRepository;
+use Throwable;
 
 class CfbConferenceService
 {
     public function __construct(
-        protected CfbConferenceRepository $repository
+        protected CfbConferenceRepository $repository,
+        protected CfbTop24Service $top24
     ) {
     }
 
@@ -37,7 +39,7 @@ class CfbConferenceService
     public function catalog(): array
     {
         $teamsByConference = $this->repository->teamsByConference();
-        $playoffTeams = $this->repository->playoffTeams();
+        $playoffTeams = $this->activePlayoffTeams();
 
         $conferences = array_map(function (array $conference) use ($teamsByConference, $playoffTeams) {
             $id = $conference['id'];
@@ -66,5 +68,22 @@ class CfbConferenceService
             ],
             'conferences' => $conferences,
         ];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function activePlayoffTeams(): array
+    {
+        try {
+            $keys = $this->top24->publicTeamKeys();
+            if ($keys !== []) {
+                return $keys;
+            }
+        } catch (Throwable $e) {
+            // fall through to seeded list
+        }
+
+        return $this->repository->playoffTeams();
     }
 }

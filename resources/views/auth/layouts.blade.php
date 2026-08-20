@@ -625,10 +625,10 @@
       </li> -->
 
       <li class="nav-item">
-        <a class="nav-link collapsed" data-bs-target="#tables-CFB" data-bs-toggle="collapse" href="#" aria-expanded="false">
+        <a class="nav-link {{ request()->routeIs('cfbTop24') ? '' : 'collapsed' }}" data-bs-target="#tables-CFB" data-bs-toggle="collapse" href="#" aria-expanded="{{ request()->routeIs('cfbTop24') ? 'true' : 'false' }}">
           <i class="bi bi-layout-text-window-reverse"></i><span>CFB</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
-        <ul id="tables-CFB" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+        <ul id="tables-CFB" class="nav-content collapse {{ request()->routeIs('cfbTop24') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
           <li>
             <a class="nav-link collapsed" href="{{ route('cfbsettings') }}">
               <i class="bi bi-card-list"></i>
@@ -645,6 +645,12 @@
             <a class="nav-link collapsed" href="{{ route('cfb4') }}">
               <i class="bi bi-card-list"></i>
               <span>CFB 4 Core</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ route('cfbTop24') }}" class="nav-link {{ request()->routeIs('cfbTop24') ? 'active' : '' }}">
+              <i class="fas fa-trophy"></i>
+              <span>TOP 24</span>
             </a>
           </li>
           <li>

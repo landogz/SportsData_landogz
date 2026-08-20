@@ -67,6 +67,67 @@
         font-weight: 600;
         font-size: 1.2rem;
     }
+
+    .category-header-fields {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.75rem 1rem;
+        width: 100%;
+    }
+
+    .category-header-field {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        flex: 1 1 260px;
+        min-width: 0;
+    }
+
+    .category-header-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.9;
+        min-width: 2.75rem;
+    }
+
+    .category-title-input {
+        flex: 1 1 140px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.95);
+        color: #0f172a;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .category-key-hint {
+        font-size: 0.8rem;
+        font-weight: 500;
+        opacity: 0.85;
+        white-space: nowrap;
+    }
+
+    @media only screen and (max-width: 767px) {
+        .category-header-fields {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .category-header-field {
+            flex: 1 1 auto;
+        }
+
+        .category-key-hint {
+            white-space: normal;
+        }
+    }
     
     .category-body {
         padding: 1.5rem;
@@ -197,7 +258,36 @@
             @foreach($categories as $category)
             <div class="category-card">
                 <div class="category-header">
-                    {{ $category->category_name }}
+                    <div class="category-header-fields">
+                        <div class="category-header-field">
+                            <span class="category-header-label">Title</span>
+                            <input
+                                type="text"
+                                class="category-title-input editable-title"
+                                data-id="{{ $category->id }}"
+                                data-field="display_title"
+                                data-fallback="{{ $category->category_name }}"
+                                value="{{ $category->display_title ?: $category->category_name }}"
+                                maxlength="120"
+                                aria-label="Display title for {{ $category->category_name }}"
+                            >
+                            <span class="category-key-hint">Key: {{ $category->category_name }}</span>
+                        </div>
+                        <div class="category-header-field">
+                            <span class="category-header-label">Card</span>
+                            <input
+                                type="text"
+                                class="category-title-input editable-title"
+                                data-id="{{ $category->id }}"
+                                data-field="display_code"
+                                data-fallback="{{ \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes()[$category->category_name] ?? $category->category_name }}"
+                                value="{{ $category->display_code ?: (\App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes()[$category->category_name] ?? $category->category_name) }}"
+                                maxlength="40"
+                                aria-label="Card title for {{ $category->category_name }}"
+                            >
+                            <span class="category-key-hint">Top 24 card / public badge</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="category-body">
                     <div class="row">
@@ -347,13 +437,7 @@ $(document).on('focus', '.editable-cell', function() {
     }, 10);
 });
 
-// Handle cell editing
-$(document).on('blur', '.editable-cell', function() {
-    const $cell = $(this);
-    const id = $cell.data('id');
-    const field = $cell.data('field');
-    const value = $cell.text().trim();
-    
+function saveHeaderWingField(id, field, value, $el) {
     $.ajax({
         url: '{{ route("cfbHeaderWings.update") }}',
         method: 'POST',
@@ -365,6 +449,9 @@ $(document).on('blur', '.editable-cell', function() {
         },
         success: function(response) {
             if (response.status === 200) {
+                if ((field === 'display_title' || field === 'display_code') && response.data && response.data.value && $el && $el.is('input')) {
+                    $el.val(response.data.value);
+                }
                 Toast.fire({
                     icon: 'success',
                     title: 'Updated successfully!'
@@ -374,19 +461,47 @@ $(document).on('blur', '.editable-cell', function() {
                     icon: 'error',
                     title: response.message || 'Failed to update.'
                 });
-                // Revert the cell value
                 location.reload();
             }
         },
-        error: function() {
+        error: function(xhr) {
+            const msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Error updating field.';
             Toast.fire({
                 icon: 'error',
-                title: 'Error updating field.'
+                title: msg
             });
-            // Revert the cell value
             location.reload();
         }
     });
+}
+
+// Handle cell editing
+$(document).on('blur', '.editable-cell', function() {
+    const $cell = $(this);
+    saveHeaderWingField($cell.data('id'), $cell.data('field'), $cell.text().trim(), $cell);
+});
+
+// Editable section titles (public banner names)
+$(document).on('focus', '.editable-title', function() {
+    this.select();
+});
+
+$(document).on('blur', '.editable-title', function() {
+    const $input = $(this);
+    let value = String($input.val() || '').trim();
+    const fallback = String($input.data('fallback') || '').trim();
+    if (value === '') {
+        value = fallback;
+        $input.val(value);
+    }
+    saveHeaderWingField($input.data('id'), $input.data('field'), value, $input);
+});
+
+$(document).on('keydown', '.editable-title', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        $(this).blur();
+    }
 });
 
 // Function to load category data via AJAX

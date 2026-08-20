@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CfbPlayoffs2026\CfbTop24Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 
@@ -152,15 +153,7 @@ class CFBmins extends Controller
             }
 
     public function cfb4core(){
-        // Define CFB team groupings with team IDs as specified
-        $cfbTeamGroupings = [
-            'Teams Ranked 1-4' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
-            'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
-            'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
-            'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
-            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99], // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
-            'Teams Ranked 25-30' => [4580, 60, 53, 550, 77, 37] // OLE MISS REBELS, INDIANA HOOSIERS, TEXAS TECH RED RAIDERS, UNLV REBELS, MEMPHIS TIGERS, GEORGIA TECH BEES
-        ];
+        $cfbTeamGroupings = app(CfbTop24Service::class)->cfb4Groupings();
 
         // Create a flat list of all team IDs from the groupings
         $allGroupedTeamIds = [];
@@ -254,15 +247,7 @@ class CFBmins extends Controller
     }
 
     public function cfb4corey(){
-        // Define CFB team groupings with team IDs as specified
-        $cfbTeamGroupings = [
-            'Teams Ranked 1-4' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
-            'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
-            'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
-            'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
-            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99], // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
-            'Teams Ranked 25-30' => [4580, 60, 53, 550, 77, 37] // OLE MISS REBELS, INDIANA HOOSIERS, TEXAS TECH RED RAIDERS, UNLV REBELS, MEMPHIS TIGERS, GEORGIA TECH BEES
-        ];
+        $cfbTeamGroupings = app(CfbTop24Service::class)->cfb4Groupings();
 
         // Create a flat list of all team IDs from the groupings
         $allGroupedTeamIds = [];

@@ -120,12 +120,29 @@
       });
     });
 
+    // Conference pages can also include Top 24 copies of the same team — keep first visible only.
+    if (!isPlayoff) {
+      var seenTeams = {};
+      document.querySelectorAll('.cfb-team-bundle:not(.is-hidden)').forEach(function (bundle) {
+        var card = bundle.querySelector('[data-cfb-team-card]');
+        if (!card) return;
+        var key = card.getAttribute('data-cfb-team-card');
+        if (!key) return;
+        if (seenTeams[key]) {
+          bundle.classList.add('is-hidden');
+          card.classList.add('is-hidden');
+          return;
+        }
+        seenTeams[key] = true;
+      });
+    }
+
     document.querySelectorAll('[data-cfb-playoff-banner]').forEach(function (banner) {
-      banner.classList.add('is-hidden');
+      banner.classList.toggle('is-hidden', !isPlayoff);
     });
     document.querySelectorAll('[data-cfb-conference-banner]').forEach(function (banner) {
       var target = String(banner.getAttribute('data-cfb-conference-banner') || '').toLowerCase();
-      var match = target === '' || target === 'all' || target === '1' || target === id;
+      var match = !isPlayoff && (target === '' || target === 'all' || target === '1' || target === id);
       banner.classList.toggle('is-hidden', !match);
     });
 

@@ -4,6 +4,229 @@ namespace App\Repositories\CfbPlayoffs2026;
 
 class CfbConferenceRepository
 {
+    public static function top24Groups(): array
+    {
+        return [
+            'first_four' => [
+                'key' => 'first_four',
+                'label' => 'First Four',
+                'card_title' => 'Top 1-4',
+                'slots' => 4,
+                'rank_start' => 1,
+                'required' => true,
+            ],
+            'knockin' => [
+                'key' => 'knockin',
+                'label' => 'Knockin On The Door',
+                'card_title' => 'Top 5-8',
+                'slots' => 4,
+                'rank_start' => 5,
+                'required' => true,
+            ],
+            'best_of_rest' => [
+                'key' => 'best_of_rest',
+                'label' => 'Best Of the Rest',
+                'card_title' => 'Top 9-12',
+                'slots' => 4,
+                'rank_start' => 9,
+                'required' => true,
+            ],
+            'dirty_dozen' => [
+                'key' => 'dirty_dozen',
+                'label' => 'Dirty Dozen',
+                'card_title' => 'Top 13-18',
+                'slots' => 6,
+                'rank_start' => 13,
+                'required' => true,
+            ],
+            'dirty_dozen_2' => [
+                'key' => 'dirty_dozen_2',
+                'label' => 'Dirty Dozen 2',
+                'card_title' => 'Top 19-24',
+                'slots' => 6,
+                'rank_start' => 19,
+                'required' => true,
+            ],
+            'sleeper_cell' => [
+                'key' => 'sleeper_cell',
+                'label' => 'Sleeper Cell',
+                'card_title' => 'Sleeper Cell',
+                'slots' => 6,
+                'rank_start' => null,
+                'required' => false,
+            ],
+        ];
+    }
+
+    /**
+     * Top 24 group_key → cfb_header_wings.category_name
+     *
+     * @return array<string, string>
+     */
+    public static function headerWingsCategoryByGroup(): array
+    {
+        return [
+            'first_four' => 'First Four',
+            'knockin' => 'Knockin On The Door',
+            'best_of_rest' => 'Best Of the Rest',
+            'dirty_dozen' => 'Dirty Dozen',
+            'dirty_dozen_2' => 'Dirty Dozen 2',
+            'sleeper_cell' => 'Sleeper Cell',
+        ];
+    }
+
+    /**
+     * Default short titles (Top 1-4, Top 5-8, …) keyed by category_name.
+     *
+     * @return array<string, string>
+     */
+    public static function defaultHeaderWingsCodes(): array
+    {
+        return [
+            'First Four' => 'Top 1-4',
+            'Knockin On The Door' => 'Top 5-8',
+            'Best Of the Rest' => 'Top 9-12',
+            'Dirty Dozen' => 'Top 13-18',
+            'Dirty Dozen 2' => 'Top 19-24',
+            'Sleeper Cell' => 'Sleeper Cell',
+        ];
+    }
+
+    public function catalogTeamKeys(): array
+    {
+        $keys = [];
+        foreach ($this->teamsByConference() as $teamKeys) {
+            foreach ($teamKeys as $key) {
+                $keys[$key] = true;
+            }
+        }
+
+        return array_keys($keys);
+    }
+
+    public function teamLabel(string $key): string
+    {
+        $labels = [
+            'FLORIDA1' => 'Florida',
+            'TEXAS-A-M' => 'Texas A&M',
+            'PENN-ST' => 'Penn State',
+            'OHIO-STATE' => 'Ohio State',
+            'NOTRE-DAME' => 'Notre Dame',
+            'SOUTH-CAROLINA' => 'South Carolina',
+            'KANSAS-ST' => 'Kansas State',
+            'ARIZONA-STATE' => 'Arizona State',
+            'OLE-MISS' => 'Ole Miss',
+            'TENNESSEE' => 'Tennessee',
+            'TEXAS-TECH' => 'Texas Tech',
+            'GEORGIA-TECH' => 'Georgia Tech',
+            'NC-STATE' => 'NC State',
+            'MIAMI-OH' => 'Miami (OH)',
+            'BOSTON-COLLEGE' => 'Boston College',
+            'FLORIDA-STATE' => 'Florida State',
+            'NORTH-CAROLINA' => 'North Carolina',
+            'VIRGINIA-TECH' => 'Virginia Tech',
+            'WAKE-FOREST' => 'Wake Forest',
+            'MICHIGAN-STATE' => 'Michigan State',
+            'OKLAHOMA-ST' => 'Oklahoma State',
+            'WEST-VIRGINIA' => 'West Virginia',
+            'EAST-CAROLINA' => 'East Carolina',
+            'FLORIDA-ATLANTIC' => 'Florida Atlantic',
+            'NORTH-TEXAS' => 'North Texas',
+            'SOUTH-FLORIDA' => 'South Florida',
+            'JACKSONVILLE-STATE' => 'Jacksonville State',
+            'KENNESAW-STATE' => 'Kennesaw State',
+            'MIDDLE-TENNESSEE' => 'Middle Tennessee',
+            'MISSOURI-STATE' => 'Missouri State',
+            'NEW-MEXICO-STATE' => 'New Mexico State',
+            'SAM-HOUSTON' => 'Sam Houston',
+            'WESTERN-KENTUCKY' => 'Western Kentucky',
+            'BALL-ST' => 'Ball State',
+            'BOWLING-GREEN' => 'Bowling Green',
+            'CENTRAL-MICHIGAN' => 'Central Michigan',
+            'EASTERN-MICHIGAN' => 'Eastern Michigan',
+            'KENT-ST' => 'Kent State',
+            'SACRAMENTO-STATE' => 'Sacramento State',
+            'WESTERN-MICHIGAN' => 'Western Michigan',
+            'NORTHERN-ILLINOIS' => 'Northern Illinois',
+            'APPALACHIAN-ST' => 'Appalachian State',
+            'ARKANSAS-ST' => 'Arkansas State',
+            'COASTAL-CAROLINA' => 'Coastal Carolina',
+            'GEORGIA-SOUTHERN' => 'Georgia Southern',
+            'GEORGIA-ST' => 'Georgia State',
+            'JAMES-MADISON' => 'James Madison',
+            'LOUISIANA-TECH' => 'Louisiana Tech',
+            'OLD-DOMINION' => 'Old Dominion',
+            'SOUTH-ALABAMA' => 'South Alabama',
+            'SOUTHERN-MISS' => 'Southern Miss',
+            'BOISE-ST' => 'Boise State',
+            'COLORADO-ST' => 'Colorado State',
+            'FRESNO-ST' => 'Fresno State',
+            'OREGON-ST' => 'Oregon State',
+            'SAN-DIEGO-ST' => 'San Diego State',
+            'TEXAS-ST' => 'Texas State',
+            'UTAH-ST' => 'Utah State',
+            'WASHINGTON-ST' => 'Washington State',
+            'AIR-FORCE' => 'Air Force',
+        ];
+
+        if (isset($labels[$key])) {
+            return $labels[$key];
+        }
+
+        return ucwords(strtolower(str_replace(['-', '_'], ' ', $key)));
+    }
+
+    public function teamCatalog(): array
+    {
+        $catalog = [];
+        foreach ($this->teamsByConference() as $conferenceId => $keys) {
+            foreach ($keys as $key) {
+                $catalog[] = [
+                    'key' => $key,
+                    'label' => $this->teamLabel($key),
+                    'conference' => $conferenceId,
+                    'helmet' => $this->helmetUrl($key),
+                ];
+            }
+        }
+
+        usort($catalog, function (array $a, array $b) {
+            return strcasecmp($a['label'], $b['label']);
+        });
+
+        return $catalog;
+    }
+
+    public function helmetUrl(string $key): string
+    {
+        $slug = strtolower(str_replace(['-', '_', ' '], '', $key));
+        $special = [
+            'TEXAS-A-M' => ['texasa&m.png'],
+            'NOTRE-DAME' => ['ndame.png'],
+            'MIAMI' => ['miamifla.png'],
+            'OLE-MISS' => ['mississippi.png'],
+            'SOUTH-CAROLINA' => ['scarolina.png'],
+            'PENN-ST' => ['pennstate.png'],
+            'FLORIDA1' => ['florida.png'],
+            'OHIO' => ['ohiou.png'],
+            'KANSAS-ST' => ['kansasstate.png'],
+            'ARIZONA-STATE' => ['arizonast.png'],
+            'SMU' => ['smu.png', 'smu.jpg'],
+        ];
+
+        $files = $special[$key] ?? [];
+        $files[] = $slug . '.png';
+        $files[] = $slug . '.jpg';
+
+        foreach (array_unique($files) as $file) {
+            if (is_file(public_path('img/CFB_Helmets/' . $file))) {
+                return '/img/CFB_Helmets/' . str_replace('%2F', '/', rawurlencode($file));
+            }
+        }
+
+        return '/img/CFB_Helmets/_blank-shell.png';
+    }
+
     public function find(string $id): ?array
     {
         $id = strtolower(trim($id));
@@ -143,6 +366,7 @@ class CfbConferenceRepository
             'sec' => [
                 'TEXAS', 'GEORGIA', 'LSU', 'ALABAMA', 'SOUTH-CAROLINA',
                 'TEXAS-A-M', 'FLORIDA1', 'MISSOURI', 'OKLAHOMA', 'AUBURN', 'OLE-MISS',
+                'TENNESSEE',
             ],
             'big10' => [
                 'PENN-ST', 'OHIO-STATE', 'OREGON', 'MICHIGAN',
@@ -189,12 +413,22 @@ class CfbConferenceRepository
     public function playoffTeams(): array
     {
         return [
-            'TEXAS', 'PENN-ST', 'GEORGIA', 'OHIO-STATE',
-            'CLEMSON', 'LSU', 'MIAMI', 'NOTRE-DAME',
-            'ALABAMA', 'OREGON', 'SOUTH-CAROLINA', 'TEXAS-A-M',
-            'SMU', 'FLORIDA1', 'KANSAS-ST', 'MICHIGAN', 'BYU', 'ILLINOIS',
-            'IOWA', 'MISSOURI', 'OKLAHOMA', 'AUBURN', 'USC', 'ARIZONA-STATE',
-            'OLE-MISS', 'INDIANA', 'TEXAS-TECH', 'UNLV', 'MEMPHIS', 'GEORGIA-TECH',
+            'OHIO-STATE', 'OREGON', 'GEORGIA', 'NOTRE-DAME',
+            'TEXAS', 'INDIANA', 'MIAMI', 'TEXAS-A-M',
+            'OLE-MISS', 'OKLAHOMA', 'LSU', 'TEXAS-TECH',
+            'ALABAMA', 'USC', 'BYU', 'MICHIGAN', 'WASHINGTON', 'PENN-ST',
+            'SMU', 'TENNESSEE', 'UTAH', 'IOWA', 'HOUSTON', 'LOUISVILLE',
         ];
+    }
+
+    public function conferenceIdForTeam(string $teamKey): ?string
+    {
+        foreach ($this->teamsByConference() as $conferenceId => $teamKeys) {
+            if (in_array($teamKey, $teamKeys, true)) {
+                return $conferenceId;
+            }
+        }
+
+        return null;
     }
 }

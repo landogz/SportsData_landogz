@@ -182,6 +182,17 @@ Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(fu
 Route::get('/api/v1/cfb-playoffs-2026/conferences', [\App\Http\Controllers\Api\CfbPlayoffs2026\CfbConferenceController::class, 'index'])
     ->name('api.v1.cfb-playoffs-2026.conferences');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/cfb-top-24', [\App\Http\Controllers\CfbPlayoffs2026\CfbTop24PageController::class, 'index'])
+        ->name('cfbTop24');
+    Route::get('/api/v1/cfb-playoffs-2026/top24', [\App\Http\Controllers\Api\CfbPlayoffs2026\CfbTop24Controller::class, 'show'])
+        ->name('api.v1.cfb-playoffs-2026.top24.show');
+    Route::put('/api/v1/cfb-playoffs-2026/top24', [\App\Http\Controllers\Api\CfbPlayoffs2026\CfbTop24Controller::class, 'update'])
+        ->name('api.v1.cfb-playoffs-2026.top24.update');
+    Route::put('/api/v1/cfb-playoffs-2026/top24/active-year', [\App\Http\Controllers\Api\CfbPlayoffs2026\CfbTop24Controller::class, 'setActiveYear'])
+        ->name('api.v1.cfb-playoffs-2026.top24.active-year');
+});
+
 Route::get('/wnba4core', [Wnba4CoreController::class, 'index'])->name('wnba4core');
 Route::get('/wnba4', [Wnba4CoreAdminController::class, 'index'])->name('wnba4')->middleware('auth');
 

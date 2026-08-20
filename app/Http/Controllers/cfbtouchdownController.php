@@ -683,6 +683,7 @@ $teamStats[$teamName] = $baseQuery
         'UNLV'     => 123,
         'MEMPHIS'     => 77,
         'GEORGIA-TECH'     => 37,
+        'TENNESSEE' => 109,
         'BOSTON-COLLEGE' => 70,
         'CALIFORNIA'     => 100,
         'DUKE'           => 41,
@@ -933,7 +934,8 @@ $teamStats[$teamName] = $baseQuery
     : 'Week 00';
 
     $seasonType = request()->input('season_type', 'regseason');
-    $year = request()->input('year', '2026');
+    $top24Board = app(\App\Services\CfbPlayoffs2026\CfbTop24Service::class)->publicBoard();
+    $year = request()->input('year', (string) ($top24Board['active_year'] ?? '2026'));
 
     $categories = DB::table('cfb_header_wings')
         ->where('season_type', $seasonType)
@@ -1001,7 +1003,7 @@ $teamStats[$teamName] = $baseQuery
     // q3_* columns winning when they have been filled in.
     $quarterHeaders = \App\Services\TeamQuarterHeader::forLeague(2, $teamIds);
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData','liveOdds','quarterHeaders'));
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board'));
     }
 
     public function index2024(){

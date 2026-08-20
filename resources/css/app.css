@@ -780,3 +780,373 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
     white-space: normal;
   }
 }
+
+.cfb-picker-page {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 0.75rem 1.5rem;
+  overflow-x: hidden;
+}
+
+.cfb-picker-hero {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #b45309 0%, #0f172a 100%);
+  color: #fff;
+}
+
+.cfb-picker-hero__kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  color: #fde68a;
+}
+
+.cfb-picker-hero h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.cfb-picker-hero p {
+  margin: 0.5rem 0 0;
+  max-width: 48rem;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.cfb-picker-status {
+  margin: 0.75rem 0 0;
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+  color: #fde68a;
+}
+
+.cfb-picker-search {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 1rem;
+  padding: 0 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.cfb-picker-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 48px;
+  margin-bottom: 1.25rem;
+}
+
+.cfb-picker-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  .cfb-picker-board {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cfb-picker-section {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+}
+
+.cfb-picker-section.is-sleeper {
+  background: #fff;
+}
+
+.cfb-picker-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.cfb-picker-section__hint {
+  margin: -0.35rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.cfb-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cfb-picker-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 0.5rem;
+  background: #0f172a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.cfb-picker-group {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.cfb-picker-clear {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 0.875rem;
+}
+
+.cfb-picker-actions {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1030;
+  margin: 0;
+  padding: 0.75rem;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.cfb-picker-save {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #d97706;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cfb-picker-save:disabled {
+  opacity: 0.6;
+}
+
+.cfb-picker-year-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.cfb-picker-year-row label {
+  margin: 0;
+  font-weight: 600;
+  color: #fff;
+}
+
+.cfb-picker-year {
+  min-width: 6.5rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.cfb-picker-year-default {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cfb-picker-year-default:disabled {
+  opacity: 0.55;
+}
+
+.cfb-picker-year-default.is-active {
+  background: #fff;
+  color: #c2410c;
+  border-color: #fff;
+}
+
+.cfb-picker-empty,
+.cfb-picker-muted {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.cfb-picker-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 32px;
+}
+
+.cfb-picker-option img,
+.cfb-picker-pool-chip img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.cfb-picker-menu {
+  position: fixed;
+  z-index: 1080;
+  min-width: 10rem;
+  padding: 0.25rem 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.cfb-picker-menu button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .cfb-picker-page {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .cfb-picker-hero {
+    padding: 1.5rem;
+  }
+
+  .cfb-picker-hero h1 {
+    font-size: 1.875rem;
+  }
+
+  .cfb-picker-save {
+    width: auto;
+    min-width: 12rem;
+  }
+
+  .cfb-picker-actions {
+    left: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: auto;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    border: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+.cfb-picker-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+}
+
+.cfb-picker-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #64748b;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cfb-picker-handle:active {
+  cursor: grabbing;
+}
+
+.cfb-picker-helmet {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cfb-picker-select-wrap {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.cfb-picker-select-wrap .select2-container {
+  width: 100% !important;
+}
+
+.cfb-picker-select-wrap .select2-container .select2-selection--single {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 0.5rem;
+}
+
+.cfb-picker-pool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.875rem;
+  touch-action: manipulation;
+}
+
+.cfb-picker-slot.is-ghost {
+  opacity: 0.45;
+}
+
+.cfb-picker-slot.is-chosen {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+@media (max-width: 767px) {
+  .cfb-picker-slot {
+    flex-direction: row;
+  }
+
+  .cfb-picker-select-wrap {
+    flex-basis: 100%;
+  }
+}

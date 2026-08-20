@@ -71,23 +71,26 @@
     if (code) code.textContent = conf.short || conf.code || 'CFB';
     if (badge) badge.classList.toggle('is-prestige', !!conf.is_playoff);
 
-    document.querySelectorAll('[data-cfb-conf-banner-badge]').forEach(function (el) {
-      el.classList.toggle('is-prestige', !!conf.is_playoff);
-      var short = String(conf.short || conf.code || '').trim();
-      var label = String(conf.label || conf.code || '').trim();
-      el.classList.toggle('is-code-only', short.toLowerCase() === label.toLowerCase());
-    });
-    document.querySelectorAll('[data-cfb-conf-banner-name]').forEach(function (el) {
-      el.textContent = conf.label || conf.code;
-    });
-    document.querySelectorAll('[data-cfb-conf-banner-code]').forEach(function (el) {
-      el.textContent = conf.short || conf.code || 'CFB';
-    });
-    document.querySelectorAll('[data-cfb-conf-banner-logo]').forEach(function (img) {
-      var src = conf.banner_logo || conf.logo;
-      if (!src) return;
-      img.src = src;
-      img.alt = conf.label || conf.code || 'Conference';
+    // Only the conference-mode banner swaps branding — Top 24 group headers stay fixed.
+    document.querySelectorAll('[data-cfb-conference-banner]').forEach(function (wrap) {
+      wrap.querySelectorAll('[data-cfb-conf-banner-badge]').forEach(function (el) {
+        el.classList.toggle('is-prestige', !!conf.is_playoff);
+        var short = String(conf.short || conf.code || '').trim();
+        var label = String(conf.label || conf.code || '').trim();
+        el.classList.toggle('is-code-only', short.toLowerCase() === label.toLowerCase());
+      });
+      wrap.querySelectorAll('[data-cfb-conf-banner-name]').forEach(function (el) {
+        el.textContent = conf.label || conf.code;
+      });
+      wrap.querySelectorAll('[data-cfb-conf-banner-code]').forEach(function (el) {
+        el.textContent = conf.short || conf.code || 'CFB';
+      });
+      wrap.querySelectorAll('[data-cfb-conf-banner-logo]').forEach(function (img) {
+        var src = conf.banner_logo || conf.logo;
+        if (!src) return;
+        img.src = src;
+        img.alt = conf.label || conf.code || 'Conference';
+      });
     });
   }
 
@@ -120,12 +123,29 @@
       });
     });
 
+    // Conference pages can also include Top 24 copies of the same team — keep first visible only.
+    if (!isPlayoff) {
+      var seenTeams = {};
+      document.querySelectorAll('.cfb-team-bundle:not(.is-hidden)').forEach(function (bundle) {
+        var card = bundle.querySelector('[data-cfb-team-card]');
+        if (!card) return;
+        var key = card.getAttribute('data-cfb-team-card');
+        if (!key) return;
+        if (seenTeams[key]) {
+          bundle.classList.add('is-hidden');
+          card.classList.add('is-hidden');
+          return;
+        }
+        seenTeams[key] = true;
+      });
+    }
+
     document.querySelectorAll('[data-cfb-playoff-banner]').forEach(function (banner) {
-      banner.classList.add('is-hidden');
+      banner.classList.toggle('is-hidden', !isPlayoff);
     });
     document.querySelectorAll('[data-cfb-conference-banner]').forEach(function (banner) {
       var target = String(banner.getAttribute('data-cfb-conference-banner') || '').toLowerCase();
-      var match = target === '' || target === 'all' || target === '1' || target === id;
+      var match = !isPlayoff && (target === '' || target === 'all' || target === '1' || target === id);
       banner.classList.toggle('is-hidden', !match);
     });
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CfbPlayoffs2026\CfbTop24Service;
 use Illuminate\Http\Request;
 use App\Models\nbamins;
 use App\Models\nflmins;
@@ -2545,15 +2546,7 @@ public function headerWingsCreate(Request $request){
 
 // CFB 4-Core Admin Methods
 public function cfb4(){
-     // Define CFB team groupings with team IDs as specified
-     $cfbTeamGroupings = [
-         'Teams Ranked 1-4' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
-         'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
-         'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
-         'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
-         'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99], // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
-         'Teams Ranked 25-30' => [4580, 60, 53, 550, 77, 37] // OLE MISS REBELS, INDIANA HOOSIERS, TEXAS TECH RED RAIDERS, UNLV REBELS, MEMPHIS TIGERS, GEORGIA TECH BEES
-     ];
+     $cfbTeamGroupings = app(CfbTop24Service::class)->cfb4Groupings();
 
      // Create a flat list of all team IDs from the groupings
      $allGroupedTeamIds = [];
@@ -11677,6 +11670,8 @@ public function cfbHeaderWings(Request $request){
         foreach ($allCategories as $catName) {
             DB::table('cfb_header_wings')->insert([
                 'category_name' => $catName,
+                'display_title' => $catName,
+                'display_code' => (\App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes()[$catName] ?? $catName),
                 'season_type' => $seasonType,
                 'year' => $year,
                 'favs' => '0-0',
@@ -11766,12 +11761,39 @@ public function cfbHeaderWingsUpdate(Request $request){
     $validated = $request->validate([
         'id' => 'required|integer',
         'field' => 'required|string',
-        'value' => 'nullable|string',
+        'value' => 'nullable|string|max:120',
     ]);
     
     $id = $validated['id'];
     $field = $validated['field'];
     $value = $validated['value'] ?? '';
+
+    $allowedFields = [
+        'display_title',
+        'display_code',
+        'favs', 'h_favs', 'dd_hf', 'h_dogs',
+        'su', 'ats', 'ou',
+        'dogs', 'r_dog', 'dd_rf', 'r_favs',
+    ];
+    if (!in_array($field, $allowedFields, true)) {
+        return response()->json([
+            'status' => 422,
+            'message' => 'That field cannot be updated.',
+        ], 422);
+    }
+
+    if ($field === 'display_title' || $field === 'display_code') {
+        $value = trim($value);
+        if ($value === '') {
+            $row = DB::table('cfb_header_wings')->where('id', $id)->first();
+            if ($field === 'display_title') {
+                $value = $row->category_name ?? 'Untitled';
+            } else {
+                $defaults = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes();
+                $value = $defaults[$row->category_name ?? ''] ?? ($row->category_name ?? 'Untitled');
+            }
+        }
+    }
     
     $updated = DB::table('cfb_header_wings')
         ->where('id', $id)
@@ -11783,7 +11805,11 @@ public function cfbHeaderWingsUpdate(Request $request){
     if ($updated) {
         return response()->json([
             'status' => 200,
-            'message' => 'Updated successfully.'
+            'message' => 'Updated successfully.',
+            'data' => [
+                'field' => $field,
+                'value' => $value,
+            ],
         ]);
     } else {
         return response()->json([
@@ -11838,6 +11864,8 @@ public function cfbHeaderWingsCreate(Request $request){
     foreach ($allCategories as $catName) {
         DB::table('cfb_header_wings')->insert([
             'category_name' => $catName,
+            'display_title' => $catName,
+            'display_code' => (\App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes()[$catName] ?? $catName),
             'season_type' => $validated['season_type'],
             'year' => $validated['year'],
             'favs' => '0-0',
