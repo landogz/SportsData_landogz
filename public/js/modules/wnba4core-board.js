@@ -14,7 +14,7 @@
     FRANCHISE_BY_KEY[t.key] = t;
   });
 
-  let currentMonth = 'Jul';
+  let currentMonth = 'Aug';
   let currentSeason = 'all';
   let currentView = 'division';
 
@@ -587,7 +587,12 @@
     if (scheduleClose) scheduleClose.addEventListener('click', closeScheduleModal);
     if (scheduleBackdrop) scheduleBackdrop.addEventListener('click', closeScheduleModal);
 
-    updateYtdDisplay();
-    renderTable();
+    const defaultMonthBtn = document.querySelector('.month-btn[data-month="Aug"]');
+    if (defaultMonthBtn) {
+      window.setMonth('Aug', defaultMonthBtn);
+    } else {
+      updateYtdDisplay();
+      renderTable();
+    }
   });
 })();
