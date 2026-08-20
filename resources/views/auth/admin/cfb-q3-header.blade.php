@@ -54,7 +54,7 @@
                     <li class="breadcrumb-item active">CFB Q3 Header</li>
                 </ol>
             </nav>
-            <h1>CFB Q3 • ATS RESULTS Header</h1>
+            <h1>CFB Qx • ATS RESULTS Header</h1>
         </div>
     </div>
 
@@ -63,7 +63,7 @@
             <thead>
                 <tr>
                     <th>Team</th>
-                    <th colspan="2" style="background:#8a4500;">Q3 Info</th>
+                    <th colspan="3" style="background:#8a4500;">Qx Info</th>
                     <th colspan="2" class="section-divider" style="background:#2a5a2a;">Home</th>
                     <th colspan="2" class="section-divider" style="background:#2a2a8a;">Away</th>
                     <th colspan="2" class="section-divider" style="background:#5a2a2a;">Favs</th>
@@ -72,6 +72,7 @@
                 </tr>
                 <tr>
                     <th></th>
+                    <th>Quarter</th>
                     <th>Game Range</th>
                     <th>Year</th>
                     <th class="section-divider">W</th>
@@ -89,7 +90,19 @@
                 @foreach ($rows as $row)
                 <tr data-team-id="{{ $row->team_id }}">
                     <td class="team-name-cell">{{ $row->team_name }}</td>
-                    <td><input type="text" class="stat-input" name="q3_game_range" value="{{ $row->q3_game_range ?? '' }}" placeholder="Games 7-9"></td>
+                    <td>
+                        <select class="stat-input stat-input-sm q3-quarter" name="q3_quarter">
+                            <option value="">--</option>
+                            @foreach($quarterLabels as $q => $label)
+                                <option value="{{ $q }}" {{ (string) ($row->q3_quarter ?? '') === (string) $q ? 'selected' : '' }}>Q{{ $q }}</option>
+                            @endforeach
+                        </select>
+                    </td>
+                    {{-- Derived from the quarter, never typed: free text produced
+                         values like "Games8-199". --}}
+                    <td><input type="text" class="stat-input q3-range" name="q3_game_range"
+                               value="{{ $row->q3_quarter ? ($quarterLabels[$row->q3_quarter] ?? '') : ($row->q3_game_range ?? '') }}"
+                               readonly tabindex="-1" style="background:#f1f2f4;color:#555;"></td>
                     <td><input type="text" class="stat-input stat-input-sm" name="q3_year" value="{{ $row->q3_year ?? '' }}" placeholder="2022"></td>
                     <td class="section-divider"><input type="number" class="stat-input stat-input-sm" name="q3_home_w" value="{{ $row->q3_home_w ?? 0 }}" min="0"></td>
                     <td><input type="number" class="stat-input stat-input-sm" name="q3_home_l" value="{{ $row->q3_home_l ?? 0 }}" min="0"></td>
@@ -111,13 +124,24 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
+/* Quarter -> game range, straight from SeasonQuarters so the screen and the
+   cards can never disagree. */
+const Q_RANGES = @json($quarterLabels);
+
+document.addEventListener('change', function (e) {
+    const sel = e.target.closest('.q3-quarter');
+    if (!sel) return;
+    const range = sel.closest('tr').querySelector('.q3-range');
+    if (range) { range.value = Q_RANGES[sel.value] || ''; }
+});
+
 function saveQ3Row(btn) {
     const row = btn.closest('tr');
     const teamId = row.dataset.teamId;
     const data = {
         _token: '{{ csrf_token() }}',
         team_id: teamId,
-        q3_game_range: row.querySelector('[name=q3_game_range]').value,
+        q3_quarter: row.querySelector('[name=q3_quarter]').value,
         q3_year: row.querySelector('[name=q3_year]').value,
         q3_home_w: row.querySelector('[name=q3_home_w]').value,
         q3_home_l: row.querySelector('[name=q3_home_l]').value,
