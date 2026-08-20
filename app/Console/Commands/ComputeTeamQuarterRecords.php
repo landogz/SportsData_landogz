@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Services\CfbScheduleQuarter;
+use App\Services\SeasonQuarters;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -76,19 +76,20 @@ class ComputeTeamQuarterRecords extends Command
             [$teamId, $season] = explode('|', (string) $key, 2);
 
             $games = $games->sortBy('game_date')->values()->all();
-            $sizes = CfbScheduleQuarter::quarterSizes(count($games));
 
-            $offset = 0;
-            foreach ($sizes as $index => $size) {
-                if ($size <= 0) {
-                    continue;
+            // Quarters are fixed windows of game numbers (CFB 1-3/4-6/7-9/
+            // 10-12, NFL 1-4/5-8/9-12/13-16), not an even split of however
+            // many games a team has played. Bucket each game by its position
+            // in the season.
+            $byQuarter = [];
+            foreach ($games as $i => $game) {
+                $quarter = SeasonQuarters::quarterForGame($league, $i + 1);
+                if ($quarter !== null) {
+                    $byQuarter[$quarter][] = $game;
                 }
+            }
 
-                $slice = array_slice($games, $offset, $size);
-                $first = $offset + 1;
-                $last = $offset + $size;
-                $offset += $size;
-
+            foreach ($byQuarter as $quarter => $slice) {
                 $tally = [
                     'home_w' => 0, 'home_l' => 0,
                     'away_w' => 0, 'away_l' => 0,
@@ -126,8 +127,8 @@ class ComputeTeamQuarterRecords extends Command
                     'team_id' => (int) $teamId,
                     'league' => $league,
                     'season' => $season,
-                    'quarter' => $index + 1,
-                    'game_range' => "Games {$first}-{$last}",
+                    'quarter' => $quarter,
+                    'game_range' => SeasonQuarters::label($league, $quarter),
                     'games_counted' => $counted,
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -137,6 +138,19 @@ class ComputeTeamQuarterRecords extends Command
 
         if (empty($records)) {
             return;
+        }
+
+        // Clear the scope first. Quarter boundaries can change (and did, when
+        // they moved from an even split to fixed game windows), so rows the
+        // current run no longer produces would otherwise linger with stale
+        // ranges that the upsert never revisits.
+        $stale = DB::table('team_quarter_records')
+            ->where('league', $league)
+            ->when($this->option('season'), fn ($q) => $q->where('season', (string) $this->option('season')))
+            ->delete();
+
+        if ($stale > 0) {
+            $this->line("  cleared {$stale} existing row(s) for league {$league}");
         }
 
         foreach (array_chunk($records, 500) as $chunk) {

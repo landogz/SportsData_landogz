@@ -72,10 +72,14 @@ class TeamQuarterHeader
             $useManual = $manualTotal > 0;
 
             if ($useManual) {
-                $range = trim((string) ($m->q3_game_range ?? ''));
+                // Quarter chosen on the admin screen; the range follows from it.
+                $manualQuarter = (int) ($m->q3_quarter ?? 0) ?: self::QUARTER;
+                $range = SeasonQuarters::label($league, $manualQuarter)
+                    ?: trim((string) ($m->q3_game_range ?? ''));
                 $year = trim((string) ($m->q3_year ?? ''));
                 $out[$label] = [
                     'source' => 'manual',
+                    'quarter' => $manualQuarter,
                     'range' => $range,
                     'year' => $year,
                     'home' => $m->q3_home_w.'-'.$m->q3_home_l,
@@ -93,6 +97,7 @@ class TeamQuarterHeader
 
             $out[$label] = [
                 'source' => 'computed',
+                'quarter' => self::QUARTER,
                 // e.g. "Games 7-9"
                 'range' => trim((string) ($c->game_range ?? '')),
                 'year' => (string) ($c->season ?? ''),
@@ -148,7 +153,7 @@ class TeamQuarterHeader
     {
         $parts = array_filter([
             $nickname,
-            'Q'.self::QUARTER,
+            'Q'.($header['quarter'] ?? self::QUARTER),
         ]);
 
         $tail = array_filter([

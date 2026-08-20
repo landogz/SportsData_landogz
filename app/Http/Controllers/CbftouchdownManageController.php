@@ -1432,14 +1432,21 @@ $teamStats[$teamName] = $baseQuery
     {
         $rows = $this->atsResultsRows();
 
-        return view('auth.admin.cfb-q3-header', compact('rows'));
+        // Quarter => "Games 7-9". Drives both the dropdown and the read-only
+        // range, so the screen cannot disagree with what the cards compute.
+        $quarterLabels = [];
+        foreach (array_keys(\App\Services\SeasonQuarters::ranges(2)) as $q) {
+            $quarterLabels[$q] = \App\Services\SeasonQuarters::label(2, $q);
+        }
+
+        return view('auth.admin.cfb-q3-header', compact('rows', 'quarterLabels'));
     }
 
     public function q3HeaderUpdate(Request $request)
     {
         $request->validate([
             'team_id' => 'required|integer',
-            'q3_game_range' => 'nullable|string|max:20',
+            'q3_quarter' => 'nullable|integer|min:1|max:5',
             'q3_year' => 'nullable|string|max:10',
             'q3_home_w' => 'nullable|integer|min:0',
             'q3_home_l' => 'nullable|integer|min:0',
@@ -1452,7 +1459,11 @@ $teamStats[$teamName] = $baseQuery
         ]);
 
         $values = [
-            'q3_game_range' => $request->input('q3_game_range'),
+            'q3_quarter' => $request->input('q3_quarter') ?: null,
+            // Derived, not taken from the request — the field is read-only.
+            'q3_game_range' => $request->input('q3_quarter')
+                ? \App\Services\SeasonQuarters::label(2, (int) $request->input('q3_quarter'))
+                : null,
             'q3_year' => $request->input('q3_year'),
             'q3_home_w' => $request->input('q3_home_w', 0),
             'q3_home_l' => $request->input('q3_home_l', 0),

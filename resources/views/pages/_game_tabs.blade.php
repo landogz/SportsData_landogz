@@ -405,6 +405,202 @@
     .gt-modal-body { font-size: 13px; line-height: 1.6; color: #333; text-align: justify; }
     .gt-modal-body p { margin: 0 0 10px; }
 
+    /* Weather, scaled to card width.
+       Each condition gets a faded scene behind the readings: a tinted sky plus
+       one animated layer. Everything sits under .gt-wx-sky at low opacity so
+       the numbers stay the thing you read. */
+    .gt-wx {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        padding: 12px 10px 10px;
+        isolation: isolate;
+    }
+    .gt-wx > *:not(.gt-wx-sky) { position: relative; z-index: 1; }
+    .gt-wx-sky {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        /* Lower overall strength, then graduated: barely there behind the
+           temperature, building through the stats and heaviest under the
+           bottom row. A flat wash read as one undifferentiated blob. */
+        opacity: .38;
+        -webkit-mask-image: linear-gradient(to bottom,
+            rgba(0,0,0,.18) 0%,
+            rgba(0,0,0,.45) 38%,
+            rgba(0,0,0,.8) 72%,
+            rgba(0,0,0,1) 100%);
+        mask-image: linear-gradient(to bottom,
+            rgba(0,0,0,.18) 0%,
+            rgba(0,0,0,.45) 38%,
+            rgba(0,0,0,.8) 72%,
+            rgba(0,0,0,1) 100%);
+        pointer-events: none;
+    }
+    /* Depth under the lower rows so the panel has a floor rather than
+       floating. Sits above the sky, below the readings. */
+    .gt-wx::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(to bottom,
+            rgba(0,0,0,0) 45%,
+            rgba(0,0,0,.05) 78%,
+            rgba(0,0,0,.10) 100%);
+    }
+    .gt-wx--night::after {
+        background: linear-gradient(to bottom,
+            rgba(0,0,0,0) 45%,
+            rgba(0,0,0,.18) 78%,
+            rgba(0,0,0,.30) 100%);
+    }
+    .gt-wx-sky::before,
+    .gt-wx-sky::after { content: ''; position: absolute; inset: 0; }
+
+    /* Sunny — warm wash with a slow breathing glow. */
+    .gt-wx--sunny { background: linear-gradient(160deg, #fff6e0 0%, #ffe9bd 100%); }
+    .gt-wx--sunny .gt-wx-sky::before {
+        background: radial-gradient(circle at 78% 18%, rgba(255,193,64,.95) 0%, rgba(255,193,64,0) 42%);
+        animation: gtSunPulse 6s ease-in-out infinite;
+    }
+    @keyframes gtSunPulse { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.12); opacity: 1; } }
+
+    /* Cloudy — two soft banks drifting at different speeds. */
+    .gt-wx--cloudy { background: linear-gradient(160deg, #eef2f6 0%, #dbe3ec 100%); }
+    .gt-wx--cloudy .gt-wx-sky::before,
+    .gt-wx--cloudy .gt-wx-sky::after {
+        background:
+            radial-gradient(ellipse 60px 22px at 20% 30%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
+            radial-gradient(ellipse 80px 26px at 70% 55%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%);
+        animation: gtDrift 22s linear infinite;
+    }
+    .gt-wx--cloudy .gt-wx-sky::after { animation-duration: 34s; animation-direction: reverse; opacity: .6; }
+    @keyframes gtDrift { from { transform: translateX(-18%); } to { transform: translateX(18%); } }
+
+    /* Rain — angled streaks falling over a grey-blue sky. */
+    .gt-wx--rain { background: linear-gradient(160deg, #e3e9f0 0%, #c3ced9 100%); }
+    .gt-wx--rain .gt-wx-sky::before {
+        background-image: repeating-linear-gradient(
+            105deg,
+            rgba(120,150,180,.55) 0 1px,
+            rgba(120,150,180,0) 1px 9px
+        );
+        animation: gtRain .7s linear infinite;
+    }
+    @keyframes gtRain { from { background-position: 0 0; } to { background-position: -18px 40px; } }
+
+    /* Storm — darker, with an occasional flash. */
+    .gt-wx--storm { background: linear-gradient(160deg, #cdd4dd 0%, #97a3b2 100%); }
+    .gt-wx--storm .gt-wx-sky::before {
+        background-image: repeating-linear-gradient(
+            100deg,
+            rgba(70,90,115,.6) 0 1px,
+            rgba(70,90,115,0) 1px 8px
+        );
+        animation: gtRain .5s linear infinite;
+    }
+    .gt-wx--storm .gt-wx-sky::after {
+        background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,0) 55%);
+        opacity: 0;
+        animation: gtFlash 7s steps(1, end) infinite;
+    }
+    @keyframes gtFlash {
+        0%, 92%, 100% { opacity: 0; }
+        93% { opacity: .85; }
+        94% { opacity: 0; }
+        95% { opacity: .6; }
+        96% { opacity: 0; }
+    }
+
+    /* Snow — drifting flakes on a pale sky. */
+    .gt-wx--snow { background: linear-gradient(160deg, #f4f8fb 0%, #dce7f0 100%); }
+    .gt-wx--snow .gt-wx-sky::before {
+        background-image:
+            radial-gradient(circle at 20% 10%, #fff 1.4px, transparent 1.6px),
+            radial-gradient(circle at 62% 30%, #fff 1.6px, transparent 1.8px),
+            radial-gradient(circle at 85% 15%, #fff 1.2px, transparent 1.4px);
+        background-size: 60px 60px, 80px 80px, 50px 50px;
+        animation: gtSnow 9s linear infinite;
+    }
+    @keyframes gtSnow { from { background-position: 0 -60px, 0 -80px, 0 -50px; } to { background-position: 12px 60px, -14px 80px, 8px 50px; } }
+
+    /* Fog — horizontal haze sliding across. */
+    .gt-wx--fog { background: linear-gradient(160deg, #eceff2 0%, #d7dde2 100%); }
+    .gt-wx--fog .gt-wx-sky::before {
+        background: repeating-linear-gradient(
+            180deg,
+            rgba(255,255,255,.75) 0 6px,
+            rgba(255,255,255,0) 6px 16px
+        );
+        animation: gtDrift 26s ease-in-out infinite alternate;
+    }
+
+    /* Wind — long streaks sweeping through. */
+    .gt-wx--wind { background: linear-gradient(160deg, #eef4f2 0%, #d5e2de 100%); }
+    .gt-wx--wind .gt-wx-sky::before {
+        background: repeating-linear-gradient(
+            88deg,
+            rgba(255,255,255,.9) 0 2px,
+            rgba(255,255,255,0) 2px 22px
+        );
+        animation: gtWind 3.2s linear infinite;
+    }
+    @keyframes gtWind { from { background-position: -60px 0; } to { background-position: 60px 0; } }
+
+    /* Night — deep sky with slow twinkle. */
+    .gt-wx--night { background: linear-gradient(160deg, #2b3550 0%, #151d30 100%); }
+    .gt-wx--night .gt-wx-sky::before {
+        background-image:
+            radial-gradient(circle at 18% 26%, #fff 1.1px, transparent 1.3px),
+            radial-gradient(circle at 54% 14%, #fff 1.4px, transparent 1.6px),
+            radial-gradient(circle at 76% 38%, #fff 1px, transparent 1.2px),
+            radial-gradient(circle at 88% 12%, #fff 1.2px, transparent 1.4px);
+        animation: gtTwinkle 4.5s ease-in-out infinite;
+    }
+    @keyframes gtTwinkle { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    .gt-wx--night .gt-wx-temp,
+    .gt-wx--night .gt-wx-stat span { color: #fff; }
+    .gt-wx--night .gt-wx-cond,
+    .gt-wx--night .gt-wx-desc { color: #dfe6f2; }
+    .gt-wx--night .gt-wx-loc,
+    .gt-wx--night .gt-wx-stat small { color: #b6c1d6; }
+    .gt-wx--night .gt-wx-stats { border-top-color: rgba(255,255,255,.25); }
+
+    .gt-wx--default { background: linear-gradient(160deg, #f2f4f7 0%, #e3e8ee 100%); }
+
+    /* Respect the OS setting: keep the scene, drop the motion. */
+    @media (prefers-reduced-motion: reduce) {
+        .gt-wx-sky::before, .gt-wx-sky::after { animation: none !important; }
+    }
+
+    .gt-wx-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .gt-wx-top img { width: 46px; height: 46px; object-fit: contain; }
+    .gt-wx-temp { font-family: var(--gt-font); font-size: 22px; font-weight: 700; color: #111; line-height: 1; }
+    .gt-wx-cond { font-size: 11px; color: #555; margin-top: 2px; }
+    /* Hairlines give each row an edge; without them the rows blur into the
+       scene. Light-on-dark so they read over any sky. */
+    .gt-wx-stats {
+        display: flex; justify-content: center; gap: 10px;
+        margin-top: 10px; padding-top: 9px;
+        border-top: 1px solid rgba(255,255,255,.55);
+        box-shadow: 0 -1px 0 rgba(0,0,0,.06);
+    }
+    .gt-wx-stat + .gt-wx-stat { border-left: 1px solid rgba(255,255,255,.45); }
+    .gt-wx-stat { text-align: center; flex: 1; }
+    .gt-wx-stat span { display: block; font-family: var(--gt-font); font-size: 13px; font-weight: 700; color: #111; }
+    .gt-wx-stat small { font-size: 9px; color: #888; text-transform: uppercase; letter-spacing: .04em; }
+    .gt-wx-loc { text-align: center; font-size: 10px; color: #6c757d; margin-top: 8px; }
+    .gt-wx-desc {
+        font-size: 10px; color: #5a5a5a; line-height: 1.4;
+        margin: 8px 0 0; padding-top: 7px; text-align: justify;
+        border-top: 1px solid rgba(255,255,255,.45);
+    }
+    .gt-wx--night .gt-wx-stats { border-top-color: rgba(255,255,255,.28); box-shadow: none; }
+    .gt-wx--night .gt-wx-stat + .gt-wx-stat,
+    .gt-wx--night .gt-wx-desc { border-color: rgba(255,255,255,.22); }
+
     .gt-syn { border-bottom: 1px solid #eee; padding: 6px 0; }
     .gt-syn:last-child { border-bottom: 0; }
     .gt-syn-title { font-weight: 700; font-size: 12px; color: #222; }
@@ -646,18 +842,103 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-/* Weather is fetched the first time its tab is opened. Live Odds is the
-   default view, so a page of 60+ cards issues no weather requests at all
-   until someone actually asks for one. */
+/* Weather is fetched the first time its tab is opened, so a page of 60+ cards
+   issues no weather requests until someone asks for one.
+
+   The 2025 pages define a global loadTeamWeather(); this partial does not rely
+   on it — that function lives only in those page files, so on 2026 the tab sat
+   on "Loading weather…" forever. Same endpoint, same fields, rendered to card
+   width and tolerant of the nulls the API returns when a game is beyond the
+   forecast window. */
+var GT_WEATHER_URL = @json(url('api/weather'));
+
 function gtLoadWeather(wrap) {
     if (wrap.getAttribute('data-gt-weather-loaded')) return;
     wrap.setAttribute('data-gt-weather-loaded', '1');
+
     var id   = wrap.getAttribute('data-gt-team-id');
-    var name = wrap.getAttribute('data-gt-team-name');
-    var box  = wrap.getAttribute('data-gt-weather-box');
-    if (typeof loadTeamWeather === 'function' && id && box) {
-        loadTeamWeather(parseInt(id, 10), name, box);
+    var name = wrap.getAttribute('data-gt-team-name') || 'this team';
+    var box  = document.getElementById(wrap.getAttribute('data-gt-weather-box'));
+    if (!id || !box) return;
+
+    fetch(GT_WEATHER_URL + '/' + encodeURIComponent(id), {
+        headers: { 'Accept': 'application/json' }
+    })
+        .then(function (r) {
+            if (!r.ok) { throw new Error('HTTP ' + r.status); }
+            return r.json();
+        })
+        .then(function (d) { box.innerHTML = gtWeatherHtml(d, name); })
+        .catch(function () {
+            box.innerHTML = '<p class="gt-empty">Unable to load weather for ' + gtEsc(name) + '.</p>';
+            // Let a later click retry rather than latching the failure.
+            wrap.removeAttribute('data-gt-weather-loaded');
+        });
+}
+
+function gtEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+
+/* The API returns "°F" / "%" / null when it has no forecast for the date. */
+function gtHas(v) {
+    if (v == null) return false;
+    var s = String(v).trim();
+    return s !== '' && s !== '°F' && s !== '%' && s !== 'null';
+}
+
+/* Pick a scene from the forecast wording. Order matters: "chance of rain then
+   sunny" should read as rain, so the wetter/rougher terms are tested first. */
+function gtWeatherScene(forecast, icon) {
+    var s = (String(forecast || '') + ' ' + String(icon || '')).toLowerCase();
+    var night = /night|\/night\//.test(s);
+
+    if (/thunder|tstorm|storm|lightning/.test(s)) return 'storm';
+    if (/snow|sleet|flurr|blizzard|ice|wintry/.test(s)) return 'snow';
+    if (/rain|shower|drizzle|precip/.test(s))          return 'rain';
+    if (/fog|haze|mist|smoke/.test(s))                 return 'fog';
+    if (/wind|breez|gust/.test(s))                     return 'wind';
+    if (/cloud|overcast/.test(s))                      return night ? 'night' : 'cloudy';
+    if (night)                                         return 'night';
+    if (/sun|clear|fair|hot/.test(s))                  return 'sunny';
+
+    return 'default';
+}
+
+function gtWeatherHtml(d, name) {
+    var place = [d.city, d.state].filter(gtHas).join(', ');
+
+    if (!gtHas(d.shortForecast) && !gtHas(d.temperature) && !gtHas(d.windSpeed)) {
+        return '<p class="gt-empty">No forecast yet for ' + gtEsc(d.team || name) +
+               (place ? ' &middot; ' + gtEsc(place) : '') + '.</p>';
     }
+
+    var rows = '';
+    if (gtHas(d.chanceofrain)) {
+        rows += '<div class="gt-wx-stat"><span>' + gtEsc(d.chanceofrain) + '</span><small>Rain</small></div>';
+    }
+    if (gtHas(d.windSpeed)) {
+        rows += '<div class="gt-wx-stat"><span>' + gtEsc(d.windSpeed) +
+                (gtHas(d.windDirection) ? ' ' + gtEsc(d.windDirection) : '') + '</span><small>Wind</small></div>';
+    }
+
+    var scene = gtWeatherScene(d.shortForecast, d.weatherIcon);
+
+    return '<div class="gt-wx gt-wx--' + scene + '">' +
+        '<div class="gt-wx-sky" aria-hidden="true"></div>' +
+        '<div class="gt-wx-top">' +
+            (d.weatherIcon ? '<img src="' + gtEsc(d.weatherIcon) + '" alt="">' : '') +
+            '<div>' +
+                (gtHas(d.temperature) ? '<div class="gt-wx-temp">' + gtEsc(d.temperature) + '</div>' : '') +
+                (gtHas(d.shortForecast) ? '<div class="gt-wx-cond">' + gtEsc(d.shortForecast) + '</div>' : '') +
+            '</div>' +
+        '</div>' +
+        (rows ? '<div class="gt-wx-stats">' + rows + '</div>' : '') +
+        (place ? '<div class="gt-wx-loc">' + gtEsc(place) + '</div>' : '') +
+        (gtHas(d.detailedForecast) ? '<p class="gt-wx-desc">' + gtEsc(d.detailedForecast) + '</p>' : '') +
+    '</div>';
 }
 </script>
 @endonce
