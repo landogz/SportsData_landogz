@@ -783,22 +783,26 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
-@include('pages._game_weather_btn', [
+@include('pages._game_tabs', [
     'teamSlug'        => 'east-carolina',
     'teamDisplayName' => 'East Carolina',
     'teamId'          => 76,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+    'games'           => $games ?? [],
 ])
 </div>
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-eastcarolina dark-red-light-brown-solid-table-eastcarolina-mode" data-cfb-team-card="EAST-CAROLINA" data-cfb-card-mode="ats">
     <div class="border-dark-red-light-brown-solid-header-eastcarolina">
+        @php $qh = ($quarterHeaders ?? [])['EAST-CAROLINA'] ?? null; $qNick = 'PIRATES'; @endphp
         <h6 class="fourteen-px"
             data-cfb-mode-label
-            data-label-su="PIRATES Q3 • SU RESULTS GAMES 7-9 • 2022"
-            data-label-ats="PIRATES Q3 • ATS RESULTS GAMES 7-9 • 2022"
-            data-label-ou="PIRATES Q3 • OU RESULTS GAMES 7-9 • 2022">PIRATES Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 3-2 • FAVS: 1-2 • DOGS: 3-3</h6>
+            data-label-su="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'SU') }}"
+            data-label-ats="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}"
+            data-label-ou="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'OU') }}">{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $qh['home'] ?? '0-0' }} &bull; AWAY: {{ $qh['away'] ?? '0-0' }} &bull; FAVS: {{ $qh['favs'] ?? '0-0' }} &bull; DOGS: {{ $qh['dogs'] ?? '0-0' }}</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-eastcarolina cfb-east-carolina-q3-row" style="padding: 10px 0 !important;">
@@ -1049,13 +1053,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-@include('pages._game_insights_btn', [
-    'teamSlug'        => 'east-carolina',
-    'teamDisplayName' => 'East Carolina',
-    'teamId'          => 76,
-    'injuries'        => $injuries ?? null,
-    'margins'         => $margins ?? [],
-])
 </div>
 
 <script>

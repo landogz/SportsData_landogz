@@ -783,22 +783,26 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
-@include('pages._game_weather_btn', [
+@include('pages._game_tabs', [
     'teamSlug'        => 'old-dominion',
     'teamDisplayName' => 'Old Dominion',
     'teamId'          => 6037,
+    'injuries'        => $injuries ?? null,
+    'margins'         => $margins ?? [],
+    'games'           => $games ?? [],
 ])
 </div>
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-olddominion dark-red-light-brown-solid-table-olddominion-mode" data-cfb-team-card="OLD-DOMINION" data-cfb-card-mode="ats">
     <div class="border-dark-red-light-brown-solid-header-olddominion">
+        @php $qh = ($quarterHeaders ?? [])['OLD-DOMINION'] ?? null; $qNick = 'MONARCHS'; @endphp
         <h6 class="fourteen-px"
             data-cfb-mode-label
-            data-label-su="MONARCHS Q3 • SU RESULTS GAMES 7-9 • 2022"
-            data-label-ats="MONARCHS Q3 • ATS RESULTS GAMES 7-9 • 2022"
-            data-label-ou="MONARCHS Q3 • OU RESULTS GAMES 7-9 • 2022">MONARCHS Q3 • ATS RESULTS GAMES 7-9 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 3-2 • FAVS: 1-2 • DOGS: 3-3</h6>
+            data-label-su="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'SU') }}"
+            data-label-ats="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}"
+            data-label-ou="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'OU') }}">{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}</h6>
+        <h6 class="fourteen-px">HOME: {{ $qh['home'] ?? '0-0' }} &bull; AWAY: {{ $qh['away'] ?? '0-0' }} &bull; FAVS: {{ $qh['favs'] ?? '0-0' }} &bull; DOGS: {{ $qh['dogs'] ?? '0-0' }}</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-olddominion cfb-old-dominion-q3-row" style="padding: 10px 0 !important;">
@@ -1049,13 +1053,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-@include('pages._game_insights_btn', [
-    'teamSlug'        => 'old-dominion',
-    'teamDisplayName' => 'Old Dominion',
-    'teamId'          => 6037,
-    'injuries'        => $injuries ?? null,
-    'margins'         => $margins ?? [],
-])
 </div>
 
 <script>
