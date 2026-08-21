@@ -698,7 +698,7 @@
           <li class="nav-item">
             <a href="{{ route('cfbQ3Header') }}" class="nav-link {{ request()->routeIs('cfbQ3Header') ? 'active' : '' }}">
               <i class="fas fa-layer-group"></i>
-              <span>Q3 ATS Header</span>
+              <span>Qx ATS Header</span>
             </a>
           </li>
           <li class="nav-item">

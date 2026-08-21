@@ -51,7 +51,7 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{{ route('cbfgames.index') }}">Home</a></li>
-                    <li class="breadcrumb-item active">CFB Q3 Header</li>
+                    <li class="breadcrumb-item active">CFB Qx Header</li>
                 </ol>
             </nav>
             <h1>CFB Qx • ATS RESULTS Header</h1>

@@ -39,6 +39,19 @@ class TeamLiveOdds
                 $join->on('foe.event_id', '=', 'odds.event_id')
                      ->whereColumn('foe.team_id', '!=', 'odds.team_id');
             })
+            // The opponent's open and last-hour rows — must follow the `foe`
+            // join, since they key off foe.rot. The feed stores the game line
+            // on one side of a matchup and the total on the other, so when this
+            // team's value is a total the line is read off the other side and
+            // flipped.
+            ->leftJoin('open_odds as foe_open', function ($join) {
+                $join->on('foe_open.event_id', '=', 'odds.event_id')
+                     ->on('foe_open.rot', '=', 'foe.rot');
+            })
+            ->leftJoin('last_hour as foe_lh', function ($join) {
+                $join->on('foe_lh.event_id', '=', 'odds.event_id')
+                     ->on('foe_lh.rot', '=', 'foe.rot');
+            })
             // Live/final score for the same event. Sides are identified by rot,
             // not team_id, so the card works out which row is its own below.
             ->leftJoin('scores', 'scores.event_id', '=', 'odds.event_id')
@@ -72,6 +85,8 @@ class TeamLiveOdds
                 'open_odds.game as open_game',
                 'open_odds.ov_un as open_ov_un',
                 'last_hour.last_hour_value',
+                DB::raw('foe_open.game as foe_open_game'),
+                DB::raw('foe_lh.last_hour_value as foe_last_hour'),
                 DB::raw('foe.team_name as opponent_name'),
                 DB::raw('DATE(odds.event_datetime_input) as event_date_only'),
             ])
@@ -101,8 +116,9 @@ class TeamLiveOdds
                     // last_hour in particular stores whichever it last sent —
                     // so an over/under like "u37.5" would otherwise appear in
                     // a spread column.
-                    'open'       => self::spread($r->open_game),
-                    'last_hour'  => self::spread($r->last_hour_value),
+                    'open'       => self::spreadOrMirror($r->open_game, $r->foe_open_game),
+                    'last_hour'  => self::spreadOrMirror($r->last_hour_value, $r->foe_last_hour),
+                    // odds.game carries both sides already, so no mirror needed.
                     'current'    => self::spread($r->game),
                     'first_half' => self::spread($r->first_half_game),
                     'money_line' => self::clean($r->money_line),
@@ -200,6 +216,38 @@ class TeamLiveOdds
      * plain signed number is rejected rather than shown in a spread column.
      * A ±0 line is a pick 'em.
      */
+    /**
+     * This team's line, or the opponent's flipped when only theirs is a line.
+     * A matchup has one number; the two sides are mirror images of it.
+     */
+    private static function spreadOrMirror($own, $foe): string
+    {
+        $mine = self::spread($own);
+        if ($mine !== '') {
+            return $mine;
+        }
+
+        return self::negate(self::spread($foe));
+    }
+
+    /** "+6" => "-6", "-2.5" => "+2.5", "pk" stays "pk". */
+    private static function negate(string $line): string
+    {
+        if ($line === '' || strcasecmp($line, 'pk') === 0) {
+            return $line;
+        }
+
+        $value = (float) $line;
+        if ($value === 0.0) {
+            return 'pk';
+        }
+
+        // Keep the feed's own decimal formatting.
+        $abs = ltrim($line, '+-');
+
+        return ($value > 0 ? '-' : '+').$abs;
+    }
+
     private static function spread($value): string
     {
         $value = self::clean($value);
