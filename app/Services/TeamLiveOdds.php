@@ -97,10 +97,14 @@ class TeamLiveOdds
                     'opponent'   => $r->opponent_name,
                     'game_date'  => $r->event_date_only,
                     'kickoff'    => self::clean($r->time_input),
-                    'open'       => self::pick($r->open_game, $r->open_ov_un),
-                    'last_hour'  => self::clean($r->last_hour_value),
-                    'current'    => self::pick($r->game, $r->ov_un),
-                    'first_half' => self::pick($r->first_half_game, $r->first_half_ov_un),
+                    // Game line only. The feed mixes totals into these fields —
+                    // last_hour in particular stores whichever it last sent —
+                    // so an over/under like "u37.5" would otherwise appear in
+                    // a spread column.
+                    'open'       => self::spread($r->open_game),
+                    'last_hour'  => self::spread($r->last_hour_value),
+                    'current'    => self::spread($r->game),
+                    'first_half' => self::spread($r->first_half_game),
                     'money_line' => self::clean($r->money_line),
                     'score'      => self::score($r),
                 ];
@@ -190,18 +194,29 @@ class TeamLiveOdds
     }
 
     /**
-     * Spread when present, otherwise the total. Matches the odds page, which
-     * shows the total (o/u) for total-style rows and the spread otherwise.
-     * A ±0 spread is a pick'em.
+     * The game line, or '' when the value is not one.
+     *
+     * Totals arrive prefixed with o/u ("o54", "u37.5"); anything that is not a
+     * plain signed number is rejected rather than shown in a spread column.
+     * A ±0 line is a pick 'em.
      */
-    private static function pick($spread, $total): string
+    private static function spread($value): string
     {
-        $spread = self::clean($spread);
-        if ($spread !== '') {
-            return is_numeric($spread) && (float) $spread === 0.0 ? 'pk' : $spread;
+        $value = self::clean($value);
+
+        if ($value === '' || preg_match('/^[ou]/i', $value)) {
+            return '';
         }
 
-        return self::clean($total);
+        if (strcasecmp($value, 'pk') === 0) {
+            return 'pk';
+        }
+
+        if (! preg_match('/^[+-]?\d+(\.\d+)?$/', $value)) {
+            return '';
+        }
+
+        return (float) $value === 0.0 ? 'pk' : $value;
     }
 
     private static function clean($v): string

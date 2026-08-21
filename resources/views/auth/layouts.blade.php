@@ -607,6 +607,18 @@
               <span>NFL Team Header Stats</span>
             </a>
           </li>
+          <li>
+            <a href="{{ route('nflQuarterlyStats') }}" class="nav-link {{ request()->routeIs('nflQuarterlyStats') ? 'active' : '' }}">
+              <i class="fas fa-layer-group"></i>
+              <span>Qx ATS Header</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('nflTendencies') }}" class="nav-link {{ request()->routeIs('nflTendencies') ? 'active' : '' }}">
+              <i class="fas fa-chart-line"></i>
+              <span>Tendencies &amp; Results</span>
+            </a>
+          </li>
         </ul>
       </li>
 

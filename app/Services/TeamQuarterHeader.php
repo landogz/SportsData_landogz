@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Services\SeasonQuarters;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -18,8 +19,19 @@ use Illuminate\Support\Facades\Schema;
  */
 class TeamQuarterHeader
 {
-    /** Which quarter the header describes. */
+    /** Fallback when a league isn't listed below. */
     public const QUARTER = 3;
+
+    /** Which quarter each league's cards show: CFB Q3, NFL Q2. */
+    public const QUARTER_BY_LEAGUE = [
+        1 => 2,   // NFL
+        2 => 3,   // CFB
+    ];
+
+    public static function defaultQuarter(int $league): int
+    {
+        return self::QUARTER_BY_LEAGUE[$league] ?? self::QUARTER;
+    }
 
     /**
      * @param  array<string,int>  $teamIds  label => team_id
@@ -39,18 +51,21 @@ class TeamQuarterHeader
             return self::manualOnly($league, $teamIds);
         }
 
-        // Most recent season we hold quarter data for, unless pinned.
-        $season ??= DB::table('team_quarter_records')
-            ->where('league', $league)
-            ->max('season');
-
+        // Each team gets its own most recent season holding this quarter,
+        // rather than one season for the whole league. A single season picked
+        // 2026 for NFL, where only two teams have reached games 5-8, leaving
+        // the other thirty reading 0-0 while a full 2025 quarter sat unused.
+        // Ascending order plus keyBy means the newest row per team wins.
+        // Every quarter, not just the default: the admin screen can point a
+        // team at any of them, and that choice must work even when no manual
+        // W/L have been entered.
         $computed = DB::table('team_quarter_records')
             ->where('league', $league)
-            ->where('quarter', self::QUARTER)
             ->when($season !== null, fn ($q) => $q->where('season', $season))
             ->whereIn('team_id', $ids)
+            ->orderBy('season')
             ->get()
-            ->keyBy('team_id');
+            ->keyBy(fn ($r) => $r->team_id.'|'.$r->quarter);
 
         $manual = DB::table('team_situational_records')
             ->where('league', $league)
@@ -61,27 +76,29 @@ class TeamQuarterHeader
         $out = [];
 
         foreach ($teamIds as $label => $teamId) {
-            $c = $computed->get($teamId);
             $m = $manual->get($teamId);
 
-            // The admin row counts as set only when something was entered.
+            // The dropdown decides WHICH quarter the card shows, on its own —
+            // it does not need W/L filled in to take effect.
+            $quarter = (int) ($m->q3_quarter ?? 0) ?: self::defaultQuarter($league);
+            $c = $computed->get($teamId.'|'.$quarter);
+
+            // Manual W/L override the numbers, but only when something was
+            // actually entered; otherwise the computed split is used.
             $manualTotal = $m
                 ? (int) $m->q3_home_w + (int) $m->q3_home_l + (int) $m->q3_away_w + (int) $m->q3_away_l
                     + (int) $m->q3_favs_w + (int) $m->q3_favs_l + (int) $m->q3_dogs_w + (int) $m->q3_dogs_l
                 : 0;
-            $useManual = $manualTotal > 0;
 
-            if ($useManual) {
-                // Quarter chosen on the admin screen; the range follows from it.
-                $manualQuarter = (int) ($m->q3_quarter ?? 0) ?: self::QUARTER;
-                $range = SeasonQuarters::label($league, $manualQuarter)
-                    ?: trim((string) ($m->q3_game_range ?? ''));
-                $year = trim((string) ($m->q3_year ?? ''));
+            $range = SeasonQuarters::label($league, $quarter)
+                ?: trim((string) ($m->q3_game_range ?? ''));
+
+            if ($manualTotal > 0) {
                 $out[$label] = [
                     'source' => 'manual',
-                    'quarter' => $manualQuarter,
+                    'quarter' => $quarter,
                     'range' => $range,
-                    'year' => $year,
+                    'year' => trim((string) ($m->q3_year ?? '')),
                     'home' => $m->q3_home_w.'-'.$m->q3_home_l,
                     'away' => $m->q3_away_w.'-'.$m->q3_away_l,
                     'favs' => $m->q3_favs_w.'-'.$m->q3_favs_l,
@@ -90,17 +107,24 @@ class TeamQuarterHeader
                 continue;
             }
 
+            // No games in this quarter yet — still report the quarter and its
+            // fixed range, with zeros, rather than losing the quarter.
             if ($c === null) {
-                $out[$label] = null;
+                $out[$label] = [
+                    'source' => 'empty',
+                    'quarter' => $quarter,
+                    'range' => $range,
+                    'year' => trim((string) ($m->q3_year ?? '')) ?: (string) ($season ?? ''),
+                    'home' => '0-0', 'away' => '0-0', 'favs' => '0-0', 'dogs' => '0-0',
+                ];
                 continue;
             }
 
             $out[$label] = [
                 'source' => 'computed',
-                'quarter' => self::QUARTER,
-                // e.g. "Games 7-9"
-                'range' => trim((string) ($c->game_range ?? '')),
-                'year' => (string) ($c->season ?? ''),
+                'quarter' => $quarter,
+                'range' => $range,
+                'year' => trim((string) ($m->q3_year ?? '')) ?: (string) ($c->season ?? ''),
                 'home' => $c->home_w.'-'.$c->home_l,
                 'away' => $c->away_w.'-'.$c->away_l,
                 'favs' => $c->favs_w.'-'.$c->favs_l,

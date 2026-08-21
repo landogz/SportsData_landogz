@@ -1187,7 +1187,11 @@ $teamStats[$teamName] = $baseQuery
         // keyed by team_id; _game_tabs picks its own row out of it.
         $liveOdds = \App\Services\TeamLiveOdds::forLeague(1);
 
-        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData','tendenciesData','liveOdds'));
+        // Qx results header. Computed from team_quarter_records, with the
+        // admin's q3_* columns winning when they have been filled in.
+        $quarterHeaders = \App\Services\TeamQuarterHeader::forLeague(1, $teamIds);
+
+        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData','tendenciesData','liveOdds','quarterHeaders'));
     }
 
     public function destroy(Request $request, $event_id)
@@ -1473,14 +1477,21 @@ $teamStats[$teamName] = $baseQuery
             return $row;
         })->sortBy('team_name')->values();
 
-        return view('auth.admin.nfl-quarterly-stats', compact('rows'));
+        // Quarter => "Games 9-12". NFL windows differ from CFB, so this comes
+        // from SeasonQuarters rather than being duplicated in the view.
+        $quarterLabels = [];
+        foreach (array_keys(\App\Services\SeasonQuarters::ranges(1)) as $q) {
+            $quarterLabels[$q] = \App\Services\SeasonQuarters::label(1, $q);
+        }
+
+        return view('auth.admin.nfl-quarterly-stats', compact('rows', 'quarterLabels'));
     }
 
     public function nflQuarterlyStatsUpdate(Request $request)
     {
         $request->validate([
             'team_id'      => 'required|integer',
-            'q3_game_range'=> 'nullable|string|max:20',
+            'q3_quarter'   => 'nullable|integer|min:1|max:5',
             'q3_year'      => 'nullable|string|max:10',
             'q3_home_w'    => 'nullable|integer|min:0',
             'q3_home_l'    => 'nullable|integer|min:0',
@@ -1495,7 +1506,11 @@ $teamStats[$teamName] = $baseQuery
         DB::table('team_situational_records')->updateOrInsert(
             ['team_id' => $request->team_id, 'league' => 1],
             [
-                'q3_game_range' => $request->input('q3_game_range'),
+                'q3_quarter'    => $request->input('q3_quarter') ?: null,
+                // Derived, not taken from the request — the field is read-only.
+                'q3_game_range' => $request->input('q3_quarter')
+                    ? \App\Services\SeasonQuarters::label(1, (int) $request->input('q3_quarter'))
+                    : null,
                 'q3_year'       => $request->input('q3_year'),
                 'q3_home_w'     => $request->input('q3_home_w', 0),
                 'q3_home_l'     => $request->input('q3_home_l', 0),

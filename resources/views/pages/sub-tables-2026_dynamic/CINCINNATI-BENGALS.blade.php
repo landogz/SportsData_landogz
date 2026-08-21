@@ -731,13 +731,14 @@ document.addEventListener('DOMContentLoaded', function() {
 <!--### light-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="light-orange-with-dark-color-solid-table" data-nfl-team-card="CINCINNATI-BENGALS" data-nfl-card-mode="ats">
     <div class="border-light-orange-with-dark-color-solid-header">
+        @php $qh = ($quarterHeaders ?? [])['CINCINNATI-BENGALS'] ?? null; $qNick = 'BENGALS'; @endphp
         <h6 class="fourteen-px"
             data-nfl-mode-label
-            data-label-su="BENGALS Q2 • SU RESULTS GAMES 5-8 • 2022"
-            data-label-ats="BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2022"
-            data-label-ou="BENGALS Q2 • OU RESULTS GAMES 5-8 • 2022">BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2022</h6>
+            data-label-su="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'SU') }}"
+            data-label-ats="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}"
+            data-label-ou="{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'OU') }}">{{ \App\Services\TeamQuarterHeader::title($qh, $qNick, 'ATS') }}</h6>
         @auth
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 9-2 • FAVS: 8-3 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: {{ $qh['home'] ?? '0-0' }} &bull; AWAY: {{ $qh['away'] ?? '0-0' }} &bull; FAVS: {{ $qh['favs'] ?? '0-0' }} &bull; DOGS: {{ $qh['dogs'] ?? '0-0' }}</h6>
         @else
         <h6 class="fourteen-px" style="cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">HOME: 🔒 • AWAY: 🔒 • FAVS: 🔒 • DOGS: 🔒</h6>
         @endauth

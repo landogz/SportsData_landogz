@@ -90,18 +90,23 @@
                 @foreach ($rows as $row)
                 <tr data-team-id="{{ $row->team_id }}">
                     <td class="team-name-cell">{{ $row->team_name }}</td>
+                    @php
+                        // Absent on any environment where the q3_quarter
+                        // migration has not run yet, so never touch it bare.
+                        $rowQuarter = $row->q3_quarter ?? null;
+                    @endphp
                     <td>
                         <select class="stat-input stat-input-sm q3-quarter" name="q3_quarter">
                             <option value="">--</option>
                             @foreach($quarterLabels as $q => $label)
-                                <option value="{{ $q }}" {{ (string) ($row->q3_quarter ?? '') === (string) $q ? 'selected' : '' }}>Q{{ $q }}</option>
+                                <option value="{{ $q }}" {{ (string) ($rowQuarter ?? '') === (string) $q ? 'selected' : '' }}>Q{{ $q }}</option>
                             @endforeach
                         </select>
                     </td>
                     {{-- Derived from the quarter, never typed: free text produced
                          values like "Games8-199". --}}
                     <td><input type="text" class="stat-input q3-range" name="q3_game_range"
-                               value="{{ $row->q3_quarter ? ($quarterLabels[$row->q3_quarter] ?? '') : ($row->q3_game_range ?? '') }}"
+                               value="{{ $rowQuarter ? ($quarterLabels[$rowQuarter] ?? '') : ($row->q3_game_range ?? '') }}"
                                readonly tabindex="-1" style="background:#f1f2f4;color:#555;"></td>
                     <td><input type="text" class="stat-input stat-input-sm" name="q3_year" value="{{ $row->q3_year ?? '' }}" placeholder="2022"></td>
                     <td class="section-divider"><input type="number" class="stat-input stat-input-sm" name="q3_home_w" value="{{ $row->q3_home_w ?? 0 }}" min="0"></td>

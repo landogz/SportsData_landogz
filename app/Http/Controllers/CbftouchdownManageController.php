@@ -1239,7 +1239,11 @@ $teamStats[$teamName] = $baseQuery
         $blank = (object) array_merge(
             array_fill_keys(array_map(fn ($c) => "{$c}_w", self::ATS_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "{$c}_l", self::ATS_CATEGORIES), 0),
-            ['is_manual' => false]
+            // The Q3/Qx screens read these; a team with no stored row would
+            // otherwise hand the view an object without them.
+            ['is_manual' => false, 'q3_quarter' => null, 'q3_game_range' => null, 'q3_year' => null],
+            array_fill_keys(['q3_home_w', 'q3_home_l', 'q3_away_w', 'q3_away_l',
+                'q3_favs_w', 'q3_favs_l', 'q3_dogs_w', 'q3_dogs_l'], 0)
         );
 
         return collect(self::ATS_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
