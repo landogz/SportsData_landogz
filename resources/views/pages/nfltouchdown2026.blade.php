@@ -1,5 +1,6 @@
 ﻿@extends('layouts.default')
 @section('content')
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=nfl-div-hero-2">
 <style>
     .sports-data-header {
         background-image: url('{{ asset("img/helmets/backgroundWithLogo.png") }}');
@@ -745,32 +746,12 @@
 <div class="breadcrumb-bettix expert-page">
     <div class="container">
         <div class="row">
-            <div class="col-xl-7 col-lg-7">
+            <div class="col-xl-12 col-lg-12">
                 <div class="breadcrumb-content">
                     <h2 class="sdexperts-text-air">NFLTouchDown</h2>
-                    <div class="nfl-playoff-header-outer">
-                    <div class="title-box-nfl"  style="width: 72%;" >
-                            <div class="nfl-playoff-header-double-border" style="width: 100% !important;    padding: 0px 0px !important;">
-                                <div class="nfl-playoff-header-single-border"  style="background-color: white;    padding: 10px 10px !important;">
-                                    <table class="nfl-playoff-header-table">
-                                        <tr>
-                                            <td class="nfl-playoff-header-label" style="width: 100px !important;">NFL Season</td>
-                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/nfltouchdown2026" class="nfl-playoff-header-link">2026</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2025" class="nfl-playoff-header-link">2025</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2024" class="nfl-playoff-header-link">2024</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2023" class="nfl-playoff-header-link">2023</a></td>
-                                        </tr>
-                                        <tr>
-                                            <td class="nfl-playoff-header-label"  style="width: 100px !important;">Playoffs</td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet"></span> <a href="#" class="nfl-playoff-header-link"></a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown" class="nfl-playoff-header-link">2024</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="javascript:void(0)" class="nfl-playoff-header-link">2023</a></td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>       
+                    <div class="cfb-playoff-hero-shell" id="nfl-div-hero-shell">
+                        @include('pages.nfl-touchdown-2026.division-branding')
+                    </div>
                 </div>
             </div>
         </div>
@@ -788,7 +769,12 @@
 
         <!--#####################################################################-->
         <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.one-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['one'] ?? null,
+                'anchorId' => 'division_1',
+                'bannerId' => 'nfl-banner-1',
+                'divisionName' => 'NFC East',
+            ])
         </div>
 
         <!--BLUE TABLE COLOR-->
@@ -810,7 +796,12 @@
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.two-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['two'] ?? null,
+                'anchorId' => 'division_2',
+                'bannerId' => 'nfl-banner-2',
+                'divisionName' => 'NFC North',
+            ])
          </div>
 
         
@@ -832,7 +823,12 @@
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.three-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['three'] ?? null,
+                'anchorId' => 'division_3',
+                'bannerId' => 'nfl-banner-3',
+                'divisionName' => 'NFC South',
+            ])
          </div>
 
         <!--red-black TABLE COLOR-->
@@ -853,7 +849,12 @@
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.four-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['four'] ?? null,
+                'anchorId' => 'division_4',
+                'bannerId' => 'nfl-banner-4',
+                'divisionName' => 'NFC West',
+            ])
          </div>
 
         <!--light-gold-red TABLE COLOR-->
@@ -874,7 +875,12 @@
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.five-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['five'] ?? null,
+                'anchorId' => 'division_5',
+                'bannerId' => 'nfl-banner-5',
+                'divisionName' => 'AFC East',
+            ])
          </div>
 
         <!--light-red-light-blue TABLE COLOR-->
@@ -895,7 +901,12 @@
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.six-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['six'] ?? null,
+                'anchorId' => 'division_6',
+                'bannerId' => 'nfl-banner-6',
+                'divisionName' => 'AFC North',
+            ])
          </div>
 
         <!--light-brown-light-purple TABLE COLOR-->
@@ -916,7 +927,12 @@
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.seven-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['seven'] ?? null,
+                'anchorId' => 'division_7',
+                'bannerId' => 'nfl-banner-7',
+                'divisionName' => 'AFC South',
+            ])
          </div>
 
         <!--pure-dark-purple-with-crimson-red TABLE COLOR-->
@@ -937,7 +953,12 @@
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
-            @include('pages.sub-title-division-2025_reg.eight-every-division')
+            @include('pages.nfl-touchdown-2026.division-header', [
+                'stats' => $headerWingsData['eight'] ?? null,
+                'anchorId' => 'division_8',
+                'bannerId' => 'nfl-banner-8',
+                'divisionName' => 'AFC West',
+            ])
          </div>
 
         <!--crimson-orange-with-darky-blue TABLE COLOR-->
@@ -1011,6 +1032,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+<script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/nfl-touchdown/division-nav.js') }}?v=1"></script>
 <script src="{{ asset('js/modules/nfl-touchdown/page-mode.js') }}?v=1"></script>
 
 @endsection

@@ -424,6 +424,18 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-margin-top: 1.25rem;
+}
+
+#division_1,
+#division_2,
+#division_3,
+#division_4,
+#division_5,
+#division_6,
+#division_7,
+#division_8 {
+  scroll-margin-top: 1.25rem;
 }
 
 .cfb-conf-banner .every-division-column-left,

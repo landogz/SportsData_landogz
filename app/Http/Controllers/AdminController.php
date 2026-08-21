@@ -2272,6 +2272,12 @@ public function headerWings(Request $request){
                 'su' => '0-0',
                 'ats' => '0-0',
                 'ou' => '0-0',
+                'h_favs' => '0-0',
+                'dd_hf' => '0-0',
+                'h_dogs' => '0-0',
+                'r_favs' => '0-0',
+                'r_dog' => '0-0',
+                'dd_rf' => '0-0',
                 'division_rank' => '',
                 'division_full_name' => $divName . ' Division',
                 'vs_divisions' => json_encode([]),
@@ -2348,6 +2354,20 @@ public function headerWingsUpdate(Request $request){
     $id = $validated['id'];
     $field = $validated['field'];
     $value = $validated['value'] ?? '';
+
+    $allowedFields = [
+        'su', 'ats', 'ou', 'division_rank', 'division_full_name',
+        'non_div_hf', 'non_div_rf', 'non_div_hd', 'non_div_rd',
+        'h_favs', 'dd_hf', 'h_dogs', 'r_favs', 'r_dog', 'dd_rf',
+        'vs_divisions',
+    ];
+
+    if (!in_array($field, $allowedFields, true)) {
+        return response()->json([
+            'status' => 400,
+            'message' => 'Invalid field.'
+        ]);
+    }
     
     // Handle JSON fields
     if ($field === 'vs_divisions') {
@@ -2530,6 +2550,12 @@ public function headerWingsCreate(Request $request){
             'su' => '0-0',
             'ats' => '0-0',
             'ou' => '0-0',
+            'h_favs' => '0-0',
+            'dd_hf' => '0-0',
+            'h_dogs' => '0-0',
+            'r_favs' => '0-0',
+            'r_dog' => '0-0',
+            'dd_rf' => '0-0',
             'division_rank' => '',
             'division_full_name' => $divName . ' Division',
             'vs_divisions' => json_encode($defaultVsDivisions[$divName] ?? []),
