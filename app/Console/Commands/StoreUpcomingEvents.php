@@ -226,8 +226,23 @@ class StoreUpcomingEvents extends Command
                 END AS points_summary
             "),
 
-            // Game line — NULLIF/ABS guard avoids MySQL printing "-0" for pick'em games.
-            DB::raw('IF(TRUNCATE((e.game * -1), 0) = 0, 0, TRUNCATE((e.game * -1), 0)) AS game_line'),
+            // Game line, exactly as the feed states it for this team.
+            //
+            // This used to be TRUNCATE(e.game * -1, 0), which did two wrong
+            // things: it flipped the sign, so a road underdog at +6 was stored
+            // as -6 and rendered with a favourite's role; and it truncated, so
+            // -2.5 became -2 and every half-point was lost. Verified against
+            // the market: for GB at DEN on 2026-08-21 the feed says +6 for
+            // Green Bay, which matches the posted line.
+            //
+            // The CASE only guards a zero line so it prints "0" rather than
+            // "-0" or "+0" for a pick 'em.
+            DB::raw("CASE
+                WHEN e.game IS NULL OR TRIM(e.game) = '' THEN ''
+                WHEN e.game REGEXP '^[+-]?[0-9]+(\\\\.[0-9]+)?$'
+                     AND CAST(e.game AS DECIMAL(10,2)) = 0 THEN '0'
+                ELSE TRIM(e.game)
+            END AS game_line"),
 
             // O/U RESULT — ou_line is parsed once by the inner query
             DB::raw("
