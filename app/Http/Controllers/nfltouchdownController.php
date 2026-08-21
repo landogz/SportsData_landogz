@@ -321,6 +321,7 @@ $query1 = DB::table('odds as odds1')
 // ✅ Second query (upcoming_events)
 $query2 = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.season', '2025')   // keep 2026 fixtures off the 2025 page
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
     ->where('ue2.game_date', '>=',  Carbon::today('America/New_York'))
@@ -490,6 +491,7 @@ END AS over_under_result
 // --- SECOND QUERY: Past/upcoming events from upcoming_events table ---
 $query2 = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.season', '2025')   // keep 2026 fixtures off the 2025 page
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
     ->where('ue2.is_manual', '!=',1)
@@ -554,6 +556,7 @@ $upcomingOdds = DB::table('odds as odds1')
 
 $upcomingEvents = DB::table('upcoming_events as ue1')
     ->leftJoin('upcoming_events as ue2', 'ue1.event_id', '=', 'ue2.event_id')
+    ->where('ue1.season', '2025')   // keep 2026 fixtures off the 2025 page
     ->where('ue1.team_id', $teamId)
     ->where('ue2.team_id', '!=', $teamId)
     ->where('ue2.game_date', '>=', Carbon::now())
