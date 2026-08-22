@@ -15,6 +15,18 @@ use Illuminate\Http\Request;
 
 class NfltouchdownManageController extends Controller
 {
+    /**
+     * True while a game is in play: a scoreboard exists and it is not FINAL.
+     *
+     * The sync writes su, pf_pa and ou as a game unfolds, so those columns
+     * being filled does not mean the game is over — a match at half time was
+     * showing "L 20-6" with a result-bearing role. Results stay hidden until
+     * scores.period reads FINAL. A missing scores row counts as finished,
+     * since older games keep their result without a live scoreboard.
+     */
+    private const SQL_GAME_LIVE =
+        '(scores.event_id IS NOT NULL AND UPPER(COALESCE(scores.period, "")) <> "FINAL")';
+
      public function edit($id)
 {
     $game = DB::table('upcoming_events')
@@ -1070,19 +1082,26 @@ $teamStats[$teamName] = $baseQuery
                     $join->on('ue1.event_id', '=', 'ue2.event_id')
                          ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
                 })
+                // A live game already has su/pf_pa/ou written by the sync, so
+                // "su is populated" cannot mean "settled" — a game at half was
+                // rendering "L 20-6 ... RFW". scores.period tells us when it is
+                // genuinely over. No scores row means an older game we no
+                // longer hold a scoreboard for, which counts as finished.
+                ->leftJoin('scores', 'scores.event_id', '=', 'ue1.event_id')
                 ->where('ue1.team_id', $teamId)
                 ->where('ue1.season', '2026')
                 ->select([
                     DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
-                    DB::raw('COALESCE(ue1.su,    "") as straight_up_result'),
-                    DB::raw('COALESCE(ue1.pf_pa, "") as points_summary'),
+                    DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.su, "") END as straight_up_result'),
+                    DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.pf_pa, "") END as points_summary'),
                     DB::raw('COALESCE(ue1.line,   "") as game_line'),
-                    DB::raw('COALESCE(ue1.ou,     "") as over_under_result'),
-                    // Pre-game: site/fav-dog code only (HF/HD/RF/RD), derived from
-                    // ue1's own team_name prefix ('@ ' = HOME) and the line's sign.
-                    // Post-game (su populated): use the trusted precomputed role.
+                    DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.ou, "") END as over_under_result'),
+                    // Pre-game (and in-play): site/fav-dog code only (HF/HD/RF/
+                    // RD), derived from ue1's own team_name prefix ('@ ' = HOME)
+                    // and the line's sign. Finished: the stored role, which
+                    // carries the result letter.
                     DB::raw('CASE
-                        WHEN COALESCE(ue1.su, "") != "" THEN
+                        WHEN COALESCE(ue1.su, "") != "" AND NOT '.self::SQL_GAME_LIVE.' THEN
                             /* Settled games use the stored role, except that a
                                pick em was recorded without a fav/dog letter
                                ("RW"); fill that slot with P -> "RPW". */
