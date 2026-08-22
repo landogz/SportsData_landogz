@@ -110,9 +110,9 @@
                 aria-labelledby="{{ $awayTabId }}"
                 hidden
             >
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'NH Favs', 'value' => optional($stats)->r_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'NH Dogs', 'value' => optional($stats)->r_dog, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'NH DD', 'value' => optional($stats)->dd_rf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'R Favs', 'value' => optional($stats)->r_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'DD RF', 'value' => optional($stats)->dd_rf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'R Dogs', 'value' => optional($stats)->r_dog, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
             </div>
         </div>
 

@@ -761,8 +761,10 @@
 
 <div class="container container-max-width-custom">
 
-    <!--TABLE OF CONTENTS-->
-    @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents')
+    <!--TABLE OF CONTENTS (hidden — hero strip handles division nav)-->
+    <div class="hidden" aria-hidden="true">
+        @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents')
+    </div>
 
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">

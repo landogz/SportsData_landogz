@@ -104,16 +104,16 @@
                 <div class="editable-cell" contenteditable="true" data-id="{{ $division->id }}" data-field="h_dogs" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">{{ $division->h_dogs ?? '0-0' }}</div>
             </div>
             <div class="col-md-2">
-                <label><strong>NH Favs:</strong></label>
+                <label><strong>R Favs:</strong></label>
                 <div class="editable-cell" contenteditable="true" data-id="{{ $division->id }}" data-field="r_favs" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">{{ $division->r_favs ?? '0-0' }}</div>
             </div>
             <div class="col-md-2">
-                <label><strong>NH Dogs:</strong></label>
-                <div class="editable-cell" contenteditable="true" data-id="{{ $division->id }}" data-field="r_dog" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">{{ $division->r_dog ?? '0-0' }}</div>
+                <label><strong>DD RF:</strong></label>
+                <div class="editable-cell" contenteditable="true" data-id="{{ $division->id }}" data-field="dd_rf" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">{{ $division->dd_rf ?? '0-0' }}</div>
             </div>
             <div class="col-md-2">
-                <label><strong>NH DD:</strong></label>
-                <div class="editable-cell" contenteditable="true" data-id="{{ $division->id }}" data-field="dd_rf" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">{{ $division->dd_rf ?? '0-0' }}</div>
+                <label><strong>R Dogs:</strong></label>
+                <div class="editable-cell" contenteditable="true" data-id="{{ $division->id }}" data-field="r_dog" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">{{ $division->r_dog ?? '0-0' }}</div>
             </div>
         </div>
     </div>

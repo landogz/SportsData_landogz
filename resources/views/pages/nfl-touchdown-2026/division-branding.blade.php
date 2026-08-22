@@ -22,8 +22,8 @@
 
 <div class="cfb-conf-hero" data-nfl-division-bar data-cfb-access="{{ $nflAccess }}">
     <div class="cfb-conf-hero__nav">
-        <a href="#table-contents-wrapper">Introduction</a>
-        <span aria-hidden="true">•</span>
+        <a href="#table-contents-wrapper" class="hidden">Introduction</a>
+        <span class="hidden" aria-hidden="true">•</span>
         <a href="#nfl-div-rules">Rules</a>
     </div>
 
