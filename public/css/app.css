@@ -845,6 +845,16 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
 [data-cfb-conference-banner].column-span-every-division {
   margin-top: 0.5rem !important;
   margin-bottom: 1rem !important;
+  /* The card grid is repeat(4, 385px) and the cards claim explicit rows
+     (grid-area: 2, 3, 5, ... - row 1 is free). With no placement of its own
+     the banner was auto-placed into the first free cell, which dropped it
+     partway down the page, and its internal three-column layout overflowed a
+     single 385px track, pushing the stats box off the right edge. Pin it to
+     the full width of row 1 so it sits directly under the conference tabs. */
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 [data-cfb-access="free"] .cfb-mode-tab[data-cfb-mode="ats"],
