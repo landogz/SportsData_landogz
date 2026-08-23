@@ -823,7 +823,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
             <div class="cfb-memphis-tendencies-col">
                 <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>TIGERS Q3<br>TENDENCIES</h6>
+                    <h6>TIGERS {{ \App\Services\TeamQuarterHeader::quarter($qh) }}<br>TENDENCIES</h6>
                 </div>
 
                 @php
@@ -855,36 +855,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 @endphp
                 <div id="memphisendencies-g1-data">
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][0] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][1] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][2] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][3] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][4] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][5] ?? '' !!}</h6>
-                        </div>
+                        @foreach (range(1, 6) as $tendSlot)
+                            @php $tendLine = $situational["tend_g1_line{$tendSlot}"] ?? ''; @endphp
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="height:20px;">{{ $tendLine }}</h6>
+                            </div>
+                        @endforeach
                 </div>
 
                 <div id="memphisendencies-g2-data" style="display: none;">
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g2'][0] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g2'][1] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g2'][2] ?? '' !!}</h6>
-                        </div>
+                        @foreach (range(1, 3) as $tendSlot)
+                            @php $tendLine = $situational["tend_g2_line{$tendSlot}"] ?? ''; @endphp
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="height:20px;">{{ $tendLine }}</h6>
+                            </div>
+                        @endforeach
                 </div>
             </div>
 

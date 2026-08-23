@@ -769,7 +769,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
             <div class="nfl-eagles-tendencies-col">
                 <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>EAGLES Q2<br>TENDENCIES</h6>
+                    <h6>EAGLES {{ \App\Services\TeamQuarterHeader::quarter($qh) }}<br>TENDENCIES</h6>
                 </div>
 
                 @auth

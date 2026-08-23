@@ -726,7 +726,7 @@
 @include('pages._game_tabs', [
     'teamSlug'        => 'ole-miss',
     'teamDisplayName' => 'Ole Miss',
-    'teamId'          => 4580,
+    'teamId'          => 114,
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
@@ -839,7 +839,7 @@
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
             <div class="cfb-ole-miss-tendencies-col">
                 <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>REBELS Q3<br>TENDENCIES</h6>
+                    <h6>REBELS {{ \App\Services\TeamQuarterHeader::quarter($qh) }}<br>TENDENCIES</h6>
                 </div>
 
                 @php
@@ -868,27 +868,21 @@
     }
 @endphp
                 <div id="ole-miss-tendencies-g1-data">
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][0] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][1] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g1'][2] ?? '' !!}</h6>
-                        </div>
+                        @foreach (range(1, 3) as $tendSlot)
+                            @php $tendLine = $situational["tend_g1_line{$tendSlot}"] ?? ''; @endphp
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="height:20px;">{{ $tendLine }}</h6>
+                            </div>
+                        @endforeach
                 </div>
 
                 <div id="ole-miss-tendencies-g2-data" style="display: none;">
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g2'][0] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g2'][1] ?? '' !!}</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">{!! $cfbTend['g2'][2] ?? '' !!}</h6>
-                        </div>
+                        @foreach (range(1, 3) as $tendSlot)
+                            @php $tendLine = $situational["tend_g2_line{$tendSlot}"] ?? ''; @endphp
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="height:20px;">{{ $tendLine }}</h6>
+                            </div>
+                        @endforeach
                 </div>
             </div>
 

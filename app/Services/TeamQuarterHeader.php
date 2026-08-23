@@ -172,12 +172,24 @@ class TeamQuarterHeader
         return $out;
     }
 
+    /**
+     * "Q3" — the quarter this card's headings are showing.
+     *
+     * Anything on the card that names the quarter has to read it from here,
+     * or it goes stale the moment the season moves on. The tendencies box
+     * used to spell out "Q3" and disagreed with its own ATS header.
+     */
+    public static function quarter(?array $header): string
+    {
+        return 'Q'.($header['quarter'] ?? self::QUARTER);
+    }
+
     /** "LONGHORNS Q3 • ATS RESULTS • Games 7-9 • 2025" for a given mode. */
     public static function title(?array $header, string $nickname, string $mode = 'ATS'): string
     {
         $parts = array_filter([
             $nickname,
-            'Q'.($header['quarter'] ?? self::QUARTER),
+            self::quarter($header),
         ]);
 
         $tail = array_filter([
