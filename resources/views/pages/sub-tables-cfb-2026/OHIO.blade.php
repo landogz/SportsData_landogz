@@ -820,40 +820,25 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 6px;">
             <div class="cfb-ohio-tendencies-col">
                 <div class="outline-tendencies" style="display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">
-                    <h6>BOBCATS Q3<br>TENDENCIES</h6>
+                    <h6>BOBCATS {{ \App\Services\TeamQuarterHeader::quarter($qh) }}<br>TENDENCIES</h6>
                 </div>
 
                 <div id="ohiouendencies-g1-data">
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">2-10 off DD Su Win & $ATS Loss</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">4-10 ( 0-6 Won ) aft 1st Conf Gm</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">24-44 vs Foe off Home Game</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">Allow 23+ 13-25 | 20-4 if 22-</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">1-8 Ø Fav & scor'd 35 > pts</h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;">14-4 Ø Avenge vs 500+ Ø Win</h6>
-                        </div>
+                        @foreach (range(1, 6) as $tendSlot)
+                            @php $tendLine = $situational["tend_g1_line{$tendSlot}"] ?? ''; @endphp
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="height:20px;">{{ $tendLine }}</h6>
+                            </div>
+                        @endforeach
                 </div>
 
                 <div id="ohiouendencies-g2-data" style="display: none;">
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
-                        </div>
-                        <div class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6 style="height:20px;"></h6>
-                        </div>
+                        @foreach (range(1, 3) as $tendSlot)
+                            @php $tendLine = $situational["tend_g2_line{$tendSlot}"] ?? ''; @endphp
+                            <div class="tendecies-score-data-flex" style="justify-content: center;">
+                                <h6 style="height:20px;">{{ $tendLine }}</h6>
+                            </div>
+                        @endforeach
                 </div>
             </div>
 

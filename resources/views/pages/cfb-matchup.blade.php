@@ -172,17 +172,18 @@
             @foreach ([['t' => $team1, 's' => $sit1], ['t' => $team2, 's' => $sit2]] as $_p) @php $team = $_p['t']; $sit = $_p['s']; @endphp
             <div class="ats-card">
                 <h4><img src="{{ asset('img/CFB_Helmets/' . $team['helmet']) }}" alt="">{{ $sit['q3_nickname'] ?? $team['abbr'] }} {{ $sit['tend_quarter'] ?? 'Q3' }} Tendencies</h4>
-                @foreach (['g1' => 'Game 1', 'g2' => 'Game 2'] as $g => $label)
+                @foreach (['g1' => 'Game 1', 'g2' => 'Game 2', 'g3' => 'Game 3'] as $g => $label)
+                @continue (empty(array_filter(array_map(fn ($n) => $sit["tend_{$g}_line{$n}"] ?? '', range(1, 6)))))
                 <div class="tend-card">
                     <h5>{{ $label }}</h5>
-                    @foreach ([1,2,3] as $n)
+                    @foreach (range(1, 6) as $n)
                         @php $val = $sit["tend_{$g}_line{$n}"] ?? ''; @endphp
                         @if ($val)
                         <div class="tend-line">{{ $val }}</div>
                         @endif
                     @endforeach
                     <div class="tend-results">
-                        @foreach ([1,2,3] as $n)
+                        @foreach (range(1, 6) as $n)
                             @php $r = $sit["tend_{$g}_r{$n}"] ?? ''; @endphp
                             @if ($r)
                             <span class="tend-r {{ $r }}">{{ $r === 'win' ? '💰 Win' : ($r === 'loss' ? '🗑 Loss' : '➡ Push') }}</span>

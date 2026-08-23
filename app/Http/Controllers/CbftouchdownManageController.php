@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB; // Import the DB facade
+use Illuminate\Support\Facades\Schema;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use App\Models\ApiDetails;
@@ -1184,47 +1185,71 @@ $teamStats[$teamName] = $baseQuery
         'offwin', 'offloss', 'vsconf', 'nonconf',
     ];
 
-    private const ATS_TEAM_IDS = [
-        'TEXAS'          => 49,
-        'PENN-ST'        => 57,
-        'GEORGIA'        => 107,
-        'OHIO-STATE'     => 56,
-        'CLEMSON'        => 35,
-        'LSU'            => 117,
-        'MIAMI'          => 65,
-        'NOTRE-DAME'     => 137,
-        'ALABAMA'        => 116,
-        'OREGON'         => 97,
-        'SOUTH-CAROLINA' => 111,
-        'TEXAS-A-M'      => 50,
-        'SMU'            => 133,
-        'FLORIDA1'       => 108,
-        'KANSAS-ST'      => 43,
-        'MICHIGAN'       => 59,
-        'BYU'            => 121,
-        'ILLINOIS'       => 64,
-        'IOWA'           => 58,
-        'MISSOURI'       => 45,
-        'OKLAHOMA'       => 48,
-        'AUBURN'         => 113,
-        'USC'            => 104,
-        'ARIZONA-STATE'  => 99,
-        'OLE-MISS'       => 114,
-        'INDIANA'        => 60,
-        'TEXAS-TECH'     => 53,
-        'UNLV'           => 123,
-        'MEMPHIS'        => 77,
-        'GEORGIA-TECH'   => 37,
-    ];
+    /**
+     * Card name => team_id for every CFB 2026 card.
+     *
+     * Derived from the card views rather than hand-listed, so a team on any
+     * cfbplayoffs2026?conference={var} view always has a row on these screens.
+     *
+     * @return array<string,int>
+     */
+    private function atsTeamIds(): array
+    {
+        return \App\Services\CfbCardRoster::teamIds();
+    }
+
+    /**
+     * The teams the /cfb4 board can edit tendencies for, keyed by team name.
+     *
+     * cfb4 is driven by the Top 24 groupings, so it is nearly a subset of the
+     * card roster — but not entirely (Kentucky sits on the board without a
+     * 2026 card). The tendencies screen has to cover both or a team editable
+     * at /cfb4/{id}/edit-tendencies would have nowhere to enter its lines.
+     *
+     * @return array<string,int>
+     */
+    private function cfb4TeamIds(): array
+    {
+        $ids = [];
+        foreach (app(\App\Services\CfbPlayoffs2026\CfbTop24Service::class)->cfb4Groupings() as $group) {
+            foreach ($group as $teamId) {
+                $ids[] = (int) $teamId;
+            }
+        }
+
+        $ids = array_values(array_unique(array_filter($ids, fn ($id) => $id > 0)));
+
+        $names = DB::table('teams')->whereIn('team_id', $ids)->pluck('team_name', 'team_id');
+
+        $roster = [];
+        foreach ($ids as $id) {
+            $roster[$names[$id] ?? (string) $id] = $id;
+        }
+
+        return $roster;
+    }
 
     /**
      * Shared row-builder for all three ATS admin pages — same team
      * roster, same team_situational_records row (each page just renders a
      * different subset of its columns).
+     *
+     * @param  array<string,int>  $extraTeams  Extra card-name => team_id pairs
+     *                                         to fold into the roster.
      */
-    private function atsResultsRows()
+    private function atsResultsRows(array $extraTeams = [])
     {
-        $teamIds = array_values(self::ATS_TEAM_IDS);
+        $roster = $this->atsTeamIds();
+
+        // Keep the card entry when both name the same team, so the label stays
+        // the card name the rest of the admin uses.
+        foreach ($extraTeams as $label => $teamId) {
+            if (! in_array($teamId, $roster, true)) {
+                $roster[$label] = $teamId;
+            }
+        }
+
+        $teamIds = array_values($roster);
 
         $bySituational = DB::table('team_situational_records')
             ->where('league', 2)
@@ -1236,17 +1261,21 @@ $teamStats[$teamName] = $baseQuery
             ->whereIn('team_id', $teamIds)
             ->pluck('team_name', 'team_id');
 
+        // A team with no stored row still has to hand the views a complete
+        // object: start from every column the table actually has (null), then
+        // zero the W/L counters the screens render as numbers. Hand-listing
+        // these meant a column the blade read but the list missed — e.g.
+        // `conference` — blew up as soon as one roster team had no row.
         $blank = (object) array_merge(
+            array_fill_keys(Schema::getColumnListing('team_situational_records'), null),
             array_fill_keys(array_map(fn ($c) => "{$c}_w", self::ATS_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "{$c}_l", self::ATS_CATEGORIES), 0),
-            // The Q3/Qx screens read these; a team with no stored row would
-            // otherwise hand the view an object without them.
-            ['is_manual' => false, 'q3_quarter' => null, 'q3_game_range' => null, 'q3_year' => null],
+            ['is_manual' => false],
             array_fill_keys(['q3_home_w', 'q3_home_l', 'q3_away_w', 'q3_away_l',
                 'q3_favs_w', 'q3_favs_l', 'q3_dogs_w', 'q3_dogs_l'], 0)
         );
 
-        return collect(self::ATS_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
+        return collect($roster)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
             $record = $bySituational->get($teamId);
             $row = $record ? clone $record : clone $blank;
             $row->team_id = $teamId;
@@ -1494,38 +1523,36 @@ $teamStats[$teamName] = $baseQuery
 
     public function tendenciesIndex()
     {
-        $rows = $this->atsResultsRows();
+        // Every team on cfbplayoffs2026 plus every team the /cfb4 board can
+        // edit tendencies for, so the two screens cover the same teams.
+        $rows = $this->atsResultsRows($this->cfb4TeamIds());
 
         return view('auth.admin.cfb-tendencies', compact('rows'));
     }
 
     public function tendenciesUpdate(Request $request)
     {
-        $request->validate([
+        // G3 exists because cfb4s.Gdata has always carried a third group.
+        $fields = ['tend_quarter', 'tend_results_year'];
+        $rules = [
             'team_id' => 'required|integer',
             'tend_quarter' => 'nullable|string|max:5',
             'tend_results_year' => 'nullable|string|max:10',
-            'tend_g1_line1' => 'nullable|string|max:100',
-            'tend_g1_line2' => 'nullable|string|max:100',
-            'tend_g1_line3' => 'nullable|string|max:100',
-            'tend_g2_line1' => 'nullable|string|max:100',
-            'tend_g2_line2' => 'nullable|string|max:100',
-            'tend_g2_line3' => 'nullable|string|max:100',
-            'tend_g1_r1' => 'nullable|string|max:10',
-            'tend_g1_r2' => 'nullable|string|max:10',
-            'tend_g1_r3' => 'nullable|string|max:10',
-            'tend_g2_r1' => 'nullable|string|max:10',
-            'tend_g2_r2' => 'nullable|string|max:10',
-            'tend_g2_r3' => 'nullable|string|max:10',
-        ]);
-
-        $fields = [
-            'tend_quarter', 'tend_results_year',
-            'tend_g1_line1', 'tend_g1_line2', 'tend_g1_line3',
-            'tend_g2_line1', 'tend_g2_line2', 'tend_g2_line3',
-            'tend_g1_r1', 'tend_g1_r2', 'tend_g1_r3',
-            'tend_g2_r1', 'tend_g2_r2', 'tend_g2_r3',
         ];
+
+        // Six lines per group, matching the slots the cards render.
+        foreach (['g1', 'g2', 'g3'] as $g) {
+            foreach (range(1, 6) as $n) {
+                $fields[] = $line = "tend_{$g}_line{$n}";
+                $fields[] = $result = "tend_{$g}_r{$n}";
+                $rules[$line] = 'nullable|string|max:100';
+                // The form posts '' for an unset dropdown, which an in: rule
+                // would reject — keep it a plain length check.
+                $rules[$result] = 'nullable|string|max:10';
+            }
+        }
+
+        $request->validate($rules);
 
         $values = ['updated_at' => now()];
         foreach ($fields as $f) {
