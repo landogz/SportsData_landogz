@@ -11671,89 +11671,49 @@ public function updateHomeSettings(Request $request)
 
 // CFB Header Wings Management
 public function cfbHeaderWings(Request $request){
-    // Define all CFB categories in the correct order
-    $allCategories = [
-        'First Four',
-        'Knockin On The Door',
-        'Best Of the Rest',
-        'Dirty Dozen',
-        'Dirty Dozen 2',
-        'Sleeper Cell'
-    ];
-    
-    // Get filter parameters from request
+    $wingsService = app(\App\Services\CfbPlayoffs2026\CfbHeaderWingsService::class);
+    $top24Names = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsTop24CategoryNames();
+    $conferenceNames = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsConferenceCategoryNames();
+
     $seasonType = $request->input('season_type', 'regseason');
     $year = $request->input('year', '2025');
-    
-    // Get categories data filtered by season_type and year
-    $categories = DB::table('cfb_header_wings')
-        ->where('season_type', $seasonType)
-        ->where('year', $year)
-        ->get();
-    
-    // If no data exists for this combination, create default entries
-    if ($categories->isEmpty()) {
-        foreach ($allCategories as $catName) {
-            DB::table('cfb_header_wings')->insert([
-                'category_name' => $catName,
-                'display_title' => $catName,
-                'display_code' => (\App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes()[$catName] ?? $catName),
-                'season_type' => $seasonType,
-                'year' => $year,
-                'favs' => '0-0',
-                'h_favs' => '0-0',
-                'dd_hf' => '0-0',
-                'h_dogs' => '0-0',
-                'su' => '0-0',
-                'ats' => '0-0',
-                'ou' => '0-0',
-                'dogs' => '0-0',
-                'r_dog' => '0-0',
-                'dd_rf' => '0-0',
-                'r_favs' => '0-0',
-                'created_at' => now(),
-                'updated_at' => now()
-            ]);
-        }
-        $categories = DB::table('cfb_header_wings')
-            ->where('season_type', $seasonType)
-            ->where('year', $year)
-            ->get();
-    }
-    
-    // Order categories according to the specified order
-    $categoriesOrdered = collect($allCategories)->map(function($catName) use ($categories) {
+
+    $categories = $wingsService->ensureRows($seasonType, $year);
+
+    $categoriesOrdered = collect($top24Names)->map(function ($catName) use ($categories) {
         return $categories->firstWhere('category_name', $catName);
     })->filter()->values();
-    
-    // Get available season types and years for the filter dropdowns
+
+    $conferenceCategoriesOrdered = collect($conferenceNames)->map(function ($catName) use ($categories) {
+        return $categories->firstWhere('category_name', $catName);
+    })->filter()->values();
+
     $availableSeasons = DB::table('cfb_header_wings')
         ->select('season_type')
         ->distinct()
         ->orderBy('season_type')
         ->pluck('season_type');
-    
+
     $availableYears = DB::table('cfb_header_wings')
         ->select('year')
         ->distinct()
         ->orderBy('year', 'desc')
         ->pluck('year');
-    
-    // Get all existing season_type and year combinations
+
     $existingCombinations = DB::table('cfb_header_wings')
         ->select('season_type', 'year')
         ->distinct()
         ->orderBy('year', 'desc')
         ->orderBy('season_type')
         ->get()
-        ->map(function($item) {
+        ->map(function ($item) {
             return [
                 'season_type' => $item->season_type,
                 'year' => $item->year,
                 'label' => ucfirst($item->season_type) . ' ' . $item->year
             ];
         });
-    
+
     // Q3 rows for the combined tab
     $q3TeamIds = DB::table('team_situational_records')
         ->where('league', 2)->pluck('team_id')->toArray();
@@ -11773,7 +11733,8 @@ public function cfbHeaderWings(Request $request){
 
     return view('auth.admin.cfb-header-wings', [
         'categories' => $categoriesOrdered,
-        'allCategories' => $allCategories,
+        'conferenceCategories' => $conferenceCategoriesOrdered,
+        'allCategories' => $top24Names,
         'currentSeasonType' => $seasonType,
         'currentYear' => $year,
         'availableSeasons' => $availableSeasons,
@@ -11864,52 +11825,23 @@ public function cfbHeaderWingsCreate(Request $request){
         'season_type' => 'required|string|in:regseason,playoffs',
         'year' => 'required|string|size:4',
     ]);
-    
-    $allCategories = [
-        'First Four',
-        'Knockin On The Door',
-        'Best Of the Rest',
-        'Dirty Dozen',
-        'Dirty Dozen 2',
-        'Sleeper Cell'
-    ];
-    
-    // Check if combination already exists
+
+    $wingsService = app(\App\Services\CfbPlayoffs2026\CfbHeaderWingsService::class);
+
     $exists = DB::table('cfb_header_wings')
         ->where('season_type', $validated['season_type'])
         ->where('year', $validated['year'])
         ->exists();
-    
+
     if ($exists) {
         return response()->json([
             'status' => 400,
             'message' => 'This combination already exists.'
         ]);
     }
-    
-    foreach ($allCategories as $catName) {
-        DB::table('cfb_header_wings')->insert([
-            'category_name' => $catName,
-            'display_title' => $catName,
-            'display_code' => (\App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes()[$catName] ?? $catName),
-            'season_type' => $validated['season_type'],
-            'year' => $validated['year'],
-            'favs' => '0-0',
-            'h_favs' => '0-0',
-            'dd_hf' => '0-0',
-            'h_dogs' => '0-0',
-            'su' => '0-0',
-            'ats' => '0-0',
-            'ou' => '0-0',
-            'dogs' => '0-0',
-            'r_dog' => '0-0',
-            'dd_rf' => '0-0',
-            'r_favs' => '0-0',
-            'created_at' => now(),
-            'updated_at' => now()
-        ]);
-    }
-    
+
+    $wingsService->ensureRows($validated['season_type'], $validated['year']);
+
     return response()->json([
         'status' => 200,
         'message' => 'New entries created successfully!'
@@ -11917,40 +11849,36 @@ public function cfbHeaderWingsCreate(Request $request){
 }
 
 public function cfbHeaderWingsGetData(Request $request) {
-    $allCategories = [
-        'First Four',
-        'Knockin On The Door',
-        'Best Of the Rest',
-        'Dirty Dozen',
-        'Dirty Dozen 2',
-        'Sleeper Cell'
-    ];
-    
+    $wingsService = app(\App\Services\CfbPlayoffs2026\CfbHeaderWingsService::class);
+    $top24Names = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsTop24CategoryNames();
+    $conferenceNames = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsConferenceCategoryNames();
+
     $seasonType = $request->input('season_type', 'regseason');
     $year = $request->input('year', '2025');
-    
-    $categories = DB::table('cfb_header_wings')
-        ->where('season_type', $seasonType)
-        ->where('year', $year)
-        ->get();
-    
-    $categoriesOrdered = collect($allCategories)->map(function($catName) use ($categories) {
+
+    $categories = $wingsService->ensureRows($seasonType, $year);
+
+    $categoriesOrdered = collect($top24Names)->map(function ($catName) use ($categories) {
         return $categories->firstWhere('category_name', $catName);
     })->filter()->values();
-    
-    // Return HTML partial for AJAX
+
+    $conferenceCategoriesOrdered = collect($conferenceNames)->map(function ($catName) use ($categories) {
+        return $categories->firstWhere('category_name', $catName);
+    })->filter()->values();
+
     if ($request->ajax()) {
         $html = view('auth.admin.cfb-header-wings-partial', [
             'categories' => $categoriesOrdered,
-            'allCategories' => $allCategories
+            'conferenceCategories' => $conferenceCategoriesOrdered,
+            'allCategories' => $top24Names,
         ])->render();
-        
+
         return response()->json([
             'status' => 200,
             'html' => $html
         ]);
     }
-    
+
     return response()->json(['status' => 400, 'message' => 'Invalid request']);
 }
 

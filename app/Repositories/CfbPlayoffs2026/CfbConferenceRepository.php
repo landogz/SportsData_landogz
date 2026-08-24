@@ -82,7 +82,7 @@ class CfbConferenceRepository
      */
     public static function defaultHeaderWingsCodes(): array
     {
-        return [
+        $codes = [
             'First Four' => 'Top 1-4',
             'Knockin On The Door' => 'Top 5-8',
             'Best Of the Rest' => 'Top 9-12',
@@ -90,6 +90,78 @@ class CfbConferenceRepository
             'Dirty Dozen 2' => 'Top 19-24',
             'Sleeper Cell' => 'Sleeper Cell',
         ];
+
+        foreach (self::headerWingsConferenceCategories() as $categoryName => $meta) {
+            $codes[$categoryName] = $meta['short'] ?? $categoryName;
+        }
+
+        return $codes;
+    }
+
+    /**
+     * Conference banner rows in cfb_header_wings (category_name => meta).
+     * category_name matches public short labels (ACC, B1G, …).
+     *
+     * @return array<string, array{id:string,label:string,short:string}>
+     */
+    public static function headerWingsConferenceCategories(): array
+    {
+        return [
+            'ACC' => ['id' => 'acc', 'label' => 'Atlantic Coast', 'short' => 'ACC'],
+            'AAC' => ['id' => 'aac', 'label' => 'American', 'short' => 'AAC'],
+            'BIG12' => ['id' => 'big12', 'label' => 'Big 12', 'short' => 'BIG12'],
+            'B1G' => ['id' => 'big10', 'label' => 'Big Ten', 'short' => 'B1G'],
+            'CUSA' => ['id' => 'cusa', 'label' => 'Conference USA', 'short' => 'CUSA'],
+            'IND' => ['id' => 'indep', 'label' => 'FBS Indep.', 'short' => 'IND'],
+            'MAC' => ['id' => 'mac', 'label' => 'Mid-American', 'short' => 'MAC'],
+            'MW' => ['id' => 'mwst', 'label' => 'Mountain West', 'short' => 'MW'],
+            'PAC' => ['id' => 'pac10', 'label' => 'Pac-12', 'short' => 'PAC'],
+            'SEC' => ['id' => 'sec', 'label' => 'Southeastern', 'short' => 'SEC'],
+            'SBT' => ['id' => 'sbt', 'label' => 'Sun Belt', 'short' => 'SBT'],
+        ];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public static function headerWingsConferenceCategoryNames(): array
+    {
+        return array_keys(self::headerWingsConferenceCategories());
+    }
+
+    /**
+     * Top 24 group category names (First Four … Sleeper Cell).
+     *
+     * @return array<int, string>
+     */
+    public static function headerWingsTop24CategoryNames(): array
+    {
+        return array_values(self::headerWingsCategoryByGroup());
+    }
+
+    /**
+     * Conference id (acc, big10, …) for a wings category_name, or null.
+     */
+    public static function conferenceIdForWingsCategory(string $categoryName): ?string
+    {
+        $meta = self::headerWingsConferenceCategories()[$categoryName] ?? null;
+
+        return $meta['id'] ?? null;
+    }
+
+    /**
+     * Wings category_name for a conference id, or null.
+     */
+    public static function wingsCategoryForConferenceId(string $conferenceId): ?string
+    {
+        $conferenceId = strtolower(trim($conferenceId));
+        foreach (self::headerWingsConferenceCategories() as $categoryName => $meta) {
+            if (($meta['id'] ?? '') === $conferenceId) {
+                return $categoryName;
+            }
+        }
+
+        return null;
     }
 
     public function catalogTeamKeys(): array

@@ -68,6 +68,7 @@ window.CFB_PLAYOFFS_2026 = {
     conferencesUrl: @json(url('/api/v1/cfb-playoffs-2026/conferences')),
     access: @json($cfbAccess),
     loginUrl: @json($loginUrl),
-    defaultConference: 'playoff'
+    defaultConference: 'playoff',
+    wingsByConference: @json($cfbConferenceWingsData ?? []),
 };
 </script>

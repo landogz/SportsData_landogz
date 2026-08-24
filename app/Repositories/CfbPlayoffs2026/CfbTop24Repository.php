@@ -128,25 +128,9 @@ class CfbTop24Repository
         $defaults = CfbConferenceRepository::defaultHeaderWingsCodes();
         $groups = CfbConferenceRepository::top24Groups();
 
-        $rows = DB::table('cfb_header_wings')
-            ->where('season_type', $seasonType)
-            ->where('year', (string) $year)
-            ->get()
-            ->keyBy('category_name');
-
-        if ($rows->isEmpty()) {
-            $fallbackYear = DB::table('cfb_header_wings')
-                ->where('season_type', $seasonType)
-                ->orderBy('year', 'desc')
-                ->value('year');
-            if ($fallbackYear) {
-                $rows = DB::table('cfb_header_wings')
-                    ->where('season_type', $seasonType)
-                    ->where('year', (string) $fallbackYear)
-                    ->get()
-                    ->keyBy('category_name');
-            }
-        }
+        $wings = app(\App\Services\CfbPlayoffs2026\CfbHeaderWingsService::class)
+            ->loadTop24ForPublic((string) $year, $seasonType);
+        $rows = $wings['by_category'];
 
         $out = [];
         foreach ($map as $groupKey => $categoryName) {

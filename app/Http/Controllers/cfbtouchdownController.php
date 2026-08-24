@@ -951,44 +951,12 @@ $teamStats[$teamName] = $baseQuery
 
     $seasonType = request()->input('season_type', 'regseason');
     $top24Board = app(\App\Services\CfbPlayoffs2026\CfbTop24Service::class)->publicBoard();
-    $year = request()->input('year', (string) ($top24Board['active_year'] ?? '2026'));
+    $preferredYear = request()->input('year', (string) ($top24Board['active_year'] ?? '2026'));
 
-    $categories = DB::table('cfb_header_wings')
-        ->where('season_type', $seasonType)
-        ->where('year', $year)
-        ->orderByRaw("FIELD(category_name, 'First Four', 'Knockin On The Door', 'Best Of the Rest', 'Dirty Dozen', 'Dirty Dozen 2', 'Sleeper Cell')")
-        ->get()
-        ->keyBy('category_name');
-
-    // Fall back to most recent available year if no 2026 data exists yet
-    if ($categories->isEmpty()) {
-        $fallbackYear = DB::table('cfb_header_wings')
-            ->where('season_type', $seasonType)
-            ->orderBy('year', 'desc')
-            ->value('year');
-        if ($fallbackYear) {
-            $categories = DB::table('cfb_header_wings')
-                ->where('season_type', $seasonType)
-                ->where('year', $fallbackYear)
-                ->orderByRaw("FIELD(category_name, 'First Four', 'Knockin On The Door', 'Best Of the Rest', 'Dirty Dozen', 'Dirty Dozen 2', 'Sleeper Cell')")
-                ->get()
-                ->keyBy('category_name');
-        }
-    }
-
-    $categoryMapping = [
-        'one'   => 'First Four',
-        'two'   => 'Knockin On The Door',
-        'three' => 'Best Of the Rest',
-        'four'  => 'Dirty Dozen',
-        'five'  => 'Dirty Dozen 2',
-        'six'   => 'Sleeper Cell',
-    ];
-
-    $cfbHeaderWingsData = [];
-    foreach ($categoryMapping as $fileKey => $categoryName) {
-        $cfbHeaderWingsData[$fileKey] = $categories->get($categoryName);
-    }
+    $wingsService = app(\App\Services\CfbPlayoffs2026\CfbHeaderWingsService::class);
+    $top24Wings = $wingsService->loadTop24ForPublic($preferredYear, $seasonType);
+    $cfbHeaderWingsData = $top24Wings['by_key'];
+    $cfbConferenceWingsData = $wingsService->loadConferenceStatsForPublic($preferredYear, $seasonType);
 
     // Admin-managed Q3 tendencies (/cfb4/{id}/edit-tendencies writes cfb4s.Gdata).
     // Shape: {g1|g2|g3: [ {description, image_url, active} ]}. Cards fall back to
@@ -1019,7 +987,7 @@ $teamStats[$teamName] = $baseQuery
     // q3_* columns winning when they have been filled in.
     $quarterHeaders = \App\Services\TeamQuarterHeader::forLeague(2, $teamIds);
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board'));
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board'));
     }
 
     public function index2024(){

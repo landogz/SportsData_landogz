@@ -1,7 +1,12 @@
 @php
     $loginUrl = route('login') . '?redirect=' . urlencode(request()->url());
     $wingsKey = $wingsKey ?? 'one';
-    $stats = $stats ?? ($cfbHeaderWingsData[$wingsKey] ?? null);
+    $bindLiveWings = !empty($bindLiveWings);
+    if (!$bindLiveWings) {
+        $stats = $stats ?? ($cfbHeaderWingsData[$wingsKey] ?? null);
+    } else {
+        $stats = $stats ?: null;
+    }
     $bannerId = $bannerId ?? ('cfb-banner-' . $wingsKey);
     $isGuest = !auth()->check();
 
@@ -37,14 +42,14 @@
         <div class="cfb-conf-banner__su" aria-label="Straight up, against the spread, and over under">
             <div class="cfb-conf-banner__stat">
                 <span>SU</span>
-                <strong>{{ optional($stats)->su ?? '—' }}</strong>
+                <strong data-cfb-stat-su>{{ optional($stats)->su ?? '—' }}</strong>
             </div>
             <div class="cfb-conf-banner__stat">
                 <span>ATS</span>
                 @if ($isGuest)
                     <a href="{{ $loginUrl }}" class="cfb-conf-banner__lock" data-cfb-lock-stat="ATS" aria-label="Login to view ATS">🔒</a>
                 @else
-                    <strong>{{ optional($stats)->ats ?? '—' }}</strong>
+                    <strong data-cfb-stat-ats>{{ optional($stats)->ats ?? '—' }}</strong>
                 @endif
             </div>
             <div class="cfb-conf-banner__stat">
@@ -52,7 +57,7 @@
                 @if ($isGuest)
                     <a href="{{ $loginUrl }}" class="cfb-conf-banner__lock" data-cfb-lock-stat="OU" aria-label="Login to view OU">🔒</a>
                 @else
-                    <strong>{{ optional($stats)->ou ?? '—' }}</strong>
+                    <strong data-cfb-stat-ou>{{ optional($stats)->ou ?? '—' }}</strong>
                 @endif
             </div>
         </div>
@@ -97,9 +102,9 @@
                 data-cfb-banner-panel="home"
                 aria-labelledby="{{ $homeTabId }}"
             >
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'HF', 'value' => optional($stats)->h_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'DD HF', 'value' => optional($stats)->dd_hf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'H Dogs', 'value' => optional($stats)->h_dogs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'HF', 'value' => optional($stats)->h_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl, 'statAttr' => 'h_favs'])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'DD HF', 'value' => optional($stats)->dd_hf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl, 'statAttr' => 'dd_hf'])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'H Dogs', 'value' => optional($stats)->h_dogs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl, 'statAttr' => 'h_dogs'])
             </div>
 
             <div
@@ -110,9 +115,9 @@
                 aria-labelledby="{{ $awayTabId }}"
                 hidden
             >
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'R Favs', 'value' => optional($stats)->r_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'DD RF', 'value' => optional($stats)->dd_rf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
-                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'R Dogs', 'value' => optional($stats)->r_dog, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'R Favs', 'value' => optional($stats)->r_favs, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl, 'statAttr' => 'r_favs'])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'DD RF', 'value' => optional($stats)->dd_rf, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl, 'statAttr' => 'dd_rf'])
+                @include('pages.cfb-playoffs-2026.conference-header-stat', ['label' => 'R Dogs', 'value' => optional($stats)->r_dog, 'isGuest' => $isGuest, 'loginUrl' => $loginUrl, 'statAttr' => 'r_dog'])
             </div>
         </div>
 

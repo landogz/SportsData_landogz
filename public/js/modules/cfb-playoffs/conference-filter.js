@@ -71,26 +71,54 @@
     if (code) code.textContent = conf.short || conf.code || 'CFB';
     if (badge) badge.classList.toggle('is-prestige', !!conf.is_playoff);
 
-    // Only the conference-mode banner swaps branding — Top 24 group headers stay fixed.
-    document.querySelectorAll('[data-cfb-conference-banner]').forEach(function (wrap) {
-      wrap.querySelectorAll('[data-cfb-conf-banner-badge]').forEach(function (el) {
-        el.classList.toggle('is-prestige', !!conf.is_playoff);
-        var short = String(conf.short || conf.code || '').trim();
-        var label = String(conf.label || conf.code || '').trim();
-        el.classList.toggle('is-code-only', short.toLowerCase() === label.toLowerCase());
-      });
-      wrap.querySelectorAll('[data-cfb-conf-banner-name]').forEach(function (el) {
-        el.textContent = conf.label || conf.code;
-      });
-      wrap.querySelectorAll('[data-cfb-conf-banner-code]').forEach(function (el) {
-        el.textContent = conf.short || conf.code || 'CFB';
-      });
-      wrap.querySelectorAll('[data-cfb-conf-banner-logo]').forEach(function (img) {
-        var src = conf.banner_logo || conf.logo;
-        if (!src) return;
-        img.src = src;
-        img.alt = conf.label || conf.code || 'Conference';
-      });
+    document.querySelectorAll('[data-cfb-conf-banner-badge]').forEach(function (el) {
+      el.classList.toggle('is-prestige', !!conf.is_playoff);
+      var short = String(conf.short || conf.code || '').trim();
+      var label = String(conf.label || conf.code || '').trim();
+      el.classList.toggle('is-code-only', short.toLowerCase() === label.toLowerCase());
+    });
+    document.querySelectorAll('[data-cfb-conf-banner-name]').forEach(function (el) {
+      el.textContent = conf.label || conf.code;
+    });
+    document.querySelectorAll('[data-cfb-conf-banner-code]').forEach(function (el) {
+      el.textContent = conf.short || conf.code || 'CFB';
+    });
+    document.querySelectorAll('[data-cfb-conf-banner-logo]').forEach(function (img) {
+      var src = conf.banner_logo || conf.logo;
+      if (!src) return;
+      img.src = src;
+      img.alt = conf.label || conf.code || 'Conference';
+    });
+
+    applyConferenceWings(conf);
+  }
+
+  function formatStat(value) {
+    if (value === null || value === undefined || String(value).trim() === '') return '—';
+    return String(value);
+  }
+
+  function setStatText(root, selector, value) {
+    if (!root) return;
+    root.querySelectorAll(selector).forEach(function (el) {
+      el.textContent = formatStat(value);
+    });
+  }
+
+  function applyConferenceWings(conf) {
+    if (!conf || conf.is_playoff) return;
+    var wingsMap = (cfg.wingsByConference) || {};
+    var stats = wingsMap[conf.id] || {};
+    document.querySelectorAll('[data-cfb-live-wings]').forEach(function (banner) {
+      setStatText(banner, '[data-cfb-stat-su]', stats.su);
+      setStatText(banner, '[data-cfb-stat-ats]', stats.ats);
+      setStatText(banner, '[data-cfb-stat-ou]', stats.ou);
+      setStatText(banner, '[data-cfb-stat-h_favs]', stats.h_favs);
+      setStatText(banner, '[data-cfb-stat-dd_hf]', stats.dd_hf);
+      setStatText(banner, '[data-cfb-stat-h_dogs]', stats.h_dogs);
+      setStatText(banner, '[data-cfb-stat-r_favs]', stats.r_favs);
+      setStatText(banner, '[data-cfb-stat-dd_rf]', stats.dd_rf);
+      setStatText(banner, '[data-cfb-stat-r_dog]', stats.r_dog);
     });
   }
 

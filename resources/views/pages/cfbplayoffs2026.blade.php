@@ -965,7 +965,7 @@
 
     <!--TABLE OF CONTENTS (hidden for now)-->
     <div class="hidden" aria-hidden="true">
-        @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents_cfb')
+    @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents_cfb')
     </div>
 
     <!--VARIOUS COLOR TABLES-->
@@ -976,10 +976,12 @@
         @include('pages.cfb-playoffs-2026.top24-board')
 
         {{-- Conference filter banner (hidden on Top 24; branding updates via JS) --}}
-        <div class="column-span-every-division is-hidden" data-cfb-conference-banner="all">
+        <div class="column-span-every-division is-hidden" data-cfb-conference-banner="all" data-cfb-live-wings="1">
             @include('pages.cfb-playoffs-2026.conference-header', [
                 'wingsKey' => 'one',
                 'bannerId' => 'cfb-conf-banner-main',
+                'bindLiveWings' => true,
+                'stats' => null,
             ])
         </div>
 
@@ -1333,7 +1335,7 @@
         <div class="cfb-team-bundle" data-cfb-conference="sbt">
         @include('pages.sub-tables-cfb-2026.TROY', ['data' => $weatherData['TROY'] ?? null,
        'games'   => $games['TROY'] ?? [],'teamStats' => $teamStats['TROY'] ?? [],'situational' => $situational['TROY'] ?? [], 'injuries' => $injuriesData['TROY'] ?? null, 'margins' => $marginsData['TROY'] ?? [], 'tendencies' => $tendenciesData['TROY'] ?? null])
-        </div>
+        </div> 
 
         <div class="cfb-team-bundle" data-cfb-conference="pac10">
         @include('pages.sub-tables-cfb-2026.BOISE-ST', ['data' => $weatherData['BOISE-ST'] ?? null,
@@ -1366,7 +1368,7 @@
         <div class="cfb-team-bundle" data-cfb-conference="pac10">
         @include('pages.sub-tables-cfb-2026.WASHINGTON-ST', ['data' => $weatherData['WASHINGTON-ST'] ?? null,
        'games'   => $games['WASHINGTON-ST'] ?? [],'teamStats' => $teamStats['WASHINGTON-ST'] ?? [],'situational' => $situational['WASHINGTON-ST'] ?? [], 'injuries' => $injuriesData['WASHINGTON-ST'] ?? null, 'margins' => $marginsData['WASHINGTON-ST'] ?? [], 'tendencies' => $tendenciesData['WASHINGTON-ST'] ?? null])
-        </div>
+        </div> 
 
         <div class="cfb-team-bundle" data-cfb-conference="mwst">
         @include('pages.sub-tables-cfb-2026.AIR-FORCE', ['data' => $weatherData['AIR-FORCE'] ?? null,
@@ -1409,7 +1411,7 @@
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=6"></script>
-<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=16"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=17"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=2"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/rvng-lock.js') }}?v=2"></script>
 <script>
