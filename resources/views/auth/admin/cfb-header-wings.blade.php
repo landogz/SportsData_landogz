@@ -68,12 +68,44 @@
         font-size: 1.2rem;
     }
 
+    .category-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1rem;
+        width: 100%;
+    }
+
+    .category-header-logo-wrap {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        padding: 6px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .category-header-logo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: 52px;
+        max-height: 52px;
+        object-fit: contain;
+    }
+
     .category-header-fields {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-end;
         gap: 0.75rem 1rem;
-        width: 100%;
+        flex: 1 1 240px;
+        min-width: 0;
+        width: auto;
     }
 
     .category-header-field {
@@ -114,10 +146,154 @@
         white-space: nowrap;
     }
 
+    .cfb-wings-filter-card .card-body {
+        padding: 1rem 1.25rem;
+    }
+
+    .cfb-wings-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.75rem 1rem;
+    }
+
+    .cfb-wings-filter-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        min-width: 0;
+    }
+
+    .cfb-wings-filter-field--existing {
+        flex: 1 1 220px;
+        max-width: 280px;
+    }
+
+    .cfb-wings-filter-field--season {
+        flex: 0 1 160px;
+        min-width: 140px;
+    }
+
+    .cfb-wings-filter-field--year {
+        flex: 0 0 110px;
+    }
+
+    .cfb-wings-filter-field .form-label {
+        margin-bottom: 0;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .cfb-wings-filter-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        flex: 1 1 auto;
+        min-height: 38px;
+    }
+
+    .cfb-wings-filter-actions .btn {
+        min-height: 44px;
+        white-space: nowrap;
+    }
+
+    .cfb-wings-filter-current {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.4rem 0.75rem;
+        border-radius: 999px;
+        background: #eef2ff;
+        color: #3730a3;
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .cfb-wings-section-tabs {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 0.75rem;
+    }
+
+    .cfb-wings-section-tabs .nav-link {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #475569;
+        background: #f1f5f9;
+        border: 1px solid transparent;
+    }
+
+    .cfb-wings-section-tabs .nav-link:hover,
+    .cfb-wings-section-tabs .nav-link:focus {
+        color: #0f172a;
+        background: #e2e8f0;
+    }
+
+    .cfb-wings-section-tabs .nav-link.active {
+        color: #fff;
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border-color: transparent;
+    }
+
+    .cfb-wings-section-tabs .nav-link.active .badge {
+        background: rgba(255, 255, 255, 0.9) !important;
+        color: #0f172a !important;
+    }
+
     @media only screen and (max-width: 767px) {
+        .cfb-wings-section-tabs {
+            width: 100%;
+        }
+
+        .cfb-wings-section-tabs .nav-item {
+            flex: 1 1 calc(50% - 0.25rem);
+        }
+
+        .cfb-wings-section-tabs .nav-link {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @media only screen and (max-width: 767px) {
+        .cfb-wings-filter-field--existing,
+        .cfb-wings-filter-field--season,
+        .cfb-wings-filter-field--year {
+            flex: 1 1 100%;
+            max-width: none;
+        }
+
+        .cfb-wings-filter-actions {
+            width: 100%;
+        }
+
+        .cfb-wings-filter-actions .btn {
+            flex: 1 1 auto;
+        }
+
+        .category-header-row {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .category-header-logo-wrap {
+            width: 56px;
+            height: 56px;
+        }
+
         .category-header-fields {
             flex-direction: column;
             align-items: stretch;
+            width: 100%;
         }
 
         .category-header-field {
@@ -210,16 +386,16 @@
         <div class="tab-pane fade show active" id="wings">
 
         {{-- Filter Section --}}
-        <div class="card mb-4">
+        <div class="card mb-4 cfb-wings-filter-card">
             <div class="card-body">
-                <div class="row align-items-end">
-                    <div class="col-md-3">
-                        <label class="form-label"><strong>Select Existing:</strong></label>
-                        <select class="form-select" id="select-existing-combination">
+                <div class="cfb-wings-filter-bar">
+                    <div class="cfb-wings-filter-field cfb-wings-filter-field--existing">
+                        <label class="form-label" for="select-existing-combination">Select existing</label>
+                        <select class="form-select" id="select-existing-combination" aria-label="Select existing season and year">
                             <option value="">-- Select --</option>
                             @foreach($existingCombinations as $combo)
-                                <option value="{{ $combo['season_type'] }}-{{ $combo['year'] }}" 
-                                        data-season="{{ $combo['season_type'] }}" 
+                                <option value="{{ $combo['season_type'] }}-{{ $combo['year'] }}"
+                                        data-season="{{ $combo['season_type'] }}"
                                         data-year="{{ $combo['year'] }}"
                                         {{ ($currentSeasonType === $combo['season_type'] && (string)$currentYear === (string)$combo['year']) ? 'selected' : '' }}>
                                     {{ $combo['label'] }}
@@ -227,54 +403,38 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2">
-                        <label class="form-label"><strong>Season Type:</strong></label>
-                        <select class="form-select" id="filter-season-type">
+                    <div class="cfb-wings-filter-field cfb-wings-filter-field--season">
+                        <label class="form-label" for="filter-season-type">Season type</label>
+                        <select class="form-select" id="filter-season-type" aria-label="Season type">
                             @foreach($availableSeasons as $season)
                                 <option value="{{ $season }}" {{ ($currentSeasonType === $season) ? 'selected' : '' }}>{{ ucfirst($season) }}</option>
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2">
-                        <label class="form-label"><strong>Year:</strong></label>
-                        <input type="text" class="form-control" id="filter-year" value="{{ $currentYear ?? '2025' }}" placeholder="2025" maxlength="4">
+                    <div class="cfb-wings-filter-field cfb-wings-filter-field--year">
+                        <label class="form-label" for="filter-year">Year</label>
+                        <input type="text" class="form-control" id="filter-year" value="{{ $currentYear ?? '2025' }}" placeholder="2025" maxlength="4" inputmode="numeric" aria-label="Year">
                     </div>
-                    <div class="col-md-3">
+                    <div class="cfb-wings-filter-actions">
                         <button type="button" class="btn btn-primary" id="filter-apply-btn">
-                            <i class="fas fa-filter"></i> Apply Filter
+                            <i class="fas fa-filter"></i> Apply
                         </button>
-                        <button type="button" class="btn btn-success ms-2" id="create-new-btn">
-                            <i class="fas fa-plus"></i> Create New
+                        <button type="button" class="btn btn-success" id="create-new-btn">
+                            <i class="fas fa-plus"></i> Create new
                         </button>
-                    </div>
-                    <div class="col-md-2 text-end">
-                        <small class="text-muted">Current: {{ ucfirst($currentSeasonType ?? 'regseason') }} {{ $currentYear ?? '2025' }}</small>
+                        <span class="cfb-wings-filter-current" id="cfb-wings-current-label">
+                            {{ ucfirst($currentSeasonType ?? 'regseason') }} {{ $currentYear ?? '2025' }}
+                        </span>
                     </div>
                 </div>
             </div>
         </div>
         
         <div id="categories-container">
-            @if(($categories ?? collect())->isNotEmpty())
-                <h4 class="mb-3 mt-2">Top 24 groups</h4>
-                @foreach($categories as $category)
-                    @include('auth.admin.cfb-header-wings-card', [
-                        'category' => $category,
-                        'badgeHint' => 'Top 24 card / public badge',
-                    ])
-                @endforeach
-            @endif
-
-            @if(($conferenceCategories ?? collect())->isNotEmpty())
-                <h4 class="mb-3 mt-4">Conferences</h4>
-                <p class="text-muted mb-3">SU / ATS / OU and HOME / AWAY for each conference banner on /cfbplayoffs2026.</p>
-                @foreach($conferenceCategories as $category)
-                    @include('auth.admin.cfb-header-wings-card', [
-                        'category' => $category,
-                        'badgeHint' => 'Conference public badge',
-                    ])
-                @endforeach
-            @endif
+            @include('auth.admin.cfb-header-wings-partial', [
+                'categories' => $categories ?? collect(),
+                'conferenceCategories' => $conferenceCategories ?? collect(),
+            ])
         </div>{{-- #categories-container --}}
         </div>{{-- #wings tab-pane --}}
 
@@ -429,6 +589,7 @@ $(document).on('keydown', '.editable-title', function(e) {
 
 // Function to load category data via AJAX
 function loadCategoryData(seasonType, year) {
+    const activeSection = $('#cfbWingsSectionTabs .nav-link.active').attr('data-bs-target') || '#wings-top24';
     $('#categories-container').html('<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>');
     $.ajax({
         url: '{{ route("cfbHeaderWings.getData") }}',
@@ -440,8 +601,16 @@ function loadCategoryData(seasonType, year) {
         success: function(response) {
             if (response.status === 200) {
                 $('#categories-container').html(response.html);
-                // Update current display
-                $('.text-muted').text(`Current: ${seasonType.charAt(0).toUpperCase() + seasonType.slice(1)} ${year}`);
+                $('#cfb-wings-current-label').text(
+                    seasonType.charAt(0).toUpperCase() + seasonType.slice(1) + ' ' + year
+                );
+                // Restore Top 24 / Conferences sub-tab after reload
+                const $tab = $('#cfbWingsSectionTabs [data-bs-target="' + activeSection + '"]');
+                if ($tab.length && typeof bootstrap !== 'undefined' && bootstrap.Tab) {
+                    bootstrap.Tab.getOrCreateInstance($tab[0]).show();
+                } else if ($tab.length) {
+                    $tab.trigger('click');
+                }
             } else {
                 Toast.fire({
                     icon: 'error',

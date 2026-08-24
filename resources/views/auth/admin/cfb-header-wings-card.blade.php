@@ -1,37 +1,52 @@
 @php
     $defaultCodes = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::defaultHeaderWingsCodes();
     $badgeHint = $badgeHint ?? 'Public badge';
+    $conferenceLogo = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::logoForWingsCategory($category->category_name);
 @endphp
 <div class="category-card">
     <div class="category-header">
-        <div class="category-header-fields">
-            <div class="category-header-field">
-                <span class="category-header-label">Title</span>
-                <input
-                    type="text"
-                    class="category-title-input editable-title"
-                    data-id="{{ $category->id }}"
-                    data-field="display_title"
-                    data-fallback="{{ $category->category_name }}"
-                    value="{{ $category->display_title ?: $category->category_name }}"
-                    maxlength="120"
-                    aria-label="Display title for {{ $category->category_name }}"
-                >
-                <span class="category-key-hint">Key: {{ $category->category_name }}</span>
-            </div>
-            <div class="category-header-field">
-                <span class="category-header-label">Card</span>
-                <input
-                    type="text"
-                    class="category-title-input editable-title"
-                    data-id="{{ $category->id }}"
-                    data-field="display_code"
-                    data-fallback="{{ $defaultCodes[$category->category_name] ?? $category->category_name }}"
-                    value="{{ $category->display_code ?: ($defaultCodes[$category->category_name] ?? $category->category_name) }}"
-                    maxlength="40"
-                    aria-label="Card title for {{ $category->category_name }}"
-                >
-                <span class="category-key-hint">{{ $badgeHint }}</span>
+        <div class="category-header-row">
+            @if ($conferenceLogo)
+                <div class="category-header-logo-wrap" aria-hidden="true">
+                    <img
+                        src="{{ asset(ltrim($conferenceLogo, '/')) }}"
+                        alt=""
+                        class="category-header-logo"
+                        width="56"
+                        height="56"
+                        loading="lazy"
+                    >
+                </div>
+            @endif
+            <div class="category-header-fields">
+                <div class="category-header-field">
+                    <span class="category-header-label">Title</span>
+                    <input
+                        type="text"
+                        class="category-title-input editable-title"
+                        data-id="{{ $category->id }}"
+                        data-field="display_title"
+                        data-fallback="{{ $category->category_name }}"
+                        value="{{ $category->display_title ?: $category->category_name }}"
+                        maxlength="120"
+                        aria-label="Display title for {{ $category->category_name }}"
+                    >
+                    <span class="category-key-hint">Key: {{ $category->category_name }}</span>
+                </div>
+                <div class="category-header-field">
+                    <span class="category-header-label">Card</span>
+                    <input
+                        type="text"
+                        class="category-title-input editable-title"
+                        data-id="{{ $category->id }}"
+                        data-field="display_code"
+                        data-fallback="{{ $defaultCodes[$category->category_name] ?? $category->category_name }}"
+                        value="{{ $category->display_code ?: ($defaultCodes[$category->category_name] ?? $category->category_name) }}"
+                        maxlength="40"
+                        aria-label="Card title for {{ $category->category_name }}"
+                    >
+                    <span class="category-key-hint">{{ $badgeHint }}</span>
+                </div>
             </div>
         </div>
     </div>

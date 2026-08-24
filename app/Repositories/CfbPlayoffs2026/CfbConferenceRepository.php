@@ -102,23 +102,33 @@ class CfbConferenceRepository
      * Conference banner rows in cfb_header_wings (category_name => meta).
      * category_name matches public short labels (ACC, B1G, …).
      *
-     * @return array<string, array{id:string,label:string,short:string}>
+     * @return array<string, array{id:string,label:string,short:string,logo:string}>
      */
     public static function headerWingsConferenceCategories(): array
     {
         return [
-            'ACC' => ['id' => 'acc', 'label' => 'Atlantic Coast', 'short' => 'ACC'],
-            'AAC' => ['id' => 'aac', 'label' => 'American', 'short' => 'AAC'],
-            'BIG12' => ['id' => 'big12', 'label' => 'Big 12', 'short' => 'BIG12'],
-            'B1G' => ['id' => 'big10', 'label' => 'Big Ten', 'short' => 'B1G'],
-            'CUSA' => ['id' => 'cusa', 'label' => 'Conference USA', 'short' => 'CUSA'],
-            'IND' => ['id' => 'indep', 'label' => 'FBS Indep.', 'short' => 'IND'],
-            'MAC' => ['id' => 'mac', 'label' => 'Mid-American', 'short' => 'MAC'],
-            'MW' => ['id' => 'mwst', 'label' => 'Mountain West', 'short' => 'MW'],
-            'PAC' => ['id' => 'pac10', 'label' => 'Pac-12', 'short' => 'PAC'],
-            'SEC' => ['id' => 'sec', 'label' => 'Southeastern', 'short' => 'SEC'],
-            'SBT' => ['id' => 'sbt', 'label' => 'Sun Belt', 'short' => 'SBT'],
+            'ACC' => ['id' => 'acc', 'label' => 'Atlantic Coast', 'short' => 'ACC', 'logo' => '/img/cfb-playoffs-2026/conferences/acc.png'],
+            'AAC' => ['id' => 'aac', 'label' => 'American', 'short' => 'AAC', 'logo' => '/img/cfb-playoffs-2026/conferences/aac.png'],
+            'BIG12' => ['id' => 'big12', 'label' => 'Big 12', 'short' => 'BIG12', 'logo' => '/img/cfb-playoffs-2026/conferences/big12.png'],
+            'B1G' => ['id' => 'big10', 'label' => 'Big Ten', 'short' => 'B1G', 'logo' => '/img/cfb-playoffs-2026/conferences/big10.png'],
+            'CUSA' => ['id' => 'cusa', 'label' => 'Conference USA', 'short' => 'CUSA', 'logo' => '/img/cfb-playoffs-2026/conferences/cusa.png'],
+            'IND' => ['id' => 'indep', 'label' => 'FBS Indep.', 'short' => 'IND', 'logo' => '/img/cfb-playoffs-2026/conferences/indep.png'],
+            'MAC' => ['id' => 'mac', 'label' => 'Mid-American', 'short' => 'MAC', 'logo' => '/img/cfb-playoffs-2026/conferences/mac.png'],
+            'MW' => ['id' => 'mwst', 'label' => 'Mountain West', 'short' => 'MW', 'logo' => '/img/cfb-playoffs-2026/conferences/mwst.png'],
+            'PAC' => ['id' => 'pac10', 'label' => 'Pac-12', 'short' => 'PAC', 'logo' => '/img/cfb-playoffs-2026/conferences/pac10.png'],
+            'SEC' => ['id' => 'sec', 'label' => 'Southeastern', 'short' => 'SEC', 'logo' => '/img/cfb-playoffs-2026/conferences/sec.png'],
+            'SBT' => ['id' => 'sbt', 'label' => 'Sun Belt', 'short' => 'SBT', 'logo' => '/img/cfb-playoffs-2026/conferences/sbt.png'],
         ];
+    }
+
+    /**
+     * Public logo path for a wings category_name, or null for Top 24 groups.
+     */
+    public static function logoForWingsCategory(string $categoryName): ?string
+    {
+        $meta = self::headerWingsConferenceCategories()[$categoryName] ?? null;
+
+        return $meta['logo'] ?? null;
     }
 
     /**
