@@ -1,6 +1,6 @@
 ﻿@extends('layouts.default')
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=nfl-div-hero-3">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=nfl-div-hero-4">
 <style>
     .sports-data-header {
         background-image: url('{{ asset("img/helmets/backgroundWithLogo.png") }}');
@@ -780,21 +780,28 @@
         </div>
 
         <!--BLUE TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.dallas-cowboys',['data' => $weatherData['dallas-cowboys'],
        'games'   => $games['dallas-cowboys'],'teamStats' => $teamStats['dallas-cowboys'],'situational' => $situational['dallas-cowboys'] ?? [], 'injuries' => $injuriesData['dallas-cowboys'] ?? null, 'margins' => $marginsData['dallas-cowboys'] ?? []])
+        </div>
 
         <!--RED BLUE TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.ny-giants',['data' => $weatherData['ny-giants'],
        'games'   => $games['ny-giants'],'teamStats' => $teamStats['ny-giants'],'situational' => $situational['ny-giants'] ?? [], 'injuries' => $injuriesData['ny-giants'] ?? null, 'margins' => $marginsData['ny-giants'] ?? []])
+        </div>
 
-        
         <!--GREEN GREEN TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.PHILADELPHIA-EAGLES',['data' => $weatherData['PHILADELPHIA-EAGLES'],
        'games'   => $games['PHILADELPHIA-EAGLES'],'teamStats' => $teamStats['PHILADELPHIA-EAGLES'],'situational' => $situational['PHILADELPHIA-EAGLES'] ?? [], 'injuries' => $injuriesData['PHILADELPHIA-EAGLES'] ?? null, 'margins' => $marginsData['PHILADELPHIA-EAGLES'] ?? []])
+        </div>
 
         <!--RED YELLOW TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.WASHINGTON-COMMANDERS',['data' => $weatherData['WASHINGTON-COMMANDERS'],
        'games'   => $games['WASHINGTON-COMMANDERS'],'teamStats' => $teamStats['WASHINGTON-COMMANDERS'],'situational' => $situational['WASHINGTON-COMMANDERS'] ?? [], 'injuries' => $injuriesData['WASHINGTON-COMMANDERS'] ?? null, 'margins' => $marginsData['WASHINGTON-COMMANDERS'] ?? []])
+        </div>
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -808,20 +815,28 @@
 
         
         <!--orange-violet TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.CHICAGO-BEARS',['data' => $weatherData['CHICAGO-BEARS'],
        'games'   => $games['CHICAGO-BEARS'],'teamStats' => $teamStats['CHICAGO-BEARS'],'situational' => $situational['CHICAGO-BEARS'] ?? [], 'injuries' => $injuriesData['CHICAGO-BEARS'] ?? null, 'margins' => $marginsData['CHICAGO-BEARS'] ?? []])
-                   
+        </div>
+
         <!--sky-blue TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.DETROIT-LIONS',['data' => $weatherData['DETROIT-LIONS'],
        'games'   => $games['DETROIT-LIONS'],'teamStats' => $teamStats['DETROIT-LIONS'],'situational' => $situational['DETROIT-LIONS'] ?? [], 'injuries' => $injuriesData['DETROIT-LIONS'] ?? null, 'margins' => $marginsData['DETROIT-LIONS'] ?? []])
+        </div>
 
         <!--green-yellow TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.GREEN-BAY-PACKERS',['data' => $weatherData['GREEN-BAY-PACKERS'],
        'games'   => $games['GREEN-BAY-PACKERS'],'teamStats' => $teamStats['GREEN-BAY-PACKERS'],'situational' => $situational['GREEN-BAY-PACKERS'] ?? [], 'injuries' => $injuriesData['GREEN-BAY-PACKERS'] ?? null, 'margins' => $marginsData['GREEN-BAY-PACKERS'] ?? []])
+        </div>
 
         <!--purple-yellow TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.MINNESOTA-VIKINGS',['data' => $weatherData['MINNESOTA-VIKINGS'],
        'games'   => $games['MINNESOTA-VIKINGS'],'teamStats' => $teamStats['MINNESOTA-VIKINGS'],'situational' => $situational['MINNESOTA-VIKINGS'] ?? [], 'injuries' => $injuriesData['MINNESOTA-VIKINGS'] ?? null, 'margins' => $marginsData['MINNESOTA-VIKINGS'] ?? []])
+        </div>
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -834,20 +849,28 @@
          </div>
 
         <!--red-black TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.ATLANTA-FALCONS',['data' => $weatherData['ATLANTA-FALCONS'],
        'games'   => $games['ATLANTA-FALCONS'],'teamStats' => $teamStats['ATLANTA-FALCONS'],'situational' => $situational['ATLANTA-FALCONS'] ?? [], 'injuries' => $injuriesData['ATLANTA-FALCONS'] ?? null, 'margins' => $marginsData['ATLANTA-FALCONS'] ?? []])
-        
+        </div>
+
         <!--sky-blue-black TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.CAROLINA-PANTHERS',['data' => $weatherData['CAROLINA-PANTHERS'],
        'games'   => $games['CAROLINA-PANTHERS'],'teamStats' => $teamStats['CAROLINA-PANTHERS'],'situational' => $situational['CAROLINA-PANTHERS'] ?? [], 'injuries' => $injuriesData['CAROLINA-PANTHERS'] ?? null, 'margins' => $marginsData['CAROLINA-PANTHERS'] ?? []])
+        </div>
 
         <!--gold-black TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.NEW-ORLEANS-SAINTS',['data' => $weatherData['NEW-ORLEANS-SAINTS'],
        'games'   => $games['NEW-ORLEANS-SAINTS'],'teamStats' => $teamStats['NEW-ORLEANS-SAINTS'],'situational' => $situational['NEW-ORLEANS-SAINTS'] ?? [], 'injuries' => $injuriesData['NEW-ORLEANS-SAINTS'] ?? null, 'margins' => $marginsData['NEW-ORLEANS-SAINTS'] ?? []])
+        </div>
 
         <!--red-brown TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.TAMPA-BAY-BUCANEERS',['data' => $weatherData['TAMPA-BAY-BUCANEERS'],
        'games'   => $games['TAMPA-BAY-BUCANEERS'],'teamStats' => $teamStats['TAMPA-BAY-BUCANEERS'],'situational' => $situational['TAMPA-BAY-BUCANEERS'] ?? [], 'injuries' => $injuriesData['TAMPA-BAY-BUCANEERS'] ?? null, 'margins' => $marginsData['TAMPA-BAY-BUCANEERS'] ?? []])
+        </div>
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -860,20 +883,28 @@
          </div>
 
         <!--light-gold-red TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.ARIZONA-CARDINALS',['data' => $weatherData['ARIZONA-CARDINALS'],
        'games'   => $games['ARIZONA-CARDINALS'],'teamStats' => $teamStats['ARIZONA-CARDINALS'],'situational' => $situational['ARIZONA-CARDINALS'] ?? [], 'injuries' => $injuriesData['ARIZONA-CARDINALS'] ?? null, 'margins' => $marginsData['ARIZONA-CARDINALS'] ?? []])
+        </div>
 
         <!--light-blue-yellow TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.LA-RAMS',['data' => $weatherData['LA-RAMS'],
        'games'   => $games['LA-RAMS'],'teamStats' => $teamStats['LA-RAMS'],'situational' => $situational['LA-RAMS'] ?? [], 'injuries' => $injuriesData['LA-RAMS'] ?? null, 'margins' => $marginsData['LA-RAMS'] ?? []])
+        </div>
 
         <!--dark-red-light-brown TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.SAN-FRANCISCO-49ERS',['data' => $weatherData['SAN-FRANCISCO-49ERS'],
        'games'   => $games['SAN-FRANCISCO-49ERS'],'teamStats' => $teamStats['SAN-FRANCISCO-49ERS'],'situational' => $situational['SAN-FRANCISCO-49ERS'] ?? [], 'injuries' => $injuriesData['SAN-FRANCISCO-49ERS'] ?? null, 'margins' => $marginsData['SAN-FRANCISCO-49ERS'] ?? []])
+        </div>
 
         <!--light-green-dark-blue TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.SEATTLE-SEAHAWKS',['data' => $weatherData['SEATTLE-SEAHAWKS'],
        'games'   => $games['SEATTLE-SEAHAWKS'],'teamStats' => $teamStats['SEATTLE-SEAHAWKS'],'situational' => $situational['SEATTLE-SEAHAWKS'] ?? [], 'injuries' => $injuriesData['SEATTLE-SEAHAWKS'] ?? null, 'margins' => $marginsData['SEATTLE-SEAHAWKS'] ?? []])
+        </div>
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -886,20 +917,28 @@
          </div>
 
         <!--light-red-light-blue TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.BUFFALO-BILLS',['data' => $weatherData['BUFFALO-BILLS'],
        'games'   => $games['BUFFALO-BILLS'],'teamStats' => $teamStats['BUFFALO-BILLS'],'situational' => $situational['BUFFALO-BILLS'] ?? [], 'injuries' => $injuriesData['BUFFALO-BILLS'] ?? null, 'margins' => $marginsData['BUFFALO-BILLS'] ?? []])
+        </div>
 
         <!--light-blue-orange-blue-green TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.MIAMI-DOLPHINS',['data' => $weatherData['MIAMI-DOLPHINS'],
        'games'   => $games['MIAMI-DOLPHINS'],'teamStats' => $teamStats['MIAMI-DOLPHINS'],'situational' => $situational['MIAMI-DOLPHINS'] ?? [], 'injuries' => $injuriesData['MIAMI-DOLPHINS'] ?? null, 'margins' => $marginsData['MIAMI-DOLPHINS'] ?? []])
+        </div>
 
         <!--dark-blue-light-red TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.NEW-ENGLAND-PATRIOTS',['data' => $weatherData['NEW-ENGLAND-PATRIOTS'],
        'games'   => $games['NEW-ENGLAND-PATRIOTS'],'teamStats' => $teamStats['NEW-ENGLAND-PATRIOTS'],'situational' => $situational['NEW-ENGLAND-PATRIOTS'] ?? [], 'injuries' => $injuriesData['NEW-ENGLAND-PATRIOTS'] ?? null, 'margins' => $marginsData['NEW-ENGLAND-PATRIOTS'] ?? []])
+        </div>
 
         <!--medium-green TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.NEW-YORK-JETS',['data' => $weatherData['NEW-YORK-JETS'],
        'games'   => $games['NEW-YORK-JETS'],'teamStats' => $teamStats['NEW-YORK-JETS'],'situational' => $situational['NEW-YORK-JETS'] ?? [], 'injuries' => $injuriesData['NEW-YORK-JETS'] ?? null, 'margins' => $marginsData['NEW-YORK-JETS'] ?? []])
+        </div>
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -912,20 +951,28 @@
          </div>
 
         <!--light-brown-light-purple TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.BALTIMORE-RAVENS',['data' => $weatherData['BALTIMORE-RAVENS'],
        'games'   => $games['BALTIMORE-RAVENS'],'teamStats' => $teamStats['BALTIMORE-RAVENS'],'situational' => $situational['BALTIMORE-RAVENS'] ?? [], 'injuries' => $injuriesData['BALTIMORE-RAVENS'] ?? null, 'margins' => $marginsData['BALTIMORE-RAVENS'] ?? []])
+        </div>
 
         <!--light-orange-with-dark-color TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.CINCINNATI-BENGALS',['data' => $weatherData['CINCINNATI-BENGALS'],
        'games'   => $games['CINCINNATI-BENGALS'],'teamStats' => $teamStats['CINCINNATI-BENGALS'],'situational' => $situational['CINCINNATI-BENGALS'] ?? [], 'injuries' => $injuriesData['CINCINNATI-BENGALS'] ?? null, 'margins' => $marginsData['CINCINNATI-BENGALS'] ?? []])
+        </div>
 
         <!--pure-orange-with-dark-color TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.CLEVELAND-BROWNS',['data' => $weatherData['CLEVELAND-BROWNS'],
        'games'   => $games['CLEVELAND-BROWNS'],'teamStats' => $teamStats['CLEVELAND-BROWNS'],'situational' => $situational['CLEVELAND-BROWNS'] ?? [], 'injuries' => $injuriesData['CLEVELAND-BROWNS'] ?? null, 'margins' => $marginsData['CLEVELAND-BROWNS'] ?? []])
+        </div>
 
         <!--pure-yellow-with-black-color TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.PITTSBURGH-STEELERS',['data' => $weatherData['PITTSBURGH-STEELERS'],
        'games'   => $games['PITTSBURGH-STEELERS'],'teamStats' => $teamStats['PITTSBURGH-STEELERS'],'situational' => $situational['PITTSBURGH-STEELERS'] ?? [], 'injuries' => $injuriesData['PITTSBURGH-STEELERS'] ?? null, 'margins' => $marginsData['PITTSBURGH-STEELERS'] ?? []])
+        </div>
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -938,20 +985,28 @@
          </div>
 
         <!--pure-dark-purple-with-crimson-red TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.HOUSTON-TEXANS',['data' => $weatherData['HOUSTON-TEXANS'],
        'games'   => $games['HOUSTON-TEXANS'],'teamStats' => $teamStats['HOUSTON-TEXANS'],'situational' => $situational['HOUSTON-TEXANS'] ?? [], 'injuries' => $injuriesData['HOUSTON-TEXANS'] ?? null, 'margins' => $marginsData['HOUSTON-TEXANS'] ?? []])
+        </div>
 
         <!--pure-slight-blue-with-slight-grey TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.INDIANAPOLIS-COLTS',['data' => $weatherData['INDIANAPOLIS-COLTS'],
        'games'   => $games['INDIANAPOLIS-COLTS'],'teamStats' => $teamStats['INDIANAPOLIS-COLTS'],'situational' => $situational['INDIANAPOLIS-COLTS'] ?? [], 'injuries' => $injuriesData['INDIANAPOLIS-COLTS'] ?? null, 'margins' => $marginsData['INDIANAPOLIS-COLTS'] ?? []])
+        </div>
 
         <!--golden-with-blue-green-black TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.JACKSONVILLE-JAGUARS',['data' => $weatherData['JACKSONVILLE-JAGUARS'],
        'games'   => $games['JACKSONVILLE-JAGUARS'],'teamStats' => $teamStats['JACKSONVILLE-JAGUARS'],'situational' => $situational['JACKSONVILLE-JAGUARS'] ?? [], 'injuries' => $injuriesData['JACKSONVILLE-JAGUARS'] ?? null, 'margins' => $marginsData['JACKSONVILLE-JAGUARS'] ?? []])
+        </div>
 
         <!--crimson-dark-bluey TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.TENNESSEE-TITANS',['data' => $weatherData['TENNESSEE-TITANS'],
        'games'   => $games['TENNESSEE-TITANS'],'teamStats' => $teamStats['TENNESSEE-TITANS'],'situational' => $situational['TENNESSEE-TITANS'] ?? [], 'injuries' => $injuriesData['TENNESSEE-TITANS'] ?? null, 'margins' => $marginsData['TENNESSEE-TITANS'] ?? []])
+        </div>
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -964,23 +1019,29 @@
          </div>
 
         <!--crimson-orange-with-darky-blue TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.DENVER-BRONCOS',['data' => $weatherData['DENVER-BRONCOS'],
        'games'   => $games['DENVER-BRONCOS'],'teamStats' => $teamStats['DENVER-BRONCOS'],'situational' => $situational['DENVER-BRONCOS'] ?? [], 'injuries' => $injuriesData['DENVER-BRONCOS'] ?? null, 'margins' => $marginsData['DENVER-BRONCOS'] ?? []])
+        </div>
 
         <!--crimson-yellow-crimson-red TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.KANSAS-CITY-CHIEFS',['data' => $weatherData['KANSAS-CITY-CHIEFS'],
        'games'   => $games['KANSAS-CITY-CHIEFS'],'teamStats' => $teamStats['KANSAS-CITY-CHIEFS'],'situational' => $situational['KANSAS-CITY-CHIEFS'] ?? [], 'injuries' => $injuriesData['KANSAS-CITY-CHIEFS'] ?? null, 'margins' => $marginsData['KANSAS-CITY-CHIEFS'] ?? []])
+        </div>
 
         <!--blue-light-gray-with-darker TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.LAS-VEGAS-RAIDERS',['data' => $weatherData['LAS-VEGAS-RAIDERS'],
        'games'   => $games['LAS-VEGAS-RAIDERS'],'teamStats' => $teamStats['LAS-VEGAS-RAIDERS'],'situational' => $situational['LAS-VEGAS-RAIDERS'] ?? [], 'injuries' => $injuriesData['LAS-VEGAS-RAIDERS'] ?? null, 'margins' => $marginsData['LAS-VEGAS-RAIDERS'] ?? []])
+        </div>
 
         <!--yellow-orange-with-blueish TABLE COLOR-->
+        <div class="nfl-team-bundle">
         @include('pages.sub-tables-2026_dynamic.LOS-ANGELES-CHARGERS',['data' => $weatherData['LOS-ANGELES-CHARGERS'],
        'games'   => $games['LOS-ANGELES-CHARGERS'],'teamStats' => $teamStats['LOS-ANGELES-CHARGERS'],'situational' => $situational['LOS-ANGELES-CHARGERS'] ?? [], 'injuries' => $injuriesData['LOS-ANGELES-CHARGERS'] ?? null, 'margins' => $marginsData['LOS-ANGELES-CHARGERS'] ?? []])
+        </div>
 
-        
-        
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->

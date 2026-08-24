@@ -277,7 +277,8 @@
   line-height: 1;
 }
 
-.cfb-team-bundle {
+.cfb-team-bundle,
+.nfl-team-bundle {
   display: contents;
 }
 
@@ -286,7 +287,9 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
 }
 
 .cfb-team-bundle.is-hidden,
-[data-cfb-team-card].is-hidden {
+.nfl-team-bundle.is-hidden,
+[data-cfb-team-card].is-hidden,
+[data-nfl-team-card].is-hidden {
   display: none !important;
 }
 
@@ -1179,7 +1182,8 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
    into an implicit second column, collapse to ~30px and spill past the
    viewport. One fluid track plus full-width items keeps everything stacked. */
 .board-grid-fluid > *,
-.board-grid-fluid > .cfb-team-bundle > * {
+.board-grid-fluid > .cfb-team-bundle > *,
+.board-grid-fluid > .nfl-team-bundle > * {
   min-width: 0;
 }
 
@@ -1192,15 +1196,81 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
     gap: 1.5rem;
   }
 
-  .bulk-various-color-table-wrapper.board-grid-fluid > *,
-  .bulk-various-color-table-wrapper.board-grid-fluid > .cfb-team-bundle > * {
+  .bulk-various-color-table-wrapper.board-grid-fluid > * {
     grid-column: 1 / -1 !important;
     grid-row: auto !important;
     max-width: 100%;
   }
 
+  /* Keep each team's two cards together, and stack like /cfbplayoffs2025:
+     solid tendencies panel on top, schedule card below. */
+  .bulk-various-color-table-wrapper.board-grid-fluid > .cfb-team-bundle,
+  .bulk-various-color-table-wrapper.board-grid-fluid > .nfl-team-bundle {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bulk-various-color-table-wrapper.board-grid-fluid > .cfb-team-bundle > *,
+  .bulk-various-color-table-wrapper.board-grid-fluid > .nfl-team-bundle > * {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .bulk-various-color-table-wrapper.board-grid-fluid > .cfb-team-bundle > [class*="solid-table"],
+  .bulk-various-color-table-wrapper.board-grid-fluid > .nfl-team-bundle > [class*="solid-table"] {
+    order: -1;
+  }
+
+  /* Texas 2025 mobile: helmet on the left of SU/ATS/OU (or results) controls. */
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-q3-mode-col"],
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-q2-mode-col"] {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-helmet"] {
+    flex: 0 0 72px !important;
+    width: 72px !important;
+    max-width: 72px !important;
+    height: auto !important;
+    margin-inline: 0 !important;
+  }
+
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-mode-box"] {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: calc(100% - 84px) !important;
+  }
+
   /* The conference banner sits last in the markup but reads as the heading. */
   .bulk-various-color-table-wrapper.board-grid-fluid > [data-cfb-conference-banner] {
     grid-row: 1 !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-q3-mode-col"],
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-q2-mode-col"] {
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+  }
+
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-helmet"] {
+    flex: 0 0 64px !important;
+    width: 64px !important;
+    max-width: 64px !important;
+  }
+
+  .bulk-various-color-table-wrapper.board-grid-fluid [class*="-mode-box"] {
+    max-width: calc(100% - 76px) !important;
   }
 }

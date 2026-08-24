@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function() {
             flex: 1 1 100%;
             width: 100%;
             max-width: 100%;
-            flex-direction: row;
+            flex-direction: row-reverse;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
@@ -626,17 +626,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     @media (max-width: 420px) {
         .cfb-ohio-state-q3-mode-col {
-            flex-direction: column;
-            align-items: stretch;
+            flex-direction: row-reverse;
+            align-items: center;
+            justify-content: space-between;
         }
         .cfb-ohio-state-mode-box {
-            max-width: 100%;
-            width: 100%;
+            max-width: calc(100% - 76px);
+            width: auto;
         }
         .cfb-ohio-state-helmet {
             width: 64px;
-            flex: 0 0 auto;
-            margin-inline: auto;
+            flex: 0 0 64px;
+            margin-inline: 0;
         }
     }
 
