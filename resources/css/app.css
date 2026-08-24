@@ -1172,3 +1172,35 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
     flex-basis: 100%;
   }
 }
+
+/* 2026 boards. The legacy phone grid is a single fixed 350px track while the
+   team cards claim explicit rows (grid-area: 3, 5, 7 ...). Each team bundle is
+   display:contents, so its side panels become grid items too, get auto-placed
+   into an implicit second column, collapse to ~30px and spill past the
+   viewport. One fluid track plus full-width items keeps everything stacked. */
+.board-grid-fluid > *,
+.board-grid-fluid > .cfb-team-bundle > * {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .bulk-various-color-table-wrapper.board-grid-fluid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    justify-content: stretch;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .bulk-various-color-table-wrapper.board-grid-fluid > *,
+  .bulk-various-color-table-wrapper.board-grid-fluid > .cfb-team-bundle > * {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    max-width: 100%;
+  }
+
+  /* The conference banner sits last in the markup but reads as the heading. */
+  .bulk-various-color-table-wrapper.board-grid-fluid > [data-cfb-conference-banner] {
+    grid-row: 1 !important;
+  }
+}

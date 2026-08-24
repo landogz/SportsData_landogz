@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\RushingStats\RushingStatsSanitizer;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -131,12 +132,7 @@ class cbbmadnessController extends Controller
                     }
                     
                     // Parse RushingStats JSON
-                    if ($cbb4Record->RushingStats) {
-                        $rushingDecoded = json_decode($cbb4Record->RushingStats, true);
-                        if (is_array($rushingDecoded)) {
-                            $rushingStats = $rushingDecoded;
-                        }
-                    }
+                    $rushingStats = RushingStatsSanitizer::fromJson($cbb4Record->RushingStats ?? null);
                 }
             } catch (\Exception $e) {
 

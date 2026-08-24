@@ -1,6 +1,6 @@
 ﻿@extends('layouts.default')
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=nfl-div-hero-2">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=nfl-div-hero-3">
 <style>
     .sports-data-header {
         background-image: url('{{ asset("img/helmets/backgroundWithLogo.png") }}');
@@ -767,7 +767,7 @@
     </div>
 
     <!--VARIOUS COLOR TABLES-->
-    <div class="bulk-various-color-table-wrapper">
+    <div class="bulk-various-color-table-wrapper board-grid-fluid">
 
         <!--#####################################################################-->
         <div class="column-span-every-division">

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\RushingStats\RushingStatsSanitizer;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -221,14 +222,7 @@ class cfbtouchdownController extends Controller
         }
         
         // Fetch rushing stats data from cfb4s table
-        $rushingStats = [];
-        if ($cfb4Data && $cfb4Data->RushingStats) {
-            $rushingDecoded = json_decode($cfb4Data->RushingStats, true);
-            if ($rushingDecoded && is_array($rushingDecoded)) {
-                $rushingStats = $rushingDecoded;
-            }
-        }
-        $rushingStatsData[$team] = $rushingStats;
+        $rushingStatsData[$team] = RushingStatsSanitizer::fromJson($cfb4Data->RushingStats ?? null);
     }
 
 

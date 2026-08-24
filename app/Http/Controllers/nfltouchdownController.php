@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\RushingStats\RushingStatsSanitizer;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -275,13 +276,7 @@ $marginsData[$teamName] = $margins->map(function($margin) use ($idfornfl4s) {
     }
     
     // Fetch RushingStats from nfl4s table
-    $rushingStatsData[$teamName] = [];
-    if ($nfl4Data && $nfl4Data->RushingStats) {
-        $rushingDecoded = json_decode($nfl4Data->RushingStats, true);
-        if ($rushingDecoded && is_array($rushingDecoded)) {
-            $rushingStatsData[$teamName] = $rushingDecoded;
-        }
-    }
+    $rushingStatsData[$teamName] = RushingStatsSanitizer::fromJson($nfl4Data->RushingStats ?? null);
   
    
    

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\RushingStats\RushingStatsSanitizer;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -205,7 +206,15 @@ class ExtractRushingStatsFromBladeFiles extends Seeder
         // CFB format: <small class="team_rank">2025 Wins 10 • SEC • Rank #1</small>
         // NFL format: <small>2024 • 10-7 | 1st • Win Total: 9.5</small>
         if (preg_match('/<small[^>]*>([^<]+(?:2024|2025)[^<]*(?:\d+-\d+|\d+\.\d+|Wins\s+\d+)[^<]*)<\/small>/', $content, $yearRecordMatch)) {
-            $data['year_record'] = trim($yearRecordMatch[1] ?? '');
+            $yearRecord = trim($yearRecordMatch[1] ?? '');
+
+            // These views are database-driven now, so the <small> often holds a
+            // Blade echo. Keep its fallback text, never the expression itself.
+            if (RushingStatsSanitizer::looksLikeBlade($yearRecord)) {
+                $yearRecord = RushingStatsSanitizer::unwrap($yearRecord) ?? '';
+            }
+
+            $data['year_record'] = $yearRecord;
         }
         
         return $data;

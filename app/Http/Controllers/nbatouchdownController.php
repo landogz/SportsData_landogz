@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\RushingStats\RushingStatsSanitizer;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -103,12 +104,7 @@ class nbatouchdownController extends Controller
                     }
                     
                     // Parse RushingStats JSON
-                    if ($nba4Record->RushingStats) {
-                        $rushingDecoded = json_decode($nba4Record->RushingStats, true);
-                        if (is_array($rushingDecoded)) {
-                            $rushingStats = $rushingDecoded;
-                        }
-                    }
+                    $rushingStats = RushingStatsSanitizer::fromJson($nba4Record->RushingStats ?? null);
                 }
             } catch (\Exception $e) {
                 // If database lookup fails, use empty arrays
