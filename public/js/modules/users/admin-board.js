@@ -319,6 +319,7 @@
     function ipCell(row) {
       var ip = row.ip_address || '—';
       var loc = row.ip_location || '';
+      var full = row.ip_location_full || loc;
       if (!ip || ip === '—') {
         return '<span class="users-rel-muted">—</span>';
       }
@@ -326,7 +327,7 @@
         '<div class="users-ip-cell">' +
           '<p class="users-ip-value">' + esc(ip) + '</p>' +
           (loc
-            ? '<p class="users-ip-loc" title="' + esc(loc) + '">' + esc(loc) + '</p>'
+            ? '<p class="users-ip-loc" title="' + esc(full) + '">' + esc(loc) + '</p>'
             : '<p class="users-ip-loc is-empty">Unknown location</p>') +
         '</div>'
       );

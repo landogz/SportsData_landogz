@@ -28,14 +28,21 @@ class IpGeoService
             }
         }
 
-        $labels = [];
+        $resolved = [];
         foreach (array_keys($unique) as $ip) {
-            $labels[$ip] = $this->labelFor($ip);
+            $resolved[$ip] = $this->resolve($ip);
         }
 
         foreach ($rows as $i => $row) {
             $ip = $this->normalizeIp((string) ($row['ip_address'] ?? ''));
-            $rows[$i]['ip_location'] = $ip !== null ? ($labels[$ip] ?? '') : '';
+            if ($ip === null) {
+                $rows[$i]['ip_location'] = '';
+                $rows[$i]['ip_location_full'] = '';
+                continue;
+            }
+            $info = $resolved[$ip] ?? ['short' => '', 'full' => ''];
+            $rows[$i]['ip_location'] = $info['short'];
+            $rows[$i]['ip_location_full'] = $info['full'] !== '' ? $info['full'] : $info['short'];
         }
 
         return $rows;
@@ -43,56 +50,108 @@ class IpGeoService
 
     public function labelFor(string $ipAddress): string
     {
+        return $this->resolve($ipAddress)['short'];
+    }
+
+    /**
+     * @return array{short:string,full:string}
+     */
+    public function resolve(string $ipAddress): array
+    {
         $ip = $this->normalizeIp($ipAddress);
         if ($ip === null) {
-            return '';
+            return ['short' => '', 'full' => ''];
         }
 
         if ($this->isLocalOrPrivate($ip)) {
-            return 'Local network';
+            return ['short' => 'Local network', 'full' => 'Local network'];
         }
 
-        $cacheKey = 'ipgeo:v1:' . $ip;
+        $cacheKey = 'ipgeo:v2:' . $ip;
 
         try {
-            return (string) Cache::remember($cacheKey, self::CACHE_TTL_SECONDS, function () use ($ip) {
-                return $this->lookupLabel($ip);
+            $cached = Cache::remember($cacheKey, self::CACHE_TTL_SECONDS, function () use ($ip) {
+                return $this->lookup($ip);
             });
         } catch (\Throwable $e) {
-            return $this->lookupLabel($ip);
+            $cached = $this->lookup($ip);
         }
+
+        if (!is_array($cached)) {
+            return ['short' => '', 'full' => ''];
+        }
+
+        return [
+            'short' => (string) ($cached['short'] ?? ''),
+            'full' => (string) ($cached['full'] ?? ''),
+        ];
     }
 
-    private function lookupLabel(string $ip): string
+    /**
+     * @return array{short:string,full:string}
+     */
+    private function lookup(string $ip): array
     {
         try {
             $payload = $this->weatherApi->getCurrentWeatherByIp($ip);
         } catch (\Throwable $e) {
+            return ['short' => '', 'full' => ''];
+        }
+
+        $city = $this->cleanPart($payload['locationName'] ?? null);
+        $region = $this->cleanPart($payload['locationRegion'] ?? null);
+        $country = $this->cleanPart($payload['locationCountry'] ?? null);
+
+        // Deduplicate overlapping names (city == region, etc.)
+        if ($city !== '' && $region !== '' && mb_strtolower($city) === mb_strtolower($region)) {
+            $region = '';
+        }
+        if ($region !== '' && $country !== '' && mb_strtolower($region) === mb_strtolower($country)) {
+            $region = '';
+        }
+        if ($city !== '' && $country !== '' && mb_strtolower($city) === mb_strtolower($country)) {
+            $city = '';
+        }
+
+        $fullParts = array_values(array_filter([$city, $region, $country], static fn ($v) => $v !== ''));
+        $full = implode(', ', $fullParts);
+
+        $short = $this->shortLabel($city, $region, $country);
+
+        return [
+            'short' => $short,
+            'full' => $full !== '' ? $full : $short,
+        ];
+    }
+
+    private function shortLabel(string $city, string $region, string $country): string
+    {
+        if ($city !== '' && $country !== '') {
+            return $city . ', ' . $country;
+        }
+        if ($city !== '' && $region !== '') {
+            return $city . ', ' . $region;
+        }
+        if ($city !== '') {
+            return $city;
+        }
+        if ($region !== '' && $country !== '') {
+            return $region . ', ' . $country;
+        }
+        if ($region !== '') {
+            return $region;
+        }
+
+        return $country;
+    }
+
+    private function cleanPart(mixed $value): string
+    {
+        if (!is_string($value)) {
             return '';
         }
 
-        $parts = array_values(array_filter([
-            $payload['locationName'] ?? null,
-            $payload['locationRegion'] ?? null,
-            $payload['locationCountry'] ?? null,
-        ], static fn ($v) => is_string($v) && trim($v) !== ''));
-
-        if ($parts === []) {
-            return '';
-        }
-
-        // Deduplicate e.g. city == region
-        $deduped = [];
-        foreach ($parts as $part) {
-            $part = trim($part);
-            $lower = mb_strtolower($part);
-            if (in_array($lower, array_map('mb_strtolower', $deduped), true)) {
-                continue;
-            }
-            $deduped[] = $part;
-        }
-
-        return implode(', ', $deduped);
+        return trim($value);
     }
 
     private function normalizeIp(string $raw): ?string

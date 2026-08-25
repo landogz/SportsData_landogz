@@ -178,6 +178,7 @@ class UsersRepository
             'is_admin' => $isAdmin,
             'ip_address' => $user->ip_address ?: '—',
             'ip_location' => '',
+            'ip_location_full' => '',
             'subscription_plan' => $isAdmin
                 ? '—'
                 : (filled($user->subscription_plan) ? (string) $user->subscription_plan : '—'),
