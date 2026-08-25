@@ -296,12 +296,18 @@ Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-c
 
 
 
+Route::get('/dashboard', [\App\Http\Controllers\AdminHome\AdminHomePageController::class, 'index'])
+    ->name('dashboard')
+    ->middleware(['auth', 'admin']);
+Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
+    ->name('nba2mins.index')
+    ->middleware(['auth', 'admin']);
+
 	Route::controller('AuthLoginRegisterController')->group(function() {
 	Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
-    Route::get('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');

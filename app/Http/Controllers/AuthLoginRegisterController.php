@@ -244,38 +244,18 @@ class AuthLoginRegisterController extends Controller
      */
     public function dashboard()
     {
-        if(Auth::check())
-        {
+        // Kept for BC; Admin Home is AdminHomePageController@index.
+        if (!Auth::check()) {
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Please login to access the dashboard.'])
+                ->onlyInput('email');
+        }
 
-            // Get the authenticated user
-        $user = Auth::user();
-
-        // Members use Member Center, not the admin NBA2Mins dashboard
-        if ($user->privilege === 'User') {
+        if (Auth::user()->privilege === 'User') {
             return redirect()->route('member');
         }
 
-$teamsData = DB::table('teams')
-    ->where(function($query) {
-        $query->where('sport_id', 2)
-              ->where('league_id', 3)
-              ->whereIn('team_id', [314, 311, 313, 316, 323, 338, 339, 337, 336, 334, 322, 321, 324, 502, 318, 319, 320, 317, 315, 312, 332, 328, 3877, 333, 330, 327, 326, 331, 325, 329,2884]);
-    })
-    ->orWhere('team_name', 'SDXperts')
-            ->where('sport_id', 2)
-            ->where('league_id', 3)
-    ->orderBy('team_fullname', 'asc')
-    ->get();
-
-        // Process $teamsData as needed
-
-        return view('auth.dashboard', compact('teamsData'));
-        }
-
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
+        return redirect()->route('dashboard');
     }
 
         public function mlbsettings()

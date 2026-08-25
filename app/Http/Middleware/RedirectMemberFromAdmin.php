@@ -20,6 +20,7 @@ class RedirectMemberFromAdmin
      */
     protected array $adminPrefixes = [
         'dashboard',
+        'nba2mins-admin',
         'sousettings',
         'mlbsettings',
         'nflsettings',
