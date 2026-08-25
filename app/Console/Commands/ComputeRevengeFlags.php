@@ -11,6 +11,13 @@ class ComputeRevengeFlags extends Command
 
     protected $description = 'Auto-assign RVNG column (Y<n>/N<n>/Z0) on upcoming_events based on prior meetings';
 
+    /**
+     * "Last 3 years" — the series window. A meeting older than this is treated
+     * as no series at all (Z0), per Marc: "z means zero games scheduled in
+     * series L3Y — they played each other too long ago, 4 years or more".
+     */
+    private const SERIES_WINDOW_YEARS = 3;
+
     public function handle(): int
     {
         $leagues = $this->option('league')
@@ -97,15 +104,27 @@ class ComputeRevengeFlags extends Command
 
             $seasonsBack = $priorSu !== null ? $this->seasonDiff($row->season, $priorSeason) : null;
 
-            // Convention taken from the 4D team's authored schedule
-            // (docs/samples/cfb-2026/CFB_2026Claude_schedule.txt):
-            //   Y<n> = this team LOST the last meeting, n seasons back — out for revenge
-            //   N<n> = this team WON it — the opponent is the one seeking revenge
-            //   Z0   = the two have never met
-            // The paired rows of a game are always Y<n>/N<n> with the same n, or
-            // Z0/Z0. There is NO age cutoff: that file carries gaps as large as 18
-            // seasons, so an old meeting still counts as revenge context.
-            if ($priorSu === null) {
+            // Convention, in Marc's words:
+            //   Y<n> = "yes I have revenge — they beat me last time", so this
+            //          team LOST the meeting n seasons back
+            //   N<n> = "no — they are mad as hell", this team WON it and the
+            //          opponent is the one carrying the grudge
+            //   Z0   = no game in the series in the last three years — they
+            //          have never met, or met too long ago (four years or more)
+            //
+            // It is zero-sum: one side of a game is always Y<n> and the other
+            // N<n> with the same n, or both are Z0.
+            //
+            // Two traps, both of which have already caused a wrong "fix":
+            //
+            // 1. Do not re-derive the Y/N meaning from our stored results. 13%
+            //    of upcoming_events.su disagrees with its own pf_pa score, so
+            //    such a comparison measures bad win/loss data, not the rule.
+            // 2. Do not take docs/samples/cfb-2026/CFB_2026Claude_schedule.txt
+            //    as the authority. It carries Y/N for gaps up to 18 seasons,
+            //    which breaks the three-year cutoff above; it is generated
+            //    output, not Marc's source.
+            if ($priorSu === null || $seasonsBack > self::SERIES_WINDOW_YEARS) {
                 $rvng = 'Z0';
             } else {
                 $prefix = ($priorSu === 'L') ? 'Y' : 'N';
