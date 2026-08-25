@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Schedule;
+namespace App\Services;
 
 /**
  * Display rules for provisional fixtures.
