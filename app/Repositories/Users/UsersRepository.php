@@ -177,6 +177,7 @@ class UsersRepository
             'privilege_raw' => (string) ($user->privilege ?? ''),
             'is_admin' => $isAdmin,
             'ip_address' => $user->ip_address ?: '—',
+            'ip_location' => '',
             'subscription_plan' => $isAdmin
                 ? '—'
                 : (filled($user->subscription_plan) ? (string) $user->subscription_plan : '—'),

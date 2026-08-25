@@ -316,6 +316,22 @@
       );
     }
 
+    function ipCell(row) {
+      var ip = row.ip_address || '—';
+      var loc = row.ip_location || '';
+      if (!ip || ip === '—') {
+        return '<span class="users-rel-muted">—</span>';
+      }
+      return (
+        '<div class="users-ip-cell">' +
+          '<p class="users-ip-value">' + esc(ip) + '</p>' +
+          (loc
+            ? '<p class="users-ip-loc" title="' + esc(loc) + '">' + esc(loc) + '</p>'
+            : '<p class="users-ip-loc is-empty">Unknown location</p>') +
+        '</div>'
+      );
+    }
+
     function badgeCell(row) {
       var admin = row.privilege !== 'User';
       return (
@@ -477,7 +493,14 @@
             return esc(data);
           },
         },
-        { data: 'ip_address' },
+        {
+          data: 'ip_address',
+          orderable: true,
+          render: function (data, type, row) {
+            if (type !== 'display') return data || '';
+            return ipCell(row);
+          },
+        },
         {
           data: 'last_login_at',
           orderable: true,

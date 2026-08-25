@@ -190,6 +190,13 @@
   .users-person-text{min-width:0}
   .users-person-name{font-weight:700;color:var(--u-ink);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
   .users-person-email{font-size:.78rem;color:var(--u-muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+  .users-ip-cell{min-width:0;max-width:200px}
+  .users-ip-value{font-weight:700;color:var(--u-ink);margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .users-ip-loc{
+    font-size:.78rem;color:var(--u-muted);margin:.1rem 0 0;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;max-width:200px;
+  }
+  .users-ip-loc.is-empty{opacity:.65;font-style:italic}
   .users-badge{
     display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.28rem .7rem;
     font-size:.72rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;

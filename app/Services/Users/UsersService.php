@@ -4,6 +4,7 @@ namespace App\Services\Users;
 
 use App\Models\User;
 use App\Repositories\Users\UsersRepository;
+use App\Services\IpGeo\IpGeoService;
 use Illuminate\Support\Facades\Hash;
 use InvalidArgumentException;
 
@@ -14,7 +15,8 @@ class UsersService
     public const PRIVILEGE_ADMIN = 'Admin';
 
     public function __construct(
-        protected UsersRepository $repository
+        protected UsersRepository $repository,
+        protected IpGeoService $ipGeo
     ) {
     }
 
@@ -32,7 +34,10 @@ class UsersService
      */
     public function datatable(array $params): array
     {
-        return $this->repository->datatable($params);
+        $payload = $this->repository->datatable($params);
+        $payload['data'] = $this->ipGeo->attachToRows($payload['data'] ?? []);
+
+        return $payload;
     }
 
     /**
@@ -199,7 +204,10 @@ class UsersService
             throw new InvalidArgumentException('User not found.');
         }
 
-        return $this->transform($user);
+        $row = $this->transform($user);
+        $rows = $this->ipGeo->attachToRows([$row]);
+
+        return $rows[0] ?? $row;
     }
 
     public function normalizePrivilege(?string $privilege): string
