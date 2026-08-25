@@ -42,6 +42,11 @@ class ComputeRevengeFlags extends Command
             })
             ->where('ue1.league', $league)
             ->whereNotNull('ue1.event_id')
+            // Marc's authored list is the authority: never recompute over a
+            // value it supplied (is_manual = 1).
+            ->where(function ($q) {
+                $q->whereNull('ue1.is_manual')->orWhere('ue1.is_manual', '<>', 1);
+            })
             // Provisional fixtures are last season's pairings copied forward,
             // not a known matchup, so there is no meeting for revenge to refer
             // to. They are neither flagged nor shown one.

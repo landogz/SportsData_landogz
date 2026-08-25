@@ -52,13 +52,13 @@ class ProvisionalEvents
     {
         $days = self::SUPERSEDE_WINDOW_DAYS;
 
-        return "(COALESCE({$alias}.is_provisional, 0) <> 1 OR {$alias}.event_id = (
+        return "({$alias}.event_id > 0 OR {$alias}.event_id = (
                     SELECT MIN(dupe.event_id)
                     FROM upcoming_events AS dupe
                     WHERE dupe.team_id = {$alias}.team_id
                       AND dupe.season  = {$alias}.season
                       AND dupe.league  = {$alias}.league
-                      AND COALESCE(dupe.is_provisional, 0) = 1
+                      AND dupe.event_id < 0
                       AND dupe.game_date BETWEEN
                             DATE_SUB({$alias}.game_date, INTERVAL {$days} DAY)
                         AND DATE_ADD({$alias}.game_date, INTERVAL {$days} DAY)
@@ -73,13 +73,13 @@ class ProvisionalEvents
     {
         $days = self::SUPERSEDE_WINDOW_DAYS;
 
-        return "(COALESCE({$alias}.is_provisional, 0) <> 1 OR NOT EXISTS (
+        return "({$alias}.event_id > 0 OR NOT EXISTS (
                     SELECT 1
                     FROM upcoming_events AS real_ue
                     WHERE real_ue.team_id = {$alias}.team_id
                       AND real_ue.season  = {$alias}.season
                       AND real_ue.league  = {$alias}.league
-                      AND COALESCE(real_ue.is_provisional, 0) <> 1
+                      AND real_ue.event_id > 0
                       AND real_ue.game_date BETWEEN
                             DATE_SUB({$alias}.game_date, INTERVAL {$days} DAY)
                         AND DATE_ADD({$alias}.game_date, INTERVAL {$days} DAY)
