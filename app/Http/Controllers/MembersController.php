@@ -1,115 +1,73 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\User;
-use Illuminate\Support\Facades\DB; // Import the DB facade
 
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Validator;
-
+use App\Services\MemberCenter\MemberCenterService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class MembersController extends Controller
 {
-   
-    
-    public function member()
-    {
-        if(Auth::check())
-        {
-        return view('auth.members.members');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+    public function __construct(
+        protected MemberCenterService $memberCenter
+    ) {
+    }
 
-    public function memberprofile()
+    public function member(): View
     {
-        if(Auth::check())
-        {
-        return view('auth.members.profile');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+        return view('auth.members.members', [
+            'page' => $this->memberCenter->dashboard(Auth::user()),
+        ]);
+    }
 
-    public function subscriptions()
+    public function memberprofile(): View
     {
-        if(Auth::check())
-        {
-        return view('auth.members.subscriptions');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+        return view('auth.members.profile', [
+            'page' => [
+                'user' => $this->memberCenter->dashboard(Auth::user())['user'],
+            ],
+        ]);
+    }
 
-    public function orders()
+    public function subscriptions(): View
     {
-        if(Auth::check())
-        {
-        return view('auth.members.orders');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+        return view('auth.members.subscriptions', [
+            'page' => $this->memberCenter->subscriptionsPage(Auth::user()),
+        ]);
+    }
 
-    public function memberships()
+    public function orders(): View
     {
-        if(Auth::check())
-        {
-        return view('auth.members.membership');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+        return view('auth.members.orders', [
+            'page' => $this->memberCenter->ordersPage(Auth::user()),
+        ]);
+    }
 
-    public function promo()
+    public function memberships(): View
     {
-        if(Auth::check())
-        {
-        return view('auth.members.promo');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+        return view('auth.members.membership', [
+            'page' => $this->memberCenter->membershipPage(Auth::user()),
+        ]);
+    }
 
-    public function token()
+    public function promo(): View
     {
-        if(Auth::check())
-        {
-        return view('auth.members.token');
-        }
-        
-        return redirect()->route('login')
-            ->withErrors([
-            'email' => 'Please login to access the dashboard.',
-        ])->onlyInput('email');
-    } 
+        return view('auth.members.promo', [
+            'page' => $this->memberCenter->promoPage(),
+        ]);
+    }
 
+    public function token(): View
+    {
+        return view('auth.members.token', [
+            'page' => $this->memberCenter->tokenPage(Auth::user()),
+        ]);
+    }
 
     public function update(Request $request)
     {
-        
-        // Validate incoming data
         $request->validate([
             'fullName' => 'required|string|max:255',
             'email' => 'required|email|max:255',
@@ -117,42 +75,37 @@ class MembersController extends Controller
             'current_password' => 'nullable|string|min:8',
             'new_password' => 'nullable|string|min:8|confirmed',
         ]);
-    
-        // Update user profile
+
         $user = auth()->user();
         $user->name = $request->fullName;
         $user->email = $request->email;
-    
-        // Update profile image only if a new image is uploaded
+
         if ($request->hasFile('profile_image')) {
             $image = $request->file('profile_image');
             $imageData = base64_encode(file_get_contents($image));
             $user->image = $imageData;
         }
-    
-        // Update password if provided and current password matches
+
         if ($request->filled('current_password') && Hash::check($request->current_password, $user->password)) {
             $request->validate([
-                'new_password' => 'required|string|min:8|confirmed',  // Password must be confirmed
+                'new_password' => 'required|string|min:8|confirmed',
             ]);
             $user->password = Hash::make($request->new_password);
-        } else if ($request->filled('current_password')) {
-            // If current password is provided but doesn't match, throw an error
+        } elseif ($request->filled('current_password')) {
             return response()->json([
+                'status' => false,
                 'success' => false,
-                'message' => 'The current password is incorrect.'
-            ]);
+                'message' => 'The current password is incorrect.',
+            ], 422);
         }
-    
-        // Save the changes
+
         $user->save();
-    
-        // Send success response
+
         return response()->json([
+            'status' => true,
             'success' => true,
-            'profile_image' => 'data:image/png;base64,' . $user->image // Base64 image
+            'message' => 'Profile updated successfully.',
+            'profile_image' => $user->image ? ('data:image/png;base64,' . $user->image) : null,
         ]);
     }
-    
-
 }

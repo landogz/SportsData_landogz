@@ -1,17 +1,69 @@
 @extends('auth.layouts')
 
 @section('content')
+@php
+  $page = $page ?? [];
+  $tokens = $page['tokens'] ?? [];
+  $packs = $page['packs'] ?? [];
+@endphp
+@include('auth.members.partials.styles')
+@include('auth.members.partials.header', [
+  'mcTitle' => 'Token Offer',
+  'mcSubtitle' => 'Load tokens for board plays. Bonus tokens are included on value packs.',
+])
 
-
-
-  <link href="https://cdn.datatables.net/2.0.4/css/dataTables.dataTables.css" rel="stylesheet">
-  <link href="https://cdn.datatables.net/responsive/3.0.2/css/responsive.dataTables.css" rel="stylesheet">
-<div class="pagetitle">
-      <h1>Token</h1>
+<div class="container-fluid px-3 px-md-4 mc-page mc-wrap">
+  <div class="mc-grid mc-grid-3 mb-3">
+    <div class="mc-stat">
+      <div class="mc-stat-icon is-orange"><i class="bi bi-wallet2"></i></div>
+      <div>
+        <p class="mc-stat-label">Total tokens</p>
+        <p class="mc-stat-value">{{ (int) ($tokens['total'] ?? 0) }}</p>
+      </div>
     </div>
+    <div class="mc-stat">
+      <div class="mc-stat-icon is-green"><i class="bi bi-plus-circle"></i></div>
+      <div>
+        <p class="mc-stat-label">Purchased</p>
+        <p class="mc-stat-value">{{ (int) ($tokens['purchased'] ?? 0) }}</p>
+      </div>
+    </div>
+    <div class="mc-stat">
+      <div class="mc-stat-icon is-blue"><i class="bi bi-stars"></i></div>
+      <div>
+        <p class="mc-stat-label">Bonus + makeup</p>
+        <p class="mc-stat-value">{{ (int) ($tokens['bonus'] ?? 0) + (int) ($tokens['makeup'] ?? 0) }}</p>
+      </div>
+    </div>
+  </div>
 
-  <script src='https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js'></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    
+  <div class="mc-grid mc-grid-3">
+    @foreach($packs as $pack)
+      <article class="mc-pack {{ !empty($pack['featured']) ? 'is-featured' : '' }}" style="{{ !empty($pack['featured']) ? 'border-color:#ff6b2c;' : '' }}">
+        @if(!empty($pack['featured']))
+          <span class="mc-badge is-hot">Best value</span>
+        @endif
+        <h2 style="margin:0;font-size:1.15rem;font-weight:800;color:#0b2545;">{{ $pack['name'] }}</h2>
+        <p class="mc-plan-price" style="font-size:1.6rem;">
+          ${{ number_format((float) $pack['price'], 0) }}
+        </p>
+        <p style="margin:0;color:#64748b;">
+          <strong style="color:#0b2545;">{{ (int) $pack['tokens'] }}</strong> tokens
+          @if(!empty($pack['bonus']))
+            + <strong style="color:#059669;">{{ (int) $pack['bonus'] }}</strong> bonus
+          @endif
+        </p>
+        <button type="button" class="mc-btn mc-btn-primary mc-btn-block mt-auto"
+          data-mc-token="{{ $pack['code'] }}"
+          data-mc-name="{{ $pack['name'] }}">
+          Buy pack
+        </button>
+      </article>
+    @endforeach
+  </div>
+</div>
 @endsection
+
+@push('scripts')
+@include('auth.members.partials.scripts')
+@endpush

@@ -24,7 +24,7 @@ class EnsureAdmin
                 ], 403);
             }
 
-            abort(403, 'Administrator access required.');
+            return redirect()->route('member');
         }
 
         return $next($request);

@@ -250,11 +250,10 @@ class AuthLoginRegisterController extends Controller
             // Get the authenticated user
         $user = Auth::user();
 
-        // Redirect to the home page if the privilege is 'User'
-        // if ($user->privilege === 'User') {
-        //     return redirect()->route('member')
-        //         ->withInfo('You have been redirected to the home page due to your privilege.');
-        // }
+        // Members use Member Center, not the admin NBA2Mins dashboard
+        if ($user->privilege === 'User') {
+            return redirect()->route('member');
+        }
 
 $teamsData = DB::table('teams')
     ->where(function($query) {

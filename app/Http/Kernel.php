@@ -37,6 +37,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\RedirectMemberFromAdmin::class,
         ],
 
         'api' => [
@@ -65,5 +66,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'embed' => \App\Http\Middleware\AllowEmbedding::class,
         'admin' => \App\Http\Middleware\EnsureAdmin::class,
+        'member.redirect' => \App\Http\Middleware\RedirectMemberFromAdmin::class,
     ];
 }

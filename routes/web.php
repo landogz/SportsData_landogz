@@ -274,15 +274,23 @@ Route::get('/cbb2minsouy', 'CFBmins@cbb2minsou1');
  Route::get('/alltime', 'AllTimeController@display');
 
 
-// Member Pages
-Route::get('/member', [MembersController::class, 'member'])->name('member');
-Route::get('/memberprofile', [MembersController::class, 'memberProfile'])->name('memberprofile');
-Route::get('/subscriptions', [MembersController::class, 'subscriptions'])->name('subscriptions');
-Route::get('/orders', [MembersController::class, 'orders'])->name('orders');
-Route::get('/memberships', [MembersController::class, 'memberships'])->name('memberships');
-Route::get('/promo', [MembersController::class, 'promo'])->name('promo');
-Route::get('/token', [MembersController::class, 'token'])->name('token');
-Route::post('/profile/update', [MembersController::class, 'update'])->name('profile.update');
+// Member Pages (User privilege dashboard)
+Route::middleware('auth')->group(function () {
+    Route::get('/member', [MembersController::class, 'member'])->name('member');
+    Route::get('/memberprofile', [MembersController::class, 'memberProfile'])->name('memberprofile');
+    Route::get('/subscriptions', [MembersController::class, 'subscriptions'])->name('subscriptions');
+    Route::get('/orders', [MembersController::class, 'orders'])->name('orders');
+    Route::get('/memberships', [MembersController::class, 'memberships'])->name('memberships');
+    Route::get('/promo', [MembersController::class, 'promo'])->name('promo');
+    Route::get('/token', [MembersController::class, 'token'])->name('token');
+    Route::post('/profile/update', [MembersController::class, 'update'])->name('profile.update');
+});
+
+Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-center.')->group(function () {
+    Route::post('/subscribe', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->name('subscribe');
+    Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])->name('tokens');
+    Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');
+});
 
 
 
