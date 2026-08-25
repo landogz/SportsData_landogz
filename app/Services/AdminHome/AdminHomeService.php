@@ -77,7 +77,7 @@ class AdminHomeService
                 'meta' => $users['admins'] . ' admin · ' . $users['members'] . ' member',
                 'icon' => 'bi-people',
                 'tone' => 'navy',
-                'url' => $this->routeOrNull('users.index'),
+                'url' => $this->usersUrl(),
                 'alert' => false,
                 'bar' => ['admin' => $adminPct, 'member' => $memberPct],
             ],
@@ -87,7 +87,7 @@ class AdminHomeService
                 'meta' => 'live subscriptions',
                 'icon' => 'bi-shield-check',
                 'tone' => 'green',
-                'url' => $this->routeOrNull('users.index'),
+                'url' => $this->usersUrl('active', 'user'),
                 'alert' => false,
             ],
             [
@@ -96,7 +96,7 @@ class AdminHomeService
                 'meta' => $subs['none'] . ' members with no plan',
                 'icon' => 'bi-exclamation-triangle',
                 'tone' => 'orange',
-                'url' => $this->routeOrNull('users.index'),
+                'url' => $this->usersUrl('expired', 'user'),
                 'alert' => $subs['expired'] > 0,
             ],
             [
@@ -105,7 +105,7 @@ class AdminHomeService
                 'meta' => number_format($orders['total']) . ' all-time',
                 'icon' => 'bi-receipt',
                 'tone' => 'orange',
-                'url' => $this->routeOrNull('users.index'),
+                'url' => $this->usersUrl(),
                 'alert' => false,
             ],
             [
@@ -114,7 +114,7 @@ class AdminHomeService
                 'meta' => 'across all accounts',
                 'icon' => 'bi-clock-history',
                 'tone' => 'blue',
-                'url' => $this->routeOrNull('users.index'),
+                'url' => $this->usersUrl('logged24h'),
                 'alert' => false,
             ],
             [
@@ -144,7 +144,7 @@ class AdminHomeService
                 'level' => 'danger',
                 'title' => $subs['expired'] . ' expired membership' . ($subs['expired'] === 1 ? '' : 's'),
                 'body' => 'Open User Accounts and filter members whose plan has lapsed.',
-                'href' => $this->routeOrNull('users.index'),
+                'href' => $this->usersUrl('expired', 'user'),
                 'cta' => 'Review accounts',
             ];
         }
@@ -154,7 +154,7 @@ class AdminHomeService
                 'level' => 'warn',
                 'title' => $subs['none'] . ' member' . ($subs['none'] === 1 ? '' : 's') . ' with no plan',
                 'body' => 'They can still log in, but have no active gateway subscription.',
-                'href' => $this->routeOrNull('users.index'),
+                'href' => $this->usersUrl('none', 'user'),
                 'cta' => 'User Accounts',
             ];
         }
@@ -425,6 +425,29 @@ class AdminHomeService
         }
         try {
             return route($name);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    private function usersUrl(?string $focus = null, ?string $type = null): ?string
+    {
+        if (!Route::has('users.index')) {
+            return null;
+        }
+
+        $query = [];
+        if ($type !== null && $type !== '') {
+            $query['type'] = $type;
+        }
+        if ($focus !== null && $focus !== '') {
+            $query['focus'] = $focus;
+        }
+
+        try {
+            return $query === []
+                ? route('users.index')
+                : route('users.index', $query);
         } catch (\Throwable $e) {
             return null;
         }

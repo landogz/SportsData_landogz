@@ -46,10 +46,119 @@
 
     var state = {
       type: 'all',
+      focus: '',
       ctxRow: null,
       mode: 'create',
       selected: {},
     };
+
+    var PLAN_FOCUSES = { active: true, expired: true, none: true };
+
+    function parseBootParams() {
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        var type = String(params.get('type') || 'all').toLowerCase();
+        if (type === 'admins') type = 'admin';
+        if (type === 'users') type = 'user';
+        if (type !== 'admin' && type !== 'user') type = 'all';
+        var focus = String(params.get('focus') || '').toLowerCase();
+        if (['active', 'expired', 'none', 'logged24h'].indexOf(focus) === -1) focus = '';
+        if (PLAN_FOCUSES[focus]) type = 'user';
+        state.type = type;
+        state.focus = focus;
+      } catch (e) {
+        state.type = 'all';
+        state.focus = '';
+      }
+    }
+
+    function syncUrl() {
+      try {
+        var params = new URLSearchParams();
+        if (state.type && state.type !== 'all') params.set('type', state.type);
+        if (state.focus) params.set('focus', state.focus);
+        var qs = params.toString();
+        var next = window.location.pathname + (qs ? '?' + qs : '');
+        if (next !== window.location.pathname + window.location.search) {
+          window.history.replaceState({}, '', next);
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function setTypeUi(type) {
+      state.type = type || 'all';
+      root.querySelectorAll('[data-users-type]').forEach(function (b) {
+        var on = b.getAttribute('data-users-type') === state.type;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    function setFocusUi(focus) {
+      state.focus = focus || '';
+      if (PLAN_FOCUSES[state.focus]) {
+        setTypeUi('user');
+      }
+      root.querySelectorAll('[data-users-focus]').forEach(function (b) {
+        var val = b.getAttribute('data-users-focus') || '';
+        var on = val === state.focus;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function planBadge(row) {
+      var status = row.plan_status || 'none';
+      if (status === '—' || status === 'na') {
+        return '<span class="users-plan-badge is-na" aria-hidden="true">—</span>';
+      }
+      var cls = 'is-none';
+      var label = 'None';
+      var focus = 'none';
+      if (status === 'active') {
+        cls = 'is-active';
+        label = (row.subscription_plan && row.subscription_plan !== '—')
+          ? String(row.subscription_plan)
+          : 'Active';
+        focus = 'active';
+      } else if (status === 'expired') {
+        cls = 'is-expired';
+        label = 'Expired';
+        focus = 'expired';
+      }
+      return (
+        '<button type="button" class="users-plan-badge ' + cls + '" data-users-set-focus="' + focus + '"' +
+        ' title="Filter: ' + esc(focus) + '" aria-label="Filter by ' + esc(label) + ' plan">' +
+          esc(label) +
+        '</button>'
+      );
+    }
+
+    function relativeLogin(raw, absolute) {
+      if (!raw) {
+        return '<span class="users-rel-muted" title="Never">Never</span>';
+      }
+      var then = Date.parse(raw);
+      if (!then || isNaN(then)) {
+        return esc(absolute || 'Never');
+      }
+      var diff = Math.max(0, Date.now() - then);
+      var sec = Math.floor(diff / 1000);
+      var label;
+      if (sec < 60) label = 'just now';
+      else if (sec < 3600) label = Math.floor(sec / 60) + 'm ago';
+      else if (sec < 86400) label = Math.floor(sec / 3600) + 'h ago';
+      else if (sec < 86400 * 7) label = Math.floor(sec / 86400) + 'd ago';
+      else if (sec < 86400 * 30) label = Math.floor(sec / (86400 * 7)) + 'w ago';
+      else label = absolute || new Date(then).toLocaleDateString();
+      var tip = absolute || raw;
+      return '<span title="' + esc(tip) + '">' + esc(label) + '</span>';
+    }
+
+    parseBootParams();
+    setTypeUi(state.type);
+    setFocusUi(state.focus);
+    syncUrl();
 
     var searchInput = root.querySelector('[data-users-search]');
     var bulkBar = root.querySelector('[data-users-bulk-bar]');
@@ -293,10 +402,19 @@
       pageLength: 25,
       lengthMenu: [10, 25, 50, 100],
       order: [[1, 'desc']],
+      // Lower responsivePriority = kept longer when space is tight.
       columnDefs: [
-        { orderable: false, targets: [0, 8] },
-        { searchable: false, targets: [0, 8] },
-        { className: 'text-center', targets: [0] },
+        { orderable: false, searchable: false, targets: [0, 9] },
+        { targets: 0, responsivePriority: 1, className: 'text-center' },
+        { targets: 2, responsivePriority: 1 },
+        { targets: 3, responsivePriority: 2 },
+        { targets: 4, responsivePriority: 2 },
+        { targets: 9, responsivePriority: 1, className: 'users-col-actions text-center' },
+        { targets: 7, responsivePriority: 3 },
+        { targets: 5, responsivePriority: 5 },
+        { targets: 1, responsivePriority: 6 },
+        { targets: 6, responsivePriority: 7 },
+        { targets: 8, responsivePriority: 8 },
       ],
       responsive: true,
       ajax: {
@@ -305,6 +423,7 @@
         headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' },
         data: function (d) {
           d.type = state.type;
+          d.focus = state.focus || '';
           d.search = { value: searchInput ? searchInput.value.trim() : '' };
         },
         error: function () {
@@ -331,7 +450,6 @@
             return personCell(row);
           },
         },
-        { data: 'email' },
         {
           data: 'privilege',
           orderable: true,
@@ -340,16 +458,32 @@
             return badgeCell(row);
           },
         },
+        {
+          data: 'subscription_plan',
+          orderable: true,
+          render: function (data, type, row) {
+            if (type !== 'display') return data || '';
+            return planBadge(row);
+          },
+        },
+        {
+          data: 'subscription_expires_at',
+          orderable: true,
+          render: function (data, type, row) {
+            if (type !== 'display') return row.subscription_expires_at_raw || data || '';
+            if (!data || data === '—') {
+              return '<span class="users-rel-muted">—</span>';
+            }
+            return esc(data);
+          },
+        },
         { data: 'ip_address' },
         {
           data: 'last_login_at',
           orderable: true,
           render: function (data, type, row) {
             if (type !== 'display') return row.last_login_at_raw || data || '';
-            if (!data || data === 'Never') {
-              return '<span style="color:#94a3b8;font-weight:600;">Never</span>';
-            }
-            return esc(data);
+            return relativeLogin(row.last_login_at_raw, data);
           },
         },
         { data: 'created_at' },
@@ -357,6 +491,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'users-col-actions',
           render: function (data, type, row) {
             if (type !== 'display') return data || '';
             return actionsCell(row);
@@ -364,10 +499,16 @@
         },
       ],
       createdRow: function (row, data) {
+        row.classList.add('users-row');
         row.setAttribute('data-id', data.id || '');
         row.setAttribute('data-name', data.name || '');
         row.setAttribute('data-email', data.email || '');
         row.setAttribute('data-privilege', data.privilege || '');
+        var status = data.plan_status || 'none';
+        if (status === 'active') row.classList.add('is-plan-active');
+        else if (status === 'expired') row.classList.add('is-plan-expired');
+        else if (status === 'none') row.classList.add('is-plan-none');
+        else row.classList.add('is-plan-na');
         if (state.selected[String(data.id)]) {
           row.classList.add('is-selected');
         }
@@ -509,12 +650,23 @@
 
     root.querySelectorAll('[data-users-type]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.type = btn.getAttribute('data-users-type') || 'all';
-        root.querySelectorAll('[data-users-type]').forEach(function (b) {
-          var on = b === btn;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
+        var next = btn.getAttribute('data-users-type') || 'all';
+        // Leaving Users tab clears plan-only focuses so filters stay coherent.
+        if (next !== 'user' && PLAN_FOCUSES[state.focus]) {
+          state.focus = '';
+          setFocusUi('');
+        }
+        setTypeUi(next);
+        syncUrl();
+        reloadTable(false);
+      });
+    });
+
+    root.querySelectorAll('[data-users-focus]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-users-focus') || '';
+        setFocusUi(next);
+        syncUrl();
         reloadTable(false);
       });
     });
@@ -527,12 +679,9 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (searchInput) searchInput.value = '';
-        state.type = 'all';
-        root.querySelectorAll('[data-users-type]').forEach(function (b) {
-          var on = b.getAttribute('data-users-type') === 'all';
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
+        setTypeUi('all');
+        setFocusUi('');
+        syncUrl();
         clearSelection();
         reloadTable(false);
       });
@@ -588,6 +737,37 @@
       e.stopPropagation();
       var id = this.getAttribute('data-id');
       handleAction(this.getAttribute('data-users-action'), rowById(id));
+    });
+
+    $table.on('click', '[data-users-set-focus]', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var next = this.getAttribute('data-users-set-focus') || '';
+      if (['active', 'expired', 'none'].indexOf(next) === -1) return;
+      setFocusUi(next);
+      syncUrl();
+      reloadTable(false);
+    });
+
+    $table.on('click', 'tbody tr.users-row', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.closest && (
+        t.closest('[data-users-action]') ||
+        t.closest('[data-users-set-focus]') ||
+        t.closest('[data-users-row-check]') ||
+        t.closest('.users-check-wrap') ||
+        t.closest('.users-actions') ||
+        t.closest('a') ||
+        t.closest('.dtr-control')
+      )) {
+        return;
+      }
+      // Ignore child detail rows injected by Responsive.
+      if (this.classList.contains('child')) return;
+      var id = this.getAttribute('data-id');
+      if (!id) return;
+      handleAction('view', rowById(id));
     });
 
     $table.on('contextmenu', 'tbody tr', function (e) {

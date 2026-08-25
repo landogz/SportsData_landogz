@@ -29,7 +29,13 @@ class UsersController extends Controller
 
     public function datatable(Request $request): JsonResponse
     {
-        return response()->json($this->service->datatable($request->all()));
+        $params = $request->all();
+        $focus = strtolower(trim((string) $request->input('focus', '')));
+        $params['focus'] = in_array($focus, ['active', 'expired', 'none', 'logged24h'], true)
+            ? $focus
+            : '';
+
+        return response()->json($this->service->datatable($params));
     }
 
     public function show(int $id): JsonResponse

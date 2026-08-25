@@ -87,6 +87,37 @@
   .users-tab.active{background:var(--u-ink);border-color:var(--u-ink);color:#fff}
   .users-tab[data-type="admin"].active{background:var(--u-ok);border-color:var(--u-ok)}
   .users-tab[data-type="user"].active{background:var(--u-user);border-color:var(--u-user)}
+  .users-focus{
+    display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 0;align-items:center;
+  }
+  .users-focus-label{
+    font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--u-muted);margin:0 .15rem 0 0;width:100%;
+  }
+  @media (min-width:640px){
+    .users-focus-label{width:auto}
+  }
+  .users-chip{
+    appearance:none;border:1px solid var(--u-line);background:#fff;color:#475569;
+    border-radius:999px;padding:.45rem .9rem;min-height:44px;font-size:.8rem;font-weight:700;
+    cursor:pointer;transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .users-chip:hover{border-color:var(--u-accent);color:var(--u-accent)}
+  .users-chip.is-active{background:#fff7f2;border-color:var(--u-accent);color:var(--u-accent)}
+  .users-plan-badge{
+    appearance:none;display:inline-flex;align-items:center;justify-content:center;
+    min-height:32px;padding:.2rem .65rem;border-radius:999px;border:1px solid transparent;
+    font-size:.72rem;font-weight:800;letter-spacing:.02em;cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;background:#f8fafc;color:#94a3b8;
+  }
+  .users-plan-badge:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(11,37,69,.08)}
+  .users-plan-badge.is-active{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+  .users-plan-badge.is-expired{background:#fff7f2;color:#c2410c;border-color:#fed7aa}
+  .users-plan-badge.is-none{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+  .users-plan-badge.is-na{
+    background:#f8fafc;color:#94a3b8;border-color:#e2e8f0;cursor:default;pointer-events:none;
+  }
+  .users-rel-muted{color:#94a3b8;font-weight:600}
   .users-toolbar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:flex-end;margin-bottom:1rem}
   .users-field{display:flex;flex-direction:column;gap:.3rem;min-width:0;flex:1 1 160px}
   .users-field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--u-muted)}
@@ -129,12 +160,27 @@
   }
   #usersTable tbody tr.is-selected{background:#fff7f2!important}
   #usersTable tbody tr.is-selected:hover{background:#ffedd5!important}
-  .users-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+  #usersTable tbody tr.users-row{cursor:pointer;border-left:3px solid transparent;transition:background .15s ease, border-color .15s ease}
+  #usersTable tbody tr.users-row:hover{background:#f8fafc!important}
+  #usersTable tbody tr.users-row.is-plan-active{border-left-color:#047857;background:linear-gradient(90deg,rgba(4,120,87,.04),transparent 28%)}
+  #usersTable tbody tr.users-row.is-plan-expired{border-left-color:#c2410c;background:linear-gradient(90deg,rgba(194,65,12,.05),transparent 28%)}
+  #usersTable tbody tr.users-row.is-plan-none{border-left-color:#cbd5e1}
+  #usersTable tbody tr.users-row.is-plan-na{border-left-color:transparent}
+  .users-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;position:relative}
   #usersTable{width:100%!important;font-size:13px}
-  #usersTable th,#usersTable td{vertical-align:middle;white-space:nowrap}
+  #usersTable th,#usersTable td{vertical-align:middle;white-space:nowrap;padding:.55rem .65rem}
   #usersTable thead th{
     font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--u-muted);font-weight:700;border-bottom-width:1px;
   }
+  #usersTable th.users-col-actions,
+  #usersTable td.users-col-actions{
+    position:sticky;right:0;z-index:2;background:#fff;
+    box-shadow:-6px 0 10px -8px rgba(11,37,69,.25);
+  }
+  #usersTable thead th.users-col-actions{z-index:3;background:#fff}
+  #usersTable tbody tr.is-selected td.users-col-actions{background:#fff7f2}
+  #usersTable tbody tr.is-selected:hover td.users-col-actions{background:#ffedd5}
+  #usersTable tbody tr.users-row:hover td.users-col-actions{background:#f8fafc}
   .users-person{display:flex;align-items:center;gap:.7rem;min-width:0}
   .users-avatar{
     width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
@@ -153,11 +199,24 @@
   .users-actions{display:flex;gap:.35rem;flex-wrap:nowrap}
   .users-icon-btn{
     appearance:none;border:1px solid var(--u-line);background:#fff;color:var(--u-ink);
-    width:40px;height:40px;border-radius:10px;display:inline-grid;place-items:center;cursor:pointer;
+    width:44px;height:44px;border-radius:10px;display:inline-grid;place-items:center;cursor:pointer;
     transition:background .15s ease, border-color .15s ease, color .15s ease;
   }
   .users-icon-btn:hover,.users-icon-btn:focus{background:#fff7f2;border-color:var(--u-accent);color:var(--u-accent);outline:none}
   .users-icon-btn.is-danger:hover,.users-icon-btn.is-danger:focus{background:#fef2f2;border-color:#ef4444;color:#dc2626}
+  /* DataTables responsive child detail */
+  #usersTable tbody tr.child td{white-space:normal;background:#f8fafc;padding:.75rem .9rem}
+  #usersTable tbody tr.child ul.dtr-details{
+    display:grid;grid-template-columns:1fr;gap:.45rem;width:100%;margin:0;padding:0;list-style:none;
+  }
+  #usersTable tbody tr.child ul.dtr-details > li{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem .75rem;
+    padding:.45rem .55rem;border:1px solid #e2e8f0;border-radius:10px;background:#fff;
+  }
+  #usersTable tbody tr.child ul.dtr-details .dtr-title{
+    font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--u-muted);
+  }
+  #usersTable tbody tr.child ul.dtr-details .dtr-data{font-size:.84rem;font-weight:600;color:var(--u-ink);text-align:right}
   #usersContextMenu{
     position:fixed;z-index:2000;min-width:170px;display:none;
     background:#fff;border:1px solid var(--u-line);border-radius:12px;
@@ -275,6 +334,14 @@
           <button type="button" class="users-tab" data-users-type="admin" data-type="admin" role="tab" aria-selected="false">Admins</button>
           <button type="button" class="users-tab" data-users-type="user" data-type="user" role="tab" aria-selected="false">Users</button>
         </div>
+        <div class="users-focus" role="group" aria-label="Filter by plan or login">
+          <span class="users-focus-label">Focus</span>
+          <button type="button" class="users-chip is-active" data-users-focus="" aria-pressed="true">All plans</button>
+          <button type="button" class="users-chip" data-users-focus="active" aria-pressed="false">Active</button>
+          <button type="button" class="users-chip" data-users-focus="expired" aria-pressed="false">Expired</button>
+          <button type="button" class="users-chip" data-users-focus="none" aria-pressed="false">No plan</button>
+          <button type="button" class="users-chip" data-users-focus="logged24h" aria-pressed="false">Logged in 24h</button>
+        </div>
       </div>
       <button type="button" class="users-btn users-btn-primary" data-users-create>
         <i class="bi bi-plus-lg" aria-hidden="true"></i>
@@ -316,12 +383,13 @@
             </th>
             <th>ID</th>
             <th>Account</th>
-            <th>Email</th>
             <th>Privilege</th>
+            <th>Plan</th>
+            <th>Expires</th>
             <th>IP</th>
             <th>Last login</th>
             <th>Joined</th>
-            <th>Actions</th>
+            <th class="users-col-actions">Actions</th>
           </tr>
         </thead>
       </table>

@@ -220,17 +220,6 @@ class UsersService
      */
     private function transform(User $user): array
     {
-        $isAdmin = $user->privilege !== self::PRIVILEGE_USER;
-
-        return [
-            'id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-            'privilege' => $isAdmin ? self::PRIVILEGE_ADMIN : self::PRIVILEGE_USER,
-            'is_admin' => $isAdmin,
-            'ip_address' => $user->ip_address,
-            'last_login_at' => optional($user->last_login_at)->toIso8601String(),
-            'created_at' => optional($user->created_at)->toIso8601String(),
-        ];
+        return $this->repository->transformRow($user);
     }
 }

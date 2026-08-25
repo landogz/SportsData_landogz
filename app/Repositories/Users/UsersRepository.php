@@ -99,12 +99,19 @@ class UsersRepository
 
         $search = trim((string) data_get($params, 'search.value', ''));
         $type = strtolower(trim((string) ($params['type'] ?? 'all')));
+        $focus = $this->normalizeFocus((string) ($params['focus'] ?? ''));
+
+        // Plan focuses are member-only; force User type to match Admin Home KPIs.
+        if (in_array($focus, ['active', 'expired', 'none'], true)) {
+            $type = 'user';
+        }
 
         $base = $this->query();
         $recordsTotal = (clone $base)->count();
 
         $filtered = clone $base;
         $this->applyTypeFilter($filtered, $type);
+        $this->applyFocusFilter($filtered, $focus);
 
         if ($search !== '') {
             $like = '%' . str_replace(['%', '_'], ['\\%', '\\_'], $search) . '%';
@@ -112,7 +119,8 @@ class UsersRepository
                 $q->where('name', 'like', $like)
                     ->orWhere('email', 'like', $like)
                     ->orWhere('privilege', 'like', $like)
-                    ->orWhere('ip_address', 'like', $like);
+                    ->orWhere('ip_address', 'like', $like)
+                    ->orWhere('subscription_plan', 'like', $like);
             });
         }
 
@@ -120,7 +128,19 @@ class UsersRepository
 
         $orderCol = (int) data_get($params, 'order.0.column', 0);
         $orderDir = strtolower((string) data_get($params, 'order.0.dir', 'desc')) === 'asc' ? 'asc' : 'desc';
-        $columns = ['id', 'id', 'name', 'email', 'privilege', 'ip_address', 'last_login_at', 'created_at', 'id'];
+        // Checkbox, ID, Account, Privilege, Plan, Expires, IP, Last login, Joined, Actions
+        $columns = [
+            'id',
+            'id',
+            'name',
+            'privilege',
+            'subscription_plan',
+            'subscription_expires_at',
+            'ip_address',
+            'last_login_at',
+            'created_at',
+            'id',
+        ];
         $orderBy = $columns[$orderCol] ?? 'id';
 
         $rows = $filtered
@@ -130,24 +150,7 @@ class UsersRepository
             ->get();
 
         $data = $rows->map(function (User $user) {
-            $isAdmin = $user->privilege !== 'User';
-
-            return [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'privilege' => $isAdmin ? 'Admin' : 'User',
-                'privilege_raw' => (string) ($user->privilege ?? ''),
-                'is_admin' => $isAdmin,
-                'ip_address' => $user->ip_address ?: '—',
-                'last_login_at' => $user->last_login_at
-                    ? $user->last_login_at->timezone(config('app.timezone'))->format('M j, Y g:i A')
-                    : 'Never',
-                'last_login_at_raw' => optional($user->last_login_at)->toIso8601String(),
-                'created_at' => optional($user->created_at)->format('M j, Y'),
-                'created_at_raw' => optional($user->created_at)->toIso8601String(),
-                'initials' => $this->initials($user->name),
-            ];
+            return $this->transformRow($user);
         })->all();
 
         return [
@@ -156,6 +159,48 @@ class UsersRepository
             'recordsFiltered' => $recordsFiltered,
             'data' => $data,
         ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function transformRow(User $user): array
+    {
+        $isAdmin = $user->privilege !== 'User';
+        $planStatus = $this->planStatus($user);
+
+        return [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'privilege' => $isAdmin ? 'Admin' : 'User',
+            'privilege_raw' => (string) ($user->privilege ?? ''),
+            'is_admin' => $isAdmin,
+            'ip_address' => $user->ip_address ?: '—',
+            'subscription_plan' => $isAdmin
+                ? '—'
+                : (filled($user->subscription_plan) ? (string) $user->subscription_plan : '—'),
+            'subscription_expires_at' => $user->subscription_expires_at
+                ? $user->subscription_expires_at->timezone(config('app.timezone'))->format('M j, Y g:i A')
+                : '—',
+            'subscription_expires_at_raw' => optional($user->subscription_expires_at)->toIso8601String(),
+            'plan_status' => $planStatus,
+            'last_login_at' => $user->last_login_at
+                ? $user->last_login_at->timezone(config('app.timezone'))->format('M j, Y g:i A')
+                : 'Never',
+            'last_login_at_raw' => optional($user->last_login_at)->toIso8601String(),
+            'created_at' => optional($user->created_at)->format('M j, Y'),
+            'created_at_raw' => optional($user->created_at)->toIso8601String(),
+            'initials' => $this->initials($user->name),
+        ];
+    }
+
+    private function normalizeFocus(string $focus): string
+    {
+        $focus = strtolower(trim($focus));
+        $allowed = ['active', 'expired', 'none', 'logged24h'];
+
+        return in_array($focus, $allowed, true) ? $focus : '';
     }
 
     private function applyTypeFilter(Builder $query, string $type): void
@@ -173,6 +218,70 @@ class UsersRepository
         if ($type === 'user' || $type === 'users') {
             $query->where('privilege', 'User');
         }
+    }
+
+    private function applyFocusFilter(Builder $query, string $focus): void
+    {
+        if ($focus === '') {
+            return;
+        }
+
+        $now = now();
+
+        if ($focus === 'logged24h') {
+            $query->where('last_login_at', '>=', $now->copy()->subDay());
+
+            return;
+        }
+
+        // active / expired / none — members only (type already forced to user)
+        if ($focus === 'active') {
+            $query->whereNotNull('subscription_plan')
+                ->where('subscription_plan', '<>', '')
+                ->where('subscription_expires_at', '>', $now);
+
+            return;
+        }
+
+        if ($focus === 'expired') {
+            $query->whereNotNull('subscription_expires_at')
+                ->where('subscription_expires_at', '<=', $now);
+
+            return;
+        }
+
+        if ($focus === 'none') {
+            // Match Admin Home: members who are neither active nor expired.
+            $query->where(function (Builder $q) use ($now) {
+                $q->where(function (Builder $inner) {
+                    $inner->whereNull('subscription_expires_at');
+                })->orWhere(function (Builder $inner) use ($now) {
+                    // Has future expiry but no plan → treat as none (rare)
+                    $inner->where('subscription_expires_at', '>', $now)
+                        ->where(function (Builder $p) {
+                            $p->whereNull('subscription_plan')
+                                ->orWhere('subscription_plan', '');
+                        });
+                });
+            });
+        }
+    }
+
+    private function planStatus(User $user): string
+    {
+        if ($user->privilege !== 'User') {
+            return '—';
+        }
+
+        $expires = $user->subscription_expires_at;
+        if ($expires && $expires->isFuture() && filled($user->subscription_plan)) {
+            return 'active';
+        }
+        if ($expires && $expires->isPast()) {
+            return 'expired';
+        }
+
+        return 'none';
     }
 
     private function initials(string $name): string
