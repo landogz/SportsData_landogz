@@ -24,7 +24,7 @@ class User extends Authenticatable
         'privilege',
         'image',
         'ip_address',
-
+        'last_login_at',
     ];
 
     /**
@@ -44,5 +44,6 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'last_login_at' => 'datetime',
     ];
 }

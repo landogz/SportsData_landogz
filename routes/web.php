@@ -862,6 +862,19 @@ Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']
 Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
 Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
 Route::get('/bobos', [BoboController::class, 'index'])->name('bobos.index')->middleware('auth');
+Route::get('/users', [\App\Http\Controllers\Users\UsersPageController::class, 'index'])
+    ->name('users.index')
+    ->middleware(['auth', 'admin']);
+Route::prefix('api/v1/users')->middleware(['auth', 'admin'])->name('api.v1.users.')->group(function () {
+    Route::get('/meta', [\App\Http\Controllers\Api\Users\UsersController::class, 'meta'])->name('meta');
+    Route::post('/datatable', [\App\Http\Controllers\Api\Users\UsersController::class, 'datatable'])->name('datatable');
+    Route::post('/bulk', [\App\Http\Controllers\Api\Users\UsersController::class, 'bulk'])->name('bulk');
+    Route::get('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'show'])->name('show')->whereNumber('id');
+    Route::post('/', [\App\Http\Controllers\Api\Users\UsersController::class, 'store'])->name('store');
+    Route::put('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'update'])->name('update')->whereNumber('id');
+    Route::delete('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'destroy'])->name('destroy')->whereNumber('id');
+});
+
 Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
     ->name('twominutes-4d.index')
     ->middleware('auth');

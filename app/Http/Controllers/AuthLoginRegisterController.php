@@ -61,11 +61,12 @@ class AuthLoginRegisterController extends Controller
             'password' => 'required|min:8|confirmed'
         ], $messages);
 
-        // Create the user
+        // Create the user (public registration is always a member / User privilege)
         User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'privilege' => 'User',
             'ip_address' => $request->ip(),
         ]);
 
@@ -118,8 +119,10 @@ class AuthLoginRegisterController extends Controller
                     $emailEntry->save();
                 }
             }
-            $redirectUrl = $user->privilege === 'User' ? route('home') : route('dashboard');
-            return redirect()->to($redirectUrl);
+            $fallback = $user->privilege === 'User' ? route('home') : route('dashboard');
+            $redirectUrl = $request->query('redirect') ?: $fallback;
+
+            return redirect()->to($this->safePostLoginRedirect($redirectUrl, $fallback));
         }
 
         return view('auth.login');
@@ -178,12 +181,17 @@ class AuthLoginRegisterController extends Controller
                 return redirect()->route('login')->with('error', 'Please log in first.');
             }
 
-            // Store latest login IP address
+            // Store latest login IP + timestamp
             $user->ip_address = $request->ip();
+            $user->last_login_at = now();
             $user->save();
 
             // Determine redirect URL (use provided redirect or fallback)
-            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('home') : route('dashboard'));
+            $fallback = $user->privilege === 'User' ? route('home') : route('dashboard');
+            $redirectUrl = $this->safePostLoginRedirect(
+                $request->input('redirect') ?: $fallback,
+                $fallback
+            );
             $response = null;
             if ($remember) {
                 // Create a cookie that lasts 30 days
@@ -728,5 +736,34 @@ $teamsData = DB::table('teams')
 
         return redirect()->route('change-password')
             ->withSuccess('Password changed successfully!');
+    }
+
+    /**
+     * Allow same-app absolute URLs or relative paths only (blocks open redirects).
+     */
+    private function safePostLoginRedirect(mixed $url, string $fallback): string
+    {
+        $url = trim((string) $url);
+        if ($url === '') {
+            return $fallback;
+        }
+
+        if (str_starts_with($url, '/') && ! str_starts_with($url, '//')) {
+            return $url;
+        }
+
+        $host = parse_url($url, PHP_URL_HOST);
+        $appHost = parse_url((string) config('app.url'), PHP_URL_HOST);
+        if ($host && $appHost && strcasecmp((string) $host, (string) $appHost) === 0) {
+            return $url;
+        }
+
+        // Also allow current request host (local XAMPP / sportsdata.com variants)
+        $reqHost = request()->getHost();
+        if ($host && $reqHost && strcasecmp((string) $host, (string) $reqHost) === 0) {
+            return $url;
+        }
+
+        return $fallback;
     }
 }
