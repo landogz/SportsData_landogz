@@ -1065,12 +1065,13 @@ $teamStats[$teamName] = $baseQuery
                 })
                 ->where('ue1.team_id', $teamId)
                 ->where('ue1.season', '2026')
+                ->whereRaw(\App\Support\Schedule\ProvisionalEvents::notSupersededSql('ue1'))
                 ->select([
                     DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                     DB::raw('COALESCE(ue1.ats_series,  "") as ats_series'),
                     DB::raw('COALESCE(ue1.game_no_mrt, "") as game_no_mrt'),
                     'ue1.team_id',
-                    'ue1.rvng',
+                    DB::raw(\App\Support\Schedule\ProvisionalEvents::rvngSelect('ue1')),
                     DB::raw('ue1.game_date as event_datetime_input'),
                 ])
                 ->orderBy('ue1.game_date', 'asc')
@@ -1090,6 +1091,7 @@ $teamStats[$teamName] = $baseQuery
                 ->leftJoin('scores', 'scores.event_id', '=', 'ue1.event_id')
                 ->where('ue1.team_id', $teamId)
                 ->where('ue1.season', '2026')
+                ->whereRaw(\App\Support\Schedule\ProvisionalEvents::notSupersededSql('ue1'))
                 ->select([
                     DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                     DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.su, "") END as straight_up_result'),
@@ -1124,7 +1126,7 @@ $teamStats[$teamName] = $baseQuery
                     DB::raw("'' as DF"),
                     DB::raw("'' as WLP"),
                     'ue1.team_id',
-                    'ue1.rvng',
+                    DB::raw(\App\Support\Schedule\ProvisionalEvents::rvngSelect('ue1')),
                     DB::raw('ue1.game_date as created_at'),
                 ])
                 ->orderBy('ue1.game_date', 'asc')

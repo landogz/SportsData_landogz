@@ -41,7 +41,13 @@ class ComputeRevengeFlags extends Command
                      ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
             })
             ->where('ue1.league', $league)
-            ->whereNotNull('ue1.event_id');
+            ->whereNotNull('ue1.event_id')
+            // Provisional fixtures are last season's pairings copied forward,
+            // not a known matchup, so there is no meeting for revenge to refer
+            // to. They are neither flagged nor shown one.
+            ->where(function ($q) {
+                $q->whereNull('ue1.is_provisional')->orWhere('ue1.is_provisional', '<>', 1);
+            });
 
         if ($seasonFilter) {
             $query->where('ue1.season', $seasonFilter);
@@ -66,6 +72,11 @@ class ComputeRevengeFlags extends Command
             })
             ->where('ue1.league', $league)
             ->whereIn('ue1.su', ['W', 'L'])
+            // A guessed fixture is not evidence of a past meeting either, so it
+            // must not become the "last meeting" another game reads.
+            ->where(function ($q) {
+                $q->whereNull('ue1.is_provisional')->orWhere('ue1.is_provisional', '<>', 1);
+            })
             ->orderBy('ue1.game_date')
             ->get([
                 'ue1.team_id',
@@ -141,8 +152,25 @@ class ComputeRevengeFlags extends Command
             }
         }
 
+        // Rows that became provisional after a value was stored, or that were
+        // flagged by an earlier run, would otherwise keep a code the loop above
+        // no longer maintains.
+        $clearedQuery = DB::table('upcoming_events')
+            ->where('league', $league)
+            ->where('is_provisional', 1)
+            ->where(function ($q) {
+                $q->whereNotNull('rvng')->where('rvng', '<>', '');
+            });
+
+        if ($seasonFilter) {
+            $clearedQuery->where('season', $seasonFilter);
+        }
+
+        $cleared = $clearedQuery->update(['rvng' => null]);
+
         $leagueName = $league === 1 ? 'NFL' : 'CFB';
-        $this->info("✅ {$leagueName}: updated {$updated} rows, {$skipped} already correct");
+        $this->info("✅ {$leagueName}: updated {$updated} rows, {$skipped} already correct"
+            .($cleared ? ", cleared {$cleared} provisional" : ''));
     }
 
     private function seasonDiff(?string $currentSeason, ?string $priorSeason): int
