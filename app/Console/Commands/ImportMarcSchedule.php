@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\DB;
 class ImportMarcSchedule extends Command
 {
     protected $signature = 'import:marc-schedule
-        {--file= : Path to the TSV}
+        {--file= : Path to the TSV; defaults to the copy in docs/samples}
         {--season=2026 : Season tag written on the rows}
         {--league=1 : 1 = NFL, 2 = CFB}
         {--write : Apply; without it the command only reports}';
@@ -50,12 +50,19 @@ class ImportMarcSchedule extends Command
         $season = (string) $this->option('season');
         $league = (int) $this->option('league');
 
-        $file = $this->option('file');
-        if (! $file || ! is_file($file)) {
-            $this->error('Pass --file=<path to the TSV>.');
+        // Default to the copies committed under docs/samples so the command
+        // works on a server without anyone having to upload a file first.
+        $file = $this->option('file') ?: base_path($league === 2
+            ? 'docs/samples/cfb-2026/CFB_2026Schedule.txt'
+            : 'docs/samples/nfl-2026/NFL_2026Schedule.txt');
+
+        if (! is_file($file)) {
+            $this->error("No schedule file at {$file}. Pass --file=/path/to.tsv");
 
             return self::FAILURE;
         }
+
+        $this->line('  reading '.$file);
 
         if ($league === 2) {
             return $this->handleCfb($file, $season, $write);
