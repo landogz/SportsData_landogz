@@ -231,7 +231,10 @@ class ImportMarcSchedule extends Command
             if (count($c) < 3) {
                 continue;
             }
-            $dates[strtoupper($c[0]).'|'.strtoupper($c[1])][] = $c[2];
+            $dates[strtoupper($c[0]).'|'.strtoupper($c[1])][] = [
+                'date' => $c[2],
+                'rvng' => strtoupper(trim($c[6] ?? '')),
+            ];
         }
 
         $rows = [];
@@ -252,7 +255,8 @@ class ImportMarcSchedule extends Command
                 continue;
             }
 
-            $date = array_shift($dates[$key]);
+            $entry = array_shift($dates[$key]);
+            $date = $entry['date'];
 
             $teamId = MarcTeamResolver::resolve($team);
             $foeId = MarcTeamResolver::resolve($foe);
@@ -274,6 +278,7 @@ class ImportMarcSchedule extends Command
                 'team_id' => $teamId,
                 'team_name' => (str_starts_with($site, 'H') ? '@ ' : '').$this->name($teamId),
                 'game_date' => $when,
+                'rvng' => $entry['rvng'] !== '' ? $entry['rvng'] : null,
                 'event_id' => $this->syntheticEventId($when, $teamId, $foeId),
             ];
         }
@@ -309,7 +314,7 @@ class ImportMarcSchedule extends Command
                     'game_date' => $r['game_date'],
                     'season' => $season,
                     'league' => 2,
-                    'rvng' => null,
+                    'rvng' => $r['rvng'],
                     'is_manual' => 1,
                     'is_provisional' => 0,
                     'created_at' => now(),
@@ -318,7 +323,7 @@ class ImportMarcSchedule extends Command
             }
         });
 
-        $this->info(sprintf('Imported %d CFB rows for %s, RVNG left blank.', count($rows), $season));
+        $this->info(sprintf('Imported %d CFB rows for %s.', count($rows), $season));
 
         return self::SUCCESS;
     }
