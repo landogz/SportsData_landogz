@@ -39,6 +39,33 @@ class ProvisionalEvents
     }
 
     /**
+     * SQL predicate keeping one provisional fixture per team per week.
+     *
+     * The prior-season fill can emit a week twice — a team that played the
+     * same opponent home and away last season yields both legs on one 2026
+     * date, disagreeing about who is home. A card then shows "@Denver" and
+     * "Denver" together, or Washington twice. Only the lowest event_id in the
+     * week survives; the id is stable, so the choice does not move between
+     * renders. Which leg is kept is arbitrary because both are a guess.
+     */
+    public static function dedupedSql(string $alias = 'ue1'): string
+    {
+        $days = self::SUPERSEDE_WINDOW_DAYS;
+
+        return "(COALESCE({$alias}.is_provisional, 0) <> 1 OR {$alias}.event_id = (
+                    SELECT MIN(dupe.event_id)
+                    FROM upcoming_events AS dupe
+                    WHERE dupe.team_id = {$alias}.team_id
+                      AND dupe.season  = {$alias}.season
+                      AND dupe.league  = {$alias}.league
+                      AND COALESCE(dupe.is_provisional, 0) = 1
+                      AND dupe.game_date BETWEEN
+                            DATE_SUB({$alias}.game_date, INTERVAL {$days} DAY)
+                        AND DATE_ADD({$alias}.game_date, INTERVAL {$days} DAY)
+                ))";
+    }
+
+    /**
      * SQL predicate keeping a row only if it is real, or provisional with no
      * real fixture for the same team in the same week.
      */
