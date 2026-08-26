@@ -1103,7 +1103,8 @@ $teamStats[$teamName] = $baseQuery
                     DB::raw('COALESCE(ue1.line,   "") as game_line'),
                     DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.ou, "") END as over_under_result'),
                     // Pre-game (and in-play): site/fav-dog code only (HF/HD/RF/
-                    // RD), derived from ue1's own team_name prefix ('@ ' = HOME)
+                    // RD), derived from ue1's own team_name prefix ('@ ' = ROAD,
+                    // matching the feed: "DALLAS" hosts, "@ Seattle" visits)
                     // and the line's sign. Finished: the stored role, which
                     // carries the result letter.
                     DB::raw('CASE
@@ -1116,7 +1117,7 @@ $teamStats[$teamName] = $baseQuery
                                 ELSE COALESCE(ue1.role, "")
                             END
                         ELSE CONCAT(
-                            CASE WHEN LEFT(TRIM(COALESCE(ue1.team_name, "")), 2) = "@ " THEN "H" ELSE "R" END,
+                            CASE WHEN LEFT(TRIM(COALESCE(ue1.team_name, "")), 2) = "@ " THEN "R" ELSE "H" END,
                             /* No line yet (NULL/blank/whitespace) or a line of 0
                                both read as a pick em. */
                             CASE
