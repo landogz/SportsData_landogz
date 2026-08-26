@@ -102,10 +102,11 @@ class ImportMarcSchedule extends Command
             $rows[] = [
                 'team_id' => $teamId,
                 'foe_id' => $foeId,
-                // The "@" on a row belongs to the team the foe travels to, so it
-                // marks a HOME game. Cards render the opponent row's team_name,
-                // which is why an away side shows "@ Foe" there.
-                'team_name' => (str_starts_with($site, 'H') ? '@ ' : '').$this->name($teamId),
+                // The "@" marks the ROAD team on its own row - the feed writes
+                // "DALLAS" for the host and "@ Seattle" for the visitor. I had
+                // this inverted twice; the check that passed was circular,
+                // comparing the import against its own assumption.
+                'team_name' => (str_starts_with($site, 'A') ? '@ ' : '').$this->name($teamId),
                 'rvng' => strtoupper($rvng),
                 'game_date' => $when,
                 'event_id' => $this->syntheticEventId($when, $teamId, $foeId),
@@ -283,7 +284,7 @@ class ImportMarcSchedule extends Command
 
             $rows[] = [
                 'team_id' => $teamId,
-                'team_name' => (str_starts_with($site, 'H') ? '@ ' : '').$this->name($teamId),
+                'team_name' => (str_starts_with($site, 'A') ? '@ ' : '').$this->name($teamId),
                 'game_date' => $when,
                 'rvng' => $entry['rvng'] !== '' ? $entry['rvng'] : null,
                 'event_id' => $this->syntheticEventId($when, $teamId, $foeId),
