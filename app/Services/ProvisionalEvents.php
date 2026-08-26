@@ -30,6 +30,25 @@ class ProvisionalEvents
     public const SUPERSEDE_WINDOW_DAYS = 4;
 
     /**
+     * SQL predicate hiding preseason fixtures for a league.
+     *
+     * Returns a no-op while config('staticdata.season_opens.<league>') is null,
+     * so the switch can ship dark and be turned on by editing config alone.
+     * Filtering rather than deleting is deliberate: the feed carries preseason,
+     * so deleted rows come back on the next sync.
+     */
+    public static function inSeasonSql(int $league, string $alias = 'ue1'): string
+    {
+        $opens = config('staticdata.season_opens.'.$league);
+
+        if (! $opens) {
+            return '1 = 1';
+        }
+
+        return "{$alias}.game_date >= '".addslashes($opens)."'";
+    }
+
+    /**
      * SQL for the rvng column that blanks it on provisional rows.
      */
     public static function rvngSelect(string $alias = 'ue1', string $as = 'rvng'): string
