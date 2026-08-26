@@ -469,12 +469,18 @@
       </li> -->
       @if(auth()->check() && auth()->user()->privilege != 'User')
       <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('dashboard') }}">
+          <i class="bi bi-speedometer2"></i>
+          <span>Admin Home</span>
+        </a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-nba" data-bs-toggle="collapse" href="#" aria-expanded="false">
           <i class="bi bi-layout-text-window-reverse"></i><span>NBA</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-nba" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
           <li>
-            <a class="nav-link collapsed" href="{{ route('dashboard') }}">
+            <a class="nav-link collapsed" href="{{ route('nba2mins.index') }}">
               <i class="bi bi-grid"></i>
               <span>NBA2Mins</span>
             </a>
@@ -796,6 +802,12 @@
           <i class="bi bi-gear"></i><span>Settings</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-settings" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('users.index') }}">
+              <i class="bi bi-people"></i>
+              <span>User Accounts</span>
+            </a>
+          </li>
           <li>
             <a class="nav-link collapsed" href="{{ route('home.settings') }}">
               <i class="bi bi-house-door"></i>
@@ -1202,9 +1214,9 @@
         const routePatterns = [
             '/cfb4', '/cfbsettings', '/cfbsousettings', '/cbfgames',
             '/nfl4', '/nflsettings', '/nflsousettings', '/nflgames',
-            '/dashboard', '/sousettings', '/cbbsettings', '/cbbsousettings',
+            '/dashboard', '/nba2mins-admin', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
-            '/email-list', '/home-settings', '/email-sender',
+            '/email-list', '/home-settings', '/email-sender', '/users',
             '/bobos', '/twominutes-4d', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
         ];
 

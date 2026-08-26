@@ -24,7 +24,12 @@ class User extends Authenticatable
         'privilege',
         'image',
         'ip_address',
-
+        'last_login_at',
+        'subscription_plan',
+        'subscription_expires_at',
+        'tokens_purchased',
+        'tokens_bonus',
+        'tokens_makeup',
     ];
 
     /**
@@ -44,5 +49,21 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'last_login_at' => 'datetime',
+        'subscription_expires_at' => 'datetime',
     ];
+
+    public function hasActiveSubscription(): bool
+    {
+        return $this->subscription_expires_at
+            && $this->subscription_expires_at->isFuture()
+            && filled($this->subscription_plan);
+    }
+
+    public function tokensTotal(): int
+    {
+        return (int) $this->tokens_purchased
+            + (int) $this->tokens_bonus
+            + (int) $this->tokens_makeup;
+    }
 }

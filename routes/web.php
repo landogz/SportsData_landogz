@@ -274,26 +274,40 @@ Route::get('/cbb2minsouy', 'CFBmins@cbb2minsou1');
  Route::get('/alltime', 'AllTimeController@display');
 
 
-// Member Pages
-Route::get('/member', [MembersController::class, 'member'])->name('member');
-Route::get('/memberprofile', [MembersController::class, 'memberProfile'])->name('memberprofile');
-Route::get('/subscriptions', [MembersController::class, 'subscriptions'])->name('subscriptions');
-Route::get('/orders', [MembersController::class, 'orders'])->name('orders');
-Route::get('/memberships', [MembersController::class, 'memberships'])->name('memberships');
-Route::get('/promo', [MembersController::class, 'promo'])->name('promo');
-Route::get('/token', [MembersController::class, 'token'])->name('token');
-Route::post('/profile/update', [MembersController::class, 'update'])->name('profile.update');
+// Member Pages (User privilege dashboard)
+Route::middleware('auth')->group(function () {
+    Route::get('/member', [MembersController::class, 'member'])->name('member');
+    Route::get('/memberprofile', [MembersController::class, 'memberProfile'])->name('memberprofile');
+    Route::get('/subscriptions', [MembersController::class, 'subscriptions'])->name('subscriptions');
+    Route::get('/orders', [MembersController::class, 'orders'])->name('orders');
+    Route::get('/memberships', [MembersController::class, 'memberships'])->name('memberships');
+    Route::get('/promo', [MembersController::class, 'promo'])->name('promo');
+    Route::get('/token', [MembersController::class, 'token'])->name('token');
+    Route::post('/profile/update', [MembersController::class, 'update'])->name('profile.update');
+});
+
+Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-center.')->group(function () {
+    Route::post('/subscribe', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->name('subscribe');
+    Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])->name('tokens');
+    Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');
+});
 
 
 
 
+
+Route::get('/dashboard', [\App\Http\Controllers\AdminHome\AdminHomePageController::class, 'index'])
+    ->name('dashboard')
+    ->middleware(['auth', 'admin']);
+Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
+    ->name('nba2mins.index')
+    ->middleware(['auth', 'admin']);
 
 	Route::controller('AuthLoginRegisterController')->group(function() {
 	Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
-    Route::get('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
@@ -862,6 +876,19 @@ Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']
 Route::get('/home-settings', [AdminController::class, 'homeSettings'])->name('home.settings')->middleware('auth');
 Route::post('/home-settings/update', [AdminController::class, 'updateHomeSettings'])->name('home.settings.update')->middleware('auth');
 Route::get('/bobos', [BoboController::class, 'index'])->name('bobos.index')->middleware('auth');
+Route::get('/users', [\App\Http\Controllers\Users\UsersPageController::class, 'index'])
+    ->name('users.index')
+    ->middleware(['auth', 'admin']);
+Route::prefix('api/v1/users')->middleware(['auth', 'admin'])->name('api.v1.users.')->group(function () {
+    Route::get('/meta', [\App\Http\Controllers\Api\Users\UsersController::class, 'meta'])->name('meta');
+    Route::post('/datatable', [\App\Http\Controllers\Api\Users\UsersController::class, 'datatable'])->name('datatable');
+    Route::post('/bulk', [\App\Http\Controllers\Api\Users\UsersController::class, 'bulk'])->name('bulk');
+    Route::get('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'show'])->name('show')->whereNumber('id');
+    Route::post('/', [\App\Http\Controllers\Api\Users\UsersController::class, 'store'])->name('store');
+    Route::put('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'update'])->name('update')->whereNumber('id');
+    Route::delete('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'destroy'])->name('destroy')->whereNumber('id');
+});
+
 Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
     ->name('twominutes-4d.index')
     ->middleware('auth');

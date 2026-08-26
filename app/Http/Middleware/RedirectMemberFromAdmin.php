@@ -1,0 +1,145 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * Members (privilege === User) may use Member Center routes and public pages.
+ * Visiting admin / staff URLs redirects them to /member.
+ */
+class RedirectMemberFromAdmin
+{
+    /**
+     * Path prefixes (no leading slash) that are staff/admin only.
+     *
+     * @var array<int, string>
+     */
+    protected array $adminPrefixes = [
+        'dashboard',
+        'nba2mins-admin',
+        'sousettings',
+        'mlbsettings',
+        'nflsettings',
+        'cfbsettings',
+        'cbbsettings',
+        'nflsousettings',
+        'cfbsousettings',
+        'cbbsousettings',
+        'spotlight_alltime',
+        'twominutes_overall',
+        'fourcore_football',
+        'fourcore_nba',
+        'fourcore_cbb',
+        'sdxperts',
+        'alltime_nba',
+        'alltime_mlb',
+        'nba4',
+        'cbb4',
+        'nfl4',
+        'nfl4test',
+        'cfb4',
+        'wnba4',
+        'users',
+        'home-settings',
+        'email-list',
+        'email-sender',
+        'email-custom',
+        'bobos',
+        'twominutes-4d',
+        'romper-lobby-marquee-photos',
+        'header-wings',
+        'cfb-header-wings',
+        'cbfgames',
+        'cbfcurrentgames',
+        'cbfStore',
+        'cfb-ats-results',
+        'nflgames',
+        'nflcurrentgames',
+        'injuries',
+        'teams',
+        'insidescore',
+        'mailbox',
+        'blogs/list',
+        'blogs/create',
+        'blogs/edit',
+        'blogs/store',
+        'blogs/update',
+        'blogs/delete',
+        'blogs/media',
+        'mlb2026',
+        'mlb2mins-test',
+        'api/v1/users',
+        'api/v1/twominutes-4d',
+        'api/v1/bobos',
+        'api/v1/wnba4core',
+        'api/v1/mlb2026-admin',
+        'api/v1/mlb2026',
+        'fetchSettings',
+        'editSettings',
+        'updateSettings',
+        'fetchall',
+        'fetchAll',
+    ];
+
+    /**
+     * Exact paths members may always hit (in addition to public site pages).
+     *
+     * @var array<int, string>
+     */
+    protected array $memberExact = [
+        'member',
+        'memberprofile',
+        'subscriptions',
+        'orders',
+        'memberships',
+        'promo',
+        'token',
+        'profile/update',
+        'logout',
+        'change-password',
+        'login',
+        'register',
+        'store_user',
+        'authenticate',
+        'api/v1/member-center',
+    ];
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        $user = Auth::user();
+        if (!$user || $user->privilege !== 'User') {
+            return $next($request);
+        }
+
+        $path = trim($request->path(), '/');
+        if ($path === '') {
+            return $next($request);
+        }
+
+        foreach ($this->memberExact as $exact) {
+            if (strcasecmp($path, $exact) === 0 || str_starts_with($path, $exact . '/')) {
+                return $next($request);
+            }
+        }
+
+        foreach ($this->adminPrefixes as $prefix) {
+            if ($path === $prefix || str_starts_with($path, $prefix . '/')) {
+                if ($request->expectsJson() || $request->ajax()) {
+                    return response()->json([
+                        'status' => false,
+                        'message' => 'Member Center access only. Administrator pages are unavailable.',
+                        'errors' => [],
+                    ], 403);
+                }
+
+                return redirect()->route('member');
+            }
+        }
+
+        return $next($request);
+    }
+}
