@@ -30,6 +30,48 @@ class ProvisionalEvents
     public const SUPERSEDE_WINDOW_DAYS = 4;
 
     /**
+     * SQL for the opponent label shown in a card's SITE/FOE column.
+     *
+     * The "@" belongs to the road team on its own row: the feed stores
+     * "DALLAS" for the host and "@ Seattle" for the visitor. Taking the foe's
+     * label verbatim therefore leaks the foe's own marker, and reads as the
+     * opposite of the truth - a Dallas home game against Seattle rendered as
+     * "@ Seattle", i.e. Dallas away, while ROLE correctly said HFL.
+     *
+     * The prefix has to come from the card team's own row, so it is "@ Foe"
+     * only when this team is the visitor. That also makes SITE/FOE agree with
+     * ROLE, which is derived the same way.
+     */
+    public static function foeLabelSql(string $alias = 'ue1', string $foe = 'ue2'): string
+    {
+        return "CASE
+                    WHEN {$foe}.team_name IS NULL THEN 'TBD'
+                    WHEN {$alias}.team_name LIKE '@%'
+                        THEN CONCAT('@ ', TRIM(LEADING '@' FROM {$foe}.team_name))
+                    ELSE TRIM(LEADING '@' FROM {$foe}.team_name)
+                END as team_name";
+    }
+
+    /**
+     * SQL predicate hiding preseason fixtures for a league.
+     *
+     * Returns a no-op while config('staticdata.season_opens.<league>') is null,
+     * so the switch can ship dark and be turned on by editing config alone.
+     * Filtering rather than deleting is deliberate: the feed carries preseason,
+     * so deleted rows come back on the next sync.
+     */
+    public static function inSeasonSql(int $league, string $alias = 'ue1'): string
+    {
+        $opens = config('staticdata.season_opens.'.$league);
+
+        if (! $opens) {
+            return '1 = 1';
+        }
+
+        return "{$alias}.game_date >= '".addslashes($opens)."'";
+    }
+
+    /**
      * SQL for the rvng column that blanks it on provisional rows.
      */
     public static function rvngSelect(string $alias = 'ue1', string $as = 'rvng'): string

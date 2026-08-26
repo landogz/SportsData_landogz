@@ -873,8 +873,9 @@ $teamStats[$teamName] = $baseQuery
             ->where('ue1.season', '2026')
             ->whereRaw(\App\Services\ProvisionalEvents::notSupersededSql('ue1'))
             ->whereRaw(\App\Services\ProvisionalEvents::dedupedSql('ue1'))
+            ->whereRaw(\App\Services\ProvisionalEvents::inSeasonSql(2, 'ue1'))
             ->select([
-                DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
+                DB::raw(\App\Services\ProvisionalEvents::foeLabelSql('ue1', 'ue2')),
                 DB::raw('COALESCE(ue1.ats_series,  "") as ats_series'),
                 DB::raw('COALESCE(ue1.game_no_mrt, "") as game_no_mrt'),
                 'ue1.team_id',
@@ -898,8 +899,9 @@ $teamStats[$teamName] = $baseQuery
             ->where('ue1.season', '2026')
             ->whereRaw(\App\Services\ProvisionalEvents::notSupersededSql('ue1'))
             ->whereRaw(\App\Services\ProvisionalEvents::dedupedSql('ue1'))
+            ->whereRaw(\App\Services\ProvisionalEvents::inSeasonSql(2, 'ue1'))
             ->select([
-                DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
+                DB::raw(\App\Services\ProvisionalEvents::foeLabelSql('ue1', 'ue2')),
                 DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.su, "") END as straight_up_result'),
                 DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.pf_pa, "") END as points_summary'),
                 DB::raw('COALESCE(ue1.line,   "") as game_line'),
