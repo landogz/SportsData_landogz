@@ -34,11 +34,18 @@ class StoreUpcomingEvents extends Command
     /**
      * Columns refreshed on an existing row. Deliberately excludes id,
      * created_at and the manually maintained columns (is_manual, side,
-     * ats_series, game_no_mrt) so this sync never clobbers them.
+     * ats_series, game_no_mrt, rvng) so this sync never clobbers them.
+     *
+     * rvng belongs on that list even though it looks like feed data. The feed
+     * carries an rvng column but never fills it, so refreshing from it wrote
+     * blank over every code within five minutes of it being set - by Marc's
+     * import or by compute:revenge-flags alike. Feed fixtures kept losing
+     * their revenge codes while authored ones held theirs, which is what gave
+     * it away. New rows still take whatever the feed has on insert.
      */
     private const UPDATE_COLUMNS = [
         'team_name', 'su', 'pf_pa', 'line', 'ou', 'role',
-        'game_date', 'league', 'rvng', 'season', 'updated_at',
+        'game_date', 'league', 'season', 'updated_at',
     ];
 
     /**
