@@ -212,14 +212,15 @@ class StoreUpcomingEvents extends Command
                       OR (e.home_score = 0 AND e.away_score = 0)
                     THEN ''
 
-                    -- HOME team actually WON → reversed = L
-                    WHEN e.side = 'HOME' AND e.home_score > e.away_score THEN 'L'
-
-                    -- AWAY team actually WON → reversed = L
-                    WHEN e.side = 'AWAY' AND e.away_score > e.home_score THEN 'L'
-
-                    -- otherwise (team actually lost) → reversed = W
-                    ELSE 'W'
+                    -- This team won, so W. The rows used to be written from the
+                    -- opponent's point of view, which put every result on the
+                    -- wrong side: Pro-Football-Reference has Denver winning
+                    -- 18-15 at Houston, while our Denver row read a 15-18 home
+                    -- loss, which was Houston's game.
+                    WHEN e.side = 'HOME' AND e.home_score > e.away_score THEN 'W'
+                    WHEN e.side = 'AWAY' AND e.away_score > e.home_score THEN 'W'
+                    WHEN e.home_score = e.away_score THEN 'T'
+                    ELSE 'L'
                 END AS straight_up_result
             "),
 
@@ -227,8 +228,11 @@ class StoreUpcomingEvents extends Command
             DB::raw("
                 CASE
                     WHEN e.home_score IS NULL OR e.away_score IS NULL THEN ''
-                    WHEN e.side = 'HOME' THEN CONCAT(e.away_score, '-', e.home_score)
-                    WHEN e.side = 'AWAY' THEN CONCAT(e.home_score, '-', e.away_score)
+                    -- This team's score first, then the foe's. It was the other
+                    -- way round, which is why every scoreline read as its own
+                    -- mirror image against an outside record.
+                    WHEN e.side = 'HOME' THEN CONCAT(e.home_score, '-', e.away_score)
+                    WHEN e.side = 'AWAY' THEN CONCAT(e.away_score, '-', e.home_score)
                     ELSE ''
                 END AS points_summary
             "),
@@ -268,38 +272,37 @@ class StoreUpcomingEvents extends Command
             DB::raw("'' AS RH"),
             DB::raw("'' AS DF"),
 
-            // WLP
+            // WLP — the ROLE code, to Marc's rule:
+            //   1st  R away, H home
+            //   2nd  D when the line is < 0, F when > 0, P when 0 or blank
+            //   3rd  our score plus the line against the foe's: more is W,
+            //        less is L, equal is P
+            //
+            // Every letter but the second used to be written from the
+            // opponent's side, so an away winner showed as a home loss.
             DB::raw("
                 CASE
-                    WHEN (
-                        CONCAT(
-                            CASE WHEN e.side = 'AWAY' THEN 'H' ELSE 'R' END,
-                            CASE WHEN e.game > 0 THEN 'F' WHEN e.game < 0 THEN 'D' ELSE '' END,
-                            CASE
-                                WHEN e.side = 'HOME' AND (e.home_score - e.away_score + e.game) > 0 THEN 'L'
-                                WHEN e.side = 'AWAY' AND (e.away_score - e.home_score + e.game) > 0 THEN 'L'
-                                WHEN ABS(e.home_score - e.away_score + e.game) < 0.5 THEN 'P'
-                                ELSE 'W'
-                            END
-                        ) = 'RDW'
-                        AND (
-                            CASE
-                                WHEN (e.home_score + e.away_score) = 0 THEN ''
-                                WHEN e.side = 'HOME' AND e.home_score > e.away_score THEN 'L'
-                                WHEN e.side = 'AWAY' AND e.home_score < e.away_score THEN 'L'
-                                ELSE 'W'
-                            END
-                        ) = 'W'
-                    )
+                    WHEN e.home_score IS NULL OR e.away_score IS NULL THEN ''
+                    -- Away dog that covered and won outright keeps its own marker.
+                    WHEN e.side = 'AWAY'
+                        AND e.game < 0
+                        AND (e.away_score + e.game) > e.home_score
+                        AND e.away_score > e.home_score
                     THEN 'ADW'
                     ELSE CONCAT(
-                        CASE WHEN e.side = 'AWAY' THEN 'H' ELSE 'R' END,
-                        CASE WHEN e.game > 0 THEN 'F' WHEN e.game < 0 THEN 'D' ELSE '' END,
+                        CASE WHEN e.side = 'HOME' THEN 'H' ELSE 'R' END,
                         CASE
-                            WHEN e.side = 'HOME' AND (e.home_score - e.away_score + e.game) > 0 THEN 'L'
-                            WHEN e.side = 'AWAY' AND (e.away_score - e.home_score + e.game) > 0 THEN 'L'
-                            WHEN ABS(e.home_score - e.away_score + e.game) < 0.5 THEN 'P'
-                            ELSE 'W'
+                            WHEN e.game IS NULL OR TRIM(e.game) = '' THEN 'P'
+                            WHEN e.game < 0 THEN 'D'
+                            WHEN e.game > 0 THEN 'F'
+                            ELSE 'P'
+                        END,
+                        CASE
+                            WHEN e.side = 'HOME' AND (e.home_score + e.game) > e.away_score THEN 'W'
+                            WHEN e.side = 'HOME' AND (e.home_score + e.game) < e.away_score THEN 'L'
+                            WHEN e.side = 'AWAY' AND (e.away_score + e.game) > e.home_score THEN 'W'
+                            WHEN e.side = 'AWAY' AND (e.away_score + e.game) < e.home_score THEN 'L'
+                            ELSE 'P'
                         END
                     )
                 END AS WLP
