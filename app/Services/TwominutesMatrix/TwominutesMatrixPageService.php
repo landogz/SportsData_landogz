@@ -45,8 +45,13 @@ class TwominutesMatrixPageService
         $access['can_overall_search'] = $this->canOverallSearch($isMember);
         $access['is_premium'] = $access['can_overall_search'];
 
+        $header = is_array($page['header'] ?? null) ? $page['header'] : [];
+        // Matrix scoreboard stays at 0–0 until a dedicated season ledger is wired.
+        $header['season_wl'] = '0 · 0';
+
         return array_merge($page, [
             'access' => $access,
+            'header' => $header,
             'surface' => 'matrix',
             'board_type' => $boardType,
             'side' => $boardType, // legacy alias for older JS

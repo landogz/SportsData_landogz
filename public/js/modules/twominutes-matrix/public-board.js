@@ -1573,6 +1573,12 @@
 
     function load(sport, gameDate, boardType) {
       if (state.loading) return;
+      sport = String(sport || '').toLowerCase();
+      // MLB Matrix is the dedicated /mlb2026 board — leave 4D Matrix.
+      if (sport === 'mlb') {
+        window.location.href = '/mlb2026';
+        return;
+      }
       state.loading = true;
       state.sport = sport;
       if (gameDate != null) state.gameDate = gameDate;
