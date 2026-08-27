@@ -38,6 +38,20 @@
         padding: 3px 2px; font-size: 0.8rem;
     }
     .ats-pair { display: inline-flex; align-items: center; gap: 2px; }
+    /* ATS / SU / OU switcher, sat in the dark page banner */
+    .mode-tabs { display: flex; gap: 6px; margin-top: 10px; }
+    .mode-tab {
+        display: inline-block; padding: 5px 18px; border-radius: 4px;
+        font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em;
+        text-decoration: none; color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        transition: background 0.15s ease;
+    }
+    .mode-tab:hover { background: rgba(255, 255, 255, 0.22); color: #fff; text-decoration: none; }
+    .mode-tab.active { background: #fff; color: #12263f; border-color: #fff; }
+    .mode-note { margin: 8px 0 0; font-size: 0.85rem; opacity: 0.85; }
+    .mode-empty { opacity: 0.35; }
     .manual-badge {
         background: #ffc107; color: #000; border-radius: 4px; font-size: 0.65rem;
         padding: 1px 5px; margin-left: 4px; font-weight: 700;
@@ -54,13 +68,35 @@
                     <li class="breadcrumb-item active">NFL ATS Results vs Division Foes</li>
                 </ol>
             </nav>
-            @php($suMode = $suMode ?? false)
-            <h1>{{ $suMode ? 'NFL SU Results vs Division Foes' : 'NFL ATS Results vs Division Foes' }}</h1>
+            @php
+                $mode = $mode ?? 'ats';
+                $suMode = $mode === 'su';
+                $ouMode = $mode === 'ou';
+                $titles = [
+                    'ats' => 'NFL ATS Results vs Division Foes',
+                    'su'  => 'NFL SU Results vs Division Foes',
+                    'ou'  => 'NFL OU Results vs Division Foes',
+                ];
+                $tabs = [
+                    'ats' => ['label' => 'ATS', 'route' => 'nflAtsResults.divIndex'],
+                    'su'  => ['label' => 'SU',  'route' => 'nflSuResults.divIndex'],
+                    'ou'  => ['label' => 'OU',  'route' => 'nflOuResults.divIndex'],
+                ];
+            @endphp
+            <h1>{{ $titles[$mode] }}</h1>
+            <div class="mode-tabs">
+                @foreach($tabs as $key => $tab)
+                    <a href="{{ route($tab['route']) }}"
+                       class="mode-tab {{ $mode === $key ? 'active' : '' }}">{{ $tab['label'] }}</a>
+                @endforeach
+            </div>
             @if($suMode)
-                <p style="margin:6px 0 0;font-size:0.85rem;opacity:0.85;">
+                <p class="mode-note">
                     Won and lost on the scoreline, not against the spread. Read-only &mdash;
                     these are counted from the games each time the page loads.
                 </p>
+            @elseif($ouMode)
+                <p class="mode-note">Over/under splits are not counted yet.</p>
             @endif
         </div>
     </div>
@@ -83,7 +119,7 @@
                     <th>Aw off Home</th>
                     <th>2nd BB Home</th>
                     <th>2nd BB Away</th>
-                    @unless($suMode)<th>Actions</th>@endunless
+                    @if($mode === 'ats')<th>Actions</th>@endif
                 </tr>
             </thead>
             <tbody>
@@ -93,15 +129,17 @@
                         {{ $row->team_name ?? ('Team ' . $row->team_id) }}
                     </td>
                     <td>
-                        @if($suMode)
-                            {{ $row->conference ?? '' }}
-                        @else
+                        @if($mode === 'ats')
                             <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference ?? '' }}">
+                        @else
+                            {{ $row->conference ?? '' }}
                         @endif
                     </td>
                     @foreach(['home','hfav','hdog','hrvng','away','afav','adog','arvng','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
                     <td>
-                        @if($suMode)
+                        @if($ouMode)
+                            <span class="mode-empty">&mdash;</span>
+                        @elseif($suMode)
                             {{ $row->{'conf_'.$cat.'_w'} ?? 0 }} - {{ $row->{'conf_'.$cat.'_l'} ?? 0 }}
                         @else
                         <span class="ats-pair">
@@ -112,11 +150,11 @@
                         @endif
                     </td>
                     @endforeach
-                    @unless($suMode)
+                    @if($mode === 'ats')
                     <td>
                         <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ route('nflAtsResults.divUpdate') }}', {{ $row->team_id }})">Save</button>
                     </td>
-                    @endunless
+                    @endif
                 </tr>
                 @endforeach
             </tbody>

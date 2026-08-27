@@ -1346,7 +1346,36 @@ $teamStats[$teamName] = $baseQuery
     public function nflAtsDivResultsIndex()
     {
         $rows = $this->nflAtsResultsRows();
-        return view('auth.admin.nfl-ats-div-results', compact('rows'));
+
+        return view('auth.admin.nfl-ats-div-results', [
+            'rows' => $rows,
+            'mode' => 'ats',
+        ]);
+    }
+
+    /**
+     * Over/under splits. Not counted yet - the tab exists so the three sit
+     * together, and the table shows the teams with the figures left blank.
+     */
+    public function nflOuDivResultsIndex()
+    {
+        $teamNames = DB::table('teams')
+            ->whereIn('team_id', array_values(self::NFL_TEAM_IDS))
+            ->pluck('team_name', 'team_id');
+        $divisions = DB::table('teams')
+            ->whereIn('team_id', array_values(self::NFL_TEAM_IDS))
+            ->pluck('team_information', 'team_id');
+
+        $rows = collect(self::NFL_TEAM_IDS)->map(fn ($teamId, $label) => (object) [
+            'team_id'    => $teamId,
+            'team_name'  => $teamNames[$teamId] ?? $label,
+            'conference' => strtoupper(trim((string) ($divisions[$teamId] ?? ''))),
+        ])->sortBy('team_name')->values();
+
+        return view('auth.admin.nfl-ats-div-results', [
+            'rows' => $rows,
+            'mode' => 'ou',
+        ]);
     }
 
     /**
@@ -1370,7 +1399,7 @@ $teamStats[$teamName] = $baseQuery
 
         return view('auth.admin.nfl-ats-div-results', [
             'rows' => $rows,
-            'suMode' => true,
+            'mode' => 'su',
         ]);
     }
 

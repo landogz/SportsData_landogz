@@ -602,15 +602,10 @@
             </a>
           </li>
           <li>
-            <a href="{{ route('nflAtsResults.divIndex') }}" class="nav-link {{ request()->routeIs('nflAtsResults.divIndex') ? 'active' : '' }}">
+            {{-- One entry for all three tabs: ATS, SU and OU share the page. --}}
+            <a href="{{ route('nflAtsResults.divIndex') }}" class="nav-link {{ request()->routeIs('nflAtsResults.divIndex', 'nflSuResults.divIndex', 'nflOuResults.divIndex') ? 'active' : '' }}">
               <i class="fas fa-chart-bar"></i>
               <span>NFL ATS Results vs Division</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{ route('nflSuResults.divIndex') }}" class="nav-link {{ request()->routeIs('nflSuResults.divIndex') ? 'active' : '' }}">
-              <i class="fas fa-chart-bar"></i>
-              <span>NFL SU Results vs Division</span>
             </a>
           </li>
           <li>
