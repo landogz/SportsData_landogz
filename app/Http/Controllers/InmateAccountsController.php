@@ -6,7 +6,9 @@ use App\Models\InmateAccount;
 use App\Models\InmateFacility;
 use App\Models\CorrlinksAccount;
 use App\Services\InmateAccounts\InmateAccountPaymentHistoryService;
+use App\Services\InmateAccounts\InmateAccountRenewalService;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InmateAccountsController extends Controller
 {
@@ -46,12 +48,208 @@ class InmateAccountsController extends Controller
         ];
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $items = InmateAccount::with(['inmateFacility', 'corrlinksAccount', 'secondCorrlinksAccount'])->orderBy('name')->get();
-        $paymentMethodChoices = static::paymentMethodChoices();
+        $focus = strtolower(trim((string) $request->query('focus', '')));
+        $allowed = ['active', 'expired', 'soon', 'none'];
+        if (!in_array($focus, $allowed, true)) {
+            $focus = '';
+        }
 
-        return view('auth.admin.insidescore.inmate-accounts.index', compact('items', 'paymentMethodChoices'));
+        $mode = strtolower(trim((string) $request->query('mode', '')));
+        $isRenewalsMode = $mode === 'renewals';
+        $isRenewalsDay = (int) now()->day === 24;
+
+        $today = now()->toDateString();
+        $soonEnd = now()->addDays(7)->toDateString();
+
+        $stats = [
+            'total' => (int) InmateAccount::query()->count(),
+            'active' => (int) InmateAccount::query()
+                ->whereNotNull('sub_exp_date')
+                ->whereDate('sub_exp_date', '>', $today)
+                ->count(),
+            'expired' => (int) InmateAccount::query()
+                ->whereNotNull('sub_exp_date')
+                ->whereDate('sub_exp_date', '<=', $today)
+                ->count(),
+            'soon' => (int) InmateAccount::query()
+                ->whereNotNull('sub_exp_date')
+                ->whereDate('sub_exp_date', '>', $today)
+                ->whereDate('sub_exp_date', '<=', $soonEnd)
+                ->count(),
+            'none' => (int) InmateAccount::query()->whereNull('sub_exp_date')->count(),
+        ];
+
+        $query = InmateAccount::with(['inmateFacility', 'corrlinksAccount', 'secondCorrlinksAccount'])
+            ->orderBy('name');
+
+        if ($focus === 'expired') {
+            $query->whereNotNull('sub_exp_date')->whereDate('sub_exp_date', '<=', $today);
+        } elseif ($focus === 'active') {
+            $query->whereNotNull('sub_exp_date')->whereDate('sub_exp_date', '>', $today);
+        } elseif ($focus === 'soon') {
+            $query->whereNotNull('sub_exp_date')
+                ->whereDate('sub_exp_date', '>', $today)
+                ->whereDate('sub_exp_date', '<=', $soonEnd);
+        } elseif ($focus === 'none') {
+            $query->whereNull('sub_exp_date');
+        }
+
+        $items = $query->get();
+        $paymentMethodChoices = static::paymentMethodChoices();
+        $expiredFilterActive = $focus === 'expired';
+        $expiredCount = $stats['expired'];
+        $focusActive = $focus;
+        $showExport = $isRenewalsMode || in_array($focus, ['expired', 'soon'], true);
+
+        return view('auth.admin.insidescore.inmate-accounts.index', compact(
+            'items',
+            'paymentMethodChoices',
+            'expiredFilterActive',
+            'expiredCount',
+            'stats',
+            'focusActive',
+            'isRenewalsMode',
+            'isRenewalsDay',
+            'showExport'
+        ));
+    }
+
+    public function renew(Request $request, InmateAccount $inmateAccount, InmateAccountRenewalService $renewals)
+    {
+        $validated = $this->validateRenewPayload($request);
+        $account = $renewals->renew(
+            $inmateAccount,
+            (int) ($validated['days'] ?? InmateAccountRenewalService::DEFAULT_DAYS),
+            $this->paymentPayloadFromValidated($validated)
+        );
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Subscription renewed through ' . ($account->sub_exp_date?->format('Y-m-d') ?? '—') . '.',
+            'data' => [
+                'id' => $account->id,
+                'sub_exp_date' => $account->sub_exp_date?->format('Y-m-d'),
+            ],
+        ]);
+    }
+
+    public function renewBulk(Request $request, InmateAccountRenewalService $renewals)
+    {
+        $validated = $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|exists:inmate_accounts,id',
+            'days' => 'nullable|integer|min:1|max:365',
+            'payment_date' => 'nullable|date',
+            'payment_method' => 'nullable|string|in:' . implode(',', array_keys(static::paymentMethodChoices())),
+            'payment_amount' => 'nullable|numeric|min:0|max:99999999.99',
+            'remarks' => 'nullable|string|max:2000',
+        ]);
+
+        $result = $renewals->renewMany(
+            $validated['ids'],
+            (int) ($validated['days'] ?? InmateAccountRenewalService::DEFAULT_DAYS),
+            $this->paymentPayloadFromValidated($validated)
+        );
+
+        return response()->json([
+            'status' => true,
+            'message' => $result['renewed'] . ' account' . ($result['renewed'] === 1 ? '' : 's') . ' renewed (+30 days).',
+            'data' => $result,
+        ]);
+    }
+
+    public function export(Request $request, InmateAccountRenewalService $renewals): StreamedResponse
+    {
+        $focus = strtolower(trim((string) $request->query('focus', 'expired')));
+        $allowed = ['active', 'expired', 'soon', 'none', ''];
+        if (!in_array($focus, $allowed, true)) {
+            $focus = 'expired';
+        }
+        if ($focus === '') {
+            $focus = 'expired';
+        }
+
+        $today = now()->toDateString();
+        $soonEnd = now()->addDays(7)->toDateString();
+
+        $query = InmateAccount::with(['inmateFacility', 'corrlinksAccount', 'secondCorrlinksAccount'])
+            ->orderBy('name');
+
+        if ($focus === 'expired') {
+            $query->whereNotNull('sub_exp_date')->whereDate('sub_exp_date', '<=', $today);
+        } elseif ($focus === 'active') {
+            $query->whereNotNull('sub_exp_date')->whereDate('sub_exp_date', '>', $today);
+        } elseif ($focus === 'soon') {
+            $query->whereNotNull('sub_exp_date')
+                ->whereDate('sub_exp_date', '>', $today)
+                ->whereDate('sub_exp_date', '<=', $soonEnd);
+        } elseif ($focus === 'none') {
+            $query->whereNull('sub_exp_date');
+        }
+
+        $rows = $renewals->exportRows($query->get());
+        $filename = 'inmate-accounts-' . ($focus ?: 'all') . '-' . now()->format('Ymd-His') . '.csv';
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, [
+                'name',
+                'inmate_id',
+                'sub_exp_date',
+                'facility',
+                'corrlinks',
+                'second_corrlinks',
+                'payment_date',
+                'payment_method',
+                'payment_amount',
+            ]);
+            foreach ($rows as $row) {
+                fputcsv($out, [
+                    $row['name'],
+                    $row['inmate_id'],
+                    $row['sub_exp_date'],
+                    $row['facility'],
+                    $row['corrlinks'],
+                    $row['second_corrlinks'],
+                    $row['payment_date'],
+                    $row['payment_method'],
+                    $row['payment_amount'],
+                ]);
+            }
+            fclose($out);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function validateRenewPayload(Request $request): array
+    {
+        return $request->validate([
+            'days' => 'nullable|integer|min:1|max:365',
+            'payment_date' => 'nullable|date',
+            'payment_method' => 'nullable|string|in:' . implode(',', array_keys(static::paymentMethodChoices())),
+            'payment_amount' => 'nullable|numeric|min:0|max:99999999.99',
+            'remarks' => 'nullable|string|max:2000',
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $validated
+     * @return array{payment_date?:string|null,payment_method?:string|null,payment_amount?:float|string|null,remarks?:string|null}
+     */
+    private function paymentPayloadFromValidated(array $validated): array
+    {
+        return [
+            'payment_date' => $validated['payment_date'] ?? null,
+            'payment_method' => ($validated['payment_method'] ?? null) ?: null,
+            'payment_amount' => $validated['payment_amount'] ?? null,
+            'remarks' => $validated['remarks'] ?? null,
+        ];
     }
 
     public function create()
