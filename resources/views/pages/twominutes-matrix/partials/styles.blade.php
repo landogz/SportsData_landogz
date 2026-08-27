@@ -850,6 +850,7 @@
     color:#1A1208;font-family:'Barlow',sans-serif;
   }
   .tmm-hover-float.is-on{display:block;}
+  .tmm-hover-float:not(.is-on){display:none!important;visibility:hidden!important;}
   .tmm-hover-float.is-dark{
     background:rgba(28,28,28,.98);color:#F2F2F2;border-color:#444;
   }

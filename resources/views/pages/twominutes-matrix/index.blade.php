@@ -390,5 +390,5 @@
     initialBoard: @json($P),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-matrix/public-board.js') }}?v=29"></script>
+<script src="{{ asset('js/modules/twominutes-matrix/public-board.js') }}?v=30"></script>
 @endsection

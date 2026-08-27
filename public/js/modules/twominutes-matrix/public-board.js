@@ -845,7 +845,6 @@
       var width = Math.min(280, Math.max(220, window.innerWidth - 24));
       host.style.width = width + 'px';
       host.style.visibility = 'hidden';
-      host.style.display = 'block';
       var cardH = host.offsetHeight || 150;
       host.style.visibility = '';
 
@@ -872,6 +871,8 @@
         hoverFloat.style.left = '';
         hoverFloat.style.top = '';
         hoverFloat.style.width = '';
+        hoverFloat.style.display = '';
+        hoverFloat.style.visibility = '';
       }
     }
 
