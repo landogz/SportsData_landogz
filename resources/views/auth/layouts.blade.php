@@ -608,6 +608,12 @@
             </a>
           </li>
           <li>
+            <a href="{{ route('nflSuResults.divIndex') }}" class="nav-link {{ request()->routeIs('nflSuResults.divIndex') ? 'active' : '' }}">
+              <i class="fas fa-chart-bar"></i>
+              <span>NFL SU Results vs Division</span>
+            </a>
+          </li>
+          <li>
             <a href="{{ route('nflHeaderStats') }}" class="nav-link {{ request()->routeIs('nflHeaderStats') ? 'active' : '' }}">
               <i class="fas fa-chart-bar"></i>
               <span>NFL Team Header Stats</span>

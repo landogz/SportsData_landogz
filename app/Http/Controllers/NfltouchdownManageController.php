@@ -1349,6 +1349,137 @@ $teamStats[$teamName] = $baseQuery
         return view('auth.admin.nfl-ats-div-results', compact('rows'));
     }
 
+    /**
+     * The same division splits, but won/lost straight up instead of against
+     * the spread.
+     *
+     * The sibling page counts a win when the team covered, so a side can lose
+     * 27-30 as a +4 dog and still show W. This one counts the scoreline: the
+     * buckets a game falls into are unchanged - site, favourite/dog and the
+     * home/away transitions still come from the role code - only the W/L key
+     * differs.
+     *
+     * Computed per request rather than stored. The figures come straight off
+     * upcoming_events, which is 32 teams of about 15 games, and keeping them
+     * out of team_situational_records means no new columns to migrate and no
+     * second copy of the same counts to fall out of step.
+     */
+    public function nflSuDivResultsIndex()
+    {
+        $rows = $this->nflSuDivResultsRows();
+
+        return view('auth.admin.nfl-ats-div-results', [
+            'rows' => $rows,
+            'suMode' => true,
+        ]);
+    }
+
+    /** The 12 division categories, in the order the table shows them. */
+    private const NFL_SU_DIV_CATEGORIES = [
+        'home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng',
+        'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
+    ];
+
+    private function nflSuDivResultsRows()
+    {
+        $teamIds = array_values(self::NFL_TEAM_IDS);
+
+        $games = DB::table('upcoming_events as ue1')
+            ->leftJoin('upcoming_events as ue2', function ($join) {
+                $join->on('ue1.event_id', '=', 'ue2.event_id')
+                     ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
+            })
+            ->leftJoin('teams as t2', 'ue2.team_id', '=', 't2.team_id')
+            ->where('ue1.league', 1)
+            ->whereIn('ue1.team_id', $teamIds)
+            ->whereNotNull('ue1.event_id')
+            ->where('ue1.su', '!=', '')
+            ->orderBy('ue1.game_date')
+            ->get([
+                'ue1.team_id', 'ue1.game_date', 'ue1.su', 'ue1.pf_pa', 'ue1.role',
+                'ue2.team_id as opp_team_id',
+                't2.team_information as opp_division',
+            ]);
+
+        $divisions = DB::table('teams')->whereIn('team_id', $teamIds)
+            ->pluck('team_information', 'team_id');
+        $teamNames = DB::table('teams')->whereIn('team_id', $teamIds)
+            ->pluck('team_name', 'team_id');
+
+        $byTeam = $games->groupBy('team_id')
+            ->map(fn ($g) => $g->sortBy('game_date')->values());
+
+        $out = [];
+
+        foreach (self::NFL_TEAM_IDS as $label => $teamId) {
+            $row = (object) [
+                'team_id'    => $teamId,
+                'team_name'  => $teamNames[$teamId] ?? $label,
+                'conference' => strtoupper(trim((string) ($divisions[$teamId] ?? ''))),
+            ];
+            foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
+                $row->{'conf_'.$cat.'_w'} = 0;
+                $row->{'conf_'.$cat.'_l'} = 0;
+            }
+
+            $own = strtolower(trim((string) ($divisions[$teamId] ?? '')));
+            $prevSite = null;
+            $prevSu = [];
+
+            foreach ($byTeam[$teamId] ?? [] as $idx => $g) {
+                $role = trim((string) $g->role);
+                if (! preg_match('/^([HRAN])([FD])([WLPT])$/', $role, $m)) {
+                    continue;
+                }
+                $site = $m[1] === 'R' ? 'A' : $m[1];
+                $isFav = $m[2] === 'F';
+
+                // Straight up, from the scoreline. su is derived from the same
+                // scores, so it only stands in when pf_pa is malformed.
+                if (preg_match('/^\s*(\d+)\s*-\s*(\d+)\s*$/', (string) $g->pf_pa, $s)) {
+                    $result = (int) $s[1] > (int) $s[2] ? 'W'
+                        : ((int) $s[1] < (int) $s[2] ? 'L' : 'T');
+                } else {
+                    $result = trim((string) $g->su);
+                }
+
+                if ($result === 'W' || $result === 'L') {
+                    $key = $result === 'W' ? 'w' : 'l';
+                    $sameDiv = $own !== '' && strtolower(trim((string) $g->opp_division)) === $own;
+
+                    if ($sameDiv && $site !== 'N') {
+                        $home = $site === 'H';
+                        $row->{'conf_'.($home ? 'home' : 'away').'_'.$key}++;
+                        $row->{'conf_'.($home ? ($isFav ? 'hfav' : 'hdog') : ($isFav ? 'afav' : 'adog')).'_'.$key}++;
+
+                        $transition = null;
+                        if ($home && $prevSite === 'A')      { $transition = 'hmoffaway'; }
+                        elseif (! $home && $prevSite === 'H') { $transition = 'awoffhome'; }
+                        elseif ($home && $prevSite === 'H')   { $transition = 'bbhome'; }
+                        elseif (! $home && $prevSite === 'A') { $transition = 'bbaway'; }
+                        if ($transition !== null) {
+                            $row->{'conf_'.$transition.'_'.$key}++;
+                        }
+
+                        // Revenge: this team lost the last meeting with this foe.
+                        if (($prevSu[$g->opp_team_id] ?? null) === 'L') {
+                            $row->{'conf_'.($home ? 'hrvng' : 'arvng').'_'.$key}++;
+                        }
+                    }
+                }
+
+                if ($g->opp_team_id !== null && $result !== '') {
+                    $prevSu[$g->opp_team_id] = $result;
+                }
+                $prevSite = $site;
+            }
+
+            $out[] = $row;
+        }
+
+        return collect($out)->sortBy('team_name')->values();
+    }
+
     public function nflAtsResultsUpdate(Request $request)
     {
         $rules = ['team_id' => 'required|integer'];
