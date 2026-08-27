@@ -91,10 +91,7 @@
                 @endforeach
             </div>
             @if($suMode)
-                <p class="mode-note">
-                    Won and lost on the scoreline, not against the spread. Read-only &mdash;
-                    these are counted from the games each time the page loads.
-                </p>
+                <p class="mode-note">Won and lost on the scoreline, not against the spread.</p>
             @elseif($ouMode)
                 <p class="mode-note">Over/under splits are not counted yet.</p>
             @endif
@@ -119,7 +116,7 @@
                     <th>Aw off Home</th>
                     <th>2nd BB Home</th>
                     <th>2nd BB Away</th>
-                    @if($mode === 'ats')<th>Actions</th>@endif
+                    @unless($ouMode)<th>Actions</th>@endunless
                 </tr>
             </thead>
             <tbody>
@@ -129,32 +126,31 @@
                         {{ $row->team_name ?? ('Team ' . $row->team_id) }}
                     </td>
                     <td>
-                        @if($mode === 'ats')
-                            <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference ?? '' }}">
-                        @else
+                        @if($ouMode)
                             {{ $row->conference ?? '' }}
+                        @else
+                            <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference ?? '' }}">
                         @endif
                     </td>
                     @foreach(['home','hfav','hdog','hrvng','away','afav','adog','arvng','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
+                    @php($field = $suMode ? 'su_conf_'.$cat : 'conf_'.$cat)
                     <td>
                         @if($ouMode)
                             <span class="mode-empty">&mdash;</span>
-                        @elseif($suMode)
-                            {{ $row->{'conf_'.$cat.'_w'} ?? 0 }} - {{ $row->{'conf_'.$cat.'_l'} ?? 0 }}
                         @else
                         <span class="ats-pair">
-                            <input type="number" min="0" class="ats-input" data-field="conf_{{ $cat }}_w" value="{{ $row->{'conf_'.$cat.'_w'} ?? 0 }}">
+                            <input type="number" min="0" class="ats-input" data-field="{{ $field }}_w" value="{{ $row->{$field.'_w'} ?? 0 }}">
                             -
-                            <input type="number" min="0" class="ats-input" data-field="conf_{{ $cat }}_l" value="{{ $row->{'conf_'.$cat.'_l'} ?? 0 }}">
+                            <input type="number" min="0" class="ats-input" data-field="{{ $field }}_l" value="{{ $row->{$field.'_l'} ?? 0 }}">
                         </span>
                         @endif
                     </td>
                     @endforeach
-                    @if($mode === 'ats')
+                    @unless($ouMode)
                     <td>
-                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ route('nflAtsResults.divUpdate') }}', {{ $row->team_id }})">Save</button>
+                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ $suMode ? route('nflSuResults.divUpdate') : route('nflAtsResults.divUpdate') }}', {{ $row->team_id }})">Save</button>
                     </td>
-                    @endif
+                    @endunless
                 </tr>
                 @endforeach
             </tbody>

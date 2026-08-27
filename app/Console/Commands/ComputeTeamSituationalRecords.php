@@ -69,6 +69,7 @@ class ComputeTeamSituationalRecords extends Command
                 'ue1.event_id',
                 'ue1.game_date',
                 'ue1.su',
+                'ue1.pf_pa',
                 'ue1.role',
                 'ue1.team_name',
                 'ue2.team_id as opp_team_id',
@@ -89,6 +90,7 @@ class ComputeTeamSituationalRecords extends Command
         foreach ($gamesByTeam as $teamId => $games) {
             $stats = $this->blankStats();
             $confStats = $this->blankConfStats();
+            $suConfStats = $this->blankConfStats();
             $playoffStats = $this->blankPlayoffStats();
             $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '', $league);
             $prevSu = null;
@@ -206,6 +208,35 @@ class ComputeTeamSituationalRecords extends Command
                     }
                 }
 
+                // The same division splits, decided straight up. Counted in
+                // its own pass because a game can be an ATS push and still be
+                // won or lost on the scoreline, so it would be missed by the
+                // block above.
+                $suResult = $this->straightUpResult($game);
+                if ($suResult === 'W' || $suResult === 'L') {
+                    $suKey = $suResult === 'W' ? 'w' : 'l';
+                    $suSameConf = $ownConf !== ''
+                        && $this->normalizeConference($game->opp_conference_raw ?? '', $league) === $ownConf;
+
+                    if ($suSameConf && ! $isNeutral) {
+                        $suConfStats[$isHome ? 'home' : 'away'][$suKey]++;
+                        $suConfStats[$isHome ? ($isFav ? 'hfav' : 'hdog') : ($isFav ? 'afav' : 'adog')][$suKey]++;
+
+                        $suTransition = null;
+                        if ($isHome && $prevSite === 'A')      { $suTransition = 'hmoffaway'; }
+                        elseif ($isAway && $prevSite === 'H')  { $suTransition = 'awoffhome'; }
+                        elseif ($isHome && $prevSite === 'H')  { $suTransition = 'bbhome'; }
+                        elseif ($isAway && $prevSite === 'A')  { $suTransition = 'bbaway'; }
+                        if ($suTransition !== null) {
+                            $suConfStats[$suTransition][$suKey]++;
+                        }
+
+                        if ($this->findPriorMeetingSu($games, $idx, $game->opp_team_id) === 'L') {
+                            $suConfStats[$isHome ? 'hrvng' : 'arvng'][$suKey]++;
+                        }
+                    }
+                }
+
                 if ($hasResult) {
                     $prevSu = trim((string) $game->su);
                     $prevSite = $site;
@@ -216,6 +247,7 @@ class ComputeTeamSituationalRecords extends Command
                 ['conference' => $ownConf !== '' ? strtoupper($ownConf) : null],
                 ['wins' => $seasonWins, 'losses' => $seasonLosses],
                 $this->flattenConf($confStats),
+                $this->flattenSuConf($suConfStats),
                 $this->flattenPlayoff($playoffStats),
                 ['team_id' => $teamId, 'league' => $league, 'created_at' => now(), 'updated_at' => now()],
                 $this->flatten($stats)
@@ -232,6 +264,7 @@ class ComputeTeamSituationalRecords extends Command
             array_merge(
                 array_keys($this->flatten($this->blankStats())),
                 array_keys($this->flattenConf($this->blankConfStats())),
+                array_keys($this->flattenSuConf($this->blankConfStats())),
                 array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
                 ['conference', 'wins', 'losses', 'updated_at']
             )
@@ -337,6 +370,31 @@ class ComputeTeamSituationalRecords extends Command
         }
 
         return $flat;
+    }
+
+    /** Same twelve division categories, straight up rather than ATS. */
+    private function flattenSuConf(array $stats): array
+    {
+        $flat = [];
+        foreach ($stats as $category => $counts) {
+            $flat["su_conf_{$category}_w"] = $counts['w'];
+            $flat["su_conf_{$category}_l"] = $counts['l'];
+        }
+
+        return $flat;
+    }
+
+    /**
+     * Won or lost on the scoreline. pf_pa is the source; su is derived from
+     * the same scores and only stands in when pf_pa is malformed.
+     */
+    private function straightUpResult($game): string
+    {
+        if (preg_match('/^\s*(\d+)\s*-\s*(\d+)\s*$/', (string) $game->pf_pa, $m)) {
+            return (int) $m[1] > (int) $m[2] ? 'W' : ((int) $m[1] < (int) $m[2] ? 'L' : 'T');
+        }
+
+        return trim((string) $game->su);
     }
 
     /**
