@@ -71,13 +71,12 @@ class FixReversedResults extends Command
             [$ours, $theirs, $away] = $fact;
 
             $line = trim((string) $r->line);
-            $lineNum = is_numeric($line) ? (float) $line : 0.0;
+            $lineNum = self::parseLine($line) ?? 0.0;
 
             $su = $ours > $theirs ? 'W' : ($ours < $theirs ? 'L' : 'T');
             $pf = $ours.'-'.$theirs;
 
-            $favDog = ($line === '' || ! is_numeric($line) || $lineNum == 0.0)
-                ? 'P' : ($lineNum < 0 ? 'D' : 'F');
+            $favDog = $lineNum == 0.0 ? 'P' : ($lineNum < 0 ? 'F' : 'D');
 
             $margin = $ours + $lineNum - $theirs;
             $ats = $margin > 0 ? 'W' : ($margin < 0 ? 'L' : 'P');
@@ -123,6 +122,31 @@ class FixReversedResults extends Command
         $this->info(sprintf('Corrected %d rows.', count($changed)));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * A trailing apostrophe is this system's half point, the same notation the
+     * OU column uses - "-3'" is -3.5, not a non-numeric string. Treating it as
+     * unparseable made 67 lines read as zero, so every one of them took a P for
+     * pick when it was a favourite or a dog.
+     */
+    public static function parseLine(?string $line): ?float
+    {
+        $line = trim((string) $line);
+        if ($line === '') {
+            return null;
+        }
+
+        $half = str_ends_with($line, "'");
+        $line = rtrim($line, "'");
+
+        if (! is_numeric($line)) {
+            return null;
+        }
+
+        $value = (float) $line;
+
+        return $half ? $value + ($value < 0 ? -0.5 : 0.5) : $value;
     }
 
     private function key(int $teamId, string $date): string
