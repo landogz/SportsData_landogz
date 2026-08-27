@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2 Mins Matrix — MLB-view sketches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brown:#7B4A2D;--gold:#F9A825;--bg:#F5F2EE;--surface:#fff;--border:#D6CCBF;
+      --text:#1A1208;--text2:#5C4A30;--green:#1B5E20;--orange:#E65100;--pink:#C62828;--grey:#9E9E9E;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Barlow,sans-serif;background:var(--bg);color:var(--text);}
+    .wrap{max-width:1100px;margin:0 auto;padding:16px 14px 48px;}
+    .banner{
+      background:#0D0D0D;color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px;
+      border-bottom:4px solid var(--brown);
+    }
+    .banner h1{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:28px;letter-spacing:.04em;}
+    .banner p{margin:6px 0 0;color:#bbb;font-size:13px;line-height:1.45;}
+    .banner strong{color:var(--gold);}
+    .note{
+      background:#FFF8E1;border:1px solid #FFE082;border-radius:10px;padding:12px 14px;
+      font-size:13px;margin-bottom:14px;color:#5D4037;
+    }
+    .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;}
+    .tab{
+      appearance:none;border:1px solid var(--border);background:#fff;min-height:44px;
+      padding:0 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;color:var(--text2);
+    }
+    .tab.is-on{background:var(--brown);color:#fff;border-color:var(--brown);}
+    .panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+    .panel.is-on{display:block;}
+    .div-h{
+      background:var(--brown);color:#fff;padding:10px 14px;font-family:'Barlow Condensed',sans-serif;
+      font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    }
+    table{width:100%;border-collapse:collapse;font-size:12px;}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;}
+    th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8A7560;background:#faf8f5;}
+    tr:nth-child(even) td{background:rgba(123,74,45,.04);}
+    .shade-clean{background:#E8F5E9!important;}
+    .shade-cong{background:#FFF3E0!important;}
+    .shade-rev{background:#FCE4EC!important;}
+    .shade-conf{background:#EEEEEE!important;}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;}
+    .pill-g{background:#E8F5E9;color:var(--green);}
+    .pill-b{background:#FFF3E0;color:var(--orange);}
+    .pill-u{background:#FFEBEE;color:var(--pink);}
+    .conv{
+      display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:18px;align-items:center;
+    }
+    .side{text-align:center;}
+    .side h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:22px;}
+    .circ{
+      width:72px;height:72px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;
+      font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;border:3px solid var(--brown);background:#fff;
+    }
+    .mid{text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--text2);}
+    .mrt{background:#F3EDE4;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .mrt h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;}
+    .rowline{font-size:12px;padding:4px 0;border-bottom:1px dashed #d6ccbf;}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:14px;}
+    .card{border:1px solid var(--border);border-left:4px solid var(--grey);border-radius:10px;padding:12px;}
+    .card.g{border-left-color:var(--green);}
+    .card.b{border-left-color:var(--orange);}
+    .card.u{border-left-color:var(--pink);}
+    .card h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:18px;}
+    .card p{margin:6px 0 0;font-size:12px;color:var(--text2);}
+    .foot{margin-top:16px;font-size:12px;color:var(--text2);}
+    .foot a{color:var(--brown);font-weight:700;}
+    @media(max-width:700px){
+      .conv{grid-template-columns:1fr;}.mrt{grid-template-columns:1fr;}
+      .banner h1{font-size:22px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <h1>2 MINS MATRIX — SKETCHES</h1>
+      <p>
+        Movement boards for Marc · Chrome from <strong>/mlb2026</strong> ·
+        Views based on <strong>MLB layouts</strong> (no Series/Site) → use <strong>Game / Series / Game One</strong> columns for CFB·NFL·NBA.
+      </p>
+    </div>
+
+    <div class="note">
+      <strong>Locked assumption:</strong> Marc’s reference views were MLB Main Board style.
+      MLB does not use Series/Site the same way — so football/basketball sketches use
+      <em>Game One · Game · Series MRT</em>, not “Series Site.” Live board:
+      <a href="/2mins-matrix?sport=cfb">/2mins-matrix</a>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab is-on" data-tab="main">1 · Main Board</button>
+      <button class="tab" data-tab="match">2 · Matchup</button>
+      <button class="tab" data-tab="moves">3 · Smart Moves</button>
+      <button class="tab" data-tab="hide">4 · Hide / Personalize</button>
+    </div>
+
+    <!-- MAIN -->
+    <section class="panel is-on" id="panel-main">
+      <div class="div-h">Big Ten · Conference group (MLB = AL East style)</div>
+      <div style="overflow:auto;-webkit-overflow-scrolling:touch;">
+        <table>
+          <thead>
+            <tr>
+              <th>Team</th>
+              <th>Line</th>
+              <th>Day/Wk</th>
+              <th>Site/Day</th>
+              <th>Game One</th>
+              <th>Game</th>
+              <th>Series MRT</th>
+              <th>+/−</th>
+              <th>Shade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="shade-cong">
+              <td><strong>WISCONSIN</strong></td>
+              <td>−3.5</td><td>3-1</td><td>2-0 Win</td><td>11-2</td><td>20-8</td><td>6-1</td><td>+4.2</td>
+              <td><span class="pill pill-g">Congruence</span></td>
+            </tr>
+            <tr class="shade-clean">
+              <td><strong>IOWA</strong></td>
+              <td>+2.5</td><td>2-2</td><td>1-1</td><td>8-4</td><td>14-9</td><td>4-2</td><td>+1.1</td>
+              <td><span class="pill pill-g">Clean 10-x</span></td>
+            </tr>
+            <tr class="shade-rev">
+              <td><strong>MINNESOTA</strong></td>
+              <td>−7</td><td>1-3</td><td>0-2</td><td>3-7</td><td>9-12</td><td>1-4</td><td>−2.8</td>
+              <td><span class="pill pill-u">Reverse</span></td>
+            </tr>
+            <tr class="shade-conf">
+              <td><strong>ILLINOIS</strong></td>
+              <td>−1</td><td>2-1</td><td>1-0</td><td>5-5</td><td>10-10</td><td>3-3</td><td>0.0</td>
+              <td><span class="pill">Conflict → Misc</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:12px 14px;font-size:12px;color:var(--text2);">
+        Hover OFF by default · expand reveals Streak / 1-Loss / 2-Loss / AVG Line / AVG LD (analyst toggle).
+        Bands: Playdough 1–8 · On Deck 9-x (free hook) · Premium 10-x.
+      </div>
+    </section>
+
+    <!-- MATCHUP -->
+    <section class="panel" id="panel-match">
+      <div class="div-h">Matchup · Conviction (10-x only)</div>
+      <div class="conv">
+        <div class="side">
+          <h3>AWAY · DOG</h3>
+          <div class="circ">−2</div>
+          <div class="rowline">11-9 · TUE</div>
+          <div class="rowline">4-6 · AW SITE</div>
+          <div class="rowline">20-23 · GAME ONE</div>
+          <div class="rowline">11-10 · AW G1 HM</div>
+        </div>
+        <div class="mid">CONVICTION<br>↔</div>
+        <div class="side">
+          <h3>HOME · FAV</h3>
+          <div class="circ">+40</div>
+          <div class="rowline">16-4 · TUE</div>
+          <div class="rowline">7-3 · HM SITE</div>
+          <div class="rowline">29-14 · GAME ONE</div>
+          <div class="rowline">15-6 · AW G1 HM</div>
+        </div>
+      </div>
+      <div class="mrt">
+        <div>
+          <h4>Away actives · MRT</h4>
+          <div class="rowline">11-9 TUE</div>
+          <div class="rowline">4-6 AW SITE</div>
+          <div class="rowline">20-23 GAME ONE</div>
+        </div>
+        <div>
+          <h4>Home actives · MRT</h4>
+          <div class="rowline">8-3 TUE</div>
+          <div class="rowline">6-1 HM SITE</div>
+          <div class="rowline">12-4 GAME ONE</div>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12px;color:var(--text2);">
+        Below: full-file search (free = top 3 rows + login gate). Same Line → AVG → LD → Gap sequence.
+      </div>
+    </section>
+
+    <!-- SMOVES -->
+    <section class="panel" id="panel-moves">
+      <div class="div-h">Smart Moves · Good / Bad / Ugly + free 9s hook</div>
+      <div class="cards">
+        <div class="card" style="grid-column:1/-1;background:#E3F2FD;border-left-color:#1565C0;">
+          <h3>FREE 9s HOOK</h3>
+          <p>Surface Lean / 9-series free on Moves to catch new subs when no 10+ (or as teaser). Conflict opposing stats → Misc column.</p>
+        </div>
+        <div class="card g"><h3>WISCONSIN</h3><p><span class="pill pill-g">Good</span> · Pure Dove · 10-0 band</p></div>
+        <div class="card b"><h3>IOWA</h3><p><span class="pill pill-b">Bad</span> · Partial · 10-1 caution</p></div>
+        <div class="card u"><h3>MINNESOTA</h3><p><span class="pill pill-u">Ugly</span> · Conflict · fade</p></div>
+      </div>
+    </section>
+
+    <!-- HIDE -->
+    <section class="panel" id="panel-hide">
+      <div class="div-h">Personalize · Hide / Edit middle text</div>
+      <div style="padding:16px;font-size:13px;line-height:1.5;">
+        <p><strong>1.</strong> Check a row / qualifier → <em>[remove]</em></p>
+        <p><strong>2.</strong> Box asks: <strong>Today</strong> or <strong>Forever</strong> (undo later)</p>
+        <p><strong>3.</strong> Premium user can edit middle connection text (personal; canonical restorable)</p>
+        <p><strong>4.</strong> Search groups: <code>100$</code> · <code>10-0 | 10-1</code> · <code>1-loss &amp; 2-loss</code></p>
+        <p><strong>5.</strong> Issues board (admin, like MLB): add / remove / move teams between sections</p>
+      </div>
+    </section>
+
+    <p class="foot">
+      Live movement: <a href="/2mins-matrix?sport=cfb">/2mins-matrix</a>
+      · Legacy teaser: <a href="/2mins-complex">/2mins-complex</a>
+      · Admin: <a href="/twominutes-4d">/twominutes-4d</a>
+    </p>
+  </div>
+  <script>
+    document.querySelectorAll('.tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        document.querySelectorAll('.panel').forEach(function (p) {
+          p.classList.toggle('is-on', p.id === 'panel-' + key);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

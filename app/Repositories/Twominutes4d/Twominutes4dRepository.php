@@ -62,11 +62,13 @@ class Twominutes4dRepository
                 5 => 'streak',
                 6 => 'role',
                 7 => 'current_line',
-                8 => 'this_year',
-                9 => 'overall',
-                10 => 'pct',
-                11 => 'criteria_num',
-                12 => 'criteria_code',
+                8 => 'avg_line',
+                9 => 'avg_ld',
+                10 => 'this_year',
+                11 => 'overall',
+                12 => 'pct',
+                13 => 'criteria_num',
+                14 => 'criteria_code',
             ];
             $colIdx = (int) ($order['column'] ?? 0);
             $dir = strtolower((string) ($order['dir'] ?? 'desc')) === 'asc' ? 'asc' : 'desc';
@@ -83,12 +85,24 @@ class Twominutes4dRepository
         ];
     }
 
-    public function replaceImport(string $sport, ?string $gameDate, array $rows, string $batch, string $filename): int
+    /**
+     * Replace rows for a sport scoped to the game date(s) present in the import.
+     *
+     * @param  list<string>|string|null  $gameDates
+     * @param  list<array<string, mixed>>  $rows
+     */
+    public function replaceImport(string $sport, $gameDates, array $rows, string $batch, string $filename): int
     {
-        return DB::transaction(function () use ($sport, $gameDate, $rows, $batch, $filename) {
+        return DB::transaction(function () use ($sport, $gameDates, $rows, $batch, $filename) {
             $delete = Twominutes4dRecord::query()->where('sport', $sport);
-            if ($gameDate) {
-                $delete->whereDate('game_date', $gameDate);
+            if (is_string($gameDates) && $gameDates !== '') {
+                $delete->whereDate('game_date', $gameDates);
+            } elseif (is_array($gameDates) && $gameDates !== []) {
+                $delete->where(function ($q) use ($gameDates) {
+                    foreach ($gameDates as $d) {
+                        $q->orWhereDate('game_date', $d);
+                    }
+                });
             }
             $delete->delete();
 
@@ -151,7 +165,7 @@ class Twominutes4dRepository
      *
      * @return Collection<int, Twominutes4dRecord>
      */
-    public function premiumBoardRows(?string $sport, ?string $gameDate, int $limit = 120): Collection
+    public function premiumBoardRows(?string $sport, ?string $gameDate, int $limit = 120, ?string $boardType = null): Collection
     {
         $query = Twominutes4dRecord::query();
 
@@ -161,6 +175,7 @@ class Twominutes4dRepository
         if ($gameDate) {
             $query->whereDate('game_date', $gameDate);
         }
+        $this->applyBoardTypeFilter($query, $boardType);
 
         return $query
             ->orderBy('rot')
@@ -215,5 +230,119 @@ class Twominutes4dRepository
             ->orderBy('id')
             ->limit(max(1, $limit))
             ->get();
+    }
+
+    /**
+     * Full-file board rows with filters (public Complex navigate / filter).
+     *
+     * @param  array{sport?:string|null,game_date?:string|null,tc?:string|null,team?:string|null,q?:string|null}  $filters
+     * @return array{total:int,rows:Collection<int, Twominutes4dRecord>}
+     */
+    public function fileBoard(array $filters, int $page = 1, int $perPage = 50): array
+    {
+        $query = Twominutes4dRecord::query();
+
+        $sport = $filters['sport'] ?? null;
+        if ($sport && $sport !== 'all') {
+            $query->where('sport', $sport);
+        }
+        if (! empty($filters['game_date'])) {
+            $query->whereDate('game_date', $filters['game_date']);
+        }
+        if (! empty($filters['tc'])) {
+            $query->where('tc', $filters['tc']);
+        }
+        if (! empty($filters['team'])) {
+            $query->where('team', 'like', '%' . $filters['team'] . '%');
+        }
+        $this->applyBoardTypeFilter($query, $filters['type'] ?? ($filters['board_type'] ?? null));
+        $q = trim((string) ($filters['q'] ?? ''));
+        if ($q !== '') {
+            $query->where(function ($inner) use ($q) {
+                $inner->where('team', 'like', "%{$q}%")
+                    ->orWhere('tc', 'like', "%{$q}%")
+                    ->orWhere('role', 'like', "%{$q}%")
+                    ->orWhere('streak', 'like', "%{$q}%")
+                    ->orWhere('criteria_code', 'like', "%{$q}%")
+                    ->orWhere('mrt', 'like', "%{$q}%")
+                    ->orWhere('type', 'like', "%{$q}%");
+            });
+        }
+
+        $total = (clone $query)->count();
+        $page = max(1, $page);
+        $perPage = max(1, min(100, $perPage));
+
+        $rows = $query
+            ->orderBy('rot')
+            ->orderBy('team')
+            ->orderByRaw("FIELD(tc, 'Overall', 'Site', 'Series', 'Situational', 'Schedule', 'Game', 'Line')")
+            ->orderBy('criteria_num')
+            ->orderBy('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get([
+                'uuid', 'sport', 'rot', 'tc', 'game_date', 'team', 'mrt', 'streak', 'role', 'type',
+                'current_line', 'avg_line', 'avg_ld', 'this_year', 'overall', 'pct',
+                'criteria_num', 'criteria_code',
+            ]);
+
+        return [
+            'total' => $total,
+            'rows' => $rows,
+        ];
+    }
+
+    /**
+     * Marc Type: ATS | OU | SU (DB: ATS, OUATS, SU).
+     */
+    private function applyBoardTypeFilter($query, ?string $boardType): void
+    {
+        $key = strtolower(trim((string) $boardType));
+        if ($key === '' || $key === 'all') {
+            return;
+        }
+        if (in_array($key, ['ou', 'ouats'], true)) {
+            $query->where(function ($q) {
+                $q->where('type', 'OUATS')
+                    ->orWhere(function ($inner) {
+                        $inner->where('type', 'like', '%OU%')->where('type', '!=', 'ATS');
+                    });
+            });
+
+            return;
+        }
+        if ($key === 'su') {
+            $query->where('type', 'SU');
+
+            return;
+        }
+        // ats (default)
+        $query->where(function ($q) {
+            $q->where('type', 'ATS')
+                ->orWhere(function ($inner) {
+                    $inner->where('type', 'like', '%ATS%')
+                        ->where('type', 'not like', '%OU%');
+                });
+        });
+    }
+
+    public function findByUuid(string $uuid): ?Twominutes4dRecord
+    {
+        return Twominutes4dRecord::query()->where('uuid', $uuid)->first();
+    }
+
+    public function updateRole(string $uuid, ?string $role): ?Twominutes4dRecord
+    {
+        $row = $this->findByUuid($uuid);
+        if (! $row) {
+            return null;
+        }
+
+        $role = $role !== null ? trim($role) : null;
+        $row->role = $role === '' ? null : $role;
+        $row->save();
+
+        return $row->fresh();
     }
 }
