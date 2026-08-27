@@ -54,7 +54,14 @@
                     <li class="breadcrumb-item active">NFL ATS Results vs Division Foes</li>
                 </ol>
             </nav>
-            <h1>NFL ATS Results vs Division Foes</h1>
+            @php($suMode = $suMode ?? false)
+            <h1>{{ $suMode ? 'NFL SU Results vs Division Foes' : 'NFL ATS Results vs Division Foes' }}</h1>
+            @if($suMode)
+                <p style="margin:6px 0 0;font-size:0.85rem;opacity:0.85;">
+                    Won and lost on the scoreline, not against the spread. Read-only &mdash;
+                    these are counted from the games each time the page loads.
+                </p>
+            @endif
         </div>
     </div>
 
@@ -76,7 +83,7 @@
                     <th>Aw off Home</th>
                     <th>2nd BB Home</th>
                     <th>2nd BB Away</th>
-                    <th>Actions</th>
+                    @unless($suMode)<th>Actions</th>@endunless
                 </tr>
             </thead>
             <tbody>
@@ -86,20 +93,30 @@
                         {{ $row->team_name ?? ('Team ' . $row->team_id) }}
                     </td>
                     <td>
-                        <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference ?? '' }}">
+                        @if($suMode)
+                            {{ $row->conference ?? '' }}
+                        @else
+                            <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference ?? '' }}">
+                        @endif
                     </td>
                     @foreach(['home','hfav','hdog','hrvng','away','afav','adog','arvng','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
                     <td>
+                        @if($suMode)
+                            {{ $row->{'conf_'.$cat.'_w'} ?? 0 }} - {{ $row->{'conf_'.$cat.'_l'} ?? 0 }}
+                        @else
                         <span class="ats-pair">
                             <input type="number" min="0" class="ats-input" data-field="conf_{{ $cat }}_w" value="{{ $row->{'conf_'.$cat.'_w'} ?? 0 }}">
                             -
                             <input type="number" min="0" class="ats-input" data-field="conf_{{ $cat }}_l" value="{{ $row->{'conf_'.$cat.'_l'} ?? 0 }}">
                         </span>
+                        @endif
                     </td>
                     @endforeach
+                    @unless($suMode)
                     <td>
                         <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ route('nflAtsResults.divUpdate') }}', {{ $row->team_id }})">Save</button>
                     </td>
+                    @endunless
                 </tr>
                 @endforeach
             </tbody>
