@@ -1325,6 +1325,8 @@ $teamStats[$teamName] = $baseQuery
             array_fill_keys(array_map(fn ($c) => "{$c}_l", self::NFL_ATS_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "conf_{$c}_w", self::NFL_ATS_DIV_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "conf_{$c}_l", self::NFL_ATS_DIV_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "su_conf_{$c}_w", self::NFL_ATS_DIV_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "su_conf_{$c}_l", self::NFL_ATS_DIV_CATEGORIES), 0),
             ['is_manual' => false, 'conference' => '']
         );
 
@@ -1395,7 +1397,7 @@ $teamStats[$teamName] = $baseQuery
      */
     public function nflSuDivResultsIndex()
     {
-        $rows = $this->nflSuDivResultsRows();
+        $rows = $this->nflAtsResultsRows();
 
         return view('auth.admin.nfl-ats-div-results', [
             'rows' => $rows,
@@ -1403,111 +1405,38 @@ $teamStats[$teamName] = $baseQuery
         ]);
     }
 
+    public function nflSuDivResultsUpdate(Request $request)
+    {
+        $rules = ['team_id' => 'required|integer', 'conference' => 'nullable|string|max:60'];
+        foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
+            $rules["su_conf_{$cat}_w"] = 'required|integer|min:0';
+            $rules["su_conf_{$cat}_l"] = 'required|integer|min:0';
+        }
+        $request->validate($rules);
+
+        $values = ['conference' => $request->input('conference'), 'updated_at' => now()];
+        foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
+            $values["su_conf_{$cat}_w"] = $request->input("su_conf_{$cat}_w");
+            $values["su_conf_{$cat}_l"] = $request->input("su_conf_{$cat}_l");
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 1],
+            $values
+        );
+
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
+            return response()->json(['success' => true, 'message' => 'NFL SU division results updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'NFL SU division results updated successfully!');
+    }
+
     /** The 12 division categories, in the order the table shows them. */
     private const NFL_SU_DIV_CATEGORIES = [
         'home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng',
         'hmoffaway', 'awoffhome', 'bbhome', 'bbaway',
     ];
-
-    private function nflSuDivResultsRows()
-    {
-        $teamIds = array_values(self::NFL_TEAM_IDS);
-
-        $games = DB::table('upcoming_events as ue1')
-            ->leftJoin('upcoming_events as ue2', function ($join) {
-                $join->on('ue1.event_id', '=', 'ue2.event_id')
-                     ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
-            })
-            ->leftJoin('teams as t2', 'ue2.team_id', '=', 't2.team_id')
-            ->where('ue1.league', 1)
-            ->whereIn('ue1.team_id', $teamIds)
-            ->whereNotNull('ue1.event_id')
-            ->where('ue1.su', '!=', '')
-            ->orderBy('ue1.game_date')
-            ->get([
-                'ue1.team_id', 'ue1.game_date', 'ue1.su', 'ue1.pf_pa', 'ue1.role',
-                'ue2.team_id as opp_team_id',
-                't2.team_information as opp_division',
-            ]);
-
-        $divisions = DB::table('teams')->whereIn('team_id', $teamIds)
-            ->pluck('team_information', 'team_id');
-        $teamNames = DB::table('teams')->whereIn('team_id', $teamIds)
-            ->pluck('team_name', 'team_id');
-
-        $byTeam = $games->groupBy('team_id')
-            ->map(fn ($g) => $g->sortBy('game_date')->values());
-
-        $out = [];
-
-        foreach (self::NFL_TEAM_IDS as $label => $teamId) {
-            $row = (object) [
-                'team_id'    => $teamId,
-                'team_name'  => $teamNames[$teamId] ?? $label,
-                'conference' => strtoupper(trim((string) ($divisions[$teamId] ?? ''))),
-            ];
-            foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
-                $row->{'conf_'.$cat.'_w'} = 0;
-                $row->{'conf_'.$cat.'_l'} = 0;
-            }
-
-            $own = strtolower(trim((string) ($divisions[$teamId] ?? '')));
-            $prevSite = null;
-            $prevSu = [];
-
-            foreach ($byTeam[$teamId] ?? [] as $idx => $g) {
-                $role = trim((string) $g->role);
-                if (! preg_match('/^([HRAN])([FD])([WLPT])$/', $role, $m)) {
-                    continue;
-                }
-                $site = $m[1] === 'R' ? 'A' : $m[1];
-                $isFav = $m[2] === 'F';
-
-                // Straight up, from the scoreline. su is derived from the same
-                // scores, so it only stands in when pf_pa is malformed.
-                if (preg_match('/^\s*(\d+)\s*-\s*(\d+)\s*$/', (string) $g->pf_pa, $s)) {
-                    $result = (int) $s[1] > (int) $s[2] ? 'W'
-                        : ((int) $s[1] < (int) $s[2] ? 'L' : 'T');
-                } else {
-                    $result = trim((string) $g->su);
-                }
-
-                if ($result === 'W' || $result === 'L') {
-                    $key = $result === 'W' ? 'w' : 'l';
-                    $sameDiv = $own !== '' && strtolower(trim((string) $g->opp_division)) === $own;
-
-                    if ($sameDiv && $site !== 'N') {
-                        $home = $site === 'H';
-                        $row->{'conf_'.($home ? 'home' : 'away').'_'.$key}++;
-                        $row->{'conf_'.($home ? ($isFav ? 'hfav' : 'hdog') : ($isFav ? 'afav' : 'adog')).'_'.$key}++;
-
-                        $transition = null;
-                        if ($home && $prevSite === 'A')      { $transition = 'hmoffaway'; }
-                        elseif (! $home && $prevSite === 'H') { $transition = 'awoffhome'; }
-                        elseif ($home && $prevSite === 'H')   { $transition = 'bbhome'; }
-                        elseif (! $home && $prevSite === 'A') { $transition = 'bbaway'; }
-                        if ($transition !== null) {
-                            $row->{'conf_'.$transition.'_'.$key}++;
-                        }
-
-                        // Revenge: this team lost the last meeting with this foe.
-                        if (($prevSu[$g->opp_team_id] ?? null) === 'L') {
-                            $row->{'conf_'.($home ? 'hrvng' : 'arvng').'_'.$key}++;
-                        }
-                    }
-                }
-
-                if ($g->opp_team_id !== null && $result !== '') {
-                    $prevSu[$g->opp_team_id] = $result;
-                }
-                $prevSite = $site;
-            }
-
-            $out[] = $row;
-        }
-
-        return collect($out)->sortBy('team_name')->values();
-    }
 
     public function nflAtsResultsUpdate(Request $request)
     {
