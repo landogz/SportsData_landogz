@@ -17,7 +17,8 @@ class Twominutes4dService
     ];
 
     public function __construct(
-        private Twominutes4dRepository $repository
+        private Twominutes4dRepository $repository,
+        private Twominutes4dXlsxReader $xlsxReader
     ) {}
 
     public function pageMeta(?string $sport = 'nba'): array
@@ -93,25 +94,38 @@ class Twominutes4dService
     {
         $sport = strtolower(trim($sport)) ?: 'nba';
         $ext = strtolower($file->getClientOriginalExtension() ?: '');
-        if (! in_array($ext, ['txt', 'tsv', 'csv'], true)) {
-            throw new InvalidArgumentException('Upload a daily .txt (tab-delimited) 2Mins export.');
+        if (! in_array($ext, ['txt', 'tsv', 'csv', 'xlsx', 'xls'], true)) {
+            throw new InvalidArgumentException('Upload a daily 2Mins .txt / .csv or .xlsx export.');
         }
 
-        $raw = file_get_contents($file->getRealPath());
-        if ($raw === false || $raw === '') {
-            throw new InvalidArgumentException('Import file is empty.');
+        if (in_array($ext, ['xlsx', 'xls'], true)) {
+            [$header, $matrix] = $this->xlsxReader->read($file->getRealPath());
+            $rows = $this->mapMatrixRows($header, $matrix);
+        } else {
+            $raw = file_get_contents($file->getRealPath());
+            if ($raw === false || $raw === '') {
+                throw new InvalidArgumentException('Import file is empty.');
+            }
+            $rows = $this->parseDelimited($raw);
         }
 
-        $rows = $this->parseDelimited($raw);
         if ($rows === []) {
             throw new InvalidArgumentException('No data rows found in import file.');
         }
 
+        $gameDates = [];
+        foreach ($rows as $row) {
+            $d = $row['game_date'] ?? null;
+            if ($d) {
+                $gameDates[$d] = true;
+            }
+        }
+        $gameDates = array_keys($gameDates);
         $gameDate = $rows[0]['game_date'] ?? null;
         $batch = (string) Str::uuid();
         $count = $this->repository->replaceImport(
             $sport,
-            $gameDate,
+            $gameDates,
             $rows,
             $batch,
             $file->getClientOriginalName()
@@ -121,8 +135,30 @@ class Twominutes4dService
             'imported' => $count,
             'sport' => $sport,
             'game_date' => $gameDate,
+            'game_dates' => $gameDates,
             'import_batch' => $batch,
             'filename' => $file->getClientOriginalName(),
+        ];
+    }
+
+    /**
+     * Polish Role (middle connection text) after import.
+     *
+     * @return array<string, mixed>
+     */
+    public function updateRole(string $uuid, ?string $role): array
+    {
+        $row = $this->repository->updateRole($uuid, $role);
+        if (! $row) {
+            throw new InvalidArgumentException('Record not found.');
+        }
+
+        return [
+            'uuid' => $row->uuid,
+            'team' => $row->team,
+            'role' => $row->role,
+            'sport' => $row->sport,
+            'game_date' => optional($row->game_date)->format('Y-m-d'),
         ];
     }
 
@@ -142,27 +178,29 @@ class Twominutes4dService
         $header = str_getcsv(array_shift($lines), $delimiter);
         $header = array_map(fn ($h) => trim((string) $h), $header);
 
-        $map = [];
-        foreach (self::HEADERS as $needed) {
-            $idx = array_search($needed, $header, true);
-            if ($idx === false) {
-                // soft-match ignoring case/spaces
-                foreach ($header as $i => $h) {
-                    if (strcasecmp(preg_replace('/\s+/', '', $h), preg_replace('/\s+/', '', $needed)) === 0) {
-                        $idx = $i;
-                        break;
-                    }
-                }
-            }
-            if ($idx === false) {
-                throw new InvalidArgumentException("Missing column: {$needed}");
-            }
-            $map[$needed] = (int) $idx;
-        }
-
-        $out = [];
+        $matrix = [];
         foreach ($lines as $line) {
             $cols = str_getcsv($line, $delimiter);
+            if (count($cols) < 5) {
+                continue;
+            }
+            $matrix[] = $cols;
+        }
+
+        return $this->mapMatrixRows($header, $matrix);
+    }
+
+    /**
+     * @param  list<string>  $header
+     * @param  list<list<string>>  $matrix
+     * @return list<array<string, mixed>>
+     */
+    private function mapMatrixRows(array $header, array $matrix): array
+    {
+        $map = $this->headerMap($header);
+        $out = [];
+
+        foreach ($matrix as $cols) {
             if (count($cols) < 5) {
                 continue;
             }
@@ -202,14 +240,51 @@ class Twominutes4dService
         return $out;
     }
 
+    /**
+     * @param  list<string>  $header
+     * @return array<string, int>
+     */
+    private function headerMap(array $header): array
+    {
+        $map = [];
+        foreach (self::HEADERS as $needed) {
+            $idx = array_search($needed, $header, true);
+            if ($idx === false) {
+                foreach ($header as $i => $h) {
+                    if (strcasecmp(preg_replace('/\s+/', '', (string) $h), preg_replace('/\s+/', '', $needed)) === 0) {
+                        $idx = $i;
+                        break;
+                    }
+                }
+            }
+            if ($idx === false) {
+                throw new InvalidArgumentException("Missing column: {$needed}");
+            }
+            $map[$needed] = (int) $idx;
+        }
+
+        return $map;
+    }
+
     private function parseDate(string $value): ?string
     {
         $value = trim($value);
         if ($value === '') {
             return null;
         }
+
+        // Excel serial date (e.g. 46103)
+        if (is_numeric($value) && (float) $value > 20000 && (float) $value < 80000) {
+            try {
+                return Carbon::instance(
+                    \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject((float) $value)
+                )->format('Y-m-d');
+            } catch (\Throwable $e) {
+                // fall through
+            }
+        }
+
         try {
-            // 3/25/26 or 03/25/2026
             if (preg_match('#^\d{1,2}/\d{1,2}/\d{2,4}$#', $value)) {
                 return Carbon::createFromFormat(
                     strlen(explode('/', $value)[2] ?? '') === 2 ? 'n/j/y' : 'n/j/Y',

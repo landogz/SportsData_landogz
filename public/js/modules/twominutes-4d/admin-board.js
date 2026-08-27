@@ -75,8 +75,25 @@
         { data: 'team' },
         { data: 'mrt' },
         { data: 'streak' },
-        { data: 'role' },
+        {
+          data: 'role',
+          orderable: true,
+          render: function (data, type, row) {
+            if (type !== 'display') return data || '';
+            var label = data && String(data).trim() !== '' ? String(data) : 'Add role…';
+            var empty = !data || String(data).trim() === '';
+            return (
+              '<button type="button" class="t4d-role-btn' + (empty ? ' is-empty' : '') + '"' +
+              ' data-t4d-edit-role data-uuid="' + (row.uuid || '') + '"' +
+              ' title="Edit role text">' +
+              jQuery('<div>').text(label).html() +
+              '</button>'
+            );
+          },
+        },
         { data: 'current_line' },
+        { data: 'avg_line' },
+        { data: 'avg_ld' },
         { data: 'this_year' },
         { data: 'overall' },
         { data: 'pct' },
@@ -88,6 +105,59 @@
         row.setAttribute('data-team', data.team || '');
         row.setAttribute('data-role', data.role || '');
       },
+    });
+
+    function roleUpdateUrl(uuid) {
+      var base = (cfg.roleUpdateUrl || root.getAttribute('data-role-update-url') || '/api/v1/twominutes-4d').replace(/\/$/, '');
+      return base + '/' + encodeURIComponent(uuid) + '/role';
+    }
+
+    function editRole(row) {
+      if (!row || !row.uuid || typeof Swal === 'undefined') return;
+      Swal.fire({
+        title: 'Edit Role',
+        html: '<p style="margin:0 0 8px;font-size:13px;color:#64748b;">Polish the middle connection text for <strong>' +
+          jQuery('<div>').text(row.team || 'team').html() + '</strong></p>',
+        input: 'textarea',
+        inputValue: row.role || '',
+        inputAttributes: {
+          'aria-label': 'Role text',
+          rows: 3,
+        },
+        inputPlaceholder: 'Role / connection text…',
+        showCancelButton: true,
+        confirmButtonText: 'Save',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ff6b2c',
+        focusConfirm: false,
+        preConfirm: function (value) {
+          return axios.put(roleUpdateUrl(row.uuid), { role: value == null ? '' : String(value) })
+            .then(function (res) {
+              if (!res.data || !res.data.status) {
+                throw new Error((res.data && res.data.message) || 'Update failed');
+              }
+              return res.data.data || {};
+            })
+            .catch(function (err) {
+              var msg = (err.response && err.response.data && err.response.data.message) ||
+                err.message ||
+                'Unable to update role';
+              Swal.showValidationMessage(msg);
+            });
+        },
+      }).then(function (result) {
+        if (!result.isConfirmed) return;
+        toast('success', 'Role updated');
+        dt.ajax.reload(null, false);
+      });
+    }
+
+    $table.on('click', '[data-t4d-edit-role]', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var tr = jQuery(this).closest('tr');
+      var row = dt.row(tr).data();
+      editRole(row);
     });
 
     function hideMenu() {
@@ -122,6 +192,11 @@
         var btn = e.target.closest('[data-t4d-ctx]');
         if (!btn || !state.ctxRow) return;
         var action = btn.getAttribute('data-t4d-ctx');
+        if (action === 'edit-role') {
+          editRole(state.ctxRow);
+          hideMenu();
+          return;
+        }
         var text = action === 'copy-role' ? (state.ctxRow.role || '') : (state.ctxRow.team || '');
         if (navigator.clipboard && text) {
           navigator.clipboard.writeText(text).then(function () {
@@ -183,7 +258,7 @@
     if (importBtn) {
       importBtn.addEventListener('click', function () {
         if (!fileInput || !fileInput.files || !fileInput.files[0]) {
-          toast('error', 'Choose a .txt file first');
+          toast('error', 'Choose a .txt / .csv / .xlsx file first');
           return;
         }
         var fd = new FormData();

@@ -39,6 +39,16 @@
   .t4d-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
   #t4dTable{width:100%!important;font-size:12px}
   #t4dTable th,#t4dTable td{white-space:nowrap;vertical-align:middle}
+  #t4dTable .t4d-role-btn{
+    appearance:none;border:1px solid #d0d5dd;background:#f8fafc;color:#0b2545;
+    border-radius:8px;min-height:36px;max-width:220px;padding:.35rem .65rem;
+    font-size:12px;font-weight:600;text-align:left;cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #t4dTable .t4d-role-btn:hover,#t4dTable .t4d-role-btn:focus{
+    border-color:#ff6b2c;background:#fff7f2;outline:none;
+  }
+  #t4dTable .t4d-role-btn.is-empty{color:#94a3b8;font-style:italic;}
   #t4dContextMenu{
     position:fixed;z-index:2000;min-width:160px;display:none;
     background:#fff;border:1px solid #e5e7eb;border-radius:10px;
@@ -66,8 +76,9 @@
     </nav>
     <h1>2mins from 4D</h1>
     <p class="mb-0 mt-2 admin-page-header-sub">
-      Daily TXT import → DataTables. Premium view = pretty sorted board (Rot → Team → TC → Criteria#).
-      <a href="{{ url('/2mins-complex') }}" target="_blank" rel="noopener" style="color:#ffb08a;margin-left:.35rem;">Open public grades →</a>
+      Daily TXT / Excel import → DataTables. Click <strong>Role</strong> (or right-click → Edit role) to polish the middle connection text.
+      <a href="{{ url('/2mins-matrix') }}" target="_blank" rel="noopener" style="color:#ffb08a;margin-left:.35rem;">Open Matrix →</a>
+      <a href="{{ url('/2mins-complex') }}" target="_blank" rel="noopener" style="color:#ffb08a;margin-left:.35rem;">Legacy Complex →</a>
     </p>
   </div>
 </div>
@@ -93,8 +104,8 @@
         </select>
       </div>
       <div class="t4d-field" style="flex:2 1 220px;">
-        <label for="t4d-file">2Mins_*.txt (tab-delimited)</label>
-        <input type="file" id="t4d-file" data-t4d-file accept=".txt,.tsv,.csv,text/plain">
+        <label for="t4d-file">2Mins file (.txt / .csv / .xlsx)</label>
+        <input type="file" id="t4d-file" data-t4d-file accept=".txt,.tsv,.csv,.xlsx,.xls,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
       </div>
       <button type="button" class="t4d-btn t4d-btn-primary" data-t4d-import>Import</button>
     </div>
@@ -148,7 +159,9 @@
             <th>MRT</th>
             <th>Streak</th>
             <th>Role</th>
-            <th>Line</th>
+            <th>Current Line</th>
+            <th>AVG Line</th>
+            <th>AVG LD</th>
             <th>This Year</th>
             <th>Overall</th>
             <th>PCT</th>
@@ -162,8 +175,9 @@
 </div>
 
 <div id="t4dContextMenu" hidden>
-  <button type="button" data-t4d-ctx="copy-team">Copy team</button>
+  <button type="button" data-t4d-ctx="edit-role">Edit role</button>
   <button type="button" data-t4d-ctx="copy-role">Copy role</button>
+  <button type="button" data-t4d-ctx="copy-team">Copy team</button>
 </div>
 @endsection
 
@@ -174,8 +188,9 @@
     datatableUrl: @json(url('/api/v1/twominutes-4d/datatable')),
     importUrl: @json(url('/api/v1/twominutes-4d/import')),
     metaUrl: @json(url('/api/v1/twominutes-4d/meta')),
+    roleUpdateUrl: @json(url('/api/v1/twominutes-4d')),
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=4"></script>
 @endpush

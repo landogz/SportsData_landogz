@@ -6,11 +6,13 @@
 @section('content')
 @php
   $P = $page ?? [];
-  $sport = $P['sport'] ?? 'nba';
+  $sport = $P['sport'] ?? 'cfb';
   $header = $P['header'] ?? [];
   $scoreboard = $P['scoreboard'] ?? [];
   $sports = $P['sports'] ?? [];
   $premium = $P['premium'] ?? [];
+  $access = $P['access'] ?? ['tier' => 'free', 'is_member' => false, 'login_url' => url('/login')];
+  $classic = $P['classic_routes'] ?? [];
   $yd = $scoreboard['yesterday'] ?? ['w'=>'—','l'=>'—','p'=>'—'];
   $w7 = $scoreboard['week7'] ?? ['w'=>'—','l'=>'—','p'=>'—'];
   $s30 = $scoreboard['day30'] ?? ['w'=>0,'l'=>0,'p'=>'0'];
@@ -28,7 +30,10 @@
   class="tmc-page"
   id="tmc-root"
   data-board-url="{{ url('/api/v1/twominutes-complex/board') }}"
+  data-file-url="{{ url('/api/v1/twominutes-complex/file') }}"
   data-sport="{{ $sport }}"
+  data-login-url="{{ $access['login_url'] ?? url('/login') }}"
+  data-is-member="{{ !empty($access['is_member']) ? '1' : '0' }}"
 >
   <div class="tmc-container">
     <div class="tmc-preview-badge">Inside Scores · 2 Mins Complex</div>
@@ -80,6 +85,17 @@
       </div>
     </div>
 
+    @if(!empty($classic))
+      <p class="tmc-sec-lbl">Classic boards · Sub-routes</p>
+      <div class="tmc-classic-nav" data-tmc-classic>
+        @foreach($classic as $link)
+          <a class="tmc-classic-link {{ ($link['key'] ?? '') === $sport ? 'is-active' : '' }}" href="{{ url($link['url'] ?? '#') }}">
+            {{ $link['label'] ?? '' }}
+          </a>
+        @endforeach
+      </div>
+    @endif
+
     <p class="tmc-sec-lbl">Sport P&amp;L Navigator</p>
     <div class="tmc-sport-nav" id="tmcSportNav" data-tmc-sports>
       @foreach($sports as $tab)
@@ -101,7 +117,16 @@
           <div class="tmc-live-dot"></div>
           <span data-tmc-sb-title>2 Mins Reports — {{ strtoupper($sport === 'all' ? 'All Time' : $sport) }}</span>
         </div>
-        <div class="tmc-sb-date" data-tmc-sb-date>{{ $P['game_date_label'] ?? '' }}</div>
+        <div class="tmc-sb-date-wrap">
+          <label class="tmc-sr-only" for="tmc-game-date">Game date</label>
+          <select id="tmc-game-date" class="tmc-date-select" data-tmc-game-date>
+            @forelse(($P['dates'] ?? []) as $d)
+              <option value="{{ $d }}" @selected(($P['game_date'] ?? '') === $d)>{{ \Carbon\Carbon::parse($d)->format('m/d/Y') }}</option>
+            @empty
+              <option value="">{{ $P['game_date_label'] ?? '—' }}</option>
+            @endforelse
+          </select>
+        </div>
       </div>
 
       <div class="tmc-sb-row">
@@ -128,9 +153,18 @@
     <div class="tmc-premium" data-tmc-premium>
       <div class="tmc-premium-head">
         <h2>SportsData Grades</h2>
+        @php
+          $boardType = in_array(($P['board_type'] ?? 'ats'), ['ou', 'su'], true) ? $P['board_type'] : 'ats';
+        @endphp
+        <div class="tmc-type-seg" role="group" aria-label="Type: ATS, OU, or SU">
+          <button type="button" class="tmc-type-btn{{ $boardType === 'ats' ? ' is-active' : '' }}" data-tmc-type="ats" aria-pressed="{{ $boardType === 'ats' ? 'true' : 'false' }}">ATS</button>
+          <button type="button" class="tmc-type-btn{{ $boardType === 'ou' ? ' is-active' : '' }}" data-tmc-type="ou" aria-pressed="{{ $boardType === 'ou' ? 'true' : 'false' }}">OU</button>
+          <button type="button" class="tmc-type-btn{{ $boardType === 'su' ? ' is-active' : '' }}" data-tmc-type="su" aria-pressed="{{ $boardType === 'su' ? 'true' : 'false' }}">SU</button>
+        </div>
         <div class="tmc-meta" data-tmc-premium-meta>
-          {{ count($premium) }} plays · {{ strtoupper($sport) }}
+          {{ count($premium) }} plays · {{ strtoupper($sport) }} · {{ strtoupper($boardType) }}
           @if(!empty($P['game_date_label'])) · {{ $P['game_date_label'] }} @endif
+          @if(empty($access['is_member'])) · Free slice @endif
         </div>
       </div>
       <div class="tmc-grade-grid" data-tmc-grade-grid>
@@ -144,12 +178,18 @@
               <div class="tmc-grade-team">{{ $row['team'] ?? '' }}</div>
               <div class="tmc-grade-meta">
                 Rot {{ $row['rot'] ?? '—' }} · {{ $row['tc'] ?? '—' }}
-                @if(!empty($row['mrt']) && $row['mrt'] !== '—') · MRT {{ $row['mrt'] }} @endif
+                @if(!empty($row['streak']) && $row['streak'] !== '—') · Streak {{ $row['streak'] }} @endif
                 @if(!empty($row['role'])) · {{ $row['role'] }} @endif
+              </div>
+              <div class="tmc-line-seq">
+                <span><em>Line</em>{{ $row['current_line'] ?? $row['line'] ?? '—' }}</span>
+                <span><em>Avg</em>{{ $row['avg_line'] ?? '—' }}</span>
+                <span><em>LD</em>{{ $row['avg_ld'] ?? '—' }}</span>
+                <span><em>Gap</em>{{ $row['gap_vs_line'] ?? '—' }}</span>
               </div>
             </div>
             <div class="tmc-grade-side">
-              <div class="tmc-grade-line">{{ $row['line'] ?? '—' }}</div>
+              <div class="tmc-grade-line">{{ $row['current_line'] ?? $row['line'] ?? '—' }}</div>
               <div class="tmc-grade-pct">{{ $row['pct'] ?? '—' }}</div>
             </div>
           </div>
@@ -169,6 +209,7 @@
         <p>
           This page grades the <strong>premium</strong> 4D board for display — clean A/B/C signals that attract and convert.
           The dizzying quantum layer (full criteria strings, multi-TC hunting) stays in admin for SportsData grading &amp; discovery.
+          Full-file Line Sequence lives on <a href="{{ url('/2mins-matrix') }}">/2mins-matrix</a>.
         </p>
       </div>
     </div>
@@ -184,9 +225,16 @@
 <script>
   window.TwominutesComplexConfig = {
     boardUrl: @json(url('/api/v1/twominutes-complex/board')),
+    fileUrl: @json(url('/api/v1/twominutes-complex/file')),
     sport: @json($sport),
+    boardType: @json($P['board_type'] ?? 'ats'),
+    isMember: @json(!empty($access['is_member'])),
+    loginUrl: @json($access['login_url'] ?? url('/login')),
+    devtoolsBlock: @json((bool) config('twominutes_complex.devtools_block', true)),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-complex/public-board.js') }}?v=2"></script>
-<script src="{{ asset('js/modules/twominutes-complex/copy-guard.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/twominutes-complex/public-board.js') }}?v=12"></script>
+@if(config('twominutes_complex.devtools_block', true))
+<script src="{{ asset('js/modules/twominutes-complex/copy-guard.js') }}?v=2"></script>
+@endif
 @endsection

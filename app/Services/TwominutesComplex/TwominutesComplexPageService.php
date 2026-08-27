@@ -4,6 +4,7 @@ namespace App\Services\TwominutesComplex;
 
 use App\Repositories\Twominutes4d\Twominutes4dRepository;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Public 2 Mins Complex — customer-facing premium grades from twominutes_4d_records only.
@@ -16,31 +17,84 @@ class TwominutesComplexPageService
         private Twominutes4dRepository $repository
     ) {}
 
-    public function build(?string $sport = 'nba'): array
+    public function build(?string $sport = null, ?string $gameDate = null, ?string $boardType = null): array
     {
         $cfg = config('twominutes_complex', []);
-        $sport = $this->normalizeSport($sport);
+        $sport = $this->normalizeSport($sport ?? ($cfg['default_sport'] ?? 'cfb'));
+        $boardType = $this->normalizeBoardType($boardType);
         $counts = $this->repository->countsBySport();
-        $gameDate = $sport === 'all'
-            ? $this->repository->latestGameDate(null)
-            : $this->repository->latestGameDate($sport);
+        $dates = $this->repository->latestDates($sport === 'all' ? 'cfb' : $sport, 14);
+        if ($sport === 'all') {
+            $extra = [];
+            foreach (['nba', 'nfl', 'cbb', 'mlb'] as $s) {
+                $extra = array_merge($extra, $this->repository->latestDates($s, 7)->all());
+            }
+            $dates = collect($dates->all())->merge($extra)->unique()->sortDesc()->values();
+        }
+
+        $dateList = $dates->map(fn ($d) => Carbon::parse($d)->format('Y-m-d'))->values()->all();
+        if ($gameDate) {
+            $gameDate = Carbon::parse($gameDate)->format('Y-m-d');
+            if (! in_array($gameDate, $dateList, true) && $dateList !== []) {
+                $gameDate = $dateList[0];
+            }
+        } else {
+            $gameDate = $dateList[0] ?? ($sport === 'all'
+                ? $this->repository->latestGameDate(null)
+                : $this->repository->latestGameDate($sport));
+        }
+
+        $isMember = Auth::check();
+        $premiumLimit = $isMember
+            ? (int) ($cfg['premium_limit'] ?? 24)
+            : (int) ($cfg['free_premium_limit'] ?? 6);
 
         $perf = $this->performanceFromFourD($sport, $gameDate);
-        $premium = $this->buildPremiumBoard($sport, $gameDate, (int) ($cfg['premium_limit'] ?? 24));
+        $premium = $this->buildPremiumBoard($sport, $gameDate, $premiumLimit, $boardType);
 
         $seasonWl = $perf['season']['w'] . ' · ' . $perf['season']['l'];
         $day30Wl = $this->formatWl($perf['day30']);
         $last30Profit = (string) $perf['day30']['p'];
 
+        $filePerPage = $isMember
+            ? (int) ($cfg['member_file_per_page'] ?? 50)
+            : (int) ($cfg['free_file_per_page'] ?? 12);
+        // Full-file Line Sequence lives on /2mins-matrix — keep Complex grades-only.
+        $file = [
+            'rows' => [],
+            'total' => 0,
+            'page' => 1,
+            'per_page' => $filePerPage,
+            'has_more' => false,
+            'locked' => false,
+            'tier' => $isMember ? 'member' : 'free',
+            'filters' => [
+                'sport' => $sport,
+                'game_date' => $gameDate,
+                'type' => $boardType,
+            ],
+        ];
+
         return [
             'title' => (string) ($cfg['title'] ?? '2 Mins Reports'),
             'subtitle' => (string) ($cfg['subtitle'] ?? 'Inside Scores · SportsData Odds'),
             'sport' => $sport,
+            'board_type' => $boardType,
             'game_date' => $gameDate,
+            'dates' => $dateList,
             'game_date_label' => $gameDate
                 ? Carbon::parse($gameDate)->format('m/d/Y')
                 : now('America/New_York')->format('m/d/Y'),
             'sports' => $this->sportTabs($counts, $sport),
+            'classic_routes' => $cfg['classic_routes'] ?? [],
+            'access' => [
+                'tier' => $isMember ? 'member' : 'free',
+                'is_member' => $isMember,
+                'login_url' => url('/login'),
+                'cta' => $isMember
+                    ? null
+                    : 'Login to unlock the full file table.',
+            ],
             'header' => [
                 'season_wl' => $seasonWl,
                 'last_30' => $last30Profit,
@@ -59,10 +113,151 @@ class TwominutesComplexPageService
             'premium' => $premium,
             'premium_meta' => [
                 'count' => count($premium),
+                'capped' => ! $isMember,
                 'source' => 'twominutes_4d_records',
                 'note' => 'All public numbers are graded from 2MINS FROM 4D imports.',
+                'board_type' => $boardType,
+            ],
+            'file' => $file,
+        ];
+    }
+
+    /**
+     * Paginated full-file board for SPA filter UI.
+     *
+     * @param  array<string, mixed>  $filters
+     * @return array<string, mixed>
+     */
+    public function fileBoard(array $filters, int $page = 1, ?int $perPage = null): array
+    {
+        $cfg = config('twominutes_complex', []);
+        $isMember = Auth::check();
+        $sport = $this->normalizeSport($filters['sport'] ?? ($cfg['default_sport'] ?? 'cfb'));
+        $filters['sport'] = $sport;
+        $filters['type'] = $this->normalizeBoardType($filters['type'] ?? ($filters['board_type'] ?? null));
+
+        if (empty($filters['game_date'])) {
+            $filters['game_date'] = $sport === 'all'
+                ? $this->repository->latestGameDate(null)
+                : $this->repository->latestGameDate($sport);
+        }
+
+        $defaultPer = $isMember
+            ? (int) ($cfg['member_file_per_page'] ?? 50)
+            : (int) ($cfg['free_file_per_page'] ?? 12);
+        $perPage = $perPage ?? $defaultPer;
+
+        return $this->buildFileBoard($filters, $page, $perPage, $isMember);
+    }
+
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return array<string, mixed>
+     */
+    private function buildFileBoard(array $filters, int $page, int $perPage, bool $isMember): array
+    {
+        $cfg = config('twominutes_complex', []);
+        $freeCap = (int) ($cfg['free_file_per_page'] ?? 12);
+
+        if (! $isMember) {
+            $page = 1;
+            $perPage = min($perPage, $freeCap);
+        }
+
+        $result = $this->repository->fileBoard($filters, $page, $perPage);
+        $rows = [];
+        foreach ($result['rows'] as $row) {
+            $rows[] = $this->mapFileRow($row);
+        }
+
+        $total = (int) $result['total'];
+        $locked = ! $isMember && $total > count($rows);
+
+        return [
+            'rows' => $rows,
+            'total' => $total,
+            'page' => $page,
+            'per_page' => $perPage,
+            'has_more' => $isMember ? (($page * $perPage) < $total) : $locked,
+            'locked' => $locked,
+            'tier' => $isMember ? 'member' : 'free',
+            'filters' => [
+                'sport' => $filters['sport'] ?? null,
+                'game_date' => $filters['game_date'] ?? null,
+                'tc' => $filters['tc'] ?? null,
+                'team' => $filters['team'] ?? null,
+                'q' => $filters['q'] ?? null,
+                'type' => $this->normalizeBoardType($filters['type'] ?? ($filters['board_type'] ?? null)),
             ],
         ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function mapFileRow(object $row): array
+    {
+        $lines = $this->lineSequence(
+            (string) ($row->current_line ?? ''),
+            (string) ($row->avg_line ?? ''),
+            (string) ($row->avg_ld ?? '')
+        );
+
+        return [
+            'uuid' => (string) ($row->uuid ?? ''),
+            'rot' => $row->rot,
+            'team' => (string) ($row->team ?? ''),
+            'tc' => (string) ($row->tc ?? '—'),
+            'role' => (string) ($row->role ?? ''),
+            'streak' => (string) ($row->streak ?? '—'),
+            'mrt' => (string) ($row->mrt ?? '—'),
+            'current_line' => $lines['current_line'],
+            'avg_line' => $lines['avg_line'],
+            'avg_ld' => $lines['avg_ld'],
+            'gap_vs_line' => $lines['gap_vs_line'],
+            'gap_vs_line_pct' => $lines['gap_vs_line_pct'],
+            'this_year' => (string) ($row->this_year ?? '—'),
+            'overall' => (string) ($row->overall ?? '—'),
+            'pct' => (string) ($row->pct ?? '—'),
+            'criteria_num' => $row->criteria_num,
+            'criteria_code' => (string) ($row->criteria_code ?? ''),
+            'type' => $this->displayTypeLabel((string) ($row->type ?? '')),
+            'type_raw' => (string) ($row->type ?? ''),
+        ];
+    }
+
+    /**
+     * Current Line → AVG Line → AVG LD + gap vs Line (Option 1 math).
+     *
+     * @return array{current_line:string,avg_line:string,avg_ld:string,gap_vs_line:string,gap_vs_line_pct:string}
+     */
+    private function lineSequence(string $current, string $avg, string $avgLd): array
+    {
+        $c = $this->parseLineNumber($current);
+        $a = $this->parseLineNumber($avg);
+        $gap = ($c !== null && $a !== null) ? round($a - $c, 2) : null;
+        $pct = null;
+        if ($gap !== null && $c !== null && abs($c) > 0.0001) {
+            $pct = round(($gap / $c) * 100, 1);
+        }
+
+        return [
+            'current_line' => $current !== '' ? $current : '—',
+            'avg_line' => $avg !== '' ? $avg : '—',
+            'avg_ld' => $avgLd !== '' ? $avgLd : '—',
+            'gap_vs_line' => $gap === null ? '—' : (($gap > 0 ? '+' : '') . $gap),
+            'gap_vs_line_pct' => $pct === null ? '—' : (($pct > 0 ? '+' : '') . $pct . '%'),
+        ];
+    }
+
+    private function parseLineNumber(string $raw): ?float
+    {
+        $raw = trim(str_replace([',', ' '], '', $raw));
+        if ($raw === '' || $raw === '—' || ! is_numeric($raw)) {
+            return null;
+        }
+
+        return (float) $raw;
     }
 
     /**
@@ -160,7 +355,7 @@ class TwominutesComplexPageService
 
     /**
      * @param  \Illuminate\Support\Collection<int, mixed>  $rows
-     * @return array{w:int,l:int,p:string}
+     * @return array{w:int|string,l:int|string,p:string}
      */
     private function tallyGrades($rows): array
     {
@@ -228,7 +423,7 @@ class TwominutesComplexPageService
     /**
      * @return list<array<string, mixed>>
      */
-    private function buildPremiumBoard(string $sport, ?string $gameDate, int $limit): array
+    private function buildPremiumBoard(string $sport, ?string $gameDate, int $limit, string $boardType = 'ats'): array
     {
         if (! $gameDate) {
             return [];
@@ -237,7 +432,8 @@ class TwominutesComplexPageService
         $rows = $this->repository->premiumBoardRows(
             $sport === 'all' ? null : $sport,
             $gameDate,
-            max($limit * 8, 80)
+            max($limit * 8, 80),
+            $boardType
         );
 
         $preferredTc = config('twominutes_complex.preferred_tc', ['Overall', 'Site', 'Series', 'Situational']);
@@ -263,16 +459,27 @@ class TwominutesComplexPageService
 
             $pctRaw = $this->pctValue((string) ($row->pct ?? ''));
             $grade = $this->gradeForPct($pctRaw);
+            $lines = $this->lineSequence(
+                (string) ($row->current_line ?? ''),
+                (string) ($row->avg_line ?? ''),
+                (string) ($row->avg_ld ?? '')
+            );
 
             $picked[] = [
                 'uuid' => (string) ($row->uuid ?? ''),
                 'rot' => $row->rot,
                 'team' => $team,
                 'tc' => $tc !== '' ? $tc : '—',
-                'line' => (string) ($row->current_line ?? '—'),
+                'line' => $lines['current_line'],
+                'current_line' => $lines['current_line'],
+                'avg_line' => $lines['avg_line'],
+                'avg_ld' => $lines['avg_ld'],
+                'gap_vs_line' => $lines['gap_vs_line'],
+                'gap_vs_line_pct' => $lines['gap_vs_line_pct'],
                 'mrt' => (string) ($row->mrt ?? '—'),
                 'streak' => (string) ($row->streak ?? '—'),
                 'role' => (string) ($row->role ?? ''),
+                'type' => $this->displayTypeLabel((string) ($row->type ?? '')),
                 'pct' => (string) ($row->pct ?? '—'),
                 'pct_value' => $pctRaw,
                 'criteria_code' => (string) ($row->criteria_code ?? ''),
@@ -342,9 +549,41 @@ class TwominutesComplexPageService
         $sport = strtolower(trim((string) $sport));
         $keys = array_keys(config('twominutes_complex.sports', []));
         if ($sport === '' || ! in_array($sport, $keys, true)) {
-            return 'nba';
+            return (string) (config('twominutes_complex.default_sport') ?: 'cfb');
         }
 
         return $sport;
+    }
+
+    private function normalizeBoardType(?string $value): string
+    {
+        $v = strtolower(trim((string) $value));
+        if (in_array($v, ['ou', 'ouats'], true)) {
+            return 'ou';
+        }
+        if ($v === 'su') {
+            return 'su';
+        }
+
+        return 'ats';
+    }
+
+    private function displayTypeLabel(string $type): string
+    {
+        $t = strtoupper(trim($type));
+        if ($t === '') {
+            return '—';
+        }
+        if ($t === 'OUATS' || (str_contains($t, 'OU') && $t !== 'ATS')) {
+            return 'OU';
+        }
+        if ($t === 'SU') {
+            return 'SU';
+        }
+        if ($t === 'ATS' || str_contains($t, 'ATS')) {
+            return 'ATS';
+        }
+
+        return $t;
     }
 }
