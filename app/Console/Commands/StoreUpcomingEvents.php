@@ -282,7 +282,8 @@ class StoreUpcomingEvents extends Command
 
             // WLP — the ROLE code, to Marc's rule:
             //   1st  R away, H home
-            //   2nd  D when the line is < 0, F when > 0, P when 0 or blank
+            //   2nd  F when the line is < 0 (favourite), D when > 0 (dog),
+            //        P when 0 or blank
             //   3rd  our score plus the line against the foe's: more is W,
             //        less is L, equal is P
             //
@@ -291,9 +292,10 @@ class StoreUpcomingEvents extends Command
             DB::raw("
                 CASE
                     WHEN e.home_score IS NULL OR e.away_score IS NULL THEN ''
-                    -- Away dog that covered and won outright keeps its own marker.
+                    -- Away dog that covered and won outright keeps its own
+                    -- marker. A dog is a positive line, so the test is > 0.
                     WHEN e.side = 'AWAY'
-                        AND e.game < 0
+                        AND e.game > 0
                         AND (e.away_score + e.game) > e.home_score
                         AND e.away_score > e.home_score
                     THEN 'ADW'
@@ -301,8 +303,8 @@ class StoreUpcomingEvents extends Command
                         CASE WHEN e.side = 'HOME' THEN 'H' ELSE 'R' END,
                         CASE
                             WHEN e.game IS NULL OR TRIM(e.game) = '' THEN 'P'
-                            WHEN e.game < 0 THEN 'D'
-                            WHEN e.game > 0 THEN 'F'
+                            WHEN e.game < 0 THEN 'F'
+                            WHEN e.game > 0 THEN 'D'
                             ELSE 'P'
                         END,
                         CASE
