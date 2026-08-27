@@ -114,6 +114,18 @@ class AdminHomeRepository
             ->count();
     }
 
+    public function inmateExpiredCount(): int
+    {
+        if (!Schema::hasTable('inmate_accounts') || !Schema::hasColumn('inmate_accounts', 'sub_exp_date')) {
+            return 0;
+        }
+
+        return (int) DB::table('inmate_accounts')
+            ->whereNotNull('sub_exp_date')
+            ->whereDate('sub_exp_date', '<=', now()->toDateString())
+            ->count();
+    }
+
     public function last4dActivityAt(): ?Carbon
     {
         if (!Schema::hasTable('twominutes_4d_records') || !Schema::hasColumn('twominutes_4d_records', 'created_at')) {

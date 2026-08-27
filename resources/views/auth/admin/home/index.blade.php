@@ -201,7 +201,7 @@
   .ah-mod-link:hover{border-color:var(--ah-accent);background:#fff7f2;color:var(--ah-accent);text-decoration:none}
 
   @media (min-width:1280px){
-    .ah-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .ah-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media (max-width:1279px) and (min-width:992px){
     .ah-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}

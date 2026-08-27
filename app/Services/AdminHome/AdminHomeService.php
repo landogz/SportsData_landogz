@@ -24,7 +24,7 @@ class AdminHomeService
         $fourDCount = $this->repository->twominutes4dCount();
         $last4d = $this->repository->last4dActivityAt();
         $loggedIn24h = $this->repository->loggedInLast24hCount();
-        $teamsCount = $this->repository->teamsCount();
+        $inmateExpired = $this->repository->inmateExpiredCount();
 
         $adminPct = $users['total'] > 0
             ? (int) round(($users['admins'] / $users['total']) * 100)
@@ -39,8 +39,8 @@ class AdminHomeService
         ];
 
         return [
-            'kpis' => $this->kpis($users, $subs, $orders, $emailCount, $fourDCount, $loggedIn24h, $teamsCount, $adminPct, $memberPct, $last4d),
-            'alerts' => $this->alerts($subs, $emailCount, $fourDCount, $last4d),
+            'kpis' => $this->kpis($users, $subs, $orders, $fourDCount, $loggedIn24h, $inmateExpired, $adminPct, $memberPct, $last4d),
+            'alerts' => $this->alerts($subs, $emailCount, $fourDCount, $last4d, $inmateExpired),
             'quick_actions' => $this->quickActions(),
             'activity' => $this->activity(),
             'membership' => [
@@ -62,10 +62,9 @@ class AdminHomeService
         array $users,
         array $subs,
         array $orders,
-        int $emailCount,
         int $fourDCount,
         int $loggedIn24h,
-        int $teamsCount,
+        int $inmateExpired,
         int $adminPct,
         int $memberPct,
         $last4d
@@ -98,6 +97,15 @@ class AdminHomeService
                 'tone' => 'orange',
                 'url' => $this->usersUrl('expired', 'user'),
                 'alert' => $subs['expired'] > 0,
+            ],
+            [
+                'label' => 'Inmate expired',
+                'value' => $inmateExpired,
+                'meta' => 'Insidescore sub exp',
+                'icon' => 'bi-person-x',
+                'tone' => 'orange',
+                'url' => $this->inmateAccountsUrl('expired', 'renewals'),
+                'alert' => $inmateExpired > 0 || (int) now()->day === 24,
             ],
             [
                 'label' => 'Orders today',
@@ -135,7 +143,7 @@ class AdminHomeService
      * @param  array{active:int,expired:int,none:int}  $subs
      * @return array<int, array<string, mixed>>
      */
-    private function alerts(array $subs, int $emailCount, int $fourDCount, $last4d): array
+    private function alerts(array $subs, int $emailCount, int $fourDCount, $last4d, int $inmateExpired): array
     {
         $alerts = [];
 
@@ -146,6 +154,26 @@ class AdminHomeService
                 'body' => 'Open User Accounts and filter members whose plan has lapsed.',
                 'href' => $this->usersUrl('expired', 'user'),
                 'cta' => 'Review accounts',
+            ];
+        }
+
+        if ($inmateExpired > 0) {
+            $alerts[] = [
+                'level' => 'danger',
+                'title' => $inmateExpired . ' inmate subscription' . ($inmateExpired === 1 ? '' : 's') . ' expired',
+                'body' => 'Open Insidescore Inmate Accounts and renew or update Sub Exp dates.',
+                'href' => $this->inmateAccountsUrl('expired', 'renewals'),
+                'cta' => 'Review inmate accounts',
+            ];
+        }
+
+        if ((int) now()->day === 24) {
+            $alerts[] = [
+                'level' => 'warn',
+                'title' => 'Renewals day — review expired inmate subs',
+                'body' => 'It is the 24th. Help manage Insidescore renewals (+30 days) for expired accounts.',
+                'href' => $this->inmateAccountsUrl('expired', 'renewals'),
+                'cta' => 'Open renewals',
             ];
         }
 
@@ -448,6 +476,29 @@ class AdminHomeService
             return $query === []
                 ? route('users.index')
                 : route('users.index', $query);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    private function inmateAccountsUrl(?string $focus = null, ?string $mode = null): ?string
+    {
+        if (!Route::has('inmate-accounts.index')) {
+            return null;
+        }
+
+        $query = [];
+        if ($focus !== null && $focus !== '') {
+            $query['focus'] = $focus;
+        }
+        if ($mode !== null && $mode !== '') {
+            $query['mode'] = $mode;
+        }
+
+        try {
+            return $query === []
+                ? route('inmate-accounts.index')
+                : route('inmate-accounts.index', $query);
         } catch (\Throwable $e) {
             return null;
         }
