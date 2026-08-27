@@ -1,4 +1,7 @@
 (function () {
+  var cfg = window.TwominutesComplexConfig || {};
+  if (cfg.devtoolsBlock === false) return;
+
   var root = document.getElementById('tmc-root');
   if (!root) return;
 

@@ -174,6 +174,15 @@ Route::get('/2mins-complex', [\App\Http\Controllers\TwominutesComplex\Twominutes
     ->name('twominutes-complex');
 Route::get('/api/v1/twominutes-complex/board', [\App\Http\Controllers\Api\TwominutesComplex\TwominutesComplexController::class, 'board'])
     ->name('api.v1.twominutes-complex.board');
+Route::get('/api/v1/twominutes-complex/file', [\App\Http\Controllers\Api\TwominutesComplex\TwominutesComplexController::class, 'file'])
+    ->name('api.v1.twominutes-complex.file');
+
+Route::get('/2mins-matrix', [\App\Http\Controllers\TwominutesMatrix\TwominutesMatrixPageController::class, 'index'])
+    ->name('twominutes-matrix');
+Route::get('/api/v1/twominutes-matrix/board', [\App\Http\Controllers\Api\TwominutesMatrix\TwominutesMatrixController::class, 'board'])
+    ->name('api.v1.twominutes-matrix.board');
+Route::get('/api/v1/twominutes-matrix/file', [\App\Http\Controllers\Api\TwominutesMatrix\TwominutesMatrixController::class, 'file'])
+    ->name('api.v1.twominutes-matrix.file');
 
 Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(function () {
     Route::get('risk-return', [\App\Http\Controllers\Api\RomperMarquee\RiskReturnController::class, 'show'])->name('risk-return');
@@ -896,6 +905,7 @@ Route::prefix('api/v1/twominutes-4d')->middleware('auth')->name('api.v1.twominut
     Route::post('/datatable', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'datatable'])->name('datatable');
     Route::post('/import', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'import'])->name('import');
     Route::get('/meta', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'meta'])->name('meta');
+    Route::put('/{uuid}/role', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'updateRole'])->name('role.update');
 });
 Route::get('/romper-lobby-marquee-photos', [\App\Http\Controllers\RomperLobby\RomperMarqueeHeroSettingsController::class, 'index'])
     ->name('romper-lobby.marquee-heroes')

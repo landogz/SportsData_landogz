@@ -55,5 +55,25 @@ return [
         'D' => ['min' => 0, 'label' => 'Watch', 'tone' => 'watch'],
     ],
     'premium_limit' => 24,
+    'free_premium_limit' => 6,
+    'free_file_per_page' => 12,
+    'member_file_per_page' => 200,
+    'default_sport' => 'cfb',
     'preferred_tc' => ['Overall', 'Site', 'Series', 'Situational'],
+    'classic_routes' => [
+        ['key' => 'nba', 'label' => 'NBA', 'url' => '/nba2mins'],
+        ['key' => 'cfb', 'label' => 'CFB', 'url' => '/cfb2mins'],
+        ['key' => 'nfl', 'label' => 'NFL', 'url' => '/nfl2mins'],
+        ['key' => 'cbb', 'label' => 'CBB', 'url' => '/cbb2mins'],
+        ['key' => 'mlb', 'label' => 'MLB', 'url' => '/mlb2mins'],
+    ],
+
+    /*
+    | Soft DevTools / copy shield on /2mins-complex (copy-guard.js).
+    | TWOMINUTES_COMPLEX_DEVTOOLS_BLOCK=true|false
+    */
+    'devtools_block' => filter_var(
+        env('TWOMINUTES_COMPLEX_DEVTOOLS_BLOCK', true),
+        FILTER_VALIDATE_BOOLEAN
+    ),
 ];

@@ -23,9 +23,33 @@ Pathway live: `/mlb2026` → **$Moves** → RH **2nd Half Reverse**.
 ## 4D Sports Analyzer
 
 - **Master spec:** `docs/4D_Sports_Analyzer_Master_Spec.md`
+- **Page View Spec:** `docs/4D_Page_View_Spec.md`
 - Multi-sport singularity engine (NBA / CBB / NFL / CFB) — Free / Member / Premium dove filters + P&L grading
+- **Matrix chrome board:** `/2mins-matrix` (Main / Matchup / SMoves · recycled `/mlb2026` header)
+- **SMoves:** MLB $Moves chrome · sections **Good / Bad / Ugly / Misc** (PCT buckets; Misc = lean / you decide; MRT Streaks disabled)
+- Public teaser: `/2mins-complex` (default sport CFB) · Admin ingest: `/twominutes-4d`
+- Sample: `docs/samples/2Mins_Week1_CFB2026.txt`
+- Admin import accepts **TXT / CSV / XLSX** (`phpoffice/phpspreadsheet`)
 
-## CFB / NFL 2026
+### Juan / Marc role split (Matrix chrome)
+
+- **Juan** = napkin/roadmap → headers, layout, UX structure on `/2mins-matrix` (not a complaint — structure stays)
+- **Marc** = wagering language source of truth (ATS · OU · SU · line · role · singularity terms)
+- Prefer Marc’s betting terms over generic UI English; if labels feel wrong to bettors, ask Marc — do not invent synonyms
+- Type segment colors: **white inactive** · **sport 2 Mins accent** (`--tmm-accent`) for active
+- Do not mass-rename columns (`MRT`, `The Good`, etc.) until Marc sends a preferred glossary; DB codes stay `ATS` / `OUATS` / `SU`
+
+### Matchup lens (Marc) — Edge · Rhythm · Collision
+
+MLB shells/tech stay; each team **owns their own stats**. Pairing is for collision, not a wall of equal-weight numbers.
+
+| Lens | Question |
+|------|----------|
+| **Edge / Equality** | Who has the edge, or is it even? |
+| **Rhythm** | Is the stat *in rhythm* (efficacy)? |
+| **Collision** | How does my rhythm hit the foe’s position? |
+
+A card should answer in ~3s: edge/even → key rhythm live? → where do they collide?
 
 - **Master project brief:** `docs/CFB_NFL_2026_Master.md`
 - Pages: `/nfltouchdown2026` · `/cfbplayoffs2026`
