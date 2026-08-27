@@ -42,23 +42,44 @@
   $marquee = $L['marquee_ui'] ?? [];
   $deepDive = $L['deep_dive'] ?? [];
   $results = $L['results'] ?? [];
-  $heroImagesRaw = $marquee['hero_images'] ?? [];
-  if (! is_array($heroImagesRaw) || $heroImagesRaw === []) {
-    $heroImagesRaw = [($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg')];
+  $fallbackBody = trim((string) ($marquee['body'] ?? ''));
+  $heroSlidesRaw = $marquee['hero_slides'] ?? [];
+  if (! is_array($heroSlidesRaw) || $heroSlidesRaw === []) {
+    $heroImagesRaw = $marquee['hero_images'] ?? [];
+    if (! is_array($heroImagesRaw) || $heroImagesRaw === []) {
+      $heroImagesRaw = [($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg')];
+    }
+    $heroSlidesRaw = collect($heroImagesRaw)->map(function ($src) {
+      return ['url' => $src, 'caption' => ''];
+    })->all();
   }
-  $heroImages = collect($heroImagesRaw)->map(function ($src) {
-    $src = trim((string) $src);
+  $heroSlides = collect($heroSlidesRaw)->map(function ($slide) use ($fallbackBody) {
+    $src = is_array($slide) ? trim((string) ($slide['url'] ?? '')) : trim((string) $slide);
     if ($src === '') {
       return null;
     }
     if (preg_match('#^https?://#i', $src)) {
-      return $src;
+      $url = $src;
+    } else {
+      $url = asset(ltrim($src, '/'));
     }
-    return asset(ltrim($src, '/'));
+    $caption = is_array($slide) ? trim((string) ($slide['caption'] ?? '')) : '';
+    if ($caption === '') {
+      $caption = $fallbackBody;
+    }
+
+    return [
+      'url' => $url,
+      'caption' => $caption,
+    ];
   })->filter()->values()->all();
-  if ($heroImages === []) {
-    $heroImages = [asset('img/romper-lobby/marquee-hero.jpg')];
+  if ($heroSlides === []) {
+    $heroSlides = [[
+      'url' => asset('img/romper-lobby/marquee-hero.jpg'),
+      'caption' => $fallbackBody,
+    ]];
   }
+  $activeMarqueeBody = $heroSlides[0]['caption'] ?? $fallbackBody;
 @endphp
 
 @include('pages.romper-lobby.partials.styles')
@@ -205,33 +226,37 @@
                   <div class="rr-marquee-band">{{ $marquee['badge'] }}</div>
                 @endif
                 <div class="rr-marquee-mid">
-                  @if(!empty($marquee['body']))
-                    <p class="rr-marquee-body">{{ $marquee['body'] }}</p>
+                  @if($activeMarqueeBody !== '')
+                    <p class="rr-marquee-body" data-rr-marquee-body>{{ $activeMarqueeBody }}</p>
+                  @else
+                    <p class="rr-marquee-body" data-rr-marquee-body hidden></p>
                   @endif
                 </div>
                 <div class="rr-marquee-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
               </div>
-              <div class="rr-marquee-photo" @if(count($heroImages) > 1) data-rr-carousel @endif>
-                @if(count($heroImages) > 1)
+              <div class="rr-marquee-photo" @if(count($heroSlides) > 1) data-rr-carousel @endif>
+                @if(count($heroSlides) > 1)
                   <div class="rr-marquee-slides">
-                    @foreach($heroImages as $idx => $heroSrc)
+                    @foreach($heroSlides as $idx => $slide)
                       <img
                         class="rr-marquee-slide{{ $idx === 0 ? ' is-active' : '' }}"
-                        src="{{ $heroSrc }}"
+                        src="{{ $slide['url'] }}"
                         alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                        data-rr-caption="{{ e($slide['caption'] ?? '') }}"
                         loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
                       >
                     @endforeach
                   </div>
                   <div class="rr-marquee-dots" aria-hidden="true">
-                    @foreach($heroImages as $idx => $heroSrc)
+                    @foreach($heroSlides as $idx => $slide)
                       <button type="button" class="rr-marquee-dot{{ $idx === 0 ? ' is-active' : '' }}" data-rr-dot="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
                     @endforeach
                   </div>
                 @else
                   <img
-                    src="{{ $heroImages[0] }}"
+                    src="{{ $heroSlides[0]['url'] }}"
                     alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                    data-rr-caption="{{ e($heroSlides[0]['caption'] ?? '') }}"
                     loading="lazy"
                   >
                 @endif
@@ -413,9 +438,22 @@
   if (!root) return;
   var slides = Array.prototype.slice.call(root.querySelectorAll('.rr-marquee-slide'));
   var dots = Array.prototype.slice.call(root.querySelectorAll('[data-rr-dot]'));
+  var bodyEl = document.querySelector('[data-rr-marquee-body]');
   if (slides.length < 2) return;
   var i = 0;
   var timer = null;
+
+  function setBody(idx) {
+    if (!bodyEl) return;
+    var slide = slides[idx];
+    var caption = slide ? String(slide.getAttribute('data-rr-caption') || '') : '';
+    bodyEl.textContent = caption;
+    if (caption) {
+      bodyEl.removeAttribute('hidden');
+    } else {
+      bodyEl.setAttribute('hidden', 'hidden');
+    }
+  }
 
   function go(n) {
     i = (n + slides.length) % slides.length;
@@ -425,6 +463,7 @@
     dots.forEach(function (el, idx) {
       el.classList.toggle('is-active', idx === i);
     });
+    setBody(i);
   }
 
   function next() { go(i + 1); }
@@ -450,6 +489,7 @@
 
   root.addEventListener('mouseenter', stop);
   root.addEventListener('mouseleave', start);
+  setBody(0);
   start();
 })();
 </script>

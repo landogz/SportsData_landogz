@@ -3,11 +3,14 @@
 @section('content')
 @php
   $selected = $selected ?? [];
+  $heroSlides = $heroSlides ?? [];
   $updatedAt = $updatedAt ?? null;
   $badge = $badge ?? '';
   $body = $body ?? '';
   $score = $score ?? '';
   $autoCopy = (bool) ($autoCopy ?? true);
+  $buzzGreeting = $buzzGreeting ?? '';
+  $buzzBody = $buzzBody ?? '';
 @endphp
 
 <style>
@@ -80,11 +83,89 @@
     background: #f8fafc;
   }
   .rmh-field textarea {
-    min-height: 84px;
+    min-height: 120px;
     resize: vertical;
     font-family: Georgia,'Times New Roman',serif;
     font-weight: 400;
     line-height: 1.4;
+  }
+  .rmh-selected {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+  }
+  .rmh-selected-empty {
+    color: #94a3b8;
+    font-size: .9rem;
+    margin: 0;
+  }
+  .rmh-slide-row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: .75rem;
+    align-items: start;
+    padding: .75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .rmh-chip {
+    position: relative;
+    width: 110px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #ff6b2c;
+    background: #0b2545;
+  }
+  .rmh-chip img {
+    display: block;
+    width: 100%;
+    height: 82px;
+    object-fit: cover;
+  }
+  .rmh-chip-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0,0,0,.65);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .rmh-slide-caption-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+  }
+  .rmh-slide-caption-wrap label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #64748b;
+  }
+  .rmh-slide-caption {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+    padding: .55rem .85rem;
+    font-family: Georgia,'Times New Roman',serif;
+    font-size: .92rem;
+    line-height: 1.4;
+    color: #0b2545;
+    background: #f8fafc;
+  }
+  .rmh-buzz-card textarea {
+    min-height: 160px;
   }
   .rmh-actions {
     display: flex;
@@ -118,43 +199,61 @@
     color: #64748b;
   }
   .rmh-meta strong { color: #0b2545; }
-  .rmh-selected {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .65rem;
-  }
-  .rmh-selected-empty {
-    color: #94a3b8;
-    font-size: .9rem;
-    margin: 0;
-  }
-  .rmh-chip {
-    position: relative;
-    width: 96px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 2px solid #ff6b2c;
-    background: #0b2545;
-  }
-  .rmh-chip img {
-    display: block;
+  .rmh-float-save {
+    position: sticky;
+    top: 70px;
+    z-index: 1020;
+    display: none;
+    justify-content: center;
+    align-items: center;
     width: 100%;
-    height: 72px;
-    object-fit: cover;
+    margin: 0 0 1rem;
+    padding: .65rem .75rem;
+    background: rgba(248, 250, 252, .94);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
-  .rmh-chip-remove {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 22px;
-    height: 22px;
-    border: 0;
+  .rmh-page-panel[data-rmh-page-panel="photos"].is-active .rmh-float-save,
+  #rmh-root.is-photos-tab .rmh-float-save {
+    display: flex;
+  }
+  #rmh-root.is-photos-tab {
+    padding-top: 0;
+    padding-bottom: 1rem;
+  }
+  .rmh-float-save-btn {
+    min-height: 56px;
+    min-width: min(420px, 100%);
+    padding: .95rem 2rem;
     border-radius: 999px;
-    background: rgba(0,0,0,.65);
-    color: #fff;
-    font-size: 14px;
-    line-height: 1;
-    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 107, 44, .35);
+    font-size: 1.2rem;
+    letter-spacing: .02em;
+  }
+  .rmh-page-panel[data-rmh-page-panel="photos"].is-active {
+    padding-bottom: 0;
+  }
+  @media (max-width: 640px) {
+    .rmh-slide-row {
+      grid-template-columns: 1fr;
+    }
+    .rmh-chip { width: 100%; }
+    .rmh-chip img { height: 140px; }
+    .rmh-float-save {
+      top: 64px;
+      padding: .55rem;
+      border-radius: 12px;
+    }
+    .rmh-float-save-btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 54px;
+      font-size: 1.12rem;
+      border-radius: 14px;
+    }
   }
   .rmh-grid {
     display: grid;
@@ -408,6 +507,32 @@
   </div>
 
   <div class="rmh-page-panel" data-rmh-page-panel="photos" role="tabpanel" hidden>
+  <div class="rmh-float-save" data-rmh-float-save>
+    <button type="button" class="rmh-btn rmh-btn-primary rmh-float-save-btn" data-rmh-save>
+      Save to Lobby
+    </button>
+  </div>
+  <div class="rmh-card rmh-buzz-card">
+    <div class="rmh-card-title">What’s Buzzing</div>
+    <div class="rmh-toolbar">
+      <div class="rmh-field" style="flex:1 1 100%;">
+        <label for="rmh-buzz-greeting">Greeting</label>
+        <input type="text" id="rmh-buzz-greeting" data-rmh-buzz-greeting maxlength="4000" value="{{ $buzzGreeting }}" placeholder="🌅 Good Morning Everyone…">
+      </div>
+    </div>
+    <div class="rmh-toolbar" style="margin-top:.85rem;">
+      <div class="rmh-field" style="flex:1 1 100%;">
+        <label for="rmh-buzz-body">Body (paragraphs + emojis OK)</label>
+        <textarea id="rmh-buzz-body" data-rmh-buzz-body rows="10" placeholder="Paste the day’s What’s Buzzing copy…">{{ $buzzBody }}</textarea>
+      </div>
+    </div>
+    <p class="rmh-meta">
+      Publishes to <strong>/romper-lobby</strong> What’s Buzzing. Email Custom edits the same store —
+      <a href="{{ url('/email-custom') }}" target="_blank" rel="noopener">open Email Custom</a> if you prefer that editor.
+      Use the orange <strong>Save to Lobby</strong> bar at the top of this tab to publish everything.
+    </p>
+  </div>
+
   <div class="rmh-card">
     <div class="rmh-card-title">Sports Marquee copy</div>
     <div class="rmh-toolbar">
@@ -422,8 +547,8 @@
     </div>
     <div class="rmh-toolbar" style="margin-top:.85rem;">
       <div class="rmh-field" style="flex:1 1 100%;">
-        <label for="rmh-body">Middle blurb (serif)</label>
-        <textarea id="rmh-body" data-rmh-body maxlength="400" rows="3" placeholder="e.g. Fever Fuels Storms Ire winning by 10…">{{ $body }}</textarea>
+        <label for="rmh-body">Middle blurb fallback (serif)</label>
+        <textarea id="rmh-body" data-rmh-body maxlength="2000" rows="5" placeholder="Used when a photo has no per-slide caption…">{{ $body }}</textarea>
       </div>
     </div>
     <div class="rmh-toolbar" style="margin-top:.85rem;align-items:center;">
@@ -433,12 +558,12 @@
       </label>
       <div class="rmh-actions">
         <button type="button" class="rmh-btn rmh-btn-ghost" data-rmh-fill-auto>Preview auto fill</button>
-        <button type="button" class="rmh-btn rmh-btn-primary" data-rmh-save-copy>Save copy to Lobby</button>
       </div>
     </div>
     <p class="rmh-meta">
       Tip: tap a <strong>game pill</strong> to fill the score line, or tap <strong>Use as band</strong> on a photo to fill the red band.
-      Uncheck auto if you want your custom text to stick on the lobby. Use <strong>Save copy to Lobby</strong> here for text only — photos use <strong>Save to Lobby</strong> below.
+      Per-photo captions in <strong>Selected</strong> override this middle blurb on the lobby carousel.
+      Uncheck auto if you want custom text to stick. The top <strong>Save to Lobby</strong> bar publishes Buzz, copy, and photos together.
     </p>
   </div>
   <div class="rmh-card">
@@ -457,7 +582,6 @@
       <div class="rmh-actions">
         <button type="button" class="rmh-btn rmh-btn-ghost" data-rmh-refresh>Refresh list</button>
         <button type="button" class="rmh-btn rmh-btn-dark" data-rmh-clear>Clear selection</button>
-        <button type="button" class="rmh-btn rmh-btn-primary" data-rmh-save>Save to Lobby 💥</button>
       </div>
     </div>
     <div class="rmh-toolbar" style="margin-top:.85rem;">
@@ -474,6 +598,9 @@
 
   <div class="rmh-card">
     <div class="rmh-card-title">Selected for lobby <span data-rmh-count>(0)</span></div>
+    <p class="rmh-meta" style="margin-top:0;margin-bottom:.65rem;">
+      Write a caption per photo — the lobby marquee mid text follows the active carousel slide (falls back to Middle blurb).
+    </p>
     <div class="rmh-selected" data-rmh-selected>
       <p class="rmh-selected-empty">No photos selected yet — tap images below.</p>
     </div>
@@ -551,13 +678,17 @@
 <script>
   window.rmhMarqueeHeroConfig = {
     selected: @json($selected),
+    heroSlides: @json($heroSlides ?? []),
     updatedAt: @json($updatedAt),
     badge: @json($badge),
     body: @json($body),
     score: @json($score),
     autoCopy: @json($autoCopy),
+    buzzGreeting: @json($buzzGreeting ?? ''),
+    buzzBody: @json($buzzBody ?? ''),
     candidatesUrl: @json(url('/api/v1/romper-lobby/marquee/hero-candidates')),
     heroesUrl: @json(url('/api/v1/romper-lobby/marquee/heroes')),
+    buzzUrl: @json(url('/api/v1/romper-lobby/buzz')),
     csrfToken: @json(csrf_token()),
   };
   window.rmiIndicationsConfig = {
@@ -570,13 +701,14 @@
     window.axios.defaults.headers.common['Accept'] = 'application/json';
   }
 </script>
-<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=5"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=8"></script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
 <script>
 (function () {
-  var root = document.querySelector('[data-rmh-page-tabs]');
-  if (!root) return;
-  var tabs = root.querySelectorAll('[data-rmh-page-tab]');
+  var tabsRoot = document.querySelector('[data-rmh-page-tabs]');
+  var pageRoot = document.getElementById('rmh-root');
+  if (!tabsRoot) return;
+  var tabs = tabsRoot.querySelectorAll('[data-rmh-page-tab]');
   var panels = document.querySelectorAll('[data-rmh-page-panel]');
   function activate(id) {
     tabs.forEach(function (t) {
@@ -590,6 +722,9 @@
       if (on) p.removeAttribute('hidden');
       else p.setAttribute('hidden', 'hidden');
     });
+    if (pageRoot) {
+      pageRoot.classList.toggle('is-photos-tab', id === 'photos');
+    }
   }
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {

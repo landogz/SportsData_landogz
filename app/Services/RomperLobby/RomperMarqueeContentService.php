@@ -65,7 +65,8 @@ class RomperMarqueeContentService
         $trend = trim((string) ($data['trend'] ?? ''));
         $badge = trim((string) ($data['badge'] ?? ''));
         $body = trim((string) ($data['body'] ?? ''));
-        $heroImages = $this->normalizeHeroImages($data, $defaults);
+        $heroSlides = $this->normalizeHeroSlides($data, $defaults);
+        $heroImages = array_values(array_map(static fn (array $s) => $s['url'], $heroSlides));
         $autoCopy = array_key_exists('auto_copy', $data)
             ? (bool) $data['auto_copy']
             : (bool) config('romper_lobby.marquee.auto_copy', true);
@@ -80,6 +81,7 @@ class RomperMarqueeContentService
             'body' => $body !== '' ? $body : $defaults['body'],
             'hero_image' => $heroImages[0] ?? $defaults['hero_image'],
             'hero_images' => $heroImages,
+            'hero_slides' => $heroSlides,
             'auto_copy' => $autoCopy,
             'updated_at' => $data['updated_at'] ?? null,
         ];
@@ -98,20 +100,47 @@ class RomperMarqueeContentService
             ? trim((string) $fields['body'])
             : null;
 
-        $heroImages = $current['hero_images'] ?? [$current['hero_image']];
-        if (array_key_exists('hero_images', $fields)) {
-            $heroImages = $this->sanitizeHeroImageList($fields['hero_images']);
+        $heroSlides = $current['hero_slides'] ?? [];
+        if (array_key_exists('hero_slides', $fields)) {
+            $heroSlides = $this->sanitizeHeroSlides($fields['hero_slides']);
+        } elseif (array_key_exists('hero_images', $fields)) {
+            $urls = $this->sanitizeHeroImageList($fields['hero_images']);
+            $captionMap = [];
+            foreach ($current['hero_slides'] ?? [] as $slide) {
+                if (! empty($slide['url'])) {
+                    $captionMap[$slide['url']] = (string) ($slide['caption'] ?? '');
+                }
+            }
+            $heroSlides = [];
+            foreach ($urls as $url) {
+                $heroSlides[] = [
+                    'url' => $url,
+                    'caption' => $captionMap[$url] ?? '',
+                ];
+            }
         } elseif (array_key_exists('hero_image', $fields) && trim((string) $fields['hero_image']) !== '') {
-            $heroImages = [trim((string) $fields['hero_image'])];
+            $url = trim((string) $fields['hero_image']);
+            $cap = '';
+            foreach ($current['hero_slides'] ?? [] as $slide) {
+                if (($slide['url'] ?? '') === $url) {
+                    $cap = (string) ($slide['caption'] ?? '');
+                    break;
+                }
+            }
+            $heroSlides = [['url' => $url, 'caption' => $cap]];
         }
-        if ($heroImages === []) {
-            $heroImages = [$this->defaults()['hero_image']];
+
+        if ($heroSlides === []) {
+            $fallback = $this->defaults()['hero_slides'];
+            $heroSlides = $fallback;
         }
+
+        $heroImages = array_values(array_map(static fn (array $s) => $s['url'], $heroSlides));
 
         // Saving explicit badge/score/body from admin turns off auto unless they pass auto_copy=true.
         $autoCopy = array_key_exists('auto_copy', $fields)
             ? (bool) $fields['auto_copy']
-            : ((array_key_exists('score', $fields) || array_key_exists('headline', $fields) || array_key_exists('badge', $fields) || array_key_exists('body', $fields))
+            : ((array_key_exists('score', $fields) || array_key_exists('headline', $fields) || array_key_exists('badge', $fields) || array_key_exists('body', $fields) || array_key_exists('hero_slides', $fields))
                 ? false
                 : (bool) ($current['auto_copy'] ?? true));
 
@@ -124,6 +153,7 @@ class RomperMarqueeContentService
             'body' => $body !== null ? $body : ($current['body'] ?? ''),
             'hero_image' => $heroImages[0],
             'hero_images' => $heroImages,
+            'hero_slides' => $heroSlides,
             'auto_copy' => $autoCopy,
             'updated_at' => now()->toIso8601String(),
         ];
@@ -163,6 +193,29 @@ class RomperMarqueeContentService
     /**
      * @param  array<string, mixed>  $data
      * @param  array<string, mixed>  $defaults
+     * @return list<array{url:string,caption:string}>
+     */
+    private function normalizeHeroSlides(array $data, array $defaults): array
+    {
+        if (array_key_exists('hero_slides', $data)) {
+            $slides = $this->sanitizeHeroSlides($data['hero_slides']);
+            if ($slides !== []) {
+                return $slides;
+            }
+        }
+
+        $images = $this->normalizeHeroImages($data, $defaults);
+        $slides = [];
+        foreach ($images as $url) {
+            $slides[] = ['url' => $url, 'caption' => ''];
+        }
+
+        return $slides !== [] ? $slides : ($defaults['hero_slides'] ?? []);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  array<string, mixed>  $defaults
      * @return array<int, string>
      */
     private function normalizeHeroImages(array $data, array $defaults): array
@@ -186,6 +239,52 @@ class RomperMarqueeContentService
 
     /**
      * @param  mixed  $raw
+     * @return list<array{url:string,caption:string}>
+     */
+    private function sanitizeHeroSlides($raw): array
+    {
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        $out = [];
+        $seen = [];
+        foreach ($raw as $item) {
+            $url = '';
+            $caption = '';
+            if (is_array($item)) {
+                $url = trim((string) ($item['url'] ?? $item['hero_image'] ?? ''));
+                $caption = trim((string) ($item['caption'] ?? ''));
+            } else {
+                $url = trim((string) $item);
+            }
+            if ($url === '' || isset($seen[$url])) {
+                continue;
+            }
+            if (strlen($url) > 800) {
+                continue;
+            }
+            if (! preg_match('#^(https?://|/?(img|storage)/)#i', $url)) {
+                continue;
+            }
+            if (mb_strlen($caption) > 2000) {
+                $caption = mb_substr($caption, 0, 2000);
+            }
+            $seen[$url] = true;
+            $out[] = [
+                'url' => $url,
+                'caption' => $caption,
+            ];
+            if (count($out) >= 12) {
+                break;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param  mixed  $raw
      * @return array<int, string>
      */
     private function sanitizeHeroImageList($raw): array
@@ -197,7 +296,9 @@ class RomperMarqueeContentService
         $out = [];
         $seen = [];
         foreach ($raw as $item) {
-            $url = trim((string) $item);
+            $url = is_array($item)
+                ? trim((string) ($item['url'] ?? ''))
+                : trim((string) $item);
             if ($url === '' || isset($seen[$url])) {
                 continue;
             }
@@ -232,6 +333,10 @@ class RomperMarqueeContentService
         if ($heroes === []) {
             $heroes = ['img/romper-lobby/marquee-hero.jpg'];
         }
+        $slides = [];
+        foreach ($heroes as $url) {
+            $slides[] = ['url' => $url, 'caption' => ''];
+        }
 
         return [
             'score' => $score,
@@ -243,6 +348,7 @@ class RomperMarqueeContentService
             'body' => (string) ($cfg['body'] ?? ''),
             'hero_image' => $heroes[0],
             'hero_images' => $heroes,
+            'hero_slides' => $slides,
             'auto_copy' => (bool) ($cfg['auto_copy'] ?? true),
             'updated_at' => null,
         ];

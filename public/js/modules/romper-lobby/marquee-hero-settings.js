@@ -46,6 +46,27 @@
     return shortName(home) + ' Win ' + h + '-' + a;
   }
 
+  function normalizeSlides(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function (item) {
+      if (typeof item === 'string') {
+        var u = String(item || '').trim();
+        if (u) out.push({ url: u, caption: '' });
+        return;
+      }
+      if (item && typeof item === 'object') {
+        var url = String(item.url || '').trim();
+        if (!url) return;
+        out.push({
+          url: url,
+          caption: String(item.caption != null ? item.caption : ''),
+        });
+      }
+    });
+    return out;
+  }
+
   function init() {
     var root = document.getElementById('rmh-root');
     var statusEl = root ? root.querySelector('[data-rmh-status]') : null;
@@ -60,6 +81,7 @@
     var cfg = window.rmhMarqueeHeroConfig || {};
     var candidatesUrl = cfg.candidatesUrl || root.getAttribute('data-candidates-url');
     var heroesUrl = cfg.heroesUrl || root.getAttribute('data-heroes-url');
+    var buzzUrl = cfg.buzzUrl || '';
     var dateInput = root.querySelector('[data-rmh-date]');
     var leagueSel = root.querySelector('[data-rmh-league]');
     var metaEl = root.querySelector('[data-rmh-meta]');
@@ -70,7 +92,6 @@
     var btnRefresh = root.querySelector('[data-rmh-refresh]');
     var btnClear = root.querySelector('[data-rmh-clear]');
     var btnSave = root.querySelector('[data-rmh-save]');
-    var btnSaveCopy = root.querySelector('[data-rmh-save-copy]');
     var customUrlInput = root.querySelector('[data-rmh-custom-url]');
     var btnAddUrl = root.querySelector('[data-rmh-add-url]');
     var badgeInput = root.querySelector('[data-rmh-badge]');
@@ -78,6 +99,8 @@
     var scoreInput = root.querySelector('[data-rmh-score]');
     var autoCopyInput = root.querySelector('[data-rmh-auto-copy]');
     var btnFillAuto = root.querySelector('[data-rmh-fill-auto]');
+    var buzzGreetingInput = root.querySelector('[data-rmh-buzz-greeting]');
+    var buzzBodyInput = root.querySelector('[data-rmh-buzz-body]');
 
     var state = {
       candidates: [],
@@ -89,7 +112,11 @@
     };
 
     try {
-      state.selected = Array.isArray(cfg.selected) ? cfg.selected.slice() : [];
+      if (Array.isArray(cfg.heroSlides) && cfg.heroSlides.length) {
+        state.selected = normalizeSlides(cfg.heroSlides);
+      } else {
+        state.selected = normalizeSlides(cfg.selected);
+      }
     } catch (e) {
       state.selected = [];
     }
@@ -98,6 +125,8 @@
     if (bodyInput && cfg.body != null) bodyInput.value = cfg.body;
     if (scoreInput && cfg.score != null) scoreInput.value = cfg.score;
     if (autoCopyInput && typeof cfg.autoCopy === 'boolean') autoCopyInput.checked = cfg.autoCopy;
+    if (buzzGreetingInput && cfg.buzzGreeting != null) buzzGreetingInput.value = cfg.buzzGreeting;
+    if (buzzBodyInput && cfg.buzzBody != null) buzzBodyInput.value = cfg.buzzBody;
 
     if (dateInput && !dateInput.value) {
       var d = new Date();
@@ -108,10 +137,43 @@
       dateInput.value = yyyy + '-' + mm + '-' + dd;
     }
 
+    function busyEls() {
+      return [
+        btnRefresh, btnClear, btnSave, dateInput, leagueSel,
+        badgeInput, bodyInput, scoreInput, autoCopyInput, btnFillAuto,
+        buzzGreetingInput, buzzBodyInput, customUrlInput, btnAddUrl,
+      ];
+    }
+
     function setBusy(busy) {
       state.loading = busy;
-      [btnRefresh, btnClear, btnSave, btnSaveCopy, dateInput, leagueSel, badgeInput, bodyInput, scoreInput, autoCopyInput, btnFillAuto].forEach(function (el) {
+      busyEls().forEach(function (el) {
         if (el) el.disabled = !!busy;
+      });
+      if (selectedEl) {
+        selectedEl.querySelectorAll('[data-rmh-caption], [data-rmh-remove]').forEach(function (el) {
+          el.disabled = !!busy;
+        });
+      }
+    }
+
+    function selectedIndex(url) {
+      for (var i = 0; i < state.selected.length; i++) {
+        if (state.selected[i].url === url) return i;
+      }
+      return -1;
+    }
+
+    function selectedUrls() {
+      return state.selected.map(function (s) { return s.url; });
+    }
+
+    function syncCaptionsFromDom() {
+      if (!selectedEl) return;
+      selectedEl.querySelectorAll('[data-rmh-caption]').forEach(function (ta) {
+        var idx = parseInt(ta.getAttribute('data-rmh-caption'), 10);
+        if (isNaN(idx) || !state.selected[idx]) return;
+        state.selected[idx].caption = String(ta.value || '');
       });
     }
 
@@ -120,11 +182,20 @@
       if (!state.selected.length) {
         selectedEl.innerHTML = '<p class="rmh-selected-empty">No photos selected yet — tap images below.</p>';
       } else {
-        selectedEl.innerHTML = state.selected.map(function (url, idx) {
+        selectedEl.innerHTML = state.selected.map(function (slide, idx) {
+          var url = slide.url;
           return (
-            '<div class="rmh-chip">' +
-              '<img src="' + escapeHtml(resolveImgSrc(url)) + '" alt="Selected ' + (idx + 1) + '" loading="lazy">' +
-              '<button type="button" class="rmh-chip-remove" data-rmh-remove="' + escapeHtml(url) + '" aria-label="Remove">&times;</button>' +
+            '<div class="rmh-slide-row">' +
+              '<div class="rmh-chip">' +
+                '<img src="' + escapeHtml(resolveImgSrc(url)) + '" alt="Selected ' + (idx + 1) + '" loading="lazy">' +
+                '<button type="button" class="rmh-chip-remove" data-rmh-remove="' + escapeHtml(url) + '" aria-label="Remove">&times;</button>' +
+              '</div>' +
+              '<div class="rmh-slide-caption-wrap">' +
+                '<label for="rmh-cap-' + idx + '">Caption (slide ' + (idx + 1) + ')</label>' +
+                '<textarea id="rmh-cap-' + idx + '" class="rmh-slide-caption" data-rmh-caption="' + idx + '" maxlength="2000" rows="4" placeholder="Lobby mid text for this photo…">' +
+                  escapeHtml(slide.caption || '') +
+                '</textarea>' +
+              '</div>' +
             '</div>'
           );
         }).join('');
@@ -135,21 +206,23 @@
 
     function syncCardSelection() {
       if (!gridEl) return;
+      var urls = selectedUrls();
       gridEl.querySelectorAll('[data-rmh-url]').forEach(function (card) {
         var url = card.getAttribute('data-rmh-url');
-        card.classList.toggle('is-selected', state.selected.indexOf(url) !== -1);
+        card.classList.toggle('is-selected', urls.indexOf(url) !== -1);
       });
     }
 
     function toggleSelect(url) {
       if (!url) return;
-      var i = state.selected.indexOf(url);
+      syncCaptionsFromDom();
+      var i = selectedIndex(url);
       if (i === -1) {
         if (state.selected.length >= 12) {
           toast('error', 'Max 12 photos for the carousel.');
           return;
         }
-        state.selected.push(url);
+        state.selected.push({ url: url, caption: '' });
       } else {
         state.selected.splice(i, 1);
       }
@@ -209,10 +282,11 @@
       }
       statusEl.hidden = true;
       gridEl.hidden = false;
+      var urls = selectedUrls();
       gridEl.innerHTML = list.map(function (c) {
         var url = c.url || '';
         var src = resolveImgSrc(c.thumb || url);
-        var selected = state.selected.indexOf(url) !== -1;
+        var selected = urls.indexOf(url) !== -1;
         var label = c.label || c.caption || 'Photo';
         return (
           '<div class="rmh-card-photo' + (selected ? ' is-selected' : '') + '" data-rmh-url="' + escapeHtml(url) + '">' +
@@ -248,7 +322,7 @@
       }
       if (photo && bodyInput) {
         var caption = String(photo.caption || photo.label || '').trim();
-        bodyInput.value = caption.slice(0, 400);
+        bodyInput.value = caption.slice(0, 2000);
       }
       if (state.games.length && scoreInput) {
         scoreInput.value = formatScoreLine(state.games[0]).slice(0, 160);
@@ -310,63 +384,87 @@
       if (autoCopyInput && typeof data.auto_copy === 'boolean') autoCopyInput.checked = data.auto_copy;
     }
 
-    function saveCopyOnly() {
-      setBusy(true);
-      axios.put(heroesUrl, {
+    function applySavedSlides(data) {
+      if (Array.isArray(data.hero_slides) && data.hero_slides.length) {
+        state.selected = normalizeSlides(data.hero_slides);
+      } else if (Array.isArray(data.hero_images)) {
+        state.selected = normalizeSlides(data.hero_images);
+      }
+    }
+
+    function apiHeaders() {
+      return { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
+    }
+
+    function saveBuzzRequest() {
+      if (!buzzUrl) {
+        return Promise.reject(new Error('Buzz API URL missing.'));
+      }
+      var greeting = buzzGreetingInput ? String(buzzGreetingInput.value || '').trim() : '';
+      var body = buzzBodyInput ? String(buzzBodyInput.value || '').trim() : '';
+      if (!greeting && !body) {
+        return Promise.resolve(null);
+      }
+      return axios.put(buzzUrl, {
+        buzz_greeting: greeting,
+        buzz_body: body,
+      }, { headers: apiHeaders() }).then(function (res) {
+        if (!res.data || !res.data.status) {
+          throw new Error((res.data && res.data.message) || 'Buzz save failed');
+        }
+        var data = res.data.data || {};
+        if (buzzGreetingInput && data.greeting != null) buzzGreetingInput.value = data.greeting;
+        if (buzzBodyInput && data.body != null) buzzBodyInput.value = data.body;
+        return data;
+      });
+    }
+
+    function saveHeroesRequest() {
+      syncCaptionsFromDom();
+      var payload = {
         badge: badgeInput ? String(badgeInput.value || '').trim() : '',
         body: bodyInput ? String(bodyInput.value || '').trim() : '',
         score: scoreInput ? String(scoreInput.value || '').trim() : '',
         auto_copy: !!(autoCopyInput && autoCopyInput.checked),
-      }, {
-        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      }).then(function (res) {
+      };
+      if (state.selected.length) {
+        payload.hero_slides = state.selected.map(function (s) {
+          return {
+            url: s.url,
+            caption: String(s.caption || '').trim(),
+          };
+        });
+      }
+      return axios.put(heroesUrl, payload, { headers: apiHeaders() }).then(function (res) {
         if (!res.data || !res.data.status) {
-          throw new Error((res.data && res.data.message) || 'Save failed');
+          throw new Error((res.data && res.data.message) || 'Marquee save failed');
         }
-        applySavedCopy(res.data.data || {});
-        toast('success', res.data.message || 'Copy saved to Romper Lobby');
-      }).catch(function (err) {
-        var msg = (err.response && err.response.data && err.response.data.message) ||
-          err.message ||
-          'Unable to save copy';
-        toast('error', msg);
-      }).finally(function () {
-        setBusy(false);
+        var data = res.data.data || {};
+        applySavedSlides(data);
+        applySavedCopy(data);
+        renderSelected();
+        updateMeta();
+        return data;
       });
     }
 
     function save() {
-      if (!state.selected.length) {
-        toast('error', 'Select at least one photo — or use Save copy to Lobby for text only.');
-        return;
-      }
       setBusy(true);
-      axios.put(heroesUrl, {
-        hero_images: state.selected,
-        badge: badgeInput ? String(badgeInput.value || '').trim() : '',
-        body: bodyInput ? String(bodyInput.value || '').trim() : '',
-        score: scoreInput ? String(scoreInput.value || '').trim() : '',
-        auto_copy: !!(autoCopyInput && autoCopyInput.checked),
-      }, {
-        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      }).then(function (res) {
-        if (!res.data || !res.data.status) {
-          throw new Error((res.data && res.data.message) || 'Save failed');
-        }
-        var data = res.data.data || {};
-        state.selected = Array.isArray(data.hero_images) ? data.hero_images : state.selected;
-        applySavedCopy(data);
-        renderSelected();
-        updateMeta();
-        toast('success', res.data.message || 'Saved to Romper Lobby');
-      }).catch(function (err) {
-        var msg = (err.response && err.response.data && err.response.data.message) ||
-          err.message ||
-          'Unable to save';
-        toast('error', msg);
-      }).finally(function () {
-        setBusy(false);
-      });
+      if (btnSave) btnSave.textContent = 'Saving…';
+      Promise.all([saveBuzzRequest(), saveHeroesRequest()])
+        .then(function () {
+          toast('success', 'Saved to Romper Lobby');
+        })
+        .catch(function (err) {
+          var msg = (err.response && err.response.data && err.response.data.message) ||
+            err.message ||
+            'Unable to save';
+          toast('error', msg);
+        })
+        .finally(function () {
+          setBusy(false);
+          if (btnSave) btnSave.textContent = 'Save to Lobby';
+        });
     }
 
     if (gridEl) {
@@ -395,6 +493,13 @@
         if (!btn) return;
         toggleSelect(btn.getAttribute('data-rmh-remove'));
         updateMeta();
+      });
+      selectedEl.addEventListener('input', function (e) {
+        var ta = e.target.closest('[data-rmh-caption]');
+        if (!ta) return;
+        var idx = parseInt(ta.getAttribute('data-rmh-caption'), 10);
+        if (isNaN(idx) || !state.selected[idx]) return;
+        state.selected[idx].caption = String(ta.value || '');
       });
     }
 
@@ -426,13 +531,13 @@
     if (btnRefresh) btnRefresh.addEventListener('click', function () { loadCandidates(true); });
     if (btnClear) {
       btnClear.addEventListener('click', function () {
+        syncCaptionsFromDom();
         state.selected = [];
         renderSelected();
         updateMeta();
       });
     }
     if (btnSave) btnSave.addEventListener('click', save);
-    if (btnSaveCopy) btnSaveCopy.addEventListener('click', saveCopyOnly);
     if (btnFillAuto) btnFillAuto.addEventListener('click', applyAutoPreview);
 
     if (btnAddUrl) {

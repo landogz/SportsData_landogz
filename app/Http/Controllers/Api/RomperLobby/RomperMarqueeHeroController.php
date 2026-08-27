@@ -46,15 +46,7 @@ class RomperMarqueeHeroController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Marquee heroes loaded',
-            'data' => [
-                'hero_image' => $data['hero_image'] ?? null,
-                'hero_images' => $data['hero_images'] ?? [],
-                'badge' => $data['badge'] ?? '',
-                'body' => $data['body'] ?? '',
-                'score' => $data['score'] ?? '',
-                'auto_copy' => (bool) ($data['auto_copy'] ?? true),
-                'updated_at' => $data['updated_at'] ?? null,
-            ],
+            'data' => $this->payload($data),
         ]);
     }
 
@@ -63,14 +55,18 @@ class RomperMarqueeHeroController extends Controller
         $validated = $request->validate([
             'hero_images' => 'nullable|array|min:1|max:12',
             'hero_images.*' => 'required_with:hero_images|string|max:800',
+            'hero_slides' => 'nullable|array|min:1|max:12',
+            'hero_slides.*.url' => 'required_with:hero_slides|string|max:800',
+            'hero_slides.*.caption' => 'nullable|string|max:2000',
             'badge' => 'nullable|string|max:160',
-            'body' => 'nullable|string|max:400',
+            'body' => 'nullable|string|max:2000',
             'score' => 'nullable|string|max:160',
             'auto_copy' => 'nullable|boolean',
         ]);
 
         if (
             empty($validated['hero_images'])
+            && empty($validated['hero_slides'])
             && ! array_key_exists('badge', $validated)
             && ! array_key_exists('body', $validated)
             && ! array_key_exists('score', $validated)
@@ -84,7 +80,9 @@ class RomperMarqueeHeroController extends Controller
         }
 
         $payload = [];
-        if (! empty($validated['hero_images'])) {
+        if (! empty($validated['hero_slides'])) {
+            $payload['hero_slides'] = $validated['hero_slides'];
+        } elseif (! empty($validated['hero_images'])) {
             $payload['hero_images'] = $validated['hero_images'];
         }
         if (array_key_exists('badge', $validated)) {
@@ -98,7 +96,12 @@ class RomperMarqueeHeroController extends Controller
         }
         if (array_key_exists('auto_copy', $validated)) {
             $payload['auto_copy'] = (bool) $validated['auto_copy'];
-        } elseif (array_key_exists('badge', $payload) || array_key_exists('body', $payload) || array_key_exists('score', $payload)) {
+        } elseif (
+            array_key_exists('badge', $payload)
+            || array_key_exists('body', $payload)
+            || array_key_exists('score', $payload)
+            || array_key_exists('hero_slides', $payload)
+        ) {
             $payload['auto_copy'] = false;
         }
 
@@ -107,15 +110,25 @@ class RomperMarqueeHeroController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Marquee saved for Romper Lobby.',
-            'data' => [
-                'hero_image' => $data['hero_image'] ?? null,
-                'hero_images' => $data['hero_images'] ?? [],
-                'badge' => $data['badge'] ?? '',
-                'body' => $data['body'] ?? '',
-                'score' => $data['score'] ?? '',
-                'auto_copy' => (bool) ($data['auto_copy'] ?? false),
-                'updated_at' => $data['updated_at'] ?? null,
-            ],
+            'data' => $this->payload($data),
         ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function payload(array $data): array
+    {
+        return [
+            'hero_image' => $data['hero_image'] ?? null,
+            'hero_images' => $data['hero_images'] ?? [],
+            'hero_slides' => $data['hero_slides'] ?? [],
+            'badge' => $data['badge'] ?? '',
+            'body' => $data['body'] ?? '',
+            'score' => $data['score'] ?? '',
+            'auto_copy' => (bool) ($data['auto_copy'] ?? true),
+            'updated_at' => $data['updated_at'] ?? null,
+        ];
     }
 }

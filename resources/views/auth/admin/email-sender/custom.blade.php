@@ -165,7 +165,7 @@
         <div class="email-custom-field">
           <label>Buzzing body <small>(SportsData + Google section 1 phone canvas · Romper Lobby)</small></label>
           <textarea id="ec-buzz-body" name="buzz_body">{{ $buzzBodyValue }}</textarea>
-          <div class="email-custom-hint">Paragraphs are preserved; emojis allowed. Click Save to Lobby to publish on <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener">/romper-lobby</a>.</div>
+          <div class="email-custom-hint">Paragraphs are preserved; emojis allowed. Click Save to Lobby to publish on <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener">/romper-lobby</a>. Same Buzz store also editable under <a href="{{ url('/romper-lobby-marquee-photos') }}" target="_blank" rel="noopener">Photos &amp; copy</a>.</div>
           <div class="d-flex flex-wrap gap-2 mt-2">
             <button type="button" id="ec-save-buzz-lobby" class="btn btn-sm btn-warning">Save to Lobby</button>
             <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Open Lobby</a>
