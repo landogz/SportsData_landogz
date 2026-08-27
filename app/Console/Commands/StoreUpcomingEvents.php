@@ -217,9 +217,17 @@ class StoreUpcomingEvents extends Command
                     -- wrong side: Pro-Football-Reference has Denver winning
                     -- 18-15 at Houston, while our Denver row read a 15-18 home
                     -- loss, which was Houston's game.
-                    WHEN e.side = 'HOME' AND e.home_score > e.away_score THEN 'W'
-                    WHEN e.side = 'AWAY' AND e.away_score > e.home_score THEN 'W'
-                    WHEN e.home_score = e.away_score THEN 'T'
+                    -- CAST is load bearing: scores.home_score and away_score
+                    -- are varchar, so a bare comparison is lexicographic and
+                    -- '34' > '6' is false. That silently lost every game where
+                    -- a two figure score met a one figure one, while pf_pa and
+                    -- role were unaffected because CONCAT and arithmetic
+                    -- coerce to numbers.
+                    WHEN e.side = 'HOME'
+                        AND CAST(e.home_score AS SIGNED) > CAST(e.away_score AS SIGNED) THEN 'W'
+                    WHEN e.side = 'AWAY'
+                        AND CAST(e.away_score AS SIGNED) > CAST(e.home_score AS SIGNED) THEN 'W'
+                    WHEN CAST(e.home_score AS SIGNED) = CAST(e.away_score AS SIGNED) THEN 'T'
                     ELSE 'L'
                 END AS straight_up_result
             "),
