@@ -14,6 +14,15 @@ use Illuminate\Support\Facades\DB;
  *   H = Home, R/A = Away, N = Neutral.
  * Favorite/Dog (F/D) and result (W/L/P/T) come from the last two letters.
  * Rows with malformed roles (~1.5%) are skipped.
+ *
+ * No team is exempt. This used to skip any team carrying is_manual on
+ * team_situational_records, so one hand-edit froze that team's numbers for
+ * good - and because the flag covers the whole row, editing the division page
+ * also froze the All Foes page and the team's 2026 card boxes. Worse, a frozen
+ * team silently kept stale figures through every later correction to the role
+ * codes these counts are built from. The counts are derived data: the games
+ * decide them, so the recompute now always wins and an edit made here lasts
+ * until the next run.
  */
 class ComputeTeamSituationalRecords extends Command
 {
@@ -75,20 +84,9 @@ class ComputeTeamSituationalRecords extends Command
         $gamesByTeam = $rows->groupBy('team_id')
             ->map(fn ($games) => $games->sortBy('game_date')->values());
 
-        // Teams whose record was hand-edited via the admin "ATS Results vs
-        // All Foes" page — don't let this recompute clobber those edits.
-        $manuallyLocked = DB::table('team_situational_records')
-            ->where('league', $league)
-            ->where('is_manual', true)
-            ->pluck('team_id')
-            ->flip();
-
         $records = [];
 
         foreach ($gamesByTeam as $teamId => $games) {
-            if (isset($manuallyLocked[$teamId])) {
-                continue;
-            }
             $stats = $this->blankStats();
             $confStats = $this->blankConfStats();
             $playoffStats = $this->blankPlayoffStats();

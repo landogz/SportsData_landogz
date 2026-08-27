@@ -90,9 +90,6 @@
                 <tr data-team-id="{{ $row->team_id }}">
                     <td class="team-name-cell">
                         {{ $row->team_name ?? ('Team ' . $row->team_id) }}
-                        @if($row->is_manual)
-                            <span class="manual-badge">MANUAL</span>
-                        @endif
                     </td>
                     @foreach(['home','hfav','hdog','hrvng','away','afav','adog','nfav','ndog','arvng','offwin','offloss','foeoffwin','foeoffloss','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
                     <td>

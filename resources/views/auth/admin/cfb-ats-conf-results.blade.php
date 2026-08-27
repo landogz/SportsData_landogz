@@ -84,9 +84,6 @@
                 <tr data-team-id="{{ $row->team_id }}">
                     <td class="team-name-cell">
                         {{ $row->team_name ?? ('Team ' . $row->team_id) }}
-                        @if($row->is_manual)
-                            <span class="manual-badge">MANUAL</span>
-                        @endif
                     </td>
                     <td>
                         <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference }}">

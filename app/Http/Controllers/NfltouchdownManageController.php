@@ -1358,7 +1358,7 @@ $teamStats[$teamName] = $baseQuery
         }
         $request->validate($rules);
 
-        $values = ['is_manual' => true, 'updated_at' => now()];
+        $values = ['updated_at' => now()];
         foreach (self::NFL_ATS_CATEGORIES as $cat) {
             $values["{$cat}_w"] = $request->input("{$cat}_w");
             $values["{$cat}_l"] = $request->input("{$cat}_l");
@@ -1399,7 +1399,7 @@ $teamStats[$teamName] = $baseQuery
         }
         $request->validate($rules);
 
-        $values = ['is_manual' => true, 'conference' => $request->input('conference'), 'updated_at' => now()];
+        $values = ['conference' => $request->input('conference'), 'updated_at' => now()];
         foreach (self::NFL_ATS_DIV_CATEGORIES as $cat) {
             $values["conf_{$cat}_w"] = $request->input("conf_{$cat}_w");
             $values["conf_{$cat}_l"] = $request->input("conf_{$cat}_l");
