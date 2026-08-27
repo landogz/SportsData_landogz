@@ -1,7 +1,6 @@
 @extends('auth.layouts')
 
 @section('content')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
 <style>
     .page-header {
@@ -52,11 +51,20 @@
     .mode-tab.active { background: #fff; color: #12263f; border-color: #fff; }
     .mode-note { margin: 8px 0 0; font-size: 0.85rem; opacity: 0.85; }
     .mode-empty { opacity: 0.35; }
+    /* Per-row save state. Holds its width so the table does not jump as the
+       text changes between blank, Saving and Saved. */
+    .row-status {
+        display: inline-block; min-width: 62px;
+        font-size: 0.75rem; font-weight: 700;
+    }
+    .row-status.is-saving { color: #6c757d; }
+    .row-status.is-saved  { color: #1e7e34; }
+    .row-status.is-error  { color: #c82333; font-weight: 700; }
+    .ats-input.is-dirty { outline: 2px solid #ffc107; outline-offset: -2px; }
     .manual-badge {
         background: #ffc107; color: #000; border-radius: 4px; font-size: 0.65rem;
         padding: 1px 5px; margin-left: 4px; font-weight: 700;
     }
-    .btn-save-row { padding: 2px 8px; font-size: 0.75rem; }
 </style>
 
 <div class="container-fluid">
@@ -99,7 +107,8 @@
     </div>
 
     <div class="ats-table-wrap">
-        <table class="ats-table" id="atsDivResultsTable">
+        <table class="ats-table" id="atsDivResultsTable"
+               @unless($ouMode) data-save-url="{{ $suMode ? route('nflSuResults.divUpdate') : route('nflAtsResults.divUpdate') }}" @endunless>
             <thead>
                 <tr>
                     <th>Team</th>
@@ -116,7 +125,7 @@
                     <th>Aw off Home</th>
                     <th>2nd BB Home</th>
                     <th>2nd BB Away</th>
-                    @unless($ouMode)<th>Actions</th>@endunless
+                    @unless($ouMode)<th>Status</th>@endunless
                 </tr>
             </thead>
             <tbody>
@@ -147,9 +156,7 @@
                     </td>
                     @endforeach
                     @unless($ouMode)
-                    <td>
-                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveAts(this, '{{ $suMode ? route('nflSuResults.divUpdate') : route('nflAtsResults.divUpdate') }}', {{ $row->team_id }})">Save</button>
-                    </td>
+                    <td><span class="row-status" aria-live="polite"></span></td>
                     @endunless
                 </tr>
                 @endforeach
@@ -158,36 +165,88 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-function saveAts(button, url, teamId) {
-    const row = button.closest('tr');
-    const payload = { team_id: teamId };
-    row.querySelectorAll('input[data-field]').forEach(input => {
-        payload[input.dataset.field] = input.value;
+(function () {
+    const table = document.getElementById('atsDivResultsTable');
+    if (! table) { return; }
+
+    const url = table.dataset.saveUrl;
+    if (! url) { return; }   // OU has nothing to save
+
+    const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+    // A row saves itself once you leave a field you changed. Firing on every
+    // keystroke would put a request behind each digit, and tabbing along a row
+    // would send one per cell, so edits settle for a moment first and the row
+    // goes up as a whole - which is what the endpoint validates anyway.
+    const SETTLE_MS = 600;
+    const pending = new WeakMap();
+
+    function status(row, text, state) {
+        const cell = row.querySelector('.row-status');
+        if (! cell) { return; }
+        cell.textContent = text;
+        cell.className = 'row-status' + (state ? ' is-' + state : '');
+    }
+
+    function save(row) {
+        const payload = { team_id: Number(row.dataset.teamId) };
+        row.querySelectorAll('[data-field]').forEach(input => {
+            payload[input.dataset.field] = input.value;
+        });
+
+        status(row, 'Saving…', 'saving');
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': token,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(r => r.json().then(data => ({ ok: r.ok, data })))
+        .then(({ ok, data }) => {
+            if (ok && data.success) {
+                row.querySelectorAll('.is-dirty').forEach(i => i.classList.remove('is-dirty'));
+                status(row, 'Saved', 'saved');
+                setTimeout(() => status(row, '', null), 2000);
+            } else {
+                // A rejected value stays on screen so it can be corrected,
+                // rather than being silently dropped.
+                status(row, data.message || 'Not saved', 'error');
+            }
+        })
+        .catch(() => status(row, 'Not saved', 'error'));
+    }
+
+    function queue(row) {
+        clearTimeout(pending.get(row));
+        pending.set(row, setTimeout(() => save(row), SETTLE_MS));
+    }
+
+    // Mark a field as unsaved the moment it is touched, so an edit that is
+    // still settling is visibly not yet stored.
+    table.addEventListener('input', e => {
+        const input = e.target.closest('[data-field]');
+        if (input) { input.classList.add('is-dirty'); }
     });
 
-    fetch(url, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'X-Requested-With': 'XMLHttpRequest'
-        },
-        body: JSON.stringify(payload)
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.success) {
-            Swal.fire({ icon: 'success', title: 'Saved', text: data.message, timer: 1500, showConfirmButton: false })
-                .then(() => window.location.reload());
-        } else {
-            Swal.fire({ icon: 'error', title: 'Error', text: data.message || 'Failed to save.' });
-        }
-    })
-    .catch(() => {
-        Swal.fire({ icon: 'error', title: 'Error', text: 'An unexpected error occurred.' });
+    table.addEventListener('change', e => {
+        const input = e.target.closest('[data-field]');
+        if (input) { queue(input.closest('tr')); }
     });
-}
+
+    // Leaving the page with an edit still settling would lose it.
+    window.addEventListener('beforeunload', () => {
+        table.querySelectorAll('tr[data-team-id]').forEach(row => {
+            if (pending.has(row)) {
+                clearTimeout(pending.get(row));
+                save(row);
+            }
+        });
+    });
+})();
 </script>
 @endsection
