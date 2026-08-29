@@ -70,6 +70,7 @@ class ComputeTeamSituationalRecords extends Command
                 'ue1.game_date',
                 'ue1.su',
                 'ue1.pf_pa',
+                'ue1.ou',
                 'ue1.role',
                 'ue1.team_name',
                 'ue2.team_id as opp_team_id',
@@ -91,6 +92,7 @@ class ComputeTeamSituationalRecords extends Command
             $stats = $this->blankStats();
             $confStats = $this->blankConfStats();
             $suConfStats = $this->blankConfStats();
+            $ouConfStats = $this->blankConfStats();
             $playoffStats = $this->blankPlayoffStats();
             $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '', $league);
             $prevSu = null;
@@ -208,32 +210,32 @@ class ComputeTeamSituationalRecords extends Command
                     }
                 }
 
-                // The same division splits, decided straight up. Counted in
+                // The same division splits decided two other ways. Each gets
                 // its own pass because a game can be an ATS push and still be
-                // won or lost on the scoreline, so it would be missed by the
-                // block above.
-                $suResult = $this->straightUpResult($game);
-                if ($suResult === 'W' || $suResult === 'L') {
-                    $suKey = $suResult === 'W' ? 'w' : 'l';
-                    $suSameConf = $ownConf !== ''
-                        && $this->normalizeConference($game->opp_conference_raw ?? '', $league) === $ownConf;
+                // won straight up or go over, so the block above - which only
+                // runs on an ATS win or loss - would miss it.
+                $divisionFoe = ! $isNeutral && $ownConf !== ''
+                    && $this->normalizeConference($game->opp_conference_raw ?? '', $league) === $ownConf;
 
-                    if ($suSameConf && ! $isNeutral) {
-                        $suConfStats[$isHome ? 'home' : 'away'][$suKey]++;
-                        $suConfStats[$isHome ? ($isFav ? 'hfav' : 'hdog') : ($isFav ? 'afav' : 'adog')][$suKey]++;
+                if ($divisionFoe) {
+                    $context = [
+                        'isHome'   => $isHome,
+                        'isFav'    => $isFav,
+                        'prevSite' => $prevSite,
+                        'revenge'  => $this->findPriorMeetingSu($games, $idx, $game->opp_team_id) === 'L',
+                    ];
 
-                        $suTransition = null;
-                        if ($isHome && $prevSite === 'A')      { $suTransition = 'hmoffaway'; }
-                        elseif ($isAway && $prevSite === 'H')  { $suTransition = 'awoffhome'; }
-                        elseif ($isHome && $prevSite === 'H')  { $suTransition = 'bbhome'; }
-                        elseif ($isAway && $prevSite === 'A')  { $suTransition = 'bbaway'; }
-                        if ($suTransition !== null) {
-                            $suConfStats[$suTransition][$suKey]++;
-                        }
+                    $suResult = $this->straightUpResult($game);
+                    if ($suResult === 'W' || $suResult === 'L') {
+                        $this->creditDivision($suConfStats, $suResult === 'W' ? 'w' : 'l', $context);
+                    }
 
-                        if ($this->findPriorMeetingSu($games, $idx, $game->opp_team_id) === 'L') {
-                            $suConfStats[$isHome ? 'hrvng' : 'arvng'][$suKey]++;
-                        }
+                    // Over lands in the w column, under in the l column, so
+                    // the pair reads overs-unders. An exact push counts in
+                    // neither, as a tie does for SU.
+                    $ouResult = $this->overUnderResult($game);
+                    if ($ouResult === 'O' || $ouResult === 'U') {
+                        $this->creditDivision($ouConfStats, $ouResult === 'O' ? 'w' : 'l', $context);
                     }
                 }
 
@@ -248,6 +250,7 @@ class ComputeTeamSituationalRecords extends Command
                 ['wins' => $seasonWins, 'losses' => $seasonLosses],
                 $this->flattenConf($confStats),
                 $this->flattenSuConf($suConfStats),
+                $this->flattenOuConf($ouConfStats),
                 $this->flattenPlayoff($playoffStats),
                 ['team_id' => $teamId, 'league' => $league, 'created_at' => now(), 'updated_at' => now()],
                 $this->flatten($stats)
@@ -265,6 +268,7 @@ class ComputeTeamSituationalRecords extends Command
                 array_keys($this->flatten($this->blankStats())),
                 array_keys($this->flattenConf($this->blankConfStats())),
                 array_keys($this->flattenSuConf($this->blankConfStats())),
+                array_keys($this->flattenOuConf($this->blankConfStats())),
                 array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
                 ['conference', 'wins', 'losses', 'updated_at']
             )
@@ -384,6 +388,18 @@ class ComputeTeamSituationalRecords extends Command
         return $flat;
     }
 
+    /** Same twelve, as overs (w) and unders (l). */
+    private function flattenOuConf(array $stats): array
+    {
+        $flat = [];
+        foreach ($stats as $category => $counts) {
+            $flat["ou_conf_{$category}_w"] = $counts['w'];
+            $flat["ou_conf_{$category}_l"] = $counts['l'];
+        }
+
+        return $flat;
+    }
+
     /**
      * Won or lost on the scoreline. pf_pa is the source; su is derived from
      * the same scores and only stands in when pf_pa is malformed.
@@ -395,6 +411,68 @@ class ComputeTeamSituationalRecords extends Command
         }
 
         return trim((string) $game->su);
+    }
+
+    /**
+     * Over, Under or Push, from the combined score against the posted total.
+     *
+     * The ou column holds both, as "44' Und" - the number is the total and
+     * the apostrophe is this system's half point, as it is on the line. The
+     * word is not trusted: it disagrees with the scoreline on 212 settled
+     * rows, all of them aged out of the feed and so never recomputed after
+     * the sync last touched them. The scores decide it.
+     *
+     * @return string 'O', 'U', 'P', or '' when there is no usable total
+     */
+    private function overUnderResult($game): string
+    {
+        if (! preg_match("/^\s*([0-9]+)('?)\s*(?:OVR|Und|Tie|Psh|Push)?\s*$/i", (string) $game->ou, $m)) {
+            return '';
+        }
+        if (! preg_match('/^\s*(\d+)\s*-\s*(\d+)\s*$/', (string) $game->pf_pa, $s)) {
+            return '';
+        }
+
+        $total = (float) $m[1] + ($m[2] === "'" ? 0.5 : 0.0);
+        $combined = (int) $s[1] + (int) $s[2];
+
+        return $combined > $total ? 'O' : ($combined < $total ? 'U' : 'P');
+    }
+
+    /**
+     * Credit one game to the twelve division buckets.
+     *
+     * Which buckets a game belongs to is the same question whoever is asking -
+     * site, favourite or dog, the home/away transition, and whether this is a
+     * rematch after a loss. Only the column it lands in differs, so SU and OU
+     * share this and cannot drift apart in how they group a game.
+     *
+     * @param  array<string,array{w:int,l:int}>  $stats
+     * @param  array{isHome:bool,isFav:bool,prevSite:?string,revenge:bool}  $context
+     */
+    private function creditDivision(array &$stats, string $key, array $context): void
+    {
+        $isHome = $context['isHome'];
+
+        $stats[$isHome ? 'home' : 'away'][$key]++;
+        $stats[$isHome
+            ? ($context['isFav'] ? 'hfav' : 'hdog')
+            : ($context['isFav'] ? 'afav' : 'adog')][$key]++;
+
+        $transition = match (true) {
+            $isHome && $context['prevSite'] === 'A'  => 'hmoffaway',
+            ! $isHome && $context['prevSite'] === 'H' => 'awoffhome',
+            $isHome && $context['prevSite'] === 'H'  => 'bbhome',
+            ! $isHome && $context['prevSite'] === 'A' => 'bbaway',
+            default => null,
+        };
+        if ($transition !== null) {
+            $stats[$transition][$key]++;
+        }
+
+        if ($context['revenge']) {
+            $stats[$isHome ? 'hrvng' : 'arvng'][$key]++;
+        }
     }
 
     /**
