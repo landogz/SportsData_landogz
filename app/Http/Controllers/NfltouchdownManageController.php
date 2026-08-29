@@ -1327,6 +1327,8 @@ $teamStats[$teamName] = $baseQuery
             array_fill_keys(array_map(fn ($c) => "conf_{$c}_l", self::NFL_ATS_DIV_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "su_conf_{$c}_w", self::NFL_ATS_DIV_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "su_conf_{$c}_l", self::NFL_ATS_DIV_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "ou_conf_{$c}_w", self::NFL_ATS_DIV_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "ou_conf_{$c}_l", self::NFL_ATS_DIV_CATEGORIES), 0),
             ['is_manual' => false, 'conference' => '']
         );
 
@@ -1356,28 +1358,44 @@ $teamStats[$teamName] = $baseQuery
     }
 
     /**
-     * Over/under splits. Not counted yet - the tab exists so the three sit
-     * together, and the table shows the teams with the figures left blank.
+     * Over/under division splits. Each pair reads overs-unders rather than
+     * wins-losses; a push counts in neither.
      */
     public function nflOuDivResultsIndex()
     {
-        $teamNames = DB::table('teams')
-            ->whereIn('team_id', array_values(self::NFL_TEAM_IDS))
-            ->pluck('team_name', 'team_id');
-        $divisions = DB::table('teams')
-            ->whereIn('team_id', array_values(self::NFL_TEAM_IDS))
-            ->pluck('team_information', 'team_id');
-
-        $rows = collect(self::NFL_TEAM_IDS)->map(fn ($teamId, $label) => (object) [
-            'team_id'    => $teamId,
-            'team_name'  => $teamNames[$teamId] ?? $label,
-            'conference' => strtoupper(trim((string) ($divisions[$teamId] ?? ''))),
-        ])->sortBy('team_name')->values();
+        $rows = $this->nflAtsResultsRows();
 
         return view('auth.admin.nfl-ats-div-results', [
             'rows' => $rows,
             'mode' => 'ou',
         ]);
+    }
+
+    public function nflOuDivResultsUpdate(Request $request)
+    {
+        $rules = ['team_id' => 'required|integer', 'conference' => 'nullable|string|max:60'];
+        foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
+            $rules["ou_conf_{$cat}_w"] = 'required|integer|min:0';
+            $rules["ou_conf_{$cat}_l"] = 'required|integer|min:0';
+        }
+        $request->validate($rules);
+
+        $values = ['conference' => $request->input('conference'), 'updated_at' => now()];
+        foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
+            $values["ou_conf_{$cat}_w"] = $request->input("ou_conf_{$cat}_w");
+            $values["ou_conf_{$cat}_l"] = $request->input("ou_conf_{$cat}_l");
+        }
+
+        DB::table('team_situational_records')->updateOrInsert(
+            ['team_id' => $request->team_id, 'league' => 1],
+            $values
+        );
+
+        if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
+            return response()->json(['success' => true, 'message' => 'NFL OU division results updated successfully!']);
+        }
+
+        return redirect()->back()->with('success', 'NFL OU division results updated successfully!');
     }
 
     /**

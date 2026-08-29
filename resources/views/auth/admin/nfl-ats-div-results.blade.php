@@ -50,7 +50,6 @@
     .mode-tab:hover { background: rgba(255, 255, 255, 0.22); color: #fff; text-decoration: none; }
     .mode-tab.active { background: #fff; color: #12263f; border-color: #fff; }
     .mode-note { margin: 8px 0 0; font-size: 0.85rem; opacity: 0.85; }
-    .mode-empty { opacity: 0.35; }
     /* Per-row save state. Holds its width so the table does not jump as the
        text changes between blank, Saving and Saved. */
     .row-status {
@@ -90,6 +89,13 @@
                     'su'  => ['label' => 'SU',  'route' => 'nflSuResults.divIndex'],
                     'ou'  => ['label' => 'OU',  'route' => 'nflOuResults.divIndex'],
                 ];
+                $prefixes = ['ats' => 'conf_', 'su' => 'su_conf_', 'ou' => 'ou_conf_'];
+                $prefix = $prefixes[$mode];
+                $saveRoutes = [
+                    'ats' => 'nflAtsResults.divUpdate',
+                    'su'  => 'nflSuResults.divUpdate',
+                    'ou'  => 'nflOuResults.divUpdate',
+                ];
             @endphp
             <h1>{{ $titles[$mode] }}</h1>
             <div class="mode-tabs">
@@ -101,14 +107,14 @@
             @if($suMode)
                 <p class="mode-note">Won and lost on the scoreline, not against the spread.</p>
             @elseif($ouMode)
-                <p class="mode-note">Over/under splits are not counted yet.</p>
+                <p class="mode-note">Overs and unders against the posted total. A push counts in neither.</p>
             @endif
         </div>
     </div>
 
     <div class="ats-table-wrap">
         <table class="ats-table" id="atsDivResultsTable"
-               @unless($ouMode) data-save-url="{{ $suMode ? route('nflSuResults.divUpdate') : route('nflAtsResults.divUpdate') }}" @endunless>
+               data-save-url="{{ route($saveRoutes[$mode]) }}">
             <thead>
                 <tr>
                     <th>Team</th>
@@ -125,7 +131,7 @@
                     <th>Aw off Home</th>
                     <th>2nd BB Home</th>
                     <th>2nd BB Away</th>
-                    @unless($ouMode)<th>Status</th>@endunless
+                    <th>Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -135,29 +141,19 @@
                         {{ $row->team_name ?? ('Team ' . $row->team_id) }}
                     </td>
                     <td>
-                        @if($ouMode)
-                            {{ $row->conference ?? '' }}
-                        @else
-                            <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference ?? '' }}">
-                        @endif
+                        <input type="text" class="ats-input" style="width:80px;" data-field="conference" value="{{ $row->conference ?? '' }}">
                     </td>
                     @foreach(['home','hfav','hdog','hrvng','away','afav','adog','arvng','hmoffaway','awoffhome','bbhome','bbaway'] as $cat)
-                    @php($field = $suMode ? 'su_conf_'.$cat : 'conf_'.$cat)
+                    @php($field = $prefix.$cat)
                     <td>
-                        @if($ouMode)
-                            <span class="mode-empty">&mdash;</span>
-                        @else
                         <span class="ats-pair">
                             <input type="number" min="0" class="ats-input" data-field="{{ $field }}_w" value="{{ $row->{$field.'_w'} ?? 0 }}">
                             -
                             <input type="number" min="0" class="ats-input" data-field="{{ $field }}_l" value="{{ $row->{$field.'_l'} ?? 0 }}">
                         </span>
-                        @endif
                     </td>
                     @endforeach
-                    @unless($ouMode)
                     <td><span class="row-status" aria-live="polite"></span></td>
-                    @endunless
                 </tr>
                 @endforeach
             </tbody>
