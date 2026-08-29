@@ -651,8 +651,10 @@ $teamStats[$teamName] = $baseQuery
     }
 
     public function index2026(){
+        // The live bucket, not "LYear". The archive pages (2023-2025) read
+        // last year's bucket; this is the current season's page.
         $fourcore = DB::table('alltimes')
-        ->where('alltimes.sport', 'LYear CFB')
+        ->where('alltimes.sport', '4core CFB')
         ->where('alltimes.category', '4core')
          ->orderBy('id', 'desc')
         ->limit(1)

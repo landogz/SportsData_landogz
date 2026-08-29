@@ -46,6 +46,16 @@
                                         <button type="button" class="btn btn-primary rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#defaultsport">
                                           <i class="bi-house me-2"></i>Default Sport
                                       </button>
+
+                                        <button
+                                          type="button"
+                                          class="btn btn-warning rounded-pill"
+                                          data-four-core-rollover
+                                          data-show-url="{{ route('api.v1.four-core.rollover.show') }}"
+                                          data-store-url="{{ route('api.v1.four-core.rollover.store') }}"
+                                        >
+                                          <i class="bi-arrow-repeat me-2"></i><span data-rollover-label>Roll Season Over</span>
+                                        </button>
                                     </div>
                                 </div>
 
@@ -237,6 +247,7 @@
   <!-- <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js'></script> -->
   <!-- <script type="text/javascript" src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script> -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
   <script>
     $(function() {
@@ -384,6 +395,9 @@
 
       }
 
+      // Lets the rollover module refresh the table without a page reload.
+      window.fourCoreReloadTable = fetchSettings;
+
 
       // edit Header ajax request
       $(document).on('click', '.editIconSettings', function(e) {
@@ -451,5 +465,6 @@ function hide_load(){
 }
     });
   </script>
-    
+  <script src="{{ asset('js/modules/four-core/rollover.js') }}?v={{ @filemtime(public_path('js/modules/four-core/rollover.js')) ?: 1 }}"></script>
+
 @endsection

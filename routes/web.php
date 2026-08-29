@@ -216,6 +216,12 @@ Route::prefix('api/v1/wnba4core')->middleware('auth')->name('api.v1.wnba4core.')
     Route::delete('games/{id}', [WnbaRawGameController::class, 'destroy'])->name('games.destroy');
 });
 
+// Four Core season rollover — closes the live season and opens the next.
+Route::prefix('api/v1/four-core')->middleware('auth')->name('api.v1.four-core.')->group(function () {
+    Route::get('rollover', [\App\Http\Controllers\Api\FourCore\FourCoreRolloverController::class, 'show'])->name('rollover.show');
+    Route::post('rollover', [\App\Http\Controllers\Api\FourCore\FourCoreRolloverController::class, 'store'])->name('rollover.store');
+});
+
 Route::get('/mlb2mins', 'MLBmins@index');
 Route::get('/picks', [App\Http\Controllers\PicksController::class, 'index'])->name('picks.index');
 Route::post('/api/v1/picks/grading', [App\Http\Controllers\Api\Picks\PicksGradingController::class, 'datatable'])->name('api.v1.picks.grading');

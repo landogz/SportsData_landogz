@@ -15,3 +15,5 @@ yarn-error.log
 /.vscode
 /.cursor
 /docs/Aris
+.DS_Store
+*.bak

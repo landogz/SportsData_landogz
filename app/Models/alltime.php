@@ -18,6 +18,7 @@ class alltime extends Model
         'category',
         'sport',
         'sport_name',
+        'season_year',
         'default'
     ];
 }

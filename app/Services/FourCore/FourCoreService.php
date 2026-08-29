@@ -1,0 +1,231 @@
+<?php
+
+namespace App\Services\FourCore;
+
+use App\Repositories\FourCore\FourCoreRepository;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Four Core win/loss records, read and rolled over by season.
+ *
+ * Rows accumulate weekly, so a league's season-to-date record is its newest
+ * row rather than a sum of all of them. Everything here works off that.
+ */
+class FourCoreService
+{
+    /**
+     * Display order and labels for the leagues Four Core tracks.
+     */
+    private const LEAGUE_LABELS = [
+        'CFB' => 'CFB',
+        'NFL' => 'NFL',
+        'NBA' => 'NBA',
+        'CBB' => 'CBB',
+        'WNBA' => 'WNBA',
+    ];
+
+    public function __construct(
+        private FourCoreRepository $repository
+    ) {}
+
+    /**
+     * Calendar year in ET, used as the default rollover target.
+     */
+    public function currentSeason(): int
+    {
+        return (int) Carbon::now('America/New_York')->year;
+    }
+
+    /**
+     * The season the boards should show: the newest one with data, falling
+     * back to the clock when the table is empty.
+     */
+    public function activeSeason(): int
+    {
+        return $this->repository->maxLiveSeason() ?? $this->currentSeason();
+    }
+
+    /**
+     * @return array<int, int>
+     */
+    public function seasons(): array
+    {
+        return $this->repository->seasons();
+    }
+
+    /**
+     * Season-to-date record per league, in display order.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function perLeague(?int $season = null): array
+    {
+        $season ??= $this->activeSeason();
+        $defaultSport = $this->repository->defaultSport();
+
+        $latest = [];
+        foreach ($this->repository->rowsForSeason($season) as $row) {
+            $league = $this->leagueFromSport($row->sport);
+            if ($league === null) {
+                continue;
+            }
+
+            // Rows are ordered oldest first, so the last one wins.
+            $latest[$league] = [
+                'league' => $league,
+                'label' => self::LEAGUE_LABELS[$league] ?? $league,
+                'season' => $season,
+                'win' => (int) ($row->win ?? 0),
+                'loss' => (int) ($row->loss ?? 0),
+                'profit' => (int) ($row->profit ?? 0),
+                'week_label' => $this->weekLabel($row->date_week ?? null),
+                'is_default' => $defaultSport !== null && $defaultSport === $row->sport,
+            ];
+        }
+
+        return $this->inDisplayOrder($latest);
+    }
+
+    /**
+     * Every league summed for a season.
+     *
+     * @return array<string, mixed>
+     */
+    public function combined(?int $season = null): array
+    {
+        $season ??= $this->activeSeason();
+        $leagues = $this->perLeague($season);
+
+        $win = 0;
+        $loss = 0;
+        $profit = 0;
+        $defaultLeague = null;
+
+        foreach ($leagues as $league) {
+            $win += $league['win'];
+            $loss += $league['loss'];
+            $profit += $league['profit'];
+
+            if ($league['is_default']) {
+                $defaultLeague = $league['league'];
+            }
+        }
+
+        $decided = $win + $loss;
+
+        return [
+            'season' => $season,
+            'label' => '4 Core ' . $season,
+            'win' => $win,
+            'loss' => $loss,
+            'profit' => $profit,
+            'profit_display' => $this->formatProfit($profit),
+            'record' => $win . '-' . $loss,
+            'hit_rate' => $decided > 0 ? (int) round(($win / $decided) * 100) : 0,
+            'default_league' => $defaultLeague,
+            'leagues' => $leagues,
+            'has_data' => $leagues !== [],
+        ];
+    }
+
+    /**
+     * Close one season and open the next.
+     *
+     * The outgoing season's rows move to the prior-season bucket keeping their
+     * season_year, then each league that was tracked gets a fresh 0-0 row for
+     * the new season.
+     *
+     * @return array<string, mixed>
+     */
+    public function rollover(?int $from = null, ?int $to = null): array
+    {
+        $from ??= $this->activeSeason();
+        $to ??= max($from + 1, $this->currentSeason());
+
+        if ($to <= $from) {
+            throw new \InvalidArgumentException(
+                'The new season must be later than the one being closed.'
+            );
+        }
+
+        return DB::transaction(function () use ($from, $to) {
+            // A row written straight to the database would otherwise be left
+            // behind by the season-scoped retag below.
+            $this->repository->backfillMissingSeason($from);
+
+            $leagues = array_map(
+                static fn (array $league) => $league['league'],
+                $this->perLeague($from)
+            );
+
+            $retagged = $this->repository->retagLiveToPrior($from);
+            $opened = $this->repository->openSeason($leagues, $to);
+
+            return [
+                'from' => $from,
+                'to' => $to,
+                'leagues' => $leagues,
+                'archived' => $retagged,
+                'opened' => $opened,
+            ];
+        });
+    }
+
+    /**
+     * "CFB" from "4core CFB", or null when the string has no league.
+     */
+    public function leagueFromSport(?string $sport): ?string
+    {
+        $parts = preg_split('/\s+/', trim((string) $sport)) ?: [];
+        if (count($parts) < 2) {
+            return null;
+        }
+
+        $league = strtoupper(end($parts));
+
+        return $league !== '' ? $league : null;
+    }
+
+    public function formatProfit(int $profit): string
+    {
+        return $profit > 0 ? '+' . $profit : (string) $profit;
+    }
+
+    /**
+     * @param  array<string, array<string, mixed>>  $latest
+     * @return array<int, array<string, mixed>>
+     */
+    private function inDisplayOrder(array $latest): array
+    {
+        $ordered = [];
+
+        foreach (array_keys(self::LEAGUE_LABELS) as $league) {
+            if (isset($latest[$league])) {
+                $ordered[] = $latest[$league];
+                unset($latest[$league]);
+            }
+        }
+
+        // Anything not in the known list still shows, just at the end.
+        foreach ($latest as $league) {
+            $ordered[] = $league;
+        }
+
+        return $ordered;
+    }
+
+    private function weekLabel(?string $dateWeek): ?string
+    {
+        $dateWeek = trim((string) $dateWeek);
+        if ($dateWeek === '') {
+            return null;
+        }
+
+        if (preg_match('/^(\d{4})-W(\d{1,2})$/i', $dateWeek, $m)) {
+            return 'Week ' . (int) $m[2];
+        }
+
+        return null;
+    }
+}

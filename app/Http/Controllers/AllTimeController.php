@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\alltime;
+use App\Services\FourCore\FourCoreService;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Carbon\Carbon;
 
@@ -110,34 +111,34 @@ public function editspotlight_nba(Request $request) {
 }
 
 public function updateSettings_nba(Request $request) {
-    $emp = alltime::find($request->header_id);
+        $emp = alltime::find($request->header_id);
 
-    $empDatas =[
-    'date' => $request->date_update,
-    'win' => $request->win_update,
-    'loss' => $request->loss_update,
-    'category' => $request->category_update,
-    ];
+        $empDatas =[
+        'date' => $request->date_update,
+        'win' => $request->win_update,
+        'loss' => $request->loss_update,
+        'category' => $request->category_update,
+        ];
 
-    $emp->update($empDatas);
-    return response()->json([
-        'status' => 200,
-    ]);
-}
+        $emp->update($empDatas);
+        return response()->json([
+            'status' => 200,
+        ]);
+    }
 
 
-public function mlb_spotlight() {
-    $employee = DB::table('alltimes')
-    ->where('alltimes.sport', 'mlb')
-    ->where('alltimes.category', 'spotlight')
-    ->orderBy('date', 'desc')
-    ->get();
+    public function mlb_spotlight() {
+        $employee = DB::table('alltimes')
+        ->where('alltimes.sport', 'mlb')
+        ->where('alltimes.category', 'spotlight')
+        ->orderBy('date', 'desc')
+        ->get();
 
-    $output = '';
-    if ($employee->count() > 0) {
-        $output .= '<table class="table table-hover" id="settings">
-        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
-        <tr>
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+            <tr>
             <th>Date</th>
             <th>Win</th>
             <th>Loss</th>
@@ -661,66 +662,30 @@ public function get_sport_data(Request $request)
     }
     else if($sport == '4core' || $sport == 'NFL_core' || $sport == 'CFB_core' || $sport == 'NBA_core' || $sport == 'CBB_core'){
        
-        $fourcore = collect(); // Initialize as an empty collection
+        // Four Core for the season on show. "4core" means every league summed;
+        // anything else is one league on its own.
+        //
+        // The overall branch previously counted only CFB and NFL and labelled
+        // the result "2024" regardless of season.
+        $fourCoreService = app(FourCoreService::class);
+        $combined = $fourCoreService->combined();
 
-        // Initialize variables to hold aggregated data
-        $fourcorewinCount = 0;
-        $fourcorelossCount = 0;
-        $fourcoreprofit = 0;
-        $fourcorerecordDate = 'Week 00'; // Default value
+        if ($sport == '4core') {
+            $fourcorewinCount = $combined['win'];
+            $fourcorelossCount = $combined['loss'];
+            $fourcoreprofit = $combined['profit_display'];
+            $fourcorerecordDate = (string) $combined['season'];
+        } else {
+            $league = strtoupper(str_replace('_core', '', $sport));
 
-        if($sport == '4core'){
+            $match = collect($combined['leagues'])
+                ->firstWhere('league', $league);
 
-            // Retrieve the data
-            $fourcore = DB::table('alltimes')
-            ->whereIn('sport', ['4core CFB', '4core NFL'])
-            ->where('category', '4core')
-            ->orderBy('id', 'desc')
-            ->limit(2)
-            ->get();
-
-                
-        foreach ($fourcore as $record) {
-            // Sum up wins, losses, and profit
-            $fourcorewinCount += $record->win ?? 0;
-            $fourcorelossCount += $record->loss ?? 0;
-            $fourcoreprofit += $record->profit ?? 0;
-
-            $fourcorerecordDate = '2024';
+            $fourcorewinCount = $match['win'] ?? 0;
+            $fourcorelossCount = $match['loss'] ?? 0;
+            $fourcoreprofit = $fourCoreService->formatProfit((int) ($match['profit'] ?? 0));
+            $fourcorerecordDate = $match['week_label'] ?? (string) $combined['season'];
         }
-        
-        if ($fourcoreprofit > 0) {
-            $fourcoreprofit = '+' . $fourcoreprofit;
-        }
-
-
-        }
-        else{
-            $sport = str_replace(['_core'], '', $sport);
-            $fourcore = DB::table('alltimes')
-            ->where('sport',  "4core {$sport}")
-            ->orderBy('id', 'desc')
-            ->limit(1)
-            ->first();
-
-                
-            // Sum up wins, losses, and profit
-            $fourcorewinCount += $fourcore->win ?? 0;
-            $fourcorelossCount += $fourcore->loss ?? 0;
-            $fourcoreprofit += $fourcore->profit ?? 0;
-
-            $fourcorerecordDate = isset($fourcore->date_week) 
-            ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-            : 'Week 00';
-        
-        
-        if ($fourcoreprofit > 0) {
-            $fourcoreprofit = '+' . $fourcoreprofit;
-        }
-
-        }
-
-   
 
 return response()->json([
    'status' => 200,

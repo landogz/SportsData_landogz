@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Carbon\Carbon;
 use App\Models\alltime;
+use App\Services\FourCore\FourCoreService;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -201,61 +202,18 @@ class HomeController extends Controller
     // $twominrecordDate = Carbon::parse($twominCounts->date)->format('m/d');
 
    
-$fourcore = collect(); // Initialize as an empty collection
-$fourcoreall  = 0;
-    $defaultSport_core = DB::table('alltimes')
-    ->where('category', '4core')
-    ->where('default', 1)
-    ->orderBy('id', 'desc')
-    ->limit(1)
-    ->first();
+// Four Core, summed across every league for the season on show.
+//
+// This replaces a hand-rolled query that only counted CFB and NFL, let a
+// flagged default league stand in for the whole total, and labelled the
+// result "2024" unconditionally because `if ($fourcoreall = 1)` assigned
+// instead of comparing.
+$fourcoreCombined = app(FourCoreService::class)->combined();
 
-    if ($defaultSport_core) {
-    // If default = 1 exists, use this data
-    $fourcore = collect([$defaultSport_core]);
-    
-    $fourcoreall = 0;
-    } else {
-
-    // Retrieve the data
-    $fourcore = DB::table('alltimes')
-        ->whereIn('sport', ['4core CFB', '4core NFL'])
-        ->where('category', '4core')
-        ->orderBy('id', 'desc')
-        ->limit(2)
-        ->get();
-
-        $fourcoreall = 1;
-    }
-
-
-
-// Initialize variables to hold aggregated data
-$fourcorewinCount = 0;
-$fourcorelossCount = 0;
-$fourcoreprofit = 0;
-$fourcorerecordDate = 'Week 00'; // Default value
-
-foreach ($fourcore as $record) {
-    // Sum up wins, losses, and profit
-    $fourcorewinCount += $record->win ?? 0;
-    $fourcorelossCount += $record->loss ?? 0;
-    $fourcoreprofit += $record->profit ?? 0;
-
-    if($fourcoreall =1){
-
-        $fourcorerecordDate = '2024';
-    }
-    else{
-        $fourcorerecordDate = isset($record->date_week) 
-        ? 'Week ' . Carbon::parse($record->date_week)->isoWeek 
-        : 'Week 00';
-    }
-}
-
-if ($fourcoreprofit > 0) {
-    $fourcoreprofit = '+' . $fourcoreprofit;
-}
+$fourcorewinCount = $fourcoreCombined['win'];
+$fourcorelossCount = $fourcoreCombined['loss'];
+$fourcoreprofit = $fourcoreCombined['profit_display'];
+$fourcorerecordDate = (string) $fourcoreCombined['season'];
 
     // Format the date to 'mm/dd'
     $formattedRecordDate = $recordDate->format('m/d');

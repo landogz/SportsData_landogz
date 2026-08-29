@@ -3,6 +3,7 @@
 namespace App\Services\Email;
 
 use App\Models\alltime;
+use App\Services\FourCore\FourCoreService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -11,6 +12,10 @@ use Illuminate\Support\Facades\DB;
  */
 class ResultsCenterDataService
 {
+    public function __construct(
+        private FourCoreService $fourCore
+    ) {}
+
     public function get(): array
     {
         return [
@@ -119,51 +124,28 @@ class ResultsCenterDataService
         ];
     }
 
+    /**
+     * Four Core, summed across every league for the season on show.
+     *
+     * A flagged default league used to replace the total rather than merely be
+     * highlighted, so the same tile meant different things depending on an
+     * admin radio button. It is now carried alongside as `default_league`.
+     */
     private function fourCore(): array
     {
-        $defaultSport = DB::table('alltimes')
-            ->where('category', '4core')
-            ->where('default', 1)
-            ->orderByDesc('id')
-            ->first();
-
-        if ($defaultSport) {
-            $fourcore = collect([$defaultSport]);
-            $fourcoreall = 0;
-        } else {
-            $fourcore = DB::table('alltimes')
-                ->whereIn('sport', ['4core CFB', '4core NFL'])
-                ->where('category', '4core')
-                ->orderByDesc('id')
-                ->limit(2)
-                ->get();
-            $fourcoreall = 1;
-        }
-
-        $win = 0;
-        $loss = 0;
-        $profit = 0;
-        $recordDate = '4 Core 2026';
-
-        foreach ($fourcore as $record) {
-            $win += $record->win ?? 0;
-            $loss += $record->loss ?? 0;
-            $profit += $record->profit ?? 0;
-
-            if ($fourcoreall === 1) {
-                $recordDate = '4 Core 2026';
-            } else {
-                $recordDate = isset($record->date_week)
-                    ? 'Week ' . Carbon::parse($record->date_week)->isoWeek
-                    : '4 Core 2026';
-            }
-        }
+        $combined = $this->fourCore->combined();
 
         return [
-            'win' => $win,
-            'loss' => $loss,
-            'profit' => $this->formatProfit($profit),
-            'date' => $recordDate,
+            'win' => $combined['win'],
+            'loss' => $combined['loss'],
+            'profit' => $combined['profit_display'],
+            'date' => $combined['label'],
+            'season' => $combined['season'],
+            'record' => $combined['record'],
+            'hit_rate' => $combined['hit_rate'] . '%',
+            'default_league' => $combined['default_league'],
+            'leagues' => $combined['leagues'],
+            'has_data' => $combined['has_data'],
             'sport' => '4core',
         ];
     }
