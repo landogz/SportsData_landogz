@@ -1186,7 +1186,30 @@ $teamStats[$teamName] = $baseQuery
     ];
 
     /**
-     * Card name => team_id for every CFB 2026 card.
+     * Teams that need a row on the admin screens but have no 2026 card.
+     *
+     * The roster is read from the card views so the two cannot disagree, which
+     * is right for every team that has a card - but it leaves a team with no
+     * card uneditable, and these five are that case. They are listed here
+     * rather than in CfbCardRoster because that class also feeds
+     * ImportCfbCardTendencies, which opens the card file by name and would
+     * fail on a team that has none.
+     *
+     * Delete an entry once its card exists; the roster will pick the team up
+     * on its own and the label below would only shadow the card's name.
+     *
+     * @var array<string,int>
+     */
+    private const CARDLESS_TEAMS = [
+        'ARKANSAS'       => 115,
+        'KENTUCKY'       => 109,
+        'MISSISSIPPI-ST' => 118,
+        'SAN-JOSE-STATE' => 131,
+        'VANDERBILT'     => 112,
+    ];
+
+    /**
+     * Card name => team_id for every CFB 2026 card, plus the cardless teams.
      *
      * Derived from the card views rather than hand-listed, so a team on any
      * cfbplayoffs2026?conference={var} view always has a row on these screens.
@@ -1195,7 +1218,17 @@ $teamStats[$teamName] = $baseQuery
      */
     private function atsTeamIds(): array
     {
-        return \App\Services\CfbCardRoster::teamIds();
+        $roster = \App\Services\CfbCardRoster::teamIds();
+
+        foreach (self::CARDLESS_TEAMS as $label => $teamId) {
+            if (! in_array($teamId, $roster, true)) {
+                $roster[$label] = $teamId;
+            }
+        }
+
+        ksort($roster);
+
+        return $roster;
     }
 
     /**
@@ -1294,9 +1327,32 @@ $teamStats[$teamName] = $baseQuery
 
     public function atsConfResultsIndex()
     {
-        $rows = $this->atsResultsRows();
+        return view('auth.admin.cfb-ats-conf-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'ats',
+        ]);
+    }
 
-        return view('auth.admin.cfb-ats-conf-results', compact('rows'));
+    /**
+     * The same conference splits won on the scoreline rather than against the
+     * spread. Filled by compute:situational-records, which already runs over
+     * both leagues, so CFB needed no new columns.
+     */
+    public function suConfResultsIndex()
+    {
+        return view('auth.admin.cfb-ats-conf-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'su',
+        ]);
+    }
+
+    /** Overs and unders against the posted total; a push counts in neither. */
+    public function ouConfResultsIndex()
+    {
+        return view('auth.admin.cfb-ats-conf-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'ou',
+        ]);
     }
 
     public function atsPlayoffResultsIndex()
@@ -1359,17 +1415,37 @@ $teamStats[$teamName] = $baseQuery
      */
     public function atsConfResultsUpdate(Request $request)
     {
+        return $this->storeConfResults($request, 'conf_', 'ATS');
+    }
+
+    public function suConfResultsUpdate(Request $request)
+    {
+        return $this->storeConfResults($request, 'su_conf_', 'SU');
+    }
+
+    public function ouConfResultsUpdate(Request $request)
+    {
+        return $this->storeConfResults($request, 'ou_conf_', 'OU');
+    }
+
+    /**
+     * Write one team's conference row for whichever of the three the caller
+     * means. The three differ only in the column prefix, so they share this
+     * rather than keeping three copies that can fall out of step.
+     */
+    private function storeConfResults(Request $request, string $prefix, string $label)
+    {
         $rules = ['team_id' => 'required|integer', 'conference' => 'nullable|string|max:60'];
         foreach (self::ATS_CONF_CATEGORIES as $cat) {
-            $rules["conf_{$cat}_w"] = 'required|integer|min:0';
-            $rules["conf_{$cat}_l"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_w"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_l"] = 'required|integer|min:0';
         }
         $request->validate($rules);
 
         $values = ['conference' => $request->input('conference'), 'updated_at' => now()];
         foreach (self::ATS_CONF_CATEGORIES as $cat) {
-            $values["conf_{$cat}_w"] = $request->input("conf_{$cat}_w");
-            $values["conf_{$cat}_l"] = $request->input("conf_{$cat}_l");
+            $values["{$prefix}{$cat}_w"] = $request->input("{$prefix}{$cat}_w");
+            $values["{$prefix}{$cat}_l"] = $request->input("{$prefix}{$cat}_l");
         }
 
         DB::table('team_situational_records')->updateOrInsert(
@@ -1377,11 +1453,13 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
+        $message = "Conference {$label} results updated successfully!";
+
         if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
-            return response()->json(['success' => true, 'message' => 'Conference ATS results updated successfully!']);
+            return response()->json(['success' => true, 'message' => $message]);
         }
 
-        return redirect()->back()->with('success', 'Conference ATS results updated successfully!');
+        return redirect()->back()->with('success', $message);
     }
 
     /**
