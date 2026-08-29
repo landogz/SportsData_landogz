@@ -404,6 +404,16 @@
       <i class="bi bi-list toggle-sidebar-btn"></i>
     </div><!-- End Logo -->
 
+    @php
+      $adminMenu = ['groups' => [], 'flat' => []];
+      if (auth()->check() && auth()->user()->privilege !== 'User') {
+        $adminMenu = app(\App\Services\AdminMenu\AdminMenuService::class)->forUser(auth()->user());
+      }
+    @endphp
+    @include('auth.partials.admin-mega-menu.styles')
+    <div class="amm-header-slot d-flex align-items-center flex-grow-1 px-1 px-md-2" style="min-width:0;">
+      @include('auth.partials.admin-mega-menu.trigger')
+    </div>
 
     <nav class="header-nav ms-auto">
       <ul class="d-flex align-items-center">
@@ -449,6 +459,8 @@
 
 
   </header><!-- End Header -->
+
+  @include('auth.partials.admin-mega-menu.panel')
 
   <!-- ======= Sidebar ======= -->
   <aside id="sidebar" class="sidebar">
@@ -1261,6 +1273,10 @@
         });
     });
   </script>
+
+  @if(!empty($adminMenu['groups']))
+  <script src="{{ asset('js/modules/admin-mega-menu/mega-menu.js') }}?v=1"></script>
+  @endif
 
 </body>
 </html>
