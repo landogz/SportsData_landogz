@@ -1,9 +1,41 @@
 <?php
 
 return [
+    // Lobby chrome. The lobby reads as a command center rather than the
+    // Romper Room; that personality moves to Live Chat / Locker Room later.
+    'chrome' => [
+        'eyebrow' => 'SportsData Odds',
+        'title' => "Today's Lobby",
+        'footnote' => 'SPORTSDATA ODDS · COMMAND CENTER',
+    ],
+
+    /*
+     | Twenty-four hour hue, in eight segments from midnight round to night.
+     |
+     | Each segment carries one HSL hue angle; saturation and lightness are
+     | fixed per role in CSS, so the whole palette retunes by editing one
+     | number. The defaults track a sky arc anchored on the brand accents:
+     | 43 is the brand gold, 18 the brand orange, 0 the loss red and 213 the
+     | navy. Hours are [start, end) in Eastern time and must tile 0-24.
+     |
+     | Headers only. The weather box opts out and stays a neutral billboard.
+     */
+    'dayparts' => [
+        ['key' => 'midnight', 'label' => 'Midnight', 'start' => 0, 'hue' => 222],
+        ['key' => 'dawn', 'label' => 'Dawn', 'start' => 5, 'hue' => 276],
+        ['key' => 'morning', 'label' => 'Morning', 'start' => 8, 'hue' => 33],
+        ['key' => 'midday', 'label' => 'Midday', 'start' => 11, 'hue' => 43],
+        ['key' => 'afternoon', 'label' => 'Afternoon', 'start' => 14, 'hue' => 18],
+        ['key' => 'dusk', 'label' => 'Dusk', 'start' => 17, 'hue' => 0],
+        ['key' => 'evening', 'label' => 'Evening', 'start' => 20, 'hue' => 315],
+        ['key' => 'night', 'label' => 'Night', 'start' => 22, 'hue' => 240],
+    ],
+
+    // 'auth' => true hides a feed from guests, for links behind the login wall.
     'feeds' => [
-        ['label' => 'CFB Playoffs', 'url' => '/cfbplayoffs2025', 'icon' => '🏈'],
-        ['label' => 'NFL Touchdown', 'url' => '/nfltouchdown2025', 'icon' => ''],
+        ['label' => 'CFB Playoffs', 'url' => '/cfbplayoffs2026', 'icon' => '🏈'],
+        ['label' => 'NFL Touchdown', 'url' => '/nfltouchdown2026', 'icon' => ''],
+        ['label' => '4 Core', 'url' => '/fourcore_football', 'icon' => '🎯', 'auth' => true],
     ],
     // Fallback only when the odds table has no spread rows (same source as /odds).
     'live_odds' => [

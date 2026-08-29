@@ -26,9 +26,29 @@
       'id' => 'marquee',
       'label' => 'Marquee',
       'ready' => true,
-      'kpis' => $marqueeIndications,
+      'wheel' => 'MQ',
+      'groups' => [
+        [
+          'label' => 'Energy',
+          'variant' => 'energy',
+          'metrics' => [
+            ['label' => 'Risk', 'value' => $marqueeIndications['risk_display'] ?? '$0', 'tone' => null],
+            ['label' => 'Potential', 'value' => $marqueeIndications['potential_display'] ?? '$0', 'tone' => null],
+          ],
+        ],
+        [
+          'label' => 'Pleasure',
+          'variant' => 'pleasure',
+          'metrics' => [
+            ['label' => 'Actual', 'value' => $marqueeIndications['actual_display'] ?? '$0', 'tone' => null],
+            ['label' => 'ROI', 'value' => $marqueeIndications['roi_display'] ?? '0.0%', 'tone' => null],
+          ],
+        ],
+      ],
+      'footnote' => $marqueeIndications['week_label'] ?? null,
     ]];
   }
+  $fourCore = $L['four_core'] ?? [];
   $recap = $L['recap'] ?? [];
   $weather = $L['weather'] ?? [];
   $weatherMood = in_array(($L['weather_mood'] ?? ''), ['morning', 'afternoon', 'evening'], true)
@@ -80,19 +100,28 @@
     ]];
   }
   $activeMarqueeBody = $heroSlides[0]['caption'] ?? $fallbackBody;
+  $chrome = $L['chrome'] ?? [];
+  $daypart = $L['daypart'] ?? [];
+  $daypartKey = (string) ($daypart['key'] ?? 'morning');
+  $daypartHue = (int) ($daypart['hue'] ?? 213);
+  $daypartNextHue = (int) ($daypart['next_hue'] ?? $daypartHue);
 @endphp
 
 @include('pages.romper-lobby.partials.styles')
 
-<div class="rr-lobby-page">
+<div
+  class="rr-lobby-page"
+  data-rr-daypart="{{ $daypartKey }}"
+  style="--rr-hue-h:{{ $daypartHue }};--rr-hue-next-h:{{ $daypartNextHue }};"
+>
   <div class="rr-lobby-head">
-    <div class="rr-eyebrow">The Romper Room</div>
-    <h1>Today's Lobby</h1>
+    <div class="rr-eyebrow">{{ $chrome['eyebrow'] ?? 'SportsData Odds' }}</div>
+    <h1>{{ $chrome['title'] ?? "Today's Lobby" }}</h1>
   </div>
 
   <div class="rr-lobby">
-    {{-- COLUMN 1 — Nav · Live Feeds --}}
-    <div>
+    {{-- COLUMN 1 — Skinny · Nav · Live Feeds --}}
+    <div class="rr-col rr-col--skinny">
       <div class="rr-col-label">Nav · Live Feeds</div>
       <div class="rr-stack">
         <div class="rr-card">
@@ -210,8 +239,8 @@
       </div>
     </div>
 
-    {{-- COLUMN 2 — Overview · Recap (Marquee + Buzz) --}}
-    <div>
+    {{-- COLUMN 2 — Fat · Overview · Recap (Marquee + Buzz) --}}
+    <div class="rr-col rr-col--fat">
       <div class="rr-col-label">Overview · Recap</div>
       <div class="rr-stack">
         <div class="rr-card rr-mood-live">
@@ -285,11 +314,12 @@
       </div>
     </div>
 
-    {{-- COLUMN 3 — Game Day · Deep Dive (Weather + KPI + Deep Dive + Reports) --}}
-    <div>
+    {{-- COLUMN 3 — Plump · Game Day · Deep Dive (Weather + KPI + Deep Dive + Reports) --}}
+    <div class="rr-col rr-col--plump">
       <div class="rr-col-label">Game Day Odds · Deep Dive</div>
       <div class="rr-stack">
-        <div class="rr-card rr-mood-recap">
+        {{-- Weather stays a neutral billboard: it opts out of the daypart hue. --}}
+        <div class="rr-card rr-mood-recap rr-hue-exempt">
           <div class="rr-card-head">
             <span class="rr-label">Local Weather</span>
             <span class="rr-tag">{{ ucfirst($weatherMood) }}</span>
@@ -350,14 +380,9 @@
           </div>
           @foreach($indicationTabs as $ti => $tab)
             @php
-              $k = $tab['kpis'] ?? [];
-              $miRisk = $k['risk_display'] ?? '$0';
-              $miRoi = $k['roi_display'] ?? '0.0%';
-              $miPotential = $k['potential_display'] ?? '$0';
-              $miActual = $k['actual_display'] ?? '$0';
-              $miRoiRaw = (float) ($k['roi'] ?? 0);
-              $miActualRaw = (float) ($k['actual'] ?? 0);
               $ready = !empty($tab['ready']);
+              $groups = $tab['groups'] ?? [];
+              $footnote = $tab['footnote'] ?? null;
             @endphp
             <div
               class="rr-kpi-panel {{ $ti === 0 ? 'is-active' : '' }}"
@@ -368,40 +393,27 @@
               @if($ti !== 0) hidden @endif
             >
               <div class="rr-card-body rr-kpi-row-layout">
-                <div class="rr-mini-wheel" aria-hidden="true"><span>4C</span></div>
+                <div class="rr-mini-wheel" aria-hidden="true"><span>{{ $tab['wheel'] ?? '4C' }}</span></div>
                 <div class="rr-kpi-models">
-                  <div class="rr-kpi-model rr-kpi-model--energy">
-                    <div class="rr-kpi-model-label">Energy</div>
-                    <div class="rr-kpi-grid">
-                      <div class="rr-kpi">
-                        <div class="rr-n">{{ $miRisk }}</div>
-                        <div class="rr-l">Risk</div>
-                      </div>
-                      <div class="rr-kpi">
-                        <div class="rr-n">{{ $miPotential }}</div>
-                        <div class="rr-l">Potential</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="rr-kpi-model rr-kpi-model--pleasure">
-                    <div class="rr-kpi-model-label">Pleasure</div>
-                    <div class="rr-kpi-grid">
-                      <div class="rr-kpi">
-                        <div class="rr-n {{ $miActualRaw > 0 ? 'is-win' : ($miActualRaw < 0 ? 'is-loss' : '') }}">{{ $miActual }}</div>
-                        <div class="rr-l">Actual</div>
-                      </div>
-                      <div class="rr-kpi">
-                        <div class="rr-n {{ $miRoiRaw > 0 ? 'is-win' : ($miRoiRaw < 0 ? 'is-loss' : '') }}">{{ $miRoi }}</div>
-                        <div class="rr-l">ROI</div>
+                  @foreach($groups as $group)
+                    <div class="rr-kpi-model rr-kpi-model--{{ $group['variant'] ?? 'energy' }}">
+                      <div class="rr-kpi-model-label">{{ $group['label'] ?? '' }}</div>
+                      <div class="rr-kpi-grid">
+                        @foreach($group['metrics'] ?? [] as $metric)
+                          <div class="rr-kpi">
+                            <div class="rr-n {{ ($metric['tone'] ?? null) === 'win' ? 'is-win' : (($metric['tone'] ?? null) === 'loss' ? 'is-loss' : '') }}">{{ $metric['value'] ?? '' }}</div>
+                            <div class="rr-l">{{ $metric['label'] ?? '' }}</div>
+                          </div>
+                        @endforeach
                       </div>
                     </div>
-                  </div>
+                  @endforeach
                 </div>
               </div>
-              @if($ready && !empty($k['week_label']))
-                <div class="rr-kpi-week">{{ $k['week_label'] }}</div>
+              @if($ready && $footnote)
+                <div class="rr-kpi-week">{{ $footnote }}</div>
               @elseif(!$ready)
-                <div class="rr-kpi-week rr-kpi-week--soon">Ledger coming soon · same Energy / Pleasure model</div>
+                <div class="rr-kpi-week rr-kpi-week--soon">{{ $footnote ?: 'Ledger coming soon · same Energy / Pleasure model' }}</div>
               @endif
             </div>
           @endforeach
@@ -420,6 +432,7 @@
                   'wins' => $box['wins'] ?? 0,
                   'loss' => $box['loss'] ?? 0,
                   'profit' => $box['profit'] ?? '0',
+                  'leagues' => $box['leagues'] ?? [],
                 ])
               @endforeach
             </div>
@@ -429,7 +442,7 @@
     </div>
   </div>
 
-  <div class="rr-footnote">SPORTSDATA ODDS · ROMPER ROOM LOBBY · LIGHT BUILD</div>
+  <div class="rr-footnote">{{ $chrome['footnote'] ?? 'SPORTSDATA ODDS · COMMAND CENTER' }}</div>
 </div>
 
 <script>

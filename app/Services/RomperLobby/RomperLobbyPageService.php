@@ -4,6 +4,7 @@ namespace App\Services\RomperLobby;
 
 use App\Services\Email\ResultsCenterDataService;
 use App\Services\RomperMarquee\RomperMarqueePageService;
+use Illuminate\Support\Facades\Auth;
 
 class RomperLobbyPageService
 {
@@ -13,7 +14,8 @@ class RomperLobbyPageService
         private RomperMarqueeContentService $marqueeContent,
         private RomperLiveOddsService $liveOdds,
         private RomperMarqueePageService $marqueePage,
-        private MarqueeIndicationsService $marqueeIndications
+        private MarqueeIndicationsService $marqueeIndications,
+        private RomperLobbyDaypartService $daypart
     ) {}
 
     public function build(): array
@@ -39,7 +41,14 @@ class RomperLobbyPageService
         $recapProfit = $kpis['profit'] ?? '0';
 
         return [
-            'feeds' => $cfg['feeds'] ?? [],
+            'chrome' => [
+                'eyebrow' => $cfg['chrome']['eyebrow'] ?? 'SportsData Odds',
+                'title' => $cfg['chrome']['title'] ?? "Today's Lobby",
+                'footnote' => $cfg['chrome']['footnote'] ?? 'SPORTSDATA ODDS · COMMAND CENTER',
+            ],
+            // Drives the hue on section headers only; see the stylesheet.
+            'daypart' => $this->daypart->current(),
+            'feeds' => $this->visibleFeeds($cfg['feeds'] ?? []),
             'live_odds' => $liveOddsPayload['items'] ?? [],
             'live_odds_league' => $liveOddsPayload['league'] ?? 'Odds',
             'live_odds_logo' => $liveOddsPayload['logo'] ?? 'img/logos/default.png',
@@ -67,8 +76,19 @@ class RomperLobbyPageService
                 'hit_rate' => $kpis['hit_rate'] ?? '0%',
             ],
             'marquee_indications' => $indicationKpis,
-            // Tabbed KPI ledgers — Marquee live; others reserved for same Risk/ROI/Potential/Actual model.
-            'indication_tabs' => $this->buildIndicationTabs($indicationKpis),
+            // Tabbed KPI ledgers — Marquee and 4 Core live; the rest reserved.
+            'indication_tabs' => $this->buildIndicationTabs($indicationKpis, $core),
+            'four_core' => [
+                'season' => $core['season'] ?? null,
+                'label' => $core['date'] ?? '4 Core',
+                'record' => $core['record'] ?? '0-0',
+                'profit' => $core['profit'] ?? '0',
+                'hit_rate' => $core['hit_rate'] ?? '0%',
+                'default_league' => $core['default_league'] ?? null,
+                'leagues' => $core['leagues'] ?? [],
+                'has_data' => (bool) ($core['has_data'] ?? false),
+                'admin_url' => '/fourcore_football',
+            ],
             'results' => [
                 [
                     'title' => 'SDXperts',
@@ -89,58 +109,181 @@ class RomperLobbyPageService
                     'profit' => $marquee['profit'] ?? '0',
                 ],
                 [
-                    'title' => $core['date'] ?? '4 Core 2026',
+                    'title' => $core['date'] ?? '4 Core',
                     'wins' => $core['win'] ?? 0,
                     'loss' => $core['loss'] ?? 0,
                     'profit' => $core['profit'] ?? '0',
+                    'leagues' => $core['leagues'] ?? [],
                 ],
             ],
         ];
     }
 
     /**
-     * @param  array<string, mixed>  $marquee
+     * Feeds a guest is allowed to see.
+     *
+     * The lobby is public, so a feed pointing at an admin page would send
+     * visitors to a login screen. Those entries are dropped instead.
+     *
+     * @param  array<int, array<string, mixed>>  $feeds
      * @return array<int, array<string, mixed>>
      */
-    private function buildIndicationTabs(array $marquee): array
+    private function visibleFeeds(array $feeds): array
     {
-        $empty = [
-            'risk_display' => '$0',
-            'roi_display' => '0.0%',
-            'potential_display' => '$0',
-            'actual_display' => '$0',
-            'risk' => 0,
-            'roi' => 0,
-            'actual' => 0,
-            'week_label' => null,
-            'ready' => false,
+        if (Auth::check()) {
+            return $feeds;
+        }
+
+        return array_values(array_filter(
+            $feeds,
+            static fn (array $feed) => empty($feed['auth'])
+        ));
+    }
+
+    /**
+     * KPI tabs, each described as two metric groups so one panel template can
+     * render ledgers that do not share the Marquee's Risk/ROI vocabulary.
+     *
+     * @param  array<string, mixed>  $marquee
+     * @param  array<string, mixed>  $core
+     * @return array<int, array<string, mixed>>
+     */
+    private function buildIndicationTabs(array $marquee, array $core): array
+    {
+        return [
+            $this->marqueeTab($marquee),
+            $this->reservedTab('2mins', '2 Mins'),
+            $this->fourCoreTab($core),
+            $this->reservedTab('tendencies', 'Tendencies'),
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $marquee
+     * @return array<string, mixed>
+     */
+    private function marqueeTab(array $marquee): array
+    {
+        $roi = (float) ($marquee['roi'] ?? 0);
+        $actual = (float) ($marquee['actual'] ?? 0);
 
         return [
-            [
-                'id' => 'marquee',
-                'label' => 'Marquee',
-                'ready' => true,
-                'kpis' => $marquee + ['ready' => true],
+            'id' => 'marquee',
+            'label' => 'Marquee',
+            'ready' => true,
+            'wheel' => 'MQ',
+            'groups' => [
+                $this->metricGroup('Energy', 'energy', [
+                    ['label' => 'Risk', 'value' => $marquee['risk_display'] ?? '$0'],
+                    ['label' => 'Potential', 'value' => $marquee['potential_display'] ?? '$0'],
+                ]),
+                $this->metricGroup('Pleasure', 'pleasure', [
+                    [
+                        'label' => 'Actual',
+                        'value' => $marquee['actual_display'] ?? '$0',
+                        'tone' => $this->tone($actual),
+                    ],
+                    [
+                        'label' => 'ROI',
+                        'value' => $marquee['roi_display'] ?? '0.0%',
+                        'tone' => $this->tone($roi),
+                    ],
+                ]),
             ],
-            [
-                'id' => '2mins',
-                'label' => '2 Mins',
-                'ready' => false,
-                'kpis' => $empty,
-            ],
-            [
-                'id' => '4core',
-                'label' => '4 Core',
-                'ready' => false,
-                'kpis' => $empty,
-            ],
-            [
-                'id' => 'tendencies',
-                'label' => 'Tendencies',
-                'ready' => false,
-                'kpis' => $empty,
-            ],
+            'footnote' => $marquee['week_label'] ?? null,
         ];
+    }
+
+    /**
+     * Four Core keeps its own vocabulary: it records wins, losses and profit
+     * rather than the Marquee's staked risk and potential return.
+     *
+     * @param  array<string, mixed>  $core
+     * @return array<string, mixed>
+     */
+    private function fourCoreTab(array $core): array
+    {
+        $hasData = (bool) ($core['has_data'] ?? false);
+        $wins = (int) ($core['win'] ?? 0);
+        $losses = (int) ($core['loss'] ?? 0);
+        $profit = (string) ($core['profit'] ?? '0');
+        $leagues = $core['leagues'] ?? [];
+
+        $footnote = $hasData
+            ? trim(($core['date'] ?? '4 Core') . ' · ' . count($leagues) . ' leagues')
+            : 'No Four Core records for this season yet';
+
+        return [
+            'id' => '4core',
+            'label' => '4 Core',
+            'ready' => $hasData,
+            'wheel' => '4C',
+            'groups' => [
+                $this->metricGroup('Energy', 'energy', [
+                    ['label' => 'Wins', 'value' => (string) $wins],
+                    ['label' => 'Loss', 'value' => (string) $losses],
+                ]),
+                $this->metricGroup('Pleasure', 'pleasure', [
+                    [
+                        'label' => 'Profit',
+                        'value' => $profit,
+                        'tone' => $this->tone($this->numeric($profit)),
+                    ],
+                    ['label' => 'Hit Rate', 'value' => (string) ($core['hit_rate'] ?? '0%')],
+                ]),
+            ],
+            'footnote' => $footnote,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function reservedTab(string $id, string $label): array
+    {
+        return [
+            'id' => $id,
+            'label' => $label,
+            'ready' => false,
+            'wheel' => '4C',
+            'groups' => [
+                $this->metricGroup('Energy', 'energy', [
+                    ['label' => 'Risk', 'value' => '$0'],
+                    ['label' => 'Potential', 'value' => '$0'],
+                ]),
+                $this->metricGroup('Pleasure', 'pleasure', [
+                    ['label' => 'Actual', 'value' => '$0'],
+                    ['label' => 'ROI', 'value' => '0.0%'],
+                ]),
+            ],
+            'footnote' => null,
+        ];
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $metrics
+     * @return array<string, mixed>
+     */
+    private function metricGroup(string $label, string $variant, array $metrics): array
+    {
+        return [
+            'label' => $label,
+            'variant' => $variant,
+            'metrics' => array_map(static fn (array $metric) => $metric + ['tone' => null], $metrics),
+        ];
+    }
+
+    private function tone(float $value): ?string
+    {
+        if ($value > 0) {
+            return 'win';
+        }
+
+        return $value < 0 ? 'loss' : null;
+    }
+
+    private function numeric(string $display): float
+    {
+        return (float) preg_replace('/[^0-9.\-]/', '', $display);
     }
 }

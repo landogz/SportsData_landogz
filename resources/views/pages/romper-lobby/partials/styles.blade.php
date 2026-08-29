@@ -18,6 +18,24 @@
     --rr-text:#16202E;
     --rr-text-soft:#6B7686;
     --rr-radius:14px;
+
+    /* Twenty-four hour hue. --rr-hue-h and --rr-hue-next-h are the only two
+       values the server sets (bare HSL angles, inline on this element);
+       everything below is derived so saturation and lightness stay constant
+       across the day and only the hue travels. Defaults are the brand navy
+       in case the payload is missing. */
+    --rr-hue-h:213;
+    --rr-hue-next-h:213;
+    /* Lightness is set by the worst case on the wheel — yellows near hue 43
+       are the lightest — so all three roles clear WCAG AA at label sizes for
+       any hue the config picks. The roles separate on saturation, not
+       lightness, which keeps the hierarchy readable at every hour. */
+    --rr-hue-full:hsl(var(--rr-hue-h),58%,32%);
+    --rr-hue-muted:hsl(var(--rr-hue-h),20%,38%);
+    --rr-hue-next:hsl(var(--rr-hue-next-h),44%,34%);
+    --rr-hue-wash:hsl(var(--rr-hue-h),62%,96%);
+    --rr-hue-wash-muted:hsl(var(--rr-hue-h),28%,97%);
+    --rr-hue-wash-next:hsl(var(--rr-hue-next-h),56%,96%);
     background:var(--rr-bg);
     font-family:Inter,system-ui,sans-serif;
     color:var(--rr-text);
@@ -34,36 +52,66 @@
 
   .rr-lobby-head{text-align:center;margin:6px 0 30px;}
   .rr-lobby-head .rr-eyebrow{
-    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;
     text-transform:uppercase;color:var(--rr-orange);font-weight:700;
   }
   .rr-lobby-head h1{
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(24px,4vw,30px);
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(26px,4.2vw,34px);
     color:var(--rr-navy);margin:4px 0 0;
   }
 
+  /* Skinny / fat / plump — nav stays narrow so the centre can carry the day. */
   .rr-lobby{
     display:grid;
-    grid-template-columns:0.7fr 1.15fr 1.35fr;
+    /* minmax(0,…) rather than bare fr units: a plain fr floor is min-content,
+       so one wide child stretches its whole column past the container and
+       clips every sibling at narrow widths. */
+    /* 15/55/30, with a floor on the nav column so it never crushes its pills
+       just above the two-column breakpoint. The fat and plump tracks keep a
+       0 floor, so that floor can never push the row past the container. */
+    grid-template-columns:minmax(170px,15fr) minmax(0,55fr) minmax(0,30fr);
     gap:18px;
     align-items:start;
   }
+  .rr-col{min-width:0;}
+
+  /* Each column takes a different slice of the clock: the nav shows the
+     current hue muted, the centre shows it full, and the right column leans
+     toward the hour coming next. */
+  .rr-col--skinny{--rr-col-hue:var(--rr-hue-muted);--rr-col-wash:var(--rr-hue-wash-muted);}
+  .rr-col--fat{--rr-col-hue:var(--rr-hue-full);--rr-col-wash:var(--rr-hue-wash);}
+  .rr-col--plump{--rr-col-hue:var(--rr-hue-next);--rr-col-wash:var(--rr-hue-wash-next);}
+
   .rr-col-label{
-    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--rr-text-soft);margin-bottom:10px;padding-left:4px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--rr-col-hue,var(--rr-text-soft));
+    font-weight:700;margin-bottom:10px;padding-left:10px;
+    position:relative;transition:color .8s ease;
   }
-  .rr-stack{display:flex;flex-direction:column;gap:14px;}
+  .rr-col-label::before{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:3px;height:12px;border-radius:2px;
+    background:var(--rr-col-hue,var(--rr-text-soft));
+    transition:background .8s ease;
+  }
+  .rr-stack{display:flex;flex-direction:column;gap:14px;min-width:0;}
 
   .rr-card{
     background:var(--rr-surface);border:1px solid var(--rr-line);
     border-radius:var(--rr-radius);overflow:hidden;
     box-shadow:0 1px 2px rgba(16,24,40,.04);
   }
+  /* Header band follows the clock; the left bar and tag keep saying what the
+     card actually is, so live/recap/win stay readable at any hour. */
   .rr-card-head{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:10px 14px;border-left:4px solid var(--rr-mood,var(--rr-navy));
-    background:var(--rr-mood-soft,#F2F4F7);
+    padding:10px 14px;
+    border-left:4px solid var(--rr-mood,var(--rr-col-hue,var(--rr-navy)));
+    background:var(--rr-col-wash,var(--rr-mood-soft,#F2F4F7));
+    transition:background .8s ease,border-color .8s ease;
   }
+  /* Weather is a neutral billboard and sits out the hue entirely. */
+  .rr-hue-exempt .rr-card-head{background:#F2F4F7;}
   .rr-card-head--live-odds{
     display:grid;
     grid-template-columns:1fr auto 1fr;
@@ -80,16 +128,18 @@
   }
   .rr-card-head--live-odds .rr-tag{justify-self:end;}
   .rr-card-head .rr-label{
-    font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:13px;
+    font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:14px;
     letter-spacing:.02em;color:var(--rr-text);
   }
   .rr-card-head .rr-tag{
-    font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+    font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
     letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;
-    background:var(--rr-mood,var(--rr-navy));color:#fff;display:inline-flex;align-items:center;gap:4px;
+    background:var(--rr-mood,var(--rr-col-hue,var(--rr-navy)));color:#fff;
+    display:inline-flex;align-items:center;gap:4px;
+    transition:background .8s ease;
   }
   .rr-experts-brand{
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:10px;
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:11px;
     letter-spacing:.04em;color:var(--rr-navy);text-transform:uppercase;white-space:nowrap;
   }
   .rr-card-body{padding:14px;}
@@ -101,7 +151,7 @@
   }
   .rr-updates-top .rr-menu-btn{flex:0 0 auto;}
   .rr-updates-label{
-    font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:12px;color:var(--rr-text);
+    font-family:Oswald,Arial,sans-serif;font-weight:600;font-size:13px;color:var(--rr-text);
     flex:1 1 auto;min-width:0;line-height:1;
   }
   .rr-bell{
@@ -109,11 +159,11 @@
     display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto;
   }
   .rr-upd-item{background:#F2F4F7;border-radius:9px;padding:9px 10px;}
-  .rr-upd-item .rr-t{font-size:11px;font-weight:700;color:var(--rr-navy);}
-  .rr-upd-item .rr-s{font-size:10px;color:var(--rr-text-soft);margin-top:2px;}
-  .rr-chat-body{font-size:11px;color:var(--rr-text-soft);}
+  .rr-upd-item .rr-t{font-size:12px;font-weight:700;color:var(--rr-navy);}
+  .rr-upd-item .rr-s{font-size:11px;color:var(--rr-text-soft);margin-top:2px;}
+  .rr-chat-body{font-size:12px;color:var(--rr-text-soft);}
   .rr-pick-time{
-    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
     color:var(--rr-orange);flex-shrink:0;
   }
 
@@ -125,7 +175,7 @@
   .rr-icon-row{display:flex;flex-direction:column;gap:8px;}
   .rr-icon-pill{
     display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;
-    background:#F2F4F7;font-size:12px;font-weight:600;color:var(--rr-text);
+    background:#F2F4F7;font-size:13px;font-weight:600;color:var(--rr-text);
     transition:background .15s ease;
   }
   a.rr-icon-pill:hover{background:#E8EBF0;}
@@ -276,7 +326,7 @@
     font-size:clamp(13px,1.35vw,14px);line-height:1.55;color:var(--rr-text-soft);
   }
   .rr-ticker-row{
-    display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--rr-text-soft);
+    display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--rr-text-soft);
     font-family:'JetBrains Mono',monospace;padding-top:9px;flex-wrap:wrap;
   }
   .rr-kpi-row-layout{
@@ -297,13 +347,13 @@
   .rr-kpi-model--energy .rr-kpi-model-label{color:#8A7020;}
   .rr-kpi-model--pleasure .rr-kpi-model-label{color:#1A7A48;}
   .rr-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .rr-kpi{background:#F2F4F7;border-radius:8px;padding:9px;text-align:center;}
-  .rr-kpi .rr-n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;color:var(--rr-navy);}
+  .rr-kpi{background:#F2F4F7;border-radius:8px;padding:10px 9px;text-align:center;}
+  .rr-kpi .rr-n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:var(--rr-navy);}
   .rr-kpi .rr-n.is-win{color:var(--rr-win);}
   .rr-kpi .rr-n.is-loss{color:var(--rr-loss);}
-  .rr-kpi .rr-l{font-size:9.5px;color:var(--rr-text-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+  .rr-kpi .rr-l{font-size:10.5px;color:var(--rr-text-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;}
   .rr-kpi-week{
-    padding:0 14px 12px;font-size:10px;color:var(--rr-text-soft);
+    padding:0 14px 12px;font-size:11px;color:var(--rr-text-soft);
     font-family:'JetBrains Mono',monospace;letter-spacing:.02em;
   }
   .rr-kpi-week--soon{font-style:italic;opacity:.85;}
@@ -411,19 +461,44 @@
   .rr-report-list{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;}
   .rr-report-row{
     display:flex;justify-content:space-between;align-items:center;gap:8px;
-    background:#F8F9FB;border:1px solid var(--rr-line);border-radius:8px;padding:8px 10px;font-size:12px;
+    background:#F8F9FB;border:1px solid var(--rr-line);border-radius:8px;padding:9px 10px;font-size:13px;
   }
   .rr-report-row .rr-w{color:var(--rr-win);font-weight:700;font-family:'JetBrains Mono',monospace;}
   .rr-report-row .rr-lse{color:var(--rr-loss);font-weight:700;font-family:'JetBrains Mono',monospace;}
 
   .rr-results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .rr-results-box{border:1px solid var(--rr-line);border-radius:9px;padding:10px;background:#FAFBFC;}
-  .rr-results-box .rr-title{font-size:11px;font-weight:700;color:var(--rr-navy);margin-bottom:6px;}
-  .rr-results-box .rr-row{display:flex;justify-content:space-between;font-size:11px;color:var(--rr-text-soft);}
+  .rr-results-box .rr-title{font-size:12px;font-weight:700;color:var(--rr-navy);margin-bottom:6px;}
+  .rr-results-box .rr-row{display:flex;justify-content:space-between;font-size:12px;color:var(--rr-text-soft);}
   .rr-results-box .rr-row b{color:var(--rr-text);font-family:'JetBrains Mono',monospace;}
-  .rr-profit{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--rr-win);margin-top:6px;}
+  .rr-profit{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--rr-win);margin-top:6px;}
   .rr-profit.is-loss{color:var(--rr-loss);}
 
+  /* Per-league split, used by the Four Core results box. */
+  .rr-league-split{
+    list-style:none;margin:8px 0 0;padding:8px 0 0;
+    border-top:1px dashed var(--rr-line);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .rr-league-row{
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;gap:6px;font-size:11.5px;
+  }
+  .rr-league-row.is-default .rr-league-name{color:var(--rr-orange);font-weight:700;}
+  .rr-league-name{
+    font-family:Oswald,Arial,sans-serif;font-weight:600;color:var(--rr-navy);
+    text-transform:uppercase;letter-spacing:.04em;
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .rr-league-record{
+    font-family:'JetBrains Mono',monospace;color:var(--rr-text);white-space:nowrap;
+  }
+  .rr-league-profit{
+    font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--rr-text-soft);
+    white-space:nowrap;text-align:right;min-width:44px;
+  }
+  .rr-league-profit.is-win{color:var(--rr-win);}
+  .rr-league-profit.is-loss{color:var(--rr-loss);}
   .rr-pulse{
     display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rr-win);
     box-shadow:0 0 0 0 rgba(30,158,91,.5);animation:rr-pulse 1.8s infinite;
@@ -435,15 +510,15 @@
   }
 
   .rr-footnote{
-    text-align:center;margin-top:26px;font-size:11px;color:var(--rr-text-soft);
+    text-align:center;margin-top:26px;font-size:11.5px;color:var(--rr-text-soft);
     font-family:'JetBrains Mono',monospace;letter-spacing:.04em;
   }
 
   @media (max-width:1100px){
-    .rr-lobby{grid-template-columns:1fr 1fr;}
+    .rr-lobby{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
   }
   @media (max-width:768px){
-    .rr-lobby{grid-template-columns:1fr;}
+    .rr-lobby{grid-template-columns:minmax(0,1fr);}
     .rr-marquee{height:auto;min-height:0;flex-direction:column;}
     .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
     .rr-marquee-text{min-height:0;padding:12px;}
@@ -453,8 +528,15 @@
     .rr-marquee-score{font-size:clamp(16px,4.8vw,20px);}
     .rr-kpi-row-layout{align-items:flex-start;gap:10px;}
   }
+  /* Two results boxes side by side leave ~130px each, too narrow for the
+     league name, record and profit to share a row. */
+  @media (max-width:480px){
+    .rr-results-grid{grid-template-columns:1fr;}
+  }
   @media (max-width:380px){
     .rr-marquee-band{font-size:13px;}
     .rr-marquee-body{font-size:13px;}
+    .rr-league-row{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;}
+    .rr-league-profit{grid-column:2;text-align:right;}
   }
 </style>
