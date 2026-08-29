@@ -405,13 +405,18 @@
     flex:1 1 auto;position:relative;min-height:0;
     display:flex;align-items:center;justify-content:center;
     padding:2px 4px;
+    /* Long blurbs scroll here instead of being clipped mid-sentence. */
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;
   }
+  .rr-marquee-mid::-webkit-scrollbar{width:4px;}
+  .rr-marquee-mid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:4px;}
   .rr-marquee-body{
     margin:0;color:#fff;text-align:center;
     font-family:Georgia,'Times New Roman',Times,serif;
     font-size:clamp(12px,1.25vw,14px);font-weight:400;line-height:1.45;
     letter-spacing:.01em;
-    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;
+    overflow-wrap:break-word;word-break:break-word;
   }
   .rr-marquee-score{
     color:#fff;text-align:center;padding:0 4px;margin-top:auto;flex:0 0 auto;
@@ -524,7 +529,9 @@
     .rr-marquee-text{min-height:0;padding:12px;}
     .rr-marquee-photo{height:170px;min-height:170px;}
     .rr-marquee-band{font-size:11px;padding:6px 10px;}
-    .rr-marquee-body{font-size:13px;-webkit-line-clamp:5;}
+    .rr-marquee-body{font-size:13px;}
+    /* Stacked on phones the card grows, so no inner scroll needed. */
+    .rr-marquee-mid{overflow-y:visible;}
     .rr-marquee-score{font-size:clamp(16px,4.8vw,20px);}
     .rr-kpi-row-layout{align-items:flex-start;gap:10px;}
   }

@@ -2,6 +2,7 @@
 
 namespace App\Services\RomperLobby;
 
+use App\Support\RomperLobby\LobbyText;
 use Illuminate\Support\Facades\Storage;
 
 class RomperMarqueeContentService
@@ -23,14 +24,14 @@ class RomperMarqueeContentService
 
         $auto = $this->autoCopy->resolve();
         if (! empty($auto['badge'])) {
-            $stored['badge'] = $auto['badge'];
+            $stored['badge'] = $this->plainText($auto['badge']);
         }
         if (! empty($auto['body'])) {
-            $stored['body'] = $auto['body'];
+            $stored['body'] = $this->plainText($auto['body']);
         }
         if (! empty($auto['score'])) {
-            $stored['score'] = $auto['score'];
-            $stored['headline'] = $auto['score'];
+            $stored['score'] = $this->plainText($auto['score']);
+            $stored['headline'] = $stored['score'];
         }
         $stored['auto_copy'] = true;
         $stored['auto_night_date'] = $auto['night_date'] ?? null;
@@ -59,12 +60,12 @@ class RomperMarqueeContentService
             return $defaults;
         }
 
-        $score = trim((string) ($data['score'] ?? $data['headline'] ?? ''));
-        $odds = trim((string) ($data['odds'] ?? ''));
-        $streak = trim((string) ($data['streak'] ?? ''));
-        $trend = trim((string) ($data['trend'] ?? ''));
-        $badge = trim((string) ($data['badge'] ?? ''));
-        $body = trim((string) ($data['body'] ?? ''));
+        $score = $this->plainText($data['score'] ?? $data['headline'] ?? '');
+        $odds = $this->plainText($data['odds'] ?? '');
+        $streak = $this->plainText($data['streak'] ?? '');
+        $trend = $this->plainText($data['trend'] ?? '');
+        $badge = $this->plainText($data['badge'] ?? '');
+        $body = $this->plainText($data['body'] ?? '');
         $heroSlides = $this->normalizeHeroSlides($data, $defaults);
         $heroImages = array_values(array_map(static fn (array $s) => $s['url'], $heroSlides));
         $autoCopy = array_key_exists('auto_copy', $data)
@@ -91,13 +92,13 @@ class RomperMarqueeContentService
     {
         $current = $this->getStored();
 
-        $score = trim((string) ($fields['score'] ?? $fields['headline'] ?? ''));
-        $odds = trim((string) ($fields['odds'] ?? ''));
-        $streak = trim((string) ($fields['streak'] ?? ''));
-        $trend = trim((string) ($fields['trend'] ?? ''));
-        $badge = trim((string) ($fields['badge'] ?? ''));
+        $score = $this->plainText($fields['score'] ?? $fields['headline'] ?? '');
+        $odds = $this->plainText($fields['odds'] ?? '');
+        $streak = $this->plainText($fields['streak'] ?? '');
+        $trend = $this->plainText($fields['trend'] ?? '');
+        $badge = $this->plainText($fields['badge'] ?? '');
         $body = array_key_exists('body', $fields)
-            ? trim((string) $fields['body'])
+            ? $this->plainText($fields['body'])
             : null;
 
         $heroSlides = $current['hero_slides'] ?? [];
@@ -181,6 +182,14 @@ class RomperMarqueeContentService
         ]);
     }
 
+    /**
+     * @param  mixed  $value
+     */
+    private function plainText($value): string
+    {
+        return LobbyText::plain($value);
+    }
+
     private function autoCopyEnabled(array $stored): bool
     {
         if (array_key_exists('auto_copy', $stored)) {
@@ -254,7 +263,7 @@ class RomperMarqueeContentService
             $caption = '';
             if (is_array($item)) {
                 $url = trim((string) ($item['url'] ?? $item['hero_image'] ?? ''));
-                $caption = trim((string) ($item['caption'] ?? ''));
+                $caption = $this->plainText($item['caption'] ?? '');
             } else {
                 $url = trim((string) $item);
             }

@@ -2,6 +2,7 @@
 
 namespace App\Services\RomperLobby;
 
+use App\Support\RomperLobby\LobbyText;
 use Illuminate\Support\Facades\Storage;
 
 class RomperBuzzContentService
@@ -26,8 +27,8 @@ class RomperBuzzContentService
             return $defaults;
         }
 
-        $greeting = trim((string) ($data['greeting'] ?? ''));
-        $body = trim((string) ($data['body'] ?? ''));
+        $greeting = LobbyText::plain($data['greeting'] ?? '');
+        $body = LobbyText::plain($data['body'] ?? '');
 
         return [
             'greeting' => $greeting !== '' ? $greeting : $defaults['greeting'],
@@ -41,8 +42,8 @@ class RomperBuzzContentService
     public function save(?string $greeting, ?string $body): array
     {
         $current = $this->get();
-        $greeting = trim((string) $greeting);
-        $body = trim((string) $body);
+        $greeting = LobbyText::plain($greeting);
+        $body = LobbyText::plain($body);
 
         $payload = [
             'greeting' => $greeting !== '' ? $greeting : $current['greeting'],
