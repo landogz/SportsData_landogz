@@ -62,7 +62,9 @@
   $marquee = $L['marquee_ui'] ?? [];
   $deepDive = $L['deep_dive'] ?? [];
   $results = $L['results'] ?? [];
-  $fallbackBody = trim((string) ($marquee['body'] ?? ''));
+  // Last-mile decode: copy can also arrive from auto-copy or config defaults,
+  // which never pass through the content service.
+  $fallbackBody = \App\Support\RomperLobby\LobbyText::plain($marquee['body'] ?? '');
   $heroSlidesRaw = $marquee['hero_slides'] ?? [];
   if (! is_array($heroSlidesRaw) || $heroSlidesRaw === []) {
     $heroImagesRaw = $marquee['hero_images'] ?? [];
@@ -83,7 +85,7 @@
     } else {
       $url = asset(ltrim($src, '/'));
     }
-    $caption = is_array($slide) ? trim((string) ($slide['caption'] ?? '')) : '';
+    $caption = is_array($slide) ? \App\Support\RomperLobby\LobbyText::plain($slide['caption'] ?? '') : '';
     if ($caption === '') {
       $caption = $fallbackBody;
     }
@@ -252,7 +254,7 @@
             <div class="rr-marquee">
               <div class="rr-marquee-text">
                 @if(!empty($marquee['badge']))
-                  <div class="rr-marquee-band">{{ $marquee['badge'] }}</div>
+                  <div class="rr-marquee-band">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['badge']) }}</div>
                 @endif
                 <div class="rr-marquee-mid">
                   @if($activeMarqueeBody !== '')
@@ -261,7 +263,7 @@
                     <p class="rr-marquee-body" data-rr-marquee-body hidden></p>
                   @endif
                 </div>
-                <div class="rr-marquee-score">{{ $marquee['score'] ?? 'LIVE MARQUEE' }}</div>
+                <div class="rr-marquee-score">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE' }}</div>
               </div>
               <div class="rr-marquee-photo" @if(count($heroSlides) > 1) data-rr-carousel @endif>
                 @if(count($heroSlides) > 1)
@@ -299,11 +301,11 @@
           <div class="rr-card-body">
             @if(!empty($buzz['greeting']))
               <p class="rr-buzz-greeting">
-                {{ $buzz['greeting'] }}
+                {{ \App\Support\RomperLobby\LobbyText::plain($buzz['greeting']) }}
               </p>
             @endif
             <div class="rr-buzz-body">
-              {!! nl2br(e($buzz['body'] ?? '')) !!}
+              {!! nl2br(e(\App\Support\RomperLobby\LobbyText::plain($buzz['body'] ?? ''))) !!}
             </div>
             <div class="rr-ticker-row">
               <span>{{ $buzz['ticker_left'] ?? 'Real-Time Overview' }}</span>

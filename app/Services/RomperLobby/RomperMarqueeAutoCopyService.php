@@ -2,6 +2,8 @@
 
 namespace App\Services\RomperLobby;
 
+use App\Support\RomperLobby\LobbyText;
+
 /**
  * Auto-builds Sports Marquee red band + score line from last night's ESPN
  * scoreboards / news (same feed as marquee hero candidates).
@@ -80,8 +82,9 @@ class RomperMarqueeAutoCopyService
             if (($row['kind'] ?? '') !== 'photo') {
                 continue;
             }
-            $caption = trim((string) ($row['caption'] ?? ''));
-            $label = trim((string) ($row['label'] ?? ''));
+            // Decode before clipping so entities do not eat the length budget.
+            $caption = LobbyText::plain($row['caption'] ?? '');
+            $label = LobbyText::plain($row['label'] ?? '');
             $text = $caption !== '' && strcasecmp($caption, $label) !== 0 ? $caption : $label;
             if ($text === '' || strlen($text) < 20) {
                 continue;
