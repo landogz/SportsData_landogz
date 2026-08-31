@@ -703,7 +703,8 @@
             </a>
           </li>
           <li>
-            <a href="{{ route('cfbAtsResults.confIndex') }}" class="nav-link {{ request()->routeIs('cfbAtsResults.confIndex') ? 'active' : '' }}">
+            {{-- One entry for all three tabs: ATS, SU and OU share the page. --}}
+            <a href="{{ route('cfbAtsResults.confIndex') }}" class="nav-link {{ request()->routeIs('cfbAtsResults.confIndex', 'cfbSuResults.confIndex', 'cfbOuResults.confIndex') ? 'active' : '' }}">
               <i class="fas fa-table"></i>
               <span>ATS Results vs Conference Foes</span>
             </a>
