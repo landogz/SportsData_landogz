@@ -25,6 +25,17 @@ class FourCoreService
         'WNBA' => 'WNBA',
     ];
 
+    /**
+     * Leagues a new season always opens, even when the closing season never
+     * had a row for them.
+     *
+     * Without this a league is only carried forward once someone has entered a
+     * record for it, so a newly added board would sit out the whole next
+     * season. CBB is deliberately absent: it has never been scored, so an
+     * empty 0-0 row would just add noise to the lobby.
+     */
+    private const ALWAYS_OPEN = ['WNBA'];
+
     public function __construct(
         private FourCoreRepository $repository
     ) {}
@@ -130,6 +141,54 @@ class FourCoreService
     }
 
     /**
+     * The leagues a rollover would open for the next season, in board order.
+     *
+     * Shared by the rollover itself and the confirmation preview so the dialog
+     * cannot promise a different set to the one that gets written.
+     *
+     * @return array<int, string>
+     */
+    public function leaguesToOpen(?int $season = null): array
+    {
+        $season ??= $this->activeSeason();
+
+        $leagues = array_map(
+            static fn (array $league) => $league['league'],
+            $this->perLeague($season)
+        );
+
+        foreach (self::ALWAYS_OPEN as $league) {
+            if (! in_array($league, $leagues, true)) {
+                $leagues[] = $league;
+            }
+        }
+
+        $ordered = [];
+        foreach (array_keys(self::LEAGUE_LABELS) as $league) {
+            if (in_array($league, $leagues, true)) {
+                $ordered[] = $league;
+            }
+        }
+
+        // Anything tracked outside the known list still opens, just at the end.
+        foreach ($leagues as $league) {
+            if (! in_array($league, $ordered, true)) {
+                $ordered[] = $league;
+            }
+        }
+
+        return $ordered;
+    }
+
+    /**
+     * Label for a league key, for callers building copy.
+     */
+    public function leagueLabel(string $league): string
+    {
+        return self::LEAGUE_LABELS[$league] ?? $league;
+    }
+
+    /**
      * Close one season and open the next.
      *
      * The outgoing season's rows move to the prior-season bucket keeping their
@@ -154,10 +213,7 @@ class FourCoreService
             // behind by the season-scoped retag below.
             $this->repository->backfillMissingSeason($from);
 
-            $leagues = array_map(
-                static fn (array $league) => $league['league'],
-                $this->perLeague($from)
-            );
+            $leagues = $this->leaguesToOpen($from);
 
             $retagged = $this->repository->retagLiveToPrior($from);
             $opened = $this->repository->openSeason($leagues, $to);

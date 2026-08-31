@@ -31,7 +31,12 @@ class FourCoreRolloverController extends Controller
                 'seasons' => $this->fourCore->seasons(),
                 'record' => $combined['record'],
                 'profit' => $combined['profit_display'],
-                'leagues' => array_column($combined['leagues'], 'label'),
+                // The leagues that will be opened, not just the ones that were
+                // scored, so the confirmation matches what the rollover writes.
+                'leagues' => array_map(
+                    fn (string $league) => $this->fourCore->leagueLabel($league),
+                    $this->fourCore->leaguesToOpen($from)
+                ),
             ],
         ]);
     }
