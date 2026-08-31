@@ -1,7 +1,6 @@
 @extends('auth.layouts')
 
 @section('content')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
 <style>
     .page-header {
@@ -38,7 +37,13 @@
         padding: 5px 4px; font-size: 0.85rem;
     }
     .stat-input-sm { width: 50px; }
-    .btn-save-row { padding: 2px 8px; font-size: 0.75rem; }
+    /* Per-row save state. Holds its width so the table does not jump as the
+       text changes between blank, Saving and Saved. */
+    .row-status { display: inline-block; min-width: 62px; font-size: 0.75rem; font-weight: 700; }
+    .row-status.is-saving { color: #6c757d; }
+    .row-status.is-saved  { color: #1e7e34; }
+    .row-status.is-error  { color: #c82333; }
+    .stat-input.is-dirty { outline: 2px solid #ffc107; outline-offset: -2px; }
     th.section-divider { border-left: 2px solid #555; }
     td.section-divider { border-left: 2px solid #ddd; }
 </style>
@@ -66,7 +71,7 @@
                     <th colspan="2" class="section-divider" style="background:#2a2a8a;">Away</th>
                     <th colspan="2" class="section-divider" style="background:#5a2a2a;">Favs</th>
                     <th colspan="2" class="section-divider" style="background:#555;">Dogs</th>
-                    <th>Actions</th>
+                    <th>Status</th>
                 </tr>
                 <tr>
                     <th></th>
@@ -114,9 +119,7 @@
                     <td><input type="number" class="stat-input stat-input-sm" name="q3_favs_l" value="{{ $row->q3_favs_l ?? 0 }}" min="0"></td>
                     <td class="section-divider"><input type="number" class="stat-input stat-input-sm" name="q3_dogs_w" value="{{ $row->q3_dogs_w ?? 0 }}" min="0"></td>
                     <td><input type="number" class="stat-input stat-input-sm" name="q3_dogs_l" value="{{ $row->q3_dogs_l ?? 0 }}" min="0"></td>
-                    <td>
-                        <button class="btn btn-sm btn-primary btn-save-row" onclick="saveQ3Row(this)">Save</button>
-                    </td>
+                    <td><span class="row-status" aria-live="polite"></span></td>
                 </tr>
                 @endforeach
             </tbody>
@@ -124,7 +127,6 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 /* Quarter -> game range, from SeasonQuarters (NFL windows), so the screen and
    the cards can never disagree. */
@@ -137,38 +139,90 @@ document.addEventListener('change', function (e) {
     if (range) { range.value = Q_RANGES[sel.value] || ''; }
 });
 
-function saveQ3Row(btn) {
-    const row = btn.closest('tr');
-    const teamId = row.dataset.teamId;
-    const data = {
-        _token: '{{ csrf_token() }}',
-        team_id: teamId,
-        q3_quarter:   row.querySelector('[name=q3_quarter]').value,
-        q3_year:      row.querySelector('[name=q3_year]').value,
-        q3_home_w:    row.querySelector('[name=q3_home_w]').value,
-        q3_home_l:    row.querySelector('[name=q3_home_l]').value,
-        q3_away_w:    row.querySelector('[name=q3_away_w]').value,
-        q3_away_l:    row.querySelector('[name=q3_away_l]').value,
-        q3_favs_w:    row.querySelector('[name=q3_favs_w]').value,
-        q3_favs_l:    row.querySelector('[name=q3_favs_l]').value,
-        q3_dogs_w:    row.querySelector('[name=q3_dogs_w]').value,
-        q3_dogs_l:    row.querySelector('[name=q3_dogs_l]').value,
-    };
+const SAVE_URL = '{{ route("nflQuarterlyStats.update") }}';
+const CSRF = '{{ csrf_token() }}';
+const FIELDS = [
+    'q3_quarter', 'q3_year',
+    'q3_home_w', 'q3_home_l', 'q3_away_w', 'q3_away_l',
+    'q3_favs_w', 'q3_favs_l', 'q3_dogs_w', 'q3_dogs_l',
+];
 
-    fetch('{{ route("nflQuarterlyStats.update") }}', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': data._token },
-        body: JSON.stringify(data)
-    })
-    .then(r => r.json())
-    .then(res => {
-        if (res.success) {
-            Swal.fire({ icon: 'success', title: 'Saved', timer: 1000, showConfirmButton: false });
-        } else {
-            Swal.fire({ icon: 'error', title: 'Error', text: res.message || 'Save failed' });
-        }
-    })
-    .catch(() => Swal.fire({ icon: 'error', title: 'Error', text: 'Network error' }));
-}
+(function () {
+    const table = document.getElementById('q3Table');
+    if (! table) { return; }
+
+    // A row saves itself once you leave a field you changed. Firing on every
+    // keystroke would put a request behind each digit, and tabbing along a row
+    // would send one per cell, so edits settle for a moment first and the row
+    // goes up whole. The settle also lets the quarter dropdown fill in the
+    // game range before the row is read.
+    const SETTLE_MS = 600;
+    const pending = new WeakMap();
+
+    function status(row, text, state) {
+        const cell = row.querySelector('.row-status');
+        if (! cell) { return; }
+        cell.textContent = text;
+        cell.className = 'row-status' + (state ? ' is-' + state : '');
+    }
+
+    function save(row) {
+        const payload = { _token: CSRF, team_id: row.dataset.teamId };
+        FIELDS.forEach(function (name) {
+            const el = row.querySelector('[name=' + name + ']');
+            payload[name] = el ? el.value : '';
+        });
+
+        status(row, 'Saving…', 'saving');
+
+        fetch(SAVE_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': CSRF
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(r => r.json().then(data => ({ ok: r.ok, data })))
+        .then(({ ok, data }) => {
+            if (ok && data.success) {
+                row.querySelectorAll('.is-dirty').forEach(i => i.classList.remove('is-dirty'));
+                status(row, 'Saved', 'saved');
+                setTimeout(() => status(row, '', null), 2000);
+            } else {
+                // A rejected value stays on screen so it can be corrected.
+                status(row, data.message || 'Not saved', 'error');
+            }
+        })
+        .catch(() => status(row, 'Not saved', 'error'));
+    }
+
+    function queue(row) {
+        clearTimeout(pending.get(row));
+        pending.set(row, setTimeout(() => save(row), SETTLE_MS));
+    }
+
+    table.addEventListener('input', e => {
+        const el = e.target.closest('[name]');
+        if (el) { el.classList.add('is-dirty'); }
+    });
+
+    table.addEventListener('change', e => {
+        const el = e.target.closest('[name]');
+        if (el) { queue(el.closest('tr')); }
+    });
+
+    // Leaving the page with an edit still settling would lose it.
+    window.addEventListener('beforeunload', () => {
+        table.querySelectorAll('tr[data-team-id]').forEach(row => {
+            if (pending.has(row)) {
+                clearTimeout(pending.get(row));
+                save(row);
+            }
+        });
+    });
+})();
 </script>
 @endsection
