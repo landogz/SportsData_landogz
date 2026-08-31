@@ -384,6 +384,9 @@
 
   .rr-marquee{
     display:flex;align-items:stretch;min-height:220px;height:auto;
+    /* Ceiling so a long blurb scrolls in .rr-marquee-mid instead of stretching
+       the card, which was dragging the photo into an ever taller crop. */
+    max-height:400px;
     border-radius:12px;overflow:hidden;border:1px solid var(--rr-line);
     background:#122445;
   }
@@ -524,7 +527,7 @@
   }
   @media (max-width:768px){
     .rr-lobby{grid-template-columns:minmax(0,1fr);}
-    .rr-marquee{height:auto;min-height:0;flex-direction:column;}
+    .rr-marquee{height:auto;min-height:0;max-height:none;flex-direction:column;}
     .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
     .rr-marquee-text{min-height:0;padding:12px;}
     .rr-marquee-photo{height:170px;min-height:170px;}

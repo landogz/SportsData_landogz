@@ -46,13 +46,32 @@
     return shortName(home) + ' Win ' + h + '-' + a;
   }
 
+  var FOCAL_POINTS = (window.rmhMarqueeHeroConfig && window.rmhMarqueeHeroConfig.focalPoints) || {
+    center: 'Center',
+    top: 'Top',
+    bottom: 'Bottom',
+    left: 'Left',
+    right: 'Right',
+    'top left': 'Top left',
+    'top right': 'Top right',
+    'bottom left': 'Bottom left',
+    'bottom right': 'Bottom right',
+  };
+  var FOCAL_DEFAULT =
+    (window.rmhMarqueeHeroConfig && window.rmhMarqueeHeroConfig.focalDefault) || 'center';
+
+  function normalizeFocal(value) {
+    var focal = String(value == null ? '' : value).trim().toLowerCase().replace(/\s+/g, ' ');
+    return Object.prototype.hasOwnProperty.call(FOCAL_POINTS, focal) ? focal : FOCAL_DEFAULT;
+  }
+
   function normalizeSlides(raw) {
     if (!Array.isArray(raw)) return [];
     var out = [];
     raw.forEach(function (item) {
       if (typeof item === 'string') {
         var u = String(item || '').trim();
-        if (u) out.push({ url: u, caption: '' });
+        if (u) out.push({ url: u, caption: '', focal: FOCAL_DEFAULT });
         return;
       }
       if (item && typeof item === 'object') {
@@ -61,6 +80,7 @@
         out.push({
           url: url,
           caption: String(item.caption != null ? item.caption : ''),
+          focal: normalizeFocal(item.focal),
         });
       }
     });
@@ -151,7 +171,7 @@
         if (el) el.disabled = !!busy;
       });
       if (selectedEl) {
-        selectedEl.querySelectorAll('[data-rmh-caption], [data-rmh-remove]').forEach(function (el) {
+        selectedEl.querySelectorAll('[data-rmh-caption], [data-rmh-remove], [data-rmh-focal]').forEach(function (el) {
           el.disabled = !!busy;
         });
       }
@@ -175,6 +195,25 @@
         if (isNaN(idx) || !state.selected[idx]) return;
         state.selected[idx].caption = String(ta.value || '');
       });
+      // Rows re-render on every select/remove, so the focal choice has to be
+      // read back too or it is lost with the old markup.
+      selectedEl.querySelectorAll('[data-rmh-focal]').forEach(function (sel) {
+        var idx = parseInt(sel.getAttribute('data-rmh-focal'), 10);
+        if (isNaN(idx) || !state.selected[idx]) return;
+        state.selected[idx].focal = normalizeFocal(sel.value);
+      });
+    }
+
+    function focalOptions(current) {
+      return Object.keys(FOCAL_POINTS)
+        .map(function (key) {
+          return (
+            '<option value="' + escapeHtml(key) + '"' +
+            (key === current ? ' selected' : '') +
+            '>' + escapeHtml(FOCAL_POINTS[key]) + '</option>'
+          );
+        })
+        .join('');
     }
 
     function renderSelected() {
@@ -184,10 +223,12 @@
       } else {
         selectedEl.innerHTML = state.selected.map(function (slide, idx) {
           var url = slide.url;
+          var focal = normalizeFocal(slide.focal);
           return (
             '<div class="rmh-slide-row">' +
               '<div class="rmh-chip">' +
-                '<img src="' + escapeHtml(resolveImgSrc(url)) + '" alt="Selected ' + (idx + 1) + '" loading="lazy">' +
+                '<img src="' + escapeHtml(resolveImgSrc(url)) + '" alt="Selected ' + (idx + 1) + '" loading="lazy"' +
+                  ' data-rmh-preview="' + idx + '" style="object-position:' + escapeHtml(focal) + ';">' +
                 '<button type="button" class="rmh-chip-remove" data-rmh-remove="' + escapeHtml(url) + '" aria-label="Remove">&times;</button>' +
               '</div>' +
               '<div class="rmh-slide-caption-wrap">' +
@@ -195,6 +236,13 @@
                 '<textarea id="rmh-cap-' + idx + '" class="rmh-slide-caption" data-rmh-caption="' + idx + '" maxlength="2000" rows="4" placeholder="Lobby mid text for this photo…">' +
                   escapeHtml(slide.caption || '') +
                 '</textarea>' +
+                '<div class="rmh-slide-focal-row">' +
+                  '<label for="rmh-focal-' + idx + '">Focus</label>' +
+                  '<select id="rmh-focal-' + idx + '" class="rmh-slide-focal" data-rmh-focal="' + idx + '">' +
+                    focalOptions(focal) +
+                  '</select>' +
+                  '<span class="rmh-slide-focal-hint">Keeps this part of the photo when the lobby crops it.</span>' +
+                '</div>' +
               '</div>' +
             '</div>'
           );
@@ -432,6 +480,7 @@
           return {
             url: s.url,
             caption: String(s.caption || '').trim(),
+            focal: normalizeFocal(s.focal),
           };
         });
       }
@@ -500,6 +549,18 @@
         var idx = parseInt(ta.getAttribute('data-rmh-caption'), 10);
         if (isNaN(idx) || !state.selected[idx]) return;
         state.selected[idx].caption = String(ta.value || '');
+      });
+      selectedEl.addEventListener('change', function (e) {
+        var sel = e.target.closest('[data-rmh-focal]');
+        if (!sel) return;
+        var idx = parseInt(sel.getAttribute('data-rmh-focal'), 10);
+        if (isNaN(idx) || !state.selected[idx]) return;
+        var focal = normalizeFocal(sel.value);
+        state.selected[idx].focal = focal;
+        // Preview the crop on the thumbnail rather than re-rendering the row,
+        // which would blow away an in-progress caption edit.
+        var preview = selectedEl.querySelector('[data-rmh-preview="' + idx + '"]');
+        if (preview) preview.style.objectPosition = focal;
       });
     }
 

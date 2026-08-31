@@ -164,6 +164,29 @@
     color: #0b2545;
     background: #f8fafc;
   }
+  .rmh-slide-focal-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+  .rmh-slide-focal {
+    min-height: 44px;
+    flex: 0 1 190px;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+    padding: .5rem .75rem;
+    font-weight: 600;
+    color: #0b2545;
+    background: #f8fafc;
+  }
+  .rmh-slide-focal-hint {
+    flex: 1 1 160px;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #64748b;
+  }
   .rmh-buzz-card textarea {
     min-height: 160px;
   }
@@ -600,6 +623,7 @@
     <div class="rmh-card-title">Selected for lobby <span data-rmh-count>(0)</span></div>
     <p class="rmh-meta" style="margin-top:0;margin-bottom:.65rem;">
       Write a caption per photo — the lobby marquee mid text follows the active carousel slide (falls back to Middle blurb).
+      Set a focus per photo to choose which part survives the lobby crop; the thumbnail previews it.
     </p>
     <div class="rmh-selected" data-rmh-selected>
       <p class="rmh-selected-empty">No photos selected yet — tap images below.</p>
@@ -689,6 +713,8 @@
     candidatesUrl: @json(url('/api/v1/romper-lobby/marquee/hero-candidates')),
     heroesUrl: @json(url('/api/v1/romper-lobby/marquee/heroes')),
     buzzUrl: @json(url('/api/v1/romper-lobby/buzz')),
+    focalPoints: @json(\App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_POINTS),
+    focalDefault: @json(\App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_DEFAULT),
     csrfToken: @json(csrf_token()),
   };
   window.rmiIndicationsConfig = {
@@ -701,7 +727,7 @@
     window.axios.defaults.headers.common['Accept'] = 'application/json';
   }
 </script>
-<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=8"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=9"></script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
 <script>
 (function () {

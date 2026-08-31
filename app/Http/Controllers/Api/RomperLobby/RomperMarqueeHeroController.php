@@ -7,6 +7,7 @@ use App\Services\RomperLobby\RomperMarqueeContentService;
 use App\Services\RomperLobby\RomperMarqueeHeroCandidateService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Throwable;
 
 class RomperMarqueeHeroController extends Controller
@@ -58,6 +59,11 @@ class RomperMarqueeHeroController extends Controller
             'hero_slides' => 'nullable|array|min:1|max:12',
             'hero_slides.*.url' => 'required_with:hero_slides|string|max:800',
             'hero_slides.*.caption' => 'nullable|string|max:2000',
+            'hero_slides.*.focal' => [
+                'nullable',
+                'string',
+                Rule::in(array_keys(RomperMarqueeContentService::FOCAL_POINTS)),
+            ],
             'badge' => 'nullable|string|max:160',
             'body' => 'nullable|string|max:2000',
             'score' => 'nullable|string|max:160',
