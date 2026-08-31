@@ -4,6 +4,7 @@ namespace App\Services\RomperLobby;
 
 use App\Services\Email\ResultsCenterDataService;
 use App\Services\RomperMarquee\RomperMarqueePageService;
+use App\Services\TwoMinutes\TwoMinutesService;
 use Illuminate\Support\Facades\Auth;
 
 class RomperLobbyPageService
@@ -15,7 +16,8 @@ class RomperLobbyPageService
         private RomperLiveOddsService $liveOdds,
         private RomperMarqueePageService $marqueePage,
         private MarqueeIndicationsService $marqueeIndications,
-        private RomperLobbyDaypartService $daypart
+        private RomperLobbyDaypartService $daypart,
+        private TwoMinutesService $twoMinutes
     ) {}
 
     public function build(): array
@@ -152,7 +154,7 @@ class RomperLobbyPageService
     {
         return [
             $this->marqueeTab($marquee),
-            $this->reservedTab('2mins', '2 Mins'),
+            $this->twoMinutesTab($this->twoMinutes->combined()),
             $this->fourCoreTab($core),
             $this->reservedTab('tendencies', 'Tendencies'),
         ];
@@ -191,6 +193,58 @@ class RomperLobbyPageService
                 ]),
             ],
             'footnote' => $marquee['week_label'] ?? null,
+        ];
+    }
+
+    /**
+     * 2 Mins shares Four Core's wins/losses/profit vocabulary, but its rows are
+     * daily reports rather than a running season total, so the figures here are
+     * the season summed from /twominutes_overall.
+     *
+     * @param  array<string, mixed>  $minutes
+     * @return array<string, mixed>
+     */
+    private function twoMinutesTab(array $minutes): array
+    {
+        $hasData = (bool) ($minutes['has_data'] ?? false);
+        $leagues = $minutes['leagues'] ?? [];
+        $profit = (string) ($minutes['profit_display'] ?? '0');
+
+        if ($hasData) {
+            $footnote = ($minutes['label'] ?? '2 Mins')
+                . ' · ' . (int) ($minutes['days'] ?? 0) . ' reports';
+
+            if ($leagues !== []) {
+                $footnote .= ' · ' . count($leagues) . ' leagues';
+            }
+
+            if (! empty($minutes['latest_label'])) {
+                $footnote .= ' · thru ' . $minutes['latest_label'];
+            }
+        } else {
+            $footnote = 'No 2 Mins reports on file yet';
+        }
+
+        return [
+            'id' => '2mins',
+            'label' => '2 Mins',
+            'ready' => $hasData,
+            'wheel' => '2M',
+            'groups' => [
+                $this->metricGroup('Energy', 'energy', [
+                    ['label' => 'Wins', 'value' => (string) (int) ($minutes['win'] ?? 0)],
+                    ['label' => 'Loss', 'value' => (string) (int) ($minutes['loss'] ?? 0)],
+                ]),
+                $this->metricGroup('Pleasure', 'pleasure', [
+                    [
+                        'label' => 'Profit',
+                        'value' => $profit,
+                        'tone' => $this->tone($this->numeric($profit)),
+                    ],
+                    ['label' => 'Hit Rate', 'value' => (int) ($minutes['hit_rate'] ?? 0) . '%'],
+                ]),
+            ],
+            'footnote' => $footnote,
         ];
     }
 
