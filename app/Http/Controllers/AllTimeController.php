@@ -521,6 +521,19 @@ public function fourcore_nba() {
     $this->renderFourcoreTable($employee);
 }
 
+public function fourcore_wnba() {
+    $employee = DB::table('alltimes')
+        ->where('alltimes.category', '4core')
+        ->where(function ($q) {
+            $q->where('alltimes.sport', 'like', '4core WNBA%')
+              ->orWhere('alltimes.sport', 'like', 'LYear WNBA%');
+        })
+        ->orderBy('id', 'desc')
+        ->get();
+
+    $this->renderFourcoreTable($employee);
+}
+
 public function fourcore_cbb() {
     $employee = DB::table('alltimes')
         ->where('alltimes.category', '4core')
@@ -853,15 +866,26 @@ public function store_sdxperts(Request $request) {
     ]);
 }
 
-public function store_fourcore(Request $request) {   
-    // Create a new  record
+public function store_fourcore(Request $request) {
+    $sport = (string) $request->core;
+
+    // Four Core reads are scoped by season_year, so a row saved without one
+    // is invisible to the lobby, the home page and the Results Center. The
+    // season comes from the bucket: "4core X" is the live season, "LYear X"
+    // is the one behind it.
+    $liveSeason = app(FourCoreService::class)->activeSeason();
+    $seasonYear = str_starts_with($sport, 'LYear ')
+        ? $liveSeason - 1
+        : $liveSeason;
+
     alltime::create([
         'date_week' => $request->date,
         'win' => $request->win,
         'loss' => $request->loss,
         'profit' => $request->profit,
         'category' => '4core',
-        'sport' => $request->core,
+        'sport' => $sport,
+        'season_year' => $seasonYear,
     ]);
 
     return response()->json([
@@ -898,6 +922,15 @@ public function updateSettings_fourcore(Request $request) {
     'profit' => $request->profit_update,
     'sport' => $request->core_update,
     ];
+
+    // Only fill a missing season. An existing one is left alone because a
+    // rollover deliberately keeps season_year while moving a row to LYear.
+    if ($emp->season_year === null) {
+        $liveSeason = app(FourCoreService::class)->activeSeason();
+        $empDatas['season_year'] = str_starts_with((string) $request->core_update, 'LYear ')
+            ? $liveSeason - 1
+            : $liveSeason;
+    }
 
     $emp->update($empDatas);
     return response()->json([

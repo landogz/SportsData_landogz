@@ -790,6 +790,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('fourcore_wnba') }}">
+              <i class="bi bi-card-list"></i>
+              <span>4 CORE WNBA</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('fourcore_cbb') }}">
               <i class="bi bi-card-list"></i>
               <span>4 CORE CBB</span>

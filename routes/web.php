@@ -220,6 +220,7 @@ Route::prefix('api/v1/wnba4core')->middleware('auth')->name('api.v1.wnba4core.')
 Route::prefix('api/v1/four-core')->middleware('auth')->name('api.v1.four-core.')->group(function () {
     Route::get('rollover', [\App\Http\Controllers\Api\FourCore\FourCoreRolloverController::class, 'show'])->name('rollover.show');
     Route::post('rollover', [\App\Http\Controllers\Api\FourCore\FourCoreRolloverController::class, 'store'])->name('rollover.store');
+    Route::get('wnba-record', [\App\Http\Controllers\Api\FourCore\WnbaRecordController::class, 'show'])->name('wnba-record.show');
 });
 
 Route::get('/mlb2mins', 'MLBmins@index');
@@ -332,6 +333,7 @@ Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageContro
     Route::get('/twominutes_overall', 'twominutes_overall')->name('twominutes_overall');
     Route::get('/fourcore_football', 'fourcore_football')->name('fourcore_football');
     Route::get('/fourcore_nba', 'fourcore_nba')->name('fourcore_nba');
+    Route::get('/fourcore_wnba', 'fourcore_wnba')->name('fourcore_wnba');
     Route::get('/fourcore_cbb', 'fourcore_cbb')->name('fourcore_cbb');
     Route::get('/sdxperts', 'sdxperts')->name('sdxperts');
     Route::get('/alltime_nba', 'alltime_nba')->name('alltime_nba');
@@ -647,6 +649,7 @@ Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageContro
 
 	Route::get('/fourcore', [AllTimeController::class, 'fourcore'])->name('fourcore');
 	Route::get('/fourcore_nba_table', [AllTimeController::class, 'fourcore_nba'])->name('fourcore_nba_table');
+	Route::get('/fourcore_wnba_table', [AllTimeController::class, 'fourcore_wnba'])->name('fourcore_wnba_table');
 	Route::get('/fourcore_cbb_table', [AllTimeController::class, 'fourcore_cbb'])->name('fourcore_cbb_table');
 	Route::post('/store_fourcore', [AllTimeController::class, 'store_fourcore'])->name('store_fourcore');
 	Route::get('/editfourcore', [AllTimeController::class, 'editfourcore'])->name('editfourcore');

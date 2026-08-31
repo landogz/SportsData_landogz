@@ -13,6 +13,16 @@ class Wnba4CoreScoreboardRepository
             ->first();
     }
 
+    /**
+     * The most recent season on record, whatever year that is.
+     */
+    public function latest(): ?Wnba4CoreScoreboard
+    {
+        return Wnba4CoreScoreboard::query()
+            ->orderByDesc('season_year')
+            ->first();
+    }
+
     public function upsert(int $seasonYear, int $wins, int $losses): Wnba4CoreScoreboard
     {
         return Wnba4CoreScoreboard::query()->updateOrCreate(

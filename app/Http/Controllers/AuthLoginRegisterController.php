@@ -21,7 +21,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'nba4','dashboard_v2','logintest','login','register', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','cbbsettings','cbbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','fourcore_nba','fourcore_cbb','sdxperts','marquee','showChangePasswordForm','updatePassword'
+            'nba4','dashboard_v2','logintest','login','register', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','cbbsettings','cbbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','fourcore_nba','fourcore_wnba','fourcore_cbb','sdxperts','marquee','showChangePasswordForm','updatePassword'
         ]);
     }
 
@@ -433,6 +433,19 @@ class AuthLoginRegisterController extends Controller
                 ->get();
 
             return view('pages.4cores_nba', compact('teamsData'));
+        }
+
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    }
+
+    public function fourcore_wnba()
+    {
+        if(Auth::check())
+        {
+            return view('pages.4cores_wnba');
         }
 
         return redirect()->route('login')

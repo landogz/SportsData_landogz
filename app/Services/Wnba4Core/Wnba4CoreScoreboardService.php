@@ -55,6 +55,33 @@ class Wnba4CoreScoreboardService
     }
 
     /**
+     * The newest season on record, for callers that want the current WNBA
+     * number without knowing which year it belongs to.
+     *
+     * Only the manually kept scoreboard is consulted. The per-game table
+     * holds both sides of every game, so counting it would always return an
+     * even record rather than a betting result.
+     *
+     * @return array{season: int, wins: int, losses: int, record: string, updated_at: ?string}|null
+     */
+    public function latest(): ?array
+    {
+        $row = $this->repository->latest();
+
+        if (! $row) {
+            return null;
+        }
+
+        return [
+            'season'     => (int) $row->season_year,
+            'wins'       => (int) $row->wins,
+            'losses'     => (int) $row->losses,
+            'record'     => (int) $row->wins . '-' . (int) $row->losses,
+            'updated_at' => $row->updated_at?->toIso8601String(),
+        ];
+    }
+
+    /**
      * @return array{season: string, wins: int, losses: int, updated_at: string}
      */
     public function save(int $seasonYear, int $wins, int $losses): array

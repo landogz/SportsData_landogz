@@ -113,6 +113,7 @@ return [
                 ['label' => '2MINS FROM 4D', 'route' => 'twominutes-4d.index', 'icon' => 'bi-table', 'keywords' => ['4d', '2mins', 'ingest', 'import']],
                 ['label' => '4 CORE FOOTBALL', 'route' => 'fourcore_football', 'icon' => 'bi-card-list', 'keywords' => ['4core', 'football']],
                 ['label' => '4 CORE NBA', 'route' => 'fourcore_nba', 'icon' => 'bi-card-list', 'keywords' => ['4core', 'nba']],
+                ['label' => '4 CORE WNBA', 'route' => 'fourcore_wnba', 'icon' => 'bi-card-list', 'keywords' => ['4core', 'wnba']],
                 ['label' => '4 CORE CBB', 'route' => 'fourcore_cbb', 'icon' => 'bi-card-list', 'keywords' => ['4core', 'cbb']],
                 ['label' => 'NBA - ALL TIME', 'route' => 'alltime_nba', 'icon' => 'bi-card-list', 'keywords' => ['nba', 'alltime']],
                 ['label' => 'MLB - ALL TIME', 'route' => 'alltime_mlb', 'icon' => 'bi-card-list', 'keywords' => ['mlb', 'alltime']],
