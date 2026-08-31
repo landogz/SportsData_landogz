@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Services\SeasonQuarters;
+use App\Services\TeamQuarterHeader;
 use App\Support\GameOutcome;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -172,6 +173,67 @@ class ComputeTeamQuarterRecords extends Command
 
         $this->info("✅ league {$league}: ".count($records).' quarter rows written'
             .($skipped > 0 ? " ({$skipped} games skipped — unparseable role)" : ''));
+
+        $this->mirrorToHeaderColumns($league);
+    }
+
+    /**
+     * Copy each team's selected quarter into the q3_* columns.
+     *
+     * Those columns are what the Qx header admin screen shows and what the
+     * card prefers, and they were only ever written by hand - so a team edited
+     * once kept those figures for good while the games moved on underneath.
+     * Thirty of thirty-four NFL rows were in that state. Writing them here
+     * makes the screen report finished games on its own; an edit still applies
+     * and holds until the next run, as it does on the other admin screens.
+     *
+     * q3_quarter is left alone: it is the operator's choice of which quarter
+     * to show, not a count, and this follows it rather than overruling it.
+     */
+    private function mirrorToHeaderColumns(int $league): void
+    {
+        $targets = DB::table('team_situational_records')
+            ->where('league', $league)
+            ->get(['team_id', 'q3_quarter']);
+
+        if ($targets->isEmpty()) {
+            return;
+        }
+
+        // Ascending season, keyed last-wins, so each team|quarter holds its
+        // most recent season - matching how TeamQuarterHeader picks a row.
+        $computed = DB::table('team_quarter_records')
+            ->where('league', $league)
+            ->whereIn('team_id', $targets->pluck('team_id'))
+            ->orderBy('season')
+            ->get()
+            ->keyBy(fn ($r) => $r->team_id.'|'.$r->quarter);
+
+        $default = TeamQuarterHeader::defaultQuarter($league);
+        $written = 0;
+
+        foreach ($targets as $t) {
+            $quarter = (int) ($t->q3_quarter ?? 0) ?: $default;
+            $row = $computed->get($t->team_id.'|'.$quarter);
+            if ($row === null) {
+                continue;
+            }
+
+            DB::table('team_situational_records')
+                ->where('team_id', $t->team_id)->where('league', $league)
+                ->update([
+                    'q3_home_w' => $row->home_w, 'q3_home_l' => $row->home_l,
+                    'q3_away_w' => $row->away_w, 'q3_away_l' => $row->away_l,
+                    'q3_favs_w' => $row->favs_w, 'q3_favs_l' => $row->favs_l,
+                    'q3_dogs_w' => $row->dogs_w, 'q3_dogs_l' => $row->dogs_l,
+                    'q3_game_range' => $row->game_range,
+                    'q3_year' => $row->season,
+                    'updated_at' => now(),
+                ]);
+            $written++;
+        }
+
+        $this->line("  mirrored {$written} row(s) into the Qx header columns");
     }
 
     /** @return array<string,int> */
