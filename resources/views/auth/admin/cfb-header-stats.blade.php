@@ -1,7 +1,6 @@
 @extends('auth.layouts')
 
 @section('content')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
 <style>
     .page-header {
@@ -37,7 +36,13 @@
         width: 70px; text-align: center; border: 1px solid #ccc; border-radius: 4px;
         padding: 5px 4px; font-size: 0.85rem;
     }
-    .btn-save-row { padding: 2px 8px; font-size: 0.75rem; }
+    /* Per-row save state. Holds its width so the table does not jump as the
+       text changes between blank, Saving and Saved. */
+    .row-status { display: inline-block; min-width: 62px; font-size: 0.75rem; font-weight: 700; }
+    .row-status.is-saving { color: #6c757d; }
+    .row-status.is-saved  { color: #1e7e34; }
+    .row-status.is-error  { color: #c82333; }
+    .stat-input.is-dirty { outline: 2px solid #ffc107; outline-offset: -2px; }
     th.section-divider { border-left: 2px solid #555; }
     td.section-divider { border-left: 2px solid #ddd; }
 </style>
@@ -63,7 +68,7 @@
                     <th colspan="3" style="background:#2a5a2a;">Offense</th>
                     <th colspan="3" class="section-divider" style="background:#5a2a2a;">Defense</th>
                     <th colspan="3" class="section-divider" style="background:#2a2a5a;">Season</th>
-                    <th>Actions</th>
+                    <th>Status</th>
                 </tr>
                 <tr>
                     <th></th>
@@ -112,9 +117,7 @@
                     <td>
                         <input type="number" min="0" class="stat-input" data-field="ranking" value="{{ $row->ranking ?? '' }}">
                     </td>
-                    <td>
-                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveHeaderStats(this, {{ $row->team_id }})">Save</button>
-                    </td>
+                    <td><span class="row-status" aria-live="polite"></span></td>
                 </tr>
                 @endforeach
             </tbody>
@@ -122,35 +125,84 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-function saveHeaderStats(button, teamId) {
-    const row = button.closest('tr');
-    const payload = { team_id: teamId };
-    row.querySelectorAll('input[data-field]').forEach(input => {
-        payload[input.dataset.field] = input.value === '' ? null : input.value;
+(function () {
+    const table = document.getElementById('headerStatsTable');
+    if (! table) { return; }
+
+    const url = "{{ route('cfbHeaderStats.update') }}";
+    const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+    // A row saves itself once you leave a field you changed. Firing on every
+    // keystroke would put a request behind each digit, and tabbing along a row
+    // would send one per cell, so edits settle for a moment first and the row
+    // goes up whole.
+    const SETTLE_MS = 600;
+    const pending = new WeakMap();
+
+    function status(row, text, state) {
+        const cell = row.querySelector('.row-status');
+        if (! cell) { return; }
+        cell.textContent = text;
+        cell.className = 'row-status' + (state ? ' is-' + state : '');
+    }
+
+    function save(row) {
+        const payload = { team_id: Number(row.dataset.teamId) };
+        row.querySelectorAll('input[data-field]').forEach(input => {
+            // An empty box means "no value", not zero - Rank is usually blank.
+            payload[input.dataset.field] = input.value === '' ? null : input.value;
+        });
+
+        status(row, 'Saving…', 'saving');
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': token,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(r => r.json().then(data => ({ ok: r.ok, data })))
+        .then(({ ok, data }) => {
+            if (ok && data.success) {
+                row.querySelectorAll('.is-dirty').forEach(i => i.classList.remove('is-dirty'));
+                status(row, 'Saved', 'saved');
+                setTimeout(() => status(row, '', null), 2000);
+            } else {
+                // A rejected value stays on screen so it can be corrected.
+                status(row, data.message || 'Not saved', 'error');
+            }
+        })
+        .catch(() => status(row, 'Not saved', 'error'));
+    }
+
+    function queue(row) {
+        clearTimeout(pending.get(row));
+        pending.set(row, setTimeout(() => save(row), SETTLE_MS));
+    }
+
+    table.addEventListener('input', e => {
+        const input = e.target.closest('[data-field]');
+        if (input) { input.classList.add('is-dirty'); }
     });
 
-    fetch("{{ route('cfbHeaderStats.update') }}", {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'X-Requested-With': 'XMLHttpRequest'
-        },
-        body: JSON.stringify(payload)
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.success) {
-            Swal.fire({ icon: 'success', title: 'Saved', text: data.message, timer: 1500, showConfirmButton: false });
-        } else {
-            Swal.fire({ icon: 'error', title: 'Error', text: data.message || 'Failed to save.' });
-        }
-    })
-    .catch(() => {
-        Swal.fire({ icon: 'error', title: 'Error', text: 'An unexpected error occurred.' });
+    table.addEventListener('change', e => {
+        const input = e.target.closest('[data-field]');
+        if (input) { queue(input.closest('tr')); }
     });
-}
+
+    // Leaving the page with an edit still settling would lose it.
+    window.addEventListener('beforeunload', () => {
+        table.querySelectorAll('tr[data-team-id]').forEach(row => {
+            if (pending.has(row)) {
+                clearTimeout(pending.get(row));
+                save(row);
+            }
+        });
+    });
+})();
 </script>
 @endsection
