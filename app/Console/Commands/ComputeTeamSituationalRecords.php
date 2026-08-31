@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Support\GameOutcome;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -225,7 +226,7 @@ class ComputeTeamSituationalRecords extends Command
                         'revenge'  => $this->findPriorMeetingSu($games, $idx, $game->opp_team_id) === 'L',
                     ];
 
-                    $suResult = $this->straightUpResult($game);
+                    $suResult = GameOutcome::straightUp($game);
                     if ($suResult === 'W' || $suResult === 'L') {
                         $this->creditDivision($suConfStats, $suResult === 'W' ? 'w' : 'l', $context);
                     }
@@ -233,7 +234,7 @@ class ComputeTeamSituationalRecords extends Command
                     // Over lands in the w column, under in the l column, so
                     // the pair reads overs-unders. An exact push counts in
                     // neither, as a tie does for SU.
-                    $ouResult = $this->overUnderResult($game);
+                    $ouResult = GameOutcome::overUnder($game);
                     if ($ouResult === 'O' || $ouResult === 'U') {
                         $this->creditDivision($ouConfStats, $ouResult === 'O' ? 'w' : 'l', $context);
                     }
@@ -398,45 +399,6 @@ class ComputeTeamSituationalRecords extends Command
         }
 
         return $flat;
-    }
-
-    /**
-     * Won or lost on the scoreline. pf_pa is the source; su is derived from
-     * the same scores and only stands in when pf_pa is malformed.
-     */
-    private function straightUpResult($game): string
-    {
-        if (preg_match('/^\s*(\d+)\s*-\s*(\d+)\s*$/', (string) $game->pf_pa, $m)) {
-            return (int) $m[1] > (int) $m[2] ? 'W' : ((int) $m[1] < (int) $m[2] ? 'L' : 'T');
-        }
-
-        return trim((string) $game->su);
-    }
-
-    /**
-     * Over, Under or Push, from the combined score against the posted total.
-     *
-     * The ou column holds both, as "44' Und" - the number is the total and
-     * the apostrophe is this system's half point, as it is on the line. The
-     * word is not trusted: it disagrees with the scoreline on 212 settled
-     * rows, all of them aged out of the feed and so never recomputed after
-     * the sync last touched them. The scores decide it.
-     *
-     * @return string 'O', 'U', 'P', or '' when there is no usable total
-     */
-    private function overUnderResult($game): string
-    {
-        if (! preg_match("/^\s*([0-9]+)('?)\s*(?:OVR|Und|Tie|Psh|Push)?\s*$/i", (string) $game->ou, $m)) {
-            return '';
-        }
-        if (! preg_match('/^\s*(\d+)\s*-\s*(\d+)\s*$/', (string) $game->pf_pa, $s)) {
-            return '';
-        }
-
-        $total = (float) $m[1] + ($m[2] === "'" ? 0.5 : 0.0);
-        $combined = (int) $s[1] + (int) $s[2];
-
-        return $combined > $total ? 'O' : ($combined < $total ? 'U' : 'P');
     }
 
     /**

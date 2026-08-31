@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Services\SeasonQuarters;
+use App\Support\GameOutcome;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -58,7 +59,7 @@ class ComputeTeamQuarterRecords extends Command
         }
 
         $rows = $query->orderBy('game_date')
-            ->get(['team_id', 'season', 'game_date', 'su', 'role', 'team_name']);
+            ->get(['team_id', 'season', 'game_date', 'su', 'pf_pa', 'ou', 'role', 'team_name']);
 
         if ($rows->isEmpty()) {
             $this->warn("No completed games for league {$league}.");
@@ -90,13 +91,11 @@ class ComputeTeamQuarterRecords extends Command
             }
 
             foreach ($byQuarter as $quarter => $slice) {
-                $tally = [
-                    'home_w' => 0, 'home_l' => 0,
-                    'away_w' => 0, 'away_l' => 0,
-                    'favs_w' => 0, 'favs_l' => 0,
-                    'dogs_w' => 0, 'dogs_l' => 0,
-                    'picks_w' => 0, 'picks_l' => 0,
-                ];
+                $tally = array_merge(
+                    $this->blankTally(''),
+                    $this->blankTally('su_'),
+                    $this->blankTally('ou_'),
+                );
                 $counted = 0;
 
                 foreach ($slice as $game) {
@@ -106,21 +105,26 @@ class ComputeTeamQuarterRecords extends Command
                         continue;
                     }
 
-                    $suffix = $parsed['result'] === 'W' ? 'w' : 'l';
                     $counted++;
 
-                    // Neutral-site games belong to neither home nor away.
-                    if ($parsed['site'] === 'H') {
-                        $tally['home_'.$suffix]++;
-                    } elseif ($parsed['site'] === 'A') {
-                        $tally['away_'.$suffix]++;
+                    // Against the spread, from the role's result letter. A
+                    // push has always landed in the loss column here; left as
+                    // it is so the ATS figures on the cards do not move.
+                    $this->credit($tally, '', $parsed, $parsed['result'] === 'W' ? 'w' : 'l');
+
+                    // Straight up. A tie counts in neither column.
+                    $su = GameOutcome::straightUp($game);
+                    if ($su === 'W' || $su === 'L') {
+                        $this->credit($tally, 'su_', $parsed, $su === 'W' ? 'w' : 'l');
                     }
 
-                    match ($parsed['favdog']) {
-                        'F' => $tally['favs_'.$suffix]++,
-                        'D' => $tally['dogs_'.$suffix]++,
-                        default => $tally['picks_'.$suffix]++,
-                    };
+                    // Over lands in the w column and under in the l column, so
+                    // the pair reads overs-unders. An exact push counts in
+                    // neither.
+                    $ou = GameOutcome::overUnder($game);
+                    if ($ou === 'O' || $ou === 'U') {
+                        $this->credit($tally, 'ou_', $parsed, $ou === 'O' ? 'w' : 'l');
+                    }
                 }
 
                 $records[] = array_merge($tally, [
@@ -157,17 +161,56 @@ class ComputeTeamQuarterRecords extends Command
             DB::table('team_quarter_records')->upsert(
                 $chunk,
                 ['team_id', 'league', 'season', 'quarter'],
-                [
-                    'game_range', 'games_counted',
-                    'home_w', 'home_l', 'away_w', 'away_l',
-                    'favs_w', 'favs_l', 'dogs_w', 'dogs_l',
-                    'picks_w', 'picks_l', 'updated_at',
-                ]
+                array_merge(
+                    ['game_range', 'games_counted', 'updated_at'],
+                    array_keys($this->blankTally('')),
+                    array_keys($this->blankTally('su_')),
+                    array_keys($this->blankTally('ou_')),
+                )
             );
         }
 
         $this->info("✅ league {$league}: ".count($records).' quarter rows written'
             .($skipped > 0 ? " ({$skipped} games skipped — unparseable role)" : ''));
+    }
+
+    /** @return array<string,int> */
+    private function blankTally(string $prefix): array
+    {
+        $out = [];
+        foreach (['home', 'away', 'favs', 'dogs', 'picks'] as $bucket) {
+            $out["{$prefix}{$bucket}_w"] = 0;
+            $out["{$prefix}{$bucket}_l"] = 0;
+        }
+
+        return $out;
+    }
+
+    /**
+     * Put one game into the site and fav/dog buckets for one prefix.
+     *
+     * Which buckets it belongs to is the same question whichever way the game
+     * is being scored, so all three share this. Note the two are independent:
+     * a game counts once under home or away, and again under favs or dogs, so
+     * FAVS is a team's record as favourite whether at home or on the road.
+     * Neutral-site games belong to neither home nor away.
+     *
+     * @param  array<string,int>  $tally
+     * @param  array{site:string,favdog:string,result:string}  $parsed
+     */
+    private function credit(array &$tally, string $prefix, array $parsed, string $suffix): void
+    {
+        if ($parsed['site'] === 'H') {
+            $tally["{$prefix}home_{$suffix}"]++;
+        } elseif ($parsed['site'] === 'A') {
+            $tally["{$prefix}away_{$suffix}"]++;
+        }
+
+        match ($parsed['favdog']) {
+            'F' => $tally["{$prefix}favs_{$suffix}"]++,
+            'D' => $tally["{$prefix}dogs_{$suffix}"]++,
+            default => $tally["{$prefix}picks_{$suffix}"]++,
+        };
     }
 
     /**

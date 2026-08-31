@@ -94,29 +94,43 @@ class TeamQuarterHeader
                 ?: trim((string) ($m->q3_game_range ?? ''));
 
             if ($manualTotal > 0) {
-                $out[$label] = [
-                    'source' => 'manual',
-                    'quarter' => $quarter,
-                    'range' => $range,
-                    'year' => trim((string) ($m->q3_year ?? '')),
+                $figures = [
                     'home' => $m->q3_home_w.'-'.$m->q3_home_l,
                     'away' => $m->q3_away_w.'-'.$m->q3_away_l,
                     'favs' => $m->q3_favs_w.'-'.$m->q3_favs_l,
                     'dogs' => $m->q3_dogs_w.'-'.$m->q3_dogs_l,
                 ];
+
+                $out[$label] = [
+                    'source' => 'manual',
+                    'quarter' => $quarter,
+                    'range' => $range,
+                    'year' => trim((string) ($m->q3_year ?? '')),
+                    // The admin screen only holds against-the-spread figures,
+                    // so SU and OU fall back to the computed row when there is
+                    // one rather than repeating the ATS numbers under another
+                    // name.
+                    'modes' => [
+                        'ats' => $figures,
+                        'su' => $c && property_exists($c, 'su_home_w') ? self::figures($c, 'su_') : null,
+                        'ou' => $c && property_exists($c, 'ou_home_w') ? self::figures($c, 'ou_') : null,
+                    ],
+                ] + $figures;
                 continue;
             }
 
             // No games in this quarter yet — still report the quarter and its
             // fixed range, with zeros, rather than losing the quarter.
             if ($c === null) {
+                $zero = ['home' => '0-0', 'away' => '0-0', 'favs' => '0-0', 'dogs' => '0-0'];
+
                 $out[$label] = [
                     'source' => 'empty',
                     'quarter' => $quarter,
                     'range' => $range,
                     'year' => trim((string) ($m->q3_year ?? '')) ?: (string) ($season ?? ''),
-                    'home' => '0-0', 'away' => '0-0', 'favs' => '0-0', 'dogs' => '0-0',
-                ];
+                    'modes' => ['ats' => $zero, 'su' => $zero, 'ou' => $zero],
+                ] + $zero;
                 continue;
             }
 
@@ -129,6 +143,7 @@ class TeamQuarterHeader
                 'away' => $c->away_w.'-'.$c->away_l,
                 'favs' => $c->favs_w.'-'.$c->favs_l,
                 'dogs' => $c->dogs_w.'-'.$c->dogs_l,
+                'modes' => self::modes($c),
             ];
         }
 
@@ -170,6 +185,47 @@ class TeamQuarterHeader
         }
 
         return $out;
+    }
+
+    /**
+     * The four banner figures for each of ATS, SU and OU.
+     *
+     * The buckets are identical across the three - HOME and AWAY from the
+     * role's first letter, FAVS and DOGS from its second whether the game was
+     * home or away - so only the win/loss key differs. Callers that only want
+     * the against-the-spread figures can keep reading the flat home/away/favs/
+     * dogs keys, which stay as they were.
+     *
+     * Returns null for a mode whose columns are not on this database yet, so
+     * a card can fall back rather than print zeros as if they were counted.
+     *
+     * @return array<string,array<string,string>|null>
+     */
+    private static function modes($record): array
+    {
+        $out = ['ats' => self::figures($record, '')];
+
+        foreach (['su', 'ou'] as $mode) {
+            $out[$mode] = property_exists($record, $mode.'_home_w')
+                ? self::figures($record, $mode.'_')
+                : null;
+        }
+
+        return $out;
+    }
+
+    /** @return array<string,string> */
+    private static function figures($record, string $prefix): array
+    {
+        $pair = fn (string $bucket) => ($record->{$prefix.$bucket.'_w'} ?? 0)
+            .'-'.($record->{$prefix.$bucket.'_l'} ?? 0);
+
+        return [
+            'home' => $pair('home'),
+            'away' => $pair('away'),
+            'favs' => $pair('favs'),
+            'dogs' => $pair('dogs'),
+        ];
     }
 
     /**
