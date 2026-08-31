@@ -164,15 +164,22 @@
     color: #0b2545;
     background: #f8fafc;
   }
-  .rmh-slide-focal-row {
+  .rmh-slide-opts {
     display: flex;
-    align-items: center;
-    gap: .5rem;
+    gap: .65rem;
     flex-wrap: wrap;
   }
+  .rmh-slide-opt {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+  .rmh-slide-fit,
   .rmh-slide-focal {
+    width: 100%;
     min-height: 44px;
-    flex: 0 1 190px;
     border: 1px solid #d0d5dd;
     border-radius: 10px;
     padding: .5rem .75rem;
@@ -180,8 +187,13 @@
     color: #0b2545;
     background: #f8fafc;
   }
+  /* Stretch ignores object-position, so the focus picker is parked. */
+  .rmh-slide-focal:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
   .rmh-slide-focal-hint {
-    flex: 1 1 160px;
+    flex: 1 1 100%;
     min-width: 0;
     font-size: 11px;
     line-height: 1.35;
@@ -623,7 +635,7 @@
     <div class="rmh-card-title">Selected for lobby <span data-rmh-count>(0)</span></div>
     <p class="rmh-meta" style="margin-top:0;margin-bottom:.65rem;">
       Write a caption per photo — the lobby marquee mid text follows the active carousel slide (falls back to Middle blurb).
-      Set a focus per photo to choose which part survives the lobby crop; the thumbnail previews it.
+      Set how each photo fills the lobby box and, when it crops, which part to keep; the thumbnail previews both.
     </p>
     <div class="rmh-selected" data-rmh-selected>
       <p class="rmh-selected-empty">No photos selected yet — tap images below.</p>
@@ -715,6 +727,8 @@
     buzzUrl: @json(url('/api/v1/romper-lobby/buzz')),
     focalPoints: @json(\App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_POINTS),
     focalDefault: @json(\App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_DEFAULT),
+    fitModes: @json(\App\Services\RomperLobby\RomperMarqueeContentService::FIT_MODES),
+    fitDefault: @json(\App\Services\RomperLobby\RomperMarqueeContentService::FIT_DEFAULT),
     csrfToken: @json(csrf_token()),
   };
   window.rmiIndicationsConfig = {
@@ -727,7 +741,7 @@
     window.axios.defaults.headers.common['Accept'] = 'application/json';
   }
 </script>
-<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=9"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=10"></script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
 <script>
 (function () {

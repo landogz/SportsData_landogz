@@ -94,8 +94,9 @@
     return [
       'url' => $url,
       'caption' => $caption,
-      // Re-whitelisted here because the value lands in an inline style.
+      // Re-whitelisted here because the values land in an inline style.
       'focal' => $marqueeContent->sanitizeFocal(is_array($slide) ? ($slide['focal'] ?? null) : null),
+      'fit' => $marqueeContent->sanitizeFit(is_array($slide) ? ($slide['fit'] ?? null) : null),
     ];
   })->filter()->values()->all();
   if ($heroSlides === []) {
@@ -103,6 +104,7 @@
       'url' => asset('img/romper-lobby/marquee-hero.jpg'),
       'caption' => $fallbackBody,
       'focal' => \App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_DEFAULT,
+      'fit' => \App\Services\RomperLobby\RomperMarqueeContentService::FIT_DEFAULT,
     ]];
   }
   $activeMarqueeBody = $heroSlides[0]['caption'] ?? $fallbackBody;
@@ -278,7 +280,7 @@
                         src="{{ $slide['url'] }}"
                         alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
                         data-rr-caption="{{ e($slide['caption'] ?? '') }}"
-                        style="object-position:{{ $slide['focal'] ?? 'center' }};"
+                        style="object-fit:{{ $slide['fit'] ?? 'cover' }};object-position:{{ $slide['focal'] ?? 'center' }};"
                         loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
                       >
                     @endforeach
@@ -293,7 +295,7 @@
                     src="{{ $heroSlides[0]['url'] }}"
                     alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
                     data-rr-caption="{{ e($heroSlides[0]['caption'] ?? '') }}"
-                    style="object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
+                    style="object-fit:{{ $heroSlides[0]['fit'] ?? 'cover' }};object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
                     loading="lazy"
                   >
                 @endif

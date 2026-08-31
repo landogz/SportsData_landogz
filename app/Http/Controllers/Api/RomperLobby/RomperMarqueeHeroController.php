@@ -64,6 +64,11 @@ class RomperMarqueeHeroController extends Controller
                 'string',
                 Rule::in(array_keys(RomperMarqueeContentService::FOCAL_POINTS)),
             ],
+            'hero_slides.*.fit' => [
+                'nullable',
+                'string',
+                Rule::in(array_keys(RomperMarqueeContentService::FIT_MODES)),
+            ],
             'badge' => 'nullable|string|max:160',
             'body' => 'nullable|string|max:2000',
             'score' => 'nullable|string|max:160',

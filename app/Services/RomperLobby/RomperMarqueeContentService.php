@@ -31,6 +31,22 @@ class RomperMarqueeContentService
 
     public const FOCAL_DEFAULT = 'center';
 
+    /**
+     * How a photo fills the marquee box, as an inline object-fit.
+     *
+     * Cover crops to fill and is the house look. Contain shows the whole frame
+     * and lets the card's navy show around it. Stretch distorts to fill, so it
+     * is offered but not recommended.
+     */
+    public const FIT_MODES = [
+        'cover' => 'Cover — fill the box, crop the rest',
+        'contain' => 'Contain — show the whole photo',
+        'fill' => 'Stretch — fill the box, may distort',
+        'scale-down' => 'Scale down — never enlarge',
+    ];
+
+    public const FIT_DEFAULT = 'cover';
+
     public function __construct(
         private RomperMarqueeAutoCopyService $autoCopy
     ) {}
@@ -45,6 +61,16 @@ class RomperMarqueeContentService
         $focal = (string) preg_replace('/\s+/', ' ', $focal);
 
         return isset(self::FOCAL_POINTS[$focal]) ? $focal : self::FOCAL_DEFAULT;
+    }
+
+    /**
+     * Coerce anything to a supported fit mode.
+     */
+    public function sanitizeFit($value): string
+    {
+        $fit = strtolower(trim((string) $value));
+
+        return isset(self::FIT_MODES[$fit]) ? $fit : self::FIT_DEFAULT;
     }
 
     public function get(): array
@@ -142,10 +168,12 @@ class RomperMarqueeContentService
             $urls = $this->sanitizeHeroImageList($fields['hero_images']);
             $captionMap = [];
             $focalMap = [];
+            $fitMap = [];
             foreach ($current['hero_slides'] ?? [] as $slide) {
                 if (! empty($slide['url'])) {
                     $captionMap[$slide['url']] = (string) ($slide['caption'] ?? '');
                     $focalMap[$slide['url']] = $this->sanitizeFocal($slide['focal'] ?? null);
+                    $fitMap[$slide['url']] = $this->sanitizeFit($slide['fit'] ?? null);
                 }
             }
             $heroSlides = [];
@@ -154,20 +182,23 @@ class RomperMarqueeContentService
                     'url' => $url,
                     'caption' => $captionMap[$url] ?? '',
                     'focal' => $focalMap[$url] ?? self::FOCAL_DEFAULT,
+                    'fit' => $fitMap[$url] ?? self::FIT_DEFAULT,
                 ];
             }
         } elseif (array_key_exists('hero_image', $fields) && trim((string) $fields['hero_image']) !== '') {
             $url = trim((string) $fields['hero_image']);
             $cap = '';
             $focal = self::FOCAL_DEFAULT;
+            $fit = self::FIT_DEFAULT;
             foreach ($current['hero_slides'] ?? [] as $slide) {
                 if (($slide['url'] ?? '') === $url) {
                     $cap = (string) ($slide['caption'] ?? '');
                     $focal = $this->sanitizeFocal($slide['focal'] ?? null);
+                    $fit = $this->sanitizeFit($slide['fit'] ?? null);
                     break;
                 }
             }
-            $heroSlides = [['url' => $url, 'caption' => $cap, 'focal' => $focal]];
+            $heroSlides = [['url' => $url, 'caption' => $cap, 'focal' => $focal, 'fit' => $fit]];
         }
 
         if ($heroSlides === []) {
@@ -241,7 +272,7 @@ class RomperMarqueeContentService
     /**
      * @param  array<string, mixed>  $data
      * @param  array<string, mixed>  $defaults
-     * @return list<array{url:string,caption:string,focal:string}>
+     * @return list<array{url:string,caption:string,focal:string,fit:string}>
      */
     private function normalizeHeroSlides(array $data, array $defaults): array
     {
@@ -255,7 +286,12 @@ class RomperMarqueeContentService
         $images = $this->normalizeHeroImages($data, $defaults);
         $slides = [];
         foreach ($images as $url) {
-            $slides[] = ['url' => $url, 'caption' => '', 'focal' => self::FOCAL_DEFAULT];
+            $slides[] = [
+                'url' => $url,
+                'caption' => '',
+                'focal' => self::FOCAL_DEFAULT,
+                'fit' => self::FIT_DEFAULT,
+            ];
         }
 
         return $slides !== [] ? $slides : ($defaults['hero_slides'] ?? []);
@@ -287,7 +323,7 @@ class RomperMarqueeContentService
 
     /**
      * @param  mixed  $raw
-     * @return list<array{url:string,caption:string,focal:string}>
+     * @return list<array{url:string,caption:string,focal:string,fit:string}>
      */
     private function sanitizeHeroSlides($raw): array
     {
@@ -301,10 +337,12 @@ class RomperMarqueeContentService
             $url = '';
             $caption = '';
             $focal = self::FOCAL_DEFAULT;
+            $fit = self::FIT_DEFAULT;
             if (is_array($item)) {
                 $url = trim((string) ($item['url'] ?? $item['hero_image'] ?? ''));
                 $caption = $this->plainText($item['caption'] ?? '');
                 $focal = $this->sanitizeFocal($item['focal'] ?? null);
+                $fit = $this->sanitizeFit($item['fit'] ?? null);
             } else {
                 $url = trim((string) $item);
             }
@@ -325,6 +363,7 @@ class RomperMarqueeContentService
                 'url' => $url,
                 'caption' => $caption,
                 'focal' => $focal,
+                'fit' => $fit,
             ];
             if (count($out) >= 12) {
                 break;
@@ -386,7 +425,12 @@ class RomperMarqueeContentService
         }
         $slides = [];
         foreach ($heroes as $url) {
-            $slides[] = ['url' => $url, 'caption' => '', 'focal' => self::FOCAL_DEFAULT];
+            $slides[] = [
+                'url' => $url,
+                'caption' => '',
+                'focal' => self::FOCAL_DEFAULT,
+                'fit' => self::FIT_DEFAULT,
+            ];
         }
 
         return [
