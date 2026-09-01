@@ -753,6 +753,8 @@ Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 Route::get('/cfbplayoffs2024', 'cfbtouchdownController@index2024');
 Route::get('/cfbplayoffs2025', 'cfbtouchdownController@index2025');
 Route::get('/cfbplayoffs2026', 'cfbtouchdownController@index2026');
+// Polled by the board to spot new data without rebuilding the whole page.
+Route::get('/cfbplayoffs2026/version', 'cfbtouchdownController@cfb2026Version')->name('cfb2026.version');
 
 // One-time: run the pending migration + schedule fill-in + revenge flag
 // computation for NFL/CFB 2026 on a server with no CLI access.

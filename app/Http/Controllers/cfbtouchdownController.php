@@ -650,6 +650,41 @@ $teamStats[$teamName] = $baseQuery
         // return view('pages.cfbplayoffs');
     }
 
+    /**
+     * A stamp the 2026 CFB board polls to find out whether anything changed.
+     *
+     * The board costs about a second and 717 queries to build, so polling
+     * this - one query, thirty-odd bytes - is far cheaper than rebuilding on
+     * a timer. Mirrors the NFL board's endpoint, on league 2.
+     */
+    public function cfb2026Version()
+    {
+        return response()
+            ->json(['stamp' => self::cfb2026Stamp()])
+            // A cached response would defeat the whole point.
+            ->header('Cache-Control', 'no-store, max-age=0');
+    }
+
+    /**
+     * The stamp itself, so the page and the endpoint cannot compute it
+     * differently. Computed separately they could disagree, and the board
+     * would then either never refresh or refresh on every poll.
+     */
+    public static function cfb2026Stamp(): string
+    {
+        $row = DB::selectOne('
+            SELECT GREATEST(
+                COALESCE((SELECT MAX(updated_at) FROM odds), 0),
+                COALESCE((SELECT MAX(updated_at) FROM scores), 0),
+                COALESCE((SELECT MAX(updated_at) FROM upcoming_events WHERE league = 2), 0),
+                COALESCE((SELECT MAX(updated_at) FROM team_situational_records WHERE league = 2), 0),
+                COALESCE((SELECT MAX(updated_at) FROM team_quarter_records WHERE league = 2), 0)
+            ) AS stamp
+        ');
+
+        return (string) ($row->stamp ?? '');
+    }
+
     public function index2026(){
         // The live bucket, not "LYear". The archive pages (2023-2025) read
         // last year's bucket; this is the current season's page.
