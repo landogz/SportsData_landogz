@@ -1526,6 +1526,26 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /**
+     * Put a swapped card's tab strip back the way the reader left it.
+     *
+     * The strip's own click handling is delegated on document, so it keeps
+     * working across a swap - but two things do not survive one. The open tab
+     * resets to the server default, and the schedule table's paging is set up
+     * once on DOMContentLoaded, so a fresh table would show every row at once
+     * with the wrong dots. Clicking the tab also re-triggers the weather fetch
+     * for that panel, which is loaded on demand rather than rendered.
+     */
+    function restorePanel(bundle, gtKey) {
+        if (gtKey) {
+            bundle.querySelector('.gt-tab[data-gt-tab="' + gtKey + '"]')?.click();
+        }
+        if (typeof gtRenderPage === 'function') {
+            bundle.querySelectorAll('.gt-sched[data-gt-page-size]')
+                .forEach(table => gtRenderPage(table, 0));
+        }
+    }
+
+    /**
      * Replace only the cards whose markup actually differs. With 132 cards on
      * this page, swapping them all would throw away the open tab on every one
      * of them for the sake of the handful that moved.
@@ -1550,6 +1570,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (fresh.innerHTML === mine.innerHTML) { return; }
 
             const tab = activeTab(mine);
+            // Which of Weather | Injuries | Synopsis | Live Odds | Schedule
+            // the reader had open. Fresh markup always arrives on the server's
+            // default, so without this a card update would bounce them back to
+            // Live Odds mid-read.
+            const gtKey = mine.querySelector('.gt-tab.is-active')?.getAttribute('data-gt-tab') || null;
+
             mine.innerHTML = fresh.innerHTML;
 
             // Clicking runs the card's existing handler, which restores the
@@ -1557,6 +1583,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const tabs = mine.querySelectorAll('[onclick^="toggleColumns"]');
             (tabs[tab] || tabs[0])?.click();
 
+            restorePanel(mine, gtKey);
             changed++;
         });
 
