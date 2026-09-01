@@ -24,6 +24,7 @@ class CFBmins extends Controller
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
     ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+    ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
     ->orderBy('cfbmins.Game_Number') // Order by Game_Number
     ->get(); 
 
@@ -40,6 +41,7 @@ class CFBmins extends Controller
         // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
         // ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
         ->orderBy('cfbmins.Game_Number') // Order by Game_Number
         ->get(); 
 
@@ -56,6 +58,7 @@ class CFBmins extends Controller
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
     ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+    ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
     ->orderBy('cfbmins.Game_Number') // Order by Game_Number
     ->get(); 
 
@@ -72,6 +75,7 @@ class CFBmins extends Controller
              // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
              // ->where('teams.league_id', 5) // Additional condition on 'league_id'
              ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+             ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
              ->orderBy('cfbmins.Game_Number') // Order by Game_Number
              ->get(); 
 
@@ -96,6 +100,7 @@ class CFBmins extends Controller
             // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
             // ->where('teams.league_id', 5) // Additional condition on 'league_id'
             ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+            ->where('cbbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
             ->orderBy('cbbmins.Game_Number') // Order by Game_Number
             ->get(); 
         
@@ -112,6 +117,7 @@ class CFBmins extends Controller
                 // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
                 // ->where('teams.league_id', 5) // Additional condition on 'league_id'
                 ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+                ->where('cbbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
                 ->orderBy('cbbmins.Game_Number') // Order by Game_Number
                 ->get(); 
         
@@ -128,6 +134,7 @@ class CFBmins extends Controller
             // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
             // ->where('teams.league_id', 5) // Additional condition on 'league_id'
             ->where('cbbmins.game', 'today') // Additional condition on 'game yday/today'
+            ->where('cbbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
             ->orderBy('cbbmins.Game_Number') // Order by Game_Number
             ->get(); 
         
@@ -144,6 +151,7 @@ class CFBmins extends Controller
                     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
                     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
                     ->where('cbbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+                    ->where('cbbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
                     ->orderBy('cbbmins.Game_Number') // Order by Game_Number
                     ->get(); 
         

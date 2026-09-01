@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Mins Admin — Build Plan</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0e1626;
+    --panel: #16223a;
+    --panel-2: #1c2b47;
+    --line: #2a3c5e;
+    --text: #eaf0fa;
+    --soft: #9fb0cc;
+    --dim: #7189ab;
+    --accent: #FF6B2C;
+    --good: #2fbf71;
+    --warn: #f5b53d;
+    --bad: #ef5b5b;
+    --new: #a97bff;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(180deg, #0b1220 0%, #16223a 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 28px 16px 24px;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  h1 {
+    font-size: clamp(22px, 4.4vw, 36px);
+    line-height: 1.15; margin: 6px 0 10px; font-weight: 800;
+  }
+  .lede { color: var(--soft); font-size: clamp(14px, 2.2vw, 16px); max-width: 74ch; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+  }
+  .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--soft);
+  }
+  .tag.accent { border-color: var(--accent); color: var(--accent); }
+
+  /* ── NAV ── */
+  nav.toc {
+    margin: 22px 0 34px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  }
+  nav.toc h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  nav.toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a {
+    display: flex; align-items: center; min-height: 44px;
+    padding: 8px 12px; border-radius: 9px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600;
+  }
+  nav.toc a:active { border-color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { margin-bottom: 40px; scroll-margin-top: 16px; }
+  h2.sec {
+    font-size: clamp(18px, 3vw, 24px); font-weight: 800;
+    padding-bottom: 8px; margin-bottom: 6px;
+    border-bottom: 2px solid var(--line);
+  }
+  .sec-note { color: var(--soft); font-size: 14px; margin: 10px 0 18px; max-width: 84ch; }
+  p + p { margin-top: 10px; }
+  h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em; background: #0b1220; border: 1px solid var(--line);
+    padding: 1px 5px; border-radius: 5px; color: #cfe0ff;
+    overflow-wrap: anywhere;
+  }
+  strong { color: #fff; }
+
+  /* ── CARD GRID ── */
+  .grid { display: grid; gap: 14px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .card.borrow { border-left-color: var(--good); }
+  .card.build  { border-left-color: var(--new); }
+  .card.watch  { border-left-color: var(--warn); }
+  .card h3 { margin-bottom: 6px; }
+  .card .kicker {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 6px;
+  }
+  .card p, .card li { font-size: 13.5px; color: var(--soft); }
+  .card strong { color: #fff; }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card ul li { padding-left: 14px; position: relative; margin-bottom: 5px; }
+  .card ul li::before { content: '—'; position: absolute; left: 0; color: var(--dim); }
+
+  /* ── FLOW DIAGRAM (no JS, no CDN) ── */
+  .flow { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .lane { margin-bottom: 6px; }
+  .lane-label {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 7px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: 600;
+    min-width: 0; overflow-wrap: anywhere;
+  }
+  .chip.store { border-style: dashed; color: #cfe0ff; }
+  .chip.new { border-color: var(--new); color: #ddc9ff; }
+  .chip.pub { border-color: var(--good); color: #b9f0d1; }
+  .arrow { color: var(--accent); font-size: 16px; line-height: 1; margin: 4px 0 8px; }
+
+  /* ── PHASES ── */
+  .phase {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .phase-head { display: flex; gap: 12px; align-items: flex-start; }
+  .num {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent); color: #10192b;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px;
+  }
+  .phase-title { font-size: 16px; font-weight: 800; }
+  .phase-sub { font-size: 12.5px; color: var(--dim); margin-top: 2px; }
+  .phase ul { list-style: none; margin-top: 12px; }
+  .phase ul li {
+    font-size: 13.5px; color: var(--soft);
+    padding-left: 16px; position: relative; margin-bottom: 7px;
+  }
+  .phase ul li::before {
+    content: ''; position: absolute; left: 0; top: 8px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--line);
+  }
+  .gate {
+    margin-top: 12px; padding: 10px 12px; border-radius: 9px;
+    background: rgba(245,181,61,.09); border: 1px solid rgba(245,181,61,.34);
+    font-size: 13px; color: #f7d79a;
+  }
+
+  /* ── TABLE ── */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  th, td {
+    text-align: left; padding: 10px 12px; font-size: 13.5px;
+    border-bottom: 1px solid var(--line);
+  }
+  th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  td { color: var(--soft); }
+  td strong { color: #fff; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-radius: 12px; padding: 14px 16px; margin-top: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--warn);
+  }
+  .callout.bad { border-left-color: var(--bad); }
+  .callout.good { border-left-color: var(--good); }
+  .callout h3 { color: #fff; }
+  .callout p { font-size: 13.5px; color: var(--soft); }
+
+  footer {
+    border-top: 1px solid var(--line); margin-top: 8px; padding-top: 18px;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  }
+
+  @media (max-width: 480px) {
+    nav.toc ol { flex-direction: column; }
+    nav.toc a { width: 100%; }
+    .phase-head { flex-wrap: wrap; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    .hero { background: none; border-bottom: 2px solid #000; }
+    nav.toc { display: none; }
+    .card, .phase, .flow, .callout, nav.toc { border-color: #999; background: none; }
+    .lede, .sec-note, td, .card p, .card li, .phase ul li { color: #222; }
+    .num { background: #000; color: #fff; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">SportsData Odds · Build Plan</div>
+    <h1>2 Mins Admin — borrowing the MLB 2026 tech</h1>
+    <p class="lede">
+      A modern, API-based admin for the legacy NFL, NBA, CFB and CBB 2 Mins boards. It borrows the
+      MLB 2026 admin mechanics — edit fields, move rows between sections, remove from display, log
+      issues — adds the audit trail that powers a weekly <strong>Analyze</strong> button, carries the
+      golden win-loss ledger forward with real provenance, and then retires the legacy forms.
+    </p>
+    <div class="hero-meta">
+      <span class="tag accent">8 phases</span>
+      <span class="tag">All 4 sports together</span>
+      <span class="tag">Decisions locked</span>
+      <span class="tag">Aug 31, 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#borrow">What we borrow vs build</a></li>
+      <li><a href="#decisions">Decisions locked</a></li>
+      <li><a href="#flow">Data flow</a></li>
+      <li><a href="#constraints">Constraints in the code</a></li>
+      <li><a href="#phases">The 8 phases</a></li>
+      <li><a href="#deferred">Deferred</a></li>
+    </ol>
+  </nav>
+
+  <!-- BORROW VS BUILD -->
+  <section id="borrow">
+    <h2 class="sec">What we borrow, and what has to be built new</h2>
+    <p class="sec-note">
+      The MLB 2026 admin is an <strong>override layer over an engine</strong>. The 2 Mins boards have
+      no engine — those rows are hand-entered already. So we borrow the mechanics and the UX, not the
+      override-merge: the new admin edits the rows directly.
+    </p>
+
+    <div class="grid three">
+      <div class="card borrow">
+        <div class="kicker">Borrowed · exists today</div>
+        <h3>Section management</h3>
+        <p>Edit a row's fields, move it to a different section, and log an issue against it.</p>
+        <ul>
+          <li>Section is just the <code>category</code> string, so a move is a one-column update</li>
+          <li>Issue log mirrors <code>mlb2026_admin_issues</code></li>
+        </ul>
+      </div>
+      <div class="card build">
+        <div class="kicker">New · does not exist anywhere</div>
+        <h3>Analyze button</h3>
+        <p>A weekly review that ranks the quirks you keep correcting, so they can be squashed at the source.</p>
+        <ul>
+          <li>Needs an audit trail first — nothing in the repo records edits</li>
+          <li>Reads history only; it never writes</li>
+        </ul>
+      </div>
+      <div class="card build">
+        <div class="kicker">New · does not exist anywhere</div>
+        <h3>Real hiding &amp; history</h3>
+        <p>A true Hide that removes a row, plus history that survives the nightly rollover.</p>
+        <ul>
+          <li>Today's <code>Ghost</code> only swaps the logo image — it hides nothing</li>
+          <li>Today's rollover hard-deletes yesterday</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECISIONS -->
+  <section id="decisions">
+    <h2 class="sec">Decisions locked</h2>
+    <p class="sec-note">Answered before planning, so these are settled rather than assumed.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Decision</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Which board does the admin control?</strong></td>
+            <td>The legacy per-sport boards — <code>/nfl2mins</code>, <code>/nba2mins</code>, <code>/cfb2mins</code>, <code>/cbb2mins</code> over the <code>nflmins</code> / <code>nbamins</code> / <code>cfbmins</code> / <code>cbbmins</code> tables</td>
+          </tr>
+          <tr>
+            <td><strong>What does Analyze produce?</strong></td>
+            <td>An audit of our own corrections — the teams and sections fixed week after week surface as a ranked list</td>
+          </tr>
+          <tr>
+            <td><strong>Remove from display</strong></td>
+            <td>Both controls, kept separate: a Ghost picker for the image, and an independent Hide toggle that actually removes the row</td>
+          </tr>
+          <tr>
+            <td><strong>The legacy admin forms</strong></td>
+            <td>Retire the looks and the access. Disconnected behind a default-off flag, files kept on disk for manual fallback</td>
+          </tr>
+          <tr>
+            <td><strong>Build order</strong></td>
+            <td>All eight phases straight through, all four sports together — no single-sport pilot</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow">
+    <h2 class="sec">Data flow</h2>
+    <p class="sec-note">
+      One registry-driven service and repository serve all four sports, so nothing is copy-pasted per
+      sport the way the legacy controllers are.
+    </p>
+
+    <div class="flow">
+      <div class="lane">
+        <div class="lane-label">Admin surface</div>
+        <div class="chips">
+          <span class="chip">/twomins-admin · Tailwind + Axios + DataTables</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595;</div>
+
+      <div class="lane">
+        <div class="lane-label">API · thin controllers</div>
+        <div class="chips">
+          <span class="chip">/api/v1/twomins-admin/*</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595;</div>
+
+      <div class="lane">
+        <div class="lane-label">Service &amp; repository</div>
+        <div class="chips">
+          <span class="chip">TwoMinsAdminService</span>
+          <span class="chip">TwoMinsAnalyzeService</span>
+          <span class="chip">TwoMinsAdminRepository</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595;</div>
+
+      <div class="lane">
+        <div class="lane-label">Board tables · edited in place</div>
+        <div class="chips">
+          <span class="chip store">nflmins</span>
+          <span class="chip store">nbamins</span>
+          <span class="chip store">cfbmins</span>
+          <span class="chip store">cbbmins</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595;</div>
+
+      <div class="lane">
+        <div class="lane-label">New stores · history and provenance</div>
+        <div class="chips">
+          <span class="chip new">twomins_admin_audit</span>
+          <span class="chip new">twomins_admin_issues</span>
+          <span class="chip new">twomins_ledger_audit</span>
+          <span class="chip new">twomins_board_snapshots</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595;</div>
+
+      <div class="lane">
+        <div class="lane-label">Golden data · single source of truth</div>
+        <div class="chips">
+          <span class="chip store">alltimes · category = 2minutes</span>
+        </div>
+      </div>
+      <div class="arrow">&#8595;</div>
+
+      <div class="lane">
+        <div class="lane-label">Read by</div>
+        <div class="chips">
+          <span class="chip pub">/nfl2mins /nba2mins /cfb2mins /cbb2mins</span>
+          <span class="chip pub">Y'day boards · visual grade</span>
+          <span class="chip pub">/twominutes_overall · public verify + search</span>
+          <span class="chip">Analyze panel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTRAINTS -->
+  <section id="constraints">
+    <h2 class="sec">Constraints found in the code</h2>
+    <p class="sec-note">
+      These are what the legacy tables actually do today, not what the UI implies. Each one shapes a
+      phase.
+    </p>
+
+    <div class="grid two">
+      <div class="card watch">
+        <h3>No date column</h3>
+        <p>
+          These tables only carry <code>game</code> = <code>today</code> or <code>yesterday</code>.
+          The board date is a string sitting in the <code>type</code> column of a sentinel row
+          (<code>team_id 506</code> for ATS, <code>507</code> for OU). So the Y'day view is a
+          <code>game</code> filter, not a date filter.
+        </p>
+      </div>
+      <div class="card watch">
+        <h3>Sections are just a string</h3>
+        <p>
+          ATS uses <code>The Good</code>, <code>The Bad</code>, <code>The Ugly</code>, <code>Misc</code>;
+          OU uses <code>The Overs</code>, <code>The Unders</code>, <code>Misc_ou</code>. Both boards live
+          in the same table, separated only by that string.
+        </p>
+      </div>
+      <div class="card watch">
+        <h3>Ghost does not hide</h3>
+        <p>
+          <code>status = 'Ghost'</code> swaps the logo for <code>ghost.png</code> and suppresses the
+          nickname. The row stays on the board. A real Hide needs a new flag honoured in the public
+          controllers.
+        </p>
+      </div>
+      <div class="card watch">
+        <h3>Rollover is destructive</h3>
+        <p>
+          <code>setYesterday_*</code> deletes yesterday, promotes today, and re-seeds the sentinel rows.
+          Nothing survives past one day — which is exactly why Analyze needs its own store.
+        </p>
+      </div>
+      <div class="card watch">
+        <h3><code>Game_Number</code> is off-migration</h3>
+        <p>
+          Missing from the <code>nflmins</code>, <code>cfbmins</code> and <code>nbamins</code> migrations,
+          yet present in the models and written by the legacy admin — so it exists in the live database
+          only. Every new migration must be <code>hasColumn</code>-guarded.
+        </p>
+      </div>
+      <div class="card watch">
+        <h3>No odds linkage at all</h3>
+        <p>
+          No <code>rot</code>, no <code>event_id</code>, no join to <code>odds</code> or
+          <code>scores</code> anywhere on these tables. <code>Game_Number</code> is a hand-typed sort
+          key despite its "Game Rotation Number" placeholder.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout bad">
+      <h3>Ledger timestamps exist, but provenance does not</h3>
+      <p>
+        Marc is right that a timestamp is recorded — both <code>alltimes</code> write paths use Eloquent,
+        so <code>created_at</code> and <code>updated_at</code> are maintained. But they are row-level and
+        last-write-only, and <strong>there is no actor column anywhere</strong>: nothing records who
+        entered or changed a figure. So "I add results, I never edit them" is only weakly checkable today
+        by comparing <code>updated_at</code> to <code>created_at</code> — you cannot see who, how many
+        times, or what the previous value was. Phase 5 closes this going forward.
+      </p>
+    </div>
+
+    <div class="callout">
+      <h3>Scope note</h3>
+      <p>
+        <code>mlbmins</code> is excluded. It has a different schema — <code>Category</code> capitalized,
+        <code>Middle_text</code>, no <code>type</code> or <code>the_category</code> — and MLB's current
+        product is <code>/mlb2026</code>.
+      </p>
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <section id="phases">
+    <h2 class="sec">The 8 phases</h2>
+    <p class="sec-note">
+      Run straight through, all four sports together. Two consequences: the registry in Phase 1 has to
+      be right for all four sports on the first pass, and Phase 5 must be proven before Phase 8
+      disconnects anything.
+    </p>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">1</div>
+        <div>
+          <div class="phase-title">Sport registry and schema</div>
+          <div class="phase-sub">One config drives four sports so nothing is copy-pasted</div>
+        </div>
+      </div>
+      <ul>
+        <li><code>config/twomins_admin.php</code> — per sport: table, model, team filters, sentinel ids, ATS and OU section lists, and the sport-only extra columns (<code>nbamins</code> alone has <code>play_on</code>, <code>ytd_date</code>, <code>ytd_win</code>, <code>ytd_loss</code>)</li>
+        <li>Add a <code>hidden</code> boolean to the four board tables</li>
+        <li><code>twomins_admin_audit</code> — action, field, old and new value, section from and to, actor. This is what Analyze reads</li>
+        <li><code>twomins_admin_issues</code> — mirrors the MLB issue log</li>
+        <li><code>twomins_ledger_audit</code> — provenance for the golden win-loss figures</li>
+        <li><code>twomins_board_snapshots</code> — written before a rollover so history survives the delete</li>
+        <li>All migrations <code>hasColumn</code> / <code>hasTable</code> guarded</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">2</div>
+        <div>
+          <div class="phase-title">Service and repository</div>
+          <div class="phase-sub">Registry-driven, so one method serves all four sports</div>
+        </div>
+      </div>
+      <ul>
+        <li><code>TwoMinsAdminRepository</code> — all database access isolated here</li>
+        <li><code>TwoMinsAdminService</code> — bundle assembly plus create, update, move, display and delete</li>
+        <li>Every mutation records old and new per changed field. That is the whole basis of Analyze</li>
+        <li>The win-loss panel reuses the existing, already-clean <code>TwoMinutesService</code> rather than duplicating ledger logic</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">3</div>
+        <div>
+          <div class="phase-title">API</div>
+          <div class="phase-sub">Thin controllers under <code>api/v1/twomins-admin</code>, behind auth + admin</div>
+        </div>
+      </div>
+      <ul>
+        <li><code>GET bundle</code> — rows, panel, issues and meta for a sport, board and day</li>
+        <li><code>POST</code> / <code>PUT</code> / <code>DELETE rows</code></li>
+        <li><code>PUT rows/{id}/section</code> — the move</li>
+        <li><code>PUT rows/{id}/display</code> — Hide and Ghost as independent controls</li>
+        <li><code>POST</code> / <code>DELETE issues</code></li>
+        <li><code>GET</code> / <code>PUT panel</code> — reads and writes the ledger</li>
+        <li><code>GET analyze</code> and <code>POST rollover</code></li>
+        <li>Standard <code>{status, message, data}</code> envelope; FormRequests constrain sport, board, day and section against the registry</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">4</div>
+        <div>
+          <div class="phase-title">Admin page</div>
+          <div class="phase-sub"><code>/twomins-admin</code> — the screen that replaces the old forms</div>
+        </div>
+      </div>
+      <ul>
+        <li>Sport, board (ATS / OU) and day (Today / Y'day) switchers — and unlike the legacy admin, yesterday's rows become editable</li>
+        <li>DataTables with search, sort, pagination and a right-click menu: Edit, Move to section, Hide/Show, Ghost, Log issue, Delete</li>
+        <li>Tailwind only, Axios for everything, Swal toasts, no page reload</li>
+        <li>Responsive to 320px with 44px tap targets. Right-click has no touch equivalent, so every context action also appears in a per-row actions button</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">5</div>
+        <div>
+          <div class="phase-title">Win-loss ledger and provenance</div>
+          <div class="phase-sub">The golden data, carried forward with a real trail</div>
+        </div>
+      </div>
+      <ul>
+        <li>The panel reads and writes <code>alltimes</code> rows with <code>category = '2minutes'</code>, so the ledger stays the single source of truth</li>
+        <li>Every write records actor and old/new value — this is what makes the integrity claim verifiable rather than asserted</li>
+        <li>The Y'day tab stays the visual grade; <code>/twominutes_overall</code> stays the public search-and-verify surface</li>
+        <li>Fix a latent bug: <code>store_twominutes</code> never sets <code>default</code>, a non-nullable column</li>
+      </ul>
+      <div class="gate">
+        Gate: <code>/twominutes_overall</code> is currently the only way results get added, so its editing
+        cannot be disconnected until this phase is live and proven. Phase 5 must land before Phase 8.
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">6</div>
+        <div>
+          <div class="phase-title">Honour Hide on the public boards</div>
+          <div class="phase-sub">Making "remove from the display" actually remove</div>
+        </div>
+      </div>
+      <ul>
+        <li>Filter the new <code>hidden</code> flag out of the sixteen board queries across the NFL, NBA and CFB controllers (CFB also serves CBB)</li>
+        <li>No Blade edits needed, so Ghost keeps behaving exactly as it does now</li>
+        <li>Adjacent bug worth fixing while in there: the Y'day views count <code>'Misc'</code> but their section block compares lowercase <code>'misc'</code>, so Misc rows never render on those pages</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">7</div>
+        <div>
+          <div class="phase-title">Analyze</div>
+          <div class="phase-sub">"What do I keep correcting?" over a selectable window, default 4 weeks</div>
+        </div>
+      </div>
+      <ul>
+        <li>Repeat section moves ranked by team — the same team dragged out of The Good week after week is the quirk to squash</li>
+        <li>Fields corrected most often, per team and overall</li>
+        <li>Teams hidden or ghosted repeatedly</li>
+        <li>Issue-log clusters, grouped by team and section</li>
+        <li>Counts with drill-down to the underlying audit rows. Read-only, no writes</li>
+      </ul>
+      <div class="gate">
+        Because Phase 8 disconnects the old forms, every edit flows through this panel — so the audit is
+        complete rather than partial. That is what makes Analyze trustworthy.
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="num">8</div>
+        <div>
+          <div class="phase-title">Cutover: retire the legacy forms</div>
+          <div class="phase-sub">Retire the looks and the access, keep the golden data</div>
+        </div>
+      </div>
+      <ul>
+        <li>Gate <code>/nba2mins-admin</code>, <code>/sousettings</code>, <code>/nflsettings</code>, <code>/nflsousettings</code>, <code>/cfbsettings</code>, <code>/cbbsettings</code> and their <code>store_*</code>, <code>update_*</code>, <code>delete_*</code>, <code>setghost_*</code> and <code>setYesterday_*</code> companions behind a config flag, default off. Routes are simply not registered, so the URLs 404 rather than redirect</li>
+        <li>Drop them from the admin menu and the sidebar</li>
+        <li>Leave the controller methods and Blade files on disk untouched — flipping the flag brings them back for manual work</li>
+        <li>Keep <code>/twominutes_overall</code> reachable for verification and search; its editing moves into the new panel so ledger writes are audited</li>
+        <li>The public boards are the product and are not touched by this phase</li>
+      </ul>
+      <div class="gate">
+        No data migration is involved. The new admin writes the same tables, so retiring the forms
+        removes only the old UI, never the records.
+      </div>
+    </div>
+  </section>
+
+  <!-- DEFERRED -->
+  <section id="deferred">
+    <h2 class="sec">Deferred, with reasons</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="kicker">Its own job, after this ships</div>
+        <h3>Odds grading of rots or events</h3>
+        <p>
+          There is no rotation or event id on these tables, and no reusable "grade a pick against a
+          line" service anywhere in the repo — the Picks grader is explicitly unported and the only real
+          line math is an over/under parser in a console command. This needs a new column plus a
+          matching strategy against <code>odds</code> and <code>scores</code>.
+        </p>
+      </div>
+      <div class="card">
+        <div class="kicker">Not needed here</div>
+        <h3>Long polling</h3>
+        <p>
+          Nothing on this page needs live scores. It stays where it belongs — the Live Odds Options box
+          and the ODDS pages.
+        </p>
+      </div>
+      <div class="card">
+        <div class="kicker">Say it out loud</div>
+        <h3>Backfilling historical provenance</h3>
+        <p>
+          The audit trails only start recording when they ship. Existing <code>alltimes</code> rows keep
+          their single <code>updated_at</code> and no actor, so past edits cannot be reconstructed. The
+          trail is not retroactive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    SportsData Odds · 2 Mins Admin Build Plan · 8 phases · 11 todos
+  </footer>
+
+</div>
+
+</body>
+</html>

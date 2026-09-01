@@ -257,6 +257,38 @@ Route::middleware('auth')->group(function () {
     });
 });
 
+/*
+| 2 Mins admin — one panel for the NFL, NBA, CFB and CBB boards, replacing the
+| six legacy forms. Borrows the MLB 2026 admin's mechanics, not its data.
+*/
+Route::middleware('auth')->group(function () {
+    Route::get('/twomins-admin', [App\Http\Controllers\TwoMinsAdmin\TwoMinsAdminPageController::class, 'index'])
+        ->name('twomins-admin.index');
+
+    Route::prefix('api/v1/twomins-admin')->name('api.v1.twomins-admin.')->group(function () {
+        $board = App\Http\Controllers\Api\TwoMinsAdmin\TwoMinsAdminBoardController::class;
+
+        Route::get('/', [$board, 'index'])->name('index');
+        Route::post('rows', [$board, 'store'])->name('rows.store');
+        Route::put('rows/{id}', [$board, 'update'])->name('rows.update');
+        Route::put('rows/{id}/section', [$board, 'move'])->name('rows.move');
+        Route::put('rows/{id}/display', [$board, 'display'])->name('rows.display');
+        Route::delete('rows/{id}', [$board, 'destroy'])->name('rows.destroy');
+        Route::post('issues', [$board, 'storeIssue'])->name('issues.store');
+        Route::delete('issues/{id}', [$board, 'destroyIssue'])->name('issues.destroy');
+        Route::put('header', [$board, 'header'])->name('header.update');
+        Route::post('rollover', [$board, 'rollover'])->name('rollover');
+
+        $panel = App\Http\Controllers\Api\TwoMinsAdmin\TwoMinsPanelController::class;
+
+        Route::get('panel', [$panel, 'show'])->name('panel.show');
+        Route::put('panel', [$panel, 'update'])->name('panel.update');
+
+        Route::get('analyze', [App\Http\Controllers\Api\TwoMinsAdmin\TwoMinsAnalyzeController::class, 'show'])
+            ->name('analyze');
+    });
+});
+
 
 Route::get('/nfl2mins', 'NFLmins@index');
 Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
@@ -317,20 +349,37 @@ Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-c
 Route::get('/dashboard', [\App\Http\Controllers\AdminHome\AdminHomePageController::class, 'index'])
     ->name('dashboard')
     ->middleware(['auth', 'admin']);
-Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
-    ->name('nba2mins.index')
-    ->middleware(['auth', 'admin']);
+/*
+| Retired: the legacy 2 Mins admin forms, replaced by /twomins-admin.
+|
+| Off by default, so these URLs 404. The blades stay on disk and the routes come
+| back by setting TWOMINS_LEGACY_FORMS=true if a manual fallback is ever needed.
+| /twominutes_overall is deliberately NOT gated -- it remains the public,
+| searchable confirmation of the win-loss ledger.
+*/
+if (config('twomins_admin.legacy_forms_enabled')) {
+    Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
+        ->name('nba2mins.index')
+        ->middleware(['auth', 'admin']);
+
+    Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
+        Route::get('/sousettings', 'sousettings')->name('sousettings');
+        Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
+        Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
+        Route::get('/cbbsettings', 'cbbsettings')->name('cbbsettings');
+        Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
+        Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
+        Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
+    });
+}
 
 	Route::controller('AuthLoginRegisterController')->group(function() {
 	Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
-    Route::get('/sousettings', 'sousettings')->name('sousettings');
+    // 2 Mins board forms retired above; /mlbsettings is a separate MLB admin.
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
-    Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
-    Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
-    Route::get('/cbbsettings', 'cbbsettings')->name('cbbsettings');
     Route::get('/spotlight_alltime', 'spotlight_alltime')->name('spotlight_alltime');
     Route::get('/twominutes_overall', 'twominutes_overall')->name('twominutes_overall');
     Route::get('/fourcore_football', 'fourcore_football')->name('fourcore_football');
@@ -340,9 +389,6 @@ Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageContro
     Route::get('/sdxperts', 'sdxperts')->name('sdxperts');
     Route::get('/alltime_nba', 'alltime_nba')->name('alltime_nba');
     Route::get('/alltime_mlb', 'alltime_mlb')->name('alltime_mlb');
-    Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
-    Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
-    Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
     Route::get('/change-password', 'showChangePasswordForm')->name('change-password');
     Route::post('/change-password', 'updatePassword')->name('change-password.update');
     Route::post('/logout', 'logout')->name('logout');

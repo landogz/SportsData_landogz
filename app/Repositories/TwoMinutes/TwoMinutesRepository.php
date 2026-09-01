@@ -99,6 +99,79 @@ class TwoMinutesRepository
     }
 
     /**
+     * Totals for one league over a date range, inclusive.
+     *
+     * Passing a null league sums every league, which is what the lobby wants;
+     * the 2 Mins admin passes a league so each board reports its own record.
+     *
+     * @return array{win: int, loss: int, profit: int, days: int}
+     */
+    public function leagueTotals(?string $league, string $from, string $to): array
+    {
+        $query = $this->base()
+            ->whereDate('date', '>=', $from)
+            ->whereDate('date', '<=', $to);
+
+        if ($league !== null) {
+            $query->where('sport_name', $league);
+        }
+
+        $row = $query
+            ->selectRaw('SUM(win) as win, SUM(loss) as loss, SUM(profit) as profit, COUNT(DISTINCT date) as days')
+            ->first();
+
+        return [
+            'win' => (int) ($row->win ?? 0),
+            'loss' => (int) ($row->loss ?? 0),
+            'profit' => (int) ($row->profit ?? 0),
+            'days' => (int) ($row->days ?? 0),
+        ];
+    }
+
+    /**
+     * Season totals for one league.
+     *
+     * @return array{win: int, loss: int, profit: int, days: int}
+     */
+    public function leagueSeasonTotals(?string $league, int $year): array
+    {
+        return $this->leagueTotals($league, "{$year}-01-01", "{$year}-12-31");
+    }
+
+    /**
+     * The ledger row for one league on one day, if it exists.
+     */
+    public function findLeagueDay(?string $league, string $date): ?object
+    {
+        $query = $this->base()->whereDate('date', $date);
+
+        if ($league !== null) {
+            $query->where('sport_name', $league);
+        }
+
+        return $query->first();
+    }
+
+    /**
+     * The newest ledger row for one league, whatever its date.
+     *
+     * The panel only offers Today and Y'day, computed in the app timezone. When
+     * a report is filed against a date outside that pair the panel would
+     * otherwise report "not logged yet", so it uses this to name the day the
+     * league was actually last logged.
+     */
+    public function latestLeagueDay(?string $league): ?object
+    {
+        $query = $this->base()->whereNotNull('date');
+
+        if ($league !== null) {
+            $query->where('sport_name', $league);
+        }
+
+        return $query->orderByDesc('date')->orderByDesc('id')->first();
+    }
+
+    /**
      * Totals for a single report day, summed across leagues.
      *
      * @return array{win: int, loss: int, profit: int}

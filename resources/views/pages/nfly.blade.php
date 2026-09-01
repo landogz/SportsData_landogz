@@ -652,7 +652,7 @@ a:hover{
    </div>
 @endif 
 @foreach ($combinedData as $data)
-        @if ($miscCount > 0 && $data->category == 'misc')  
+        @if ($miscCount > 0 && $data->category == 'Misc')  
         @php
             $image_display = '';
             
