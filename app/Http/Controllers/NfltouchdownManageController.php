@@ -1347,6 +1347,47 @@ $teamStats[$teamName] = $baseQuery
         return view('auth.admin.nfl-ats-results', compact('rows'));
     }
 
+    /**
+     * A stamp the 2026 board polls to find out whether anything has changed.
+     *
+     * The board itself costs about five seconds and 168 queries to build, and
+     * the feed only writes a few times a day - three times on the day this was
+     * written. Polling this instead is one query returning a few bytes, so the
+     * page can check often and only pay for a rebuild when something actually
+     * moved.
+     *
+     * Every table the board reads is covered: miss one and a change in it
+     * would never reach a viewer.
+     */
+    public function nfl2026Version()
+    {
+        return response()
+            ->json(['stamp' => self::nfl2026Stamp()])
+            // A cached response would defeat the whole point.
+            ->header('Cache-Control', 'no-store, max-age=0');
+    }
+
+    /**
+     * The stamp itself, so the page and the endpoint cannot compute it
+     * differently. The page embeds it at render time and the endpoint returns
+     * it on each poll; if the two disagreed, the board would either never
+     * refresh or refresh constantly.
+     */
+    public static function nfl2026Stamp(): string
+    {
+        $row = DB::selectOne('
+            SELECT GREATEST(
+                COALESCE((SELECT MAX(updated_at) FROM odds), 0),
+                COALESCE((SELECT MAX(updated_at) FROM scores), 0),
+                COALESCE((SELECT MAX(updated_at) FROM upcoming_events WHERE league = 1), 0),
+                COALESCE((SELECT MAX(updated_at) FROM team_situational_records WHERE league = 1), 0),
+                COALESCE((SELECT MAX(updated_at) FROM team_quarter_records WHERE league = 1), 0)
+            ) AS stamp
+        ');
+
+        return (string) ($row->stamp ?? '');
+    }
+
     public function nflAtsDivResultsIndex()
     {
         $rows = $this->nflAtsResultsRows();

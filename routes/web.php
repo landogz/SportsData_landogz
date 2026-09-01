@@ -148,6 +148,8 @@ Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
 Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
 Route::get('/nfltouchdown2025', 'nfltouchdownController@index2025_reg');
 Route::get('/nfltouchdown2026', [NfltouchdownManageController::class, 'index2026']);
+// Polled by the board to spot new data without rebuilding the whole page.
+Route::get('/nfltouchdown2026/version', [NfltouchdownManageController::class, 'nfl2026Version'])->name('nfl2026.version');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');
 
 // Redirect old URL to new URL

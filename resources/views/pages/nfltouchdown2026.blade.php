@@ -1099,4 +1099,87 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="{{ asset('js/modules/nfl-touchdown/division-nav.js') }}?v=1"></script>
 <script src="{{ asset('js/modules/nfl-touchdown/page-mode.js') }}?v=1"></script>
 
+{{--
+  Live data watch.
+
+  The board costs about five seconds and 168 queries to build, and the feed
+  writes a few times a day, so it is not worth rebuilding on a timer. This
+  polls a stamp endpoint instead - one query, about thirty bytes - and only
+  acts when something has actually changed.
+
+  A change while the tab is in the background reloads straight away, so the
+  board is current when you come back to it. A change while you are looking at
+  it offers a refresh rather than pulling the page out from under you: the
+  reload is slow and would reset the G1/G2/G3 tabs and your scroll position.
+--}}
+<style>
+  .nfl-live-banner{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);
+    z-index:2000;display:flex;align-items:center;gap:14px;
+    padding:11px 16px;border-radius:10px;
+    background:#0b2545;color:#fff;
+    font:600 14px/1.2 Inter,Arial,sans-serif;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);
+    transition:transform .28s ease;
+  }
+  .nfl-live-banner.is-up{transform:translateX(-50%) translateY(0);}
+  .nfl-live-banner button{
+    appearance:none;border:0;cursor:pointer;
+    padding:7px 14px;border-radius:7px;
+    background:#FF6B2C;color:#fff;font:700 13px/1 Inter,Arial,sans-serif;
+    /* Comfortable tap target on a phone. */
+    min-height:34px;
+  }
+  .nfl-live-banner button:hover{background:#e85c1f;}
+</style>
+
+<div class="nfl-live-banner" id="nflLiveBanner" role="status" aria-live="polite">
+  <span>New odds and scores are in.</span>
+  <button type="button" id="nflLiveRefresh">Refresh</button>
+</div>
+
+<script>
+(function () {
+    const URL_ = @json(route('nfl2026.version'));
+    // The stamp this HTML was built from, computed by the same method the
+    // endpoint uses so the two cannot disagree.
+    let seen = @json(\App\Http\Controllers\NfltouchdownManageController::nfl2026Stamp());
+
+    const EVERY_MS = 45000;
+    const banner = document.getElementById('nflLiveBanner');
+    let stopped = false;
+
+    document.getElementById('nflLiveRefresh')?.addEventListener('click', () => location.reload());
+
+    async function check() {
+        if (stopped) { return; }
+        try {
+            const res = await fetch(URL_, {
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                cache: 'no-store',
+            });
+            if (! res.ok) { return; }
+
+            const { stamp } = await res.json();
+            if (! stamp || stamp === seen) { return; }
+
+            seen = stamp;
+            if (document.hidden) {
+                // Nobody is looking - just be current when they return.
+                stopped = true;
+                location.reload();
+            } else {
+                banner.classList.add('is-up');
+            }
+        } catch (e) {
+            // A failed check is not worth reporting; the next one will do.
+        }
+    }
+
+    setInterval(check, EVERY_MS);
+    // Coming back to the tab is exactly when a stale board is most obvious.
+    document.addEventListener('visibilitychange', () => { if (! document.hidden) { check(); } });
+})();
+</script>
+
 @endsection
