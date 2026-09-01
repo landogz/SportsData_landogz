@@ -1451,4 +1451,190 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+{{--
+  Live data watch. Mirrors the NFL 2026 board.
+
+  This page costs about a second and 717 queries to build, so it is not worth
+  rebuilding on a timer. It polls a stamp instead - one query, about thirty
+  bytes - and when that moves it fetches its own HTML in the background and
+  swaps only the cards whose markup actually differs. Cards that did not
+  change keep whatever tab the reader had open.
+
+  Kept inline rather than shared with the NFL board because a new file under
+  public/js cannot currently be created by the deploy user. Once that is
+  fixed, the two should become one module.
+--}}
+<style>
+  .cfb-live-banner{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);
+    z-index:2000;display:flex;align-items:center;gap:14px;
+    padding:11px 16px;border-radius:10px;
+    background:#7a1420;color:#fff;
+    font:600 14px/1.2 Inter,Arial,sans-serif;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);
+    transition:transform .28s ease;
+  }
+  .cfb-live-banner.is-up{transform:translateX(-50%) translateY(0);}
+  .cfb-live-banner button{
+    appearance:none;border:0;cursor:pointer;
+    padding:7px 14px;border-radius:7px;
+    background:#f0a500;color:#3a2600;font:700 13px/1 Inter,Arial,sans-serif;
+    min-height:34px;
+  }
+  .cfb-live-banner button:hover{background:#d99400;}
+</style>
+
+<div class="cfb-live-banner" id="cfbLiveBanner" role="status" aria-live="polite">
+  <span id="cfbLiveText">New odds and scores are in.</span>
+  <button type="button" id="cfbLiveRefresh" hidden>Refresh</button>
+</div>
+
+<script>
+(function () {
+    const URL_ = @json(route('cfb2026.version'));
+    // Built by the same method the endpoint uses, so the two cannot disagree.
+    let seen = @json(\App\Http\Controllers\cfbtouchdownController::cfb2026Stamp());
+
+    const EVERY_MS = 45000;
+    const banner = document.getElementById('cfbLiveBanner');
+    const bannerText = document.getElementById('cfbLiveText');
+    const refreshBtn = document.getElementById('cfbLiveRefresh');
+    let busy = false;
+
+    refreshBtn.addEventListener('click', () => location.reload());
+
+    function toast(message, offerReload) {
+        bannerText.textContent = message;
+        refreshBtn.hidden = ! offerReload;
+        banner.classList.add('is-up');
+        if (! offerReload) {
+            setTimeout(() => banner.classList.remove('is-up'), 3200);
+        }
+    }
+
+    /** A card's team, read off the first tagged element inside it. */
+    function keyOf(bundle) {
+        return bundle.querySelector('[data-cfb-team-card]')?.dataset.cfbTeamCard || null;
+    }
+
+    /** Which of the G1/G2/G3 tabs is showing, so a swap can put it back. */
+    function activeTab(bundle) {
+        const tabs = [...bundle.querySelectorAll('[onclick^="toggleColumns"]')];
+        const i = tabs.findIndex(t => t.classList.contains('is-active'));
+
+        return i < 0 ? 0 : i;
+    }
+
+    /**
+     * Put a swapped card's tab strip back the way the reader left it.
+     *
+     * The strip's own click handling is delegated on document, so it keeps
+     * working across a swap - but two things do not survive one. The open tab
+     * resets to the server default, and the schedule table's paging is set up
+     * once on DOMContentLoaded, so a fresh table would show every row at once
+     * with the wrong dots. Clicking the tab also re-triggers the weather fetch
+     * for that panel, which is loaded on demand rather than rendered.
+     */
+    function restorePanel(bundle, gtKey) {
+        if (gtKey) {
+            bundle.querySelector('.gt-tab[data-gt-tab="' + gtKey + '"]')?.click();
+        }
+        if (typeof gtRenderPage === 'function') {
+            bundle.querySelectorAll('.gt-sched[data-gt-page-size]')
+                .forEach(table => gtRenderPage(table, 0));
+        }
+    }
+
+    /**
+     * Replace only the cards whose markup actually differs. With 132 cards on
+     * this page, swapping them all would throw away the open tab on every one
+     * of them for the sake of the handful that moved.
+     */
+    function applyCards(doc) {
+        const incoming = new Map();
+        doc.querySelectorAll('.cfb-team-bundle').forEach(b => {
+            const k = keyOf(b);
+            if (k) { incoming.set(k, b); }
+        });
+
+        let changed = 0;
+
+        document.querySelectorAll('.cfb-team-bundle').forEach(mine => {
+            const fresh = incoming.get(keyOf(mine));
+            if (! fresh) { return; }
+
+            // The card's own <script> blocks defined their toggle function on
+            // first load and are already global.
+            fresh.querySelectorAll('script').forEach(s => s.remove());
+
+            if (fresh.innerHTML === mine.innerHTML) { return; }
+
+            const tab = activeTab(mine);
+            // Which of Weather | Injuries | Synopsis | Live Odds | Schedule
+            // the reader had open. Fresh markup always arrives on the server's
+            // default, so without this a card update would bounce them back to
+            // Live Odds mid-read.
+            const gtKey = mine.querySelector('.gt-tab.is-active')?.getAttribute('data-gt-tab') || null;
+
+            mine.innerHTML = fresh.innerHTML;
+
+            // Clicking runs the card's existing handler, which restores the
+            // tab and re-applies the show/hide the fresh markup lacks.
+            const tabs = mine.querySelectorAll('[onclick^="toggleColumns"]');
+            (tabs[tab] || tabs[0])?.click();
+
+            restorePanel(mine, gtKey);
+            changed++;
+        });
+
+        return changed;
+    }
+
+    async function refreshBoard() {
+        const res = await fetch(window.location.href, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            cache: 'no-store',
+        });
+        if (! res.ok) { throw new Error('board fetch ' + res.status); }
+
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        if (! doc.querySelector('.cfb-team-bundle')) { throw new Error('no cards in response'); }
+
+        return applyCards(doc);
+    }
+
+    async function check() {
+        if (busy) { return; }
+        try {
+            const res = await fetch(URL_, {
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                cache: 'no-store',
+            });
+            if (! res.ok) { return; }
+
+            const { stamp } = await res.json();
+            if (! stamp || stamp === seen) { return; }
+
+            busy = true;
+            const changed = await refreshBoard();
+            seen = stamp;
+
+            if (changed > 0) {
+                toast(changed === 1 ? '1 card updated' : changed + ' cards updated', false);
+            }
+        } catch (e) {
+            // Rebuilding in place failed - say so, rather than leaving the
+            // reader on a board that is quietly out of date.
+            toast('New data is in, but the board could not update itself.', true);
+        } finally {
+            busy = false;
+        }
+    }
+
+    setInterval(check, EVERY_MS);
+    // Coming back to the tab is exactly when a stale board is most obvious.
+    document.addEventListener('visibilitychange', () => { if (! document.hidden) { check(); } });
+})();
+</script>
+
 @endsection

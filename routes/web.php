@@ -148,6 +148,8 @@ Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
 Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
 Route::get('/nfltouchdown2025', 'nfltouchdownController@index2025_reg');
 Route::get('/nfltouchdown2026', [NfltouchdownManageController::class, 'index2026']);
+// Polled by the board to spot new data without rebuilding the whole page.
+Route::get('/nfltouchdown2026/version', [NfltouchdownManageController::class, 'nfl2026Version'])->name('nfl2026.version');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');
 
 // Redirect old URL to new URL
@@ -751,6 +753,8 @@ Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 Route::get('/cfbplayoffs2024', 'cfbtouchdownController@index2024');
 Route::get('/cfbplayoffs2025', 'cfbtouchdownController@index2025');
 Route::get('/cfbplayoffs2026', 'cfbtouchdownController@index2026');
+// Polled by the board to spot new data without rebuilding the whole page.
+Route::get('/cfbplayoffs2026/version', 'cfbtouchdownController@cfb2026Version')->name('cfb2026.version');
 
 // One-time: run the pending migration + schedule fill-in + revenge flag
 // computation for NFL/CFB 2026 on a server with no CLI access.
