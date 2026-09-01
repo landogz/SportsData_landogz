@@ -1134,8 +1134,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </style>
 
 <div class="nfl-live-banner" id="nflLiveBanner" role="status" aria-live="polite">
-  <span>New odds and scores are in.</span>
-  <button type="button" id="nflLiveRefresh">Refresh</button>
+  <span id="nflLiveText">New odds and scores are in.</span>
+  <button type="button" id="nflLiveRefresh" hidden>Refresh</button>
 </div>
 
 <script>
@@ -1147,12 +1147,90 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const EVERY_MS = 45000;
     const banner = document.getElementById('nflLiveBanner');
-    let stopped = false;
+    const bannerText = document.getElementById('nflLiveText');
+    const refreshBtn = document.getElementById('nflLiveRefresh');
+    let busy = false;
 
-    document.getElementById('nflLiveRefresh')?.addEventListener('click', () => location.reload());
+    refreshBtn.addEventListener('click', () => location.reload());
+
+    function toast(message, offerReload) {
+        bannerText.textContent = message;
+        refreshBtn.hidden = ! offerReload;
+        banner.classList.add('is-up');
+        if (! offerReload) {
+            setTimeout(() => banner.classList.remove('is-up'), 3200);
+        }
+    }
+
+    /** A card's team, read off the first tagged element inside it. */
+    function keyOf(bundle) {
+        return bundle.querySelector('[data-nfl-team-card]')?.dataset.nflTeamCard || null;
+    }
+
+    /** Which of the G1/G2/G3 tabs is showing, so a swap can put it back. */
+    function activeTab(bundle) {
+        const tabs = [...bundle.querySelectorAll('[onclick^="toggleColumns"]')];
+        const i = tabs.findIndex(t => t.classList.contains('is-active'));
+
+        return i < 0 ? 0 : i;
+    }
+
+    /**
+     * Replace only the cards whose markup actually differs.
+     *
+     * Swapping all thirty-two would throw away the open tab on cards that did
+     * not change, and most updates touch a handful of games. Comparing first
+     * keeps the disturbance to the cards that genuinely moved.
+     */
+    function applyCards(doc) {
+        const incoming = new Map();
+        doc.querySelectorAll('.nfl-team-bundle').forEach(b => {
+            const k = keyOf(b);
+            if (k) { incoming.set(k, b); }
+        });
+
+        let changed = 0;
+
+        document.querySelectorAll('.nfl-team-bundle').forEach(mine => {
+            const fresh = incoming.get(keyOf(mine));
+            if (! fresh) { return; }
+
+            // The card's own <script> blocks defined their toggle function on
+            // first load and are already global; re-inserting them as inert
+            // text would only add noise.
+            fresh.querySelectorAll('script').forEach(s => s.remove());
+
+            if (fresh.innerHTML === mine.innerHTML) { return; }
+
+            const tab = activeTab(mine);
+            mine.innerHTML = fresh.innerHTML;
+
+            // Clicking runs the card's existing handler, which both restores
+            // the tab and re-applies the show/hide the fresh markup lacks.
+            const tabs = mine.querySelectorAll('[onclick^="toggleColumns"]');
+            (tabs[tab] || tabs[0])?.click();
+
+            changed++;
+        });
+
+        return changed;
+    }
+
+    async function refreshBoard() {
+        const res = await fetch(window.location.href, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            cache: 'no-store',
+        });
+        if (! res.ok) { throw new Error('board fetch ' + res.status); }
+
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        if (! doc.querySelector('.nfl-team-bundle')) { throw new Error('no cards in response'); }
+
+        return applyCards(doc);
+    }
 
     async function check() {
-        if (stopped) { return; }
+        if (busy) { return; }
         try {
             const res = await fetch(URL_, {
                 headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
@@ -1163,16 +1241,19 @@ document.addEventListener('DOMContentLoaded', function () {
             const { stamp } = await res.json();
             if (! stamp || stamp === seen) { return; }
 
+            busy = true;
+            const changed = await refreshBoard();
             seen = stamp;
-            if (document.hidden) {
-                // Nobody is looking - just be current when they return.
-                stopped = true;
-                location.reload();
-            } else {
-                banner.classList.add('is-up');
+
+            if (changed > 0) {
+                toast(changed === 1 ? '1 card updated' : changed + ' cards updated', false);
             }
         } catch (e) {
-            // A failed check is not worth reporting; the next one will do.
+            // Rebuilding in place failed - say so and let the reader reload,
+            // rather than leaving them on a board that is quietly out of date.
+            toast('New data is in, but the board could not update itself.', true);
+        } finally {
+            busy = false;
         }
     }
 
