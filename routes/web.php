@@ -265,6 +265,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/twomins-admin', [App\Http\Controllers\TwoMinsAdmin\TwoMinsAdminPageController::class, 'index'])
         ->name('twomins-admin.index');
 
+    Route::get('/twominutes_overall', [App\Http\Controllers\TwoMinutesOverall\TwoMinutesOverallPageController::class, 'index'])
+        ->name('twominutes_overall');
+
     Route::prefix('api/v1/twomins-admin')->name('api.v1.twomins-admin.')->group(function () {
         $board = App\Http\Controllers\Api\TwoMinsAdmin\TwoMinsAdminBoardController::class;
 
@@ -286,6 +289,18 @@ Route::middleware('auth')->group(function () {
 
         Route::get('analyze', [App\Http\Controllers\Api\TwoMinsAdmin\TwoMinsAnalyzeController::class, 'show'])
             ->name('analyze');
+    });
+
+    Route::prefix('api/v1/twominutes-overall')->name('api.v1.twominutes-overall.')->group(function () {
+        $ledger = App\Http\Controllers\Api\TwoMinutesOverall\TwoMinutesOverallController::class;
+
+        Route::get('/', [$ledger, 'index'])->name('index');
+        Route::get('/default-sport', [$ledger, 'defaultSport'])->name('default-sport.show');
+        Route::put('/default-sport', [$ledger, 'saveDefaultSport'])->name('default-sport.update');
+        Route::post('/', [$ledger, 'store'])->name('store');
+        Route::get('/{id}', [$ledger, 'show'])->name('show')->whereNumber('id');
+        Route::put('/{id}', [$ledger, 'update'])->name('update')->whereNumber('id');
+        Route::delete('/{id}', [$ledger, 'destroy'])->name('destroy')->whereNumber('id');
     });
 });
 
@@ -381,7 +396,6 @@ if (config('twomins_admin.legacy_forms_enabled')) {
     // 2 Mins board forms retired above; /mlbsettings is a separate MLB admin.
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/spotlight_alltime', 'spotlight_alltime')->name('spotlight_alltime');
-    Route::get('/twominutes_overall', 'twominutes_overall')->name('twominutes_overall');
     Route::get('/fourcore_football', 'fourcore_football')->name('fourcore_football');
     Route::get('/fourcore_nba', 'fourcore_nba')->name('fourcore_nba');
     Route::get('/fourcore_wnba', 'fourcore_wnba')->name('fourcore_wnba');
