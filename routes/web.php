@@ -94,6 +94,8 @@ Route::get('/qualifications','HomeController@quality')->name('quality');
 Route::get('/odds', 'OddsController@index')->name('odds.index');
 Route::get('/finalscore', 'OddsController@index_finals');
 Route::match(['get', 'post'], '/odds/get-odds', 'OddsController@getOddsData');
+// Polled by the odds board to spot new prices without re-running getOddsData.
+Route::get('/odds/version', 'OddsController@oddsVersion')->name('odds.version');
 
 Route::get('/results', 'ResultsController@index');
 

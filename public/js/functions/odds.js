@@ -698,3 +698,79 @@ btn.removeClass('sticky');
 }
 });
        
+/* ---------------------------------------------------------------------------
+ * Live board.
+ *
+ * getOddsData costs about 160ms and returns 315KB, and the feed writes in
+ * bursts rather than continuously, so re-running it on a timer would spend
+ * that on every viewer for nothing most of the time. Poll a stamp instead -
+ * one query, a few bytes - and only reload the board when it moves.
+ *
+ * The reload reuses whatever parameters produced what is on screen, captured
+ * from the last successful request rather than re-derived, so the reader's
+ * sport and Yesterday/Today/Tomorrow choice survives.
+ * ------------------------------------------------------------------------- */
+(function ($) {
+    'use strict';
+
+    var VERSION_URL = '/odds/version';
+    var ODDS_URL = 'odds/get-odds';
+    var EVERY_MS = 30000;
+
+    var lastParams = null;   // exactly what the last board request sent
+    var seen = null;         // stamp the board on screen was built from
+    var busy = false;
+
+    // Every board load goes through the same URL, so one hook records the
+    // parameters without touching the three call sites that use them.
+    $(document).ajaxSuccess(function (event, xhr, settings) {
+        if (settings && typeof settings.url === 'string' && settings.url.indexOf(ODDS_URL) !== -1) {
+            lastParams = settings.data || null;
+        }
+    });
+
+    function reload() {
+        if (lastParams === null) { return; }
+
+        busy = true;
+        $.ajax({
+            url: ODDS_URL,
+            type: 'POST',
+            data: lastParams,
+            success: function (response) {
+                $('#odds-details').html(response);
+                // The board's own styling pass, same as every other load.
+                if (typeof styleScoreCards === 'function') { styleScoreCards(); }
+            },
+            complete: function () { busy = false; }
+        });
+    }
+
+    function check() {
+        if (busy) { return; }
+
+        $.ajax({
+            url: VERSION_URL,
+            type: 'GET',
+            cache: false,
+            dataType: 'json',
+            success: function (data) {
+                if (!data || !data.stamp) { return; }
+                if (seen === null) { seen = data.stamp; return; }
+                if (data.stamp === seen) { return; }
+
+                seen = data.stamp;
+                reload();
+            }
+            // A failed check needs no handling; the next one will do.
+        });
+    }
+
+    $(function () {
+        setInterval(check, EVERY_MS);
+        // Returning to the tab is when a stale board is most obvious.
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) { check(); }
+        });
+    });
+})(jQuery);

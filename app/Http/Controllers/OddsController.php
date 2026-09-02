@@ -1689,6 +1689,41 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
 
 
 
+    /**
+     * A stamp the odds board polls to find out whether anything has moved.
+     *
+     * getOddsData costs about 160ms and returns 315KB, so re-running it on a
+     * timer would spend that on every viewer regardless of whether a price
+     * changed. This is one query returning a few bytes, cheap enough to check
+     * often.
+     *
+     * Covers every table that query reads and that the feed writes. scores is
+     * in there because a score changing mid-game changes the board even when
+     * no price moves.
+     */
+    public function oddsVersion()
+    {
+        return response()
+            ->json(['stamp' => self::oddsStamp()])
+            // A cached response would defeat the whole point.
+            ->header('Cache-Control', 'no-store, max-age=0');
+    }
+
+    /** Shared so the page and the endpoint cannot compute it differently. */
+    public static function oddsStamp(): string
+    {
+        $row = \Illuminate\Support\Facades\DB::selectOne('
+            SELECT GREATEST(
+                COALESCE((SELECT MAX(updated_at) FROM odds), 0),
+                COALESCE((SELECT MAX(updated_at) FROM scores), 0),
+                COALESCE((SELECT MAX(updated_at) FROM open_odds), 0),
+                COALESCE((SELECT MAX(updated_at) FROM last_hour), 0)
+            ) AS stamp
+        ');
+
+        return (string) ($row->stamp ?? '');
+    }
+
     public function getOddsData(Request $request){
 
         $currentDate = Carbon::now('America/New_York');
