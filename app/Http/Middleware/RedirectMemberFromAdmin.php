@@ -31,6 +31,8 @@ class RedirectMemberFromAdmin
         'cbbsousettings',
         'spotlight_alltime',
         'twominutes_overall',
+        'twomins-admin',
+        'api/v1/twomins-admin',
         'fourcore_football',
         'fourcore_nba',
         'fourcore_wnba',

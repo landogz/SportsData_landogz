@@ -20,6 +20,7 @@ class NBAmins extends Controller
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
     ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+    ->where('nbamins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
     ->orderBy('nbamins.Game_Number') // Order by Game_Number
     ->get(); 
 
@@ -36,6 +37,7 @@ class NBAmins extends Controller
         // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
         // ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->where('nbamins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
         ->orderBy('nbamins.Game_Number') // Order by Game_Number
         ->get(); 
 
@@ -52,6 +54,7 @@ class NBAmins extends Controller
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
     ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+    ->where('nbamins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
     ->orderBy('nbamins.Game_Number') // Order by Game_Number
     ->get(); 
 
@@ -68,6 +71,7 @@ class NBAmins extends Controller
             // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
             // ->where('teams.league_id', 5) // Additional condition on 'league_id'
             ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->where('nbamins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
             ->orderBy('nbamins.Game_Number') // Order by Game_Number
             ->get(); 
 

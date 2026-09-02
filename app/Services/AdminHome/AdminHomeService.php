@@ -228,7 +228,7 @@ class AdminHomeService
             ['label' => '4D Ingest', 'route' => 'twominutes-4d.index', 'icon' => 'bi-upload', 'primary' => true],
             ['label' => 'Email Sender', 'route' => 'email-sender.index', 'icon' => 'bi-send', 'primary' => false],
             ['label' => 'MLB 2026 Admin', 'route' => 'mlb2026.admin', 'icon' => 'bi-graph-up', 'primary' => false],
-            ['label' => 'NBA2Mins Admin', 'route' => 'nba2mins.index', 'icon' => 'bi-trophy', 'primary' => false],
+            ['label' => '2 Mins Admin', 'route' => 'twomins-admin.index', 'icon' => 'bi-trophy', 'primary' => false],
         ];
 
         $out = [];

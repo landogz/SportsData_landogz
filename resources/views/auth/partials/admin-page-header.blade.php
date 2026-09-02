@@ -4,17 +4,19 @@
   @param string $title
   @param string|null $subtitle
   @param array $crumbs  list of ['label' => string, 'url' => ?string]
+  @param string|null $variant  e.g. 'light' for neutral SaaS header
 --}}
 @php
   $title = $title ?? 'Page';
   $subtitle = $subtitle ?? null;
+  $variant = $variant ?? null;
   $crumbs = $crumbs ?? [
       ['label' => 'Dashboard', 'url' => route('dashboard')],
       ['label' => $title],
   ];
   $last = count($crumbs) - 1;
 @endphp
-<div class="admin-page-header">
+<div class="admin-page-header{{ $variant ? ' is-' . $variant : '' }}">
   <div class="container-fluid px-3 px-md-4">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">

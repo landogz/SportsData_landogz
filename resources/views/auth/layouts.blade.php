@@ -87,14 +87,15 @@
     }
 
     .sidebar-nav .nav-link.active {
-        background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
-        color: white;
-        border-left-color: #0056b3;
-        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-left-color: #2563eb;
+        box-shadow: none;
+        font-weight: 600;
     }
 
     .sidebar-nav .nav-link.active i {
-        color: white;
+        color: #2563eb;
     }
 
     /* Collapsible Menu Items */
@@ -146,15 +147,15 @@
     }
 
     .nav-content .nav-link.active {
-        background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
-        color: white !important;
-        border-left-color: #0056b3;
+        background: #eff6ff;
+        color: #1d4ed8 !important;
+        border-left-color: #2563eb;
         font-weight: 600;
-        box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+        box-shadow: none;
     }
 
     .nav-content .nav-link.active i {
-        color: white !important;
+        color: #2563eb !important;
     }
 
     /* Smooth Collapse Animation */
@@ -357,18 +358,22 @@
         border-color: #e9ecef;
     }
 
-    /* Active Page Indicator */
+    /* Active Page Indicator — soft tint; must match .nav-link.active so submenu
+       text stays readable (no solid blue block + dark text). */
+    .sidebar-nav .nav-link.active,
     .sidebar-nav .nav-link[href="{{ request()->url() }}"],
     .sidebar-nav .nav-link[href="{{ request()->fullUrl() }}"] {
-        background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
-        color: white;
-        border-left-color: #0056b3;
-        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        background: #eff6ff !important;
+        color: #1d4ed8 !important;
+        border-left-color: #2563eb !important;
+        box-shadow: none !important;
+        font-weight: 600;
     }
 
+    .sidebar-nav .nav-link.active i,
     .sidebar-nav .nav-link[href="{{ request()->url() }}"] i,
     .sidebar-nav .nav-link[href="{{ request()->fullUrl() }}"] i {
-        color: white;
+        color: #2563eb !important;
     }
 
     /* Responsive adjustments */
@@ -467,18 +472,6 @@
 
     <ul class="sidebar-nav" id="sidebar-nav">
 
-      <!-- <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('dashboard') }}">
-          <i class="bi bi-grid"></i>
-          <span>NBA2Mins</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('sousettings') }}">
-          <i class="bi bi-card-list"></i>
-          <span>NBA2MinsSou</span>
-        </a>
-      </li> -->
       @if(auth()->check() && auth()->user()->privilege != 'User')
       <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('dashboard') }}">
@@ -487,35 +480,17 @@
         </a>
       </li>
       <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('twomins-admin.index') }}">
+          <i class="bi bi-grid-3x3-gap"></i>
+          <span>2 Mins Admin</span>
+        </a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-nba" data-bs-toggle="collapse" href="#" aria-expanded="false">
           <i class="bi bi-layout-text-window-reverse"></i><span>NBA</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-nba" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
-          <li>
-            <a class="nav-link collapsed" href="{{ route('nba2mins.index') }}">
-              <i class="bi bi-grid"></i>
-              <span>NBA2Mins</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link collapsed" href="{{ route('sousettings') }}">
-              <i class="bi bi-card-list"></i>
-              <span>NBA2MinsSou</span>
-            </a>
-          </li>
-
-          <li>
-            <a class="nav-link collapsed" href="{{ route('cbbsettings') }}">
-              <i class="bi bi-card-list"></i>
-              <span>CBB2Mins</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link collapsed" href="{{ route('cbbsousettings') }}">
-              <i class="bi bi-card-list"></i>
-              <span>CBB2MinsSou</span>
-            </a>
-          </li>
+          {{-- NBA and CBB board forms retired — use 2 Mins Admin. --}}
           <li>
             <a class="nav-link collapsed" href="{{ route('nba4') }}">
               <i class="bi bi-card-list"></i>
@@ -576,19 +551,7 @@
           <i class="bi bi-layout-text-window-reverse"></i><span>NFL</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-NFL" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
-          <li>
-            <a class="nav-link collapsed" href="{{ route('nflsettings') }}">
-              <i class="bi bi-card-list"></i>
-              <span>NFL2Mins</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link collapsed" href="{{ route('nflsousettings') }}">
-              <i class="bi bi-card-list"></i>
-              <span>NFL2MinsSou</span>
-            </a>
-          </li>
-
+          {{-- NFL board forms retired — use 2 Mins Admin. --}}
           <li>
             <a class="nav-link collapsed" href="{{ route('nfl4') }}">
               <i class="bi bi-card-list"></i>
@@ -642,36 +605,13 @@
       </li>
 
 
-      <!-- <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('nflsettings') }}">
-          <i class="bi bi-card-list"></i>
-          <span>NFL2Mins</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('nflsousettings') }}">
-          <i class="bi bi-card-list"></i>
-          <span>NFL2MinsSou</span>
-        </a>
-      </li> -->
 
       <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('cfbTop24') ? '' : 'collapsed' }}" data-bs-target="#tables-CFB" data-bs-toggle="collapse" href="#" aria-expanded="{{ request()->routeIs('cfbTop24') ? 'true' : 'false' }}">
           <i class="bi bi-layout-text-window-reverse"></i><span>CFB</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-CFB" class="nav-content collapse {{ request()->routeIs('cfbTop24') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
-          <li>
-            <a class="nav-link collapsed" href="{{ route('cfbsettings') }}">
-              <i class="bi bi-card-list"></i>
-              <span>CFB2Mins</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link collapsed" href="{{ route('cfbsousettings') }}">
-              <i class="bi bi-card-list"></i>
-              <span>CFB2MinsSou</span>
-            </a>
-          </li>
+          {{-- CFB board forms retired — use 2 Mins Admin. --}}
           <li>
             <a class="nav-link collapsed" href="{{ route('cfb4') }}">
               <i class="bi bi-card-list"></i>
@@ -736,18 +676,6 @@
         </ul>
       </li>
 
-      <!-- <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('cfbsettings') }}">
-          <i class="bi bi-card-list"></i>
-          <span>CFB2Mins</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link collapsed" href="{{ route('cfbsousettings') }}">
-          <i class="bi bi-card-list"></i>
-          <span>CFB2MinsSou</span>
-        </a>
-      </li> -->
 
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-all" data-bs-toggle="collapse" href="#" aria-expanded="false">

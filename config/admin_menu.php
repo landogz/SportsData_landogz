@@ -30,14 +30,26 @@ return [
             ],
         ],
         [
+            // Spans all four sports, so it sits on its own rather than under one.
+            'key' => 'twomins',
+            'label' => '2 MINS',
+            'icon' => 'bi-clock-history',
+            'items' => [
+                [
+                    'label' => '2 Mins Admin',
+                    'route' => 'twomins-admin.index',
+                    'icon' => 'bi-grid-3x3-gap',
+                    'keywords' => ['2mins', '2 mins', 'admin', 'board', 'nfl', 'nba', 'cfb', 'cbb', 'sections', 'analyze'],
+                ],
+            ],
+        ],
+        [
             'key' => 'nba',
             'label' => 'NBA',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                ['label' => 'NBA2Mins', 'route' => 'nba2mins.index', 'icon' => 'bi-grid', 'keywords' => ['nba', '2mins']],
-                ['label' => 'NBA2MinsSou', 'route' => 'sousettings', 'icon' => 'bi-card-list', 'keywords' => ['nba', 'sou']],
-                ['label' => 'CBB2Mins', 'route' => 'cbbsettings', 'icon' => 'bi-card-list', 'keywords' => ['cbb', '2mins']],
-                ['label' => 'CBB2MinsSou', 'route' => 'cbbsousettings', 'icon' => 'bi-card-list', 'keywords' => ['cbb', 'sou']],
+                // NBA2Mins / NBA2MinsSou / CBB2Mins / CBB2MinsSou retired —
+                // all four now live in 2 Mins Admin.
                 ['label' => 'NBA 4 Core', 'route' => 'nba4', 'icon' => 'bi-card-list', 'keywords' => ['nba', '4core', '4 core']],
                 ['label' => 'WBA 4 Core', 'route' => 'wnba4', 'icon' => 'bi-card-list', 'keywords' => ['wnba', 'wba', '4core']],
                 ['label' => 'CBB 4 Core', 'route' => 'cbb4', 'icon' => 'bi-card-list', 'keywords' => ['cbb', '4core']],
@@ -71,8 +83,7 @@ return [
             'label' => 'NFL',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                ['label' => 'NFL2Mins', 'route' => 'nflsettings', 'icon' => 'bi-card-list', 'keywords' => ['nfl', '2mins']],
-                ['label' => 'NFL2MinsSou', 'route' => 'nflsousettings', 'icon' => 'bi-card-list', 'keywords' => ['nfl', 'sou']],
+                // NFL2Mins / NFL2MinsSou retired — see 2 Mins Admin.
                 ['label' => 'NFL 4 Core', 'route' => 'nfl4', 'icon' => 'bi-card-list', 'keywords' => ['nfl', '4core']],
                 ['label' => 'Header Wings', 'route' => 'headerWings', 'icon' => 'bi-card-list', 'keywords' => ['nfl', 'wings', 'header']],
                 ['label' => 'NFL Schedules', 'route' => 'nflgames.index', 'icon' => 'bi-calendar-event', 'keywords' => ['nfl', 'schedule', 'games']],
@@ -88,8 +99,7 @@ return [
             'label' => 'CFB',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                ['label' => 'CFB2Mins', 'route' => 'cfbsettings', 'icon' => 'bi-card-list', 'keywords' => ['cfb', '2mins']],
-                ['label' => 'CFB2MinsSou', 'route' => 'cfbsousettings', 'icon' => 'bi-card-list', 'keywords' => ['cfb', 'sou']],
+                // CFB2Mins / CFB2MinsSou retired — see 2 Mins Admin.
                 ['label' => 'CFB 4 Core', 'route' => 'cfb4', 'icon' => 'bi-card-list', 'keywords' => ['cfb', '4core']],
                 ['label' => 'TOP 24', 'route' => 'cfbTop24', 'icon' => 'bi-trophy', 'keywords' => ['cfb', 'top24', 'tv']],
                 ['label' => 'CFB Header Wings', 'route' => 'cfbHeaderWings', 'icon' => 'bi-table', 'keywords' => ['cfb', 'wings', 'header']],

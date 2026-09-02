@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\alltime;
 use App\Services\FourCore\FourCoreService;
+use App\Services\TwoMinsAdmin\TwoMinsLedgerService;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Carbon\Carbon;
 
@@ -227,11 +228,30 @@ public function editspotlight_mlb(Request $request) {
     return response()->json($emp);
 }
 
-    // delete an spotlight ajax request
-    public function deletespotlight(Request $request) {
-        $id = $request->id;
-        $emp = alltime::find($id);
-    $emp->delete();
+    /**
+     * Delete an alltime row (shared by /sdxperts, /spotlight_alltime and
+     * /twominutes_overall).
+     *
+     * 2 Mins rows are the golden win-loss ledger, so those go through the
+     * ledger service to be audited first; every other page keeps its existing
+     * behaviour.
+     */
+    public function deletespotlight(Request $request, TwoMinsLedgerService $ledger) {
+        $emp = alltime::find($request->id);
+
+        if (! $emp) {
+            return response()->json(['status' => 404, 'message' => 'Entry not found.'], 404);
+        }
+
+        if ($emp->category === '2minutes' && $emp->sport === '2minutes') {
+            $ledger->delete((int) $emp->id);
+
+            return response()->json(['status' => 200, 'message' => 'Entry deleted.']);
+        }
+
+        $emp->delete();
+
+        return response()->json(['status' => 200, 'message' => 'Entry deleted.']);
     }
 
 public function updateSettings_mlb(Request $request) {
@@ -607,21 +627,25 @@ public function store_spotlight(Request $request) {
     ]);
 }
 
-public function store_twominutes(Request $request) {   
-    // Create a new  record
-    alltime::create([
+/**
+ * Add a day to the 2 Mins ledger.
+ *
+ * Delegates to TwoMinsLedgerService so the write is stamped with a season and
+ * recorded with its actor. Writing straight to the model here left rows with a
+ * null season_year and no provenance.
+ */
+public function store_twominutes(Request $request, TwoMinsLedgerService $ledger) {
+    $ledger->create([
         'date' => $request->date,
         'win' => $request->win,
         'loss' => $request->loss,
         'profit' => $request->profit,
-        'category' => '2minutes',
-        'sport' => '2minutes',
         'sport_name' => $request->sport,
     ]);
 
     return response()->json([
         'status' => 200,
-        'message' => 'Employee created successfully',
+        'message' => 'Report added successfully',
     ]);
 }
 
@@ -938,18 +962,29 @@ public function updateSettings_fourcore(Request $request) {
     ]);
 }
 
-public function updateSettings_twominutes(Request $request) {
-    $emp = alltime::find($request->header_id);
+/**
+ * Edit a day in the 2 Mins ledger.
+ *
+ * This is the write that most needed a trail: the ledger is the golden win-loss
+ * record, and until now an edit left no record of who made it or what the figure
+ * was before.
+ */
+public function updateSettings_twominutes(Request $request, TwoMinsLedgerService $ledger) {
+    try {
+        $ledger->update((int) $request->header_id, [
+            'date' => $request->date_update,
+            'win' => $request->win_update,
+            'loss' => $request->loss_update,
+            'profit' => $request->profit_update,
+            'sport_name' => $request->sport_update,
+        ]);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'status' => 404,
+            'message' => $e->getMessage(),
+        ], 404);
+    }
 
-    $empDatas =[
-    'date' => $request->date_update,
-    'win' => $request->win_update,
-    'loss' => $request->loss_update,
-    'profit' => $request->profit_update,
-    'sport_name' => $request->sport_update,
-    ];
-
-    $emp->update($empDatas);
     return response()->json([
         'status' => 200,
     ]);
