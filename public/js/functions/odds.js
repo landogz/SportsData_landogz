@@ -745,6 +745,18 @@ btn.removeClass('sticky');
         return map;
     }
 
+    /* That one cell does not only hold scores. The view prints the period and
+     * the game clock into it too, on their own branches, so "12:34" or "1st"
+     * can be sitting there instead of a number. The clock changes on every
+     * refresh of a live game, and comparing raw text would flash the line
+     * continuously while the score stood still.
+     *
+     * So a value only counts as a score when it is a bare number. A clock or
+     * a period never matches, and never flashes. */
+    function isScore(text) {
+        return /^\d{1,3}$/.test(text);
+    }
+
     /* Flash only the scores that actually moved. A row that was not on the
      * board before is left alone - it is new, not changed, and flashing every
      * line on the first refresh after a game starts would say nothing. */
@@ -755,7 +767,10 @@ btn.removeClass('sticky');
             if (!rot || !(rot in before)) { return; }
 
             var cell = row.find('.desktop-text19').first();
-            if (cell.length && $.trim(cell.text()) !== before[rot]) {
+            if (!cell.length) { return; }
+
+            var now = $.trim(cell.text());
+            if (isScore(now) && now !== before[rot]) {
                 cell.addClass('score-updated');
             }
         });
