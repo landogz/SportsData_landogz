@@ -698,3 +698,129 @@ btn.removeClass('sticky');
 }
 });
        
+/* ---------------------------------------------------------------------------
+ * Live board.
+ *
+ * getOddsData costs about 160ms and returns 315KB, and the feed writes in
+ * bursts rather than continuously, so re-running it on a timer would spend
+ * that on every viewer for nothing most of the time. Poll a stamp instead -
+ * one query, a few bytes - and only reload the board when it moves.
+ *
+ * The reload reuses whatever parameters produced what is on screen, captured
+ * from the last successful request rather than re-derived, so the reader's
+ * sport and Yesterday/Today/Tomorrow choice survives.
+ * ------------------------------------------------------------------------- */
+(function ($) {
+    'use strict';
+
+    var VERSION_URL = '/odds/version';
+    var ODDS_URL = 'odds/get-odds';
+    var EVERY_MS = 30000;
+
+    var lastParams = null;   // exactly what the last board request sent
+    var seen = null;         // stamp the board on screen was built from
+    var busy = false;
+
+    // Every board load goes through the same URL, so one hook records the
+    // parameters without touching the three call sites that use them.
+    $(document).ajaxSuccess(function (event, xhr, settings) {
+        if (settings && typeof settings.url === 'string' && settings.url.indexOf(ODDS_URL) !== -1) {
+            lastParams = settings.data || null;
+        }
+    });
+
+    /* Each team line is .desktop-container17: the rotation number in
+     * .desktop-text14 identifies it, and every score variant the view can
+     * print - final, current, period - lands in the one .desktop-text19.
+     * Keying on the rot rather than on position means a game starting or
+     * finishing shifts the rows without making the rest look like they
+     * changed. */
+    function readScores(root) {
+        var map = {};
+        $(root).find('.desktop-container17').each(function () {
+            var rot = $.trim($(this).find('.desktop-text14').first().text());
+            if (rot) { map[rot] = $.trim($(this).find('.desktop-text19').first().text()); }
+        });
+
+        return map;
+    }
+
+    /* That one cell does not only hold scores. The view prints the period and
+     * the game clock into it too, on their own branches, so "12:34" or "1st"
+     * can be sitting there instead of a number. The clock changes on every
+     * refresh of a live game, and comparing raw text would flash the line
+     * continuously while the score stood still.
+     *
+     * So a value only counts as a score when it is a bare number. A clock or
+     * a period never matches, and never flashes. */
+    function isScore(text) {
+        return /^\d{1,3}$/.test(text);
+    }
+
+    /* Flash only the scores that actually moved. A row that was not on the
+     * board before is left alone - it is new, not changed, and flashing every
+     * line on the first refresh after a game starts would say nothing. */
+    function flashChanged(before) {
+        $('#odds-details .desktop-container17').each(function () {
+            var row = $(this);
+            var rot = $.trim(row.find('.desktop-text14').first().text());
+            if (!rot || !(rot in before)) { return; }
+
+            var cell = row.find('.desktop-text19').first();
+            if (!cell.length) { return; }
+
+            var now = $.trim(cell.text());
+            if (isScore(now) && now !== before[rot]) {
+                cell.addClass('score-updated');
+            }
+        });
+    }
+
+    function reload() {
+        if (lastParams === null) { return; }
+
+        var before = readScores('#odds-details');
+
+        busy = true;
+        $.ajax({
+            url: ODDS_URL,
+            type: 'POST',
+            data: lastParams,
+            success: function (response) {
+                $('#odds-details').html(response);
+                // The board's own styling pass, same as every other load.
+                if (typeof styleScoreCards === 'function') { styleScoreCards(); }
+                flashChanged(before);
+            },
+            complete: function () { busy = false; }
+        });
+    }
+
+    function check() {
+        if (busy) { return; }
+
+        $.ajax({
+            url: VERSION_URL,
+            type: 'GET',
+            cache: false,
+            dataType: 'json',
+            success: function (data) {
+                if (!data || !data.stamp) { return; }
+                if (seen === null) { seen = data.stamp; return; }
+                if (data.stamp === seen) { return; }
+
+                seen = data.stamp;
+                reload();
+            }
+            // A failed check needs no handling; the next one will do.
+        });
+    }
+
+    $(function () {
+        setInterval(check, EVERY_MS);
+        // Returning to the tab is when a stale board is most obvious.
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) { check(); }
+        });
+    });
+})(jQuery);

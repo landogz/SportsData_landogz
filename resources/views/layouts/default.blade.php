@@ -173,8 +173,11 @@
         <!-- jquery -->
         <!-- <script src="assets/js/jquery.js"></script> -->
         {{-- <script src="{{ asset('js/jquery-3.4.1.min.js') }}"></script> --}}
-        <!-- bootstrap -->
-        <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+        {{-- Bootstrap is loaded once, from the CDN further down (4.2.1, with
+             Popper before it). The local copy that used to sit here was 4.1.3
+             and loaded before Popper, so it initialised without its dependency
+             and was then overwritten by the CDN copy anyway - 50 KB fetched,
+             parsed and executed on every page for no effect. --}}
         <!-- owl carousel -->
         <script src="{{ asset('js/owl.carousel.js') }}"></script>
         <!-- magnific popup -->
