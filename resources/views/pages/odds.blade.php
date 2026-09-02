@@ -108,6 +108,28 @@
 #option_week:has(a[data-week="last"]):has(a[data-week="current"]):has(a[data-week="next"]) {
     font-size: 15px;
 }
+
+/* Live scoring: a score that changed on the last refresh flashes once, so a
+   moving game is visible without watching for it. Applied by odds.js only to
+   the scores that actually differ, never to the whole board.
+
+   Lives in the page shell rather than the reloaded fragment - the board HTML
+   is re-sent on every refresh and this does not need to travel with it. */
+@keyframes scoreFlash {
+  0%   { color: #FF6B00; background: rgba(255,107,0,0.15); }
+  40%  { color: #FF6B00; background: rgba(255,107,0,0.15); }
+  100% { color: #1a1a1a; background: transparent; }
+}
+
+.score-updated {
+  animation: scoreFlash 4.5s ease-out forwards;
+}
+
+/* Respect a reader who has asked for less motion: they still get the colour
+   change, it simply does not animate. */
+@media (prefers-reduced-motion: reduce) {
+  .score-updated { animation: none; background: rgba(255,107,0,0.15); }
+}
 </style>
 
 <link rel="stylesheet" href="{{ asset('css/odds.css') }}">

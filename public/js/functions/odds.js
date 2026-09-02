@@ -729,8 +729,42 @@ btn.removeClass('sticky');
         }
     });
 
+    /* Each team line is .desktop-container17: the rotation number in
+     * .desktop-text14 identifies it, and every score variant the view can
+     * print - final, current, period - lands in the one .desktop-text19.
+     * Keying on the rot rather than on position means a game starting or
+     * finishing shifts the rows without making the rest look like they
+     * changed. */
+    function readScores(root) {
+        var map = {};
+        $(root).find('.desktop-container17').each(function () {
+            var rot = $.trim($(this).find('.desktop-text14').first().text());
+            if (rot) { map[rot] = $.trim($(this).find('.desktop-text19').first().text()); }
+        });
+
+        return map;
+    }
+
+    /* Flash only the scores that actually moved. A row that was not on the
+     * board before is left alone - it is new, not changed, and flashing every
+     * line on the first refresh after a game starts would say nothing. */
+    function flashChanged(before) {
+        $('#odds-details .desktop-container17').each(function () {
+            var row = $(this);
+            var rot = $.trim(row.find('.desktop-text14').first().text());
+            if (!rot || !(rot in before)) { return; }
+
+            var cell = row.find('.desktop-text19').first();
+            if (cell.length && $.trim(cell.text()) !== before[rot]) {
+                cell.addClass('score-updated');
+            }
+        });
+    }
+
     function reload() {
         if (lastParams === null) { return; }
+
+        var before = readScores('#odds-details');
 
         busy = true;
         $.ajax({
@@ -741,6 +775,7 @@ btn.removeClass('sticky');
                 $('#odds-details').html(response);
                 // The board's own styling pass, same as every other load.
                 if (typeof styleScoreCards === 'function') { styleScoreCards(); }
+                flashChanged(before);
             },
             complete: function () { busy = false; }
         });
