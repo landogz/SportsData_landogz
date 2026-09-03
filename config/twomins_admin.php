@@ -25,9 +25,10 @@ return [
 
     /*
     | Master switch for the retired legacy admin forms (/nflsettings,
-    | /nflsousettings, /cfbsettings, /cbbsettings, /sousettings,
-    | /nba2mins-admin). Off means their routes are never registered, so the
-    | URLs 404. Flip it on only when a manual fallback is genuinely needed.
+    | /nflsousettings, /cbbsettings, /sousettings, /nba2mins-admin).
+    | /cfbsettings and /cfbsousettings stay always registered as Old / Reference.
+    | Off means the gated URLs above are never registered (404). Flip it on only
+    | when a manual fallback for NFL/NBA/CBB is genuinely needed.
     */
     'legacy_forms_enabled' => (bool) env('TWOMINS_LEGACY_FORMS', false),
 

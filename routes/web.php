@@ -374,7 +374,15 @@ Route::get('/dashboard', [\App\Http\Controllers\AdminHome\AdminHomePageControlle
 | back by setting TWOMINS_LEGACY_FORMS=true if a manual fallback is ever needed.
 | /twominutes_overall is deliberately NOT gated -- it remains the public,
 | searchable confirmation of the win-loss ledger.
+|
+| CFB ATS/OU forms stay always-on as Old / Reference for Marc's teaching /
+| manual filter workflow (TV / Top 24 / Misc / $Smart Moves).
 */
+Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
+    Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
+});
+
 if (config('twomins_admin.legacy_forms_enabled')) {
     Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
         ->name('nba2mins.index')
@@ -383,10 +391,8 @@ if (config('twomins_admin.legacy_forms_enabled')) {
     Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
         Route::get('/sousettings', 'sousettings')->name('sousettings');
         Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
-        Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
         Route::get('/cbbsettings', 'cbbsettings')->name('cbbsettings');
         Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
-        Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
         Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
     });
 }

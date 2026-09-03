@@ -99,7 +99,9 @@ return [
             'label' => 'CFB',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                // CFB2Mins / CFB2MinsSou retired — see 2 Mins Admin.
+                // Legacy admin forms restored as Old / Reference (teaching / manual filter).
+                ['label' => 'CFB 2 mins (Old / Reference)', 'route' => 'cfbsettings', 'icon' => 'bi-clock-history', 'keywords' => ['cfb', '2mins', 'old', 'reference', 'ats']],
+                ['label' => 'CFB 2 minsou (Old / Reference)', 'route' => 'cfbsousettings', 'icon' => 'bi-clock-history', 'keywords' => ['cfb', '2mins', 'old', 'reference', 'ou']],
                 ['label' => 'CFB 4 Core', 'route' => 'cfb4', 'icon' => 'bi-card-list', 'keywords' => ['cfb', '4core']],
                 ['label' => 'TOP 24', 'route' => 'cfbTop24', 'icon' => 'bi-trophy', 'keywords' => ['cfb', 'top24', 'tv']],
                 ['label' => 'CFB Header Wings', 'route' => 'cfbHeaderWings', 'icon' => 'bi-table', 'keywords' => ['cfb', 'wings', 'header']],
