@@ -109,24 +109,50 @@
     font-size: 15px;
 }
 
-/* Live scoring: a score that changed on the last refresh flashes once, so a
-   moving game is visible without watching for it. Applied by odds.js only to
-   the scores that actually differ, never to the whole board.
+/* Live scoring.
+   ---------------------------------------------------------------------------
+   The resting colour says who is ahead: the leading side sits orange, the
+   trailing side black. So a glance at the board reads the state of a game
+   without comparing two numbers.
 
-   Lives in the page shell rather than the reloaded fragment - the board HTML
-   is re-sent on every refresh and this does not need to travel with it. */
-@keyframes scoreFlash {
+   A score that moves flashes its opposite colour and settles back over five
+   seconds - the leading side flashes black and returns to orange, the
+   trailing side flashes orange and returns to black. Flashing the resting
+   colour would be invisible on the side that already wears it, which is why
+   the two run in opposite directions.
+
+   odds.js applies these: lead/trail on every load, .score-updated only on the
+   cells whose number actually changed. Both live in the page shell rather
+   than the reloaded fragment - the board HTML is re-sent on every refresh and
+   this does not need to travel with it. */
+.score-lead  { color: #FF6B00; }
+.score-trail { color: #1a1a1a; }
+
+/* Leading: flash black, settle back to orange. */
+@keyframes scoreFlashLead {
+  0%   { color: #1a1a1a; background: rgba(26,26,26,0.10); }
+  40%  { color: #1a1a1a; background: rgba(26,26,26,0.10); }
+  100% { color: #FF6B00; background: transparent; }
+}
+
+/* Trailing: flash orange, settle back to black. */
+@keyframes scoreFlashTrail {
   0%   { color: #FF6B00; background: rgba(255,107,0,0.15); }
   40%  { color: #FF6B00; background: rgba(255,107,0,0.15); }
   100% { color: #1a1a1a; background: transparent; }
 }
 
-.score-updated {
-  animation: scoreFlash 4.5s ease-out forwards;
+.score-lead.score-updated  { animation: scoreFlashLead  5s ease-out forwards; }
+.score-trail.score-updated { animation: scoreFlashTrail 5s ease-out forwards; }
+
+/* A score with no opponent number to compare against - a game not yet under
+   way - is neither ahead nor behind, so it keeps the plain treatment. */
+.score-updated:not(.score-lead):not(.score-trail) {
+  animation: scoreFlashTrail 5s ease-out forwards;
 }
 
-/* Respect a reader who has asked for less motion: they still get the colour
-   change, it simply does not animate. */
+/* Respect a reader who has asked for less motion: the tint marks what moved,
+   it simply does not animate. */
 @media (prefers-reduced-motion: reduce) {
   .score-updated { animation: none; background: rgba(255,107,0,0.15); }
 }
