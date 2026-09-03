@@ -323,10 +323,14 @@ Route::get('/cfb4corey', 'CFBmins@cfb4corey');
 
 Route::get('/cfb2mins', 'CFBmins@index');
 Route::get('/cfb2minsou', 'CFBmins@cfb2minsou');
-
-
 Route::get('/cfb2minsy', 'CFBmins@index1');
 Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
+
+// Old / Reference clones — same cfbmins data as /cfbsettings + /cfbsousettings.
+Route::get('/cfb2mins-old', 'CFBmins@indexOld');
+Route::get('/cfb2minsou-old', 'CFBmins@cfb2minsouOld');
+Route::get('/cfb2minsy-old', 'CFBmins@index1Old');
+Route::get('/cfb2minsouy-old', 'CFBmins@cfb2minsou1Old');
 
 
 Route::get('/cbb2mins', 'CFBmins@index_CBB');

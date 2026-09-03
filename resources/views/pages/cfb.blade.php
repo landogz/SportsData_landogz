@@ -66,6 +66,13 @@ a:hover{
     $tvbadCount = 0; // Initialize counter variable
     $miscCount = 0; // Initialize counter variable
     $date_database = '';
+    $cfbBoardUrls = $cfbBoardUrls ?? [
+        'ats' => url('cfb2mins'),
+        'ou' => url('cfb2minsou'),
+        'atsY' => url('cfb2minsy'),
+        'ouY' => url('cfb2minsouy'),
+    ];
+    $cfbOldReference = $cfbOldReference ?? false;
     // Calculate the count of items where the category is 'The Good'
     foreach ($combinedData as $data) {
       if ($data->team_id  == '506' && $data->game  == 'today') {
@@ -113,15 +120,15 @@ a:hover{
             <span class="nba-text">
             <span>&nbsp;</span>
             <br>
-            <span><a href="{{url('cfb2minsy')}}">Y'Day</a></span>
+            <span><a href="{{ $cfbBoardUrls['atsY'] }}">Y'Day</a></span>
             <br>
             <span>&nbsp;</span>
             </span>
          </div>
          <div class="nba-container04">
             <span class="nba-text009 ats_ou_text">
-               <span><a href="{{url('cfb2mins')}}"  style="color: #f28500;">ATS</a></span>
-               <span><a href="{{url('cfb2minsou')}}">OU</a></span></span>
+               <span><a href="{{ $cfbBoardUrls['ats'] }}"  style="color: #f28500;">ATS</a></span>
+               <span><a href="{{ $cfbBoardUrls['ou'] }}">OU</a></span></span>
          </div>
          <div class="nba-container05">
             <!-- <span class="nba-text009">
@@ -132,7 +139,7 @@ a:hover{
             <span>{{ $data->two_loss }}</span>
             </span> -->
             <span class="nba-text009">
-            <span>&nbsp;</span>
+            <span>{{ !empty($cfbOldReference) ? 'OLD / REFERENCE' : '&nbsp;' }}</span>
             <br>
             <span>{{ $date_database }}</span>
             <br>
@@ -1076,7 +1083,7 @@ a:hover{
        <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
 </div>
 <div class="nba-container18">
-      <p><a href="{{url('cfb2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('cfb2minsouy')}}">Today</p></a>
+      <p><a href="{{ $cfbBoardUrls['atsY'] }}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{ $cfbBoardUrls['ouY'] }}">Today</p></a>
 </div>
 
       
