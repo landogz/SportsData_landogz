@@ -264,8 +264,6 @@ select option:disabled {
                                     <div class="select">
                                        <select name="format" id="format" onchange="handleSelection(this)">
                                           <option selected disabled>2 Minutes</option>
-                                          <option value="MATRIX">2 Mins Matrix</option>
-                                          <option value="COMPLEX">2 Mins Complex</option>
                                           <option value="NFL" onclick="{{url('nfl2mins')}}">NFL</option>
                                           <option value="NBA" onclick="{{url('nba2mins')}}">NBA</option>
                                           <option value="MLB">MLB</option>
@@ -298,11 +296,7 @@ select option:disabled {
 <script type="text/javascript">
     function handleSelection(selectElement) {
         var selectedValue = selectElement.value;
-        if (selectedValue === 'MATRIX') {
-            window.location.href = "{{ url('2mins-matrix') }}";
-        }else if (selectedValue === 'COMPLEX') {
-            window.location.href = "{{ url('2mins-complex') }}";
-        }else if (selectedValue === 'NBA') {
+        if (selectedValue === 'NBA') {
             window.location.href = "{{url('nba2mins')}}";
         }else if (selectedValue === 'MLB') {
             window.location.href = "{{url('mlb2026')}}";
