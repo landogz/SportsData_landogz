@@ -183,6 +183,11 @@ class TeamLiveOdds
             'status'     => $final ? 'Final' : ($period !== '' ? $period : self::clean($r->score_description ?? null)),
             'away_abbr'  => self::clean($isAway ? $r->self_abbr : $r->foe_abbr),
             'home_abbr'  => self::clean($isAway ? $r->foe_abbr : $r->self_abbr),
+            // The scoreboard's own rotation numbers, so a live game can be
+            // called out by rot the way it is on the odds board. Already
+            // selected for working out which side this card is on.
+            'away_rot'   => self::clean($r->away_rot ?? null),
+            'home_rot'   => self::clean($r->home_rot ?? null),
             'away_name'  => $isAway ? self::clean($r->team_name) : self::clean($r->opponent_name),
             'home_name'  => $isAway ? self::clean($r->opponent_name) : self::clean($r->team_name),
             'away_score' => $away,
