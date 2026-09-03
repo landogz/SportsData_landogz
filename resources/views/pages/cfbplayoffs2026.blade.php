@@ -1415,11 +1415,16 @@
 <script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=2"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/rvng-lock.js') }}?v=2"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+/* Trims each card's schedule to the next game. Takes a scope so it can be
+ * re-run over a single card: it used to run only on DOMContentLoaded, which
+ * was fine until the board began swapping cards in place. Fresh markup
+ * arrives with every row showing, so a card that updated would suddenly list
+ * its whole season instead of just its next game. */
+function applyScheduleFilter(scope) {
     var today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    document.querySelectorAll('.table_ou').forEach(function (table) {
+    (scope || document).querySelectorAll('.table_ou').forEach(function (table) {
         var nextFound = false;
         var inAtsSection = false;
 
@@ -1448,7 +1453,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
-});
+}
+
+document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(document); });
 </script>
 
 {{--
@@ -1482,6 +1489,19 @@ document.addEventListener('DOMContentLoaded', function () {
     min-height:34px;
   }
   .cfb-live-banner button:hover{background:#d99400;}
+
+  /* A PF-PA that moved on the last refresh flashes once, so a game in play is
+     visible without hunting for it. Applied only to the cells that actually
+     changed, never to the whole card. */
+  @keyframes scoreFlash {
+    0%   { color: #FF6B00; background: rgba(255,107,0,0.15); }
+    40%  { color: #FF6B00; background: rgba(255,107,0,0.15); }
+    100% { color: #1a1a1a; background: transparent; }
+  }
+  .score-updated { animation: scoreFlash 4.5s ease-out forwards; }
+  @media (prefers-reduced-motion: reduce) {
+    .score-updated { animation: none; background: rgba(255,107,0,0.15); }
+  }
 </style>
 
 <div class="cfb-live-banner" id="cfbLiveBanner" role="status" aria-live="polite">
@@ -1526,6 +1546,53 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /**
+     * A score on these cards is the PF-PA cell, "34-13". Nothing else in the
+     * row takes that shape - SU is a letter, the line is signed, RVNG is a
+     * code, OU carries a word - so the shape identifies the cell without
+     * depending on which column it sits in.
+     */
+    function isScore(text) {
+        return /^\d{1,3}\s*-\s*\d{1,3}$/.test(text);
+    }
+
+    /**
+     * Every scheduled game in a card, keyed by foe and date.
+     *
+     * Keyed rather than indexed because a card's rows shift as the season
+     * fills in, and comparing by position would then read every later row as
+     * changed.
+     */
+    function readScores(bundle) {
+        const map = {};
+        bundle.querySelectorAll('tr').forEach(row => {
+            const cells = row.querySelectorAll('td');
+            if (cells.length < 5) { return; }
+            const key = cells[0].textContent.trim() + '|' + cells[2].textContent.trim();
+            map[key] = [...cells].map(c => c.textContent.trim());
+        });
+
+        return map;
+    }
+
+    /** Flash only the scores that moved, on a card that was already showing. */
+    function flashScores(bundle, before) {
+        bundle.querySelectorAll('tr').forEach(row => {
+            const cells = row.querySelectorAll('td');
+            if (cells.length < 5) { return; }
+
+            const was = before[cells[0].textContent.trim() + '|' + cells[2].textContent.trim()];
+            if (! was) { return; }   // a fixture that was not on the card before
+
+            cells.forEach((cell, i) => {
+                const now = cell.textContent.trim();
+                if (isScore(now) && now !== was[i]) {
+                    cell.classList.add('score-updated');
+                }
+            });
+        });
+    }
+
+    /**
      * Put a swapped card's tab strip back the way the reader left it.
      *
      * The strip's own click handling is delegated on document, so it keeps
@@ -1542,6 +1609,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (typeof gtRenderPage === 'function') {
             bundle.querySelectorAll('.gt-sched[data-gt-page-size]')
                 .forEach(table => gtRenderPage(table, 0));
+        }
+        // Fresh markup arrives with every schedule row showing. Without this
+        // the card lists its whole season instead of just its next game.
+        if (typeof applyScheduleFilter === 'function') {
+            applyScheduleFilter(bundle);
         }
     }
 
@@ -1575,6 +1647,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // default, so without this a card update would bounce them back to
             // Live Odds mid-read.
             const gtKey = mine.querySelector('.gt-tab.is-active')?.getAttribute('data-gt-tab') || null;
+            const beforeScores = readScores(mine);
 
             mine.innerHTML = fresh.innerHTML;
 
@@ -1584,6 +1657,7 @@ document.addEventListener('DOMContentLoaded', function () {
             (tabs[tab] || tabs[0])?.click();
 
             restorePanel(mine, gtKey);
+            flashScores(mine, beforeScores);
             changed++;
         });
 
