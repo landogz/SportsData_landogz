@@ -1490,15 +1490,37 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
   }
   .cfb-live-banner button:hover{background:#d99400;}
 
-  /* A PF-PA that moved on the last refresh flashes once, so a game in play is
-     visible without hunting for it. Applied only to the cells that actually
-     changed, never to the whole card. */
-  @keyframes scoreFlash {
+  /* Live scoring, matching the odds board.
+
+     The card belongs to one team, and its PF-PA cell reads that team's points
+     first - so "34-13" means ahead and "13-34" means behind. The resting
+     colour says which: leading orange, trailing black, so the state of a game
+     reads without comparing the two numbers.
+
+     A score that moves flashes its opposite colour and settles back over five
+     seconds. They run in opposite directions because flashing the resting
+     colour would be invisible on a cell already wearing it. */
+  .score-lead  { color: #FF6B00; }
+  .score-trail { color: #1a1a1a; }
+
+  @keyframes scoreFlashLead {
+    0%   { color: #1a1a1a; background: rgba(26,26,26,0.10); }
+    40%  { color: #1a1a1a; background: rgba(26,26,26,0.10); }
+    100% { color: #FF6B00; background: transparent; }
+  }
+  @keyframes scoreFlashTrail {
     0%   { color: #FF6B00; background: rgba(255,107,0,0.15); }
     40%  { color: #FF6B00; background: rgba(255,107,0,0.15); }
     100% { color: #1a1a1a; background: transparent; }
   }
-  .score-updated { animation: scoreFlash 4.5s ease-out forwards; }
+
+  .score-lead.score-updated  { animation: scoreFlashLead  5s ease-out forwards; }
+  .score-trail.score-updated { animation: scoreFlashTrail 5s ease-out forwards; }
+  /* Level scores are neither ahead nor behind, so they keep the plain flash. */
+  .score-updated:not(.score-lead):not(.score-trail) {
+    animation: scoreFlashTrail 5s ease-out forwards;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .score-updated { animation: none; background: rgba(255,107,0,0.15); }
   }
@@ -1572,6 +1594,32 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
         });
 
         return map;
+    }
+
+    /**
+     * Colour every score by whether this card's team is ahead in that game.
+     *
+     * The cell reads the card team's points first, so "34-13" is ahead and
+     * "13-34" is behind - the pair carries the comparison on its own, which
+     * is why these cards need no second row to measure against. Level scores
+     * are neither, and keep the plain treatment.
+     *
+     * Runs on load and again on every swapped card, so the colours are never
+     * missing and never stale after a result lands.
+     */
+    function markScoreState(scope) {
+        (scope || document).querySelectorAll('td').forEach(cell => {
+            const text = cell.textContent.trim();
+            if (! isScore(text)) { return; }
+
+            const parts = text.split('-');
+            const pf = parseInt(parts[0], 10);
+            const pa = parseInt(parts[1], 10);
+
+            cell.classList.remove('score-lead', 'score-trail');
+            if (pf === pa) { return; }
+            cell.classList.add(pf > pa ? 'score-lead' : 'score-trail');
+        });
     }
 
     /** Flash only the scores that moved, on a card that was already showing. */
@@ -1657,6 +1705,9 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             (tabs[tab] || tabs[0])?.click();
 
             restorePanel(mine, gtKey);
+            // Resting colours first: the flash direction is chosen by which
+            // of the two a cell is wearing.
+            markScoreState(mine);
             flashScores(mine, beforeScores);
             changed++;
         });
@@ -1704,6 +1755,10 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             busy = false;
         }
     }
+
+    // Colour what the server already rendered. This script sits at the end of
+    // the body, so the cards are in the page by now.
+    markScoreState(document);
 
     setInterval(check, EVERY_MS);
     // Coming back to the tab is exactly when a stale board is most obvious.
