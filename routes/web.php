@@ -354,6 +354,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-center.')->group(function () {
+    Route::get('/entitlements', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'entitlements'])->name('entitlements');
     Route::post('/subscribe', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->name('subscribe');
     Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])->name('tokens');
     Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');
@@ -978,9 +979,20 @@ Route::prefix('api/v1/users')->middleware(['auth', 'admin'])->name('api.v1.users
     Route::get('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'show'])->name('show')->whereNumber('id');
     Route::post('/', [\App\Http\Controllers\Api\Users\UsersController::class, 'store'])->name('store');
     Route::put('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'update'])->name('update')->whereNumber('id');
+    Route::put('/{id}/subscription', [\App\Http\Controllers\Api\Users\UsersController::class, 'updateSubscription'])->name('subscription.update')->whereNumber('id');
     Route::delete('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'destroy'])->name('destroy')->whereNumber('id');
 });
 
+Route::prefix('api/v1/member-promo-codes')->middleware(['auth', 'admin'])->name('api.v1.member-promo-codes.')->group(function () {
+    Route::post('/datatable', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'datatable'])->name('datatable');
+    Route::get('/{uuid}', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'show'])->name('show');
+    Route::post('/', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'store'])->name('store');
+    Route::put('/{uuid}', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'update'])->name('update');
+    Route::delete('/{uuid}', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'destroy'])->name('destroy');
+});
+Route::get('/member-promo-codes', [\App\Http\Controllers\MemberPromo\MemberPromoPageController::class, 'index'])
+    ->name('member-promo-codes.index')
+    ->middleware(['auth', 'admin']);
 Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
     ->name('twominutes-4d.index')
     ->middleware('auth');

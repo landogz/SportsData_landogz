@@ -139,6 +139,24 @@ p a{
                                         Welcome, {{ Auth::user()->name }}
                                     </span>
                                 </li>
+                                @if(Auth::user()->privilege === 'User')
+                                <li>
+                                    <a class="link" href="{{ route('member') }}">
+                                        Member Center
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="link" href="{{ route('subscriptions') }}">
+                                        Subscriptions
+                                    </a>
+                                </li>
+                                @else
+                                <li>
+                                    <a class="link" href="{{ route('dashboard') }}">
+                                        Admin
+                                    </a>
+                                </li>
+                                @endif
                                 <li>
                                     <a class="link" href="{{ route('logout') }}" 
                                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

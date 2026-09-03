@@ -757,6 +757,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('member-promo-codes.index') }}">
+              <i class="bi bi-ticket-perforated"></i>
+              <span>Promo Codes</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('home.settings') }}">
               <i class="bi bi-house-door"></i>
               <span>Home Settings</span>
@@ -1164,7 +1170,7 @@
             '/nfl4', '/nflsettings', '/nflsousettings', '/nflgames',
             '/dashboard', '/nba2mins-admin', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
-            '/email-list', '/home-settings', '/email-sender', '/users',
+            '/email-list', '/home-settings', '/email-sender', '/users', '/member-promo-codes',
             '/bobos', '/twominutes-4d', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
         ];
 

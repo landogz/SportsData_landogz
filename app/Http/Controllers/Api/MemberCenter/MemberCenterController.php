@@ -21,7 +21,11 @@ class MemberCenterController extends Controller
     public function subscribe(SubscribeRequest $request): JsonResponse
     {
         try {
-            $data = $this->service->subscribe($request->user(), (string) $request->input('plan'));
+            $data = $this->service->subscribe(
+                $request->user(),
+                (string) $request->input('plan'),
+                $request->input('sport') ? (string) $request->input('sport') : null
+            );
 
             return response()->json([
                 'status' => true,
@@ -97,5 +101,14 @@ class MemberCenterController extends Controller
                 'errors' => [],
             ], 500);
         }
+    }
+
+    public function entitlements(\Illuminate\Http\Request $request): JsonResponse
+    {
+        return response()->json([
+            'status' => true,
+            'message' => 'Entitlements loaded.',
+            'data' => $this->service->entitlements($request->user()),
+        ]);
     }
 }

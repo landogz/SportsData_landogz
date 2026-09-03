@@ -3,6 +3,7 @@
 namespace App\Services\TwominutesMatrix;
 
 use App\Repositories\Twominutes4d\Twominutes4dRepository;
+use App\Services\MemberAccess\MemberAccessService;
 use App\Services\TwominutesComplex\TwominutesComplexPageService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -16,7 +17,8 @@ class TwominutesMatrixPageService
     public function __construct(
         private TwominutesComplexPageService $complex,
         private Twominutes4dRepository $repository,
-        private TwominutesMatrixLogoResolver $logos
+        private TwominutesMatrixLogoResolver $logos,
+        private MemberAccessService $memberAccess
     ) {}
 
     public function build(?string $sport = null, ?string $gameDate = null, ?string $boardType = null): array
@@ -30,20 +32,22 @@ class TwominutesMatrixPageService
         $accent = (string) ($accentMap[$sport] ?? $accentMap['all'] ?? '#7B4A2D');
 
         $premium = is_array($page['premium'] ?? null) ? $page['premium'] : [];
-        $isMember = ! empty($page['access']['is_member']);
-        $smoves = $this->groupSmoves($premium, $isMember, $sport);
+        $isPaid = ! empty($page['access']['is_paid']) || ! empty($page['access']['is_member']);
+        $smoves = $this->groupSmoves($premium, $isPaid, $sport);
 
         $mainBoard = $this->buildMainBoard(
             $sport,
             $page['game_date'] ?? null,
-            $isMember,
+            $isPaid,
             $boardType
         );
-        $matchups = $this->buildMatchups($sport, $page['game_date'] ?? null, $isMember);
+        $matchups = $this->buildMatchups($sport, $page['game_date'] ?? null, $isPaid);
 
         $access = is_array($page['access'] ?? null) ? $page['access'] : [];
-        $access['can_overall_search'] = $this->canOverallSearch($isMember);
+        $access['can_overall_search'] = $this->canOverallSearch($isPaid);
         $access['is_premium'] = $access['can_overall_search'];
+        $access['is_paid'] = $isPaid;
+        $access['is_member'] = $isPaid;
 
         $header = is_array($page['header'] ?? null) ? $page['header'] : [];
         // Matrix scoreboard stays at 0–0 until a dedicated season ledger is wired.
@@ -76,8 +80,9 @@ class TwominutesMatrixPageService
     public function fileBoard(array $filters, int $page = 1, ?int $perPage = null): array
     {
         $scope = strtolower(trim((string) ($filters['scope'] ?? 'day')));
-        $isMember = Auth::check();
-        $canOverall = $this->canOverallSearch($isMember);
+        $user = Auth::user();
+        $isPaid = $this->memberAccess->canView($user, '2mins-matrix', 'full');
+        $canOverall = $this->canOverallSearch($isPaid);
 
         if ($scope === 'overall') {
             if (! $canOverall) {
@@ -90,7 +95,7 @@ class TwominutesMatrixPageService
                     'locked' => true,
                     'scope' => 'overall',
                     'premium_required' => true,
-                    'tier' => $isMember ? 'member' : 'free',
+                    'tier' => $isPaid ? 'paid' : 'free',
                     'message' => 'Overall DB search is a premium feature.',
                     'filters' => $filters,
                 ];
@@ -152,23 +157,22 @@ class TwominutesMatrixPageService
         return $data;
     }
 
-    private function canOverallSearch(bool $isMember): bool
+    private function canOverallSearch(bool $isPaid): bool
     {
-        if (! $isMember) {
+        if (! $isPaid) {
             return false;
         }
         if (! config('twominutes_matrix.premium_overall_search', true)) {
-            return $isMember;
+            return $isPaid;
         }
 
-        // Until Ian tier lands: logged-in members unlock overall DB search.
         return true;
     }
 
     /**
      * @return array<string, mixed>
      */
-    private function buildMainBoard(string $sport, ?string $gameDate, bool $isMember, string $boardType = 'ats'): array
+    private function buildMainBoard(string $sport, ?string $gameDate, bool $isPaid, string $boardType = 'ats'): array
     {
         $isMlb = $sport === 'mlb';
         $layout = $isMlb ? 'mlb' : 'universal';
@@ -230,7 +234,7 @@ class TwominutesMatrixPageService
 
         usort($teams, static fn ($a, $b) => strcmp($a['team'], $b['team']));
 
-        $cap = $isMember ? 80 : 24;
+        $cap = $isPaid ? 80 : 24;
         $capped = count($teams) > $cap;
         $teams = array_slice($teams, 0, $cap);
 
@@ -416,7 +420,7 @@ class TwominutesMatrixPageService
      *
      * @return array{cards:list,count:int}
      */
-    private function buildMatchups(string $sport, ?string $gameDate, bool $isMember): array
+    private function buildMatchups(string $sport, ?string $gameDate, bool $isPaid): array
     {
         if (! $gameDate) {
             return ['cards' => [], 'count' => 0];
@@ -458,7 +462,7 @@ class TwominutesMatrixPageService
             $cards[] = $this->buildMatchupCard($away, $home, $sport);
         }
 
-        $cap = $isMember ? 12 : 3;
+        $cap = $isPaid ? 12 : 3;
         $cards = array_slice($cards, 0, $cap);
 
         return [
@@ -941,7 +945,7 @@ class TwominutesMatrixPageService
      * @param  list<array<string, mixed>>  $premium
      * @return array{good:list,bad:list,ugly:list,misc:list,free_hook:list,locked:bool}
      */
-    private function groupSmoves(array $premium, bool $isMember, string $sport): array
+    private function groupSmoves(array $premium, bool $isPaid, string $sport): array
     {
         $good = [];
         $bad = [];
@@ -976,7 +980,7 @@ class TwominutesMatrixPageService
             'ugly' => $ugly,
             'misc' => $misc,
             'free_hook' => array_slice($misc, 0, 9),
-            'locked' => ! $isMember,
+            'locked' => ! $isPaid,
         ];
     }
 

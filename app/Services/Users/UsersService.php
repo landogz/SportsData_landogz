@@ -5,6 +5,9 @@ namespace App\Services\Users;
 use App\Models\User;
 use App\Repositories\Users\UsersRepository;
 use App\Services\IpGeo\IpGeoService;
+use App\Services\MemberCenter\MemberCenterService;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use InvalidArgumentException;
 
@@ -16,16 +19,26 @@ class UsersService
 
     public function __construct(
         protected UsersRepository $repository,
-        protected IpGeoService $ipGeo
+        protected IpGeoService $ipGeo,
+        protected MemberCenterService $memberCenter
     ) {
     }
 
     /**
-     * @return array{total:int,admins:int,users:int}
+     * @return array<string, mixed>
      */
     public function pageMeta(): array
     {
-        return $this->repository->counts();
+        return array_merge($this->repository->counts(), [
+            'plans' => array_values(config('member_center.plans', [])),
+            'sports' => collect(config('member_access.sports', []))
+                ->map(fn ($meta, $code) => [
+                    'code' => (string) $code,
+                    'label' => is_array($meta) ? (string) ($meta['label'] ?? strtoupper($code)) : strtoupper($code),
+                ])
+                ->values()
+                ->all(),
+        ]);
     }
 
     /**
@@ -208,6 +221,97 @@ class UsersService
         $rows = $this->ipGeo->attachToRows([$row]);
 
         return $rows[0] ?? $row;
+    }
+
+    /**
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     */
+    public function updateSubscription(int $id, array $input, int $actorId): array
+    {
+        $user = $this->repository->find($id);
+        if (! $user) {
+            throw new InvalidArgumentException('User not found.');
+        }
+        if ($user->privilege !== self::PRIVILEGE_USER) {
+            throw new InvalidArgumentException('Subscription controls apply to member accounts only.');
+        }
+
+        $before = $this->subscriptionSnapshot($user);
+        $action = strtolower(trim((string) ($input['action'] ?? 'grant')));
+
+        if ($action === 'revoke') {
+            $this->memberCenter->revokeSubscription($user);
+        } elseif ($action === 'extend') {
+            $days = max(1, (int) ($input['extend_days'] ?? 7));
+            $plan = (string) ($user->subscription_plan ?: 'weekly');
+            $base = $user->subscription_expires_at && $user->subscription_expires_at->isFuture()
+                ? $user->subscription_expires_at->copy()
+                : now();
+            $this->memberCenter->grantSubscription($user, $plan, $base->copy()->addDays($days), $user->entitledSportsList() ?: null);
+        } else {
+            $planCode = trim((string) ($input['plan_code'] ?? ''));
+            if ($planCode === '') {
+                $this->memberCenter->revokeSubscription($user);
+            } else {
+                $expires = ! empty($input['subscription_expires_at'])
+                    ? Carbon::parse($input['subscription_expires_at'])
+                    : now()->addDays((int) (config('member_center.plans.' . $planCode . '.days') ?? 7));
+                $sport = isset($input['entitled_sport']) && $input['entitled_sport'] !== ''
+                    ? [strtolower((string) $input['entitled_sport'])]
+                    : $user->entitledSportsList();
+                $this->memberCenter->grantSubscription($user, $planCode, $expires, $sport ?: null);
+            }
+        }
+
+        $fresh = $this->applyPermissionLevelFromInput($user->fresh(), $input);
+        $after = $this->subscriptionSnapshot($fresh);
+        DB::table('users_subscription_audit')->insert([
+            'actor_id' => $actorId,
+            'user_id' => $fresh->id,
+            'action' => $action,
+            'before' => json_encode($before),
+            'after' => json_encode($after),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return $this->transform($fresh);
+    }
+
+    /**
+     * Admin may override permission_level independently of grant/revoke defaults.
+     *
+     * @param  array<string, mixed>  $input
+     */
+    private function applyPermissionLevelFromInput(User $user, array $input): User
+    {
+        if (! array_key_exists('permission_level', $input) || $input['permission_level'] === null || $input['permission_level'] === '') {
+            return $user;
+        }
+
+        $level = (int) $input['permission_level'];
+        if ((int) $user->permission_level === $level) {
+            return $user;
+        }
+
+        $user->permission_level = $level;
+        $user->save();
+
+        return $user->fresh();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function subscriptionSnapshot(User $user): array
+    {
+        return [
+            'subscription_plan' => $user->subscription_plan,
+            'subscription_expires_at' => optional($user->subscription_expires_at)->toIso8601String(),
+            'permission_level' => (int) $user->permission_level,
+            'entitled_sports' => $user->entitledSportsList(),
+        ];
     }
 
     public function normalizePrivilege(?string $privilege): string

@@ -9,6 +9,7 @@
   $plans = $page['plans'] ?? [];
   $links = $page['quick_links'] ?? [];
   $orders = $page['recent_orders'] ?? [];
+  $products = $page['products'] ?? [];
   $active = !empty($sub['active']);
 @endphp
 @include('auth.members.partials.styles')
@@ -81,6 +82,34 @@
       </div>
       <a href="{{ route('token') }}" class="mc-btn mc-btn-dark mt-3">Token offers</a>
     </div>
+  </div>
+
+  <div class="mc-card mb-3">
+    <p class="mc-card-title">Your boards</p>
+    <div class="mc-product-grid">
+      @forelse($products as $product)
+        @php
+          $locked = !empty($product['locked']);
+          $cta = $product['cta'] ?? ['url' => $product['url'] ?? '#', 'label' => 'Open board'];
+        @endphp
+        <div class="mc-product {{ $locked ? 'is-locked' : 'is-open' }}">
+          <div class="mc-product-head">
+            <h3>{{ $product['label'] ?? $product['code'] }}</h3>
+            @if($locked)
+              <span class="mc-badge is-expired">Locked</span>
+            @else
+              <span class="mc-badge is-active">Open</span>
+            @endif
+          </div>
+          <a href="{{ $cta['url'] }}" class="mc-btn {{ $locked ? 'mc-btn-primary' : 'mc-btn-dark' }} mc-btn-block">
+            {{ $cta['label'] ?? 'Open board' }}
+          </a>
+        </div>
+      @empty
+        <p style="margin:0;color:#64748b;">Product cards load from your entitlements.</p>
+      @endforelse
+    </div>
+    <p class="mc-promo-hint mt-3 mb-0">Promo trials: try <strong>EARLY3</strong> or <strong>WEEK15</strong> on the <a href="{{ route('promo') }}">Promo</a> page.</p>
   </div>
 
   <div class="mc-card mb-3">

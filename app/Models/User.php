@@ -27,6 +27,8 @@ class User extends Authenticatable
         'last_login_at',
         'subscription_plan',
         'subscription_expires_at',
+        'permission_level',
+        'entitled_sports',
         'tokens_purchased',
         'tokens_bonus',
         'tokens_makeup',
@@ -51,6 +53,8 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_login_at' => 'datetime',
         'subscription_expires_at' => 'datetime',
+        'entitled_sports' => 'array',
+        'permission_level' => 'integer',
     ];
 
     public function hasActiveSubscription(): bool
@@ -58,6 +62,33 @@ class User extends Authenticatable
         return $this->subscription_expires_at
             && $this->subscription_expires_at->isFuture()
             && filled($this->subscription_plan);
+    }
+
+    public function isPaid(): bool
+    {
+        return $this->hasActiveSubscription() || (int) $this->permission_level >= 1;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function entitledSportsList(): array
+    {
+        $raw = $this->entitled_sports;
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        return array_values(array_filter(array_map(
+            static fn ($s) => strtolower(trim((string) $s)),
+            $raw
+        )));
+    }
+
+    public function canAccessProduct(string $product): bool
+    {
+        return app(\App\Services\MemberAccess\MemberAccessService::class)
+            ->canView($this, $product, 'full');
     }
 
     public function tokensTotal(): int

@@ -62,6 +62,13 @@
         var plan = btn.getAttribute('data-mc-subscribe');
         var name = btn.getAttribute('data-mc-name') || plan;
         var price = btn.getAttribute('data-mc-price') || '';
+        var sportEl = document.querySelector('[data-mc-sport-for="' + plan + '"]');
+        var sport = sportEl ? String(sportEl.value || '').trim() : '';
+        var earlyCode = (window.MemberCenterConfig || {}).earlyPlanCode || 'early';
+        if (plan === earlyCode && !sport) {
+          toast('error', 'Choose a sport for Early Access');
+          return;
+        }
         confirmAction({
           title: 'Activate ' + name + '?',
           html: 'Gateway placeholder — activates <strong>' + name + '</strong>' +
@@ -70,7 +77,9 @@
         }).then(function (res) {
           if (!res.isConfirmed) return;
           btn.disabled = true;
-          axios.post((window.MemberCenterConfig || {}).subscribeUrl || '/api/v1/member-center/subscribe', { plan: plan })
+          var payload = { plan: plan };
+          if (sport) payload.sport = sport;
+          axios.post((window.MemberCenterConfig || {}).subscribeUrl || '/api/v1/member-center/subscribe', payload)
             .then(function (r) {
               toast('success', (r.data && r.data.message) || 'Subscription activated');
               setTimeout(function () { window.location.reload(); }, 700);

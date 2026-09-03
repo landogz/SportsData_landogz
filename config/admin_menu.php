@@ -135,6 +135,7 @@ return [
             'icon' => 'bi-gear',
             'items' => [
                 ['label' => 'User Accounts', 'route' => 'users.index', 'icon' => 'bi-people', 'keywords' => ['users', 'members', 'accounts']],
+                ['label' => 'Promo Codes', 'route' => 'member-promo-codes.index', 'icon' => 'bi-ticket-perforated', 'keywords' => ['promo', 'codes', 'member', 'early', 'week15']],
                 ['label' => 'Home Settings', 'route' => 'home.settings', 'icon' => 'bi-house-door', 'keywords' => ['home', 'settings']],
                 ['label' => "BOBO's", 'route' => 'bobos.index', 'icon' => 'bi-stars', 'keywords' => ['bobo', 'bobos']],
                 ['label' => 'Romper Lobby', 'route' => 'romper-lobby.marquee-heroes', 'icon' => 'bi-door-open', 'keywords' => ['romper', 'marquee', 'lobby']],

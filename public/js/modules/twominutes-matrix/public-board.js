@@ -1152,11 +1152,11 @@
           visible + ' teams · ' + String(state.sport || '').toUpperCase() +
           ' · ' + typeLabel +
           (state.dateLabel ? ' · ' + state.dateLabel : '') +
-          (state.access && state.access.is_member ? '' : ' · Free slice') +
+          (state.access && (state.access.is_paid || state.access.is_member) ? '' : ' · Free slice') +
           (isMlb ? ' · MLB layout' : ' · Universal');
       }
 
-      var lockGuest = !(state.access && state.access.is_member) && groups.length > 0 && visible > 0;
+      var lockGuest = !(state.access && (state.access.is_paid || state.access.is_member)) && groups.length > 0 && visible > 0;
       if (shell) shell.classList.toggle('is-locked', lockGuest);
       if (glass) glass.hidden = !lockGuest;
 
@@ -1525,7 +1525,7 @@
       state.sports = Array.isArray(data.sports) ? data.sports : state.sports;
       state.dates = Array.isArray(data.dates) ? data.dates : state.dates;
       state.funnels = {};
-      root.setAttribute('data-member', access.is_member ? '1' : '0');
+      root.setAttribute('data-member', (access.is_paid || access.is_member) ? '1' : '0');
       root.setAttribute('data-type', state.boardType);
       root.style.setProperty('--tmm-accent', data.accent || '#7B4A2D');
       root.querySelectorAll('[data-tmm-type]').forEach(function (btn) {
