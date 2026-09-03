@@ -44,7 +44,7 @@ class StoreUpcomingEvents extends Command
      * it away. New rows still take whatever the feed has on insert.
      */
     private const UPDATE_COLUMNS = [
-        'team_name', 'su', 'pf_pa', 'line', 'ou', 'role',
+        'team_name', 'su', 'pf_pa', 'line', 'ou', 'role', 'rot',
         'game_date', 'league', 'season', 'updated_at',
     ];
 
@@ -82,6 +82,7 @@ class StoreUpcomingEvents extends Command
                 'role'       => ($record->RH ?? '') . ($record->DF ?? '') . ($record->WLP ?? ''),
                 'game_date'  => $gameDate,
                 'league'     => $record->league_id,
+                'rot'        => $record->rot ?? null,
                 'rvng'       => $record->rvng,
                 'season'     => $season,
                 'created_at' => $now,
@@ -177,6 +178,11 @@ class StoreUpcomingEvents extends Command
                 'od1.event_id',
                 'od1.event_datetime_input',
                 'od1.league_id',
+                // Carried through so the rotation number survives the game.
+                // It lives only on odds, and clear:old_records deletes those
+                // rows once a game is final - so a rot not copied here is
+                // gone for good.
+                'od1.rot',
                 'od1.rvng',
                 'od1.side',
                 'od1.game',
@@ -322,6 +328,7 @@ class StoreUpcomingEvents extends Command
             'e.event_id',
             'e.event_datetime_input',
             'e.league_id',
+            'e.rot',
             'e.rvng',
         ]);
     }

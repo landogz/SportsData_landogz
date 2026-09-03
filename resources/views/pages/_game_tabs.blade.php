@@ -238,6 +238,14 @@
         border-collapse: collapse;
         table-layout: fixed;
     }
+    .gt-score-rot {
+        display: inline-block;
+        min-width: 2.6em;
+        margin-right: 6px;
+        font-variant-numeric: tabular-nums;
+        color: var(--gt-muted, #8A97A4);
+        font-weight: 600;
+    }
     .gt-score-tbl th, .gt-score-tbl td {
         font-family: var(--gt-font);
         font-size: 11px;
@@ -1025,14 +1033,14 @@ function gtWeatherHtml(d, name) {
                             <tbody>
                                 <tr class="{{ $score['away_won'] ? 'is-won' : '' }}">
                                     <td class="gt-score-team">
-                                        {{ $score['away_abbr'] ?: \Illuminate\Support\Str::limit($score['away_name'], 10, '') }}
+@if(!empty($score['away_rot']))<span class="gt-score-rot">{{ $score['away_rot'] }}</span>@endif{{ $score['away_abbr'] ?: \Illuminate\Support\Str::limit($score['away_name'], 10, '') }}
                                     </td>
                                     @foreach($score['periods'] as $p)<td>{{ $p['away'] }}</td>@endforeach
                                     <td class="gt-score-total">{{ $score['away_score'] }}</td>
                                 </tr>
                                 <tr class="{{ $score['home_won'] ? 'is-won' : '' }}">
                                     <td class="gt-score-team">
-                                        {{ $score['home_abbr'] ?: \Illuminate\Support\Str::limit($score['home_name'], 10, '') }}
+@if(!empty($score['home_rot']))<span class="gt-score-rot">{{ $score['home_rot'] }}</span>@endif{{ $score['home_abbr'] ?: \Illuminate\Support\Str::limit($score['home_name'], 10, '') }}
                                     </td>
                                     @foreach($score['periods'] as $p)<td>{{ $p['home'] }}</td>@endforeach
                                     <td class="gt-score-total">{{ $score['home_score'] }}</td>

@@ -726,6 +726,11 @@ btn.removeClass('sticky');
     $(document).ajaxSuccess(function (event, xhr, settings) {
         if (settings && typeof settings.url === 'string' && settings.url.indexOf(ODDS_URL) !== -1) {
             lastParams = settings.data || null;
+            // Every board load ends here - first paint, a filter change, or a
+            // refresh - so the lead/trail colours are never missing. jQuery
+            // runs this after the caller's own success handler, so the new
+            // board is already in the page.
+            markLeadTrail();
         }
     });
 
@@ -755,6 +760,33 @@ btn.removeClass('sticky');
      * a period never matches, and never flashes. */
     function isScore(text) {
         return /^\d{1,3}$/.test(text);
+    }
+
+    /* Colour each score by whether that side is ahead.
+     *
+     * A game is one .events.desktop_view holding its two team lines, which is
+     * what makes the comparison possible - a line on its own does not know
+     * what it is being measured against.
+     *
+     * Only applied when both sides show a number. A game that has not started
+     * has nothing to compare, and level scores mean neither side is ahead, so
+     * both keep the plain treatment rather than one being picked arbitrarily.
+     */
+    function markLeadTrail() {
+        $('#odds-details .events.desktop_view').each(function () {
+            var cells = $(this).find('.desktop-container17 .desktop-text19');
+            if (cells.length !== 2) { return; }
+
+            var a = $.trim(cells.eq(0).text());
+            var b = $.trim(cells.eq(1).text());
+
+            cells.removeClass('score-lead score-trail');
+            if (!isScore(a) || !isScore(b) || a === b) { return; }
+
+            var aLeads = parseInt(a, 10) > parseInt(b, 10);
+            cells.eq(0).addClass(aLeads ? 'score-lead' : 'score-trail');
+            cells.eq(1).addClass(aLeads ? 'score-trail' : 'score-lead');
+        });
     }
 
     /* Flash only the scores that actually moved. A row that was not on the
@@ -790,6 +822,9 @@ btn.removeClass('sticky');
                 $('#odds-details').html(response);
                 // The board's own styling pass, same as every other load.
                 if (typeof styleScoreCards === 'function') { styleScoreCards(); }
+                // Resting colours first: the flash animation is chosen by
+                // which of the two a cell is wearing.
+                markLeadTrail();
                 flashChanged(before);
             },
             complete: function () { busy = false; }
