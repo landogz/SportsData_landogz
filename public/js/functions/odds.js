@@ -807,7 +807,7 @@ btn.removeClass('sticky');
             var a = $.trim(cells.eq(0).text());
             var b = $.trim(cells.eq(1).text());
 
-            cells.removeClass('score-lead score-trail score-tie score-pre score-won');
+            cells.removeClass('score-lead score-trail score-tie score-pre');
             if (!isScore(a) || !isScore(b)) { return; }
 
             var isFinal = cells.filter('.highlight-high-score').length > 0;
@@ -828,7 +828,11 @@ btn.removeClass('sticky');
             cells.eq(0).addClass(aLeads ? 'score-lead' : 'score-trail');
             cells.eq(1).addClass(aLeads ? 'score-trail' : 'score-lead');
 
-            if (isFinal) { cells.eq(aLeads ? 0 : 1).addClass('score-won'); }
+            // The winner of a final needs nothing added here - the view has
+            // already marked it .highlight-high-score, and the underline
+            // hangs off that in CSS. isFinal is kept only for the pregame
+            // test above, so a 0-0 final is not mistaken for a game that has
+            // yet to start.
         });
     }
 

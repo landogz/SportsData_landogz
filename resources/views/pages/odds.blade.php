@@ -99,6 +99,21 @@
 .highlight-high-score {
    color: #FF4C00 !important;  /* Apply the highlight color to the highest score */
                         }
+
+/* Underline the winning final score, in its own orange.
+
+   The details views put .highlight-high-score on the score cell only when
+   final_score is set and one team holds the highest, so on .desktop-text19
+   this class already means "the team that won". No script has to work that
+   out, which is the point - the rule holds even when the page is running a
+   stale odds.js. Restricted to .desktop-text19 so the half-time column,
+   which wears the same class for its own leader, is left alone. */
+.desktop-text19.highlight-high-score {
+  text-decoration: underline;
+  text-decoration-color: #FF4C00;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
  .hidden {
     display: none !important;
 }
@@ -149,28 +164,10 @@
    so they step back rather than compete with the games that do. */
 .score-pre   { color: #9CA3AF; }
 
-/* A finished game keeps the same orange/black, and locks the result by
-   weighting the winner and ruling a line under it - both in the accent, so
-   the winning score reads as one orange mark rather than orange text with a
-   stray dark line beneath it.
-
-   The colour is forced because the details views already put
-   .highlight-high-score on the winning cell with its own !important, in a
-   slightly different orange. This rule sits later in the sheet, so equal
-   specificity resolves here and the final winner matches a live leader
-   exactly.
-
-   The weight is forced for the same kind of reason: odds.css sets
-   .desktop-text19 and .desktop-text18 to font-weight 600 with !important,
-   which silently beat a plain 700 here and left the winner unbolded. */
-.score-won {
-  color: #FF6B00 !important;
-  font-weight: 800 !important;
-  text-decoration: underline;
-  text-decoration-color: #FF6B00;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 2px;
-}
+/* A finished game needs no class of its own. Its winner is already marked
+   .highlight-high-score by the view, which is where the underline hangs -
+   see that rule above. Nothing here changes the colour or weight of a final
+   score; it keeps exactly the orange and black it has always had. */
 
 /* Leading: flash black, settle back to orange. */
 @keyframes scoreFlashLead {
