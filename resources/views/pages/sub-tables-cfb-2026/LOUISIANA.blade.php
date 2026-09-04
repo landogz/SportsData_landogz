@@ -113,9 +113,9 @@ document.addEventListener('DOMContentLoaded', function() {
     .dark-red-light-brown-table-louisiana table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #C7B280;
+        background-color: #FFFFFF;
         border-bottom: 1px solid #000000;
-        color: white;
+        color: #CE181E;
     }
 
     .dark-red-light-brown-table-louisiana table tbody tr {
@@ -131,10 +131,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .border-dark-red-light-brown-solid-header-louisiana { 
-        background-color: #C7B280;
+        background-color: #FFFFFF;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #CE181E;
         margin-inline: auto;
     }
 
@@ -974,7 +974,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-louisiana" style="background-color:#C7B280;color:white">
+    <div class="border-dark-red-light-brown-solid-header-louisiana" style="background-color:#FFFFFF;color:#CE181E">
         <h6>CAJUNS vs CFB PLAYOFF TEAMS 2014</h6>
         
 

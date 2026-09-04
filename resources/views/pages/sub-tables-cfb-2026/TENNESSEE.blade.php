@@ -136,97 +136,99 @@ document.addEventListener('DOMContentLoaded', function() {
 @endif
 
 <style>
-    .site-foe td{
-        color: white !important;
-    }
-
-    /********  Blue  **********/
-.border-blue-outline-header { 
+    /********  Tennessee (scoped — do not share .blue-table with Alabama) **********/
+.blue-table[data-cfb-team-card="TENNESSEE"] .border-blue-outline-header { 
     display: flex;
     justify-content: space-between;
-    border: 1px solid #1B3A6A;
+    border: 1px solid #FF8200;
     border-radius: 15px;        
     padding: 0px 8px;
+    background-color: #FFFFFF;
 }
 
-.border-blue-outline-header h6 { 
+.blue-table[data-cfb-team-card="TENNESSEE"] .border-blue-outline-header h6 { 
     font-size: 10px;
-    color: #9F1C34;
+    color: #FF8200;
     font-weight: 800;
 }
 
-.border-blue-outline-header small { 
-    /* font-size: 110% !important; */
-    color: #9F1C34;
+.blue-table[data-cfb-team-card="TENNESSEE"] .border-blue-outline-header small { 
+    color: #FF8200;
 }
 
-.blue-table th{ 
+.blue-table[data-cfb-team-card="TENNESSEE"] .team_name {
+    color: #FF8200 !important;
+}
+
+.blue-table[data-cfb-team-card="TENNESSEE"] th{ 
     font-size: 9px;
     white-space: nowrap;
+    color: #FFFFFF !important;
 }
 
-.blue-table table { 
+.blue-table[data-cfb-team-card="TENNESSEE"] table { 
     margin: 20px auto;
     border: 2px solid #000000;
 }
 
-.blue-table thead tr,.site-foe { 
-    background-color: #83898F;
-    border-bottom: 1px solid #83898F;
-    color: white;
+.blue-table[data-cfb-team-card="TENNESSEE"] thead tr { 
+    background-color: #FF8200;
+    border-bottom: 1px solid #FF8200;
+    color: #FFFFFF;
 }
 
-.blue-table table tbody tr .first-column {
+.blue-table[data-cfb-team-card="TENNESSEE"] table tbody tr .first-column {
     font-size:9px;
     padding: 3px;
-    background-color: #9F1C34;
-    color: white;
+    background-color: #FF8200;
+    color: #FFFFFF !important;
 }
 
-.blue-table table tbody tr {
-    border-bottom: 1px solid #83898F;
+.blue-table[data-cfb-team-card="TENNESSEE"] table tbody tr {
+    border-bottom: 1px solid #FFFFFF;
 }
 
-.blue-table table tbody tr td {
+.blue-table[data-cfb-team-card="TENNESSEE"] table tbody tr td {
     font-size: 9px;
     font-weight: 800;
     white-space: nowrap;
     text-align: center;
-padding: 0px 5px !important;
+    padding: 0px 5px !important;
+    color: #111705;
 }
 
-.border-blue-solid-header { 
-    background-color: #9F1C34;
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header { 
+    background-color: #FF8200;
     border-radius: 10px;
     padding: 6px;
     color: white;
     margin-inline: auto;
 }
 
-.blue-solid-table h6{
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] h6{
     text-align: center;
     font-size: 10px;
     font-weight: 700;
 }
 
-.tendencies-blue-wrapper {
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .tendencies-blue-wrapper {
     display: flex;
     gap: 10px;
     align-items: center;
     justify-content: space-between;
 }
 
-.tendencies-blue-wrapper .outline-tendencies {
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .tendencies-blue-wrapper .outline-tendencies {
     background-color: white;
-    border: 1px solid #9F1C34;
+    border: 1px solid #FF8200;
     border-radius: 15px;
     padding: 0.1rem 0.5rem;
 }
 
-.tendencies-blue-wrapper .outline-tendencies h6 {
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .tendencies-blue-wrapper .outline-tendencies h6 {
     font-size: 12px;
     text-transform: uppercase;
-    color: #9F1C34;
+    color: #FF8200;
     font-weight: 800;
 }
 
@@ -272,7 +274,7 @@ padding: 0px 5px !important;
 }
 
 @media only screen and (max-width: 767px){
-.bulk-various-color-table-wrapper .blue-table table tr .first-column {
+.bulk-various-color-table-wrapper .blue-table[data-cfb-team-card="TENNESSEE"] table tr .first-column {
     color: white !important;
 }
 }
@@ -379,7 +381,7 @@ padding: 0px 5px !important;
         overflow: hidden;
     }
     .cfb-tennessee-tendencies-col > .outline-tendencies h6 {
-        color: #9F1C34 !important;
+        color: #FF8200 !important;
         font-weight: 700 !important;
         font-size: 9px !important;
         white-space: normal;
@@ -424,8 +426,8 @@ padding: 0px 5px !important;
     .cfb-tennessee-q3-row .cfb-mode-tab.is-active {
         border-bottom-width: 0;
         box-shadow: none;
-        background: #9F1C34;
-        border-bottom-color: #671221;
+        background: #FF8200;
+        border-bottom-color: #CC6800;
         color: #fff;
     }
     .cfb-tennessee-q3-row .tendecies-score-data-flex h6 {
@@ -516,8 +518,8 @@ padding: 0px 5px !important;
         display: block;
     }
     .cfb-tennessee-g-tab.is-active {
-        background: #9F1C34;
-        border-color: #671221;
+        background: #FF8200;
+        border-color: #CC6800;
         box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
     }
     .cfb-tennessee-g-tab.is-active h6 {
@@ -733,7 +735,7 @@ padding: 0px 5px !important;
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #9F1C34;color: white;">
+        <tr style="background-color: #FF8200;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -771,7 +773,7 @@ padding: 0px 5px !important;
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
-    'accent'          => '#9F1C34',
+    'accent'          => '#FF8200',
 ])
 
 <div class="tendencies-blue-wrapper" style="margin-top:10px;">

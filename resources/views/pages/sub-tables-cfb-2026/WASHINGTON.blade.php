@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .dark-red-light-brown-table-washington table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #E8D3A2;
+        background-color: #4B2E83;
         border-bottom: 1px solid #000000;
         color: white;
     }
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .border-dark-red-light-brown-solid-header-washington { 
-        background-color: #E8D3A2;
+        background-color: #4B2E83;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -974,7 +974,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-washington" style="background-color:#E8D3A2;color:white">
+    <div class="border-dark-red-light-brown-solid-header-washington" style="background-color:#4B2E83;color:#FFFFFF">
         <h6>HUSKIES vs CFB PLAYOFF TEAMS 2014</h6>
         
 

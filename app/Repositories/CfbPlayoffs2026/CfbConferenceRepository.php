@@ -109,13 +109,13 @@ class CfbConferenceRepository
         return [
             'ACC' => ['id' => 'acc', 'label' => 'Atlantic Coast', 'short' => 'ACC', 'logo' => '/img/cfb-playoffs-2026/conferences/acc.png'],
             'AAC' => ['id' => 'aac', 'label' => 'American', 'short' => 'AAC', 'logo' => '/img/cfb-playoffs-2026/conferences/aac.png'],
-            'BIG12' => ['id' => 'big12', 'label' => 'Big 12', 'short' => 'BIG12', 'logo' => '/img/cfb-playoffs-2026/conferences/big12.png'],
-            'B1G' => ['id' => 'big10', 'label' => 'Big Ten', 'short' => 'B1G', 'logo' => '/img/cfb-playoffs-2026/conferences/big10.png'],
-            'CUSA' => ['id' => 'cusa', 'label' => 'Conference USA', 'short' => 'CUSA', 'logo' => '/img/cfb-playoffs-2026/conferences/cusa.png'],
+            'BIG12' => ['id' => 'big12', 'label' => 'Big 12', 'short' => 'B12', 'logo' => '/img/cfb-playoffs-2026/conferences/big12.png'],
+            'B1G' => ['id' => 'big10', 'label' => 'Big Ten', 'short' => 'B10', 'logo' => '/img/cfb-playoffs-2026/conferences/big10.png'],
+            'CUSA' => ['id' => 'usa', 'label' => 'Conference USA', 'short' => 'USA', 'logo' => '/img/cfb-playoffs-2026/conferences/cusa.png'],
             'IND' => ['id' => 'indep', 'label' => 'FBS Indep.', 'short' => 'IND', 'logo' => '/img/cfb-playoffs-2026/conferences/indep.png'],
             'MAC' => ['id' => 'mac', 'label' => 'Mid-American', 'short' => 'MAC', 'logo' => '/img/cfb-playoffs-2026/conferences/mac.png'],
-            'MW' => ['id' => 'mwst', 'label' => 'Mountain West', 'short' => 'MW', 'logo' => '/img/cfb-playoffs-2026/conferences/mwst.png'],
-            'PAC' => ['id' => 'pac10', 'label' => 'Pac-12', 'short' => 'PAC', 'logo' => '/img/cfb-playoffs-2026/conferences/pac10.png'],
+            'MW' => ['id' => 'mwc', 'label' => 'Mountain West', 'short' => 'MWC', 'logo' => '/img/cfb-playoffs-2026/conferences/mwst.png'],
+            'PAC' => ['id' => 'pac10', 'label' => 'Pac-12', 'short' => 'P12', 'logo' => '/img/cfb-playoffs-2026/conferences/pac10.png'],
             'SEC' => ['id' => 'sec', 'label' => 'Southeastern', 'short' => 'SEC', 'logo' => '/img/cfb-playoffs-2026/conferences/sec.png'],
             'SBT' => ['id' => 'sbt', 'label' => 'Sun Belt', 'short' => 'SBT', 'logo' => '/img/cfb-playoffs-2026/conferences/sbt.png'],
         ];
@@ -199,6 +199,10 @@ class CfbConferenceRepository
             'ARIZONA-STATE' => 'Arizona State',
             'OLE-MISS' => 'Ole Miss',
             'TENNESSEE' => 'Tennessee',
+            'ARKANSAS' => 'Arkansas',
+            'KENTUCKY' => 'Kentucky',
+            'MISSISSIPPI-STATE' => 'Mississippi State',
+            'VANDERBILT' => 'Vanderbilt',
             'TEXAS-TECH' => 'Texas Tech',
             'GEORGIA-TECH' => 'Georgia Tech',
             'NC-STATE' => 'NC State',
@@ -230,6 +234,8 @@ class CfbConferenceRepository
             'SACRAMENTO-STATE' => 'Sacramento State',
             'WESTERN-MICHIGAN' => 'Western Michigan',
             'NORTHERN-ILLINOIS' => 'Northern Illinois',
+            'NORTH-DAKOTA-ST' => 'North Dakota State',
+            'SAN-JOSE-ST' => 'San Jose State',
             'APPALACHIAN-ST' => 'Appalachian State',
             'ARKANSAS-ST' => 'Arkansas State',
             'COASTAL-CAROLINA' => 'Coastal Carolina',
@@ -294,6 +300,12 @@ class CfbConferenceRepository
             'KANSAS-ST' => ['kansasstate.png'],
             'ARIZONA-STATE' => ['arizonast.png'],
             'SMU' => ['smu.png', 'smu.jpg'],
+            'MISSISSIPPI-STATE' => ['mississippistate.png'],
+            'ARKANSAS' => ['arkansas.png'],
+            'KENTUCKY' => ['kentucky.png'],
+            'VANDERBILT' => ['vanderbilt.png'],
+            'NORTH-DAKOTA-ST' => ['northdakotast.png'],
+            'SAN-JOSE-ST' => ['sanjosest.png'],
         ];
 
         $files = $special[$key] ?? [];
@@ -312,6 +324,10 @@ class CfbConferenceRepository
     public function find(string $id): ?array
     {
         $id = strtolower(trim($id));
+        // Legacy URL / attribute aliases
+        $aliases = ['cusa' => 'usa', 'mwst' => 'mwc'];
+        $id = $aliases[$id] ?? $id;
+
         foreach ($this->all() as $conference) {
             if ($conference['id'] === $id) {
                 return $conference;
@@ -323,6 +339,7 @@ class CfbConferenceRepository
 
     public function all(): array
     {
+        // Order matches Marc's ConfListAlphabet_2026 (USA last after SBT).
         return [
             [
                 'id' => 'playoff',
@@ -335,15 +352,6 @@ class CfbConferenceRepository
                 'is_playoff' => true,
             ],
             [
-                'id' => 'acc',
-                'code' => 'ACC',
-                'label' => 'Atlantic Coast',
-                'short' => 'ACC',
-                'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/acc.png',
-                'is_playoff' => false,
-            ],
-            [
                 'id' => 'aac',
                 'code' => 'AAC',
                 'label' => 'American',
@@ -353,35 +361,35 @@ class CfbConferenceRepository
                 'is_playoff' => false,
             ],
             [
+                'id' => 'acc',
+                'code' => 'ACC',
+                'label' => 'Atlantic Coast',
+                'short' => 'ACC',
+                'year' => 2026,
+                'logo' => '/img/cfb-playoffs-2026/conferences/acc.png',
+                'is_playoff' => false,
+            ],
+            [
                 'id' => 'big12',
-                'code' => 'BIG12',
+                'code' => 'B12',
                 'label' => 'Big 12',
-                'short' => 'BIG12',
+                'short' => 'B12',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/big12.png',
                 'is_playoff' => false,
             ],
             [
                 'id' => 'big10',
-                'code' => 'BIG10',
+                'code' => 'B10',
                 'label' => 'Big Ten',
-                'short' => 'B1G',
+                'short' => 'B10',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/big10.png',
                 'is_playoff' => false,
             ],
             [
-                'id' => 'cusa',
-                'code' => 'CUSA',
-                'label' => 'Conference USA',
-                'short' => 'CUSA',
-                'year' => 2026,
-                'logo' => '/img/cfb-playoffs-2026/conferences/cusa.png',
-                'is_playoff' => false,
-            ],
-            [
                 'id' => 'indep',
-                'code' => 'INDEP',
+                'code' => 'IND',
                 'label' => 'FBS Indep.',
                 'short' => 'IND',
                 'year' => 2026,
@@ -398,19 +406,19 @@ class CfbConferenceRepository
                 'is_playoff' => false,
             ],
             [
-                'id' => 'mwst',
-                'code' => 'MWST',
+                'id' => 'mwc',
+                'code' => 'MWC',
                 'label' => 'Mountain West',
-                'short' => 'MW',
+                'short' => 'MWC',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/mwst.png',
                 'is_playoff' => false,
             ],
             [
                 'id' => 'pac10',
-                'code' => 'PAC10',
+                'code' => 'P12',
                 'label' => 'Pac-12',
-                'short' => 'PAC',
+                'short' => 'P12',
                 'year' => 2026,
                 'logo' => '/img/cfb-playoffs-2026/conferences/pac10.png',
                 'is_playoff' => false,
@@ -433,42 +441,38 @@ class CfbConferenceRepository
                 'logo' => '/img/cfb-playoffs-2026/conferences/sbt.png',
                 'is_playoff' => false,
             ],
+            [
+                'id' => 'usa',
+                'code' => 'USA',
+                'label' => 'Conference USA',
+                'short' => 'USA',
+                'year' => 2026,
+                'logo' => '/img/cfb-playoffs-2026/conferences/cusa.png',
+                'is_playoff' => false,
+            ],
         ];
     }
 
     public function teamsByConference(): array
     {
         return [
+            'aac' => [
+                'ARMY', 'CHARLOTTE', 'EAST-CAROLINA', 'FLORIDA-ATLANTIC', 'MEMPHIS',
+                'NAVY', 'NORTH-TEXAS', 'RICE', 'SOUTH-FLORIDA', 'TEMPLE', 'TULANE', 'TULSA', 'UAB', 'UTSA',
+            ],
             'acc' => [
-                'CLEMSON', 'MIAMI', 'SMU', 'GEORGIA-TECH',
-                'BOSTON-COLLEGE', 'CALIFORNIA', 'DUKE', 'FLORIDA-STATE',
-                'LOUISVILLE', 'NC-STATE', 'NORTH-CAROLINA', 'PITTSBURGH',
+                'BOSTON-COLLEGE', 'CALIFORNIA', 'CLEMSON', 'DUKE', 'FLORIDA-STATE', 'GEORGIA-TECH',
+                'LOUISVILLE', 'MIAMI', 'NC-STATE', 'NORTH-CAROLINA', 'PITTSBURGH', 'SMU',
                 'STANFORD', 'SYRACUSE', 'VIRGINIA', 'VIRGINIA-TECH', 'WAKE-FOREST',
             ],
-            'sec' => [
-                'TEXAS', 'GEORGIA', 'LSU', 'ALABAMA', 'SOUTH-CAROLINA',
-                'TEXAS-A-M', 'FLORIDA1', 'MISSOURI', 'OKLAHOMA', 'AUBURN', 'OLE-MISS',
-                'TENNESSEE',
+            'big12' => [
+                'ARIZONA', 'ARIZONA-STATE', 'BAYLOR', 'BYU', 'CINCINNATI', 'COLORADO', 'HOUSTON',
+                'IOWA-STATE', 'KANSAS', 'KANSAS-ST', 'OKLAHOMA-ST', 'TCU', 'TEXAS-TECH', 'UCF', 'UTAH', 'WEST-VIRGINIA',
             ],
             'big10' => [
-                'PENN-ST', 'OHIO-STATE', 'OREGON', 'MICHIGAN',
-                'ILLINOIS', 'IOWA', 'USC', 'INDIANA',
-                'MARYLAND', 'MICHIGAN-STATE', 'MINNESOTA', 'NEBRASKA',
-                'NORTHWESTERN', 'PURDUE', 'RUTGERS', 'UCLA', 'WASHINGTON', 'WISCONSIN',
-            ],
-            'big12' => [
-                'KANSAS-ST', 'BYU', 'ARIZONA-STATE', 'TEXAS-TECH',
-                'ARIZONA', 'BAYLOR', 'CINCINNATI', 'COLORADO', 'HOUSTON',
-                'IOWA-STATE', 'KANSAS', 'OKLAHOMA-ST', 'TCU', 'UCF', 'UTAH', 'WEST-VIRGINIA',
-            ],
-            'aac' => [
-                'MEMPHIS',
-                'ARMY', 'CHARLOTTE', 'EAST-CAROLINA', 'FLORIDA-ATLANTIC', 'NAVY',
-                'NORTH-TEXAS', 'RICE', 'SOUTH-FLORIDA', 'TEMPLE', 'TULANE', 'TULSA', 'UAB', 'UTSA',
-            ],
-            'cusa' => [
-                'DELAWARE', 'FIU', 'JACKSONVILLE-STATE', 'KENNESAW-STATE', 'LIBERTY',
-                'MIDDLE-TENNESSEE', 'MISSOURI-STATE', 'NEW-MEXICO-STATE', 'SAM-HOUSTON', 'WESTERN-KENTUCKY',
+                'ILLINOIS', 'INDIANA', 'IOWA', 'MARYLAND', 'MICHIGAN', 'MICHIGAN-STATE', 'MINNESOTA',
+                'NEBRASKA', 'NORTHWESTERN', 'OHIO-STATE', 'OREGON', 'PENN-ST', 'PURDUE', 'RUTGERS',
+                'UCLA', 'USC', 'WASHINGTON', 'WISCONSIN',
             ],
             'indep' => ['NOTRE-DAME', 'UCONN'],
             'mac' => [
@@ -476,18 +480,27 @@ class CfbConferenceRepository
                 'EASTERN-MICHIGAN', 'KENT-ST', 'MIAMI-OH', 'OHIO', 'SACRAMENTO-STATE',
                 'TOLEDO', 'UMASS', 'WESTERN-MICHIGAN',
             ],
-            'mwst' => [
-                'UNLV',
-                'AIR-FORCE', 'HAWAII', 'NEVADA', 'NEW-MEXICO', 'WYOMING', 'UTEP', 'NORTHERN-ILLINOIS',
-            ],
-            'sbt' => [
-                'APPALACHIAN-ST', 'ARKANSAS-ST', 'COASTAL-CAROLINA', 'GEORGIA-SOUTHERN',
-                'GEORGIA-ST', 'JAMES-MADISON', 'LOUISIANA', 'ULM', 'LOUISIANA-TECH',
-                'MARSHALL', 'OLD-DOMINION', 'SOUTH-ALABAMA', 'SOUTHERN-MISS', 'TROY',
+            'mwc' => [
+                'AIR-FORCE', 'HAWAII', 'NEVADA', 'NEW-MEXICO', 'NORTH-DAKOTA-ST', 'NORTHERN-ILLINOIS',
+                'SAN-JOSE-ST', 'UNLV', 'UTEP', 'WYOMING',
             ],
             'pac10' => [
                 'BOISE-ST', 'COLORADO-ST', 'FRESNO-ST', 'OREGON-ST',
                 'SAN-DIEGO-ST', 'TEXAS-ST', 'UTAH-ST', 'WASHINGTON-ST',
+            ],
+            'sec' => [
+                'ALABAMA', 'ARKANSAS', 'AUBURN', 'FLORIDA1', 'GEORGIA', 'KENTUCKY',
+                'LSU', 'MISSISSIPPI-STATE', 'MISSOURI', 'OKLAHOMA', 'OLE-MISS',
+                'SOUTH-CAROLINA', 'TENNESSEE', 'TEXAS', 'TEXAS-A-M', 'VANDERBILT',
+            ],
+            'sbt' => [
+                'APPALACHIAN-ST', 'ARKANSAS-ST', 'COASTAL-CAROLINA', 'GEORGIA-SOUTHERN',
+                'GEORGIA-ST', 'JAMES-MADISON', 'LOUISIANA', 'LOUISIANA-TECH', 'MARSHALL',
+                'OLD-DOMINION', 'SOUTH-ALABAMA', 'SOUTHERN-MISS', 'TROY', 'ULM',
+            ],
+            'usa' => [
+                'DELAWARE', 'FIU', 'JACKSONVILLE-STATE', 'KENNESAW-STATE', 'LIBERTY',
+                'MIDDLE-TENNESSEE', 'MISSOURI-STATE', 'NEW-MEXICO-STATE', 'SAM-HOUSTON', 'WESTERN-KENTUCKY',
             ],
         ];
     }

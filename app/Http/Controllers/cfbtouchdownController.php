@@ -726,7 +726,13 @@ $teamStats[$teamName] = $baseQuery
         'UNLV'     => 123,
         'MEMPHIS'     => 77,
         'GEORGIA-TECH'     => 37,
-        'TENNESSEE' => 109,
+        'TENNESSEE' => 110,
+        'ARKANSAS' => 115,
+        'KENTUCKY' => 109,
+        'MISSISSIPPI-STATE' => 118,
+        'VANDERBILT' => 112,
+        'NORTH-DAKOTA-ST' => 3399,
+        'SAN-JOSE-ST' => 131,
         'BOSTON-COLLEGE' => 70,
         'CALIFORNIA'     => 100,
         'DUKE'           => 41,
@@ -938,9 +944,7 @@ $teamStats[$teamName] = $baseQuery
             ->whereRaw(\App\Services\ProvisionalEvents::dedupedSql('ue1'))
             ->whereRaw(\App\Services\ProvisionalEvents::inSeasonSql(2, 'ue1'))
             ->select([
-                DB::raw('CASE WHEN COALESCE(ue2.rot, "") <> ""
-                          THEN CONCAT(ue2.rot, "  ", COALESCE(ue2.team_name, "TBD"))
-                          ELSE COALESCE(ue2.team_name, "TBD") END as team_name'),
+                DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                 DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.su, "") END as straight_up_result'),
                 DB::raw('CASE WHEN '.self::SQL_GAME_LIVE.' THEN "" ELSE COALESCE(ue1.pf_pa, "") END as points_summary'),
                 DB::raw('COALESCE(ue1.line,   "") as game_line'),

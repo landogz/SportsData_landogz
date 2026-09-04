@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <style> .border-dark-red-light-brown-outline-header-louisville {
         display: flex;
         justify-content: space-between;
-        border: 1px solid #AD0000;
+        border: 1px solid #C8102E;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -86,13 +86,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-outline-header-louisville h6 { 
         font-size: 10px;
-        color: #AD0000;
+        color: #C8102E;
         font-weight: 800;
     }
 
     .border-dark-red-light-brown-outline-header-louisville small { 
         /* font-size: 80% !important; */
-        color: #AD0000;
+        color: #C8102E;
     }
 
     .dark-red-light-brown-table-louisville th{ 
@@ -102,10 +102,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .dark-red-light-brown-table-louisville table { 
     margin: 20px auto;
-        border: 2px solid #AD0000;
+        border: 2px solid #C8102E;
     }
     .dark-red-light-brown-table-louisville thead tr { 
-        background-color: #AD0000;
+        background-color: #C8102E;
         border-bottom: 1px solid #000;
         color: white;
     }
@@ -113,13 +113,13 @@ document.addEventListener('DOMContentLoaded', function() {
     .dark-red-light-brown-table-louisville table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #000000;
-        border-bottom: 1px solid #000000;
-        color: white;
+        background-color: #FDB913;
+        border-bottom: 1px solid #C8102E;
+        color: #000000;
     }
 
     .dark-red-light-brown-table-louisville table tbody tr {
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid #C8102E;
     }
 
     .dark-red-light-brown-table-louisville table tbody tr td {
@@ -131,10 +131,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .border-dark-red-light-brown-solid-header-louisville { 
-        background-color: #000000;
+        background-color: #FDB913;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #000000;
         margin-inline: auto;
     }
 
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .tendencies-dark-red-light-brown-wrapper-louisville .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #AD0000;
+        border: 2px solid #C8102E;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .tendencies-dark-red-light-brown-wrapper-louisville .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #AD0000;
+        color: #C8102E;
         font-weight: 800;
     }
 
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .border-dark-red-light-brown-solid-header-louisville-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
-        color: #AD0000;
+        color: #C8102E;
     }
 
     
@@ -323,7 +323,7 @@ document.addEventListener('DOMContentLoaded', function() {
         overflow: hidden;
     }
     .cfb-louisville-tendencies-col > .outline-tendencies h6 {
-        color: #AD0000 !important;
+        color: #C8102E !important;
         font-weight: 700 !important;
         font-size: 9px !important;
         white-space: normal;
@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .cfb-louisville-q3-row .cfb-mode-tab.is-active {
         border-bottom-width: 0;
         box-shadow: none;
-        background: #AD0000;
+        background: #C8102E;
         border-bottom-color: #7a6d3e;
         color: #fff;
     }
@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', function() {
         display: block;
     }
     .cfb-louisville-g-tab.is-active {
-        background: #AD0000;
+        background: #C8102E;
         border-color: #7a6d3e;
         box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
     }
@@ -676,7 +676,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #AD0000;color:white;">
+        <tr style="background-color: #C8102E;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -974,7 +974,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-louisville" style="background-color:#000000;color:white">
+    <div class="border-dark-red-light-brown-solid-header-louisville" style="background-color:#FDB913;color:#000000">
         <h6>CARDS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
