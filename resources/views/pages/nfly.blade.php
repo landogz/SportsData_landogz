@@ -52,6 +52,13 @@ a:hover{
     $uglyCount = 0; // Initialize counter variable
     $miscCount = 0; // Initialize counter variable
     $date_database = '';
+    $nflBoardUrls = $nflBoardUrls ?? [
+        'ats' => url('nfl2mins'),
+        'ou' => url('nfl2minsou'),
+        'atsY' => url('nfl2minsy'),
+        'ouY' => url('nfl2minsouy'),
+    ];
+    $nflOldReference = $nflOldReference ?? false;
     // Calculate the count of items where the category is 'The Good'
     foreach ($combinedData as $data) {
       if ($data->team_id  == '506'  && $data->game  == 'yesterday') {
@@ -93,15 +100,15 @@ a:hover{
             <span class="nba-text">
             <span>&nbsp;</span>
             <br>
-            <span><a href="{{url('nfl2mins')}}">Today</a></span>
+            <span><a href="{{ $nflBoardUrls['ats'] }}">Today</a></span>
             <br>
             <span>&nbsp;</span>
             </span>
          </div>
          <div class="nba-container04">
             <span class="nba-text009 ats_ou_text">
-               <span><a href="{{url('nfl2mins')}}"  style="color: #f28500;">ATS</a></span>
-               <span><a href="{{url('nfl2minsou')}}">OU</a></span></span>
+               <span><a href="{{ $nflBoardUrls['ats'] }}"  style="color: #f28500;">ATS</a></span>
+               <span><a href="{{ $nflBoardUrls['ou'] }}">OU</a></span></span>
          </div>
          <div class="nba-container05">
             <!-- <span class="nba-text009">
@@ -112,7 +119,7 @@ a:hover{
             <span>{{ $data->two_loss }}</span>
             </span> -->
             <span class="nba-text009">
-            <span>&nbsp;</span>
+            <span>{{ !empty($nflOldReference) ? 'OLD / REFERENCE' : '&nbsp;' }}</span>
             <br>
             <span>{{ $date_database }}</span>
             <br>
@@ -749,7 +756,7 @@ a:hover{
        <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
 </div>
 <div class="nba-container18">
-      <p><a href="{{url('nfl2minsouy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('nfl2minsou')}}">Today</p></a></div>
+      <p><a href="{{ $nflBoardUrls['ouY'] }}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{ $nflBoardUrls['ou'] }}">Today</p></a></div>
 </div>
 </div>
 

@@ -83,7 +83,9 @@ return [
             'label' => 'NFL',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                // NFL2Mins / NFL2MinsSou retired — see 2 Mins Admin.
+                // Legacy admin forms restored as Old / Reference (teaching / manual filter).
+                ['label' => 'NFL 2 mins (Old / Reference)', 'route' => 'nflsettings', 'icon' => 'bi-clock-history', 'keywords' => ['nfl', '2mins', 'old', 'reference', 'ats']],
+                ['label' => 'NFL 2 minsou (Old / Reference)', 'route' => 'nflsousettings', 'icon' => 'bi-clock-history', 'keywords' => ['nfl', '2mins', 'old', 'reference', 'ou']],
                 ['label' => 'NFL 4 Core', 'route' => 'nfl4', 'icon' => 'bi-card-list', 'keywords' => ['nfl', '4core']],
                 ['label' => 'Header Wings', 'route' => 'headerWings', 'icon' => 'bi-card-list', 'keywords' => ['nfl', 'wings', 'header']],
                 ['label' => 'NFL Schedules', 'route' => 'nflgames.index', 'icon' => 'bi-calendar-event', 'keywords' => ['nfl', 'schedule', 'games']],

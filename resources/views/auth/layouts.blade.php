@@ -551,7 +551,19 @@
           <i class="bi bi-layout-text-window-reverse"></i><span>NFL</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-NFL" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
-          {{-- NFL board forms retired — use 2 Mins Admin. --}}
+          {{-- Legacy admin forms restored as Old / Reference (teaching / manual filter). --}}
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nflsettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>NFL 2 mins (Old / Reference)</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nflsousettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>NFL 2 minsou (Old / Reference)</span>
+            </a>
+          </li>
           <li>
             <a class="nav-link collapsed" href="{{ route('nfl4') }}">
               <i class="bi bi-card-list"></i>

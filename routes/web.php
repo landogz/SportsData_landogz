@@ -309,10 +309,14 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/nfl2mins', 'NFLmins@index');
 Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
-
-
 Route::get('/nfl2minsy', 'NFLmins@index1');
 Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
+
+// Old / Reference clones — same nflmins data as /nflsettings + /nflsousettings.
+Route::get('/nfl2mins-old', 'NFLmins@indexOld');
+Route::get('/nfl2minsou-old', 'NFLmins@nfl2minsouOld');
+Route::get('/nfl2minsy-old', 'NFLmins@index1Old');
+Route::get('/nfl2minsouy-old', 'NFLmins@nfl2minsou1Old');
 
 Route::get('/nfl4core', 'NFLmins@nfl4core');
 Route::get('/nfl4corey', 'NFLmins@nfl4corey');
@@ -379,12 +383,14 @@ Route::get('/dashboard', [\App\Http\Controllers\AdminHome\AdminHomePageControlle
 | /twominutes_overall is deliberately NOT gated -- it remains the public,
 | searchable confirmation of the win-loss ledger.
 |
-| CFB ATS/OU forms stay always-on as Old / Reference for Marc's teaching /
-| manual filter workflow (TV / Top 24 / Misc / $Smart Moves).
+| CFB and NFL ATS/OU forms stay always-on as Old / Reference for Marc's teaching /
+| manual filter workflow.
 */
 Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
     Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
+    Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
+    Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
 });
 
 if (config('twomins_admin.legacy_forms_enabled')) {
@@ -394,9 +400,7 @@ if (config('twomins_admin.legacy_forms_enabled')) {
 
     Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
         Route::get('/sousettings', 'sousettings')->name('sousettings');
-        Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
         Route::get('/cbbsettings', 'cbbsettings')->name('cbbsettings');
-        Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
         Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
     });
 }
