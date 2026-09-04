@@ -723,9 +723,23 @@ btn.removeClass('sticky');
 
     // Every board load goes through the same URL, so one hook records the
     // parameters without touching the three call sites that use them.
-    $(document).ajaxSuccess(function (event, xhr, settings) {
+    /* Parameters are taken on the way out, not on the way back.
+     *
+     * They were read in ajaxSuccess, which jQuery fires after the caller's own
+     * success handler - and if that handler throws, the global event never
+     * runs. One page whose styleScoreCards was missing was enough to leave
+     * lastParams null forever, and with it null the refresh below returns
+     * immediately: the board simply stopped updating, silently, with nothing
+     * in the console pointing at this code. ajaxSend runs before any of that
+     * and cannot be suppressed by it. */
+    $(document).ajaxSend(function (event, xhr, settings) {
         if (settings && typeof settings.url === 'string' && settings.url.indexOf(ODDS_URL) !== -1) {
             lastParams = settings.data || null;
+        }
+    });
+
+    $(document).ajaxSuccess(function (event, xhr, settings) {
+        if (settings && typeof settings.url === 'string' && settings.url.indexOf(ODDS_URL) !== -1) {
             // Every board load ends here - first paint, a filter change, or a
             // refresh - so the lead/trail colours are never missing. jQuery
             // runs this after the caller's own success handler, so the new
@@ -836,6 +850,128 @@ btn.removeClass('sticky');
         });
     }
 
+    /* ---- Line movement -------------------------------------------------
+     *
+     * The five odds columns - Open, Last Hour, Current, 1H, M Line - live in
+     * their own row per team, .desktop-container33, printed in the same order
+     * as the team lines above. So the rot from .desktop-container17 at the
+     * same index names the row, and the cell's position within it names the
+     * column; together those survive games being added or dropped between
+     * refreshes, which a positional key on its own would not.
+     *
+     * A cell that moved is prefixed with a caret and nothing else. No colour:
+     * the board already spends colour on who is ahead, and a second meaning
+     * on the same channel in the next panel along would read as one system
+     * saying two things.
+     * ------------------------------------------------------------------- */
+    var ODDS_CELLS = '.desktop-text31,.desktop-text32,.desktop-text33,.desktop-text34,.desktop-text35';
+
+    /* The cell's own text, with any caret from an earlier pass taken out -
+     * otherwise the marker becomes part of the value it is marking, and every
+     * cell looks changed forever after. */
+    function cellText(el) {
+        return $.trim($(el).clone().find('.odds-move').remove().end().text());
+    }
+
+    /* One entry per odds cell, keyed rot|column. */
+    function readOdds(root) {
+        var map = {};
+        $(root).find('.events.desktop_view').each(function () {
+            var rots = $(this).find('.desktop-container17 .desktop-text14').map(function () {
+                return $.trim($(this).text());
+            }).get();
+
+            $(this).find('.desktop-container32 .desktop-container33').each(function (i) {
+                var rot = rots[i];
+                if (!rot) { return; }
+                $(this).find(ODDS_CELLS).each(function (j) {
+                    map[rot + '|' + j] = cellText(this);
+                });
+            });
+        });
+
+        return map;
+    }
+
+    /* A line as a number, so two of them can be ranked.
+     *
+     * Three notations have to come off first: the feed writes a half point as
+     * a trailing apostrophe, so "-3'" is -3.5 and not -3; totals arrive with
+     * an o/u prefix; and a pick 'em is zero. Anything else unreadable returns
+     * null, which the caller treats as "changed, direction unknown" rather
+     * than guessing one. */
+    function oddsValue(text) {
+        var t = $.trim(text).replace(/^[ou]/i, '');
+
+        if (t === '' || /^n\/a$/i.test(t)) { return null; }
+        if (/^pk$/i.test(t)) { return 0; }
+
+        var half = /'$/.test(t);
+        t = t.replace(/'$/, '');
+
+        if (! /^[+-]?\d+(\.\d+)?$/.test(t)) { return null; }
+
+        var n = parseFloat(t);
+
+        return half ? (n < 0 ? n - 0.5 : n + 0.5) : n;
+    }
+
+    /* Mark the cells that moved on this refresh, and only those.
+     *
+     * Every existing caret is cleared first, so a marker always means "moved
+     * on the last update" and ages out by itself - no timers, and nothing
+     * left over from a move several refreshes ago. Cells absent from the
+     * previous board are skipped: they are new, not changed. */
+    function markMoves(before) {
+        $('#odds-details .odds-move').remove();
+
+        $('#odds-details .events.desktop_view').each(function () {
+            var rots = $(this).find('.desktop-container17 .desktop-text14').map(function () {
+                return $.trim($(this).text());
+            }).get();
+
+            $(this).find('.desktop-container32 .desktop-container33').each(function (i) {
+                var rot = rots[i];
+                if (!rot) { return; }
+
+                $(this).find(ODDS_CELLS).each(function (j) {
+                    var key = rot + '|' + j;
+                    if (!(key in before)) { return; }
+
+                    var now = cellText(this);
+                    if (now === before[key]) { return; }
+
+                    var was = oddsValue(before[key]);
+                    var is  = oddsValue(now);
+
+                    // Colour rides on the caret alone, never on the value.
+                    // Down from the last value is green, up is red.
+                    var glyph, cls, label;
+                    if (was === null || is === null || was === is) {
+                        glyph = '•';           // moved, but not rankable
+                        cls   = 'odds-move-flat';
+                        label = 'line changed';
+                    } else if (is > was) {
+                        glyph = '▲';
+                        cls   = 'odds-move-up';
+                        label = 'line up from ' + before[key];
+                    } else {
+                        glyph = '▼';
+                        cls   = 'odds-move-down';
+                        label = 'line down from ' + before[key];
+                    }
+
+                    $(this).prepend(
+                        $('<span class="odds-move"></span>')
+                            .addClass(cls)
+                            .attr('title', label)
+                            .text(glyph + ' ')
+                    );
+                });
+            });
+        });
+    }
+
     /* Flash only the scores that actually moved. A row that was not on the
      * board before is left alone - it is new, not changed, and flashing every
      * line on the first refresh after a game starts would say nothing. */
@@ -858,7 +994,8 @@ btn.removeClass('sticky');
     function reload() {
         if (lastParams === null) { return; }
 
-        var before = readScores('#odds-details');
+        var before     = readScores('#odds-details');
+        var beforeOdds = readOdds('#odds-details');
 
         busy = true;
         $.ajax({
@@ -873,6 +1010,7 @@ btn.removeClass('sticky');
                 // which of the two a cell is wearing.
                 markLeadTrail();
                 flashChanged(before);
+                markMoves(beforeOdds);
             },
             complete: function () { busy = false; }
         });

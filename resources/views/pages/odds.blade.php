@@ -210,6 +210,34 @@
 @media (prefers-reduced-motion: reduce) {
   .score-updated { animation: none; background: rgba(255,107,0,0.15); }
 }
+
+/* Line movement: a caret in front of an odds value that changed on the last
+   refresh, set by odds.js. Down from the previous value is green, up is red.
+
+   The colour is on the caret only - the number keeps the colour it had. The
+   caret is also smaller than the value and sits slightly above the baseline,
+   so five columns of these read as annotation rather than as five more
+   figures competing with the line itself. */
+.odds-move {
+  display: inline-block;
+  font-size: 9px;
+  line-height: 1;
+  vertical-align: 1px;
+  margin-right: 1px;
+  animation: oddsMoveIn 0.35s ease-out;
+}
+.odds-move-down { color: #16A34A; }
+.odds-move-up   { color: #DC2626; }
+.odds-move-flat { color: #6B7280; }
+
+@keyframes oddsMoveIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odds-move { animation: none; }
+}
 </style>
 
 <link rel="stylesheet" href="{{ asset('css/odds.css') }}">
