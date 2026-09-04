@@ -2011,6 +2011,107 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
         });
     }
 
+    /* ---- Line movement, mirroring the odds board --------------------------
+     *
+     * The Live Odds panel prints one row of five figures - Open, Last Hour,
+     * Current, 1st Half, M Line - for this card's next or current game. A
+     * figure that changed on the last refresh gets a caret in front of it.
+     *
+     * Position is a safe key here, unlike on the board: there is exactly one
+     * row and the five columns are fixed. What is not safe is assuming the
+     * row still describes the same fixture, so the footer - "vs Opponent" and
+     * the date - is captured with the values and compared first. When a card
+     * rolls on to the next game its numbers change completely, and that is a
+     * new fixture rather than a market that moved.
+     * -------------------------------------------------------------------- */
+
+    /** The figure alone, with any caret from an earlier pass taken out. */
+    function oddsCellText(el) {
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll('.odds-move').forEach(m => m.remove());
+
+        return clone.textContent.trim();
+    }
+
+    function readOdds(bundle) {
+        const vals = bundle.querySelector('.gt-odds-vals');
+        if (! vals) { return null; }
+
+        const foot = bundle.querySelector('.gt-odds-foot');
+
+        return {
+            game:  foot ? foot.textContent.trim() : '',
+            cells: [...vals.querySelectorAll('span')].map(oddsCellText)
+        };
+    }
+
+    /**
+     * A line as a number, so two of them can be ranked.
+     *
+     * Three notations come off first: the feed writes a half point as a
+     * trailing apostrophe, so "-3'" is -3.5 and sorts below -3; totals arrive
+     * with an o/u prefix; a pick 'em is zero. The card also prints an em dash
+     * for a missing value. Anything else unreadable returns null, which the
+     * caller reports as changed with no direction rather than guessing one.
+     */
+    function oddsValue(text) {
+        let t = String(text).trim().replace(/^[ou]/i, '');
+
+        if (t === '' || t === '—' || /^n\/a$/i.test(t)) { return null; }
+        if (/^pk$/i.test(t)) { return 0; }
+
+        const half = /'$/.test(t);
+        t = t.replace(/'$/, '');
+
+        if (! /^[+-]?\d+(\.\d+)?$/.test(t)) { return null; }
+
+        const n = parseFloat(t);
+
+        return half ? (n < 0 ? n - 0.5 : n + 0.5) : n;
+    }
+
+    /**
+     * Mark the figures that moved on this refresh, and only those.
+     *
+     * Existing carets are cleared first, so a marker always means "moved on
+     * the last update" and ages out by itself - no timers, and nothing left
+     * over from a move several refreshes ago.
+     */
+    function markOddsMoves(bundle, before) {
+        bundle.querySelectorAll('.odds-move').forEach(el => el.remove());
+        if (! before) { return; }
+
+        const vals = bundle.querySelector('.gt-odds-vals');
+        if (! vals) { return; }
+
+        const foot = bundle.querySelector('.gt-odds-foot');
+        if ((foot ? foot.textContent.trim() : '') !== before.game) { return; }
+
+        [...vals.querySelectorAll('span')].forEach((span, i) => {
+            const now = oddsCellText(span);
+            const was = before.cells[i];
+            if (was === undefined || now === was) { return; }
+
+            const a = oddsValue(was);
+            const b = oddsValue(now);
+
+            let glyph, cls, label;
+            if (a === null || b === null || a === b) {
+                glyph = '•'; cls = 'odds-move-flat'; label = 'line changed';
+            } else if (b > a) {
+                glyph = '▲'; cls = 'odds-move-up';   label = 'line up from ' + was;
+            } else {
+                glyph = '▼'; cls = 'odds-move-down'; label = 'line down from ' + was;
+            }
+
+            const mark = document.createElement('span');
+            mark.className = 'odds-move ' + cls;
+            mark.title = label;
+            mark.textContent = glyph + ' ';
+            span.insertBefore(mark, span.firstChild);
+        });
+    }
+
     /** Flash only the scores that moved, on a card that was already showing. */
     function flashScores(bundle, before) {
         bundle.querySelectorAll('tr').forEach(row => {
@@ -2085,6 +2186,7 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             // Live Odds mid-read.
             const gtKey = mine.querySelector('.gt-tab.is-active')?.getAttribute('data-gt-tab') || null;
             const beforeScores = readScores(mine);
+            const beforeOdds   = readOdds(mine);
 
             mine.innerHTML = fresh.innerHTML;
 
@@ -2098,6 +2200,7 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             // of the two a cell is wearing.
             markScoreState(mine);
             flashScores(mine, beforeScores);
+            markOddsMoves(mine, beforeOdds);
             changed++;
         });
 

@@ -78,13 +78,49 @@
 } */
 .desktop-text19,.desktop-text18 {
     font-weight: 600 !important;
-    color: #2a2a2a !important;
     font-size: 15px !important;
+}
+
+/* The colour is split out of the rule above and held off the score cells
+   that carry a state class.
+
+   It was one !important covering all three properties, which quietly beat
+   everything the live board tries to say with colour: the lead/trail rules
+   below, and the flash animations too - an !important declaration outranks
+   a running animation, so the colour keyframes had no effect at all and only
+   the background tint came through. Stepping aside for a cell that has been
+   given a state lets those work by ordinary cascade, while size and weight
+   still apply to every cell.
+
+   .highlight-high-score is in that list for a different reason. Those :not()
+   clauses raise this selector to six classes, which outranks the single
+   class of .highlight-high-score - so with both marked !important this rule
+   won, and a winning final score came out grey the moment the script had not
+   applied a state class to it. The winner's orange is the view's own
+   statement and must not depend on any script having run. */
+.desktop-text19:not(.highlight-high-score):not(.score-lead):not(.score-trail):not(.score-tie):not(.score-pre):not(.score-updated),
+.desktop-text18:not(.highlight-high-score) {
+    color: #2a2a2a !important;
 }
 
 .highlight-high-score {
    color: #FF4C00 !important;  /* Apply the highlight color to the highest score */
                         }
+
+/* Underline the winning final score, in its own orange.
+
+   The details views put .highlight-high-score on the score cell only when
+   final_score is set and one team holds the highest, so on .desktop-text19
+   this class already means "the team that won". No script has to work that
+   out, which is the point - the rule holds even when the page is running a
+   stale odds.js. Restricted to .desktop-text19 so the half-time column,
+   which wears the same class for its own leader, is left alone. */
+.desktop-text19.highlight-high-score {
+  text-decoration: underline;
+  text-decoration-color: #FF4C00;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
  .hidden {
     display: none !important;
 }
@@ -128,6 +164,18 @@
 .score-lead  { color: #FF6B00; }
 .score-trail { color: #1a1a1a; }
 
+/* Level scores: neither side has earned the accent, so both read as black. */
+.score-tie   { color: #111827; }
+
+/* Kicked off but nothing scored - the two numbers carry no information yet,
+   so they step back rather than compete with the games that do. */
+.score-pre   { color: #9CA3AF; }
+
+/* A finished game needs no class of its own. Its winner is already marked
+   .highlight-high-score by the view, which is where the underline hangs -
+   see that rule above. Nothing here changes the colour or weight of a final
+   score; it keeps exactly the orange and black it has always had. */
+
 /* Leading: flash black, settle back to orange. */
 @keyframes scoreFlashLead {
   0%   { color: #1a1a1a; background: rgba(26,26,26,0.10); }
@@ -145,16 +193,50 @@
 .score-lead.score-updated  { animation: scoreFlashLead  5s ease-out forwards; }
 .score-trail.score-updated { animation: scoreFlashTrail 5s ease-out forwards; }
 
-/* A score with no opponent number to compare against - a game not yet under
-   way - is neither ahead nor behind, so it keeps the plain treatment. */
-.score-updated:not(.score-lead):not(.score-trail) {
+/* Level, or with no opponent number to compare against: neither ahead nor
+   behind, so the flash runs the trailing way and settles back to black -
+   which is the resting colour in both of those cases. */
+.score-updated:not(.score-lead):not(.score-pre) {
   animation: scoreFlashTrail 5s ease-out forwards;
 }
+
+/* A pregame 0-0 that moves has by definition kicked off, so the next pass
+   will have re-coloured it. Tint it without animating a colour it is about
+   to stop wearing. */
+.score-pre.score-updated { background: rgba(255,107,0,0.15); }
 
 /* Respect a reader who has asked for less motion: the tint marks what moved,
    it simply does not animate. */
 @media (prefers-reduced-motion: reduce) {
   .score-updated { animation: none; background: rgba(255,107,0,0.15); }
+}
+
+/* Line movement: a caret in front of an odds value that changed on the last
+   refresh, set by odds.js. Down from the previous value is green, up is red.
+
+   The colour is on the caret only - the number keeps the colour it had. The
+   caret is also smaller than the value and sits slightly above the baseline,
+   so five columns of these read as annotation rather than as five more
+   figures competing with the line itself. */
+.odds-move {
+  display: inline-block;
+  font-size: 9px;
+  line-height: 1;
+  vertical-align: 1px;
+  margin-right: 1px;
+  animation: oddsMoveIn 0.35s ease-out;
+}
+.odds-move-down { color: #16A34A; }
+.odds-move-up   { color: #DC2626; }
+.odds-move-flat { color: #6B7280; }
+
+@keyframes oddsMoveIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odds-move { animation: none; }
 }
 </style>
 
@@ -251,7 +333,14 @@
 <script>
    const CURRENT_DATE = "{{ $currentDate }}"; // Passing the PHP variable to JavaScript
 </script>
-<script type="text/javascript" src="{{ asset('js/functions/odds.js') }}"></script>
+{{-- Stamped with the file's own mtime. Apache serves this without a
+     Cache-Control header, so browsers fall back to heuristic caching and a
+     reader can sit on a stale copy for a long time after a deploy - the page
+     CSS is inline and updates immediately, the behaviour here does not, and
+     the two disagreeing is invisible from the outside. The stamp changes
+     whenever the file does, so a deploy always wins. --}}
+@php($oddsJs = public_path('js/functions/odds.js'))
+<script type="text/javascript" src="{{ asset('js/functions/odds.js') }}?v={{ is_file($oddsJs) ? filemtime($oddsJs) : 1 }}"></script>
 <script>
 // Use jQuery event delegation so the refresh button always works
 $(document).on('click', '#refresh-data-btn', function() {
