@@ -217,6 +217,44 @@
     }
     .gt-odds-foot span { margin-left: 6px; }
 
+    /* Line movement, mirroring the odds board: a caret in front of a value
+       that changed on the last refresh. Down from the previous value is
+       green, up is red, a change that cannot be ranked is a grey dot.
+
+       Colour rides on the caret only - the figure keeps its own colour, so
+       this never competes with the orange and black the scoreboard below
+       uses to say who is ahead. The caret is smaller than the value and sits
+       just above the baseline, so a row of them reads as annotation rather
+       than as more numbers.
+
+       Every rule is scoped under .gt-odds-vals on purpose. The caret sits
+       inside a value span, so the panel's own .gt-odds-vals span rule - one
+       class and one element - matches it too, and would outrank a bare
+       .odds-move-down of one class: the carets came out black at the
+       figure's own size. Two classes beats one class plus an element, so
+       scoping wins it back without resorting to !important. */
+    .gt-odds-vals .odds-move {
+        display: inline-block;
+        font-size: 8px;
+        line-height: 1;
+        vertical-align: 1px;
+        margin-right: 1px;
+        font-weight: 700;
+        animation: oddsMoveIn 0.35s ease-out;
+    }
+    .gt-odds-vals .odds-move-down { color: #16A34A; }
+    .gt-odds-vals .odds-move-up   { color: #DC2626; }
+    .gt-odds-vals .odds-move-flat { color: #6B7280; }
+
+    @keyframes oddsMoveIn {
+        from { opacity: 0; transform: translateY(2px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .gt-odds-vals .odds-move { animation: none; }
+    }
+
     /* Live/final scoreboard under the odds. */
     .gt-score { margin-top: 8px; padding-top: 8px; border-top: 1px solid #e6e6e6; }
     .gt-score-status {
