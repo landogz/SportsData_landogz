@@ -7,76 +7,77 @@ use Illuminate\Support\Facades\DB; // Import the DB facade
 
 class NFLmins extends Controller
 {
-    public function index(){
-
-
-        $combinedData = DB::table('nflmins')
-        ->join('teams', 'teams.id', '=', 'nflmins.team_id') // Join teams based on team_id
-        ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-        ->select('teams.*', 'nflmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
-        // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-        // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
-        ->where('nflmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-        ->orderBy('nflmins.Game_Number') // Order by Game_Number
-        ->get(); 
-
-
-
-// dd($combinedData);
-        return view('pages.nfl', compact('combinedData'));
-        // return view('pages.admin')->with('teams',$teams);
+    public function index()
+    {
+        return $this->nflBoard('today', 'pages.nfl', false);
     }
 
-    public function index1(){
-        $combinedData = DB::table('nflmins')
-        ->join('teams', 'teams.id', '=', 'nflmins.team_id') // Join teams based on team_id
-        ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-        ->select('teams.*', 'nflmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
-        // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-        // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-        ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
-        ->where('nflmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-        ->orderBy('nflmins.Game_Number') // Order by Game_Number
-        ->get(); 
-
-// dd($combinedData);
-        return view('pages.nfly', compact('combinedData'));
-        // return view('pages.admin')->with('teams',$teams);
+    public function indexOld()
+    {
+        return $this->nflBoard('today', 'pages.nfl', true);
     }
 
-     public function nfl2minsou(){
-        $combinedData = DB::table('nflmins')
-        ->join('teams', 'teams.id', '=', 'nflmins.team_id') // Join teams based on team_id
-        ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-        ->select('teams.*', 'nflmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
-        // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-        // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-        ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
-        ->where('nflmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-        ->orderBy('nflmins.Game_Number') // Order by Game_Number
-        ->get(); 
-
-// dd($combinedData);
-        return view('pages.nflsou', compact('combinedData'));
-        // return view('pages.admin')->with('teams',$teams);
+    public function index1()
+    {
+        return $this->nflBoard('yesterday', 'pages.nfly', false);
     }
 
-         public function nfl2minsou1(){
-            $combinedData = DB::table('nflmins')
-            ->join('teams', 'teams.id', '=', 'nflmins.team_id') // Join teams based on team_id
-            ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-            ->select('teams.*', 'nflmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
-            // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-            // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-            ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
-            ->where('nflmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-            ->orderBy('nflmins.Game_Number') // Order by Game_Number
-            ->get(); 
+    public function index1Old()
+    {
+        return $this->nflBoard('yesterday', 'pages.nfly', true);
+    }
 
-// dd($combinedData);
-        return view('pages.nflsouy', compact('combinedData'));
-        // return view('pages.admin')->with('teams',$teams);
+    public function nfl2minsou()
+    {
+        return $this->nflBoard('today', 'pages.nflsou', false);
+    }
+
+    public function nfl2minsouOld()
+    {
+        return $this->nflBoard('today', 'pages.nflsou', true);
+    }
+
+    public function nfl2minsou1()
+    {
+        return $this->nflBoard('yesterday', 'pages.nflsouy', false);
+    }
+
+    public function nfl2minsou1Old()
+    {
+        return $this->nflBoard('yesterday', 'pages.nflsouy', true);
+    }
+
+    /**
+     * Public NFL 2 Mins board. Same nflmins rows the /nflsettings + /nflsousettings
+     * admin forms write. $old = teaching/reference clone URLs (*-old).
+     */
+    private function nflBoard(string $game, string $view, bool $old)
+    {
+        $combinedData = DB::table('nflmins')
+            ->join('teams', 'teams.id', '=', 'nflmins.team_id')
+            ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id')
+            ->select('teams.*', 'nflmins.*', 'teams_name.team_location', 'teams_name.team_nickname')
+            ->where('nflmins.game', $game)
+            ->where('nflmins.hidden', 0)
+            ->orderBy('nflmins.Game_Number')
+            ->get();
+
+        $nflBoardUrls = $old
+            ? [
+                'ats' => url('nfl2mins-old'),
+                'ou' => url('nfl2minsou-old'),
+                'atsY' => url('nfl2minsy-old'),
+                'ouY' => url('nfl2minsouy-old'),
+            ]
+            : [
+                'ats' => url('nfl2mins'),
+                'ou' => url('nfl2minsou'),
+                'atsY' => url('nfl2minsy'),
+                'ouY' => url('nfl2minsouy'),
+            ];
+        $nflOldReference = $old;
+
+        return view($view, compact('combinedData', 'nflBoardUrls', 'nflOldReference'));
     }
 
     public function nfl4core(){

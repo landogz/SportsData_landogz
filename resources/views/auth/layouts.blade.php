@@ -551,7 +551,19 @@
           <i class="bi bi-layout-text-window-reverse"></i><span>NFL</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-NFL" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
-          {{-- NFL board forms retired — use 2 Mins Admin. --}}
+          {{-- Legacy admin forms restored as Old / Reference (teaching / manual filter). --}}
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nflsettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>NFL 2 mins (Old / Reference)</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nflsousettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>NFL 2 minsou (Old / Reference)</span>
+            </a>
+          </li>
           <li>
             <a class="nav-link collapsed" href="{{ route('nfl4') }}">
               <i class="bi bi-card-list"></i>
@@ -611,7 +623,19 @@
           <i class="bi bi-layout-text-window-reverse"></i><span>CFB</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-CFB" class="nav-content collapse {{ request()->routeIs('cfbTop24') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
-          {{-- CFB board forms retired — use 2 Mins Admin. --}}
+          {{-- Legacy admin forms restored as Old / Reference (teaching / manual filter). --}}
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cfbsettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>CFB 2 mins (Old / Reference)</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cfbsousettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>CFB 2 minsou (Old / Reference)</span>
+            </a>
+          </li>
           <li>
             <a class="nav-link collapsed" href="{{ route('cfb4') }}">
               <i class="bi bi-card-list"></i>
@@ -754,6 +778,12 @@
             <a class="nav-link collapsed" href="{{ route('users.index') }}">
               <i class="bi bi-people"></i>
               <span>User Accounts</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('member-promo-codes.index') }}">
+              <i class="bi bi-ticket-perforated"></i>
+              <span>Promo Codes</span>
             </a>
           </li>
           <li>
@@ -1160,11 +1190,11 @@
         // Also check route names for more accurate matching
         // Check if any route in the current path matches menu items
         const routePatterns = [
-            '/cfb4', '/cfbsettings', '/cfbsousettings', '/cbfgames',
+            '/cfb4', '/cfb2mins', '/cfb2minsou', '/cfbsettings', '/cfbsousettings', '/cbfgames',
             '/nfl4', '/nflsettings', '/nflsousettings', '/nflgames',
             '/dashboard', '/nba2mins-admin', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
-            '/email-list', '/home-settings', '/email-sender', '/users',
+            '/email-list', '/home-settings', '/email-sender', '/users', '/member-promo-codes',
             '/bobos', '/twominutes-4d', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
         ];
 

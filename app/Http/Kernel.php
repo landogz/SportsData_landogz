@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'embed' => \App\Http\Middleware\AllowEmbedding::class,
         'admin' => \App\Http\Middleware\EnsureAdmin::class,
         'member.redirect' => \App\Http\Middleware\RedirectMemberFromAdmin::class,
+        'product.access' => \App\Http\Middleware\EnsureProductAccess::class,
     ];
 }

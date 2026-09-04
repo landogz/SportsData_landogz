@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Users;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Users\StoreUserRequest;
 use App\Http\Requests\Users\UpdateUserRequest;
+use App\Http\Requests\Users\UpdateUserSubscriptionRequest;
 use App\Services\Users\UsersService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -109,6 +110,33 @@ class UsersController extends Controller
             return response()->json([
                 'status' => false,
                 'message' => 'Unable to update user.',
+                'errors' => [],
+            ], 500);
+        }
+    }
+
+    public function updateSubscription(UpdateUserSubscriptionRequest $request, int $id): JsonResponse
+    {
+        try {
+            $data = $this->service->updateSubscription($id, $request->validated(), (int) $request->user()->id);
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Subscription updated.',
+                'data' => $data,
+            ]);
+        } catch (InvalidArgumentException $e) {
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage(),
+                'errors' => [],
+            ], 422);
+        } catch (Throwable $e) {
+            report($e);
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Unable to update subscription.',
                 'errors' => [],
             ], 500);
         }

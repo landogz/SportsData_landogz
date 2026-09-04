@@ -3,6 +3,7 @@
 namespace App\Services\TwominutesComplex;
 
 use App\Repositories\Twominutes4d\Twominutes4dRepository;
+use App\Services\MemberAccess\MemberAccessService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
@@ -14,7 +15,8 @@ use Illuminate\Support\Facades\Auth;
 class TwominutesComplexPageService
 {
     public function __construct(
-        private Twominutes4dRepository $repository
+        private Twominutes4dRepository $repository,
+        private MemberAccessService $memberAccess
     ) {}
 
     public function build(?string $sport = null, ?string $gameDate = null, ?string $boardType = null): array
@@ -44,8 +46,9 @@ class TwominutesComplexPageService
                 : $this->repository->latestGameDate($sport));
         }
 
-        $isMember = Auth::check();
-        $premiumLimit = $isMember
+        $user = Auth::user();
+        $isPaid = $this->memberAccess->canView($user, '2mins-complex', 'full');
+        $premiumLimit = $isPaid
             ? (int) ($cfg['premium_limit'] ?? 24)
             : (int) ($cfg['free_premium_limit'] ?? 6);
 
@@ -56,7 +59,7 @@ class TwominutesComplexPageService
         $day30Wl = $this->formatWl($perf['day30']);
         $last30Profit = (string) $perf['day30']['p'];
 
-        $filePerPage = $isMember
+        $filePerPage = $isPaid
             ? (int) ($cfg['member_file_per_page'] ?? 50)
             : (int) ($cfg['free_file_per_page'] ?? 12);
         // Full-file Line Sequence lives on /2mins-matrix — keep Complex grades-only.
@@ -67,7 +70,7 @@ class TwominutesComplexPageService
             'per_page' => $filePerPage,
             'has_more' => false,
             'locked' => false,
-            'tier' => $isMember ? 'member' : 'free',
+            'tier' => $isPaid ? 'paid' : 'free',
             'filters' => [
                 'sport' => $sport,
                 'game_date' => $gameDate,
@@ -88,12 +91,15 @@ class TwominutesComplexPageService
             'sports' => $this->sportTabs($counts, $sport),
             'classic_routes' => $cfg['classic_routes'] ?? [],
             'access' => [
-                'tier' => $isMember ? 'member' : 'free',
-                'is_member' => $isMember,
+                'tier' => $isPaid ? 'paid' : 'free',
+                'is_member' => $isPaid,
+                'is_paid' => $isPaid,
+                'is_logged_in' => $user !== null,
                 'login_url' => url('/login'),
-                'cta' => $isMember
+                'subscribe_url' => url('/subscriptions?product=2mins-complex&redirect=' . urlencode(url('/2mins-complex'))),
+                'cta' => $isPaid
                     ? null
-                    : 'Login to unlock the full file table.',
+                    : ($user ? 'Subscribe to unlock the full file table.' : 'Login to unlock the full file table.'),
             ],
             'header' => [
                 'season_wl' => $seasonWl,
@@ -113,7 +119,7 @@ class TwominutesComplexPageService
             'premium' => $premium,
             'premium_meta' => [
                 'count' => count($premium),
-                'capped' => ! $isMember,
+                'capped' => ! $isPaid,
                 'source' => 'twominutes_4d_records',
                 'note' => 'All public numbers are graded from 2MINS FROM 4D imports.',
                 'board_type' => $boardType,
@@ -131,7 +137,8 @@ class TwominutesComplexPageService
     public function fileBoard(array $filters, int $page = 1, ?int $perPage = null): array
     {
         $cfg = config('twominutes_complex', []);
-        $isMember = Auth::check();
+        $user = Auth::user();
+        $isPaid = $this->memberAccess->canView($user, '2mins-complex', 'full');
         $sport = $this->normalizeSport($filters['sport'] ?? ($cfg['default_sport'] ?? 'cfb'));
         $filters['sport'] = $sport;
         $filters['type'] = $this->normalizeBoardType($filters['type'] ?? ($filters['board_type'] ?? null));
@@ -142,24 +149,24 @@ class TwominutesComplexPageService
                 : $this->repository->latestGameDate($sport);
         }
 
-        $defaultPer = $isMember
+        $defaultPer = $isPaid
             ? (int) ($cfg['member_file_per_page'] ?? 50)
             : (int) ($cfg['free_file_per_page'] ?? 12);
         $perPage = $perPage ?? $defaultPer;
 
-        return $this->buildFileBoard($filters, $page, $perPage, $isMember);
+        return $this->buildFileBoard($filters, $page, $perPage, $isPaid);
     }
 
     /**
      * @param  array<string, mixed>  $filters
      * @return array<string, mixed>
      */
-    private function buildFileBoard(array $filters, int $page, int $perPage, bool $isMember): array
+    private function buildFileBoard(array $filters, int $page, int $perPage, bool $isPaid): array
     {
         $cfg = config('twominutes_complex', []);
         $freeCap = (int) ($cfg['free_file_per_page'] ?? 12);
 
-        if (! $isMember) {
+        if (! $isPaid) {
             $page = 1;
             $perPage = min($perPage, $freeCap);
         }
@@ -171,16 +178,16 @@ class TwominutesComplexPageService
         }
 
         $total = (int) $result['total'];
-        $locked = ! $isMember && $total > count($rows);
+        $locked = ! $isPaid && $total > count($rows);
 
         return [
             'rows' => $rows,
             'total' => $total,
             'page' => $page,
             'per_page' => $perPage,
-            'has_more' => $isMember ? (($page * $perPage) < $total) : $locked,
+            'has_more' => $isPaid ? (($page * $perPage) < $total) : $locked,
             'locked' => $locked,
-            'tier' => $isMember ? 'member' : 'free',
+            'tier' => $isPaid ? 'paid' : 'free',
             'filters' => [
                 'sport' => $filters['sport'] ?? null,
                 'game_date' => $filters['game_date'] ?? null,

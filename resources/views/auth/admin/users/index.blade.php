@@ -267,6 +267,9 @@
   .users-privilege-opt span{display:block;font-size:.72rem;color:var(--u-muted);margin-top:.1rem}
   .users-privilege-opt.is-active{border-color:var(--u-accent);background:#fff7f2;box-shadow:0 0 0 3px rgba(255,107,44,.12)}
   .users-modal-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:flex-end;margin-top:1.15rem}
+  .users-section-label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--u-muted);margin:0 0 .65rem}
+  .users-sub-quick{display:flex;flex-wrap:wrap;gap:.45rem}
+  .users-btn-danger{background:#fef2f2!important;color:#b91c1c!important;border:1px solid #fecaca!important}
   @media (min-width:640px){
     .users-modal-backdrop{align-items:center;padding:1.25rem}
     .users-modal{border-radius:18px;max-height:85vh}
@@ -409,6 +412,7 @@
 <div id="usersContextMenu" hidden>
   <button type="button" data-users-ctx="view">View</button>
   <button type="button" data-users-ctx="edit">Edit</button>
+  <button type="button" data-users-ctx="subscription">Manage subscription</button>
   <button type="button" data-users-ctx="toggle">Toggle privilege</button>
   <button type="button" class="is-danger" data-users-ctx="delete">Delete</button>
 </div>
@@ -461,10 +465,43 @@
           </div>
           <input type="hidden" name="privilege" data-users-field="privilege" value="Admin">
         </div>
+        <div class="users-field users-span-2" data-users-subscription-wrap hidden>
+          <label class="users-section-label">Subscription</label>
+          <div class="users-modal-grid">
+            <div class="users-field">
+              <label for="users-sub-plan">Plan</label>
+              <select id="users-sub-plan" data-users-field="subscription_plan">
+                <option value="">None</option>
+              </select>
+            </div>
+            <div class="users-field">
+              <label for="users-sub-expires">Expires at</label>
+              <input type="datetime-local" id="users-sub-expires" data-users-field="subscription_expires_at">
+            </div>
+            <div class="users-field">
+              <label for="users-sub-sport">Entitled sport (early)</label>
+              <select id="users-sub-sport" data-users-field="entitled_sport">
+                <option value="">All / n/a</option>
+              </select>
+            </div>
+            <div class="users-field">
+              <label for="users-sub-level">Permission level</label>
+              <select id="users-sub-level" data-users-field="permission_level">
+                <option value="0">0 · Free</option>
+                <option value="1">1 · Paid</option>
+              </select>
+            </div>
+          </div>
+          <div class="users-sub-quick mt-2">
+            <button type="button" class="users-btn users-btn-ghost" data-users-sub-action="extend" data-days="1">Grant 1 day</button>
+            <button type="button" class="users-btn users-btn-ghost" data-users-sub-action="extend" data-days="7">Grant 7 days</button>
+            <button type="button" class="users-btn users-btn-danger" data-users-sub-action="revoke">Revoke</button>
+          </div>
+        </div>
       </div>
       <div class="users-modal-actions">
         <button type="button" class="users-btn users-btn-ghost" data-users-modal-close>Cancel</button>
-        <button type="submit" class="users-btn users-btn-primary" data-users-save>Save account</button>
+        <button type="submit" class="users-btn users-btn-primary" data-users-save>Save changes</button>
       </div>
     </form>
   </div>
@@ -479,10 +516,11 @@
     metaUrl: @json(url('/api/v1/users/meta')),
     storeUrl: @json(url('/api/v1/users')),
     updateUrl: @json(url('/api/v1/users')),
+    subscriptionUrl: @json(url('/api/v1/users')),
     bulkUrl: @json(url('/api/v1/users/bulk')),
     csrfToken: @json(csrf_token()),
     actorId: {{ $actorId }},
   };
 </script>
-<script src="{{ asset('js/modules/users/admin-board.js') }}?v=4"></script>
+<script src="{{ asset('js/modules/users/admin-board.js') }}?v=7"></script>
 @endpush

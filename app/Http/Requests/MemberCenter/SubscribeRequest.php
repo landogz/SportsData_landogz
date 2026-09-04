@@ -21,6 +21,7 @@ class SubscribeRequest extends FormRequest
 
         return [
             'plan' => ['required', 'string', Rule::in($codes)],
+            'sport' => ['nullable', 'string', Rule::in(array_keys(config('member_access.sports', [])))],
         ];
     }
 }

@@ -50,6 +50,8 @@
       ctxRow: null,
       mode: 'create',
       selected: {},
+      metaPlans: [],
+      metaSports: [],
     };
 
     var PLAN_FOCUSES = { active: true, expired: true, none: true };
@@ -174,6 +176,82 @@
     var privilegeInput = form ? form.querySelector('[data-users-field="privilege"]') : null;
     var lastLoginWrap = document.querySelector('[data-users-last-login-wrap]');
     var lastLoginField = form ? form.querySelector('[data-users-field="last_login_display"]') : null;
+    var subscriptionWrap = document.querySelector('[data-users-subscription-wrap]');
+    var subPlanSelect = form ? form.querySelector('[data-users-field="subscription_plan"]') : null;
+    var subExpires = form ? form.querySelector('[data-users-field="subscription_expires_at"]') : null;
+    var subSport = form ? form.querySelector('[data-users-field="entitled_sport"]') : null;
+    var subLevel = form ? form.querySelector('[data-users-field="permission_level"]') : null;
+
+    function loadMeta() {
+      return refreshMeta();
+    }
+
+    function toDatetimeLocal(iso) {
+      if (!iso) return '';
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+        'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function fillSubscriptionFields(row) {
+      if (!row) return;
+      if (subPlanSelect) {
+        subPlanSelect.value = row.subscription_plan && row.subscription_plan !== '—'
+          ? row.subscription_plan : '';
+      }
+      if (subExpires) subExpires.value = toDatetimeLocal(row.subscription_expires_at_raw);
+      if (subLevel) subLevel.value = String(row.permission_level != null ? row.permission_level : 0);
+      if (subSport) {
+        var sports = Array.isArray(row.entitled_sports) ? row.entitled_sports : [];
+        subSport.value = sports[0] || '';
+      }
+    }
+
+    function toggleSubscriptionSection(row, mode) {
+      syncSubscriptionVisibility(row, mode);
+      if (mode === 'edit' && row && row.privilege === 'User') {
+        fillSubscriptionFields(row);
+      }
+    }
+
+    function syncSubscriptionVisibility(row, mode) {
+      if (!subscriptionWrap) return;
+      var isEdit = (mode || state.mode) === 'edit';
+      var isUser = privilegeInput && privilegeInput.value === 'User';
+      var show = isEdit && isUser;
+      subscriptionWrap.hidden = !show;
+      if (show && row) fillSubscriptionFields(row);
+    }
+
+    function buildSubscriptionPayload(action, extendDays) {
+      var payload = { action: action || 'grant' };
+      if (action === 'extend') {
+        payload.extend_days = extendDays || 7;
+      } else if (action === 'revoke') {
+        payload.action = 'revoke';
+      } else {
+        payload.plan_code = subPlanSelect ? subPlanSelect.value : '';
+        payload.subscription_expires_at = subExpires ? subExpires.value : '';
+        payload.permission_level = subLevel ? parseInt(subLevel.value, 10) : 0;
+        payload.entitled_sport = subSport ? subSport.value : '';
+      }
+      return payload;
+    }
+
+    function saveSubscription(action, extendDays) {
+      var row = state.ctxRow;
+      if (!row || !row.id) return Promise.reject(new Error('No user selected'));
+      var base = (cfg.subscriptionUrl || cfg.updateUrl || '/api/v1/users').replace(/\/$/, '');
+      return axios.put(
+        base + '/' + encodeURIComponent(row.id) + '/subscription',
+        buildSubscriptionPayload(action, extendDays)
+      ).then(function (res) {
+        if (res.data && res.data.data) state.ctxRow = res.data.data;
+        return res;
+      });
+    }
 
     function field(name) {
       return form ? form.querySelector('[data-users-field="' + name + '"]') : null;
@@ -185,6 +263,7 @@
       document.querySelectorAll('[data-users-privilege]').forEach(function (btn) {
         btn.classList.toggle('is-active', btn.getAttribute('data-users-privilege') === next);
       });
+      syncSubscriptionVisibility(state.ctxRow, state.mode);
     }
 
     function setLastLoginDisplay(row) {
@@ -219,6 +298,7 @@
         field('password_confirmation').required = false;
         setPrivilege(row.privilege === 'User' ? 'User' : 'Admin');
         setLastLoginDisplay(row);
+        toggleSubscriptionSection(row, mode);
       } else if (mode === 'view' && row) {
         if (titleEl) titleEl.textContent = 'Account details';
         if (subEl) subEl.textContent = 'Read-only snapshot of this login.';
@@ -242,6 +322,7 @@
         field('password_confirmation').required = true;
         setPrivilege('Admin');
         setLastLoginDisplay(null);
+        toggleSubscriptionSection(null, mode);
         Array.prototype.forEach.call(form.elements, function (el) {
           el.disabled = false;
         });
@@ -300,6 +381,20 @@
           var el = root.querySelector('[data-stat="' + key + '"]');
           if (el && data[key] != null) el.textContent = String(data[key]);
         });
+        state.metaPlans = Array.isArray(data.plans) ? data.plans : state.metaPlans;
+        state.metaSports = Array.isArray(data.sports) ? data.sports : state.metaSports;
+        if (subPlanSelect && state.metaPlans.length) {
+          subPlanSelect.innerHTML = '<option value="">None</option>' +
+            state.metaPlans.map(function (p) {
+              return '<option value="' + esc(p.code) + '">' + esc(p.name || p.code) + '</option>';
+            }).join('');
+        }
+        if (subSport && state.metaSports.length) {
+          subSport.innerHTML = '<option value="">All / n/a</option>' +
+            state.metaSports.map(function (s) {
+              return '<option value="' + esc(s.code) + '">' + esc(s.label || s.code) + '</option>';
+            }).join('');
+        }
       }).catch(function () { /* keep existing counts */ });
     }
 
@@ -548,6 +643,8 @@
       },
     });
 
+    refreshMeta();
+
     function rowById(id) {
       var found = null;
       dt.rows().every(function () {
@@ -559,7 +656,44 @@
 
     function reloadTable(clearSel) {
       if (clearSel) clearSelection();
-      dt.ajax.reload(null, false);
+      return new Promise(function (resolve) {
+        dt.ajax.reload(function () {
+          refreshMeta();
+          resolve();
+        }, false);
+      });
+    }
+
+    function userRowFromResponse(res) {
+      return res && res.data && res.data.data ? res.data.data : null;
+    }
+
+    function applyUserUpdate(row) {
+      if (!row || row.id == null) return;
+      state.ctxRow = row;
+
+      var modalOpen = modal && modal.classList.contains('is-open');
+      var editingSame = modalOpen && state.mode === 'edit' &&
+        String(field('id').value || '') === String(row.id);
+
+      if (editingSame) {
+        field('name').value = row.name || '';
+        field('email').value = row.email || '';
+        setPrivilege(row.privilege === 'User' ? 'User' : 'Admin');
+        setLastLoginDisplay(row);
+        fillSubscriptionFields(row);
+        syncSubscriptionVisibility(row, 'edit');
+      }
+
+      var patched = false;
+      dt.rows().every(function () {
+        var d = this.data();
+        if (d && String(d.id) === String(row.id)) {
+          this.data(row);
+          patched = true;
+        }
+      });
+      if (patched) dt.draw(false);
       refreshMeta();
     }
 
@@ -668,6 +802,12 @@
       if (!row) return;
       if (action === 'view') openModal('view', row);
       else if (action === 'edit') openModal('edit', row);
+      else if (action === 'subscription') {
+        openModal('edit', row);
+        if (subscriptionWrap) {
+          subscriptionWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
       else if (action === 'delete') confirmDelete(row);
       else if (action === 'toggle') togglePrivilege(row);
     }
@@ -871,11 +1011,23 @@
           ? axios.put(base + '/' + encodeURIComponent(field('id').value), payload)
           : axios.post(base, payload);
 
+        var saveSubscriptionToo = isEdit && payload.privilege === 'User' &&
+          subscriptionWrap && !subscriptionWrap.hidden;
+
         if (saveBtn) saveBtn.disabled = true;
         req.then(function (res) {
-          toast('success', (res.data && res.data.message) || (isEdit ? 'User updated' : 'User created'));
+          if (!saveSubscriptionToo) return res;
+          return saveSubscription('grant');
+        }).then(function (res) {
+          var row = userRowFromResponse(res);
+          var msg = (res && res.data && res.data.message) ||
+            (isEdit ? 'Account saved' : 'User created');
+          if (saveSubscriptionToo) msg = 'Account and subscription saved';
+          if (row) applyUserUpdate(row);
+          return reloadTable(false).then(function () { return msg; });
+        }).then(function (msg) {
+          toast('success', msg);
           closeModal();
-          reloadTable(false);
         }).catch(function (err) {
           toast('error', firstError(err));
         }).finally(function () {
@@ -883,6 +1035,29 @@
         });
       });
     }
+
+    document.querySelectorAll('[data-users-sub-action]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var action = btn.getAttribute('data-users-sub-action');
+        var days = parseInt(btn.getAttribute('data-days') || '7', 10);
+        if (saveBtn) saveBtn.disabled = true;
+        btn.disabled = true;
+        saveSubscription(action, days)
+          .then(function (res) {
+            var row = userRowFromResponse(res);
+            if (row) applyUserUpdate(row);
+            return reloadTable(false).then(function () { return res; });
+          })
+          .then(function (res) {
+            toast('success', (res.data && res.data.message) || 'Subscription updated');
+          })
+          .catch(function (err) { toast('error', firstError(err)); })
+          .finally(function () {
+            btn.disabled = false;
+            if (saveBtn) saveBtn.disabled = false;
+          });
+      });
+    });
   }
 
   if (document.readyState === 'loading') {

@@ -83,6 +83,17 @@
   }
   .mc-link:hover{background:#fff;border-color:#ff6b2c;color:var(--mc-ink);transform:translateY(-1px);text-decoration:none}
   .mc-link i{font-size:1.15rem;color:var(--mc-accent)}
+  .mc-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .mc-product{
+    border:1px solid var(--mc-line);border-radius:14px;padding:1rem;background:var(--mc-soft);
+    display:flex;flex-direction:column;gap:.75rem;min-width:0;
+  }
+  .mc-product.is-open{border-color:#a7f3d0;background:#f8fffb}
+  .mc-product.is-locked{border-color:#fecaca;background:#fffafa}
+  .mc-product-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+  .mc-product-head h3{margin:0;font-size:1rem;font-weight:800;color:var(--mc-ink)}
+  .mc-promo-hint{font-size:.85rem;color:var(--mc-muted)}
+  .mc-promo-hint a{color:var(--mc-accent);font-weight:700}
   .mc-field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
   .mc-field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mc-muted)}
   .mc-field input,.mc-field select{
@@ -123,6 +134,7 @@
   @media (max-width:991px){
     .mc-grid-3{grid-template-columns:1fr}
     .mc-links{grid-template-columns:1fr 1fr}
+    .mc-product-grid{grid-template-columns:1fr}
     .mc-profile-layout{grid-template-columns:1fr}
   }
   @media (max-width:767px){

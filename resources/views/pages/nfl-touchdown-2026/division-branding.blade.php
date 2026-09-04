@@ -1,6 +1,9 @@
 @php
-    $nflAccess = auth()->check() ? 'paid' : 'free';
-    $loginUrl = route('login') . '?redirect=' . urlencode(request()->url());
+    $memberAccess = app(\App\Services\MemberAccess\MemberAccessService::class);
+    $nflAccess = $memberAccess->columnAccessTier(auth()->user(), 'nfltouchdown2026');
+    $loginUrl = auth()->check()
+        ? url('/subscriptions?product=nfltouchdown2026&redirect=' . urlencode(request()->url()))
+        : route('login') . '?redirect=' . urlencode(request()->url());
     $yearOptions = [
         ['href' => '/nfltouchdown2026', 'label' => '2026', 'current' => true],
         ['href' => '/nfltouchdown2025', 'label' => '2025', 'current' => false],

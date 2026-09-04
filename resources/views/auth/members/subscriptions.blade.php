@@ -5,7 +5,9 @@
   $page = $page ?? [];
   $sub = $page['subscription'] ?? [];
   $plans = $page['plans'] ?? [];
+  $sports = $page['sports'] ?? [];
   $active = !empty($sub['active']);
+  $earlyCode = config('member_access.early_plan_code', 'early');
 @endphp
 @include('auth.members.partials.styles')
 @include('auth.members.partials.header', [
@@ -48,6 +50,15 @@
             <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>{{ $feat }}</span></li>
           @endforeach
         </ul>
+        @if(($plan['code'] ?? '') === $earlyCode && count($sports))
+          <label class="mc-field-label mt-2" for="mc-sport-{{ $plan['code'] }}">Choose your sport</label>
+          <select id="mc-sport-{{ $plan['code'] }}" class="form-select mb-2" data-mc-sport-for="{{ $plan['code'] }}" style="min-height:44px;border-radius:10px;">
+            <option value="">Select sport…</option>
+            @foreach($sports as $sport)
+              <option value="{{ $sport['code'] }}">{{ $sport['label'] }}</option>
+            @endforeach
+          </select>
+        @endif
         <button type="button" class="mc-btn mc-btn-primary mc-btn-block mt-auto"
           data-mc-subscribe="{{ $plan['code'] }}"
           data-mc-name="{{ $plan['name'] }}"
@@ -57,6 +68,8 @@
       </article>
     @endforeach
   </div>
+
+  <p class="mc-promo-hint mt-3 mb-0">Promo trials: try <strong>EARLY3</strong> or <strong>WEEK15</strong> on the <a href="{{ route('promo') }}">Promo</a> page.</p>
 </div>
 @endsection
 

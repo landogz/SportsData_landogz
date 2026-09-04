@@ -83,7 +83,9 @@ return [
             'label' => 'NFL',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                // NFL2Mins / NFL2MinsSou retired — see 2 Mins Admin.
+                // Legacy admin forms restored as Old / Reference (teaching / manual filter).
+                ['label' => 'NFL 2 mins (Old / Reference)', 'route' => 'nflsettings', 'icon' => 'bi-clock-history', 'keywords' => ['nfl', '2mins', 'old', 'reference', 'ats']],
+                ['label' => 'NFL 2 minsou (Old / Reference)', 'route' => 'nflsousettings', 'icon' => 'bi-clock-history', 'keywords' => ['nfl', '2mins', 'old', 'reference', 'ou']],
                 ['label' => 'NFL 4 Core', 'route' => 'nfl4', 'icon' => 'bi-card-list', 'keywords' => ['nfl', '4core']],
                 ['label' => 'Header Wings', 'route' => 'headerWings', 'icon' => 'bi-card-list', 'keywords' => ['nfl', 'wings', 'header']],
                 ['label' => 'NFL Schedules', 'route' => 'nflgames.index', 'icon' => 'bi-calendar-event', 'keywords' => ['nfl', 'schedule', 'games']],
@@ -99,7 +101,9 @@ return [
             'label' => 'CFB',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                // CFB2Mins / CFB2MinsSou retired — see 2 Mins Admin.
+                // Legacy admin forms restored as Old / Reference (teaching / manual filter).
+                ['label' => 'CFB 2 mins (Old / Reference)', 'route' => 'cfbsettings', 'icon' => 'bi-clock-history', 'keywords' => ['cfb', '2mins', 'old', 'reference', 'ats']],
+                ['label' => 'CFB 2 minsou (Old / Reference)', 'route' => 'cfbsousettings', 'icon' => 'bi-clock-history', 'keywords' => ['cfb', '2mins', 'old', 'reference', 'ou']],
                 ['label' => 'CFB 4 Core', 'route' => 'cfb4', 'icon' => 'bi-card-list', 'keywords' => ['cfb', '4core']],
                 ['label' => 'TOP 24', 'route' => 'cfbTop24', 'icon' => 'bi-trophy', 'keywords' => ['cfb', 'top24', 'tv']],
                 ['label' => 'CFB Header Wings', 'route' => 'cfbHeaderWings', 'icon' => 'bi-table', 'keywords' => ['cfb', 'wings', 'header']],
@@ -135,6 +139,7 @@ return [
             'icon' => 'bi-gear',
             'items' => [
                 ['label' => 'User Accounts', 'route' => 'users.index', 'icon' => 'bi-people', 'keywords' => ['users', 'members', 'accounts']],
+                ['label' => 'Promo Codes', 'route' => 'member-promo-codes.index', 'icon' => 'bi-ticket-perforated', 'keywords' => ['promo', 'codes', 'member', 'early', 'week15']],
                 ['label' => 'Home Settings', 'route' => 'home.settings', 'icon' => 'bi-house-door', 'keywords' => ['home', 'settings']],
                 ['label' => "BOBO's", 'route' => 'bobos.index', 'icon' => 'bi-stars', 'keywords' => ['bobo', 'bobos']],
                 ['label' => 'Romper Lobby', 'route' => 'romper-lobby.marquee-heroes', 'icon' => 'bi-door-open', 'keywords' => ['romper', 'marquee', 'lobby']],

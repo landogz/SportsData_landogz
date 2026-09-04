@@ -4,12 +4,16 @@ namespace App\Services\MemberCenter;
 
 use App\Models\User;
 use App\Repositories\MemberCenter\MemberCenterRepository;
+use App\Services\MemberAccess\MemberAccessService;
+use App\Services\MemberPromo\PromoCodeService;
+use Carbon\Carbon;
 use InvalidArgumentException;
 
 class MemberCenterService
 {
     public function __construct(
-        protected MemberCenterRepository $repository
+        protected MemberCenterRepository $repository,
+        protected MemberAccessService $access
     ) {
     }
 
@@ -42,6 +46,8 @@ class MemberCenterService
                 'total' => $user->tokensTotal(),
             ],
             'plans' => array_values(config('member_center.plans', [])),
+            'sports' => $this->earlySportOptions(),
+            'products' => $this->access->entitlementsPayload($user)['products'],
             'quick_links' => [
                 ['label' => 'Subscriptions', 'url' => route('subscriptions'), 'icon' => 'bi-journal-check'],
                 ['label' => 'Orders', 'url' => route('orders'), 'icon' => 'bi-cart'],
@@ -63,6 +69,7 @@ class MemberCenterService
             'user' => $this->userPayload($user),
             'subscription' => $this->dashboard($user)['subscription'],
             'plans' => array_values(config('member_center.plans', [])),
+            'sports' => $this->earlySportOptions(),
         ];
     }
 
@@ -121,10 +128,10 @@ class MemberCenterService
      *
      * @return array<string, mixed>
      */
-    public function subscribe(User $user, string $planCode): array
+    public function subscribe(User $user, string $planCode, ?string $entitledSport = null): array
     {
         $plan = $this->planByCode($planCode);
-        if (!$plan) {
+        if (! $plan) {
             throw new InvalidArgumentException('Unknown subscription plan.');
         }
 
@@ -132,7 +139,20 @@ class MemberCenterService
         $base = $user->subscription_expires_at && $user->subscription_expires_at->isFuture()
             ? $user->subscription_expires_at->copy()
             : now();
-        $expires = $base->addDays($days);
+        $expires = $base->copy()->addDays($days);
+
+        $sports = null;
+        if (strtolower($plan['code'] ?? '') === (string) config('member_access.early_plan_code', 'early')) {
+            $sport = strtolower(trim((string) $entitledSport));
+            if ($sport === '') {
+                throw new InvalidArgumentException('Pick a sport for Early Access.');
+            }
+            $valid = array_keys((array) config('member_access.sports', []));
+            if (! in_array($sport, $valid, true)) {
+                throw new InvalidArgumentException('Invalid sport for Early Access.');
+            }
+            $sports = [$sport];
+        }
 
         $order = $this->repository->createOrder([
             'user_id' => $user->id,
@@ -144,20 +164,51 @@ class MemberCenterService
             'meta' => [
                 'interval' => $plan['interval'] ?? 'day',
                 'days' => $days,
+                'entitled_sports' => $sports,
                 'gateway' => 'member_center_placeholder',
             ],
         ]);
 
-        $this->repository->updateUser($user, [
-            'subscription_plan' => $plan['code'],
-            'subscription_expires_at' => $expires,
-        ]);
+        $this->grantSubscription($user, (string) $plan['code'], $expires, $sports);
 
         return [
             'order' => $this->orderPayload($order),
             'subscription' => $this->dashboard($user->fresh())['subscription'],
             'message' => $plan['name'] . ' activated through ' . $expires->format('M j, Y g:i A') . '.',
         ];
+    }
+
+    /**
+     * Shared grant path for subscribe, promo, and admin.
+     *
+     * @param  list<string>|null  $entitledSports
+     */
+    public function grantSubscription(
+        User $user,
+        string $planCode,
+        \DateTimeInterface $expiresAt,
+        ?array $entitledSports = null
+    ): User {
+        $fields = $this->access->subscriptionFieldsForGrant($planCode, $expiresAt, $entitledSports);
+        $this->repository->updateUser($user, $fields);
+
+        return $user->fresh();
+    }
+
+    public function revokeSubscription(User $user): User
+    {
+        $fields = $this->access->subscriptionFieldsForRevoke();
+        $this->repository->updateUser($user, $fields);
+
+        return $user->fresh();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function entitlements(User $user): array
+    {
+        return $this->access->entitlementsPayload($user);
     }
 
     /**
@@ -213,71 +264,26 @@ class MemberCenterService
      */
     public function redeemPromo(User $user, string $code): array
     {
-        $code = strtoupper(trim($code));
-        $promos = config('member_center.promos', []);
-        $promo = $promos[$code] ?? null;
+        return app(PromoCodeService::class)->validateAndRedeem($user, $code, request()->ip());
+    }
 
-        if (!$promo) {
-            throw new InvalidArgumentException('Invalid promo code.');
-        }
-
-        if (!empty($promo['plan'])) {
-            $plan = $this->planByCode((string) $promo['plan']);
-            if (!$plan) {
-                throw new InvalidArgumentException('Promo plan is misconfigured.');
+    /**
+     * @return list<array{code:string,label:string}>
+     */
+    private function earlySportOptions(): array
+    {
+        $out = [];
+        foreach ((array) config('member_access.sports', []) as $code => $meta) {
+            if (! is_array($meta)) {
+                continue;
             }
-            $days = max(1, (int) ($promo['days'] ?? $plan['days'] ?? 1));
-            $base = $user->subscription_expires_at && $user->subscription_expires_at->isFuture()
-                ? $user->subscription_expires_at->copy()
-                : now();
-            $expires = $base->addDays($days);
-
-            $order = $this->repository->createOrder([
-                'user_id' => $user->id,
-                'kind' => 'promo',
-                'plan_code' => $plan['code'],
-                'label' => 'Promo ' . $code . ' · ' . ($promo['label'] ?? $plan['name']),
-                'amount' => 0,
-                'status' => 'redeemed',
-                'meta' => ['promo' => $code, 'days' => $days],
-            ]);
-
-            $this->repository->updateUser($user, [
-                'subscription_plan' => $plan['code'],
-                'subscription_expires_at' => $expires,
-            ]);
-
-            return [
-                'order' => $this->orderPayload($order),
-                'subscription' => $this->dashboard($user->fresh())['subscription'],
-                'message' => 'Promo applied: ' . ($promo['label'] ?? $code),
+            $out[] = [
+                'code' => (string) $code,
+                'label' => (string) ($meta['label'] ?? strtoupper($code)),
             ];
         }
 
-        if (!empty($promo['tokens_bonus'])) {
-            $bonus = (int) $promo['tokens_bonus'];
-            $order = $this->repository->createOrder([
-                'user_id' => $user->id,
-                'kind' => 'promo',
-                'plan_code' => null,
-                'label' => 'Promo ' . $code . ' · +' . $bonus . ' bonus tokens',
-                'amount' => 0,
-                'status' => 'redeemed',
-                'meta' => ['promo' => $code, 'tokens_bonus' => $bonus],
-            ]);
-
-            $this->repository->updateUser($user, [
-                'tokens_bonus' => (int) $user->tokens_bonus + $bonus,
-            ]);
-
-            return [
-                'order' => $this->orderPayload($order),
-                'tokens' => $this->dashboard($user->fresh())['tokens'],
-                'message' => 'Promo applied: +' . $bonus . ' bonus tokens.',
-            ];
-        }
-
-        throw new InvalidArgumentException('Promo has no redeemable benefit.');
+        return $out;
     }
 
     /**

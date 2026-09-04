@@ -8,81 +8,78 @@ use Illuminate\Support\Facades\DB; // Import the DB facade
 
 class CFBmins extends Controller
 {
-     public function index(){
-//         $combinedData = DB::table('teams')
-//     ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
-//     ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
-//   //  ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
-//    // ->where('teams.league_id', 1) // Additional condition on 'league_id'
-//         ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
-//     ->get();
-
-    $combinedData = DB::table('cfbmins')
-    ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
-    ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-    ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname', 'teams_name.team_name_mobile') // Select all columns from both tables plus specific columns from teams_name
-    // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-    // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-    ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
-    ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-    ->orderBy('cfbmins.Game_Number') // Order by Game_Number
-    ->get(); 
-
-// dd($combinedData);
-        return view('pages.cfb', compact('combinedData'));
-        // return view('pages.admin')->with('teams',$teams);
+    public function index()
+    {
+        return $this->cfbBoard('today', 'pages.cfb', false);
     }
 
-    public function index1(){
+    public function indexOld()
+    {
+        return $this->cfbBoard('today', 'pages.cfb', true);
+    }
+
+    public function index1()
+    {
+        return $this->cfbBoard('yesterday', 'pages.cfby', false);
+    }
+
+    public function index1Old()
+    {
+        return $this->cfbBoard('yesterday', 'pages.cfby', true);
+    }
+
+    public function cfb2minsou()
+    {
+        return $this->cfbBoard('today', 'pages.cfbsou', false);
+    }
+
+    public function cfb2minsouOld()
+    {
+        return $this->cfbBoard('today', 'pages.cfbsou', true);
+    }
+
+    public function cfb2minsou1()
+    {
+        return $this->cfbBoard('yesterday', 'pages.cfbsouy', false);
+    }
+
+    public function cfb2minsou1Old()
+    {
+        return $this->cfbBoard('yesterday', 'pages.cfbsouy', true);
+    }
+
+    /**
+     * Public CFB 2 Mins board. Same cfbmins rows the /cfbsettings + /cfbsousettings
+     * admin forms write. $old = teaching/reference clone URLs (*-old).
+     */
+    private function cfbBoard(string $game, string $view, bool $old)
+    {
         $combinedData = DB::table('cfbmins')
-        ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
-        ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-        ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname', 'teams_name.team_name_mobile') // Select all columns from both tables plus specific columns from teams_name
-        // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-        // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
-        ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-        ->orderBy('cfbmins.Game_Number') // Order by Game_Number
-        ->get(); 
+            ->join('teams', 'teams.id', '=', 'cfbmins.team_id')
+            ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id')
+            ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname', 'teams_name.team_name_mobile')
+            ->where('cfbmins.game', $game)
+            ->where('cfbmins.hidden', 0)
+            ->orderBy('cfbmins.Game_Number')
+            ->get();
 
-// dd($combinedData);
-        return view('pages.cfby', compact('combinedData'));
-        // return view('pages.admin')->with('teams',$teams);
+        $cfbBoardUrls = $old
+            ? [
+                'ats' => url('cfb2mins-old'),
+                'ou' => url('cfb2minsou-old'),
+                'atsY' => url('cfb2minsy-old'),
+                'ouY' => url('cfb2minsouy-old'),
+            ]
+            : [
+                'ats' => url('cfb2mins'),
+                'ou' => url('cfb2minsou'),
+                'atsY' => url('cfb2minsy'),
+                'ouY' => url('cfb2minsouy'),
+            ];
+        $cfbOldReference = $old;
+
+        return view($view, compact('combinedData', 'cfbBoardUrls', 'cfbOldReference'));
     }
-
-     public function cfb2minsou(){
-        $combinedData = DB::table('cfbmins')
-    ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
-    ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-    ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname', 'teams_name.team_name_mobile') // Select all columns from both tables plus specific columns from teams_name
-    // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-    // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-    ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
-    ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-    ->orderBy('cfbmins.Game_Number') // Order by Game_Number
-    ->get(); 
-
-// dd($combinedData);
-        return view('pages.cfbsou', compact('combinedData'));
-        // return view('pages.admin')->with('teams',$teams);
-    }
-
-          public function cfb2minsou1(){
-             $combinedData = DB::table('cfbmins')
-             ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
-             ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
-             ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname', 'teams_name.team_name_mobile') // Select all columns from both tables plus specific columns from teams_name
-             // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
-             // ->where('teams.league_id', 5) // Additional condition on 'league_id'
-             ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
-             ->where('cfbmins.hidden', 0) // 2 Mins admin: Hide takes a row off the board
-             ->orderBy('cfbmins.Game_Number') // Order by Game_Number
-             ->get(); 
-
-// dd($combinedData);
-         return view('pages.cfbsouy', compact('combinedData'));
-         // return view('pages.admin')->with('teams',$teams);
-     }
 
 
 

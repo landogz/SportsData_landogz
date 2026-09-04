@@ -186,6 +186,8 @@ class UsersRepository
                 ? $user->subscription_expires_at->timezone(config('app.timezone'))->format('M j, Y g:i A')
                 : '—',
             'subscription_expires_at_raw' => optional($user->subscription_expires_at)->toIso8601String(),
+            'permission_level' => (int) ($user->permission_level ?? 0),
+            'entitled_sports' => $user->entitledSportsList(),
             'plan_status' => $planStatus,
             'last_login_at' => $user->last_login_at
                 ? $user->last_login_at->timezone(config('app.timezone'))->format('M j, Y g:i A')

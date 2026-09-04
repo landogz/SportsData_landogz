@@ -309,10 +309,14 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/nfl2mins', 'NFLmins@index');
 Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
-
-
 Route::get('/nfl2minsy', 'NFLmins@index1');
 Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
+
+// Old / Reference clones — same nflmins data as /nflsettings + /nflsousettings.
+Route::get('/nfl2mins-old', 'NFLmins@indexOld');
+Route::get('/nfl2minsou-old', 'NFLmins@nfl2minsouOld');
+Route::get('/nfl2minsy-old', 'NFLmins@index1Old');
+Route::get('/nfl2minsouy-old', 'NFLmins@nfl2minsou1Old');
 
 Route::get('/nfl4core', 'NFLmins@nfl4core');
 Route::get('/nfl4corey', 'NFLmins@nfl4corey');
@@ -323,10 +327,14 @@ Route::get('/cfb4corey', 'CFBmins@cfb4corey');
 
 Route::get('/cfb2mins', 'CFBmins@index');
 Route::get('/cfb2minsou', 'CFBmins@cfb2minsou');
-
-
 Route::get('/cfb2minsy', 'CFBmins@index1');
 Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
+
+// Old / Reference clones — same cfbmins data as /cfbsettings + /cfbsousettings.
+Route::get('/cfb2mins-old', 'CFBmins@indexOld');
+Route::get('/cfb2minsou-old', 'CFBmins@cfb2minsouOld');
+Route::get('/cfb2minsy-old', 'CFBmins@index1Old');
+Route::get('/cfb2minsouy-old', 'CFBmins@cfb2minsou1Old');
 
 
 Route::get('/cbb2mins', 'CFBmins@index_CBB');
@@ -354,6 +362,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-center.')->group(function () {
+    Route::get('/entitlements', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'entitlements'])->name('entitlements');
     Route::post('/subscribe', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->name('subscribe');
     Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])->name('tokens');
     Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');
@@ -373,7 +382,17 @@ Route::get('/dashboard', [\App\Http\Controllers\AdminHome\AdminHomePageControlle
 | back by setting TWOMINS_LEGACY_FORMS=true if a manual fallback is ever needed.
 | /twominutes_overall is deliberately NOT gated -- it remains the public,
 | searchable confirmation of the win-loss ledger.
+|
+| CFB and NFL ATS/OU forms stay always-on as Old / Reference for Marc's teaching /
+| manual filter workflow.
 */
+Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
+    Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
+    Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
+    Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
+});
+
 if (config('twomins_admin.legacy_forms_enabled')) {
     Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
         ->name('nba2mins.index')
@@ -381,11 +400,7 @@ if (config('twomins_admin.legacy_forms_enabled')) {
 
     Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
         Route::get('/sousettings', 'sousettings')->name('sousettings');
-        Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
-        Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
         Route::get('/cbbsettings', 'cbbsettings')->name('cbbsettings');
-        Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
-        Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
         Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
     });
 }
@@ -978,9 +993,20 @@ Route::prefix('api/v1/users')->middleware(['auth', 'admin'])->name('api.v1.users
     Route::get('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'show'])->name('show')->whereNumber('id');
     Route::post('/', [\App\Http\Controllers\Api\Users\UsersController::class, 'store'])->name('store');
     Route::put('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'update'])->name('update')->whereNumber('id');
+    Route::put('/{id}/subscription', [\App\Http\Controllers\Api\Users\UsersController::class, 'updateSubscription'])->name('subscription.update')->whereNumber('id');
     Route::delete('/{id}', [\App\Http\Controllers\Api\Users\UsersController::class, 'destroy'])->name('destroy')->whereNumber('id');
 });
 
+Route::prefix('api/v1/member-promo-codes')->middleware(['auth', 'admin'])->name('api.v1.member-promo-codes.')->group(function () {
+    Route::post('/datatable', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'datatable'])->name('datatable');
+    Route::get('/{uuid}', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'show'])->name('show');
+    Route::post('/', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'store'])->name('store');
+    Route::put('/{uuid}', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'update'])->name('update');
+    Route::delete('/{uuid}', [\App\Http\Controllers\Api\MemberPromo\MemberPromoController::class, 'destroy'])->name('destroy');
+});
+Route::get('/member-promo-codes', [\App\Http\Controllers\MemberPromo\MemberPromoPageController::class, 'index'])
+    ->name('member-promo-codes.index')
+    ->middleware(['auth', 'admin']);
 Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
     ->name('twominutes-4d.index')
     ->middleware('auth');
