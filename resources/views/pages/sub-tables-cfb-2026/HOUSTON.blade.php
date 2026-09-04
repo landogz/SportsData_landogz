@@ -113,13 +113,13 @@ document.addEventListener('DOMContentLoaded', function() {
     .dark-red-light-brown-table-houston table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #000000;
-        border-bottom: 1px solid #000000;
-        color: white;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid #C8102E;
+        color: #C8102E;
     }
 
     .dark-red-light-brown-table-houston table tbody tr {
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid #C8102E;
     }
 
     .dark-red-light-brown-table-houston table tbody tr td {
@@ -131,10 +131,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .border-dark-red-light-brown-solid-header-houston { 
-        background-color: #000000;
+        background-color: #FFFFFF;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #C8102E;
         margin-inline: auto;
     }
 
@@ -974,7 +974,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-houston" style="background-color:#000000;color:white">
+    <div class="border-dark-red-light-brown-solid-header-houston" style="background-color:#FFFFFF;color:#C8102E">
         <h6>COUGARS vs CFB PLAYOFF TEAMS 2014</h6>
         
 

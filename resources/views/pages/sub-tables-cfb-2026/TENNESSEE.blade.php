@@ -151,13 +151,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 .border-blue-outline-header h6 { 
     font-size: 10px;
-    color: #9F1C34;
+    color: #FF8200;
     font-weight: 800;
 }
 
 .border-blue-outline-header small { 
     /* font-size: 110% !important; */
-    color: #9F1C34;
+    color: #FF8200;
 }
 
 .blue-table th{ 
@@ -171,20 +171,20 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 .blue-table thead tr,.site-foe { 
-    background-color: #83898F;
-    border-bottom: 1px solid #83898F;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
     color: white;
 }
 
 .blue-table table tbody tr .first-column {
     font-size:9px;
     padding: 3px;
-    background-color: #9F1C34;
+    background-color: #FF8200;
     color: white;
 }
 
 .blue-table table tbody tr {
-    border-bottom: 1px solid #83898F;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .blue-table table tbody tr td {
@@ -196,7 +196,7 @@ padding: 0px 5px !important;
 }
 
 .border-blue-solid-header { 
-    background-color: #9F1C34;
+    background-color: #FF8200;
     border-radius: 10px;
     padding: 6px;
     color: white;
@@ -218,7 +218,7 @@ padding: 0px 5px !important;
 
 .tendencies-blue-wrapper .outline-tendencies {
     background-color: white;
-    border: 1px solid #9F1C34;
+    border: 1px solid #FF8200;
     border-radius: 15px;
     padding: 0.1rem 0.5rem;
 }
@@ -226,7 +226,7 @@ padding: 0px 5px !important;
 .tendencies-blue-wrapper .outline-tendencies h6 {
     font-size: 12px;
     text-transform: uppercase;
-    color: #9F1C34;
+    color: #FF8200;
     font-weight: 800;
 }
 
@@ -379,7 +379,7 @@ padding: 0px 5px !important;
         overflow: hidden;
     }
     .cfb-tennessee-tendencies-col > .outline-tendencies h6 {
-        color: #9F1C34 !important;
+        color: #FF8200 !important;
         font-weight: 700 !important;
         font-size: 9px !important;
         white-space: normal;
@@ -424,8 +424,8 @@ padding: 0px 5px !important;
     .cfb-tennessee-q3-row .cfb-mode-tab.is-active {
         border-bottom-width: 0;
         box-shadow: none;
-        background: #9F1C34;
-        border-bottom-color: #671221;
+        background: #FF8200;
+        border-bottom-color: #CC6800;
         color: #fff;
     }
     .cfb-tennessee-q3-row .tendecies-score-data-flex h6 {
@@ -516,8 +516,8 @@ padding: 0px 5px !important;
         display: block;
     }
     .cfb-tennessee-g-tab.is-active {
-        background: #9F1C34;
-        border-color: #671221;
+        background: #FF8200;
+        border-color: #CC6800;
         box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
     }
     .cfb-tennessee-g-tab.is-active h6 {
@@ -733,7 +733,7 @@ padding: 0px 5px !important;
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #9F1C34;color: white;">
+        <tr style="background-color: #FF8200;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -771,7 +771,7 @@ padding: 0px 5px !important;
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
-    'accent'          => '#9F1C34',
+    'accent'          => '#FF8200',
 ])
 
 <div class="tendencies-blue-wrapper" style="margin-top:10px;">

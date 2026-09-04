@@ -143,7 +143,13 @@ class CfbTeamIdMap
             'WYOMING' => 125,
             'UTEP' => 135,
             'NORTHERN-ILLINOIS' => 95,
-            'TENNESSEE' => 109,
+            'TENNESSEE' => 110,
+            'ARKANSAS' => 115,
+            'KENTUCKY' => 109,
+            'MISSISSIPPI-STATE' => 118,
+            'VANDERBILT' => 112,
+            'NORTH-DAKOTA-ST' => 3399,
+            'SAN-JOSE-ST' => 131,
         ];
     }
 

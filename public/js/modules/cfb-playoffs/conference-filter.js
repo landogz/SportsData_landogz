@@ -37,6 +37,8 @@
 
   function resolveConference(preferred) {
     var id = String(preferred || '').toLowerCase();
+    if (id === 'cusa') id = 'usa';
+    if (id === 'mwst' || id === 'mw') id = 'mwc';
     if (findConference(id)) return id;
     return defaultConference();
   }
@@ -171,6 +173,7 @@
     document.querySelectorAll('[data-cfb-playoff-banner]').forEach(function (banner) {
       banner.classList.toggle('is-hidden', !isPlayoff);
     });
+    // Top banner (all) + repeating per-conf headers every 4 teams.
     document.querySelectorAll('[data-cfb-conference-banner]').forEach(function (banner) {
       var target = String(banner.getAttribute('data-cfb-conference-banner') || '').toLowerCase();
       var match = !isPlayoff && (target === '' || target === 'all' || target === '1' || target === id);

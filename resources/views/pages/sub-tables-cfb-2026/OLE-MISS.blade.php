@@ -126,9 +126,9 @@
     .sky-blue-table table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #1B2B4C;
+        background-color: #FFFFFF;
         border-bottom: 1px solid #AFBFCE;
-        color: white;
+        color: #1B2B4C;
     }
 
     .sky-blue-table table tbody tr {
@@ -144,10 +144,10 @@
     }
 
     .border-sky-blue-solid-header { 
-        background-color: #1B2B4C;
+        background-color: #FFFFFF;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #1B2B4C;
         margin-inline: auto;
     }
 
@@ -165,7 +165,7 @@
     }
 
     .tendencies-sky-blue-wrapper .outline-tendencies {
-        background-color: #4495D1;
+        background-color: #FFFFFF;
         border: 1px solid #1B2B4C;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
@@ -174,7 +174,7 @@
     .tendencies-sky-blue-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: white;
+        color: #1B2B4C;
         font-weight: 800;
     }
 
