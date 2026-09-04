@@ -136,8 +136,23 @@
 .score-pre   { color: #9CA3AF; }
 
 /* A finished game keeps the same orange/black, and locks the result by
-   weighting the winner. */
-.score-won   { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+   weighting the winner and ruling a line under it - both in the accent, so
+   the winning score reads as one orange mark rather than orange text with a
+   stray dark line beneath it.
+
+   The colour is forced because the details views already put
+   .highlight-high-score on the winning cell with its own !important, in a
+   slightly different orange. This rule sits later in the sheet, so equal
+   specificity resolves here and the final winner matches a live leader
+   exactly. */
+.score-won {
+  color: #FF6B00 !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #FF6B00;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
 
 /* Leading: flash black, settle back to orange. */
 @keyframes scoreFlashLead {
