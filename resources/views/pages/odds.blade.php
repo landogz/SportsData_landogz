@@ -128,6 +128,17 @@
 .score-lead  { color: #FF6B00; }
 .score-trail { color: #1a1a1a; }
 
+/* Level scores: neither side has earned the accent, so both read as black. */
+.score-tie   { color: #111827; }
+
+/* Kicked off but nothing scored - the two numbers carry no information yet,
+   so they step back rather than compete with the games that do. */
+.score-pre   { color: #9CA3AF; }
+
+/* A finished game keeps the same orange/black, and locks the result by
+   weighting the winner. */
+.score-won   { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
 /* Leading: flash black, settle back to orange. */
 @keyframes scoreFlashLead {
   0%   { color: #1a1a1a; background: rgba(26,26,26,0.10); }
@@ -145,11 +156,17 @@
 .score-lead.score-updated  { animation: scoreFlashLead  5s ease-out forwards; }
 .score-trail.score-updated { animation: scoreFlashTrail 5s ease-out forwards; }
 
-/* A score with no opponent number to compare against - a game not yet under
-   way - is neither ahead nor behind, so it keeps the plain treatment. */
-.score-updated:not(.score-lead):not(.score-trail) {
+/* Level, or with no opponent number to compare against: neither ahead nor
+   behind, so the flash runs the trailing way and settles back to black -
+   which is the resting colour in both of those cases. */
+.score-updated:not(.score-lead):not(.score-pre) {
   animation: scoreFlashTrail 5s ease-out forwards;
 }
+
+/* A pregame 0-0 that moves has by definition kicked off, so the next pass
+   will have re-coloured it. Tint it without animating a colour it is about
+   to stop wearing. */
+.score-pre.score-updated { background: rgba(255,107,0,0.15); }
 
 /* Respect a reader who has asked for less motion: the tint marks what moved,
    it simply does not animate. */

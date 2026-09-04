@@ -762,15 +762,42 @@ btn.removeClass('sticky');
         return /^\d{1,3}$/.test(text);
     }
 
-    /* Colour each score by whether that side is ahead.
+    /* The clock column carries the period or the game clock, and the view
+     * only prints it once the game is actually under way - the branch is
+     * gated on current_period being real and the half-time flag being 0. So
+     * text shaped like a clock or a period there is the "has started" signal,
+     * which is what separates a 0-0 that has not kicked off from a 0-0 in the
+     * first quarter. The column also holds the O/U arrow and ATS result on a
+     * finished game, hence matching a shape rather than mere non-emptiness. */
+    var CLOCK = /\d{1,2}:\d{2}|\b\d+(st|nd|rd|th)\b|\bhalf\b|\bot\b/i;
+
+    function hasStarted(event) {
+        var started = false;
+        $(event).find('.desktop-container17 .desktop-text20').each(function () {
+            if (CLOCK.test($.trim($(this).text()))) { started = true; }
+        });
+
+        return started;
+    }
+
+    /* Colour each score by the state of its game.
      *
      * A game is one .events.desktop_view holding its two team lines, which is
      * what makes the comparison possible - a line on its own does not know
      * what it is being measured against.
      *
-     * Only applied when both sides show a number. A game that has not started
-     * has nothing to compare, and level scores mean neither side is ahead, so
-     * both keep the plain treatment rather than one being picked arbitrarily.
+     *   leading      orange, the accent meaning "ahead"
+     *   trailing     near-black: full contrast, readable, simply not accented
+     *   tie in play  both black, since neither side has earned the accent
+     *   pregame 0-0  muted grey - there is no data yet, so drop the contrast
+     *   final        the same orange/black, with the winner set bold and
+     *                underlined so the result reads as settled
+     *
+     * Final is taken from .highlight-high-score, which the view puts on the
+     * single highest final_score - it is already the server's own statement
+     * that the game is over and who won. A drawn game carries no such mark
+     * and falls through to the tie treatment, which is what a draw should
+     * look like anyway.
      */
     function markLeadTrail() {
         $('#odds-details .events.desktop_view').each(function () {
@@ -780,12 +807,28 @@ btn.removeClass('sticky');
             var a = $.trim(cells.eq(0).text());
             var b = $.trim(cells.eq(1).text());
 
-            cells.removeClass('score-lead score-trail');
-            if (!isScore(a) || !isScore(b) || a === b) { return; }
+            cells.removeClass('score-lead score-trail score-tie score-pre score-won');
+            if (!isScore(a) || !isScore(b)) { return; }
+
+            var isFinal = cells.filter('.highlight-high-score').length > 0;
+
+            // Nothing has happened yet: no accent, no contrast to read.
+            if (!isFinal && a === '0' && b === '0' && !hasStarted(this)) {
+                cells.addClass('score-pre');
+                return;
+            }
+
+            // Level: neither side is ahead, so neither takes the accent.
+            if (a === b) {
+                cells.addClass('score-tie');
+                return;
+            }
 
             var aLeads = parseInt(a, 10) > parseInt(b, 10);
             cells.eq(0).addClass(aLeads ? 'score-lead' : 'score-trail');
             cells.eq(1).addClass(aLeads ? 'score-trail' : 'score-lead');
+
+            if (isFinal) { cells.eq(aLeads ? 0 : 1).addClass('score-won'); }
         });
     }
 
