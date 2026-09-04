@@ -78,8 +78,22 @@
 } */
 .desktop-text19,.desktop-text18 {
     font-weight: 600 !important;
-    color: #2a2a2a !important;
     font-size: 15px !important;
+}
+
+/* The colour is split out of the rule above and held off the score cells
+   that carry a state class.
+
+   It was one !important covering all three properties, which quietly beat
+   everything the live board tries to say with colour: the lead/trail rules
+   below, and the flash animations too - an !important declaration outranks
+   a running animation, so the colour keyframes had no effect at all and only
+   the background tint came through. Stepping aside for a cell that has been
+   given a state lets those work by ordinary cascade, while size and weight
+   still apply to every cell. */
+.desktop-text19:not(.score-lead):not(.score-trail):not(.score-tie):not(.score-pre):not(.score-updated),
+.desktop-text18 {
+    color: #2a2a2a !important;
 }
 
 .highlight-high-score {
@@ -144,10 +158,14 @@
    .highlight-high-score on the winning cell with its own !important, in a
    slightly different orange. This rule sits later in the sheet, so equal
    specificity resolves here and the final winner matches a live leader
-   exactly. */
+   exactly.
+
+   The weight is forced for the same kind of reason: odds.css sets
+   .desktop-text19 and .desktop-text18 to font-weight 600 with !important,
+   which silently beat a plain 700 here and left the winner unbolded. */
 .score-won {
   color: #FF6B00 !important;
-  font-weight: 700;
+  font-weight: 800 !important;
   text-decoration: underline;
   text-decoration-color: #FF6B00;
   text-underline-offset: 3px;
@@ -283,7 +301,14 @@
 <script>
    const CURRENT_DATE = "{{ $currentDate }}"; // Passing the PHP variable to JavaScript
 </script>
-<script type="text/javascript" src="{{ asset('js/functions/odds.js') }}"></script>
+{{-- Stamped with the file's own mtime. Apache serves this without a
+     Cache-Control header, so browsers fall back to heuristic caching and a
+     reader can sit on a stale copy for a long time after a deploy - the page
+     CSS is inline and updates immediately, the behaviour here does not, and
+     the two disagreeing is invisible from the outside. The stamp changes
+     whenever the file does, so a deploy always wins. --}}
+@php($oddsJs = public_path('js/functions/odds.js'))
+<script type="text/javascript" src="{{ asset('js/functions/odds.js') }}?v={{ is_file($oddsJs) ? filemtime($oddsJs) : 1 }}"></script>
 <script>
 // Use jQuery event delegation so the refresh button always works
 $(document).on('click', '#refresh-data-btn', function() {
