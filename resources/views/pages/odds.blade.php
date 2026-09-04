@@ -90,9 +90,16 @@
    a running animation, so the colour keyframes had no effect at all and only
    the background tint came through. Stepping aside for a cell that has been
    given a state lets those work by ordinary cascade, while size and weight
-   still apply to every cell. */
-.desktop-text19:not(.score-lead):not(.score-trail):not(.score-tie):not(.score-pre):not(.score-updated),
-.desktop-text18 {
+   still apply to every cell.
+
+   .highlight-high-score is in that list for a different reason. Those :not()
+   clauses raise this selector to six classes, which outranks the single
+   class of .highlight-high-score - so with both marked !important this rule
+   won, and a winning final score came out grey the moment the script had not
+   applied a state class to it. The winner's orange is the view's own
+   statement and must not depend on any script having run. */
+.desktop-text19:not(.highlight-high-score):not(.score-lead):not(.score-trail):not(.score-tie):not(.score-pre):not(.score-updated),
+.desktop-text18:not(.highlight-high-score) {
     color: #2a2a2a !important;
 }
 
