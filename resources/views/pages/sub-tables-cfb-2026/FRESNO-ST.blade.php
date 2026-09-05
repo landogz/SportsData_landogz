@@ -28,6 +28,7 @@
 .dark-red-light-brown-table-fresnost.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-fresnost { 
+    .border-dark-red-light-brown-solid-header-fresnost{ 
         background-color: #002E6D;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #ffffff !important;
         margin-inline: auto;
     }
 
@@ -212,14 +213,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-fresnost-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-fresnost-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-fresnost-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #DB0032;
+        color: #ffffff !important;
+    }
+
+    /* Playoff box is Fresno navy — red-on-navy was hard to read; force white. */
+    .dark-red-light-brown-solid-table-fresnost .border-dark-red-light-brown-solid-header-fresnost,
+    .dark-red-light-brown-solid-table-fresnost .border-dark-red-light-brown-solid-header-fresnost > h6,
+    .dark-red-light-brown-solid-table-fresnost[data-cfb-team-card="FRESNO-ST"] .border-dark-red-light-brown-solid-header-fresnost > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-fresnost .border-dark-red-light-brown-solid-header-fresnost-between-white-inside h6,
+    .dark-red-light-brown-solid-table-fresnost[data-cfb-team-card="FRESNO-ST"] .border-dark-red-light-brown-solid-header-fresnost-between-white-inside h6 {
+        color: #ffffff !important;
     }
 
     
@@ -571,9 +588,17 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-fresnost-between-white-inside h6 {
-    color: white !important;
-}
+    
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-fresnost */
+    .dark-red-light-brown-solid-table-fresnost .border-dark-red-light-brown-solid-header-fresnost,
+    .dark-red-light-brown-solid-table-fresnost .border-dark-red-light-brown-solid-header-fresnost > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-fresnost .border-dark-red-light-brown-solid-header-fresnost-between-white-inside h6 {
+        color: #ffffff !important;
+    }
+
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -1017,8 +1042,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-fresnost-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-fresnost-between-white">
+<div class="border-dark-red-light-brown-solid-header-fresnost-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

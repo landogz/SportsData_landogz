@@ -28,6 +28,12 @@
 .dark-red-light-brown-table-jamesmadison.loaded .rvng-overlay {
     opacity: 1;
 }
+
+/* cfb-light-header-contrast */
+    .border-dark-red-light-brown-solid-header-jamesmadison .fourteen-px,
+    .border-dark-red-light-brown-solid-header-jamesmadison > h6 {
+        color: #000000 !important;
+    }
 </style>
 
 <script>
@@ -110,12 +116,12 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .dark-red-light-brown-table-jamesmadison table tbody tr .first-column {
+    .dark-red-light-brown-table-jamesmadison table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #CBB677;
-        border-bottom: 1px solid #000000;
-        color: white;
+        background-color: #450084;
+        border-bottom: 1px solid #2E0058;
+        color: #FFFFFF !important;
     }
 
     .dark-red-light-brown-table-jamesmadison table tbody tr {
@@ -130,11 +136,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-jamesmadison { 
-        background-color: #CBB677;
+    .border-dark-red-light-brown-solid-header-jamesmadison{ 
+        background-color: #450084;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #FFFFFF !important;
         margin-inline: auto;
     }
 
@@ -202,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-solid-header-jamesmadison-between { 
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         /* padding-inline: 20px; */
     }
 
@@ -212,14 +218,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-jamesmadison-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-dark-red-light-brown-solid-header-jamesmadison-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
-        color: #450084;
+        color: #FFFFFF !important;
     }
 
     
@@ -366,8 +377,8 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom-width: 0;
         box-shadow: none;
         background: #450084;
-        border-bottom-color: #7a6d3e;
-        color: #fff;
+        border-bottom-color: #2E0058;
+        color: #FFFFFF !important;
     }
     .cfb-james-madison-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -572,8 +583,26 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size:12px !important;
     }
     .border-dark-red-light-brown-solid-header-jamesmadison-between-white-inside h6 {
-    color: white !important;
+    color: #FFFFFF !important;
 }
+
+    /* SBT brand solid panels — white type (JAMES-MADISON) */
+    [data-cfb-team-card="JAMES-MADISON"] .border-dark-red-light-brown-solid-header-jamesmadison {
+        background-color: #450084 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="JAMES-MADISON"] .border-dark-red-light-brown-solid-header-jamesmadison > h6,
+    [data-cfb-team-card="JAMES-MADISON"] .border-dark-red-light-brown-solid-header-jamesmadison .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="JAMES-MADISON"] table tbody tr .first-column {
+        background-color: #450084 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="JAMES-MADISON"] .border-dark-red-light-brown-solid-header-jamesmadison-between-white-inside h6 {
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +705,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #450084;color:white;">
+        <tr style="background-color: #450084;color:#FFFFFF;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -784,6 +813,7 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
 
 @include('pages._game_tabs', [
+    'accent'          => '#450084',
     'teamSlug'        => 'james-madison',
     'teamDisplayName' => 'James Madison',
     'teamId'          => 152,
@@ -954,7 +984,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
-        <div class="">
+        <div class="border-dark-red-light-brown-solid-header-jamesmadison-between-white">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 <h6>{{ $situational["conf_hmoffaway_w"] ?? 0 }}-{{ $situational["conf_hmoffaway_l"] ?? 0 }}</h6>
@@ -974,11 +1004,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-jamesmadison" style="background-color:#CBB677;color:white">
+    <div class="border-dark-red-light-brown-solid-header-jamesmadison" style="background-color:#CBB677;color:#000000">
         <h6>DUKES vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-jamesmadison-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-jamesmadison-between mt-2"  style="color:#000000 !important">
             <div class="border-dark-red-light-brown-solid-header-jamesmadison-between-white">
             <div class="border-dark-red-light-brown-solid-header-jamesmadison-between-white-inside" >
                     <h6>Home</h6>
@@ -1017,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
+            <div class="border-dark-red-light-brown-solid-header-jamesmadison-between-white">
                 <div class="border-dark-red-light-brown-solid-header-jamesmadison-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>

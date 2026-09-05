@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', function() {
         padding: 3px;
         background-color: #F47421;
         border-bottom: 1px solid #AFBFCE;
-        color: white;
+        color: #000000 !important;
     }
 
     .orange-violet-table table tbody tr {
@@ -274,8 +274,13 @@ document.addEventListener('DOMContentLoaded', function() {
     
 
     .border-orange-violet-solid-header-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-orange-violet-solid-header-between-white-inside h6 { 
@@ -429,7 +434,7 @@ document.addEventListener('DOMContentLoaded', function() {
         box-shadow: none;
         background: #F47421;
         border-bottom-color: #ab4808;
-        color: #fff;
+        color: #000000 !important;
     }
     .cfb-miami-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -736,7 +741,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #F47421;color:white !important;">
+        <tr style="background-color: #F47421;color:#000000 !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
 
@@ -1116,8 +1121,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-orange-violet-solid-header-between-white-inside">
+            <div class="border-orange-violet-solid-header-between-white">
+<div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

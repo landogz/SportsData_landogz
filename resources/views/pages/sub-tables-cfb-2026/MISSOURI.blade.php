@@ -28,6 +28,7 @@
 .orange-violet-table-misso.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -139,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .border-orange-violet-outline-header-misso { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid black;
+        border: 1px solid #F1B82D;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -147,13 +148,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-orange-violet-outline-header-misso h6 { 
         font-size: 10px;
-        color: #BD8927;
+        color: #000000;
         font-weight: 800;
     }
 
     .border-orange-violet-outline-header-misso small { 
         /* font-size: 80% !important; */
-        color: #BD8927;
+        color: #000000;
     }
 
     .orange-violet-table-misso th{ 
@@ -171,12 +172,12 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
-    .orange-violet-table-misso table tbody tr .first-column {
+    .orange-violet-table-misso table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #BD8927;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+        background-color: #000000;
+        border-bottom: 1px solid #000000;
+        color: #FFFFFF !important; white;
     }
 
     .orange-violet-table-misso table tbody tr {
@@ -191,11 +192,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-orange-violet-solid-header-misso { 
-        background-color: #BD8927;
+    .border-orange-violet-solid-header-misso{ 
+        background-color: #000000;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #FFFFFF !important; #ffffff !important;
         margin-inline: auto;
     }
 
@@ -214,7 +215,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .tendencies-orange-violet-wrapper .outline-tendencies-misso {
         background-color: white;
-        border: 1px solid #BD8927;
+        border: 1px solid #000000;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -275,14 +276,20 @@ document.addEventListener('DOMContentLoaded', function() {
     
 
     .border-orange-violet-solid-header-misso-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-orange-violet-solid-header-misso-between-white-inside h6 { 
+    .border-orange-violet-solid-header-misso-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: white;
+        color: #FFFFFF !important;
+        text-align: start !important;
     }
 
     
@@ -386,7 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
         overflow: hidden;
     }
     .cfb-missouri-tendencies-col > .outline-tendencies h6 {
-        color: #000000 !important;
+        color: #F1B82D !important;
         font-weight: 700 !important;
         font-size: 9px !important;
         white-space: normal;
@@ -430,7 +437,7 @@ document.addEventListener('DOMContentLoaded', function() {
         box-shadow: none;
         background: #000000;
         border-bottom-color: #000000;
-        color: #fff;
+        color: #FFFFFF !important;
     }
     .cfb-missouri-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -634,6 +641,32 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
+
+/* playoff-dark-lock:border-orange-violet-solid-header-misso */
+    .orange-violet-solid-table-misso .border-orange-violet-solid-header-misso,
+    .orange-violet-solid-table-misso .border-orange-violet-solid-header-misso > h6 {
+        color: #ffffff !important;
+    }
+    .orange-violet-solid-table-misso .border-orange-violet-solid-header-misso-between-white-inside h6{
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
+
+
+
+    /* SEC brand solid panels — white type (MISSOURI) */
+    [data-cfb-team-card="MISSOURI"] .border-orange-violet-solid-header-misso {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="MISSOURI"] .border-orange-violet-solid-header-misso > h6,
+    [data-cfb-team-card="MISSOURI"] .border-orange-violet-solid-header-misso .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="MISSOURI"] table tbody tr .first-column {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+    }
 </style>
 
 <!--orange-violet TABLE OUTLINE COLOR-->
@@ -737,7 +770,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #BD8927;color:white !important;">
+        <tr style="background-color: #000000;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
 
@@ -776,7 +809,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
-    'accent'          => '#BD8927',
+    'accent'          => '#F1B82D',
 ])
 
 <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
@@ -1113,8 +1146,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-orange-violet-solid-header-misso-between-white-inside">
+            <div class="border-orange-violet-solid-header-misso-between-white">
+<div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

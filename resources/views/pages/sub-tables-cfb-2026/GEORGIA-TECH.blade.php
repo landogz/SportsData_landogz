@@ -28,6 +28,7 @@
 .dark-red-light-brown-table-georgiatech.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -107,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .dark-red-light-brown-table-georgiatech thead tr { 
         background-color: #B3A369;
         border-bottom: 1px solid #000;
-        color: white;
+        color: #000000 !important;
     }
 
     .dark-red-light-brown-table-georgiatech table tbody tr .first-column {
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-georgiatech { 
+    .border-dark-red-light-brown-solid-header-georgiatech{ 
         background-color: #003057;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #ffffff !important;
         margin-inline: auto;
     }
 
@@ -212,14 +213,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-georgiatech-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-georgiatech-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-georgiatech-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #B3A369;
+        color: #ffffff !important;
+    }
+
+    /* Playoff box is black — gold/brand text was hard to read; force white.
+       Do not paint only via global solid-header (Q3 ATS stays navy + white). */
+    .dark-red-light-brown-solid-table-georgiatech .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"],
+    .dark-red-light-brown-solid-table-georgiatech .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"] h6,
+    .dark-red-light-brown-solid-table-georgiatech .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"] > h6,
+    .dark-red-light-brown-solid-table-georgiatech[data-cfb-team-card="GEORGIA-TECH"] .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"] > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-georgiatech .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"] .border-dark-red-light-brown-solid-header-georgiatech-between-white-inside h6,
+    .dark-red-light-brown-solid-table-georgiatech[data-cfb-team-card="GEORGIA-TECH"] .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"] .border-dark-red-light-brown-solid-header-georgiatech-between-white-inside h6 {
+        color: #ffffff !important;
     }
 
     
@@ -367,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
         box-shadow: none;
         background: #B3A369;
         border-bottom-color: #7a6d3e;
-        color: #fff;
+        color: #000000 !important;
     }
     .cfb-georgia-tech-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -571,9 +590,17 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-georgiatech-between-white-inside h6 {
-    color: white !important;
-}
+    
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-georgiatech (black playoff box only) */
+    .dark-red-light-brown-solid-table-georgiatech .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"],
+    .dark-red-light-brown-solid-table-georgiatech .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"] > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-georgiatech .border-dark-red-light-brown-solid-header-georgiatech[style*="background-color:#000000"] .border-dark-red-light-brown-solid-header-georgiatech-between-white-inside h6 {
+        color: #ffffff !important;
+    }
+
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +703,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #B3A369;color:white;">
+        <tr style="background-color: #B3A369;color:#000000;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -1005,11 +1032,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-georgiatech" style="background-color:#003057;color:white">
-        <h6>BEES vs CFB PLAYOFF TEAMS 2014</h6>
+    <div class="border-dark-red-light-brown-solid-header-georgiatech" style="background-color:#000000;color:#ffffff">
+        <h6 style="color:#ffffff !important">BEES vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-georgiatech-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-georgiatech-between mt-2" style="color:#ffffff !important">
             <div class="border-dark-red-light-brown-solid-header-georgiatech-between-white">
             <div class="border-dark-red-light-brown-solid-header-georgiatech-between-white-inside" >
                     <h6>Home</h6>
@@ -1048,8 +1075,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-georgiatech-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-georgiatech-between-white">
+<div class="border-dark-red-light-brown-solid-header-georgiatech-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

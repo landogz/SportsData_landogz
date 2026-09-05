@@ -28,6 +28,7 @@
 .dark-red-light-brown-table-northcarolina.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -107,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .dark-red-light-brown-table-northcarolina thead tr { 
         background-color: #7BAFD4;
         border-bottom: 1px solid #000;
-        color: white;
+        color: #000000 !important;
     }
 
     .dark-red-light-brown-table-northcarolina table tbody tr .first-column {
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-northcarolina { 
+    .border-dark-red-light-brown-solid-header-northcarolina{ 
         background-color: #13294B;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #ffffff !important;
         margin-inline: auto;
     }
 
@@ -212,14 +213,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-northcarolina-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-northcarolina-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-northcarolina-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #7BAFD4;
+        color: #ffffff !important;
+    }
+
+    /* Playoff box is navy — Carolina-blue-on-navy was hard to read; force white. */
+    .dark-red-light-brown-solid-table-northcarolina .border-dark-red-light-brown-solid-header-northcarolina,
+    .dark-red-light-brown-solid-table-northcarolina .border-dark-red-light-brown-solid-header-northcarolina > h6,
+    .dark-red-light-brown-solid-table-northcarolina[data-cfb-team-card="NORTH-CAROLINA"] .border-dark-red-light-brown-solid-header-northcarolina > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-northcarolina .border-dark-red-light-brown-solid-header-northcarolina-between-white-inside h6,
+    .dark-red-light-brown-solid-table-northcarolina[data-cfb-team-card="NORTH-CAROLINA"] .border-dark-red-light-brown-solid-header-northcarolina-between-white-inside h6 {
+        color: #ffffff !important;
     }
 
     
@@ -571,9 +588,17 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-northcarolina-between-white-inside h6 {
-    color: white !important;
-}
+    
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-northcarolina */
+    .dark-red-light-brown-solid-table-northcarolina .border-dark-red-light-brown-solid-header-northcarolina,
+    .dark-red-light-brown-solid-table-northcarolina .border-dark-red-light-brown-solid-header-northcarolina > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-northcarolina .border-dark-red-light-brown-solid-header-northcarolina-between-white-inside h6 {
+        color: #ffffff !important;
+    }
+
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +701,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #7BAFD4;color:white;">
+        <tr style="background-color: #7BAFD4;color:#000000;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -1017,8 +1042,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-northcarolina-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-northcarolina-between-white">
+<div class="border-dark-red-light-brown-solid-header-northcarolina-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

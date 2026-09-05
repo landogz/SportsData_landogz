@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <style> .border-dark-red-light-brown-outline-header {
         display: flex;
         justify-content: space-between;
-        border: 1px solid #C55E18;
+        border: 1px solid #BF5700;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -145,13 +145,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-outline-header h6 { 
         font-size: 10px;
-        color: #C55E18;
+        color: #BF5700;
         font-weight: 800;
     }
 
     .border-dark-red-light-brown-outline-header small { 
         /* font-size: 80% !important; */
-        color: #C55E18;
+        color: #BF5700;
     }
 
     .dark-red-light-brown-table th{ 
@@ -166,15 +166,15 @@ document.addEventListener('DOMContentLoaded', function() {
     .dark-red-light-brown-table thead tr { 
         background-color: transparent;
         border-bottom: 1px solid #000;
-        color: #C55E18;
+        color: #BF5700;
     }
 
-    .dark-red-light-brown-table table tbody tr .first-column {
+    .dark-red-light-brown-table table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #C55E18;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+        background-color: #BF5700;
+        border-bottom: 1px solid #8A3F00;
+        color: #FFFFFF !important; white;
     }
 
     .dark-red-light-brown-table table tbody tr {
@@ -189,11 +189,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header { 
-        background-color: #C55E18;
+    .border-dark-red-light-brown-solid-header{ 
+        background-color: #BF5700;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #FFFFFF !important; white;
         margin-inline: auto;
     }
 
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', function() {
         overflow: hidden;
     }
     .cfb-texas-tendencies-col > .outline-tendencies h6 {
-        color: #C55E18 !important;
+        color: #BF5700 !important;
         font-weight: 700 !important;
         font-size: 9px !important;
         white-space: normal;
@@ -452,7 +452,7 @@ document.addEventListener('DOMContentLoaded', function() {
         display: block;
     }
     .cfb-texas-g-tab.is-active {
-        background: #C55E18;
+        background: #BF5700;
         border-color: #8a3f0f;
         box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
     }
@@ -607,7 +607,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .tendencies-dark-red-light-brown-wrapper .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #C55E18;
+        border: 2px solid #BF5700;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -615,7 +615,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .tendencies-dark-red-light-brown-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #C55E18;
+        color: #BF5700;
         font-weight: 800;
     }
 
@@ -666,14 +666,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: white;
+        color: #FFFFFF !important;
+        text-align: start !important;
     }
 
     .team_name{
@@ -681,6 +687,22 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     .team_rank{
         font-size:12px !important;
+    }
+
+
+
+    /* SEC brand solid panels — white type (TEXAS) */
+    [data-cfb-team-card="TEXAS"] .border-dark-red-light-brown-solid-header {
+        background-color: #BF5700 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="TEXAS"] .border-dark-red-light-brown-solid-header > h6,
+    [data-cfb-team-card="TEXAS"] .border-dark-red-light-brown-solid-header .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="TEXAS"] table tbody tr .first-column {
+        background-color: #BF5700 !important;
+        color: #FFFFFF !important;
     }
 </style>
 
@@ -788,7 +810,7 @@ document.addEventListener('DOMContentLoaded', function() {
              <!-- END AUTOMATION -->
 
             
-        <tr style="background-color: #C55E18;color:white;">
+        <tr style="background-color: #BF5700;color:#FFFFFF;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
 
@@ -825,7 +847,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
-    'accent'          => '#C55E18',
+    'accent'          => '#BF5700',
 ])
 
     <div class="tendencies-dark-red-light-brown-wrapper"  style="margin-top:10px;">
@@ -1165,8 +1187,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-between-white">
+<div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

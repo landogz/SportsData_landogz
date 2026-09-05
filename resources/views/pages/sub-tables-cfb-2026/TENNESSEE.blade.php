@@ -173,14 +173,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
 .blue-table[data-cfb-team-card="TENNESSEE"] thead tr { 
     background-color: #FF8200;
-    border-bottom: 1px solid #FF8200;
-    color: #FFFFFF;
+    border-bottom: 1px solid #CC6800;
+    color: #FFFFFF !important;
 }
 
 .blue-table[data-cfb-team-card="TENNESSEE"] table tbody tr .first-column {
     font-size:9px;
     padding: 3px;
     background-color: #FF8200;
+    border-bottom: 1px solid #CC6800;
     color: #FFFFFF !important;
 }
 
@@ -197,18 +198,42 @@ document.addEventListener('DOMContentLoaded', function() {
     color: #111705;
 }
 
-.blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header { 
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header:not(.cfb-playoff-stats-box) { 
     background-color: #FF8200;
     border-radius: 10px;
     padding: 6px;
-    color: white;
+    color: #FFFFFF !important;
     margin-inline: auto;
+}
+
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header:not(.cfb-playoff-stats-box) > h6,
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header:not(.cfb-playoff-stats-box) .fourteen-px {
+    color: #FFFFFF !important;
 }
 
 .blue-solid-table[data-cfb-team-card="TENNESSEE"] h6{
     text-align: center;
     font-size: 10px;
     font-weight: 700;
+}
+
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header-between-white-inside h6 {
+    color: #FFFFFF !important;
+}
+
+/* Playoff box — black panel + white type (orange bg washed out white text). */
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box {
+    background-color: #000000 !important;
+    border-radius: 10px;
+    padding: 6px;
+    color: #ffffff !important;
+    margin-inline: auto;
+}
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box,
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box h6,
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box > h6,
+.blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box .border-blue-solid-header-between-white-inside h6 {
+    color: #ffffff !important;
 }
 
 .blue-solid-table[data-cfb-team-card="TENNESSEE"] .tendencies-blue-wrapper {
@@ -422,13 +447,18 @@ document.addEventListener('DOMContentLoaded', function() {
         padding: 0 4px;
         border-radius: 6px;
         border-bottom-width: 0;
+        color: #FF8200;
+    }
+    .cfb-tennessee-q3-row .cfb-mode-tab:hover:not(.is-active) {
+        color: #FF8200;
+        background: rgba(255, 130, 0, 0.08);
     }
     .cfb-tennessee-q3-row .cfb-mode-tab.is-active {
         border-bottom-width: 0;
         box-shadow: none;
         background: #FF8200;
         border-bottom-color: #CC6800;
-        color: #fff;
+        color: #FFFFFF !important;
     }
     .cfb-tennessee-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -634,7 +664,26 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-  
+
+    /* Tennessee Orange Q3 header — white type. Playoff uses .cfb-playoff-stats-box (black). */
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header:not(.cfb-playoff-stats-box),
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header:not(.cfb-playoff-stats-box) > h6,
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header:not(.cfb-playoff-stats-box) .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .border-blue-solid-header:not(.cfb-playoff-stats-box) .border-blue-solid-header-between-white-inside h6 {
+        color: #FFFFFF !important;
+    }
+
+/* playoff-dark-lock: Tennessee playoff box */
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box,
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box > h6,
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box .border-blue-solid-header-between-white-inside h6 {
+        color: #ffffff !important;
+    }
+    .blue-solid-table[data-cfb-team-card="TENNESSEE"] .cfb-playoff-stats-box {
+        background-color: #000000 !important;
+    }
     </style>
 <div class="blue-table" data-cfb-team-card="TENNESSEE" data-cfb-card-mode="ats">
     <div class="border-blue-outline-header">
@@ -735,7 +784,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #FF8200;color: white;">
+        <tr style="background-color: #FF8200;color:#FFFFFF;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -1067,11 +1116,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-blue-solid-header">
-        <h6>GO VOLS vs CFB PLAYOFF TEAMS 2014</h6>
+    <div class="border-blue-solid-header cfb-playoff-stats-box" style="background-color:#000000;color:#ffffff">
+        <h6 style="color:#ffffff !important">GO VOLS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-blue-solid-header-between mt-2">
+        <div class="border-blue-solid-header-between mt-2" style="color:#ffffff !important">
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Home</h6>
@@ -1110,8 +1159,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-blue-solid-header-between-white-inside">
+            <div class="border-blue-solid-header-between-white">
+<div class="border-blue-solid-header-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

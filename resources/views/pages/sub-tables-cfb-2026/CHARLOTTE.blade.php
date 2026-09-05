@@ -28,6 +28,7 @@
 .dark-red-light-brown-table-charlotte.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -115,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
         padding: 3px;
         background-color: #B9975B;
         border-bottom: 1px solid #000000;
-        color: white;
+        color: #000000 !important;
     }
 
     .dark-red-light-brown-table-charlotte table tbody tr {
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-charlotte { 
+    .border-dark-red-light-brown-solid-header-charlotte{ 
         background-color: #B9975B;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #ffffff !important;
         margin-inline: auto;
     }
 
@@ -212,14 +213,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-charlotte-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-charlotte-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-charlotte-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #046A38;
+        color: #ffffff !important;
     }
 
     
@@ -571,9 +577,17 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-charlotte-between-white-inside h6 {
-    color: white !important;
-}
+    
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-charlotte */
+    .dark-red-light-brown-solid-table-charlotte .border-dark-red-light-brown-solid-header-charlotte,
+    .dark-red-light-brown-solid-table-charlotte .border-dark-red-light-brown-solid-header-charlotte > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-charlotte .border-dark-red-light-brown-solid-header-charlotte-between-white-inside h6 {
+        color: #ffffff !important;
+    }
+
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -974,7 +988,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-charlotte" style="background-color:#B9975B;color:white">
+    <div class="border-dark-red-light-brown-solid-header-charlotte" style="background-color:#B9975B;color:#000000">
         <h6>49ERS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
@@ -1017,8 +1031,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-charlotte-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-charlotte-between-white">
+<div class="border-dark-red-light-brown-solid-header-charlotte-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

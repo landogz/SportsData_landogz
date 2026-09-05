@@ -28,6 +28,13 @@
 .dark-red-light-brown-table-louisiana.loaded .rvng-overlay {
     opacity: 1;
 }
+
+/* cfb-light-header-contrast */
+    .border-dark-red-light-brown-solid-header-louisiana .fourteen-px,
+    .border-dark-red-light-brown-solid-header-louisiana > h6 {
+        color: #000000 !important;
+    }
+
 </style>
 
 <script>
@@ -110,12 +117,12 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .dark-red-light-brown-table-louisiana table tbody tr .first-column {
+    .dark-red-light-brown-table-louisiana table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #FFFFFF;
-        border-bottom: 1px solid #000000;
-        color: #CE181E;
+        background-color: #CE181E;
+        border-bottom: 1px solid #8F1015;
+        color: #FFFFFF !important;
     }
 
     .dark-red-light-brown-table-louisiana table tbody tr {
@@ -130,11 +137,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-louisiana { 
-        background-color: #FFFFFF;
+    .border-dark-red-light-brown-solid-header-louisiana{ 
+        background-color: #CE181E;
         border-radius: 10px;
         padding: 6px;
-        color: #CE181E;
+        color: #FFFFFF !important;
         margin-inline: auto;
     }
 
@@ -202,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-solid-header-louisiana-between { 
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         /* padding-inline: 20px; */
     }
 
@@ -212,14 +219,31 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-louisiana-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #CE181E;
+        color: #FFFFFF !important;
+    }
+
+    /* Playoff box is black — scarlet-on-black was hard to read; force white.
+       Do not paint the white ATS solid header (keep brand/black there). */
+    .dark-red-light-brown-solid-table-louisiana .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"],
+    .dark-red-light-brown-solid-table-louisiana .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"] h6,
+    .dark-red-light-brown-solid-table-louisiana[data-cfb-team-card="LOUISIANA"] .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"] > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-louisiana .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"] .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6,
+    .dark-red-light-brown-solid-table-louisiana[data-cfb-team-card="LOUISIANA"] .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"] .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6 {
+        color: #FFFFFF !important;
     }
 
     
@@ -366,8 +390,8 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom-width: 0;
         box-shadow: none;
         background: #CE181E;
-        border-bottom-color: #7a6d3e;
-        color: #fff;
+        border-bottom-color: #8F1015;
+        color: #FFFFFF !important;
     }
     .cfb-louisiana-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -571,9 +595,37 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6 {
-    color: white !important;
+    .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6{
+    color: #FFFFFF !important;
 }
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-louisiana (black playoff box only) */
+    .dark-red-light-brown-solid-table-louisiana .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"],
+    .dark-red-light-brown-solid-table-louisiana .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"] > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-louisiana .border-dark-red-light-brown-solid-header-louisiana[style*="background-color:#000000"] .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6 {
+        color: #FFFFFF !important;
+    }
+
+
+    /* SBT brand solid panels — white type (LOUISIANA) */
+    [data-cfb-team-card="LOUISIANA"] .border-dark-red-light-brown-solid-header-louisiana {
+        background-color: #CE181E !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="LOUISIANA"] .border-dark-red-light-brown-solid-header-louisiana > h6,
+    [data-cfb-team-card="LOUISIANA"] .border-dark-red-light-brown-solid-header-louisiana .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="LOUISIANA"] table tbody tr .first-column {
+        background-color: #CE181E !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="LOUISIANA"] .border-dark-red-light-brown-solid-header-louisiana-between-white-inside h6 {
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +728,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #CE181E;color:white;">
+        <tr style="background-color: #CE181E;color:#FFFFFF;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -784,6 +836,7 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
 
 @include('pages._game_tabs', [
+    'accent'          => '#CE181E',
     'teamSlug'        => 'louisiana',
     'teamDisplayName' => 'Louisiana',
     'teamId'          => 145,
@@ -954,7 +1007,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
-        <div class="">
+        <div class="border-dark-red-light-brown-solid-header-louisiana-between-white">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 <h6>{{ $situational["conf_hmoffaway_w"] ?? 0 }}-{{ $situational["conf_hmoffaway_l"] ?? 0 }}</h6>
@@ -974,11 +1027,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-louisiana" style="background-color:#FFFFFF;color:#CE181E">
+    <div class="border-dark-red-light-brown-solid-header-louisiana" style="background-color:#000000;color:#ffffff">
         <h6>CAJUNS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-louisiana-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-louisiana-between mt-2"  style="color:#ffffff !important">
             <div class="border-dark-red-light-brown-solid-header-louisiana-between-white">
             <div class="border-dark-red-light-brown-solid-header-louisiana-between-white-inside" >
                     <h6>Home</h6>
@@ -1017,7 +1070,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
+            <div class="border-dark-red-light-brown-solid-header-louisiana-between-white">
                 <div class="border-dark-red-light-brown-solid-header-louisiana-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>

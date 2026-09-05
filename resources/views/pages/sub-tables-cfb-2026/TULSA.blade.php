@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
         padding: 3px;
         background-color: #C2A77A;
         border-bottom: 1px solid #000000;
-        color: white;
+        color: #000000 !important;
     }
 
     .dark-red-light-brown-table-tulsa table tbody tr {
@@ -130,11 +130,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-tulsa { 
+    .border-dark-red-light-brown-solid-header-tulsa{ 
         background-color: #C2A77A;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #000000 !important;
         margin-inline: auto;
     }
 
@@ -212,8 +212,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-tulsa-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-dark-red-light-brown-solid-header-tulsa-between-white-inside h6 { 
@@ -572,7 +577,7 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size:12px !important;
     }
     .border-dark-red-light-brown-solid-header-tulsa-between-white-inside h6 {
-    color: white !important;
+    color: #000000 !important;
 }
 </style>
 
@@ -974,11 +979,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-tulsa" style="background-color:#C2A77A;color:white">
+    <div class="border-dark-red-light-brown-solid-header-tulsa" style="background-color:#C2A77A;color:#000000">
         <h6>HURRICANE vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-tulsa-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-tulsa-between mt-2" style="color:#000000 !important">
             <div class="border-dark-red-light-brown-solid-header-tulsa-between-white">
             <div class="border-dark-red-light-brown-solid-header-tulsa-between-white-inside" >
                     <h6>Home</h6>
@@ -1017,8 +1022,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-tulsa-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-tulsa-between-white">
+<div class="border-dark-red-light-brown-solid-header-tulsa-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

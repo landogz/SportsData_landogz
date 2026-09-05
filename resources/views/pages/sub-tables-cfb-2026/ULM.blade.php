@@ -28,6 +28,12 @@
 .dark-red-light-brown-table-ulm.loaded .rvng-overlay {
     opacity: 1;
 }
+
+/* cfb-light-header-contrast */
+    .border-dark-red-light-brown-solid-header-ulm .fourteen-px,
+    .border-dark-red-light-brown-solid-header-ulm > h6 {
+        color: #000000 !important;
+    }
 </style>
 
 <script>
@@ -78,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <style> .border-dark-red-light-brown-outline-header-ulm {
         display: flex;
         justify-content: space-between;
-        border: 1px solid #800029;
+        border: 1px solid #8B0015;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -86,13 +92,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-outline-header-ulm h6 { 
         font-size: 10px;
-        color: #800029;
+        color: #8B0015;
         font-weight: 800;
     }
 
     .border-dark-red-light-brown-outline-header-ulm small { 
         /* font-size: 80% !important; */
-        color: #800029;
+        color: #8B0015;
     }
 
     .dark-red-light-brown-table-ulm th{ 
@@ -110,12 +116,12 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .dark-red-light-brown-table-ulm table tbody tr .first-column {
+    .dark-red-light-brown-table-ulm table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #C1C6C8;
-        border-bottom: 1px solid #000000;
-        color: white;
+        background-color: #8B0015;
+        border-bottom: 1px solid #5C000E;
+        color: #FFFFFF !important;
     }
 
     .dark-red-light-brown-table-ulm table tbody tr {
@@ -130,11 +136,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-ulm { 
-        background-color: #C1C6C8;
+    .border-dark-red-light-brown-solid-header-ulm{ 
+        background-color: #8B0015;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #FFFFFF !important;
         margin-inline: auto;
     }
 
@@ -153,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .tendencies-dark-red-light-brown-wrapper-ulm .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #800029;
+        border: 2px solid #8B0015;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -161,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .tendencies-dark-red-light-brown-wrapper-ulm .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #800029;
+        color: #8B0015;
         font-weight: 800;
     }
 
@@ -202,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-solid-header-ulm-between { 
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         /* padding-inline: 20px; */
     }
 
@@ -212,14 +218,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-ulm-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-dark-red-light-brown-solid-header-ulm-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
-        color: #800029;
+        color: #FFFFFF !important;
     }
 
     
@@ -365,9 +376,9 @@ document.addEventListener('DOMContentLoaded', function() {
     .cfb-ulm-q3-row .cfb-mode-tab.is-active {
         border-bottom-width: 0;
         box-shadow: none;
-        background: #800029;
-        border-bottom-color: #7a6d3e;
-        color: #fff;
+        background: #8B0015;
+        border-bottom-color: #5C000E;
+        color: #FFFFFF !important;
     }
     .cfb-ulm-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -456,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function() {
         display: block;
     }
     .cfb-ulm-g-tab.is-active {
-        background: #800029;
+        background: #8B0015;
         border-color: #7a6d3e;
         box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
     }
@@ -572,8 +583,26 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size:12px !important;
     }
     .border-dark-red-light-brown-solid-header-ulm-between-white-inside h6 {
-    color: white !important;
+    color: #FFFFFF !important;
 }
+
+    /* SBT brand solid panels — white type (ULM) */
+    [data-cfb-team-card="ULM"] .border-dark-red-light-brown-solid-header-ulm {
+        background-color: #8B0015 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="ULM"] .border-dark-red-light-brown-solid-header-ulm > h6,
+    [data-cfb-team-card="ULM"] .border-dark-red-light-brown-solid-header-ulm .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="ULM"] table tbody tr .first-column {
+        background-color: #8B0015 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="ULM"] .border-dark-red-light-brown-solid-header-ulm-between-white-inside h6 {
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +705,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #800029;color:white;">
+        <tr style="background-color: #8B0015;color:#FFFFFF;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -784,6 +813,7 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
 
 @include('pages._game_tabs', [
+    'accent'          => '#8B0015',
     'teamSlug'        => 'ulm',
     'teamDisplayName' => 'ULM',
     'teamId'          => 149,
@@ -954,7 +984,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
-        <div class="">
+        <div class="border-dark-red-light-brown-solid-header-ulm-between-white">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 <h6>{{ $situational["conf_hmoffaway_w"] ?? 0 }}-{{ $situational["conf_hmoffaway_l"] ?? 0 }}</h6>
@@ -974,11 +1004,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-ulm" style="background-color:#C1C6C8;color:white">
+    <div class="border-dark-red-light-brown-solid-header-ulm" style="background-color:#C1C6C8;color:#000000">
         <h6>WARHAWKS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-ulm-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-ulm-between mt-2"  style="color:#000000 !important">
             <div class="border-dark-red-light-brown-solid-header-ulm-between-white">
             <div class="border-dark-red-light-brown-solid-header-ulm-between-white-inside" >
                     <h6>Home</h6>
@@ -1017,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
+            <div class="border-dark-red-light-brown-solid-header-ulm-between-white">
                 <div class="border-dark-red-light-brown-solid-header-ulm-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>

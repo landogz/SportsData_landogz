@@ -28,6 +28,7 @@
 .dark-red-light-brown-table-troy.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -78,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <style> .border-dark-red-light-brown-outline-header-troy {
         display: flex;
         justify-content: space-between;
-        border: 1px solid #8A2432;
+        border: 1px solid #8B2332;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -86,13 +87,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-outline-header-troy h6 { 
         font-size: 10px;
-        color: #8A2432;
+        color: #8B2332;
         font-weight: 800;
     }
 
     .border-dark-red-light-brown-outline-header-troy small { 
         /* font-size: 80% !important; */
-        color: #8A2432;
+        color: #8B2332;
     }
 
     .dark-red-light-brown-table-troy th{ 
@@ -110,12 +111,12 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .dark-red-light-brown-table-troy table tbody tr .first-column {
+    .dark-red-light-brown-table-troy table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #8A8D8F;
-        border-bottom: 1px solid #000000;
-        color: white;
+        background-color: #8B2332;
+        border-bottom: 1px solid #5F1822;
+        color: #FFFFFF !important;
     }
 
     .dark-red-light-brown-table-troy table tbody tr {
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-troy { 
-        background-color: #8A8D8F;
+    .border-dark-red-light-brown-solid-header-troy{ 
+        background-color: #8B2332;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #FFFFFF !important;
         margin-inline: auto;
     }
 
@@ -153,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .tendencies-dark-red-light-brown-wrapper-troy .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #8A2432;
+        border: 2px solid #8B2332;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -161,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .tendencies-dark-red-light-brown-wrapper-troy .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #8A2432;
+        color: #8B2332;
         font-weight: 800;
     }
 
@@ -202,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-solid-header-troy-between { 
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         /* padding-inline: 20px; */
     }
 
@@ -212,14 +213,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-troy-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-troy-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-troy-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #8A2432;
+        color: #FFFFFF !important;
     }
 
     
@@ -365,9 +371,9 @@ document.addEventListener('DOMContentLoaded', function() {
     .cfb-troy-q3-row .cfb-mode-tab.is-active {
         border-bottom-width: 0;
         box-shadow: none;
-        background: #8A2432;
-        border-bottom-color: #7a6d3e;
-        color: #fff;
+        background: #8B2332;
+        border-bottom-color: #5F1822;
+        color: #FFFFFF !important;
     }
     .cfb-troy-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -456,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function() {
         display: block;
     }
     .cfb-troy-g-tab.is-active {
-        background: #8A2432;
+        background: #8B2332;
         border-color: #7a6d3e;
         box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
     }
@@ -571,9 +577,35 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-troy-between-white-inside h6 {
-    color: white !important;
-}
+    
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-troy */
+    .dark-red-light-brown-solid-table-troy .border-dark-red-light-brown-solid-header-troy,
+    .dark-red-light-brown-solid-table-troy .border-dark-red-light-brown-solid-header-troy > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-troy .border-dark-red-light-brown-solid-header-troy-between-white-inside h6 {
+        color: #FFFFFF !important;
+    }
+
+
+    /* SBT brand solid panels — white type (TROY) */
+    [data-cfb-team-card="TROY"] .border-dark-red-light-brown-solid-header-troy {
+        background-color: #8B2332 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="TROY"] .border-dark-red-light-brown-solid-header-troy > h6,
+    [data-cfb-team-card="TROY"] .border-dark-red-light-brown-solid-header-troy .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="TROY"] table tbody tr .first-column {
+        background-color: #8B2332 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="TROY"] .border-dark-red-light-brown-solid-header-troy-between-white-inside h6 {
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +708,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #8A2432;color:white;">
+        <tr style="background-color: #8B2332;color:#FFFFFF;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -784,6 +816,7 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
 
 @include('pages._game_tabs', [
+    'accent'          => '#8B2332',
     'teamSlug'        => 'troy',
     'teamDisplayName' => 'Troy',
     'teamId'          => 142,
@@ -954,7 +987,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
-        <div class="">
+        <div class="border-dark-red-light-brown-solid-header-troy-between-white">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 <h6>{{ $situational["conf_hmoffaway_w"] ?? 0 }}-{{ $situational["conf_hmoffaway_l"] ?? 0 }}</h6>
@@ -1017,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
+            <div class="border-dark-red-light-brown-solid-header-troy-between-white">
                 <div class="border-dark-red-light-brown-solid-header-troy-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>

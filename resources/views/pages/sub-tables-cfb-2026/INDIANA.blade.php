@@ -143,11 +143,11 @@
     padding: 0px 5px !important;
     }
 
-    .border-light-red-light-blue-solid-header-indiana { 
+    .border-light-red-light-blue-solid-header-indiana{ 
         background-color: #990000;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #ffffff !important;
         margin-inline: auto;
     }
 
@@ -226,8 +226,13 @@
  
 
     .border-light-red-light-blue-solid-header-indiana-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-light-red-light-blue-solid-header-indiana-between-white-inside h6 { 
@@ -1059,8 +1064,8 @@
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-            <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
+            <div class="border-light-red-light-blue-solid-header-indiana-between-white">
+<div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

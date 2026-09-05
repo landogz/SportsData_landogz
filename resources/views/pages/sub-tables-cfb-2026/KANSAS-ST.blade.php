@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .light-red-light-blue-table-wildcats thead tr { 
         background-color: #A7A7A7;
         border-bottom: 1px solid #083050;
-        color: white;
+        color: #000000 !important;
     }
     .light-red-light-blue-table-wildcats table tbody tr .first-column {
         font-size:9px;
@@ -191,11 +191,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-light-red-light-blue-solid-header-wildcats { 
+    .border-light-red-light-blue-solid-header-wildcats{ 
         background-color: #4F2683;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #ffffff !important;
         margin-inline: auto;
     }
 
@@ -235,6 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size: 10px;
         font-weight: 800;
         color: #111705;
+        margin-top: 4px;
     }
 
     /* Hover effects for locked content */
@@ -246,8 +247,6 @@ document.addEventListener('DOMContentLoaded', function() {
     .locked-table-cell:hover {
         background-color: #e9ecef !important;
     }
-        margin-top: 4px; 
-    } 
 
     .tendecies-light-red-light-blue-wrapper-table-between { 
         display: flex;
@@ -285,8 +284,13 @@ document.addEventListener('DOMContentLoaded', function() {
  
 
     .border-light-red-light-blue-solid-header-wildcats-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-light-red-light-blue-solid-header-wildcats-between-white-inside h6 { 
@@ -1120,8 +1124,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-        <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
+            <div class="border-light-red-light-blue-solid-header-wildcats-between-white">
+<div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

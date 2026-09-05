@@ -273,8 +273,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
    
     .border-red-brown-solid-header-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-red-brown-solid-header-between-white-inside h6 { 
@@ -1111,8 +1116,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-            <div class="border-red-brown-solid-header-between-white-inside">
+            <div class="border-red-brown-solid-header-between-white">
+<div class="border-red-brown-solid-header-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

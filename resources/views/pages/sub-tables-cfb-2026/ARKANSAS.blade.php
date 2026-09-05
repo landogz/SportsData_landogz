@@ -28,6 +28,7 @@
 .dark-red-light-brown-table-arkansas.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -110,12 +111,12 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .dark-red-light-brown-table-arkansas table tbody tr .first-column {
+    .dark-red-light-brown-table-arkansas table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #000000;
-        border-bottom: 1px solid #000000;
-        color: white;
+        background-color: #9D2235;
+        border-bottom: 1px solid #6E1825;
+        color: #FFFFFF !important; white;
     }
 
     .dark-red-light-brown-table-arkansas table tbody tr {
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-arkansas { 
-        background-color: #000000;
+    .border-dark-red-light-brown-solid-header-arkansas{ 
+        background-color: #9D2235;
         border-radius: 10px;
-        padding: 6px;
-        color: white;
+        padding: 8px 10px;
+        color: #FFFFFF !important; #ffffff !important;
         margin-inline: auto;
     }
 
@@ -202,24 +203,85 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-solid-header-arkansas-between { 
         display: flex;
-        justify-content: center;
-        /* padding-inline: 20px; */
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0;
+        padding-inline: 8px;
+        flex-wrap: wrap;
+        box-sizing: border-box;
+        width: 100%;
     }
 
-    .border-dark-red-light-brown-solid-header-arkansas-between div {
-        padding-inline: 5px;
-    } 
+    .border-dark-red-light-brown-solid-header-arkansas-between > div {
+        padding-inline: 6px;
+        box-sizing: border-box;
+    }
 
+    .border-dark-red-light-brown-solid-header-arkansas-between-white {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
 
     .border-dark-red-light-brown-solid-header-arkansas-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-arkansas-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-arkansas-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #9D2235;
+        color: #FFFFFF !important;
+        letter-spacing: 0.02em;
+        line-height: 1.35;
+        margin: 0;
+        text-align: start !important;
+    }
+
+    /* Playoff box is black — cardinal-on-black was hard to read; force white + readable spacing. */
+    .dark-red-light-brown-solid-table-arkansas .border-dark-red-light-brown-solid-header-arkansas,
+    .dark-red-light-brown-solid-table-arkansas .border-dark-red-light-brown-solid-header-arkansas > h6,
+    .dark-red-light-brown-solid-table-arkansas[data-cfb-team-card="ARKANSAS"] .border-dark-red-light-brown-solid-header-arkansas > h6 {
+        color: #ffffff !important;
+        letter-spacing: 0.02em;
+    }
+    .dark-red-light-brown-solid-table-arkansas .border-dark-red-light-brown-solid-header-arkansas-between-white-inside h6,
+    .dark-red-light-brown-solid-table-arkansas[data-cfb-team-card="ARKANSAS"] .border-dark-red-light-brown-solid-header-arkansas-between-white-inside h6{
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
+
+    @media (max-width: 767px) {
+        .border-dark-red-light-brown-solid-header-arkansas{
+            padding: 8px 6px;
+         color: #FFFFFF !important; }
+        .border-dark-red-light-brown-solid-header-arkansas-between {
+            gap: 8px;
+            padding-inline: 4px;
+        }
+        .border-dark-red-light-brown-solid-header-arkansas-between > div {
+            padding-inline: 4px;
+        }
+        .border-dark-red-light-brown-solid-header-arkansas-between-white-inside {
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
+    }
+        .border-dark-red-light-brown-solid-header-arkansas-between-white-inside h6{
+            font-size: 9px;
+            line-height: 1.4;
+        text-align: start !important;
+    }
     }
 
     
@@ -366,8 +428,8 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom-width: 0;
         box-shadow: none;
         background: #9D2235;
-        border-bottom-color: #7a6d3e;
-        color: #fff;
+        border-bottom-color: #6E1825;
+        color: #FFFFFF !important;
     }
     .cfb-arkansas-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -571,9 +633,33 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-arkansas-between-white-inside h6 {
-    color: white !important;
-}
+    
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-arkansas */
+    .dark-red-light-brown-solid-table-arkansas .border-dark-red-light-brown-solid-header-arkansas,
+    .dark-red-light-brown-solid-table-arkansas .border-dark-red-light-brown-solid-header-arkansas > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-arkansas .border-dark-red-light-brown-solid-header-arkansas-between-white-inside h6{
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
+
+
+
+    /* SEC brand solid panels — white type (ARKANSAS) */
+    [data-cfb-team-card="ARKANSAS"] .border-dark-red-light-brown-solid-header-arkansas {
+        background-color: #9D2235 !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="ARKANSAS"] .border-dark-red-light-brown-solid-header-arkansas > h6,
+    [data-cfb-team-card="ARKANSAS"] .border-dark-red-light-brown-solid-header-arkansas .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="ARKANSAS"] table tbody tr .first-column {
+        background-color: #9D2235 !important;
+        color: #FFFFFF !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +762,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #9D2235;color:white;">
+        <tr style="background-color: #9D2235;color:#FFFFFF;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -714,7 +800,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
-    'accent'          => '#000000',
+    'accent'          => '#9D2235',
 ])
 
 <div class="tendencies-dark-red-light-brown-wrapper-arkansas"  style="margin-top:10px;">
@@ -1009,7 +1095,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <h6>HOGS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-arkansas-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-arkansas-between mt-2" style="color:#ffffff !important">
             <div class="border-dark-red-light-brown-solid-header-arkansas-between-white">
             <div class="border-dark-red-light-brown-solid-header-arkansas-between-white-inside" >
                     <h6>Home</h6>
@@ -1048,7 +1134,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
+            <div class="border-dark-red-light-brown-solid-header-arkansas-between-white">
                 <div class="border-dark-red-light-brown-solid-header-arkansas-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>

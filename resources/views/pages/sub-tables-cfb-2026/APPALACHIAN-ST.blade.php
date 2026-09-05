@@ -28,6 +28,12 @@
 .dark-red-light-brown-table-appalachianst.loaded .rvng-overlay {
     opacity: 1;
 }
+
+/* cfb-light-header-contrast */
+    .border-dark-red-light-brown-solid-header-appalachianst .fourteen-px,
+    .border-dark-red-light-brown-solid-header-appalachianst > h6 {
+        color: #000000 !important;
+    }
 </style>
 
 <script>
@@ -110,12 +116,12 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .dark-red-light-brown-table-appalachianst table tbody tr .first-column {
+    .dark-red-light-brown-table-appalachianst table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
         background-color: #FFCC00;
         border-bottom: 1px solid #000000;
-        color: white;
+        color: #222222 !important;
     }
 
     .dark-red-light-brown-table-appalachianst table tbody tr {
@@ -130,11 +136,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-appalachianst { 
+    .border-dark-red-light-brown-solid-header-appalachianst{ 
         background-color: #FFCC00;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #222222 !important;
         margin-inline: auto;
     }
 
@@ -202,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-solid-header-appalachianst-between { 
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         /* padding-inline: 20px; */
     }
 
@@ -212,14 +218,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-appalachianst-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-dark-red-light-brown-solid-header-appalachianst-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
-        color: #222222;
+        color: #222222 !important;
     }
 
     
@@ -367,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
         box-shadow: none;
         background: #222222;
         border-bottom-color: #7a6d3e;
-        color: #fff;
+        color: #FFFFFF !important;
     }
     .cfb-appalachian-st-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -572,8 +583,26 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size:12px !important;
     }
     .border-dark-red-light-brown-solid-header-appalachianst-between-white-inside h6 {
-    color: white !important;
+    color: #222222 !important;
 }
+
+    /* App State restore — gold panels + black type (original) */
+    [data-cfb-team-card="APPALACHIAN-ST"] .border-dark-red-light-brown-solid-header-appalachianst {
+        background-color: #FFCC00 !important;
+        color: #222222 !important;
+    }
+    [data-cfb-team-card="APPALACHIAN-ST"] .border-dark-red-light-brown-solid-header-appalachianst > h6,
+    [data-cfb-team-card="APPALACHIAN-ST"] .border-dark-red-light-brown-solid-header-appalachianst .fourteen-px {
+        color: #222222 !important;
+    }
+    [data-cfb-team-card="APPALACHIAN-ST"] table tbody tr .first-column {
+        background-color: #FFCC00 !important;
+        color: #222222 !important;
+    }
+    [data-cfb-team-card="APPALACHIAN-ST"] .border-dark-red-light-brown-solid-header-appalachianst-between-white-inside h6 {
+        color: #222222 !important;
+        text-align: start !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -784,6 +813,7 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
 
 @include('pages._game_tabs', [
+    'accent'          => '#FFCC00',
     'teamSlug'        => 'appalachian-st',
     'teamDisplayName' => 'Appalachian State',
     'teamId'          => 243,
@@ -954,7 +984,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
-        <div class="">
+        <div class="border-dark-red-light-brown-solid-header-appalachianst-between-white">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 <h6>{{ $situational["conf_hmoffaway_w"] ?? 0 }}-{{ $situational["conf_hmoffaway_l"] ?? 0 }}</h6>
@@ -974,11 +1004,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-appalachianst" style="background-color:#FFCC00;color:white">
+    <div class="border-dark-red-light-brown-solid-header-appalachianst" style="background-color:#FFCC00;color:#000000">
         <h6>APPS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-appalachianst-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-appalachianst-between mt-2"  style="color:#000000 !important">
             <div class="border-dark-red-light-brown-solid-header-appalachianst-between-white">
             <div class="border-dark-red-light-brown-solid-header-appalachianst-between-white-inside" >
                     <h6>Home</h6>
@@ -1017,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
+            <div class="border-dark-red-light-brown-solid-header-appalachianst-between-white">
                 <div class="border-dark-red-light-brown-solid-header-appalachianst-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>

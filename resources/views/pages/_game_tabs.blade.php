@@ -678,7 +678,8 @@
         overflow: hidden;
         text-overflow: ellipsis;
     }
-    .gt-sched th { font-weight: 700; color: #444; }
+    /* Inherit thead/tr color so dark team bars get white text, light bars stay dark. */
+    .gt-sched th { font-weight: 700; color: inherit; }
 
     /* Schedule pager: chevrons either side of one dot per page. */
     .gt-pager {

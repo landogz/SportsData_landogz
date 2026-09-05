@@ -91,7 +91,7 @@
     .border-sky-blue-outline-header { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid #1B2B4C;
+        border: 1px solid #CE1126;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -99,13 +99,17 @@
 
     .border-sky-blue-outline-header h6 { 
         font-size: 10px;
-        color: #1B2B4C;
+        color: #CE1126;
         font-weight: 800;
     }
 
     .border-sky-blue-outline-header small { 
         /* font-size: 80% !important; */
-        color: #1B2B4C;
+        color: #CE1126;
+    }
+
+    .sky-blue-table[data-cfb-team-card="OLE-MISS"] .team_name {
+        color: #CE1126 !important;
     }
 
     .sky-blue-table th{ 
@@ -119,16 +123,16 @@
     }
 
     .sky-blue-table thead tr { 
-        background-color: #C7302F;
+        background-color: #CE1126;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
     .sky-blue-table table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #FFFFFF;
-        border-bottom: 1px solid #AFBFCE;
-        color: #1B2B4C;
+        background-color: #CE1126;
+        border-bottom: 1px solid #850b18;
+        color: #FFFFFF !important;
     }
 
     .sky-blue-table table tbody tr {
@@ -144,11 +148,16 @@
     }
 
     .border-sky-blue-solid-header { 
-        background-color: #FFFFFF;
+        background-color: #CE1126;
         border-radius: 10px;
         padding: 6px;
-        color: #1B2B4C;
+        color: #FFFFFF !important;
         margin-inline: auto;
+    }
+
+    .border-sky-blue-solid-header > h6,
+    .border-sky-blue-solid-header .fourteen-px {
+        color: #FFFFFF !important;
     }
 
     .sky-blue-solid-table h6{
@@ -166,7 +175,7 @@
 
     .tendencies-sky-blue-wrapper .outline-tendencies {
         background-color: #FFFFFF;
-        border: 1px solid #1B2B4C;
+        border: 1px solid #CE1126;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -174,7 +183,7 @@
     .tendencies-sky-blue-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #1B2B4C;
+        color: #CE1126;
         font-weight: 800;
     }
 
@@ -226,14 +235,30 @@
 
 
     .border-sky-blue-solid-header-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-sky-blue-solid-header-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
-        color: white;
+        color: #FFFFFF !important;
+    }
+
+    /* Playoff box — dark panel + white type (distinct from crimson Q3 header). */
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box,
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box h6,
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box > h6,
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box .border-sky-blue-solid-header-between-white-inside h6 {
+        color: #ffffff !important;
+    }
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box {
+        background-color: #000000 !important;
     }
 
     
@@ -379,11 +404,11 @@
         padding: 0 4px;
         border-radius: 6px;
         border-bottom-width: 0;
-        color: #fff !important;
+        color: #CE1126;
     }
     .cfb-ole-miss-q3-row .cfb-mode-tab:hover {
-        color: #fff !important;
-        background: rgba(255, 255, 255, 0.16);
+        color: #CE1126;
+        background: rgba(206, 17, 38, 0.08);
     }
     .cfb-ole-miss-q3-row .cfb-mode-tab.is-active {
         border-bottom-width: 0;
@@ -596,6 +621,27 @@
     .team_rank{
         font-size:12px !important;
     }
+
+    /* Crimson solid panels (Q3) — white type like AL / UGA.
+       Playoff box uses .cfb-playoff-stats-box (black + white) separately. */
+    .sky-blue-solid-table .border-sky-blue-solid-header:not(.cfb-playoff-stats-box),
+    .sky-blue-solid-table .border-sky-blue-solid-header:not(.cfb-playoff-stats-box) > h6,
+    .sky-blue-solid-table .border-sky-blue-solid-header:not(.cfb-playoff-stats-box) .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    .sky-blue-solid-table .border-sky-blue-solid-header:not(.cfb-playoff-stats-box) .border-sky-blue-solid-header-between-white-inside h6 {
+        color: #FFFFFF !important;
+    }
+
+/* playoff-dark-lock: Ole Miss playoff box */
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box,
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box > h6,
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box .border-sky-blue-solid-header-between-white-inside h6 {
+        color: #ffffff !important;
+    }
+    .sky-blue-solid-table[data-cfb-team-card="OLE-MISS"] .cfb-playoff-stats-box {
+        background-color: #000000 !important;
+    }
 </style>
 
 <!--sky-blue TABLE OUTLINE COLOR-->
@@ -697,7 +743,7 @@
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-            <tr style="background-color: #C7302F;color:white;">
+            <tr style="background-color: #CE1126;color:white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="2" >ATS SERIES</td>                
@@ -730,7 +776,7 @@
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
-    'accent'          => '#1B2B4C',
+    'accent'          => '#CE1126',
 ])
 
 <div class="tendencies-sky-blue-wrapper"  style="margin-top:10px;">
@@ -1024,11 +1070,11 @@
         </div>
     </div>
 
-    <div class="border-sky-blue-solid-header">
-        <h6>REBELS vs CFB PLAYOFF TEAMS 2014</h6>
+    <div class="border-sky-blue-solid-header cfb-playoff-stats-box" style="background-color:#000000;color:#ffffff">
+        <h6 style="color:#ffffff !important">REBELS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-sky-blue-solid-header-between mt-2">
+        <div class="border-sky-blue-solid-header-between mt-2" style="color:#ffffff !important">
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Home</h6>
@@ -1067,8 +1113,8 @@
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-sky-blue-solid-header-between-white-inside">
+            <div class="border-sky-blue-solid-header-between-white">
+<div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

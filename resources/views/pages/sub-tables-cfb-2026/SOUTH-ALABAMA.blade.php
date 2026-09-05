@@ -28,6 +28,7 @@
 .dark-red-light-brown-table-southalabama.loaded .rvng-overlay {
     opacity: 1;
 }
+
 </style>
 
 <script>
@@ -110,12 +111,12 @@ document.addEventListener('DOMContentLoaded', function() {
         color: white;
     }
 
-    .dark-red-light-brown-table-southalabama table tbody tr .first-column {
+    .dark-red-light-brown-table-southalabama table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #BF0D3E;
-        border-bottom: 1px solid #000000;
-        color: white;
+        background-color: #00205B;
+        border-bottom: 1px solid #00153D;
+        color: #FFFFFF !important;
     }
 
     .dark-red-light-brown-table-southalabama table tbody tr {
@@ -130,11 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-southalabama { 
-        background-color: #BF0D3E;
+    .border-dark-red-light-brown-solid-header-southalabama{ 
+        background-color: #00205B;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #FFFFFF !important;
         margin-inline: auto;
     }
 
@@ -202,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .border-dark-red-light-brown-solid-header-southalabama-between { 
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         /* padding-inline: 20px; */
     }
 
@@ -212,14 +213,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-southalabama-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-dark-red-light-brown-solid-header-southalabama-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-southalabama-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: #00205B;
+        color: #FFFFFF !important;
     }
 
     
@@ -366,8 +372,8 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom-width: 0;
         box-shadow: none;
         background: #00205B;
-        border-bottom-color: #7a6d3e;
-        color: #fff;
+        border-bottom-color: #00153D;
+        color: #FFFFFF !important;
     }
     .cfb-south-alabama-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -571,9 +577,35 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
-    .border-dark-red-light-brown-solid-header-southalabama-between-white-inside h6 {
-    color: white !important;
-}
+    
+
+/* playoff-dark-lock:border-dark-red-light-brown-solid-header-southalabama */
+    .dark-red-light-brown-solid-table-southalabama .border-dark-red-light-brown-solid-header-southalabama,
+    .dark-red-light-brown-solid-table-southalabama .border-dark-red-light-brown-solid-header-southalabama > h6 {
+        color: #ffffff !important;
+    }
+    .dark-red-light-brown-solid-table-southalabama .border-dark-red-light-brown-solid-header-southalabama-between-white-inside h6 {
+        color: #FFFFFF !important;
+    }
+
+
+    /* SBT brand solid panels — white type (SOUTH-ALABAMA) */
+    [data-cfb-team-card="SOUTH-ALABAMA"] .border-dark-red-light-brown-solid-header-southalabama {
+        background-color: #00205B !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="SOUTH-ALABAMA"] .border-dark-red-light-brown-solid-header-southalabama > h6,
+    [data-cfb-team-card="SOUTH-ALABAMA"] .border-dark-red-light-brown-solid-header-southalabama .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="SOUTH-ALABAMA"] table tbody tr .first-column {
+        background-color: #00205B !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="SOUTH-ALABAMA"] .border-dark-red-light-brown-solid-header-southalabama-between-white-inside h6 {
+        color: #FFFFFF !important;
+        text-align: start !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -676,7 +708,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #00205B;color:white;">
+        <tr style="background-color: #00205B;color:#FFFFFF;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="2" style="color: white !important;"
@@ -784,6 +816,7 @@ document.addEventListener('DOMContentLoaded', function() {
    </div>
 
 @include('pages._game_tabs', [
+    'accent'          => '#00205B',
     'teamSlug'        => 'south-alabama',
     'teamDisplayName' => 'South Alabama',
     'teamId'          => 5819,
@@ -954,7 +987,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
-        <div class="">
+        <div class="border-dark-red-light-brown-solid-header-southalabama-between-white">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
                 <h6>{{ $situational["conf_hmoffaway_w"] ?? 0 }}-{{ $situational["conf_hmoffaway_l"] ?? 0 }}</h6>
@@ -1017,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
+            <div class="border-dark-red-light-brown-solid-header-southalabama-between-white">
                 <div class="border-dark-red-light-brown-solid-header-southalabama-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>

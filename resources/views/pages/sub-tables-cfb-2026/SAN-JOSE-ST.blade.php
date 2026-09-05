@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
         padding: 3px;
         background-color: #E5A823;
         border-bottom: 1px solid #000000;
-        color: #000;
+        color: #000000 !important;
     }
 
     .dark-red-light-brown-table-sanjosest table tbody tr {
@@ -130,12 +130,13 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-sanjosest { 
+    .border-dark-red-light-brown-solid-header-sanjosest{ 
         background-color: #E5A823;
         border-radius: 10px;
-        padding: 6px;
-        color: #000;
+        padding: 8px 10px;
+        color: #000000 !important;
         margin-inline: auto;
+        box-sizing: border-box;
     }
 
     .dark-red-light-brown-solid-table-sanjosest h6{
@@ -201,25 +202,82 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .border-dark-red-light-brown-solid-header-sanjosest-between { 
-        display: flex;
-        justify-content: center;
-        /* padding-inline: 20px; */
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: flex-start;
+        gap: 0 !important;
+        padding-inline: 8px;
+        flex-wrap: wrap;
+        box-sizing: border-box;
+        width: 100%;
     }
 
-    .border-dark-red-light-brown-solid-header-sanjosest-between div {
-        padding-inline: 5px;
-    } 
+    .border-dark-red-light-brown-solid-header-sanjosest-between > div {
+        padding-inline: 6px;
+        box-sizing: border-box;
+    }
 
+    .border-dark-red-light-brown-solid-header-sanjosest-between-white {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
 
     .border-dark-red-light-brown-solid-header-sanjosest-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-dark-red-light-brown-solid-header-sanjosest-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
-        color: #0055A2;
+        color: #000000 !important;
+        letter-spacing: 0.02em;
+        line-height: 1.35;
+        margin: 0;
+    }
+
+    /* Playoff gold panel — readable spacing (black text on gold). */
+    .dark-red-light-brown-solid-table-sanjosest .border-dark-red-light-brown-solid-header-sanjosest,
+    .dark-red-light-brown-solid-table-sanjosest .border-dark-red-light-brown-solid-header-sanjosest > h6,
+    .dark-red-light-brown-solid-table-sanjosest[data-cfb-team-card="SAN-JOSE-ST"] .border-dark-red-light-brown-solid-header-sanjosest > h6 {
+        letter-spacing: 0.02em;
+    }
+    .dark-red-light-brown-solid-table-sanjosest .border-dark-red-light-brown-solid-header-sanjosest-between-white-inside h6,
+    .dark-red-light-brown-solid-table-sanjosest[data-cfb-team-card="SAN-JOSE-ST"] .border-dark-red-light-brown-solid-header-sanjosest-between-white-inside h6 {
+        color: #000000 !important;
+    }
+
+    @media (max-width: 767px) {
+        .border-dark-red-light-brown-solid-header-sanjosest {
+            padding: 8px 6px;
+        }
+        .border-dark-red-light-brown-solid-header-sanjosest-between {
+            gap: 0 !important;
+            padding-inline: 4px;
+        }
+        .border-dark-red-light-brown-solid-header-sanjosest-between > div {
+            padding-inline: 4px;
+        }
+        .border-dark-red-light-brown-solid-header-sanjosest-between-white-inside {
+            display: grid !important;
+            grid-template-columns: minmax(64px, 75px) 1fr !important;
+            gap: 0 !important;
+            align-items: center;
+            justify-content: start !important;
+            justify-items: start !important;
+            min-width: 0;
+        }
+        .border-dark-red-light-brown-solid-header-sanjosest-between-white-inside h6 {
+            font-size: 9px;
+            line-height: 1.4;
+        }
     }
 
     
@@ -572,7 +630,7 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size:12px !important;
     }
     .border-dark-red-light-brown-solid-header-sanjosest-between-white-inside h6 {
-    color: white !important;
+    color: #000000 !important;
 }
 </style>
 
@@ -1005,11 +1063,11 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-sanjosest" style="background-color:#E5A823;color:white">
-        <h6>SPARTANS vs CFB PLAYOFF TEAMS 2014</h6>
+    <div class="border-dark-red-light-brown-solid-header-sanjosest cfb-playoff-stats-box" style="background-color:#E5A823;color:#000000">
+        <h6 style="letter-spacing:0.02em;margin:0 0 4px">SPARTANS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-sanjosest-between mt-2" style="color:white !important">
+        <div class="border-dark-red-light-brown-solid-header-sanjosest-between mt-2" style="color:#000000 !important">
             <div class="border-dark-red-light-brown-solid-header-sanjosest-between-white">
             <div class="border-dark-red-light-brown-solid-header-sanjosest-between-white-inside" >
                     <h6>Home</h6>
@@ -1048,8 +1106,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-sanjosest-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-sanjosest-between-white">
+<div class="border-dark-red-light-brown-solid-header-sanjosest-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

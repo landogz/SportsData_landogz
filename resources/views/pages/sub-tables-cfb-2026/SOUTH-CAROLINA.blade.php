@@ -170,12 +170,12 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
-    .purple-yellow-scarolina-table-scarolina table tbody tr .first-column {
+    .purple-yellow-scarolina-table-scarolina table tbody tr .first-column{
         font-size:9px;
         padding: 3px;
-        background-color: #840F06;
-        border-bottom: 1px solid #AFBFCE;
-        color: white;
+        background-color: #73000A;
+        border-bottom: 1px solid #4F0007;
+        color: #FFFFFF !important; white;
     }
 
     .purple-yellow-scarolina-table-scarolina table tbody tr {
@@ -190,11 +190,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-purple-yellow-scarolina-solid-header { 
-        background-color: black;
+    .border-purple-yellow-scarolina-solid-header{ 
+        background-color: #73000A;
         border-radius: 10px;
         padding: 6px;
-        color: white;
+        color: #FFFFFF !important; white;
         margin-inline: auto;
     }
 
@@ -274,14 +274,20 @@ document.addEventListener('DOMContentLoaded', function() {
   
 
     .border-purple-yellow-scarolina-solid-header-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
-    .border-purple-yellow-scarolina-solid-header-between-white-inside h6 { 
+    .border-purple-yellow-scarolina-solid-header-between-white-inside h6{ 
         font-size: 10px;
         font-weight: 800;
-        color: white;
+        color: #FFFFFF !important;
+        text-align: start !important;
     }
 
     .tendecies-green-yellow-wrapper-table-between {
@@ -435,8 +441,8 @@ document.addEventListener('DOMContentLoaded', function() {
         border-bottom-width: 0;
         box-shadow: none;
         background: #73000A;
-        border-bottom-color: #4a0006;
-        color: #fff;
+        border-bottom-color: #4F0007;
+        color: #FFFFFF !important;
     }
     .cfb-south-carolina-q3-row .tendecies-score-data-flex h6 {
         white-space: normal;
@@ -640,6 +646,22 @@ document.addEventListener('DOMContentLoaded', function() {
     .team_rank{
         font-size:12px !important;
     }
+
+
+
+    /* SEC brand solid panels — white type (SOUTH-CAROLINA) */
+    [data-cfb-team-card="SOUTH-CAROLINA"] .border-purple-yellow-scarolina-solid-header {
+        background-color: #73000A !important;
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="SOUTH-CAROLINA"] .border-purple-yellow-scarolina-solid-header > h6,
+    [data-cfb-team-card="SOUTH-CAROLINA"] .border-purple-yellow-scarolina-solid-header .fourteen-px {
+        color: #FFFFFF !important;
+    }
+    [data-cfb-team-card="SOUTH-CAROLINA"] table tbody tr .first-column {
+        background-color: #73000A !important;
+        color: #FFFFFF !important;
+    }
 </style>
 
 <!--purple-yellow-scarolina TABLE OUTLINE COLOR-->
@@ -781,7 +803,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
-    'accent'          => '#000000',
+    'accent'          => '#73000A',
 ])
 
 <div class="tendencies-purple-yellow-scarolina-wrapper"  style="margin-top:10px;">
@@ -1119,8 +1141,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-            <div class="border-purple-yellow-scarolina-solid-header-between-white-inside">
+            <div class="border-purple-yellow-scarolina-solid-header-between-white">
+<div class="border-purple-yellow-scarolina-solid-header-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>

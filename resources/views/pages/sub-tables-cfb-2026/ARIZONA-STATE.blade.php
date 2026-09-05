@@ -28,6 +28,12 @@
 .dark-red-light-brown-table-arizona-st.loaded .rvng-overlay {
     opacity: 1;
 }
+
+/* cfb-light-header-contrast */
+    .border-dark-red-light-brown-solid-header-arizona-st .fourteen-px,
+    .border-dark-red-light-brown-solid-header-arizona-st > h6 {
+        color: #000000 !important;
+    }
 </style>
 
 <script>
@@ -131,11 +137,11 @@ document.addEventListener('DOMContentLoaded', function() {
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header-arizona-st { 
+    .border-dark-red-light-brown-solid-header-arizona-st{ 
         background-color: #FEC559;
         border-radius: 10px;
         padding: 6px;
-        color: #A2224B;
+        color: #000000 !important;
         margin-inline: auto;
     }
 
@@ -213,8 +219,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     .border-dark-red-light-brown-solid-header-arizona-st-between-white-inside {
-        display: flex;
-        gap: 10px;
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+        align-items: center;
+        justify-content: start !important;
+        justify-items: start !important;
+        min-width: 0;
     }
     
     .border-dark-red-light-brown-solid-header-arizona-st-between-white-inside h6 { 
@@ -1055,8 +1066,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white">
+<div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>{{ $situational["playoff_offwin_w"] ?? 0 }}-{{ $situational["playoff_offwin_l"] ?? 0 }}</h6>
                 </div>
