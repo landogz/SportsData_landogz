@@ -47,6 +47,13 @@
 @endphp
 
 @once
+{{-- Pushed to the layout head, not left inline. This partial is
+     included once per team card and @once puts the stylesheet in
+     whichever card renders first; the live board swaps a card by
+     assigning innerHTML, so that one card carrying the rules for
+     all of them is a single point of failure - lose it and every
+     card's tabs unstyle at once, panels included. --}}
+@push('gt-head')
 <style>
     .gt-wrap {
         /* Accent bar keeps the page's serif (.nfl-playoff-header-years). */
@@ -744,6 +751,8 @@
         .gt-tab { padding: 2px 3px 6px; }
     }
 </style>
+@endpush
+
 <script>
 /* One delegated handler for every card's tab strip. */
 document.addEventListener('click', function (e) {
