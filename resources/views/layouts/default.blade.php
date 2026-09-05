@@ -12,6 +12,13 @@
          <meta name="description" content="@yield('seo_desc', 'A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!')">
          @stack('seo')
 
+         {{-- Styles a partial needs exactly once per page, hoisted out of the
+              body. A partial included per card must not keep its stylesheet
+              inside the first card it happens to render into: the live board
+              replaces a card's innerHTML wholesale, and a <style> element that
+              goes with it takes its rules for every other card down too. --}}
+         @stack('gt-head')
+
          <!-- Open Graph Meta Tags for Facebook/LinkedIn -->
          <meta property="og:title" content="SPORTSDATA ODDS">
          <meta property="og:description" content="A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!">
