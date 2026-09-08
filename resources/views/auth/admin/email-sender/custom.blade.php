@@ -1615,7 +1615,7 @@
           if (winEl) winEl.textContent = d.win != null ? String(d.win) : '';
           if (lossEl) lossEl.textContent = d.loss != null ? String(d.loss) : '';
           if (profitEl) profitEl.textContent = d.profit != null ? String(d.profit) : '';
-          if (dateEl && d.sport === '4core') dateEl.textContent = '4 Square FB 2025';
+          if (dateEl && d.sport === '4core') dateEl.textContent = d.label || ('4 Core ' + (d.date || ''));
         })
         .catch(() => {});
     }

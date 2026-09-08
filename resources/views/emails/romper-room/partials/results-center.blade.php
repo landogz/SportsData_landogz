@@ -62,7 +62,7 @@
     <td width="50%" style="width:50%;padding:2px;vertical-align:top;">
       @include('emails.romper-room.partials.results-score-card', [
         'cardKey' => 'core',
-        'title' => $core['date'] ?? '4 Core 2026',
+        'title' => $core['label'] ?? $core['date'] ?? ('4 Core ' . date('Y')),
         'titleId' => 'ec-rr-core-date',
         'showViewAll' => false,
         'selectId' => 'ec-rr-core-format',

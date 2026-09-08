@@ -106,7 +106,7 @@
         if (profitEl) {
           profitEl.textContent = d.profit != null ? String(d.profit) : '';
         }
-        if (dateEl) dateEl.textContent = '4 Core 2026';
+        if (dateEl) dateEl.textContent = d.label || ('4 Core ' + (d.date || ''));
       })
       .catch(() => {});
   }

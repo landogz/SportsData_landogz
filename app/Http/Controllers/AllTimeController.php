@@ -708,9 +708,9 @@ public function get_sport_data(Request $request)
         $combined = $fourCoreService->combined();
 
         if ($sport == '4core') {
-            $fourcorewinCount = $combined['win'];
-            $fourcorelossCount = $combined['loss'];
-            $fourcoreprofit = $combined['profit_display'];
+            $fourcorewinCount = (int) $combined['win'];
+            $fourcorelossCount = (int) $combined['loss'];
+            $fourcoreprofit = (string) $combined['profit_display'];
             $fourcorerecordDate = (string) $combined['season'];
         } else {
             $league = strtoupper(str_replace('_core', '', $sport));
@@ -718,25 +718,26 @@ public function get_sport_data(Request $request)
             $match = collect($combined['leagues'])
                 ->firstWhere('league', $league);
 
-            $fourcorewinCount = $match['win'] ?? 0;
-            $fourcorelossCount = $match['loss'] ?? 0;
+            $fourcorewinCount = (int) ($match['win'] ?? 0);
+            $fourcorelossCount = (int) ($match['loss'] ?? 0);
             $fourcoreprofit = $fourCoreService->formatProfit((int) ($match['profit'] ?? 0));
-            $fourcorerecordDate = $match['week_label'] ?? (string) $combined['season'];
+            // Prefer calendar year for the card title via `label`; `date` may be week.
+            $fourcorerecordDate = (string) ($match['week_label'] ?? $combined['season']);
         }
 
-return response()->json([
-   'status' => 200,
-   'data' => [
-       'win' => $fourcorewinCount,
-       'loss' => $fourcorelossCount,
-       'profit' => $fourcoreprofit,
-       'date' => $fourcorerecordDate, // Use the formatted date here
-       'sport' => '4core', // Use the formatted date here
-   ]
-]);
+        return response()->json([
+            'status' => 200,
+            'data' => [
+                'win' => $fourcorewinCount,
+                'loss' => $fourcorelossCount,
+                'profit' => $fourcoreprofit !== '' ? $fourcoreprofit : '0',
+                'date' => $fourcorerecordDate !== '' ? $fourcorerecordDate : (string) $combined['season'],
+                'label' => (string) ($combined['label'] ?? ('4 Core ' . $combined['season'])),
+                'sport' => '4core',
+            ],
+        ]);
 
-
-}
+    }
     else{
     // Fetch the data from the alltime table where default = 1
     // $data = alltime::where('sport_name', $sport)
@@ -894,10 +895,11 @@ public function store_fourcore(Request $request) {
     $sport = (string) $request->core;
 
     // Four Core reads are scoped by season_year, so a row saved without one
-    // is invisible to the lobby, the home page and the Results Center. The
-    // season comes from the bucket: "4core X" is the live season, "LYear X"
-    // is the one behind it.
-    $liveSeason = app(FourCoreService::class)->activeSeason();
+    // is invisible to the lobby, the home page and the Results Center.
+    // Live "4core X" stamps the current calendar year (ET); "LYear X" is
+    // the year behind it.
+    $fourCore = app(FourCoreService::class);
+    $liveSeason = $fourCore->ensureCurrentCalendarSeason();
     $seasonYear = str_starts_with($sport, 'LYear ')
         ? $liveSeason - 1
         : $liveSeason;
@@ -950,7 +952,8 @@ public function updateSettings_fourcore(Request $request) {
     // Only fill a missing season. An existing one is left alone because a
     // rollover deliberately keeps season_year while moving a row to LYear.
     if ($emp->season_year === null) {
-        $liveSeason = app(FourCoreService::class)->activeSeason();
+        $fourCore = app(FourCoreService::class);
+        $liveSeason = $fourCore->ensureCurrentCalendarSeason();
         $empDatas['season_year'] = str_starts_with((string) $request->core_update, 'LYear ')
             ? $liveSeason - 1
             : $liveSeason;

@@ -7,10 +7,12 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Four Core win/loss records, read and rolled over by season.
+ * Four Core win/loss records, read and rolled over by calendar year.
  *
- * Rows accumulate weekly, so a league's season-to-date record is its newest
- * row rather than a sum of all of them. Everything here works off that.
+ * Public boards (Results Center) use the America/New_York calendar year
+ * (1/1–12/31). At year-end, live rows archive to LYear and the new year
+ * opens at 0-0. Rows accumulate weekly, so a league's year-to-date record
+ * is its newest row rather than a sum of all of them.
  */
 class FourCoreService
 {
@@ -36,6 +38,12 @@ class FourCoreService
      */
     private const ALWAYS_OPEN = ['WNBA'];
 
+    /**
+     * Leagues to seed when the live bucket is empty for the calendar year.
+     * CBB omitted for the same reason as ALWAYS_OPEN.
+     */
+    private const CALENDAR_OPEN = ['CFB', 'NFL', 'NBA', 'WNBA'];
+
     public function __construct(
         private FourCoreRepository $repository
     ) {}
@@ -49,12 +57,47 @@ class FourCoreService
     }
 
     /**
-     * The season the boards should show: the newest one with data, falling
-     * back to the clock when the table is empty.
+     * Calendar year the public Results Center should show (always ET clock).
+     */
+    public function displaySeason(): int
+    {
+        return $this->currentSeason();
+    }
+
+    /**
+     * Newest live-bucket season (admin / rollover UI). Falls back to the clock
+     * when the live bucket is empty.
      */
     public function activeSeason(): int
     {
         return $this->repository->maxLiveSeason() ?? $this->currentSeason();
+    }
+
+    /**
+     * Make sure the live bucket matches the current calendar year.
+     *
+     * If live data is still on a prior year, archive it via rollover and open
+     * the clock year at 0-0. Public reads always target the clock year even
+     * when live somehow sits ahead of the clock (skew / bad data).
+     */
+    public function ensureCurrentCalendarSeason(): int
+    {
+        $clock = $this->displaySeason();
+        $live = $this->repository->maxLiveSeason();
+
+        if ($live === null) {
+            $this->repository->openSeason(self::CALENDAR_OPEN, $clock);
+
+            return $clock;
+        }
+
+        if ($live < $clock) {
+            $this->rollover($live, $clock);
+
+            return $clock;
+        }
+
+        return $clock;
     }
 
     /**
@@ -68,11 +111,13 @@ class FourCoreService
     /**
      * Season-to-date record per league, in display order.
      *
+     * Defaults to the current calendar year (after ensure), not max live.
+     *
      * @return array<int, array<string, mixed>>
      */
     public function perLeague(?int $season = null): array
     {
-        $season ??= $this->activeSeason();
+        $season ??= $this->ensureCurrentCalendarSeason();
         $defaultSport = $this->repository->defaultSport();
 
         $latest = [];
@@ -101,11 +146,13 @@ class FourCoreService
     /**
      * Every league summed for a season.
      *
+     * Defaults to the current calendar year (after ensure), not max live.
+     *
      * @return array<string, mixed>
      */
     public function combined(?int $season = null): array
     {
-        $season ??= $this->activeSeason();
+        $season ??= $this->ensureCurrentCalendarSeason();
         $leagues = $this->perLeague($season);
 
         $win = 0;
