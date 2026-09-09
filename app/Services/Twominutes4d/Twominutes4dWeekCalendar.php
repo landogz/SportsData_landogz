@@ -73,8 +73,24 @@ class Twominutes4dWeekCalendar
             $current = 0;
         }
 
+        // Include weeks that already have imported rows (future slate / backfill).
+        $maxInData = (int) (\App\Models\Twominutes4dRecord::query()
+            ->where('sport', $sport)
+            ->whereNotNull('sport_week')
+            ->max('sport_week') ?? -1);
+        $maxFromDates = null;
+        $latestDate = \App\Models\Twominutes4dRecord::query()
+            ->where('sport', $sport)
+            ->whereNotNull('game_date')
+            ->orderByDesc('game_date')
+            ->value('game_date');
+        if ($latestDate) {
+            $maxFromDates = $this->weekIndex($sport, Carbon::parse($latestDate)->format('Y-m-d'));
+        }
+        $hi = max($current, $maxInData, (int) ($maxFromDates ?? -1));
+
         $out = [];
-        for ($w = $current; $w >= 0 && count($out) < $limit; $w--) {
+        for ($w = $hi; $w >= 0 && count($out) < $limit; $w--) {
             $bounds = $this->weekBounds($sport, $w);
             if (! $bounds) {
                 continue;

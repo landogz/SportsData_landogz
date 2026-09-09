@@ -15,7 +15,8 @@ class Twominutes4dGradingService
 {
     public function __construct(
         private Twominutes4dRepository $repository,
-        private Twominutes4dQualifier $qualifier
+        private Twominutes4dQualifier $qualifier,
+        private Twominutes4dWeekCalendar $weeks
     ) {}
 
     /**
@@ -34,7 +35,17 @@ class Twominutes4dGradingService
             ];
         }
 
-        $rows = $this->repository->rowsForGrading($sport, $week, $gameDate);
+        $weekFrom = null;
+        $weekTo = null;
+        if ($week !== null) {
+            $bounds = $this->weeks->weekBounds($sport, $week);
+            if ($bounds) {
+                $weekFrom = $bounds['from'];
+                $weekTo = $bounds['to'];
+            }
+        }
+
+        $rows = $this->repository->rowsForGrading($sport, $week, $gameDate, $weekFrom, $weekTo);
         $graded = 0;
         $skipped = 0;
         $discarded = 0;

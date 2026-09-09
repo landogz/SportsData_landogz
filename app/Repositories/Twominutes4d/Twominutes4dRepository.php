@@ -26,9 +26,22 @@ class Twominutes4dRepository
         if (! empty($filters['team'])) {
             $query->where('team', 'like', '%' . $filters['team'] . '%');
         }
-        if (isset($filters['sport_week']) && $filters['sport_week'] !== '' && $filters['sport_week'] !== null) {
+
+        // Week filter: prefer Tue–Mon date window (works even when sport_week is null/stale).
+        $weekFrom = $filters['week_from'] ?? null;
+        $weekTo = $filters['week_to'] ?? null;
+        if ($weekFrom && $weekTo) {
+            $query->where(function ($q) use ($weekFrom, $weekTo, $filters) {
+                $q->whereDate('game_date', '>=', $weekFrom)
+                    ->whereDate('game_date', '<=', $weekTo);
+                if (isset($filters['sport_week']) && $filters['sport_week'] !== '' && $filters['sport_week'] !== null) {
+                    $q->orWhere('sport_week', (int) $filters['sport_week']);
+                }
+            });
+        } elseif (isset($filters['sport_week']) && $filters['sport_week'] !== '' && $filters['sport_week'] !== null) {
             $query->where('sport_week', (int) $filters['sport_week']);
         }
+
         if (! empty($filters['qualify_bucket'])) {
             $query->where('qualify_bucket', $filters['qualify_bucket']);
         }
@@ -164,10 +177,23 @@ class Twominutes4dRepository
     /**
      * @return Collection<int, Twominutes4dRecord>
      */
-    public function rowsForGrading(string $sport, ?int $week = null, ?string $gameDate = null): Collection
-    {
+    public function rowsForGrading(
+        string $sport,
+        ?int $week = null,
+        ?string $gameDate = null,
+        ?string $weekFrom = null,
+        ?string $weekTo = null
+    ): Collection {
         $query = Twominutes4dRecord::query()->where('sport', $sport);
-        if ($week !== null) {
+        if ($weekFrom && $weekTo) {
+            $query->where(function ($q) use ($week, $weekFrom, $weekTo) {
+                $q->whereDate('game_date', '>=', $weekFrom)
+                    ->whereDate('game_date', '<=', $weekTo);
+                if ($week !== null) {
+                    $q->orWhere('sport_week', $week);
+                }
+            });
+        } elseif ($week !== null) {
             $query->where('sport_week', $week);
         }
         if ($gameDate) {

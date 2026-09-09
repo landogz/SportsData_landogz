@@ -247,5 +247,5 @@
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=6"></script>
+<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=7"></script>
 @endpush

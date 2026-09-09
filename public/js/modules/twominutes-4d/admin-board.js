@@ -441,6 +441,17 @@
     var applyBtn = root.querySelector('[data-t4d-apply]');
     var resetBtn = root.querySelector('[data-t4d-reset]');
     if (applyBtn) applyBtn.addEventListener('click', function () { dt.ajax.reload(); });
+    if (weekSel) {
+      weekSel.addEventListener('change', function () {
+        // Week is a Tue–Mon date window — clear single date so filters don't fight.
+        if (weekSel.value !== '' && dateSel) dateSel.value = '';
+      });
+    }
+    if (dateSel) {
+      dateSel.addEventListener('change', function () {
+        if (dateSel.value !== '' && weekSel) weekSel.value = '';
+      });
+    }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (dateSel) dateSel.value = '';

@@ -44,8 +44,9 @@ class Twominutes4dService
 
     public function datatable(array $request): array
     {
+        $sport = strtolower(trim((string) ($request['sport'] ?? 'nba'))) ?: 'nba';
         $filters = [
-            'sport' => $request['sport'] ?? 'nba',
+            'sport' => $sport,
             'game_date' => $request['game_date'] ?? null,
             'tc' => $request['tc'] ?? null,
             'team' => $request['team'] ?? null,
@@ -54,6 +55,17 @@ class Twominutes4dService
             'surface' => $request['surface'] ?? null,
             'premium' => filter_var($request['premium'] ?? false, FILTER_VALIDATE_BOOLEAN),
         ];
+
+        // Resolve Tue–Mon bounds so Week N matches by game_date (e.g. Week 2 → 2026-09-08..14).
+        if ($filters['sport_week'] !== null && $filters['sport_week'] !== ''
+            && in_array($sport, ['cfb', 'nfl'], true)
+        ) {
+            $bounds = $this->weeks->weekBounds($sport, (int) $filters['sport_week']);
+            if ($bounds) {
+                $filters['week_from'] = $bounds['from'];
+                $filters['week_to'] = $bounds['to'];
+            }
+        }
 
         $order = [
             'column' => (int) data_get($request, 'order.0.column', 0),
