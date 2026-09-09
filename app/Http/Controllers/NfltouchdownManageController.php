@@ -1323,6 +1323,10 @@ $teamStats[$teamName] = $baseQuery
         $blank = (object) array_merge(
             array_fill_keys(array_map(fn ($c) => "{$c}_w", self::NFL_ATS_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "{$c}_l", self::NFL_ATS_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "su_{$c}_w", self::NFL_ATS_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "su_{$c}_l", self::NFL_ATS_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "ou_{$c}_w", self::NFL_ATS_CATEGORIES), 0),
+            array_fill_keys(array_map(fn ($c) => "ou_{$c}_l", self::NFL_ATS_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "conf_{$c}_w", self::NFL_ATS_DIV_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "conf_{$c}_l", self::NFL_ATS_DIV_CATEGORIES), 0),
             array_fill_keys(array_map(fn ($c) => "su_conf_{$c}_w", self::NFL_ATS_DIV_CATEGORIES), 0),
@@ -1343,8 +1347,33 @@ $teamStats[$teamName] = $baseQuery
 
     public function nflAtsResultsIndex()
     {
-        $rows = $this->nflAtsResultsRows();
-        return view('auth.admin.nfl-ats-results', compact('rows'));
+        return view('auth.admin.nfl-ats-results', [
+            'rows' => $this->nflAtsResultsRows(),
+            'mode' => 'ats',
+        ]);
+    }
+
+    /**
+     * The same all-foes splits decided straight up rather than on the spread.
+     */
+    public function nflSuResultsIndex()
+    {
+        return view('auth.admin.nfl-ats-results', [
+            'rows' => $this->nflAtsResultsRows(),
+            'mode' => 'su',
+        ]);
+    }
+
+    /**
+     * The same splits against the posted total. Each pair reads overs-unders
+     * rather than wins-losses; a push counts in neither.
+     */
+    public function nflOuResultsIndex()
+    {
+        return view('auth.admin.nfl-ats-results', [
+            'rows' => $this->nflAtsResultsRows(),
+            'mode' => 'ou',
+        ]);
     }
 
     /**
@@ -1499,17 +1528,37 @@ $teamStats[$teamName] = $baseQuery
 
     public function nflAtsResultsUpdate(Request $request)
     {
+        return $this->storeNflAtsResults($request, '', 'ATS');
+    }
+
+    public function nflSuResultsUpdate(Request $request)
+    {
+        return $this->storeNflAtsResults($request, 'su_', 'SU');
+    }
+
+    public function nflOuResultsUpdate(Request $request)
+    {
+        return $this->storeNflAtsResults($request, 'ou_', 'OU');
+    }
+
+    /**
+     * The three all-foes modes differ only by column prefix - bare for ATS,
+     * su_ and ou_ for the other two - so they share one writer rather than
+     * three copies that could drift apart.
+     */
+    private function storeNflAtsResults(Request $request, string $prefix, string $label)
+    {
         $rules = ['team_id' => 'required|integer'];
         foreach (self::NFL_ATS_CATEGORIES as $cat) {
-            $rules["{$cat}_w"] = 'required|integer|min:0';
-            $rules["{$cat}_l"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_w"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_l"] = 'required|integer|min:0';
         }
         $request->validate($rules);
 
         $values = ['updated_at' => now()];
         foreach (self::NFL_ATS_CATEGORIES as $cat) {
-            $values["{$cat}_w"] = $request->input("{$cat}_w");
-            $values["{$cat}_l"] = $request->input("{$cat}_l");
+            $values["{$prefix}{$cat}_w"] = $request->input("{$prefix}{$cat}_w");
+            $values["{$prefix}{$cat}_l"] = $request->input("{$prefix}{$cat}_l");
         }
 
         DB::table('team_situational_records')->updateOrInsert(
@@ -1517,10 +1566,12 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
+        $message = "NFL {$label} results updated successfully!";
+
         if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
-            return response()->json(['success' => true, 'message' => 'NFL ATS results updated successfully!']);
+            return response()->json(['success' => true, 'message' => $message]);
         }
-        return redirect()->back()->with('success', 'NFL ATS results updated successfully!');
+        return redirect()->back()->with('success', $message);
     }
 
     public function nflAtsResultsResetToAuto(Request $request)

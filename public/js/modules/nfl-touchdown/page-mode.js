@@ -55,6 +55,19 @@
     });
   }
 
+  // Companion to applyLabels for the numeric cells. Each box carries all
+  // three splits (su_* / bare ATS / ou_*) as data-val-*, because the server
+  // renders one static default and only the tab knows which set the reader
+  // actually asked for.
+  function applyValues(scope, mode) {
+    scope.querySelectorAll('[data-nfl-mode-value]').forEach(function (el) {
+      var text = el.getAttribute('data-val-' + mode);
+      if (text != null && text !== '') {
+        el.textContent = text;
+      }
+    });
+  }
+
   function applyTabs(scope, mode) {
     scope.querySelectorAll('[data-nfl-mode-selector]').forEach(function (group) {
       group.querySelectorAll('[data-nfl-mode]').forEach(function (tab) {
@@ -75,6 +88,7 @@
       card.setAttribute('data-nfl-card-mode', mode);
       applyTabs(card, mode);
       applyLabels(card, mode);
+      applyValues(card, mode);
     });
 
     if (!opts.skipStore) {

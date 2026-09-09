@@ -787,6 +787,10 @@ Route::post('/cfb-tendencies/update', [CbftouchdownManageController::class, 'ten
 Route::get('/nfl-ats-results', [NfltouchdownManageController::class, 'nflAtsResultsIndex'])->name('nflAtsResults')->middleware('auth');
 Route::post('/nfl-ats-results/update', [NfltouchdownManageController::class, 'nflAtsResultsUpdate'])->name('nflAtsResults.update')->middleware('auth');
 Route::post('/nfl-ats-results/reset-to-auto', [NfltouchdownManageController::class, 'nflAtsResultsResetToAuto'])->name('nflAtsResults.resetToAuto')->middleware('auth');
+Route::get('/nfl-su-results', [NfltouchdownManageController::class, 'nflSuResultsIndex'])->name('nflSuResults')->middleware('auth');
+Route::post('/nfl-su-results/update', [NfltouchdownManageController::class, 'nflSuResultsUpdate'])->name('nflSuResults.update')->middleware('auth');
+Route::get('/nfl-ou-results', [NfltouchdownManageController::class, 'nflOuResultsIndex'])->name('nflOuResults')->middleware('auth');
+Route::post('/nfl-ou-results/update', [NfltouchdownManageController::class, 'nflOuResultsUpdate'])->name('nflOuResults.update')->middleware('auth');
 Route::get('/nfl-ats-results-division', [NfltouchdownManageController::class, 'nflAtsDivResultsIndex'])->name('nflAtsResults.divIndex')->middleware('auth');
 Route::get('/nfl-su-results-division', [NfltouchdownManageController::class, 'nflSuDivResultsIndex'])->name('nflSuResults.divIndex')->middleware('auth');
 Route::post('/nfl-su-results/div-update', [NfltouchdownManageController::class, 'nflSuDivResultsUpdate'])->name('nflSuResults.divUpdate')->middleware('auth');
