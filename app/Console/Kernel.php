@@ -25,6 +25,7 @@ class Kernel extends ConsoleKernel
     Commands\MlbSyncDonbest::class,
     Commands\MlbSyncOddsTableLines::class,
     Commands\Twominutes4dGradeCommand::class,
+    Commands\Twominutes4dBackfillWeeksCommand::class,
     // Commands\NbaFetchGames::class,
 ];
     //dsfsdfs

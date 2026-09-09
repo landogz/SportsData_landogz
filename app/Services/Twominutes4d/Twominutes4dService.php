@@ -82,10 +82,16 @@ class Twominutes4dService
 
         $data = [];
         foreach ($result['rows'] as $row) {
+            $gameDate = optional($row->game_date)->format('Y-m-d');
+            $sportWeek = $row->sport_week;
+            if ($sportWeek === null && $gameDate && in_array((string) $row->sport, ['cfb', 'nfl'], true)) {
+                $sportWeek = $this->weeks->weekIndex((string) $row->sport, $gameDate);
+            }
+
             $data[] = [
                 'uuid' => $row->uuid,
-                'game_date' => optional($row->game_date)->format('Y-m-d'),
-                'sport_week' => $row->sport_week,
+                'game_date' => $gameDate,
+                'sport_week' => $sportWeek,
                 'rot' => $row->rot,
                 'tc' => $row->tc,
                 'team' => $row->team,
