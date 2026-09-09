@@ -2,7 +2,7 @@
 
 @section('content')
 @php
-  $page = $page ?? ['sport' => 'nba', 'dates' => [], 'total' => 0];
+  $page = $page ?? ['sport' => 'nba', 'dates' => [], 'total' => 0, 'weeks' => []];
 @endphp
 
 <style>
@@ -17,51 +17,81 @@
   .t4d-field{display:flex;flex-direction:column;gap:.3rem;min-width:0;flex:1 1 140px}
   .t4d-field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
   .t4d-field input,.t4d-field select{
-    min-height:40px;border:1px solid #d0d5dd;border-radius:10px;padding:.45rem .75rem;
+    min-height:44px;border:1px solid #d0d5dd;border-radius:10px;padding:.45rem .75rem;
     font-weight:600;color:#0b2545;background:#f8fafc;
   }
   .t4d-btn{
-    appearance:none;border:0;border-radius:10px;min-height:40px;padding:.5rem 1rem;
+    appearance:none;border:0;border-radius:10px;min-height:44px;padding:.5rem 1rem;
     font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap;
   }
   .t4d-btn:disabled{opacity:.55;cursor:not-allowed}
   .t4d-btn-primary{background:#ff6b2c;color:#fff}
   .t4d-btn-dark{background:#0b2545;color:#fff}
   .t4d-btn-ghost{background:#f1f5f9;color:#0b2545;border:1px solid #e2e8f0}
+  .t4d-btn-grade{background:#0f766e;color:#fff}
   .t4d-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.85rem}
   .t4d-tab{
     appearance:none;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;
-    border-radius:999px;padding:.4rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer;
+    border-radius:999px;padding:.4rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer;min-height:44px;
   }
   .t4d-tab.active{background:#0b2545;border-color:#0b2545;color:#fff}
   .t4d-meta{font-size:.9rem;color:#64748b;margin:0}
   .t4d-meta strong{color:#0b2545}
+  .t4d-hint{font-size:.8rem;color:#64748b;margin:.5rem 0 0}
   .t4d-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
   #t4dTable{width:100%!important;font-size:12px}
   #t4dTable th,#t4dTable td{white-space:nowrap;vertical-align:middle}
-  #t4dTable .t4d-role-btn{
+  #t4dTable .t4d-role-btn,#t4dTable .t4d-action-btn{
     appearance:none;border:1px solid #d0d5dd;background:#f8fafc;color:#0b2545;
-    border-radius:8px;min-height:36px;max-width:220px;padding:.35rem .65rem;
+    border-radius:8px;min-height:44px;padding:.35rem .65rem;
     font-size:12px;font-weight:600;text-align:left;cursor:pointer;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  #t4dTable .t4d-role-btn:hover,#t4dTable .t4d-role-btn:focus{
+  #t4dTable .t4d-role-btn{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #t4dTable .t4d-role-btn:hover,#t4dTable .t4d-role-btn:focus,
+  #t4dTable .t4d-action-btn:hover,#t4dTable .t4d-action-btn:focus{
     border-color:#ff6b2c;background:#fff7f2;outline:none;
   }
   #t4dTable .t4d-role-btn.is-empty{color:#94a3b8;font-style:italic;}
+  #t4dTable .t4d-actions{display:flex;gap:.35rem;flex-wrap:wrap}
+  #t4dTable .t4d-action-btn.is-danger{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+  .t4d-badge{
+    display:inline-block;border-radius:999px;padding:.15rem .55rem;font-size:10px;font-weight:800;text-transform:uppercase;
+  }
+  .t4d-badge-overall{background:#dcfce7;color:#166534}
+  .t4d-badge-misc{background:#e2e8f0;color:#334155}
+  .t4d-badge-discard{background:#fee2e2;color:#991b1b}
+  .t4d-badge-other{background:#f1f5f9;color:#64748b}
+  .t4d-swal-field{display:block;margin:0}
+  .t4d-swal-field > span{display:block;font-size:12px;font-weight:700;color:#64748b;margin-bottom:4px}
+  .t4d-swal-field input[type="date"],
+  .t4d-swal-field input.swal2-input,
+  .t4d-swal-field select{
+    margin:0!important;width:100%!important;min-height:44px;box-sizing:border-box;
+    border:1px solid #d0d5dd;border-radius:10px;padding:.45rem .75rem;font-weight:600;color:#0b2545;
+  }
+  .t4d-swal-team-wrap .select2-container{width:100%!important;text-align:left}
+  .t4d-swal-team-wrap .select2-selection--single{
+    min-height:44px!important;display:flex!important;align-items:center;
+    border:1px solid #d0d5dd!important;border-radius:10px!important;
+  }
+  .t4d-swal-team-wrap .select2-selection__rendered{line-height:1.2!important;padding-left:.75rem!important}
+  .t4d-swal-team-wrap .select2-selection__arrow{height:42px!important}
+  .select2-container--open{z-index:10000!important}
   #t4dContextMenu{
-    position:fixed;z-index:2000;min-width:160px;display:none;
+    position:fixed;z-index:2000;min-width:180px;display:none;
     background:#fff;border:1px solid #e5e7eb;border-radius:10px;
     box-shadow:0 10px 30px rgba(0,0,0,.16);padding:.35rem;
   }
   #t4dContextMenu button{
     display:block;width:100%;text-align:left;border:0;background:transparent;
-    padding:.45rem .65rem;border-radius:8px;font-size:.85rem;font-weight:600;color:#0b2545;cursor:pointer;
+    padding:.55rem .65rem;border-radius:8px;font-size:.85rem;font-weight:600;color:#0b2545;cursor:pointer;min-height:44px;
   }
   #t4dContextMenu button:hover{background:#f1f5f9}
-  @media (max-width:560px){
+  @media (max-width:767px){
     .t4d-field{flex:1 1 100%}
     .t4d-btn{width:100%}
+    .t4d-tabs{width:100%}
+    .t4d-tab{flex:1 1 auto;text-align:center}
   }
 </style>
 
@@ -76,7 +106,7 @@
     </nav>
     <h1>2mins from 4D</h1>
     <p class="mb-0 mt-2 admin-page-header-sub">
-      Daily TXT / Excel import → DataTables. Click <strong>Role</strong> (or right-click → Edit role) to polish the middle connection text.
+      Replace by filename · CRUD · Tue–Mon weeks (CFB/NFL) · ODDS grade · $Smart 10-x Overall / TV / Top 24 / Misc.
       <a href="{{ url('/2mins-matrix') }}" target="_blank" rel="noopener" style="color:#ffb08a;margin-left:.35rem;">Open Matrix →</a>
       <a href="{{ url('/2mins-complex') }}" target="_blank" rel="noopener" style="color:#ffb08a;margin-left:.35rem;">Legacy Complex →</a>
     </p>
@@ -89,6 +119,9 @@
   data-datatable-url="{{ url('/api/v1/twominutes-4d/datatable') }}"
   data-import-url="{{ url('/api/v1/twominutes-4d/import') }}"
   data-meta-url="{{ url('/api/v1/twominutes-4d/meta') }}"
+  data-teams-url="{{ url('/api/v1/twominutes-4d/teams') }}"
+  data-grade-url="{{ url('/api/v1/twominutes-4d/grade') }}"
+  data-store-url="{{ url('/api/v1/twominutes-4d/records') }}"
   data-csrf="{{ csrf_token() }}"
 >
   <div class="t4d-card">
@@ -97,18 +130,21 @@
       <div class="t4d-field">
         <label for="t4d-sport">Sport</label>
         <select id="t4d-sport" data-t4d-sport>
-          <option value="nba" selected>NBA</option>
-          <option value="cbb">CBB</option>
+          <option value="cfb" selected>CFB</option>
           <option value="nfl">NFL</option>
-          <option value="cfb">CFB</option>
+          <option value="nba">NBA</option>
+          <option value="cbb">CBB</option>
         </select>
       </div>
       <div class="t4d-field" style="flex:2 1 220px;">
         <label for="t4d-file">2Mins file (.txt / .csv / .xlsx)</label>
         <input type="file" id="t4d-file" data-t4d-file accept=".txt,.tsv,.csv,.xlsx,.xls,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
       </div>
-      <button type="button" class="t4d-btn t4d-btn-primary" data-t4d-import>Import</button>
+      <button type="button" class="t4d-btn t4d-btn-primary" data-t4d-import>Import / Replace</button>
+      <button type="button" class="t4d-btn t4d-btn-grade" data-t4d-grade>Grade week (ODDS)</button>
+      <button type="button" class="t4d-btn t4d-btn-dark" data-t4d-add>Add row</button>
     </div>
+    <p class="t4d-hint">Same filename + sport replaces that file’s rows (fixes bad Week re-uploads). CFB/NFL weeks are Tue→Mon.</p>
     <p class="t4d-meta mt-3" data-t4d-meta>
       Loaded rows: <strong>{{ (int) ($page['total'] ?? 0) }}</strong>
     </p>
@@ -118,9 +154,23 @@
     <div class="t4d-title">Board</div>
     <div class="t4d-tabs">
       <button type="button" class="t4d-tab active" data-t4d-view="raw">Raw import</button>
-      <button type="button" class="t4d-tab" data-t4d-view="premium">Premium view</button>
+      <button type="button" class="t4d-tab" data-t4d-view="premium">Overall 10-x</button>
+      <button type="button" class="t4d-tab" data-t4d-surface="overall">Surface: Overall</button>
+      <button type="button" class="t4d-tab" data-t4d-surface="tv">TV</button>
+      <button type="button" class="t4d-tab" data-t4d-surface="top24">Top 24</button>
+      <button type="button" class="t4d-tab" data-t4d-surface="misc">Misc 9-x</button>
+      <button type="button" class="t4d-tab" data-t4d-surface="discard">Discard xx-3</button>
     </div>
     <div class="t4d-toolbar mb-3">
+      <div class="t4d-field">
+        <label for="t4d-week">Sport week</label>
+        <select id="t4d-week" data-t4d-week>
+          <option value="">All weeks</option>
+          @foreach(($page['weeks'] ?? []) as $w)
+            <option value="{{ $w['week'] }}">{{ $w['label'] }}</option>
+          @endforeach
+        </select>
+      </div>
       <div class="t4d-field">
         <label for="t4d-date">Game date</label>
         <select id="t4d-date" data-t4d-date>
@@ -153,20 +203,21 @@
         <thead>
           <tr>
             <th>Date</th>
+            <th>Wk</th>
             <th>Rot</th>
             <th>TC</th>
             <th>Team</th>
-            <th>MRT</th>
             <th>Streak</th>
+            <th>Bucket</th>
+            <th>TV</th>
+            <th>T24</th>
             <th>Role</th>
-            <th>Current Line</th>
-            <th>AVG Line</th>
-            <th>AVG LD</th>
-            <th>This Year</th>
-            <th>Overall</th>
+            <th>Line</th>
             <th>PCT</th>
-            <th>Crit#</th>
-            <th>Criteria Code</th>
+            <th>SU</th>
+            <th>ATS</th>
+            <th>OU</th>
+            <th>Actions</th>
           </tr>
         </thead>
       </table>
@@ -175,8 +226,9 @@
 </div>
 
 <div id="t4dContextMenu" hidden>
+  <button type="button" data-t4d-ctx="edit">Edit row</button>
   <button type="button" data-t4d-ctx="edit-role">Edit role</button>
-  <button type="button" data-t4d-ctx="copy-role">Copy role</button>
+  <button type="button" data-t4d-ctx="delete">Delete</button>
   <button type="button" data-t4d-ctx="copy-team">Copy team</button>
 </div>
 @endsection
@@ -188,9 +240,12 @@
     datatableUrl: @json(url('/api/v1/twominutes-4d/datatable')),
     importUrl: @json(url('/api/v1/twominutes-4d/import')),
     metaUrl: @json(url('/api/v1/twominutes-4d/meta')),
+    teamsUrl: @json(url('/api/v1/twominutes-4d/teams')),
+    gradeUrl: @json(url('/api/v1/twominutes-4d/grade')),
+    storeUrl: @json(url('/api/v1/twominutes-4d/records')),
     roleUpdateUrl: @json(url('/api/v1/twominutes-4d')),
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=4"></script>
+<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=6"></script>
 @endpush

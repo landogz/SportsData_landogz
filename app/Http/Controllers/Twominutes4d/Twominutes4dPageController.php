@@ -11,7 +11,7 @@ class Twominutes4dPageController extends Controller
     public function index(Twominutes4dService $service): View
     {
         return view('auth.admin.twominutes-4d.index', [
-            'page' => $service->pageMeta(),
+            'page' => $service->pageMeta('cfb'),
         ]);
     }
 }

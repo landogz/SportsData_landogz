@@ -26,6 +26,26 @@ class Twominutes4dRepository
         if (! empty($filters['team'])) {
             $query->where('team', 'like', '%' . $filters['team'] . '%');
         }
+        if (isset($filters['sport_week']) && $filters['sport_week'] !== '' && $filters['sport_week'] !== null) {
+            $query->where('sport_week', (int) $filters['sport_week']);
+        }
+        if (! empty($filters['qualify_bucket'])) {
+            $query->where('qualify_bucket', $filters['qualify_bucket']);
+        }
+        if (! empty($filters['surface'])) {
+            $surface = strtolower((string) $filters['surface']);
+            if ($surface === 'overall') {
+                $query->where('qualify_bucket', 'overall');
+            } elseif ($surface === 'misc') {
+                $query->where('qualify_bucket', 'misc');
+            } elseif ($surface === 'tv') {
+                $query->where('qualify_bucket', 'overall')->where('is_national_tv', true);
+            } elseif ($surface === 'top24') {
+                $query->where('qualify_bucket', 'overall')->where('is_top24', true);
+            } elseif ($surface === 'discard') {
+                $query->where('qualify_bucket', 'discard');
+            }
+        }
 
         if ($search !== null && $search !== '') {
             $query->where(function ($q) use ($search) {
@@ -55,20 +75,20 @@ class Twominutes4dRepository
         } else {
             $colMap = [
                 0 => 'game_date',
-                1 => 'rot',
-                2 => 'tc',
-                3 => 'team',
-                4 => 'mrt',
+                1 => 'sport_week',
+                2 => 'rot',
+                3 => 'tc',
+                4 => 'team',
                 5 => 'streak',
-                6 => 'role',
-                7 => 'current_line',
-                8 => 'avg_line',
-                9 => 'avg_ld',
-                10 => 'this_year',
-                11 => 'overall',
-                12 => 'pct',
-                13 => 'criteria_num',
-                14 => 'criteria_code',
+                6 => 'qualify_bucket',
+                7 => 'is_national_tv',
+                8 => 'is_top24',
+                9 => 'role',
+                10 => 'current_line',
+                11 => 'pct',
+                12 => 'su_grade',
+                13 => 'ats_grade',
+                14 => 'ou_grade',
             ];
             $colIdx = (int) ($order['column'] ?? 0);
             $dir = strtolower((string) ($order['dir'] ?? 'desc')) === 'asc' ? 'asc' : 'desc';
@@ -86,16 +106,22 @@ class Twominutes4dRepository
     }
 
     /**
-     * Replace rows for a sport scoped to the game date(s) present in the import.
+     * Replace by sport + source_filename when filename is present (Marc Week re-upload).
+     * Falls back to sport + game_date(s) when filename is empty.
      *
      * @param  list<string>|string|null  $gameDates
      * @param  list<array<string, mixed>>  $rows
+     * @return array{imported:int,replaced:int,replace_mode:string}
      */
-    public function replaceImport(string $sport, $gameDates, array $rows, string $batch, string $filename): int
+    public function replaceImport(string $sport, $gameDates, array $rows, string $batch, string $filename): array
     {
         return DB::transaction(function () use ($sport, $gameDates, $rows, $batch, $filename) {
             $delete = Twominutes4dRecord::query()->where('sport', $sport);
-            if (is_string($gameDates) && $gameDates !== '') {
+            $mode = 'dates';
+            if ($filename !== '') {
+                $delete->where('source_filename', $filename);
+                $mode = 'filename';
+            } elseif (is_string($gameDates) && $gameDates !== '') {
                 $delete->whereDate('game_date', $gameDates);
             } elseif (is_array($gameDates) && $gameDates !== []) {
                 $delete->where(function ($q) use ($gameDates) {
@@ -104,6 +130,7 @@ class Twominutes4dRepository
                     }
                 });
             }
+            $replaced = (clone $delete)->count();
             $delete->delete();
 
             $now = now();
@@ -112,7 +139,7 @@ class Twominutes4dRepository
             foreach ($rows as $row) {
                 $row['sport'] = $sport;
                 $row['import_batch'] = $batch;
-                $row['source_filename'] = $filename;
+                $row['source_filename'] = $filename !== '' ? $filename : ($row['source_filename'] ?? null);
                 $row['created_at'] = $now;
                 $row['updated_at'] = $now;
                 $chunk[] = $row;
@@ -126,8 +153,136 @@ class Twominutes4dRepository
                 Twominutes4dRecord::insert($chunk);
             }
 
-            return $count;
+            return [
+                'imported' => $count,
+                'replaced' => $replaced,
+                'replace_mode' => $mode,
+            ];
         });
+    }
+
+    /**
+     * @return Collection<int, Twominutes4dRecord>
+     */
+    public function rowsForGrading(string $sport, ?int $week = null, ?string $gameDate = null): Collection
+    {
+        $query = Twominutes4dRecord::query()->where('sport', $sport);
+        if ($week !== null) {
+            $query->where('sport_week', $week);
+        }
+        if ($gameDate) {
+            $query->whereDate('game_date', $gameDate);
+        }
+
+        return $query->orderBy('game_date')->orderBy('id')->get();
+    }
+
+    /**
+     * Searchable team list for Add/Edit (teams table + names already in 4D).
+     *
+     * @return list<array{name:string,logo:?string}>
+     */
+    public function teamsForSport(string $sport): array
+    {
+        $sport = strtolower(trim($sport));
+        $leagueId = (int) config('twominutes_4d.league_ids.' . $sport, 0);
+        $byName = [];
+
+        if ($leagueId > 0) {
+            $rows = DB::table('teams')
+                ->where('league_id', $leagueId)
+                ->whereNotNull('team_name')
+                ->where('team_name', '!=', '')
+                ->orderBy('team_name')
+                ->get(['team_name', 'logo']);
+
+            foreach ($rows as $row) {
+                $name = trim((string) $row->team_name);
+                if ($name === '') {
+                    continue;
+                }
+                $key = strtoupper($name);
+                if (! isset($byName[$key])) {
+                    $byName[$key] = [
+                        'name' => $name,
+                        'logo' => $row->logo ? (string) $row->logo : null,
+                    ];
+                }
+            }
+        }
+
+        $existing = Twominutes4dRecord::query()
+            ->where('sport', $sport)
+            ->whereNotNull('team')
+            ->where('team', '!=', '')
+            ->distinct()
+            ->orderBy('team')
+            ->pluck('team');
+
+        foreach ($existing as $name) {
+            $name = trim((string) $name);
+            if ($name === '') {
+                continue;
+            }
+            $key = strtoupper($name);
+            if (! isset($byName[$key])) {
+                $byName[$key] = [
+                    'name' => $name,
+                    'logo' => null,
+                ];
+            }
+        }
+
+        $list = array_values($byName);
+        usort($list, static fn ($a, $b) => strcasecmp($a['name'], $b['name']));
+
+        return $list;
+    }
+
+    public function createRow(array $attrs): Twominutes4dRecord
+    {
+        return Twominutes4dRecord::create($attrs);
+    }
+
+    public function updateRow(string $uuid, array $attrs): ?Twominutes4dRecord
+    {
+        $row = $this->findByUuid($uuid);
+        if (! $row) {
+            return null;
+        }
+        $row->fill($attrs);
+        $row->save();
+
+        return $row->fresh();
+    }
+
+    public function deleteByUuid(string $uuid): bool
+    {
+        $row = $this->findByUuid($uuid);
+        if (! $row) {
+            return false;
+        }
+
+        return (bool) $row->delete();
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function distinctFilenames(string $sport, int $limit = 20): array
+    {
+        return Twominutes4dRecord::query()
+            ->where('sport', $sport)
+            ->whereNotNull('source_filename')
+            ->where('source_filename', '!=', '')
+            ->select('source_filename')
+            ->distinct()
+            ->orderByDesc('id')
+            ->limit($limit)
+            ->pluck('source_filename')
+            ->map(fn ($f) => (string) $f)
+            ->values()
+            ->all();
     }
 
     public function latestDates(string $sport = 'nba', int $limit = 14): Collection
@@ -176,6 +331,19 @@ class Twominutes4dRepository
             $query->whereDate('game_date', $gameDate);
         }
         $this->applyBoardTypeFilter($query, $boardType);
+
+        // Marc $Smart: Overall = exact 10-0/1/2; exclude discard.
+        $query->where(function ($q) {
+            $q->where('qualify_bucket', 'overall')
+                ->orWhere(function ($inner) {
+                    $inner->whereNull('qualify_bucket')
+                        ->whereRaw("TRIM(COALESCE(streak, '')) REGEXP '^10-[012]$'");
+                });
+        });
+        $query->where(function ($q) {
+            $q->whereNull('qualify_bucket')
+                ->orWhere('qualify_bucket', '!=', 'discard');
+        });
 
         return $query
             ->orderBy('rot')

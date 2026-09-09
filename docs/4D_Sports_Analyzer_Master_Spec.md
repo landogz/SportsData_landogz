@@ -116,10 +116,11 @@ Every week, the system produces:
 
 | Tier | Content | Access |
 |------|---------|--------|
-| **Free / TV** | 9-0 qualifiers surfaced ONLY when no 10+ qualifiers exist | Open |
+| **Free / TV** | Misc `9-x` when no `10-0/1/2`; TV = Overall + Natl TV | Open |
 | **Login / Member** | National TV game qualifiers, full date-filtered views | Paid login |
 | **Full Report** | All filters active — Team, Matchup/Team vs Foe, TV, sortable | Member |
-| **Premium 10-0+ Qualifiers** | Pure isolation — Good / Bad / Ugly classification | VIP |
+| **Overall `10-0/1/2`** | Exact 10 wins, losses ≤2 (no `xx-3`); Top 24 = same + rank flag | Member/VIP |
+| **Premium 10-0+ Qualifiers** | Pure isolation — Good / Bad / Ugly classification (SMoves PCT) | VIP |
 
 ### 5.2 The Dove Classification (Platform Language)
 

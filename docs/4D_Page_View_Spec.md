@@ -81,6 +81,16 @@ LOGO  |  Line  |  Active Files (count)  |  YTD W-L  |  Premium Moves
 | 9-x | On Deck | **Free view** — surfaced when no 10+ qualifiers exist |
 | 10-x | Premium | **Member/VIP** — primary display trigger |
 
+> **Marc $Smart placement (locked 9/9/26):** Always exact **`10-0` · `10-1` · `10-2`** (loss fork 0–1–2; no `xx-3`).
+> - **Overall** = all of those
+> - **TV** = Overall + National TV (“HI Mom” — college)
+> - **Top 24** = Overall + Top 24 flag (usually TV; foe often is not)
+> - **Misc** = all **`9-x`** (still losses &lt; 3)
+> - **Discard** = **`xx-3`** (3+ losses) — drop, not a product path
+> - **Weeks:** Tuesday → Monday = 1 week for **CFB and NFL**
+> - **Grading:** SU = scoreboard; ATS = Odds tech (Tim); OU = soar/sore — via `upcoming_events` / `twominutes4d:grade`
+> - Admin: `/twominutes-4d` — replace by **filename**, CRUD, Grade week
+
 > 9s surface as free content ONLY when no 10-qualifier matchups exist that day. Conflict cases fall into misc/free bucket.
 
 ### 4.4 Conditional Formatting — Hover States
