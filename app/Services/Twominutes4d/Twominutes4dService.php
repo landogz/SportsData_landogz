@@ -18,29 +18,54 @@ class Twominutes4dService
 
     public function __construct(
         private Twominutes4dRepository $repository,
-        private Twominutes4dXlsxReader $xlsxReader
+        private Twominutes4dXlsxReader $xlsxReader,
+        private Twominutes4dQualifier $qualifier,
+        private Twominutes4dWeekCalendar $weeks,
+        private Twominutes4dGradingService $grading
     ) {}
 
     public function pageMeta(?string $sport = 'nba'): array
     {
         $sport = strtolower(trim((string) $sport)) ?: 'nba';
-
-        return [
+        $meta = [
             'sport' => $sport,
             'dates' => $this->repository->latestDates($sport)->map(fn ($d) => Carbon::parse($d)->format('Y-m-d'))->values()->all(),
             'total' => $this->repository->countForSport($sport),
+            'filenames' => $this->repository->distinctFilenames($sport),
+            'weeks' => [],
         ];
+
+        if (in_array($sport, ['cfb', 'nfl'], true)) {
+            $meta['weeks'] = $this->weeks->recentWeeks($sport);
+        }
+
+        return $meta;
     }
 
     public function datatable(array $request): array
     {
+        $sport = strtolower(trim((string) ($request['sport'] ?? 'nba'))) ?: 'nba';
         $filters = [
-            'sport' => $request['sport'] ?? 'nba',
+            'sport' => $sport,
             'game_date' => $request['game_date'] ?? null,
             'tc' => $request['tc'] ?? null,
             'team' => $request['team'] ?? null,
+            'sport_week' => $request['sport_week'] ?? null,
+            'qualify_bucket' => $request['qualify_bucket'] ?? null,
+            'surface' => $request['surface'] ?? null,
             'premium' => filter_var($request['premium'] ?? false, FILTER_VALIDATE_BOOLEAN),
         ];
+
+        // Resolve Tue–Mon bounds so Week N matches by game_date (e.g. Week 2 → 2026-09-08..14).
+        if ($filters['sport_week'] !== null && $filters['sport_week'] !== ''
+            && in_array($sport, ['cfb', 'nfl'], true)
+        ) {
+            $bounds = $this->weeks->weekBounds($sport, (int) $filters['sport_week']);
+            if ($bounds) {
+                $filters['week_from'] = $bounds['from'];
+                $filters['week_to'] = $bounds['to'];
+            }
+        }
 
         $order = [
             'column' => (int) data_get($request, 'order.0.column', 0),
@@ -57,14 +82,24 @@ class Twominutes4dService
 
         $data = [];
         foreach ($result['rows'] as $row) {
+            $gameDate = optional($row->game_date)->format('Y-m-d');
+            $sportWeek = $row->sport_week;
+            if ($sportWeek === null && $gameDate && in_array((string) $row->sport, ['cfb', 'nfl'], true)) {
+                $sportWeek = $this->weeks->weekIndex((string) $row->sport, $gameDate);
+            }
+
             $data[] = [
                 'uuid' => $row->uuid,
-                'game_date' => optional($row->game_date)->format('Y-m-d'),
+                'game_date' => $gameDate,
+                'sport_week' => $sportWeek,
                 'rot' => $row->rot,
                 'tc' => $row->tc,
                 'team' => $row->team,
                 'mrt' => $row->mrt,
                 'streak' => $row->streak,
+                'qualify_bucket' => $row->qualify_bucket,
+                'is_national_tv' => (bool) $row->is_national_tv,
+                'is_top24' => (bool) $row->is_top24,
                 'loss_1' => $row->loss_1,
                 'loss_2' => $row->loss_2,
                 'loss_3' => $row->loss_3,
@@ -76,9 +111,13 @@ class Twominutes4dService
                 'this_year' => $row->this_year,
                 'overall' => $row->overall,
                 'pct' => $row->pct,
+                'su_grade' => $row->su_grade,
+                'ats_grade' => $row->ats_grade,
+                'ou_grade' => $row->ou_grade,
                 'ty_string' => $this->truncate((string) $row->ty_string, 80),
                 'criteria_num' => $row->criteria_num,
                 'criteria_code' => $row->criteria_code,
+                'source_filename' => $row->source_filename,
             ];
         }
 
@@ -100,13 +139,13 @@ class Twominutes4dService
 
         if (in_array($ext, ['xlsx', 'xls'], true)) {
             [$header, $matrix] = $this->xlsxReader->read($file->getRealPath());
-            $rows = $this->mapMatrixRows($header, $matrix);
+            $rows = $this->mapMatrixRows($header, $matrix, $sport);
         } else {
             $raw = file_get_contents($file->getRealPath());
             if ($raw === false || $raw === '') {
                 throw new InvalidArgumentException('Import file is empty.');
             }
-            $rows = $this->parseDelimited($raw);
+            $rows = $this->parseDelimited($raw, $sport);
         }
 
         if ($rows === []) {
@@ -123,27 +162,36 @@ class Twominutes4dService
         $gameDates = array_keys($gameDates);
         $gameDate = $rows[0]['game_date'] ?? null;
         $batch = (string) Str::uuid();
-        $count = $this->repository->replaceImport(
+        $filename = $file->getClientOriginalName();
+        $result = $this->repository->replaceImport(
             $sport,
             $gameDates,
             $rows,
             $batch,
-            $file->getClientOriginalName()
+            $filename
         );
 
         return [
-            'imported' => $count,
+            'imported' => $result['imported'],
+            'replaced' => $result['replaced'],
+            'replace_mode' => $result['replace_mode'],
             'sport' => $sport,
             'game_date' => $gameDate,
             'game_dates' => $gameDates,
             'import_batch' => $batch,
-            'filename' => $file->getClientOriginalName(),
+            'filename' => $filename,
         ];
     }
 
     /**
-     * Polish Role (middle connection text) after import.
-     *
+     * @return list<array{name:string,logo:?string}>
+     */
+    public function teams(string $sport): array
+    {
+        return $this->repository->teamsForSport(strtolower(trim($sport)) ?: 'cfb');
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function updateRole(string $uuid, ?string $role): array
@@ -153,19 +201,125 @@ class Twominutes4dService
             throw new InvalidArgumentException('Record not found.');
         }
 
-        return [
-            'uuid' => $row->uuid,
-            'team' => $row->team,
-            'role' => $row->role,
-            'sport' => $row->sport,
-            'game_date' => optional($row->game_date)->format('Y-m-d'),
+        return $this->rowPayload($row);
+    }
+
+    /**
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     */
+    public function store(array $input): array
+    {
+        $sport = strtolower(trim((string) ($input['sport'] ?? 'nba'))) ?: 'nba';
+        $streak = isset($input['streak']) ? trim((string) $input['streak']) : null;
+        $enrich = $this->qualifier->enrichFromStreak($streak);
+        $gameDate = $this->nullableDate($input['game_date'] ?? null);
+
+        $attrs = [
+            'uuid' => (string) Str::uuid(),
+            'sport' => $sport,
+            'rot' => isset($input['rot']) && $input['rot'] !== '' ? (int) $input['rot'] : null,
+            'tc' => $this->nullableString($input['tc'] ?? null),
+            'game_date' => $gameDate,
+            'sport_week' => $this->weeks->weekIndex($sport, $gameDate),
+            'team' => trim((string) ($input['team'] ?? '')),
+            'mrt' => $this->nullableString($input['mrt'] ?? null),
+            'streak' => $streak === '' ? null : $streak,
+            'streak_wins' => $enrich['streak_wins'],
+            'streak_losses' => $enrich['streak_losses'],
+            'qualify_bucket' => $enrich['qualify_bucket'],
+            'is_national_tv' => filter_var($input['is_national_tv'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            'is_top24' => filter_var($input['is_top24'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            'type' => $this->nullableString($input['type'] ?? null),
+            'role' => $this->nullableString($input['role'] ?? null),
+            'current_line' => $this->nullableString($input['current_line'] ?? null),
+            'avg_line' => $this->nullableString($input['avg_line'] ?? null),
+            'avg_ld' => $this->nullableString($input['avg_ld'] ?? null),
+            'this_year' => $this->nullableString($input['this_year'] ?? null),
+            'overall' => $this->nullableString($input['overall'] ?? null),
+            'pct' => $this->nullableString($input['pct'] ?? null),
+            'loss_1' => $this->nullableString($input['loss_1'] ?? null),
+            'loss_2' => $this->nullableString($input['loss_2'] ?? null),
+            'loss_3' => $this->nullableString($input['loss_3'] ?? null),
         ];
+
+        if ($attrs['team'] === '') {
+            throw new InvalidArgumentException('Team is required.');
+        }
+
+        $row = $this->repository->createRow($attrs);
+
+        return $this->rowPayload($row);
+    }
+
+    /**
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     */
+    public function update(string $uuid, array $input): array
+    {
+        $row = $this->repository->findByUuid($uuid);
+        if (! $row) {
+            throw new InvalidArgumentException('Record not found.');
+        }
+
+        $attrs = [];
+        foreach ([
+            'tc', 'team', 'mrt', 'streak', 'type', 'role', 'current_line', 'avg_line', 'avg_ld',
+            'this_year', 'overall', 'pct', 'loss_1', 'loss_2', 'loss_3',
+        ] as $key) {
+            if (array_key_exists($key, $input)) {
+                $attrs[$key] = $this->nullableString($input[$key]);
+            }
+        }
+        if (array_key_exists('rot', $input)) {
+            $attrs['rot'] = $input['rot'] === '' || $input['rot'] === null ? null : (int) $input['rot'];
+        }
+        if (array_key_exists('game_date', $input)) {
+            $attrs['game_date'] = $this->nullableDate($input['game_date']);
+            $attrs['sport_week'] = $this->weeks->weekIndex((string) $row->sport, $attrs['game_date']);
+        }
+        if (array_key_exists('is_national_tv', $input)) {
+            $attrs['is_national_tv'] = filter_var($input['is_national_tv'], FILTER_VALIDATE_BOOLEAN);
+        }
+        if (array_key_exists('is_top24', $input)) {
+            $attrs['is_top24'] = filter_var($input['is_top24'], FILTER_VALIDATE_BOOLEAN);
+        }
+        if (array_key_exists('streak', $input) || isset($attrs['streak'])) {
+            $streak = $attrs['streak'] ?? $row->streak;
+            $enrich = $this->qualifier->enrichFromStreak($streak);
+            $attrs['streak_wins'] = $enrich['streak_wins'];
+            $attrs['streak_losses'] = $enrich['streak_losses'];
+            $attrs['qualify_bucket'] = $enrich['qualify_bucket'];
+        }
+
+        $updated = $this->repository->updateRow($uuid, $attrs);
+        if (! $updated) {
+            throw new InvalidArgumentException('Record not found.');
+        }
+
+        return $this->rowPayload($updated);
+    }
+
+    public function destroy(string $uuid): void
+    {
+        if (! $this->repository->deleteByUuid($uuid)) {
+            throw new InvalidArgumentException('Record not found.');
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function grade(string $sport, ?int $week = null, ?string $gameDate = null): array
+    {
+        return $this->grading->gradeSportWeek($sport, $week, $gameDate);
     }
 
     /**
      * @return list<array<string, mixed>>
      */
-    private function parseDelimited(string $raw): array
+    private function parseDelimited(string $raw, string $sport): array
     {
         $text = str_replace(["\r\n", "\r"], "\n", $raw);
         $lines = preg_split("/\n/", $text) ?: [];
@@ -187,7 +341,7 @@ class Twominutes4dService
             $matrix[] = $cols;
         }
 
-        return $this->mapMatrixRows($header, $matrix);
+        return $this->mapMatrixRows($header, $matrix, $sport);
     }
 
     /**
@@ -195,7 +349,7 @@ class Twominutes4dService
      * @param  list<list<string>>  $matrix
      * @return list<array<string, mixed>>
      */
-    private function mapMatrixRows(array $header, array $matrix): array
+    private function mapMatrixRows(array $header, array $matrix, string $sport): array
     {
         $map = $this->headerMap($header);
         $out = [];
@@ -211,26 +365,40 @@ class Twominutes4dService
                 continue;
             }
 
+            $streak = $this->nullable($get('Streak'));
+            $enrich = $this->qualifier->enrichFromStreak($streak);
+            $gameDate = $this->parseDate($get('Date'));
+            $role = $this->nullable($get('Role'));
+            $type = $this->nullable($get('Type'));
+            $mrt = $this->nullable($get('MRT'));
+            $stringFull = $this->nullable($get('String'));
+
             $out[] = [
                 'uuid' => (string) Str::uuid(),
                 'rot' => $this->toInt($get('Rot')),
                 'tc' => $get('TC') !== '' ? $get('TC') : null,
-                'game_date' => $this->parseDate($get('Date')),
+                'game_date' => $gameDate,
+                'sport_week' => $this->weeks->weekIndex($sport, $gameDate),
                 'team' => $team,
-                'mrt' => $this->nullable($get('MRT')),
-                'streak' => $this->nullable($get('Streak')),
+                'mrt' => $mrt,
+                'streak' => $streak,
+                'streak_wins' => $enrich['streak_wins'],
+                'streak_losses' => $enrich['streak_losses'],
+                'qualify_bucket' => $enrich['qualify_bucket'],
+                'is_national_tv' => $this->qualifier->looksLikeNationalTv($role, $mrt, $stringFull, $type) ? 1 : 0,
+                'is_top24' => 0,
                 'loss_1' => $this->nullable($get('1-Loss')),
                 'loss_2' => $this->nullable($get('2-loss')),
                 'loss_3' => $this->nullable($get('3-Loss')),
-                'type' => $this->nullable($get('Type')),
-                'role' => $this->nullable($get('Role')),
+                'type' => $type,
+                'role' => $role,
                 'current_line' => $this->nullable($get('Current Line')),
                 'avg_line' => $this->nullable($get('AVG Line')),
                 'avg_ld' => $this->nullable($get('AVG LD')),
                 'this_year' => $this->nullable($get('This Year')),
                 'overall' => $this->nullable($get('Overall')),
                 'pct' => $this->normalizePct($get('PCT')),
-                'string_full' => $this->nullable($get('String')),
+                'string_full' => $stringFull,
                 'ty_string' => $this->nullable($get('TY String')),
                 'criteria_num' => $this->toInt($get('Criteria#')),
                 'criteria_code' => $this->nullable($get('Criteria Code')),
@@ -238,6 +406,26 @@ class Twominutes4dService
         }
 
         return $out;
+    }
+
+    /**
+     * @param  \App\Models\Twominutes4dRecord  $row
+     * @return array<string, mixed>
+     */
+    private function rowPayload($row): array
+    {
+        return [
+            'uuid' => $row->uuid,
+            'team' => $row->team,
+            'role' => $row->role,
+            'sport' => $row->sport,
+            'game_date' => optional($row->game_date)->format('Y-m-d'),
+            'sport_week' => $row->sport_week,
+            'streak' => $row->streak,
+            'qualify_bucket' => $row->qualify_bucket,
+            'is_national_tv' => (bool) $row->is_national_tv,
+            'is_top24' => (bool) $row->is_top24,
+        ];
     }
 
     /**
@@ -273,7 +461,6 @@ class Twominutes4dService
             return null;
         }
 
-        // Excel serial date (e.g. 46103)
         if (is_numeric($value) && (float) $value > 20000 && (float) $value < 80000) {
             try {
                 return Carbon::instance(
@@ -298,6 +485,15 @@ class Twominutes4dService
         }
     }
 
+    private function nullableDate($value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        return $this->parseDate((string) $value);
+    }
+
     private function toInt(string $value): ?int
     {
         $value = trim($value);
@@ -311,6 +507,16 @@ class Twominutes4dService
     private function nullable(string $value): ?string
     {
         $value = trim($value);
+
+        return $value === '' ? null : $value;
+    }
+
+    private function nullableString($value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+        $value = trim((string) $value);
 
         return $value === '' ? null : $value;
     }

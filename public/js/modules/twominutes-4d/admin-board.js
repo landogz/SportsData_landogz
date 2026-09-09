@@ -7,8 +7,21 @@
       icon: icon,
       title: title,
       showConfirmButton: false,
-      timer: icon === 'error' ? 3200 : 2200,
+      timer: icon === 'error' ? 3600 : 2400,
     });
+  }
+
+  function esc(s) {
+    return jQuery('<div>').text(s == null ? '' : String(s)).html();
+  }
+
+  function bucketBadge(bucket) {
+    var b = (bucket || 'other').toLowerCase();
+    var cls = 't4d-badge t4d-badge-other';
+    if (b === 'overall') cls = 't4d-badge t4d-badge-overall';
+    else if (b === 'misc') cls = 't4d-badge t4d-badge-misc';
+    else if (b === 'discard') cls = 't4d-badge t4d-badge-discard';
+    return '<span class="' + cls + '">' + esc(b) + '</span>';
   }
 
   function init() {
@@ -27,27 +40,43 @@
 
     var state = {
       premium: false,
+      surface: '',
       ctxRow: null,
     };
 
     var $table = jQuery('#t4dTable');
     var menu = document.getElementById('t4dContextMenu');
     var sportSel = root.querySelector('[data-t4d-sport]');
+    var weekSel = root.querySelector('[data-t4d-week]');
     var dateSel = root.querySelector('[data-t4d-date]');
     var tcSel = root.querySelector('[data-t4d-tc]');
     var teamInput = root.querySelector('[data-t4d-team]');
     var fileInput = root.querySelector('[data-t4d-file]');
     var metaEl = root.querySelector('[data-t4d-meta]');
     var importBtn = root.querySelector('[data-t4d-import]');
+    var gradeBtn = root.querySelector('[data-t4d-grade]');
+    var addBtn = root.querySelector('[data-t4d-add]');
 
     function filters() {
       return {
-        sport: sportSel ? sportSel.value : 'nba',
+        sport: sportSel ? sportSel.value : 'cfb',
         game_date: dateSel ? dateSel.value : '',
+        sport_week: weekSel ? weekSel.value : '',
         tc: tcSel ? tcSel.value : '',
         team: teamInput ? teamInput.value.trim() : '',
+        surface: state.surface || '',
         premium: state.premium ? 1 : 0,
       };
+    }
+
+    function recordUrl(uuid) {
+      var base = (cfg.storeUrl || root.getAttribute('data-store-url') || '/api/v1/twominutes-4d/records').replace(/\/$/, '');
+      return base + '/' + encodeURIComponent(uuid);
+    }
+
+    function roleUpdateUrl(uuid) {
+      var base = (cfg.roleUpdateUrl || '/api/v1/twominutes-4d').replace(/\/$/, '');
+      return base + '/' + encodeURIComponent(uuid) + '/role';
     }
 
     var dt = $table.DataTable({
@@ -70,11 +99,37 @@
       },
       columns: [
         { data: 'game_date' },
+        {
+          data: 'sport_week',
+          render: function (v) {
+            return v === null || v === undefined || v === '' ? '—' : v;
+          },
+        },
         { data: 'rot' },
         { data: 'tc' },
         { data: 'team' },
-        { data: 'mrt' },
         { data: 'streak' },
+        {
+          data: 'qualify_bucket',
+          orderable: false,
+          render: function (v) {
+            return bucketBadge(v);
+          },
+        },
+        {
+          data: 'is_national_tv',
+          orderable: false,
+          render: function (v) {
+            return v ? 'Y' : '—';
+          },
+        },
+        {
+          data: 'is_top24',
+          orderable: false,
+          render: function (v) {
+            return v ? 'Y' : '—';
+          },
+        },
         {
           data: 'role',
           orderable: true,
@@ -84,21 +139,30 @@
             var empty = !data || String(data).trim() === '';
             return (
               '<button type="button" class="t4d-role-btn' + (empty ? ' is-empty' : '') + '"' +
-              ' data-t4d-edit-role data-uuid="' + (row.uuid || '') + '"' +
-              ' title="Edit role text">' +
-              jQuery('<div>').text(label).html() +
+              ' data-t4d-edit-role data-uuid="' + (row.uuid || '') + '">' +
+              esc(label) +
               '</button>'
             );
           },
         },
         { data: 'current_line' },
-        { data: 'avg_line' },
-        { data: 'avg_ld' },
-        { data: 'this_year' },
-        { data: 'overall' },
         { data: 'pct' },
-        { data: 'criteria_num' },
-        { data: 'criteria_code' },
+        { data: 'su_grade' },
+        { data: 'ats_grade' },
+        { data: 'ou_grade' },
+        {
+          data: null,
+          orderable: false,
+          searchable: false,
+          render: function (_, __, row) {
+            return (
+              '<div class="t4d-actions">' +
+              '<button type="button" class="t4d-action-btn" data-t4d-edit data-uuid="' + esc(row.uuid) + '">Edit</button>' +
+              '<button type="button" class="t4d-action-btn is-danger" data-t4d-delete data-uuid="' + esc(row.uuid) + '">Del</button>' +
+              '</div>'
+            );
+          },
+        },
       ],
       createdRow: function (row, data) {
         row.setAttribute('data-uuid', data.uuid || '');
@@ -107,42 +171,28 @@
       },
     });
 
-    function roleUpdateUrl(uuid) {
-      var base = (cfg.roleUpdateUrl || root.getAttribute('data-role-update-url') || '/api/v1/twominutes-4d').replace(/\/$/, '');
-      return base + '/' + encodeURIComponent(uuid) + '/role';
-    }
-
     function editRole(row) {
       if (!row || !row.uuid || typeof Swal === 'undefined') return;
       Swal.fire({
         title: 'Edit Role',
-        html: '<p style="margin:0 0 8px;font-size:13px;color:#64748b;">Polish the middle connection text for <strong>' +
-          jQuery('<div>').text(row.team || 'team').html() + '</strong></p>',
+        html: '<p style="margin:0 0 8px;font-size:13px;color:#64748b;">Polish connection text for <strong>' +
+          esc(row.team || 'team') + '</strong></p>',
         input: 'textarea',
         inputValue: row.role || '',
-        inputAttributes: {
-          'aria-label': 'Role text',
-          rows: 3,
-        },
-        inputPlaceholder: 'Role / connection text…',
+        inputAttributes: { 'aria-label': 'Role text', rows: 3 },
         showCancelButton: true,
         confirmButtonText: 'Save',
-        cancelButtonText: 'Cancel',
         confirmButtonColor: '#ff6b2c',
-        focusConfirm: false,
         preConfirm: function (value) {
           return axios.put(roleUpdateUrl(row.uuid), { role: value == null ? '' : String(value) })
             .then(function (res) {
-              if (!res.data || !res.data.status) {
-                throw new Error((res.data && res.data.message) || 'Update failed');
-              }
+              if (!res.data || !res.data.status) throw new Error((res.data && res.data.message) || 'Update failed');
               return res.data.data || {};
             })
             .catch(function (err) {
-              var msg = (err.response && err.response.data && err.response.data.message) ||
-                err.message ||
-                'Unable to update role';
-              Swal.showValidationMessage(msg);
+              Swal.showValidationMessage(
+                (err.response && err.response.data && err.response.data.message) || err.message || 'Unable to update role'
+              );
             });
         },
       }).then(function (result) {
@@ -152,12 +202,172 @@
       });
     }
 
+    function destroyTeamSelect() {
+      if (!window.jQuery || !jQuery.fn || !jQuery.fn.select2) return;
+      var $sel = jQuery('#t4d-f-team');
+      if ($sel.length && $sel.hasClass('select2-hidden-accessible')) {
+        $sel.select2('destroy');
+      }
+    }
+
+    function loadTeamOptions(sport, selected) {
+      var url = cfg.teamsUrl || root.getAttribute('data-teams-url') || '/api/v1/twominutes-4d/teams';
+      return axios.get(url, { params: { sport: sport } }).then(function (res) {
+        var teams = (res.data && res.data.data && res.data.data.teams) ? res.data.data.teams : [];
+        var html = '<option value="">Select team…</option>';
+        var selectedKey = String(selected || '').trim().toUpperCase();
+        var found = false;
+        teams.forEach(function (t) {
+          var name = t && t.name ? String(t.name) : '';
+          if (!name) return;
+          var isSel = name.toUpperCase() === selectedKey;
+          if (isSel) found = true;
+          html += '<option value="' + esc(name) + '"' + (isSel ? ' selected' : '') + '>' + esc(name) + '</option>';
+        });
+        if (selected && !found) {
+          html += '<option value="' + esc(selected) + '" selected>' + esc(selected) + '</option>';
+        }
+        return html;
+      });
+    }
+
+    function wireTeamSelect() {
+      if (!window.jQuery || !jQuery.fn || !jQuery.fn.select2) return;
+      var $sel = jQuery('#t4d-f-team');
+      if (!$sel.length) return;
+      destroyTeamSelect();
+      $sel.select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Search team…',
+        allowClear: true,
+        tags: true,
+        dropdownParent: jQuery('.swal2-container').length ? jQuery('.swal2-container') : jQuery('body'),
+      });
+    }
+
+    function editRow(row, isNew) {
+      if (typeof Swal === 'undefined') return;
+      var sport = sportSel ? sportSel.value : 'cfb';
+      var currentTeam = row.team || '';
+      var currentDate = row.game_date || '';
+
+      Swal.fire({
+        title: isNew ? 'Add row' : 'Edit row',
+        width: Math.min(560, window.innerWidth - 24),
+        html:
+          '<div style="display:grid;gap:10px;text-align:left;">' +
+          '<label class="t4d-swal-field t4d-swal-team-wrap"><span>Team</span>' +
+          '<select id="t4d-f-team"><option value="">Loading teams…</option></select></label>' +
+          '<label class="t4d-swal-field"><span>Streak (e.g. 10-2)</span>' +
+          '<input id="t4d-f-streak" class="swal2-input" value="' + esc(row.streak || '') + '"></label>' +
+          '<label class="t4d-swal-field"><span>Role</span>' +
+          '<input id="t4d-f-role" class="swal2-input" value="' + esc(row.role || '') + '"></label>' +
+          '<label class="t4d-swal-field"><span>TC</span>' +
+          '<input id="t4d-f-tc" class="swal2-input" value="' + esc(row.tc || '') + '"></label>' +
+          '<label class="t4d-swal-field"><span>Game date</span>' +
+          '<input id="t4d-f-date" type="date" value="' + esc(currentDate) + '"></label>' +
+          '<label style="display:flex;gap:8px;align-items:center;min-height:44px;"><input type="checkbox" id="t4d-f-tv"' + (row.is_national_tv ? ' checked' : '') + '> National TV</label>' +
+          '<label style="display:flex;gap:8px;align-items:center;min-height:44px;"><input type="checkbox" id="t4d-f-t24"' + (row.is_top24 ? ' checked' : '') + '> Top 24</label>' +
+          '</div>',
+        showCancelButton: true,
+        confirmButtonText: 'Save',
+        confirmButtonColor: '#ff6b2c',
+        focusConfirm: false,
+        didOpen: function () {
+          loadTeamOptions(sport, currentTeam)
+            .then(function (html) {
+              var sel = document.getElementById('t4d-f-team');
+              if (sel) sel.innerHTML = html;
+              wireTeamSelect();
+            })
+            .catch(function () {
+              var sel = document.getElementById('t4d-f-team');
+              if (!sel) return;
+              sel.innerHTML = '<option value="">Select team…</option>' +
+                (currentTeam ? '<option value="' + esc(currentTeam) + '" selected>' + esc(currentTeam) + '</option>' : '');
+              wireTeamSelect();
+              toast('error', 'Could not load team list');
+            });
+        },
+        willClose: function () {
+          destroyTeamSelect();
+        },
+        preConfirm: function () {
+          var teamEl = document.getElementById('t4d-f-team');
+          var teamVal = teamEl ? String(teamEl.value || '').trim() : '';
+          var payload = {
+            sport: sport,
+            team: teamVal,
+            streak: (document.getElementById('t4d-f-streak').value || '').trim(),
+            role: (document.getElementById('t4d-f-role').value || '').trim(),
+            tc: (document.getElementById('t4d-f-tc').value || '').trim(),
+            game_date: (document.getElementById('t4d-f-date').value || '').trim(),
+            is_national_tv: document.getElementById('t4d-f-tv').checked ? 1 : 0,
+            is_top24: document.getElementById('t4d-f-t24').checked ? 1 : 0,
+          };
+          if (!payload.team) {
+            Swal.showValidationMessage('Team is required');
+            return false;
+          }
+          var req = isNew
+            ? axios.post(cfg.storeUrl || root.getAttribute('data-store-url'), payload)
+            : axios.put(recordUrl(row.uuid), payload);
+          return req
+            .then(function (res) {
+              if (!res.data || !res.data.status) throw new Error((res.data && res.data.message) || 'Save failed');
+              return res.data;
+            })
+            .catch(function (err) {
+              Swal.showValidationMessage(
+                (err.response && err.response.data && err.response.data.message) || err.message || 'Save failed'
+              );
+            });
+        },
+      }).then(function (result) {
+        if (!result.isConfirmed) return;
+        toast('success', isNew ? 'Row added' : 'Row updated');
+        refreshMeta();
+        dt.ajax.reload(null, false);
+      });
+    }
+
+    function deleteRow(row) {
+      if (!row || !row.uuid || typeof Swal === 'undefined') return;
+      Swal.fire({
+        title: 'Delete row?',
+        text: (row.team || 'This row') + (row.streak ? ' · ' + row.streak : ''),
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Delete',
+        confirmButtonColor: '#b91c1c',
+      }).then(function (result) {
+        if (!result.isConfirmed) return;
+        axios.delete(recordUrl(row.uuid))
+          .then(function (res) {
+            if (!res.data || !res.data.status) throw new Error((res.data && res.data.message) || 'Delete failed');
+            toast('success', 'Row deleted');
+            refreshMeta();
+            dt.ajax.reload(null, false);
+          })
+          .catch(function (err) {
+            toast('error', (err.response && err.response.data && err.response.data.message) || err.message || 'Delete failed');
+          });
+      });
+    }
+
     $table.on('click', '[data-t4d-edit-role]', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      var tr = jQuery(this).closest('tr');
-      var row = dt.row(tr).data();
-      editRole(row);
+      editRole(dt.row(jQuery(this).closest('tr')).data());
+    });
+    $table.on('click', '[data-t4d-edit]', function (e) {
+      e.preventDefault();
+      editRow(dt.row(jQuery(this).closest('tr')).data(), false);
+    });
+    $table.on('click', '[data-t4d-delete]', function (e) {
+      e.preventDefault();
+      deleteRow(dt.row(jQuery(this).closest('tr')).data());
     });
 
     function hideMenu() {
@@ -192,14 +402,11 @@
         var btn = e.target.closest('[data-t4d-ctx]');
         if (!btn || !state.ctxRow) return;
         var action = btn.getAttribute('data-t4d-ctx');
-        if (action === 'edit-role') {
-          editRole(state.ctxRow);
-          hideMenu();
-          return;
-        }
-        var text = action === 'copy-role' ? (state.ctxRow.role || '') : (state.ctxRow.team || '');
-        if (navigator.clipboard && text) {
-          navigator.clipboard.writeText(text).then(function () {
+        if (action === 'edit-role') editRole(state.ctxRow);
+        else if (action === 'edit') editRow(state.ctxRow, false);
+        else if (action === 'delete') deleteRow(state.ctxRow);
+        else if (action === 'copy-team' && navigator.clipboard) {
+          navigator.clipboard.writeText(state.ctxRow.team || '').then(function () {
             toast('success', 'Copied');
           });
         }
@@ -209,22 +416,55 @@
 
     root.querySelectorAll('[data-t4d-view]').forEach(function (tab) {
       tab.addEventListener('click', function () {
-        root.querySelectorAll('[data-t4d-view]').forEach(function (t) { t.classList.remove('active'); });
+        root.querySelectorAll('[data-t4d-view],[data-t4d-surface]').forEach(function (t) {
+          t.classList.remove('active');
+        });
         tab.classList.add('active');
         state.premium = tab.getAttribute('data-t4d-view') === 'premium';
-        // Premium uses fixed sort server-side
-        dt.order(state.premium ? [[1, 'asc']] : [[0, 'desc']]).draw();
+        state.surface = state.premium ? 'overall' : '';
+        dt.order(state.premium ? [[2, 'asc']] : [[0, 'desc']]).draw();
+      });
+    });
+
+    root.querySelectorAll('[data-t4d-surface]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        root.querySelectorAll('[data-t4d-view],[data-t4d-surface]').forEach(function (t) {
+          t.classList.remove('active');
+        });
+        tab.classList.add('active');
+        state.premium = false;
+        state.surface = tab.getAttribute('data-t4d-surface') || '';
+        dt.ajax.reload();
       });
     });
 
     var applyBtn = root.querySelector('[data-t4d-apply]');
     var resetBtn = root.querySelector('[data-t4d-reset]');
     if (applyBtn) applyBtn.addEventListener('click', function () { dt.ajax.reload(); });
+    if (weekSel) {
+      weekSel.addEventListener('change', function () {
+        // Week is a Tue–Mon date window — clear single date so filters don't fight.
+        if (weekSel.value !== '' && dateSel) dateSel.value = '';
+      });
+    }
+    if (dateSel) {
+      dateSel.addEventListener('change', function () {
+        if (dateSel.value !== '' && weekSel) weekSel.value = '';
+      });
+    }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (dateSel) dateSel.value = '';
+        if (weekSel) weekSel.value = '';
         if (tcSel) tcSel.value = '';
         if (teamInput) teamInput.value = '';
+        state.surface = '';
+        state.premium = false;
+        root.querySelectorAll('[data-t4d-view],[data-t4d-surface]').forEach(function (t) {
+          t.classList.remove('active');
+        });
+        var raw = root.querySelector('[data-t4d-view="raw"]');
+        if (raw) raw.classList.add('active');
         dt.ajax.reload();
       });
     }
@@ -237,12 +477,15 @@
 
     function refreshMeta() {
       axios.get(cfg.metaUrl || root.getAttribute('data-meta-url'), {
-        params: { sport: sportSel ? sportSel.value : 'nba' },
+        params: { sport: sportSel ? sportSel.value : 'cfb' },
       }).then(function (res) {
         if (!res.data || !res.data.status) return;
         var data = res.data.data || {};
         if (metaEl) {
-          metaEl.innerHTML = 'Loaded rows: <strong>' + (data.total || 0) + '</strong>';
+          var files = Array.isArray(data.filenames) && data.filenames.length
+            ? ' · last files: ' + data.filenames.slice(0, 3).join(', ')
+            : '';
+          metaEl.innerHTML = 'Loaded rows: <strong>' + (data.total || 0) + '</strong>' + esc(files);
         }
         if (dateSel && Array.isArray(data.dates)) {
           var current = dateSel.value;
@@ -251,6 +494,15 @@
             html += '<option value="' + d + '"' + (current === d ? ' selected' : '') + '>' + d + '</option>';
           });
           dateSel.innerHTML = html;
+        }
+        if (weekSel && Array.isArray(data.weeks)) {
+          var curW = weekSel.value;
+          var wh = '<option value="">All weeks</option>';
+          data.weeks.forEach(function (w) {
+            wh += '<option value="' + w.week + '"' + (String(curW) === String(w.week) ? ' selected' : '') + '>' +
+              esc(w.label) + '</option>';
+          });
+          weekSel.innerHTML = wh;
         }
       }).catch(function () {});
     }
@@ -263,7 +515,7 @@
         }
         var fd = new FormData();
         fd.append('file', fileInput.files[0]);
-        fd.append('sport', sportSel ? sportSel.value : 'nba');
+        fd.append('sport', sportSel ? sportSel.value : 'cfb');
         importBtn.disabled = true;
         axios.post(cfg.importUrl || root.getAttribute('data-import-url'), fd, {
           headers: { 'Content-Type': 'multipart/form-data' },
@@ -276,15 +528,46 @@
           refreshMeta();
           dt.ajax.reload();
         }).catch(function (err) {
-          var msg = (err.response && err.response.data && err.response.data.message) ||
-            err.message ||
-            'Import failed';
-          toast('error', msg);
+          toast('error', (err.response && err.response.data && err.response.data.message) || err.message || 'Import failed');
         }).finally(function () {
           importBtn.disabled = false;
         });
       });
     }
+
+    if (gradeBtn) {
+      gradeBtn.addEventListener('click', function () {
+        var sport = sportSel ? sportSel.value : 'cfb';
+        if (sport !== 'cfb' && sport !== 'nfl') {
+          toast('error', 'Grade week is for CFB / NFL');
+          return;
+        }
+        gradeBtn.disabled = true;
+        axios.post(cfg.gradeUrl || root.getAttribute('data-grade-url'), {
+          sport: sport,
+          sport_week: weekSel && weekSel.value !== '' ? weekSel.value : null,
+          game_date: dateSel && dateSel.value !== '' ? dateSel.value : null,
+        }).then(function (res) {
+          if (!res.data || !res.data.status) {
+            throw new Error((res.data && res.data.message) || 'Grade failed');
+          }
+          toast('success', res.data.message || 'Graded');
+          dt.ajax.reload(null, false);
+        }).catch(function (err) {
+          toast('error', (err.response && err.response.data && err.response.data.message) || err.message || 'Grade failed');
+        }).finally(function () {
+          gradeBtn.disabled = false;
+        });
+      });
+    }
+
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        editRow({ team: '', streak: '', role: '', tc: 'Overall', game_date: '', is_national_tv: false, is_top24: false }, true);
+      });
+    }
+
+    refreshMeta();
   }
 
   if (document.readyState === 'loading') {

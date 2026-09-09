@@ -607,7 +607,7 @@ a:hover{
                     </div>
                     <div class="col-sm-4 sports-flex-end">
                         <div class="ytd-wins-loss">
-                            <span class="ytd-label">2025 YTD</span>
+                            <span class="ytd-label">2026 YTD</span>
                             <span class="wins-loss-label">Wins Loss</span>
                             <div class="values-container">
                                 <div class="value-box">{{ $zeroTeamData->first()->away ?? '0' }}</div>

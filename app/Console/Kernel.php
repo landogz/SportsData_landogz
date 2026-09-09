@@ -24,6 +24,8 @@ class Kernel extends ConsoleKernel
     Commands\MlbQualify::class,
     Commands\MlbSyncDonbest::class,
     Commands\MlbSyncOddsTableLines::class,
+    Commands\Twominutes4dGradeCommand::class,
+    Commands\Twominutes4dBackfillWeeksCommand::class,
     // Commands\NbaFetchGames::class,
 ];
     //dsfsdfs
@@ -66,6 +68,13 @@ class Kernel extends ConsoleKernel
                     Artisan::call($command);
                 } catch (\Throwable $e) {
                     Log::error("Odds pipeline: {$command} failed", ['error' => $e->getMessage()]);
+                }
+            }
+            foreach (['cfb', 'nfl'] as $sport) {
+                try {
+                    Artisan::call('twominutes4d:grade', ['sport' => $sport]);
+                } catch (\Throwable $e) {
+                    Log::error("Odds pipeline: twominutes4d:grade {$sport} failed", ['error' => $e->getMessage()]);
                 }
             }
         })->everyFiveMinutes()
