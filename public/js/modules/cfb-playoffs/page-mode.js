@@ -55,6 +55,19 @@
     });
   }
 
+  // Companion to applyLabels for the numeric cells. The conference-foes box
+  // carries all three splits (su_conf_* / conf_* / ou_conf_*) as data-val-*,
+  // because the server renders one static default and only the tab knows
+  // which set the reader actually asked for.
+  function applyValues(scope, mode) {
+    scope.querySelectorAll('[data-cfb-mode-value]').forEach(function (el) {
+      var text = el.getAttribute('data-val-' + mode);
+      if (text != null && text !== '') {
+        el.textContent = text;
+      }
+    });
+  }
+
   function applyTabs(scope, mode) {
     scope.querySelectorAll('[data-cfb-mode-selector]').forEach(function (group) {
       group.querySelectorAll('[data-cfb-mode]').forEach(function (tab) {
@@ -75,6 +88,7 @@
       card.setAttribute('data-cfb-card-mode', mode);
       applyTabs(card, mode);
       applyLabels(card, mode);
+      applyValues(card, mode);
     });
 
     if (!opts.skipStore) {

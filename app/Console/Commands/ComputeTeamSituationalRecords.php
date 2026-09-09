@@ -91,10 +91,14 @@ class ComputeTeamSituationalRecords extends Command
 
         foreach ($gamesByTeam as $teamId => $games) {
             $stats = $this->blankStats();
+            $suStats = $this->blankStats();
+            $ouStats = $this->blankStats();
             $confStats = $this->blankConfStats();
             $suConfStats = $this->blankConfStats();
             $ouConfStats = $this->blankConfStats();
             $playoffStats = $this->blankPlayoffStats();
+            $suPlayoffStats = $this->blankPlayoffStats();
+            $ouPlayoffStats = $this->blankPlayoffStats();
             $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '', $league);
             $prevSu = null;
             $prevSite = null; // 'H', 'A', or 'N'
@@ -211,6 +215,44 @@ class ComputeTeamSituationalRecords extends Command
                     }
                 }
 
+                // The all-foes box decided the other two ways. This sits
+                // outside the ATS block above on purpose: that block only runs
+                // on an ATS win or loss, and a game pushed against the spread
+                // can still be won straight up or go over.
+                $allContext = [
+                    'isNeutral'  => $isNeutral,
+                    'isHome'     => $isHome,
+                    'isFav'      => $isFav,
+                    'prevSu'     => $prevSu,
+                    'prevSite'   => $prevSite,
+                    'foePrevSu'  => $this->findPrevSu($gamesByTeam, $game->opp_team_id, $game->game_date),
+                    'revenge'    => $this->findPriorMeetingSu($games, $idx, $game->opp_team_id) === 'L',
+                ];
+
+                $isPlayoffFoe = $league === 2
+                    && in_array((int) $game->opp_team_id, self::PLAYOFF_TEAM_IDS, true);
+                $playoffContext = $allContext + [
+                    'sameConf' => $ownConf !== ''
+                        && $this->normalizeConference($game->opp_conference_raw ?? '', $league) === $ownConf,
+                ];
+
+                $suAll = GameOutcome::straightUp($game);
+                if ($suAll === 'W' || $suAll === 'L') {
+                    $this->creditAll($suStats, $suAll === 'W' ? 'w' : 'l', $allContext);
+                    if ($isPlayoffFoe) {
+                        $this->creditPlayoff($suPlayoffStats, $suAll === 'W' ? 'w' : 'l', $playoffContext);
+                    }
+                }
+
+                // Over lands in w, under in l, so the pair reads overs-unders.
+                $ouAll = GameOutcome::overUnder($game);
+                if ($ouAll === 'O' || $ouAll === 'U') {
+                    $this->creditAll($ouStats, $ouAll === 'O' ? 'w' : 'l', $allContext);
+                    if ($isPlayoffFoe) {
+                        $this->creditPlayoff($ouPlayoffStats, $ouAll === 'O' ? 'w' : 'l', $playoffContext);
+                    }
+                }
+
                 // The same division splits decided two other ways. Each gets
                 // its own pass because a game can be an ATS push and still be
                 // won straight up or go over, so the block above - which only
@@ -249,10 +291,14 @@ class ComputeTeamSituationalRecords extends Command
             $records[] = array_merge(
                 ['conference' => $ownConf !== '' ? strtoupper($ownConf) : null],
                 ['wins' => $seasonWins, 'losses' => $seasonLosses],
+                $this->flattenPrefixed($suStats, 'su_'),
+                $this->flattenPrefixed($ouStats, 'ou_'),
                 $this->flattenConf($confStats),
                 $this->flattenSuConf($suConfStats),
                 $this->flattenOuConf($ouConfStats),
                 $this->flattenPlayoff($playoffStats),
+                $this->flattenPlayoffPrefixed($suPlayoffStats, 'su_playoff_'),
+                $this->flattenPlayoffPrefixed($ouPlayoffStats, 'ou_playoff_'),
                 ['team_id' => $teamId, 'league' => $league, 'created_at' => now(), 'updated_at' => now()],
                 $this->flatten($stats)
             );
@@ -267,10 +313,14 @@ class ComputeTeamSituationalRecords extends Command
             ['team_id', 'league'],
             array_merge(
                 array_keys($this->flatten($this->blankStats())),
+                array_keys($this->flattenPrefixed($this->blankStats(), 'su_')),
+                array_keys($this->flattenPrefixed($this->blankStats(), 'ou_')),
                 array_keys($this->flattenConf($this->blankConfStats())),
                 array_keys($this->flattenSuConf($this->blankConfStats())),
                 array_keys($this->flattenOuConf($this->blankConfStats())),
                 array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
+                array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'su_playoff_')),
+                array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'ou_playoff_')),
                 ['conference', 'wins', 'losses', 'updated_at']
             )
         );
@@ -352,6 +402,74 @@ class ComputeTeamSituationalRecords extends Command
         }
 
         return $flat;
+    }
+
+    /** The 18 all-foes categories under a column prefix ('su_' or 'ou_'). */
+    private function flattenPrefixed(array $stats, string $prefix): array
+    {
+        $flat = [];
+        foreach ($stats as $category => $counts) {
+            $flat["{$prefix}{$category}_w"] = $counts['w'];
+            $flat["{$prefix}{$category}_l"] = $counts['l'];
+        }
+
+        return $flat;
+    }
+
+    /**
+     * Credit one game to the 18 all-foes buckets.
+     *
+     * The ATS pass does this inline because it also feeds the division and
+     * playoff boxes off the same branch. SU and OU only need these 18, and
+     * they must group a game exactly as ATS does or the three tabs would
+     * disagree about which bucket a game belongs in.
+     *
+     * @param  array<string,array{w:int,l:int}>  $stats
+     * @param  array{isNeutral:bool,isHome:bool,isFav:bool,prevSu:?string,prevSite:?string,foePrevSu:?string,revenge:bool}  $context
+     */
+    private function creditAll(array &$stats, string $key, array $context): void
+    {
+        $isNeutral = $context['isNeutral'];
+        $isHome = $context['isHome'];
+        $isFav = $context['isFav'];
+        $isAway = ! $isNeutral && ! $isHome;
+
+        if ($isNeutral) {
+            $stats[$isFav ? 'nfav' : 'ndog'][$key]++;
+        } elseif ($isHome) {
+            $stats['home'][$key]++;
+            $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
+        } else {
+            $stats['away'][$key]++;
+            $stats[$isFav ? 'afav' : 'adog'][$key]++;
+        }
+
+        if ($context['prevSu'] === 'W') {
+            $stats['offwin'][$key]++;
+        } elseif ($context['prevSu'] === 'L') {
+            $stats['offloss'][$key]++;
+        }
+
+        $transition = match (true) {
+            $isHome && $context['prevSite'] === 'A'  => 'hmoffaway',
+            $isAway && $context['prevSite'] === 'H'  => 'awoffhome',
+            $isHome && $context['prevSite'] === 'H'  => 'bbhome',
+            $isAway && $context['prevSite'] === 'A'  => 'bbaway',
+            default => null,
+        };
+        if ($transition !== null) {
+            $stats[$transition][$key]++;
+        }
+
+        if ($context['foePrevSu'] === 'W') {
+            $stats['foeoffwin'][$key]++;
+        } elseif ($context['foePrevSu'] === 'L') {
+            $stats['foeoffloss'][$key]++;
+        }
+
+        if ($context['revenge']) {
+            $stats[($isHome || $isNeutral) ? 'hrvng' : 'arvng'][$key]++;
+        }
     }
 
     /**
@@ -448,6 +566,57 @@ class ComputeTeamSituationalRecords extends Command
         $categories = ['home', 'hfav', 'hdog', 'hrvng', 'away', 'afav', 'adog', 'arvng', 'offwin', 'offloss', 'vsconf', 'nonconf'];
 
         return array_fill_keys($categories, ['w' => 0, 'l' => 0]);
+    }
+
+    /** The 12 playoff categories under a column prefix. */
+    private function flattenPlayoffPrefixed(array $stats, string $prefix): array
+    {
+        $flat = [];
+        foreach ($stats as $category => $counts) {
+            $flat["{$prefix}{$category}_w"] = $counts['w'];
+            $flat["{$prefix}{$category}_l"] = $counts['l'];
+        }
+
+        return $flat;
+    }
+
+    /**
+     * Credit one game against a 2014 playoff team to the 12 playoff buckets.
+     *
+     * Mirrors the ATS playoff branch exactly, including the two quirks it has:
+     * a neutral-site game lands in no site bucket at all, and its revenge
+     * result is filed under hrvng rather than arvng.
+     *
+     * @param  array<string,array{w:int,l:int}>  $stats
+     * @param  array{isNeutral:bool,isHome:bool,isFav:bool,prevSu:?string,revenge:bool,sameConf:bool}  $context
+     */
+    private function creditPlayoff(array &$stats, string $key, array $context): void
+    {
+        $isNeutral = $context['isNeutral'];
+        $isHome = $context['isHome'];
+        $isFav = $context['isFav'];
+
+        if (! $isNeutral) {
+            if ($isHome) {
+                $stats['home'][$key]++;
+                $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
+            } else {
+                $stats['away'][$key]++;
+                $stats[$isFav ? 'afav' : 'adog'][$key]++;
+            }
+        }
+
+        $stats[$context['sameConf'] ? 'vsconf' : 'nonconf'][$key]++;
+
+        if ($context['prevSu'] === 'W') {
+            $stats['offwin'][$key]++;
+        } elseif ($context['prevSu'] === 'L') {
+            $stats['offloss'][$key]++;
+        }
+
+        if ($context['revenge']) {
+            $stats[($isHome || $isNeutral) ? 'hrvng' : 'arvng'][$key]++;
+        }
     }
 
     private function flattenPlayoff(array $stats): array

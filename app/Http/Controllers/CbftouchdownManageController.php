@@ -1320,9 +1320,28 @@ $teamStats[$teamName] = $baseQuery
 
     public function atsResultsIndex()
     {
-        $rows = $this->atsResultsRows();
+        return view('auth.admin.cfb-ats-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'ats',
+        ]);
+    }
 
-        return view('auth.admin.cfb-ats-results', compact('rows'));
+    /** The same all-foes splits won on the scoreline rather than the spread. */
+    public function suResultsIndex()
+    {
+        return view('auth.admin.cfb-ats-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'su',
+        ]);
+    }
+
+    /** Overs and unders against the posted total; a push counts in neither. */
+    public function ouResultsIndex()
+    {
+        return view('auth.admin.cfb-ats-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'ou',
+        ]);
     }
 
     public function atsConfResultsIndex()
@@ -1357,24 +1376,63 @@ $teamStats[$teamName] = $baseQuery
 
     public function atsPlayoffResultsIndex()
     {
-        $rows = $this->atsResultsRows();
+        return view('auth.admin.cfb-ats-playoff-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'ats',
+        ]);
+    }
 
-        return view('auth.admin.cfb-ats-playoff-results', compact('rows'));
+    /** The same playoff splits won on the scoreline rather than the spread. */
+    public function suPlayoffResultsIndex()
+    {
+        return view('auth.admin.cfb-ats-playoff-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'su',
+        ]);
+    }
+
+    /** Overs and unders against the posted total; a push counts in neither. */
+    public function ouPlayoffResultsIndex()
+    {
+        return view('auth.admin.cfb-ats-playoff-results', [
+            'rows' => $this->atsResultsRows(),
+            'mode' => 'ou',
+        ]);
     }
 
     public function atsResultsUpdate(Request $request)
     {
+        return $this->storeAtsResults($request, '', 'ATS');
+    }
+
+    public function suResultsUpdate(Request $request)
+    {
+        return $this->storeAtsResults($request, 'su_', 'SU');
+    }
+
+    public function ouResultsUpdate(Request $request)
+    {
+        return $this->storeAtsResults($request, 'ou_', 'OU');
+    }
+
+    /**
+     * Write one team's all-foes row for whichever of the three the caller
+     * means. Mirrors storeConfResults: the three differ only in the column
+     * prefix, so they share this rather than keeping three copies.
+     */
+    private function storeAtsResults(Request $request, string $prefix, string $label)
+    {
         $rules = ['team_id' => 'required|integer'];
         foreach (self::ATS_CATEGORIES as $cat) {
-            $rules["{$cat}_w"] = 'required|integer|min:0';
-            $rules["{$cat}_l"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_w"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_l"] = 'required|integer|min:0';
         }
         $request->validate($rules);
 
         $values = ['updated_at' => now()];
         foreach (self::ATS_CATEGORIES as $cat) {
-            $values["{$cat}_w"] = $request->input("{$cat}_w");
-            $values["{$cat}_l"] = $request->input("{$cat}_l");
+            $values["{$prefix}{$cat}_w"] = $request->input("{$prefix}{$cat}_w");
+            $values["{$prefix}{$cat}_l"] = $request->input("{$prefix}{$cat}_l");
         }
 
         DB::table('team_situational_records')->updateOrInsert(
@@ -1382,11 +1440,13 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
+        $message = "{$label} results updated successfully!";
+
         if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
-            return response()->json(['success' => true, 'message' => 'ATS results updated successfully!']);
+            return response()->json(['success' => true, 'message' => $message]);
         }
 
-        return redirect()->back()->with('success', 'ATS results updated successfully!');
+        return redirect()->back()->with('success', $message);
     }
 
     /**
@@ -1467,17 +1527,36 @@ $teamStats[$teamName] = $baseQuery
      */
     public function atsPlayoffResultsUpdate(Request $request)
     {
+        return $this->storePlayoffResults($request, 'playoff_', 'ATS');
+    }
+
+    public function suPlayoffResultsUpdate(Request $request)
+    {
+        return $this->storePlayoffResults($request, 'su_playoff_', 'SU');
+    }
+
+    public function ouPlayoffResultsUpdate(Request $request)
+    {
+        return $this->storePlayoffResults($request, 'ou_playoff_', 'OU');
+    }
+
+    /**
+     * Write one team's playoff-teams row for whichever of the three the caller
+     * means. Same shape as storeConfResults and storeAtsResults.
+     */
+    private function storePlayoffResults(Request $request, string $prefix, string $label)
+    {
         $rules = ['team_id' => 'required|integer'];
         foreach (self::ATS_PLAYOFF_CATEGORIES as $cat) {
-            $rules["playoff_{$cat}_w"] = 'required|integer|min:0';
-            $rules["playoff_{$cat}_l"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_w"] = 'required|integer|min:0';
+            $rules["{$prefix}{$cat}_l"] = 'required|integer|min:0';
         }
         $request->validate($rules);
 
         $values = ['updated_at' => now()];
         foreach (self::ATS_PLAYOFF_CATEGORIES as $cat) {
-            $values["playoff_{$cat}_w"] = $request->input("playoff_{$cat}_w");
-            $values["playoff_{$cat}_l"] = $request->input("playoff_{$cat}_l");
+            $values["{$prefix}{$cat}_w"] = $request->input("{$prefix}{$cat}_w");
+            $values["{$prefix}{$cat}_l"] = $request->input("{$prefix}{$cat}_l");
         }
 
         DB::table('team_situational_records')->updateOrInsert(
@@ -1485,11 +1564,13 @@ $teamStats[$teamName] = $baseQuery
             $values
         );
 
+        $message = "Playoff Teams {$label} results updated successfully!";
+
         if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
-            return response()->json(['success' => true, 'message' => 'Playoff Teams ATS results updated successfully!']);
+            return response()->json(['success' => true, 'message' => $message]);
         }
 
-        return redirect()->back()->with('success', 'Playoff Teams ATS results updated successfully!');
+        return redirect()->back()->with('success', $message);
     }
 
     public function headerStatsIndex()

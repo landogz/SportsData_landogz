@@ -2115,7 +2115,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=6"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=9"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=20"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=2"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/rvng-lock.js') }}?v=2"></script>

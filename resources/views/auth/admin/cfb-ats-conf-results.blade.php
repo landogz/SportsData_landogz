@@ -20,13 +20,17 @@
         background: #fff;
         border-radius: 10px;
         box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-        overflow-x: auto;
+        /* The sticky header needs a scroll container to stick inside. With only
+           overflow-x set, overflow-y computed to auto but the wrapper had no
+           height, so the page scrolled instead and top:0 never engaged. */
+        overflow: auto;
+        max-height: calc(100vh - 210px);
         padding: 1rem;
     }
     table.ats-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; white-space: nowrap; }
     table.ats-table thead th {
         background: #1a1a2e; color: #fff; padding: 8px 6px; text-align: center;
-        position: sticky; top: 0;
+        position: sticky; top: 0; z-index: 3;
     }
     table.ats-table td { padding: 4px 3px; text-align: center; border-bottom: 1px solid #eee; }
     table.ats-table tbody tr:nth-child(even) { background: #f6f7f9; }

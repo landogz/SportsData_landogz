@@ -1107,7 +1107,7 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
 </script>
 <script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=2"></script>
 <script src="{{ asset('js/modules/nfl-touchdown/division-nav.js') }}?v=1"></script>
-<script src="{{ asset('js/modules/nfl-touchdown/page-mode.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/nfl-touchdown/page-mode.js') }}?v=2"></script>
 
 {{--
   Live data watch.
