@@ -6,6 +6,14 @@ use Illuminate\Http\Request;
 define('LARAVEL_START', microtime(true));
 
 /*
+| Laravel 8 on PHP 8.4: vendor packages emit E_DEPRECATED notices while the
+| autoloader loads, before the framework's error handler is registered, which
+| dumps them straight into the response. Silence deprecations here.
+*/
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+ini_set('display_errors', '0');
+
+/*
 |--------------------------------------------------------------------------
 | Check If The Application Is Under Maintenance
 |--------------------------------------------------------------------------

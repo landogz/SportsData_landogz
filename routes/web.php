@@ -760,6 +760,12 @@ Route::get('/cfb-ats-results', [CbftouchdownManageController::class, 'atsResults
 Route::get('/cfb-ats-results-conference', [CbftouchdownManageController::class, 'atsConfResultsIndex'])->name('cfbAtsResults.confIndex')->middleware('auth');
 Route::get('/cfb-ats-results-playoff', [CbftouchdownManageController::class, 'atsPlayoffResultsIndex'])->name('cfbAtsResults.playoffIndex')->middleware('auth');
 Route::post('/cfb-ats-results/update', [CbftouchdownManageController::class, 'atsResultsUpdate'])->name('cfbAtsResults.update')->middleware('auth');
+// Same all-foes screen decided straight up and on the total, mirroring the
+// three conference routes below.
+Route::get('/cfb-su-results', [CbftouchdownManageController::class, 'suResultsIndex'])->name('cfbSuResults')->middleware('auth');
+Route::post('/cfb-su-results/update', [CbftouchdownManageController::class, 'suResultsUpdate'])->name('cfbSuResults.update')->middleware('auth');
+Route::get('/cfb-ou-results', [CbftouchdownManageController::class, 'ouResultsIndex'])->name('cfbOuResults')->middleware('auth');
+Route::post('/cfb-ou-results/update', [CbftouchdownManageController::class, 'ouResultsUpdate'])->name('cfbOuResults.update')->middleware('auth');
 Route::post('/cfb-ats-results/reset-to-auto', [CbftouchdownManageController::class, 'atsResultsResetToAuto'])->name('cfbAtsResults.resetToAuto')->middleware('auth');
 Route::post('/cfb-ats-results/conf-update', [CbftouchdownManageController::class, 'atsConfResultsUpdate'])->name('cfbAtsResults.confUpdate')->middleware('auth');
 Route::get('/cfb-su-results-conference', [CbftouchdownManageController::class, 'suConfResultsIndex'])->name('cfbSuResults.confIndex')->middleware('auth');
@@ -767,6 +773,11 @@ Route::post('/cfb-su-results/conf-update', [CbftouchdownManageController::class,
 Route::get('/cfb-ou-results-conference', [CbftouchdownManageController::class, 'ouConfResultsIndex'])->name('cfbOuResults.confIndex')->middleware('auth');
 Route::post('/cfb-ou-results/conf-update', [CbftouchdownManageController::class, 'ouConfResultsUpdate'])->name('cfbOuResults.confUpdate')->middleware('auth');
 Route::post('/cfb-ats-results/playoff-update', [CbftouchdownManageController::class, 'atsPlayoffResultsUpdate'])->name('cfbAtsResults.playoffUpdate')->middleware('auth');
+// The playoff-teams screen decided straight up and on the total.
+Route::get('/cfb-su-results-playoff', [CbftouchdownManageController::class, 'suPlayoffResultsIndex'])->name('cfbSuResults.playoffIndex')->middleware('auth');
+Route::post('/cfb-su-results/playoff-update', [CbftouchdownManageController::class, 'suPlayoffResultsUpdate'])->name('cfbSuResults.playoffUpdate')->middleware('auth');
+Route::get('/cfb-ou-results-playoff', [CbftouchdownManageController::class, 'ouPlayoffResultsIndex'])->name('cfbOuResults.playoffIndex')->middleware('auth');
+Route::post('/cfb-ou-results/playoff-update', [CbftouchdownManageController::class, 'ouPlayoffResultsUpdate'])->name('cfbOuResults.playoffUpdate')->middleware('auth');
 Route::get('/cfb-header-stats', [CbftouchdownManageController::class, 'headerStatsIndex'])->name('cfbHeaderStats')->middleware('auth');
 Route::post('/cfb-header-stats/update', [CbftouchdownManageController::class, 'headerStatsUpdate'])->name('cfbHeaderStats.update')->middleware('auth');
 Route::get('/cfb-q3-header', [CbftouchdownManageController::class, 'q3HeaderIndex'])->name('cfbQ3Header')->middleware('auth');
