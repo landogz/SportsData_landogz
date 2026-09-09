@@ -210,10 +210,10 @@ class HomeController extends Controller
 // instead of comparing.
 $fourcoreCombined = app(FourCoreService::class)->combined();
 
-$fourcorewinCount = $fourcoreCombined['win'];
-$fourcorelossCount = $fourcoreCombined['loss'];
-$fourcoreprofit = $fourcoreCombined['profit_display'];
-$fourcorerecordDate = (string) $fourcoreCombined['season'];
+$fourcorewinCount = (int) ($fourcoreCombined['win'] ?? 0);
+$fourcorelossCount = (int) ($fourcoreCombined['loss'] ?? 0);
+$fourcoreprofit = (string) ($fourcoreCombined['profit_display'] ?? '0');
+$fourcorerecordDate = (string) ($fourcoreCombined['season'] ?? app(FourCoreService::class)->displaySeason());
 
     // Format the date to 'mm/dd'
     $formattedRecordDate = $recordDate->format('m/d');

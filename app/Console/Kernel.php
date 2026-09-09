@@ -102,8 +102,13 @@ class Kernel extends ConsoleKernel
         $schedule->command('mlb:sync-odds-table-lines')
             ->everyTenMinutes()
             ->runInBackground();
-        //testsss
-        //
+
+        // Four Core calendar-year reset (1/1–12/31 ET). Archives prior live
+        // season and opens the clock year at 0-0 without waiting on traffic.
+        $schedule->command('fourcore:ensure-calendar-season')
+            ->dailyAt('00:05')
+            ->timezone('America/New_York')
+            ->runInBackground();
     }
 
     /**
