@@ -16,18 +16,29 @@ use Illuminate\Support\Facades\DB;
  * Favorite/Dog (F/D) and result (W/L/P/T) come from the last two letters.
  * Rows with malformed roles (~1.5%) are skipped.
  *
- * No team is exempt. This used to skip any team carrying is_manual on
- * team_situational_records, so one hand-edit froze that team's numbers for
- * good - and because the flag covers the whole row, editing the division page
- * also froze the All Foes page and the team's 2026 card boxes. Worse, a frozen
- * team silently kept stale figures through every later correction to the role
- * codes these counts are built from. The counts are derived data: the games
- * decide them, so the recompute now always wins and an edit made here lasts
- * until the next run.
+ * A hand edit is a starting point, not a freeze. Saving one on an admin screen
+ * stamps baseline_through on the row; from then on this command stops deriving
+ * that team from zero and instead credits only the games played after that
+ * moment on top of the figures already there. Edit a team to 40-10 and the next
+ * home win makes it 41-10, not whatever the games alone would say.
+ *
+ * This is not the old is_manual skip, which froze a team outright: one edit
+ * held that team's numbers for good, the flag covered the whole row so editing
+ * the division page also froze All Foes and the card boxes, and the team then
+ * sat on stale figures through every later correction to its role codes. Here
+ * the counts keep moving with the results; only the starting point is given.
+ *
+ * Two things follow from that. A team nobody has edited still rebuilds from the
+ * games every run, so corrections reach it as they always did - this command
+ * never creates a baseline, it only advances one an edit put there. And a
+ * correction to a game sitting behind somebody's baseline will not reach them,
+ * which is what --rebuild is for: it ignores every baseline and derives the lot
+ * again, at the cost of discarding the edits.
  */
 class ComputeTeamSituationalRecords extends Command
 {
-    protected $signature = 'compute:situational-records';
+    protected $signature = 'compute:situational-records
+                            {--rebuild : Ignore every baseline and derive all counts from the games again}';
 
     protected $description = 'Precompute per-team situational ATS splits (Home/Away/Fav/Dog/OffWin/FOE/Revenge)';
 
@@ -47,13 +58,13 @@ class ComputeTeamSituationalRecords extends Command
     public function handle(): int
     {
         foreach (self::LEAGUES as $league) {
-            $this->computeForLeague($league);
+            $this->computeForLeague($league, (bool) $this->option('rebuild'));
         }
 
         return 0;
     }
 
-    private function computeForLeague(int $league): void
+    private function computeForLeague(int $league, bool $rebuild = false): void
     {
         $rows = DB::table('upcoming_events as ue1')
             ->leftJoin('upcoming_events as ue2', function ($join) {
@@ -87,18 +98,30 @@ class ComputeTeamSituationalRecords extends Command
         $gamesByTeam = $rows->groupBy('team_id')
             ->map(fn ($games) => $games->sortBy('game_date')->values());
 
+        // Rows carrying a baseline are not rebuilt from zero: the numbers they
+        // already hold were put there by hand and stand as given, so only the
+        // games played after that date get added on top.
+        $baselines = $rebuild ? collect() : DB::table('team_situational_records')
+            ->where('league', $league)
+            ->whereNotNull('baseline_through')
+            ->get()
+            ->keyBy('team_id');
+
         $records = [];
 
         foreach ($gamesByTeam as $teamId => $games) {
-            $stats = $this->blankStats();
-            $suStats = $this->blankStats();
-            $ouStats = $this->blankStats();
-            $confStats = $this->blankConfStats();
-            $suConfStats = $this->blankConfStats();
-            $ouConfStats = $this->blankConfStats();
-            $playoffStats = $this->blankPlayoffStats();
-            $suPlayoffStats = $this->blankPlayoffStats();
-            $ouPlayoffStats = $this->blankPlayoffStats();
+            $base = $baselines[$teamId] ?? null;
+            $baselineThrough = $base?->baseline_through;
+            $creditedThrough = $baselineThrough;
+            $stats = $this->seed($base, '', $this->blankStats());
+            $suStats = $this->seed($base, 'su_', $this->blankStats());
+            $ouStats = $this->seed($base, 'ou_', $this->blankStats());
+            $confStats = $this->seed($base, 'conf_', $this->blankConfStats());
+            $suConfStats = $this->seed($base, 'su_conf_', $this->blankConfStats());
+            $ouConfStats = $this->seed($base, 'ou_conf_', $this->blankConfStats());
+            $playoffStats = $this->seed($base, 'playoff_', $this->blankPlayoffStats());
+            $suPlayoffStats = $this->seed($base, 'su_playoff_', $this->blankPlayoffStats());
+            $ouPlayoffStats = $this->seed($base, 'ou_playoff_', $this->blankPlayoffStats());
             $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '', $league);
             $prevSu = null;
             $prevSite = null; // 'H', 'A', or 'N'
@@ -120,6 +143,23 @@ class ComputeTeamSituationalRecords extends Command
                         $prevSite = str_starts_with(trim((string) $game->team_name), '@') ? 'A' : 'H';
                     }
                     continue;
+                }
+
+                // Games at or before the baseline are already counted in the
+                // figures we seeded from the row, so they are walked for their
+                // context but never credited again - crediting them would
+                // double every split the moment somebody saves an edit.
+                if ($baselineThrough !== null && $game->game_date <= $baselineThrough) {
+                    if ($hasResult) {
+                        $prevSu = trim((string) $game->su);
+                        $prevSite = $parsed['site'];
+                    }
+
+                    continue;
+                }
+
+                if ($hasResult && $baselineThrough !== null) {
+                    $creditedThrough = $game->game_date;
                 }
 
                 $site = $parsed['site']; // H, A, or N
@@ -299,7 +339,8 @@ class ComputeTeamSituationalRecords extends Command
                 $this->flattenPlayoff($playoffStats),
                 $this->flattenPlayoffPrefixed($suPlayoffStats, 'su_playoff_'),
                 $this->flattenPlayoffPrefixed($ouPlayoffStats, 'ou_playoff_'),
-                ['team_id' => $teamId, 'league' => $league, 'created_at' => now(), 'updated_at' => now()],
+                ['team_id' => $teamId, 'league' => $league, 'baseline_through' => $creditedThrough,
+                    'created_at' => now(), 'updated_at' => now()],
                 $this->flatten($stats)
             );
         }
@@ -321,7 +362,7 @@ class ComputeTeamSituationalRecords extends Command
                 array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
                 array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'su_playoff_')),
                 array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'ou_playoff_')),
-                ['conference', 'wins', 'losses', 'updated_at']
+                ['conference', 'wins', 'losses', 'baseline_through', 'updated_at']
             )
         );
 
@@ -391,6 +432,29 @@ class ComputeTeamSituationalRecords extends Command
         $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway'];
 
         return array_fill_keys($categories, ['w' => 0, 'l' => 0]);
+    }
+
+    /**
+     * Start a group's tally from what the row already holds.
+     *
+     * Only rows carrying a baseline arrive here with anything; for everyone
+     * else $row is null and the group starts at zero, which is how every team
+     * behaved before edits could be kept.
+     */
+    private function seed(?object $row, string $prefix, array $blank): array
+    {
+        if ($row === null) {
+            return $blank;
+        }
+
+        foreach ($blank as $category => $counts) {
+            $blank[$category] = [
+                'w' => (int) ($row->{"{$prefix}{$category}_w"} ?? 0),
+                'l' => (int) ($row->{"{$prefix}{$category}_l"} ?? 0),
+            ];
+        }
+
+        return $blank;
     }
 
     private function flatten(array $stats): array

@@ -1441,6 +1441,24 @@ $teamStats[$teamName] = $baseQuery
         ]);
     }
 
+
+    /**
+     * The last completed game already reflected in a team's stored counts.
+     *
+     * Saving an edit stamps this on the row, which tells
+     * compute:situational-records to treat the figures as given and add only
+     * the games played after it. Without the stamp the next run would rebuild
+     * the team from the games and the edit would be gone.
+     */
+    private function baselineThrough(int $teamId, int $league): ?string
+    {
+        return DB::table('upcoming_events')
+            ->where('team_id', $teamId)
+            ->where('league', $league)
+            ->where('su', '!=', '')
+            ->max('game_date');
+    }
+
     public function nflOuDivResultsUpdate(Request $request)
     {
         $rules = ['team_id' => 'required|integer', 'conference' => 'nullable|string|max:60'];
@@ -1450,7 +1468,8 @@ $teamStats[$teamName] = $baseQuery
         }
         $request->validate($rules);
 
-        $values = ['conference' => $request->input('conference'), 'updated_at' => now()];
+        $values = ['conference' => $request->input('conference'), 'updated_at' => now(),
+            'baseline_through' => $this->baselineThrough((int) $request->team_id, 1)];
         foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
             $values["ou_conf_{$cat}_w"] = $request->input("ou_conf_{$cat}_w");
             $values["ou_conf_{$cat}_l"] = $request->input("ou_conf_{$cat}_l");
@@ -1502,7 +1521,8 @@ $teamStats[$teamName] = $baseQuery
         }
         $request->validate($rules);
 
-        $values = ['conference' => $request->input('conference'), 'updated_at' => now()];
+        $values = ['conference' => $request->input('conference'), 'updated_at' => now(),
+            'baseline_through' => $this->baselineThrough((int) $request->team_id, 1)];
         foreach (self::NFL_SU_DIV_CATEGORIES as $cat) {
             $values["su_conf_{$cat}_w"] = $request->input("su_conf_{$cat}_w");
             $values["su_conf_{$cat}_l"] = $request->input("su_conf_{$cat}_l");
@@ -1555,7 +1575,8 @@ $teamStats[$teamName] = $baseQuery
         }
         $request->validate($rules);
 
-        $values = ['updated_at' => now()];
+        $values = ['updated_at' => now(),
+            'baseline_through' => $this->baselineThrough((int) $request->team_id, 1)];
         foreach (self::NFL_ATS_CATEGORIES as $cat) {
             $values["{$prefix}{$cat}_w"] = $request->input("{$prefix}{$cat}_w");
             $values["{$prefix}{$cat}_l"] = $request->input("{$prefix}{$cat}_l");
@@ -1581,7 +1602,7 @@ $teamStats[$teamName] = $baseQuery
         DB::table('team_situational_records')
             ->where('team_id', $request->team_id)
             ->where('league', 1)
-            ->update(['is_manual' => false, 'updated_at' => now()]);
+            ->update(['is_manual' => false, 'baseline_through' => null, 'updated_at' => now()]);
 
         if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
             return response()->json(['success' => true, 'message' => 'Reverted to automated computation.']);
@@ -1598,7 +1619,8 @@ $teamStats[$teamName] = $baseQuery
         }
         $request->validate($rules);
 
-        $values = ['conference' => $request->input('conference'), 'updated_at' => now()];
+        $values = ['conference' => $request->input('conference'), 'updated_at' => now(),
+            'baseline_through' => $this->baselineThrough((int) $request->team_id, 1)];
         foreach (self::NFL_ATS_DIV_CATEGORIES as $cat) {
             $values["conf_{$cat}_w"] = $request->input("conf_{$cat}_w");
             $values["conf_{$cat}_l"] = $request->input("conf_{$cat}_l");
