@@ -171,9 +171,13 @@ class ImportFourCoreTrends extends Command
             }
 
             // Strip the next record's date off this record's result string.
-            if (preg_match('#^(.*?)(\d{1,2}/\d{1,2}/\d{2})$#', $record['result_string'], $m)) {
-                $record['result_string'] = $m[1];
-            }
+            // In the original export the two are glued together; in a
+            // newline-delimited one they are separated by the line break, so
+            // the whitespace has to come off too - a `.*?` never crosses \n
+            // and used to leave "W|L\n9/12/26" sitting in the column.
+            $record['result_string'] = trim(preg_replace(
+                '#\s*\d{1,2}/\d{1,2}/\d{2}\s*$#', '', $record['result_string']
+            ));
 
             $records[] = $record;
         }
@@ -208,12 +212,59 @@ class ImportFourCoreTrends extends Command
         return $value === '' ? null : $value;
     }
 
+    /**
+     * Export spellings that normalizeName() cannot reach on its own.
+     *
+     * The 4 Core feed abbreviates compass points and drops the qualifier the
+     * teams table keeps ("CINCINNATI" vs "Cincinnati U"), so 35 of the 142
+     * CFB teams resolved to no team_id at all. Keys are already normalized.
+     */
+    private const NAME_ALIASES = [
+        'boston coll' => 'boston college',
+        'buffalo' => 'buffalo u',
+        'c florida' => 'central florida',
+        'c michigan' => 'central michigan',
+        'cincinnati' => 'cincinnati u',
+        'e carolina' => 'east carolina',
+        'e michigan' => 'eastern michigan',
+        'florida atl' => 'florida atlantic',
+        'geo southern' => 'georgia southern',
+        'georgia tech' => 'ga tech',
+        'j madison' => 'james madison',
+        'la lafayette' => 'louisiana',
+        'la monroe' => 'ul monroe',
+        'la tech' => 'louisiana tech',
+        'miami fla' => 'miami florida',
+        'miami oh' => 'miami ohio',
+        'mid tennessee state' => 'middle tenn state',
+        'minnesota' => 'minnesota u',
+        'n carolina' => 'north carolina',
+        'n dakota state' => 'no dakota state',
+        'n illinois' => 'no illinois',
+        'n iowa' => 'northern iowa',
+        'n texas' => 'north texas',
+        'nc a&t' => 'n carolina a & t',
+        'ohio u' => 'ohio',
+        'pittsburgh' => 'pittsburgh u',
+        's alabama' => 'south alabama',
+        's florida' => 'south florida',
+        's mississippi' => 'southern miss',
+        'tennessee' => 'tennessee u',
+        'texas el paso' => 'utep',
+        'texas san antonio' => 'tex san antonio',
+        'troy state' => 'troy',
+        'w kentucky' => 'western ky',
+        'w virginia' => 'west virginia',
+    ];
+
     private function normalizeName(?string $name): string
     {
         $name = strtolower(trim((string) $name));
         $name = str_replace(['.', "'", '-'], '', $name);
         $name = preg_replace('/\bst\b/', 'state', $name) ?? $name;
 
-        return preg_replace('/\s+/', ' ', $name) ?? $name;
+        $name = preg_replace('/\s+/', ' ', $name) ?? $name;
+
+        return self::NAME_ALIASES[$name] ?? $name;
     }
 }
