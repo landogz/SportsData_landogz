@@ -4,6 +4,8 @@ namespace App\Services\TwominutesMatrix;
 
 use App\Repositories\Twominutes4d\Twominutes4dRepository;
 use App\Services\MemberAccess\MemberAccessService;
+use App\Services\Twominutes4d\Twominutes4dConflictResolver;
+use App\Services\Twominutes4d\Twominutes4dLossBands;
 use App\Services\TwominutesComplex\TwominutesComplexPageService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +20,9 @@ class TwominutesMatrixPageService
         private TwominutesComplexPageService $complex,
         private Twominutes4dRepository $repository,
         private TwominutesMatrixLogoResolver $logos,
-        private MemberAccessService $memberAccess
+        private MemberAccessService $memberAccess,
+        private Twominutes4dLossBands $lossBands,
+        private Twominutes4dConflictResolver $conflictResolver
     ) {}
 
     public function build(?string $sport = null, ?string $gameDate = null, ?string $boardType = null): array
@@ -33,15 +37,27 @@ class TwominutesMatrixPageService
 
         $premium = is_array($page['premium'] ?? null) ? $page['premium'] : [];
         $isPaid = ! empty($page['access']['is_paid']) || ! empty($page['access']['is_member']);
-        $smoves = $this->groupSmoves($premium, $isPaid, $sport);
 
+        $conflictSlate = [];
+        if (! empty($page['game_date'])) {
+            $conflictSlate = $this->repository->conflictSlateRows(
+                $sport === 'all' ? null : $sport,
+                $page['game_date'],
+                4000,
+                $boardType
+            )->all();
+        }
+        $conflict = $this->conflictResolver->resolve($conflictSlate);
+
+        $smoves = $this->groupSmoves($premium, $isPaid, $sport, $conflict);
         $mainBoard = $this->buildMainBoard(
             $sport,
             $page['game_date'] ?? null,
             $isPaid,
-            $boardType
+            $boardType,
+            $conflict
         );
-        $matchups = $this->buildMatchups($sport, $page['game_date'] ?? null, $isPaid);
+        $matchups = $this->buildMatchups($sport, $page['game_date'] ?? null, $isPaid, $conflict);
 
         $access = is_array($page['access'] ?? null) ? $page['access'] : [];
         $access['can_overall_search'] = $this->canOverallSearch($isPaid);
@@ -66,6 +82,10 @@ class TwominutesMatrixPageService
             'smoves' => $smoves,
             'main_board' => $mainBoard,
             'matchups' => $matchups,
+            'conflict' => [
+                'games_count' => count($conflict['by_team'] ?? []),
+                'games' => count($conflict['games'] ?? []),
+            ],
             'matrix_meta' => [
                 'chrome' => 'mlb2026',
                 'note' => 'Matrix chrome board · data from 2MINS FROM 4D',
@@ -172,7 +192,7 @@ class TwominutesMatrixPageService
     /**
      * @return array<string, mixed>
      */
-    private function buildMainBoard(string $sport, ?string $gameDate, bool $isPaid, string $boardType = 'ats'): array
+    private function buildMainBoard(string $sport, ?string $gameDate, bool $isPaid, string $boardType = 'ats', array $conflict = []): array
     {
         $isMlb = $sport === 'mlb';
         $layout = $isMlb ? 'mlb' : 'universal';
@@ -184,12 +204,14 @@ class TwominutesMatrixPageService
                 'funnel_keys' => ['line', 'day_week', 'site_day', 'misc', 'mid_right', 'far_right'],
             ]
             : [
+                // Classic Excel lock (Marc): Team | MRT | One Loss | Two Loss | Type | The Good | Line | Avg Line | Avg LDiff | YTD | Play
                 'layout' => 'universal',
-                'headers' => ['MRT', 'One Loss', 'Two Loss', 'Type', 'The Good', 'YTD', 'Line', '+/-'],
-                'funnel_keys' => ['mrt', 'one_loss', 'two_loss', 'type', 'the_good', 'ytd', 'line'],
+                'headers' => ['MRT', 'One Loss', 'Two Loss', 'Type', 'The Good', 'Line', 'Avg Line', 'Avg LDiff', 'YTD', 'Play'],
+                'funnel_keys' => ['mrt', 'one_loss', 'two_loss', 'type', 'the_good', 'line', 'avg_line', 'avg_ld', 'ytd'],
             ];
 
         $emptyCounts = ['ats' => 0, 'ou' => 0, 'su' => 0];
+        $conflictByTeam = is_array($conflict['by_team'] ?? null) ? $conflict['by_team'] : [];
 
         if (! $gameDate) {
             return [
@@ -217,6 +239,16 @@ class TwominutesMatrixPageService
             if ($team === '') {
                 continue;
             }
+            $teamPlacement = (string) ($conflictByTeam[$team]['placement'] ?? '');
+            if ($teamPlacement === Twominutes4dConflictResolver::NULLIFIED) {
+                continue;
+            }
+            if (! $this->lossBands->rowVisibleOnBoard(
+                (string) ($row->streak ?? ''),
+                isset($row->qualify_bucket) ? (string) $row->qualify_bucket : null
+            )) {
+                continue;
+            }
             $key = $this->boardTypeKey((string) ($row->type ?? ''));
             if ($key !== null) {
                 $typeCounts[$key]++;
@@ -227,9 +259,32 @@ class TwominutesMatrixPageService
             $byTeam[$team][] = $row;
         }
 
+        $foeMap = $this->buildFoeMap($sport, array_keys($byTeam), $byTeam);
+
         $teams = [];
         foreach ($byTeam as $team => $list) {
-            $teams[] = $this->aggregateTeamRow($team, collect($list), $isMlb, $sport);
+            $agg = $this->aggregateTeamRow($team, collect($list), $isMlb, $sport, $foeMap[$team] ?? null);
+            $tag = $conflictByTeam[$team] ?? null;
+            if ($tag) {
+                $agg['placement'] = $tag['placement'] ?? null;
+                $agg['play_role'] = $tag['role'] ?? 'play_on';
+                if (($tag['placement'] ?? '') === Twominutes4dConflictResolver::CONFLICT
+                    || ($tag['placement'] ?? '') === Twominutes4dConflictResolver::SCHIZO
+                ) {
+                    $agg['row_class'] = 'row-grey';
+                    $agg['tone'] = 'conflict';
+                } elseif (($tag['placement'] ?? '') === Twominutes4dConflictResolver::TWO_POINT) {
+                    $agg['row_class'] = 'row-green';
+                    $agg['tone'] = 'elite';
+                }
+            }
+            // Marquee The Good from conflict row tags when available
+            $marqueeText = $this->marqueeRoleFromConflict($list, $conflict['by_uuid'] ?? []);
+            if ($marqueeText !== null) {
+                $agg['the_good'] = $marqueeText;
+                $agg['fold_stats'] = $this->foldStatsFromConflict($list, $conflict['by_uuid'] ?? []);
+            }
+            $teams[] = $agg;
         }
 
         usort($teams, static fn ($a, $b) => strcmp($a['team'], $b['team']));
@@ -248,6 +303,53 @@ class TwominutesMatrixPageService
             'side' => $boardType,
             'type_counts' => $typeCounts,
         ];
+    }
+
+    /**
+     * @param  list<mixed>  $list
+     * @param  array<string, array<string, mixed>>  $byUuid
+     */
+    private function marqueeRoleFromConflict(array $list, array $byUuid): ?string
+    {
+        foreach ($list as $row) {
+            $uuid = (string) ($row->uuid ?? '');
+            $tag = $byUuid[$uuid] ?? null;
+            if (! $tag || empty($tag['is_marquee'])) {
+                continue;
+            }
+            $role = trim((string) ($row->role ?? ''));
+            $streak = trim((string) ($row->streak ?? ''));
+            if ($role !== '' && strcasecmp($role, 'Currently') !== 0) {
+                return $role;
+            }
+
+            return $streak !== '' ? $streak : null;
+        }
+
+        return null;
+    }
+
+    /**
+     * @param  list<mixed>  $list
+     * @param  array<string, array<string, mixed>>  $byUuid
+     * @return list<array{streak:string,role:string}>
+     */
+    private function foldStatsFromConflict(array $list, array $byUuid): array
+    {
+        $fold = [];
+        foreach ($list as $row) {
+            $uuid = (string) ($row->uuid ?? '');
+            $tag = $byUuid[$uuid] ?? null;
+            if (! $tag || empty($tag['fold'])) {
+                continue;
+            }
+            $fold[] = [
+                'streak' => trim((string) ($row->streak ?? '')) ?: '—',
+                'role' => trim((string) ($row->role ?? '')) ?: '—',
+            ];
+        }
+
+        return $fold;
     }
 
     /**
@@ -310,9 +412,10 @@ class TwominutesMatrixPageService
 
     /**
      * @param  Collection<int, mixed>  $list
+     * @param  array{foe:?string,foe_logo_url:?string}|null  $foe
      * @return array<string, mixed>
      */
-    private function aggregateTeamRow(string $team, Collection $list, bool $isMlb, string $sport): array
+    private function aggregateTeamRow(string $team, Collection $list, bool $isMlb, string $sport, ?array $foe = null): array
     {
         $primary = $this->pickRow($list, 'Overall', 'Currently')
             ?? $this->pickRow($list, 'Overall')
@@ -328,6 +431,9 @@ class TwominutesMatrixPageService
             'team' => $team,
             'team_short' => Str::limit($team, 14, ''),
             'logo_url' => $logoUrl,
+            'play_logo_url' => $logoUrl,
+            'foe' => $foe['foe'] ?? null,
+            'foe_logo_url' => $foe['foe_logo_url'] ?? null,
             'rot' => $primary->rot ?? null,
             'line' => $line,
             'conviction' => $conviction,
@@ -375,9 +481,9 @@ class TwominutesMatrixPageService
         $canonical = trim($canonical) !== '' ? trim($canonical) : '—';
 
         return array_merge($base, [
-            'mrt' => $this->nz($best->mrt ?? null),
-            'one_loss' => $this->nz($best->loss_1 ?? null),
-            'two_loss' => $this->nz($best->loss_2 ?? null),
+            'mrt' => $this->lossBands->displayMrt(isset($best->mrt) ? (string) $best->mrt : null),
+            'one_loss' => $this->lossBands->displayOneLoss(isset($best->loss_1) ? (string) $best->loss_1 : null),
+            'two_loss' => $this->lossBands->displayTwoLoss(isset($best->loss_2) ? (string) $best->loss_2 : null),
             'type' => $this->displayTypeLabel((string) ($best->type ?? '')),
             'type_raw' => $this->nz($best->type ?? null),
             'the_good' => $canonical,
@@ -386,9 +492,40 @@ class TwominutesMatrixPageService
             'day_week' => $this->displayStreak($best),
             'site_day' => '—',
             'misc' => $canonical,
-            'mid_right' => $this->nz($best->mrt ?? null),
-            'far_right' => $this->nz($best->streak ?? null),
+            'mid_right' => $this->lossBands->displayMrt(isset($best->mrt) ? (string) $best->mrt : null),
+            'far_right' => $this->nz($best->this_year ?? null),
         ]);
+    }
+
+    /**
+     * @param  list<string>  $teams
+     * @param  array<string, list<mixed>>  $byTeam
+     * @return array<string, array{foe:?string,foe_logo_url:?string}>
+     */
+    private function buildFoeMap(string $sport, array $teams, array $byTeam): array
+    {
+        $teamMeta = [];
+        foreach ($teams as $team) {
+            $first = $byTeam[$team][0] ?? null;
+            $rot = (int) ($first->rot ?? 0);
+            $teamMeta[$team] = ['agg' => ['rot' => $rot]];
+        }
+        $pairs = $this->pairTeams($teams, $teamMeta);
+        $map = [];
+        foreach ($pairs as $pair) {
+            $a = strtoupper((string) $pair[0]);
+            $b = strtoupper((string) $pair[1]);
+            $map[$a] = [
+                'foe' => $b,
+                'foe_logo_url' => $this->logos->url($sport, $b),
+            ];
+            $map[$b] = [
+                'foe' => $a,
+                'foe_logo_url' => $this->logos->url($sport, $a),
+            ];
+        }
+
+        return $map;
     }
 
     /**
@@ -420,11 +557,13 @@ class TwominutesMatrixPageService
      *
      * @return array{cards:list,count:int}
      */
-    private function buildMatchups(string $sport, ?string $gameDate, bool $isPaid): array
+    private function buildMatchups(string $sport, ?string $gameDate, bool $isPaid, array $conflict = []): array
     {
         if (! $gameDate) {
             return ['cards' => [], 'count' => 0];
         }
+
+        $conflictByTeam = is_array($conflict['by_team'] ?? null) ? $conflict['by_team'] : [];
 
         $rows = $this->repository->premiumBoardRows(
             $sport === 'all' ? null : $sport,
@@ -438,6 +577,9 @@ class TwominutesMatrixPageService
             if ($team === '') {
                 continue;
             }
+            if (($conflictByTeam[$team]['placement'] ?? '') === Twominutes4dConflictResolver::NULLIFIED) {
+                continue;
+            }
             $byTeam[$team][] = $row;
         }
 
@@ -448,6 +590,8 @@ class TwominutesMatrixPageService
             $teamMeta[$team] = [
                 'agg' => $agg,
                 'rows' => $col,
+                'placement' => $conflictByTeam[$team]['placement'] ?? null,
+                'play_role' => $conflictByTeam[$team]['role'] ?? 'play_on',
             ];
         }
 
@@ -534,12 +678,34 @@ class TwominutesMatrixPageService
         $homeActives = $this->activeSingularities($home['rows'], $sport);
         $collision = $this->collisionLabels($awayActives, $homeActives);
 
+        $awayPlacement = (string) ($away['placement'] ?? '');
+        $homePlacement = (string) ($home['placement'] ?? '');
+        $badge = null;
+        if ($awayPlacement === Twominutes4dConflictResolver::CONFLICT
+            || $homePlacement === Twominutes4dConflictResolver::CONFLICT
+            || $awayPlacement === Twominutes4dConflictResolver::SCHIZO
+            || $homePlacement === Twominutes4dConflictResolver::SCHIZO
+        ) {
+            $badge = 'Conflict';
+        } elseif ($awayPlacement === Twominutes4dConflictResolver::TWO_POINT
+            || $homePlacement === Twominutes4dConflictResolver::TWO_POINT
+        ) {
+            $badge = '2-Point Play';
+        } elseif ($awayPlacement === Twominutes4dConflictResolver::SMART
+            || $homePlacement === Twominutes4dConflictResolver::SMART
+        ) {
+            $badge = '$Smart Move';
+        }
+
         return [
+            'badge' => $badge,
             'away' => [
                 'team' => $a['team'],
                 'team_short' => $a['team_short'],
                 'logo_url' => $a['logo_url'],
                 'line' => $a['line'],
+                'placement' => $awayPlacement !== '' ? $awayPlacement : null,
+                'play_role' => $away['play_role'] ?? 'play_on',
                 'conviction' => $a['conviction'],
                 'tone' => $a['tone'],
             ],
@@ -548,6 +714,8 @@ class TwominutesMatrixPageService
                 'team_short' => $h['team_short'],
                 'logo_url' => $h['logo_url'],
                 'line' => $h['line'],
+                'placement' => $homePlacement !== '' ? $homePlacement : null,
+                'play_role' => $home['play_role'] ?? 'play_on',
                 'conviction' => $h['conviction'],
                 'tone' => $h['tone'],
             ],
@@ -755,18 +923,23 @@ class TwominutesMatrixPageService
             'Premium · Hot' => [],
             'On Deck' => [],
             'Playdough' => [],
-            'Misc · Conflict' => [],
+            'Conflict' => [],
         ];
 
         foreach ($teams as $team) {
+            $placement = (string) ($team['placement'] ?? '');
             $tone = (string) ($team['tone'] ?? 'watch');
             $conv = $team['conviction'];
-            if ($tone === 'elite' || $tone === 'strong') {
+            if (in_array($placement, [Twominutes4dConflictResolver::CONFLICT, Twominutes4dConflictResolver::SCHIZO], true)
+                || $tone === 'conflict'
+            ) {
+                $buckets['Conflict'][] = $team;
+            } elseif ($tone === 'elite' || $tone === 'strong' || $placement === Twominutes4dConflictResolver::TWO_POINT) {
                 $buckets['Premium · Hot'][] = $team;
             } elseif ($tone === 'lean') {
                 $buckets['On Deck'][] = $team;
             } elseif ($conv !== null && abs((int) $conv) <= 1) {
-                $buckets['Misc · Conflict'][] = $team;
+                $buckets['Conflict'][] = $team;
             } else {
                 $buckets['Playdough'][] = $team;
             }
@@ -940,20 +1113,74 @@ class TwominutesMatrixPageService
     }
 
     /**
-     * PCT → Good / Bad / Ugly / Misc (MLB $Moves chrome; Misc ≈ Dirty White Balls).
+     * PCT → Good / Bad / Ugly / Misc / Conflict (resolver overrides when tagged).
      *
      * @param  list<array<string, mixed>>  $premium
-     * @return array{good:list,bad:list,ugly:list,misc:list,free_hook:list,locked:bool}
+     * @param  array{by_uuid?:array,by_team?:array,games?:list}  $conflict
+     * @return array{good:list,bad:list,ugly:list,misc:list,conflict:list,free_hook:list,locked:bool}
      */
-    private function groupSmoves(array $premium, bool $isPaid, string $sport): array
+    private function groupSmoves(array $premium, bool $isPaid, string $sport, array $conflict = []): array
     {
         $good = [];
         $bad = [];
         $ugly = [];
         $misc = [];
+        $conflictRows = [];
+        $conflictByTeam = is_array($conflict['by_team'] ?? null) ? $conflict['by_team'] : [];
+        $conflictByUuid = is_array($conflict['by_uuid'] ?? null) ? $conflict['by_uuid'] : [];
+
+        $byTeam = [];
+        foreach ($premium as $row) {
+            if (! $this->lossBands->rowVisibleOnBoard((string) ($row['streak'] ?? ''), null)) {
+                continue;
+            }
+            $team = strtoupper(trim((string) ($row['team'] ?? '')));
+            if ($team === '') {
+                continue;
+            }
+            $byTeam[$team][] = (object) [
+                'rot' => $row['rot'] ?? null,
+                'team' => $team,
+            ];
+        }
+        $foeMap = $this->buildFoeMap($sport, array_keys($byTeam), $byTeam);
 
         foreach ($premium as $row) {
-            $enriched = $this->enrichSmovesRow($row, $sport);
+            if (! $this->lossBands->rowVisibleOnBoard((string) ($row['streak'] ?? ''), null)) {
+                continue;
+            }
+            $teamKey = strtoupper(trim((string) ($row['team'] ?? '')));
+            $uuid = (string) ($row['uuid'] ?? '');
+            $teamPlacement = (string) ($conflictByTeam[$teamKey]['placement'] ?? '');
+            $rowPlacement = (string) ($conflictByUuid[$uuid]['placement'] ?? $teamPlacement);
+
+            if ($rowPlacement === Twominutes4dConflictResolver::NULLIFIED
+                || $teamPlacement === Twominutes4dConflictResolver::NULLIFIED
+            ) {
+                continue;
+            }
+
+            $enriched = $this->enrichSmovesRow($row, $sport, $foeMap);
+            $enriched['placement'] = $rowPlacement !== '' ? $rowPlacement : null;
+            $enriched['play_role'] = $conflictByTeam[$teamKey]['role'] ?? 'play_on';
+            $enriched['is_marquee'] = ! empty($conflictByUuid[$uuid]['is_marquee']);
+            $enriched['fold'] = ! empty($conflictByUuid[$uuid]['fold']);
+
+            if (in_array($rowPlacement, [Twominutes4dConflictResolver::CONFLICT, Twominutes4dConflictResolver::SCHIZO], true)) {
+                $conflictRows[] = $enriched;
+                continue;
+            }
+            if ($rowPlacement === Twominutes4dConflictResolver::TWO_POINT
+                || $rowPlacement === Twominutes4dConflictResolver::SMART
+                || $rowPlacement === Twominutes4dConflictResolver::MARQUEE
+            ) {
+                $good[] = $enriched;
+                continue;
+            }
+            if ($enriched['fold']) {
+                continue; // fold under marquee — not a separate SMoves paint
+            }
+
             $tone = (string) ($enriched['grade_tone'] ?? 'watch');
             if ($tone === 'elite') {
                 $good[] = $enriched;
@@ -973,12 +1200,14 @@ class TwominutesMatrixPageService
         usort($bad, $byPct);
         usort($ugly, $byPct);
         usort($misc, $byPct);
+        usort($conflictRows, $byPct);
 
         return [
             'good' => $good,
             'bad' => $bad,
             'ugly' => $ugly,
             'misc' => $misc,
+            'conflict' => $conflictRows,
             'free_hook' => array_slice($misc, 0, 9),
             'locked' => ! $isPaid,
         ];
@@ -986,11 +1215,13 @@ class TwominutesMatrixPageService
 
     /**
      * @param  array<string, mixed>  $row
+     * @param  array<string, array{foe:?string,foe_logo_url:?string}>  $foeMap
      * @return array<string, mixed>
      */
-    private function enrichSmovesRow(array $row, string $sport): array
+    private function enrichSmovesRow(array $row, string $sport, array $foeMap = []): array
     {
         $team = trim((string) ($row['team'] ?? ''));
+        $teamKey = strtoupper($team);
         if ($team !== '' && empty($row['logo_url'])) {
             $row['logo_url'] = $this->logos->url($sport, $team);
         }
@@ -1000,6 +1231,14 @@ class TwominutesMatrixPageService
         if (! isset($row['pct_value']) || $row['pct_value'] === null || $row['pct_value'] === '') {
             $row['pct_value'] = $this->pctValue((string) ($row['pct'] ?? ''));
         }
+
+        $row['mrt'] = $this->lossBands->displayMrt(isset($row['mrt']) ? (string) $row['mrt'] : null);
+        $row['play_logo_url'] = $row['logo_url'] ?? null;
+        $foe = $foeMap[$teamKey] ?? null;
+        $row['foe'] = $foe['foe'] ?? null;
+        $row['foe_logo_url'] = $foe['foe_logo_url'] ?? null;
+        // TC hidden from SMoves chrome — keep raw for filters only.
+        unset($row['tc_display']);
 
         return $row;
     }

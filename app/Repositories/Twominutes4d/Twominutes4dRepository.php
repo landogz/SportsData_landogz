@@ -382,6 +382,46 @@ class Twominutes4dRepository
     }
 
     /**
+     * Slate rows for conflict / $Smart engine: Overall 10-x + Misc 9-x (exclude discard).
+     *
+     * @return Collection<int, Twominutes4dRecord>
+     */
+    public function conflictSlateRows(?string $sport, ?string $gameDate, int $limit = 4000, ?string $boardType = null): Collection
+    {
+        $query = Twominutes4dRecord::query();
+
+        if ($sport && $sport !== 'all') {
+            $query->where('sport', $sport);
+        }
+        if ($gameDate) {
+            $query->whereDate('game_date', $gameDate);
+        }
+        $this->applyBoardTypeFilter($query, $boardType);
+
+        $query->where(function ($q) {
+            $q->whereIn('qualify_bucket', ['overall', 'misc'])
+                ->orWhere(function ($inner) {
+                    $inner->whereNull('qualify_bucket')
+                        ->where(function ($streak) {
+                            $streak->whereRaw("TRIM(COALESCE(streak, '')) REGEXP '^10-[012]$'")
+                                ->orWhereRaw("TRIM(COALESCE(streak, '')) REGEXP '^9-[012]$'");
+                        });
+                });
+        });
+        $query->where(function ($q) {
+            $q->whereNull('qualify_bucket')
+                ->orWhere('qualify_bucket', '!=', 'discard');
+        });
+
+        return $query
+            ->orderBy('rot')
+            ->orderBy('team')
+            ->orderBy('id')
+            ->limit(max(1, $limit))
+            ->get();
+    }
+
+    /**
      * @return array<string, int>
      */
     public function countsBySport(): array

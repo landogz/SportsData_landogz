@@ -21,7 +21,8 @@ class Twominutes4dService
         private Twominutes4dXlsxReader $xlsxReader,
         private Twominutes4dQualifier $qualifier,
         private Twominutes4dWeekCalendar $weeks,
-        private Twominutes4dGradingService $grading
+        private Twominutes4dGradingService $grading,
+        private Twominutes4dTop24Sync $top24Sync
     ) {}
 
     public function pageMeta(?string $sport = 'nba'): array
@@ -229,7 +230,9 @@ class Twominutes4dService
             'streak_losses' => $enrich['streak_losses'],
             'qualify_bucket' => $enrich['qualify_bucket'],
             'is_national_tv' => filter_var($input['is_national_tv'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            'is_top24' => filter_var($input['is_top24'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            'is_top24' => array_key_exists('is_top24', $input)
+                ? filter_var($input['is_top24'], FILTER_VALIDATE_BOOLEAN)
+                : ($sport === 'cfb' && $this->top24Sync->teamIsTop24((string) ($input['team'] ?? ''))),
             'type' => $this->nullableString($input['type'] ?? null),
             'role' => $this->nullableString($input['role'] ?? null),
             'current_line' => $this->nullableString($input['current_line'] ?? null),
@@ -353,6 +356,7 @@ class Twominutes4dService
     {
         $map = $this->headerMap($header);
         $out = [];
+        $top24Lookup = $sport === 'cfb' ? $this->top24Sync->top24Lookup() : [];
 
         foreach ($matrix as $cols) {
             if (count($cols) < 5) {
@@ -386,7 +390,7 @@ class Twominutes4dService
                 'streak_losses' => $enrich['streak_losses'],
                 'qualify_bucket' => $enrich['qualify_bucket'],
                 'is_national_tv' => $this->qualifier->looksLikeNationalTv($role, $mrt, $stringFull, $type) ? 1 : 0,
-                'is_top24' => 0,
+                'is_top24' => ($sport === 'cfb' && $this->top24Sync->teamIsTop24($team, $top24Lookup)) ? 1 : 0,
                 'loss_1' => $this->nullable($get('1-Loss')),
                 'loss_2' => $this->nullable($get('2-loss')),
                 'loss_3' => $this->nullable($get('3-Loss')),
