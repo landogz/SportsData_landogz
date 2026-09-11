@@ -112,6 +112,30 @@
         { data: 'rot' },
         { data: 'tc' },
         { data: 'team' },
+        {
+          data: 'mrt',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'loss_1',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'loss_2',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'type',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
         { data: 'streak' },
         {
           data: 'qualify_bucket',
@@ -150,6 +174,24 @@
           },
         },
         { data: 'current_line' },
+        {
+          data: 'avg_line',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'avg_ld',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'this_year',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
         { data: 'pct' },
         { data: 'su_grade' },
         { data: 'ats_grade' },
@@ -366,24 +408,44 @@
       var sport = sportSel ? sportSel.value : 'cfb';
       var currentTeam = row.team || '';
       var currentDate = row.game_date || '';
+      function fVal(key) {
+        var v = row[key];
+        return v == null ? '' : String(v);
+      }
 
       Swal.fire({
         title: isNew ? 'Add row' : 'Edit row',
-        width: Math.min(560, window.innerWidth - 24),
+        width: Math.min(640, window.innerWidth - 24),
         html:
-          '<div style="display:grid;gap:10px;text-align:left;">' +
-          '<label class="t4d-swal-field t4d-swal-team-wrap"><span>Team</span>' +
+          '<div class="t4d-swal-grid">' +
+          '<label class="t4d-swal-field t4d-swal-team-wrap t4d-swal-span2"><span>Team</span>' +
           '<select id="t4d-f-team"><option value="">Loading teams…</option></select></label>' +
-          '<label class="t4d-swal-field"><span>Streak (e.g. 10-2)</span>' +
-          '<input id="t4d-f-streak" class="swal2-input" value="' + esc(row.streak || '') + '"></label>' +
-          '<label class="t4d-swal-field"><span>Role</span>' +
-          '<input id="t4d-f-role" class="swal2-input" value="' + esc(row.role || '') + '"></label>' +
+          '<label class="t4d-swal-field"><span>MRT</span>' +
+          '<input id="t4d-f-mrt" class="swal2-input" value="' + esc(fVal('mrt')) + '" placeholder="e.g. 10-0"></label>' +
+          '<label class="t4d-swal-field"><span>One Loss</span>' +
+          '<input id="t4d-f-loss1" class="swal2-input" value="' + esc(fVal('loss_1')) + '" placeholder="e.g. 8-1"></label>' +
+          '<label class="t4d-swal-field"><span>Two Loss</span>' +
+          '<input id="t4d-f-loss2" class="swal2-input" value="' + esc(fVal('loss_2')) + '" placeholder="e.g. 11-2"></label>' +
+          '<label class="t4d-swal-field"><span>Type</span>' +
+          '<input id="t4d-f-type" class="swal2-input" value="' + esc(fVal('type')) + '" placeholder="ATS / OUATS / SU"></label>' +
+          '<label class="t4d-swal-field"><span>Streak</span>' +
+          '<input id="t4d-f-streak" class="swal2-input" value="' + esc(fVal('streak')) + '" placeholder="e.g. 10-2"></label>' +
+          '<label class="t4d-swal-field"><span>Role (The Good)</span>' +
+          '<input id="t4d-f-role" class="swal2-input" value="' + esc(fVal('role')) + '"></label>' +
           '<label class="t4d-swal-field"><span>TC</span>' +
-          '<input id="t4d-f-tc" class="swal2-input" value="' + esc(row.tc || '') + '"></label>' +
+          '<input id="t4d-f-tc" class="swal2-input" value="' + esc(fVal('tc')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>Line</span>' +
+          '<input id="t4d-f-line" class="swal2-input" value="' + esc(fVal('current_line')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>Avg Line</span>' +
+          '<input id="t4d-f-avg-line" class="swal2-input" value="' + esc(fVal('avg_line')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>Avg LDiff</span>' +
+          '<input id="t4d-f-avg-ld" class="swal2-input" value="' + esc(fVal('avg_ld')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>YTD</span>' +
+          '<input id="t4d-f-ytd" class="swal2-input" value="' + esc(fVal('this_year')) + '" placeholder="e.g. 11-3"></label>' +
           '<label class="t4d-swal-field"><span>Game date</span>' +
           '<input id="t4d-f-date" type="date" value="' + esc(currentDate) + '"></label>' +
-          '<label style="display:flex;gap:8px;align-items:center;min-height:44px;"><input type="checkbox" id="t4d-f-tv"' + (row.is_national_tv ? ' checked' : '') + '> National TV</label>' +
-          '<label style="display:flex;gap:8px;align-items:center;min-height:44px;"><input type="checkbox" id="t4d-f-t24"' + (row.is_top24 ? ' checked' : '') + '> Top 24</label>' +
+          '<label class="t4d-swal-check"><input type="checkbox" id="t4d-f-tv"' + (row.is_national_tv ? ' checked' : '') + '> National TV</label>' +
+          '<label class="t4d-swal-check"><input type="checkbox" id="t4d-f-t24"' + (row.is_top24 ? ' checked' : '') + '> Top 24</label>' +
           '</div>',
         showCancelButton: true,
         confirmButtonText: 'Save',
@@ -414,13 +476,25 @@
         preConfirm: function () {
           var teamEl = document.getElementById('t4d-f-team');
           var teamVal = teamEl ? String(teamEl.value || '').trim() : '';
+          function inp(id) {
+            var el = document.getElementById(id);
+            return el ? String(el.value || '').trim() : '';
+          }
           var payload = {
             sport: sport,
             team: teamVal,
-            streak: (document.getElementById('t4d-f-streak').value || '').trim(),
-            role: (document.getElementById('t4d-f-role').value || '').trim(),
-            tc: (document.getElementById('t4d-f-tc').value || '').trim(),
-            game_date: (document.getElementById('t4d-f-date').value || '').trim(),
+            mrt: inp('t4d-f-mrt'),
+            loss_1: inp('t4d-f-loss1'),
+            loss_2: inp('t4d-f-loss2'),
+            type: inp('t4d-f-type'),
+            streak: inp('t4d-f-streak'),
+            role: inp('t4d-f-role'),
+            tc: inp('t4d-f-tc'),
+            current_line: inp('t4d-f-line'),
+            avg_line: inp('t4d-f-avg-line'),
+            avg_ld: inp('t4d-f-avg-ld'),
+            this_year: inp('t4d-f-ytd'),
+            game_date: inp('t4d-f-date'),
             is_national_tv: document.getElementById('t4d-f-tv').checked ? 1 : 0,
             is_top24: document.getElementById('t4d-f-t24').checked ? 1 : 0,
           };
@@ -683,7 +757,12 @@
 
     if (addBtn) {
       addBtn.addEventListener('click', function () {
-        editRow({ team: '', streak: '', role: '', tc: 'Overall', game_date: '', is_national_tv: false, is_top24: false }, true);
+        editRow({
+          team: '', streak: '', role: '', tc: 'Overall', game_date: '',
+          mrt: '', loss_1: '', loss_2: '', type: '', current_line: '',
+          avg_line: '', avg_ld: '', this_year: '',
+          is_national_tv: false, is_top24: false,
+        }, true);
       });
     }
 

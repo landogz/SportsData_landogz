@@ -768,10 +768,20 @@
     margin-bottom:16px;min-width:900px;overflow:visible;
     transition:max-height .28s ease;
   }
+  .tmm-div-banner{
+    display:flex;align-items:center;gap:.55rem;
+    background:var(--tmm-accent);color:#fff;
+    font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.4px;
+    padding:8px 16px;cursor:pointer;user-select:none;
+    border-radius:0;
+  }
+  .tmm-div-banner:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
+  .tmm-div-banner .tmm-div-name{text-align:left;flex:1 1 auto;}
   .tmm-div-header{
     background:var(--tmm-accent);color:#fff;
     font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;
-    display:grid;align-items:center;padding:8px 16px;cursor:pointer;user-select:none;
+    display:grid;align-items:center;padding:8px 16px;cursor:default;user-select:none;
+    border-top:1px solid rgba(255,255,255,.22);
   }
   .tmm-div-header:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
   .tmm-grid-main{grid-template-columns:62px 60px 70px 70px 1fr 110px 120px 60px 60px;}
@@ -782,7 +792,8 @@
   }
   .tmm-div-block.is-collapsed .tmm-div-chevron{transform:rotate(-90deg);}
   .tmm-div-block.is-collapsed .tmm-team-row,
-  .tmm-div-block.is-collapsed .tmm-div-body{display:none;}
+  .tmm-div-block.is-collapsed .tmm-div-body,
+  .tmm-div-block.is-collapsed .tmm-div-header{display:none;}
   .tmm-div-name{text-align:center;font-size:15px;letter-spacing:.4px;}
   .tmm-col-label{text-align:center;color:rgba(255,255,255,.88);font-size:11px;white-space:nowrap;}
   .tmm-pm-header{cursor:default;}
@@ -980,6 +991,7 @@
     .tmm-side-btn{min-height:40px;min-width:48px;}
     .tmm-grid-main{grid-template-columns:52px 52px 58px 58px minmax(72px,1fr) 88px 92px 48px 48px;font-size:12px;}
     .tmm-div-header{padding:6px 10px;}
+    .tmm-div-banner{padding:6px 10px;font-size:13px;min-height:44px;}
     .tmm-team-row{padding:8px 10px;}
     .tmm-div-name{font-size:13px;}
     .tmm-col-label{font-size:9px;}
@@ -999,7 +1011,6 @@
     grid-template-columns:62px 56px 56px 56px 48px minmax(88px,1.15fr) 52px 56px 56px 52px 62px;
     min-width:900px;
   }
-  .tmm-div-header.tmm-grid-universal .tmm-div-name{grid-column:auto;}
   .tmm-col-label--stack{
     display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
     gap:0;line-height:1.05;white-space:normal;font-size:10px;padding:2px 0;

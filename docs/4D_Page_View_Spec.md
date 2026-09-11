@@ -58,13 +58,16 @@ Tab keys remain `mainboard` / `matchup` / `smoves`. Public label for SMoves is *
 `Team | MRT | One Loss | Two Loss | Type | The Good | Line | Avg Line | Avg LDiff | YTD | Play`
 
 - Left **Team** + right **Play**: helmet **and** name under logo  
-- **MRT / One Loss / Two Loss**: stacked headers; **circle badge** cells  
+- **MRT / One Loss / Two Loss**: stacked headers; **circle badge** cells (the “3 pieces”)  
 - **Avg Line** + **Avg LDiff** required (classic Excel — do not drop)  
 - **No Foe / +/- on Main** (Foe lives on SMoves / Matchup)  
 - **YTD** = `this_year` (may show L≥3; loss-band columns still filter)
+- **Header literals are fixed** — mid column is always **The Good**, never the group title  
+- **Group / division title** (Premium · Hot / Conflict · count) sits on a **banner above** the orange Excel header (collapse control lives there)
 
 > **Juan / Marc:** Headers must match the site Excel row Marc has used for years. Do not invent column swaps. Type picker already uses Marc’s **ATS | OU | SU**.
 
+Admin Raw (`/twominutes-4d`) must expose the same classic pieces from import: **MRT · One Loss · Two Loss · Type · Avg Line · Avg LDiff · YTD** (plus ops: Date/Wk/Rot/TC/Streak/Bucket/TV/T24/Role/grades).
 ### 4.1a Loss bands (display filter — Marc)
 
 Shared helper: `Twominutes4dLossBands` (wired into Main + SMoves + Complex premium).

@@ -90,6 +90,17 @@
     margin:0!important;width:100%!important;min-height:44px;box-sizing:border-box;
     border:1px solid #d0d5dd;border-radius:10px;padding:.45rem .75rem;font-weight:600;color:#0b2545;
   }
+  .t4d-swal-grid{
+    display:grid;grid-template-columns:1fr;gap:10px;text-align:left;max-height:min(70vh,640px);overflow:auto;
+    -webkit-overflow-scrolling:touch;padding-right:2px;
+  }
+  .t4d-swal-span2{grid-column:1 / -1}
+  .t4d-swal-check{
+    display:flex;gap:8px;align-items:center;min-height:44px;font-size:13px;font-weight:600;color:#0b2545;
+  }
+  @media (min-width:560px){
+    .t4d-swal-grid{grid-template-columns:1fr 1fr}
+  }
   .t4d-swal-team-wrap .select2-container{width:100%!important;text-align:left}
   .t4d-swal-team-wrap .select2-selection--single{
     min-height:44px!important;display:flex!important;align-items:center;
@@ -253,12 +264,19 @@
             <th>Rot</th>
             <th>TC</th>
             <th>Team</th>
+            <th>MRT</th>
+            <th>One Loss</th>
+            <th>Two Loss</th>
+            <th>Type</th>
             <th>Streak</th>
             <th>Bucket</th>
             <th>TV</th>
             <th>T24</th>
             <th>Role</th>
             <th>Line</th>
+            <th>Avg Line</th>
+            <th>Avg LDiff</th>
+            <th>YTD</th>
             <th>PCT</th>
             <th>SU</th>
             <th>ATS</th>
@@ -295,5 +313,5 @@
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=9"></script>
+<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=11"></script>
 @endpush

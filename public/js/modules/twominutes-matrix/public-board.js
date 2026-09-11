@@ -962,21 +962,26 @@
 
     function bindBoardInteractions(board) {
       if (!board) return;
-      board.querySelectorAll('.tmm-div-header').forEach(function (hdr) {
-        hdr.setAttribute('role', 'button');
-        hdr.setAttribute('tabindex', '0');
+      board.querySelectorAll('.tmm-div-banner').forEach(function (banner) {
+        banner.setAttribute('role', 'button');
+        banner.setAttribute('tabindex', '0');
         function toggle() {
-          var block = hdr.parentElement;
+          var block = banner.parentElement;
           if (!block) return;
           block.classList.toggle('is-collapsed');
         }
-        hdr.addEventListener('click', function (e) {
-          if (e.target.closest('[data-funnel-key], .tmm-funnel-menu')) return;
+        banner.addEventListener('click', function () {
           toggle();
         });
-        hdr.addEventListener('keydown', function (e) {
+        banner.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
+      });
+
+      board.querySelectorAll('.tmm-div-header').forEach(function (hdr) {
+        // Excel header stays non-collapsing so funnels stay clean; collapse lives on banner.
+        hdr.removeAttribute('role');
+        hdr.removeAttribute('tabindex');
       });
 
       board.querySelectorAll('[data-funnel-key]').forEach(function (btn) {
@@ -1193,25 +1198,30 @@
         if (!teams.length) return '';
 
         var headerCols;
+        var bannerHtml =
+          '<div class="tmm-div-banner" role="button" tabindex="0">' +
+            '<span class="tmm-div-chevron" aria-hidden="true">&#9660;</span>' +
+            '<span class="tmm-div-name">' + esc(group.name) + ' · ' + teams.length + '</span>' +
+          '</div>';
         if (isMlb) {
           headerCols =
-            '<span class="tmm-div-lead" aria-hidden="true"><span class="tmm-div-chevron">&#9660;</span></span>' +
+            '<span class="tmm-col-label">Team</span>' +
             funnelBtn('line', 'Line', !!state.funnels.line) +
             funnelBtn('day_week', 'Day Week', !!state.funnels.day_week) +
             funnelBtn('site_day', 'Site Day', !!state.funnels.site_day) +
-            '<span class="tmm-div-name">' + esc(group.name) + ' · ' + teams.length + '</span>' +
+            funnelBtn('misc', 'Misc', !!state.funnels.misc) +
             funnelBtn('mid_right', 'Series MRT', !!state.funnels.mid_right) +
             funnelBtn('far_right', 'Series Site', !!state.funnels.far_right) +
             '<span class="tmm-col-label">Line</span>' +
             '<span class="tmm-col-label">+/-</span>';
         } else {
           headerCols =
-            '<span class="tmm-div-lead" aria-hidden="true"><span class="tmm-div-chevron">&#9660;</span></span>' +
+            '<span class="tmm-col-label">Team</span>' +
             funnelBtn('mrt', 'MRT', !!state.funnels.mrt) +
             funnelBtn('one_loss', 'One Loss', !!state.funnels.one_loss, ['One', 'Loss']) +
             funnelBtn('two_loss', 'Two Loss', !!state.funnels.two_loss, ['Two', 'Loss']) +
             funnelBtn('type', 'Type', !!state.funnels.type) +
-            '<span class="tmm-div-name">' + esc(group.name) + ' · ' + teams.length + '</span>' +
+            funnelBtn('the_good', 'The Good', !!state.funnels.the_good) +
             funnelBtn('line', 'Line', !!state.funnels.line) +
             funnelBtn('avg_line', 'Avg Line', !!state.funnels.avg_line, ['Avg', 'Line']) +
             funnelBtn('avg_ld', 'Avg LDiff', !!state.funnels.avg_ld, ['Avg', 'LDiff']) +
@@ -1221,6 +1231,7 @@
 
         return (
           '<div class="tmm-div-block" data-division="' + esc(group.name) + '">' +
+            bannerHtml +
             '<div class="tmm-div-header ' + grid + '">' + headerCols + '</div>' +
             teams.map(isMlb ? mainTeamRowMlb : mainTeamRowUniversal).join('') +
           '</div>'
