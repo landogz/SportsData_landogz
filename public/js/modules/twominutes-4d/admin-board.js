@@ -56,6 +56,10 @@
     var importBtn = root.querySelector('[data-t4d-import]');
     var gradeBtn = root.querySelector('[data-t4d-grade]');
     var addBtn = root.querySelector('[data-t4d-add]');
+    var bananaTeamSel = root.querySelector('[data-t4d-banana-team]');
+    var bananaTypeSel = root.querySelector('[data-t4d-banana-type]');
+    var bananaLoadBtn = root.querySelector('[data-t4d-banana-load]');
+    var bananaOut = root.querySelector('[data-t4d-banana-out]');
 
     function filters() {
       return {
@@ -269,6 +273,92 @@
         .catch(function () {
           /* soft-fail — leave checkbox as-is */
         });
+    }
+
+    function destroyBananaTeamSelect() {
+      if (!window.jQuery || !jQuery.fn || !jQuery.fn.select2) return;
+      var $sel = jQuery(bananaTeamSel);
+      if ($sel.length && $sel.hasClass('select2-hidden-accessible')) {
+        $sel.select2('destroy');
+      }
+    }
+
+    function wireBananaTeamSelect() {
+      if (!bananaTeamSel || !window.jQuery || !jQuery.fn || !jQuery.fn.select2) return;
+      destroyBananaTeamSelect();
+      jQuery(bananaTeamSel).select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Search team…',
+        allowClear: true,
+        tags: true,
+        dropdownParent: jQuery('body'),
+      });
+    }
+
+    function refreshBananaTeams(keepSelected) {
+      if (!bananaTeamSel) return Promise.resolve();
+      var sport = sportSel ? sportSel.value : 'cfb';
+      var selected = keepSelected ? String(jQuery(bananaTeamSel).val() || '').trim() : '';
+      return loadTeamOptions(sport, selected).then(function (html) {
+        destroyBananaTeamSelect();
+        bananaTeamSel.innerHTML = html;
+        wireBananaTeamSelect();
+      }).catch(function () {
+        toast('error', 'Could not load banana team list');
+      });
+    }
+
+    function renderBananaSplits(data) {
+      if (!bananaOut) return;
+      if (!data) {
+        bananaOut.innerHTML = '';
+        return;
+      }
+      var overall = data.overall || {};
+      var lanes = data.lanes || {};
+      var chips = [
+        { key: 'Overall', rec: overall.record || '0-0' },
+        { key: 'Top 24', rec: (lanes.top24 && lanes.top24.record) || '0-0' },
+        { key: 'On TV', rec: (lanes.tv && lanes.tv.record) || '0-0' },
+        { key: 'P√', rec: (lanes.play && lanes.play.record) || '0-0' },
+        { key: 'Px', rec: (lanes.px && lanes.px.record) || '0-0' },
+      ];
+      var html = '<span class="t4d-banana-meta">'
+        + esc(data.team || '') + ' · ' + esc(String(data.type || 'ats').toUpperCase())
+        + ' · ' + esc(String(data.graded_rows || 0)) + ' graded</span>';
+      chips.forEach(function (c) {
+        html += '<span class="t4d-banana-chip"><span>' + esc(c.key) + '</span> ' + esc(c.rec) + '</span>';
+      });
+      bananaOut.innerHTML = html;
+    }
+
+    function loadBananaSplits() {
+      if (!bananaLoadBtn) return;
+      var team = bananaTeamSel ? String(jQuery(bananaTeamSel).val() || bananaTeamSel.value || '').trim() : '';
+      if (!team) {
+        toast('error', 'Pick a team for banana splits');
+        return;
+      }
+      var url = cfg.bananaSplitsUrl || root.getAttribute('data-banana-url') || '/api/v1/twominutes-4d/banana-splits';
+      bananaLoadBtn.disabled = true;
+      axios.get(url, {
+        params: {
+          sport: sportSel ? sportSel.value : 'cfb',
+          team: team,
+          type: bananaTypeSel ? bananaTypeSel.value : 'ats',
+          week: weekSel && weekSel.value ? weekSel.value : undefined,
+        },
+      }).then(function (res) {
+        if (!res.data || !res.data.status) {
+          throw new Error((res.data && res.data.message) || 'Banana splits failed');
+        }
+        renderBananaSplits(res.data.data || {});
+      }).catch(function (err) {
+        toast('error', (err.response && err.response.data && err.response.data.message) || err.message || 'Banana splits failed');
+      }).finally(function () {
+        bananaLoadBtn.disabled = false;
+      });
     }
 
     function editRow(row, isNew) {
@@ -499,6 +589,8 @@
     if (sportSel) {
       sportSel.addEventListener('change', function () {
         refreshMeta();
+        refreshBananaTeams(false);
+        if (bananaOut) bananaOut.innerHTML = '';
         dt.ajax.reload();
       });
     }
@@ -595,7 +687,12 @@
       });
     }
 
+    if (bananaLoadBtn) {
+      bananaLoadBtn.addEventListener('click', loadBananaSplits);
+    }
+
     refreshMeta();
+    refreshBananaTeams(false);
   }
 
   if (document.readyState === 'loading') {

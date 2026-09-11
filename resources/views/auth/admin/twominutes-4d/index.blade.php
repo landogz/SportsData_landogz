@@ -38,6 +38,27 @@
   .t4d-meta{font-size:.9rem;color:#64748b;margin:0}
   .t4d-meta strong{color:#0b2545}
   .t4d-hint{font-size:.8rem;color:#64748b;margin:.5rem 0 0}
+  .t4d-banana-out{
+    display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:.85rem;
+    font-size:.9rem;font-weight:700;color:#0b2545;min-height:1.4rem;
+  }
+  .t4d-banana-meta{
+    font-weight:800;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+    flex:1 1 100%;
+  }
+  .t4d-banana-chip{
+    display:inline-flex;align-items:center;gap:.35rem;flex-wrap:wrap;
+    background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+    padding:.4rem .7rem;min-height:44px;
+  }
+  .t4d-banana-chip span{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64748b}
+  .t4d-banana-team-wrap .select2-container{width:100%!important}
+  .t4d-banana-team-wrap .select2-selection--single{
+    min-height:44px!important;display:flex!important;align-items:center;
+    border:1px solid #d0d5dd!important;border-radius:10px!important;background:#f8fafc!important;
+  }
+  .t4d-banana-team-wrap .select2-selection__rendered{line-height:1.2!important;padding-left:.75rem!important}
+  .t4d-banana-team-wrap .select2-selection__arrow{height:42px!important}
   .t4d-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
   #t4dTable{width:100%!important;font-size:12px}
   #t4dTable th,#t4dTable td{white-space:nowrap;vertical-align:middle}
@@ -121,6 +142,7 @@
   data-meta-url="{{ url('/api/v1/twominutes-4d/meta') }}"
   data-teams-url="{{ url('/api/v1/twominutes-4d/teams') }}"
   data-top24-url="{{ url('/api/v1/twominutes-4d/top24') }}"
+  data-banana-url="{{ url('/api/v1/twominutes-4d/banana-splits') }}"
   data-grade-url="{{ url('/api/v1/twominutes-4d/grade') }}"
   data-store-url="{{ url('/api/v1/twominutes-4d/records') }}"
   data-csrf="{{ csrf_token() }}"
@@ -149,6 +171,29 @@
     <p class="t4d-meta mt-3" data-t4d-meta>
       Loaded rows: <strong>{{ (int) ($page['total'] ?? 0) }}</strong>
     </p>
+  </div>
+
+  <div class="t4d-card">
+    <div class="t4d-title">Banana splits</div>
+    <div class="t4d-toolbar">
+      <div class="t4d-field t4d-banana-team-wrap" style="flex:2 1 220px;">
+        <label for="t4d-banana-team">Team</label>
+        <select id="t4d-banana-team" data-t4d-banana-team>
+          <option value="">Select team…</option>
+        </select>
+      </div>
+      <div class="t4d-field">
+        <label for="t4d-banana-type">Type</label>
+        <select id="t4d-banana-type" data-t4d-banana-type>
+          <option value="ats" selected>ATS</option>
+          <option value="ou">OU</option>
+          <option value="su">SU</option>
+        </select>
+      </div>
+      <button type="button" class="t4d-btn t4d-btn-dark" data-t4d-banana-load>Load splits</button>
+    </div>
+    <p class="t4d-hint">YTD graded W-L scoops: Overall · Top 24 · On TV · P√ · Px. Favs / home / road / conference deferred.</p>
+    <div class="t4d-banana-out" data-t4d-banana-out aria-live="polite"></div>
   </div>
 
   <div class="t4d-card">
@@ -242,11 +287,13 @@
     importUrl: @json(url('/api/v1/twominutes-4d/import')),
     metaUrl: @json(url('/api/v1/twominutes-4d/meta')),
     teamsUrl: @json(url('/api/v1/twominutes-4d/teams')),
+    top24Url: @json(url('/api/v1/twominutes-4d/top24')),
+    bananaSplitsUrl: @json(url('/api/v1/twominutes-4d/banana-splits')),
     gradeUrl: @json(url('/api/v1/twominutes-4d/grade')),
     storeUrl: @json(url('/api/v1/twominutes-4d/records')),
     roleUpdateUrl: @json(url('/api/v1/twominutes-4d')),
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=8"></script>
+<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=9"></script>
 @endpush

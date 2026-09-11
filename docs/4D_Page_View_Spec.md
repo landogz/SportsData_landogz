@@ -99,6 +99,7 @@ Resolver: `Twominutes4dConflictResolver` (wired into Matrix Main / Matchup / SMo
 | **Marquee** | Best streak shown in The Good; other actives in foldable More stats |
 | **Top 24** | Auto-flag `is_top24` from CFB Playoff Top 24 slots (`twominutes4d:sync-top24`). Static anchor = Playoff Top 24 page (`/cfb-top-24`). Saving that roster re-syncs 4D flags. Admin Add/Edit auto-ticks Top 24 from the same roster (`GET /api/v1/twominutes-4d/top24`). |
 | **TV** | Marc allow-list ∩ ESPN scoreboard API (`php artisan twominutes4d:sync-tv --week=2` or `--date=YYYY-MM-DD`) — **not** HTML scrape of espn.com/schedule. Soft-fails if ESPN unreachable. Admin checkbox override. Conference nets (ACCN/SECN/BTN) out unless Marc expands list. Stations: ESPN/ESPN2/ESPNU/ESPNEWS · FOX/FS1 · USA · CW · TNT/TRUTV/TBS · CBS/ABC/NBC · Peacock/Prime/Netflix · Nickelodeon. |
+| **Banana splits** | Per-team graded W-L scoops (not exclusive buckets): **Overall** · **Top 24** (`is_top24`) · **On TV** (`is_national_tv`) · **P√** (play-on / pos shape) · **Px** (fade / `2-10` neg shape). Service: `Twominutes4dBananaSplitsService`. API: `GET /api/v1/twominutes-4d/banana-splits?sport=cfb&team=ALABAMA&type=ats` (optional `week` / `from` / `to`). Admin peek on `/twominutes-4d`. **Deferred:** Favs · home/road · conference · Matrix card chrome. |
 
 ### 4.2 Active Files Summary (per team row)
 
