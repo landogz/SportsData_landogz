@@ -1065,6 +1065,7 @@ $teamStats[$teamName] = $baseQuery
                 })
                 ->where('ue1.team_id', $teamId)
                 ->where('ue1.season', '2026')
+                ->whereNull('ue1.game_type') // hide NFLx preseason from the 2026 page
                 ->whereRaw(\App\Services\ProvisionalEvents::notSupersededSql('ue1'))
                 ->whereRaw(\App\Services\ProvisionalEvents::dedupedSql('ue1'))
                 ->whereRaw(\App\Services\ProvisionalEvents::inSeasonSql(1, 'ue1'))
@@ -1093,6 +1094,7 @@ $teamStats[$teamName] = $baseQuery
                 ->leftJoin('scores', 'scores.event_id', '=', 'ue1.event_id')
                 ->where('ue1.team_id', $teamId)
                 ->where('ue1.season', '2026')
+                ->whereNull('ue1.game_type') // hide NFLx preseason from the 2026 page
                 ->whereRaw(\App\Services\ProvisionalEvents::notSupersededSql('ue1'))
                 ->whereRaw(\App\Services\ProvisionalEvents::dedupedSql('ue1'))
                 ->whereRaw(\App\Services\ProvisionalEvents::inSeasonSql(1, 'ue1'))

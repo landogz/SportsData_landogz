@@ -75,6 +75,9 @@ class ComputeTeamSituationalRecords extends Command
             ->where('ue1.league', $league)
             ->whereNotNull('ue1.event_id')
             ->where('ue1.su', '!=', '')
+            // Preseason (game_type 'NFLx') carries results but must never feed
+            // the rolling margin records, or it poisons the ATS/SU/OU counts.
+            ->whereNull('ue1.game_type')
             ->orderBy('ue1.game_date')
             ->get([
                 'ue1.team_id',
