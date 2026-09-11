@@ -173,16 +173,16 @@ class Twominutes4dEspnTvSync
         );
 
         try {
+            // Laravel 8: PendingRequest has timeout() only (no connectTimeout).
             $response = Http::timeout(self::TIMEOUT)
-                ->connectTimeout(3)
-                ->acceptJson()
+                ->withHeaders(['Accept' => 'application/json'])
                 ->get($url, [
                     'dates' => str_replace('-', '', $dateYmd),
                     'limit' => 300,
                 ]);
 
             if (! $response->successful()) {
-                Log::warning('twominutes4d.espn_tv_sync.http', [
+                $this->logSoft('twominutes4d.espn_tv_sync.http', [
                     'date' => $dateYmd,
                     'status' => $response->status(),
                 ]);
@@ -194,12 +194,25 @@ class Twominutes4dEspnTvSync
 
             return is_array($json) ? $json : null;
         } catch (\Throwable $e) {
-            Log::warning('twominutes4d.espn_tv_sync.exception', [
+            $this->logSoft('twominutes4d.espn_tv_sync.exception', [
                 'date' => $dateYmd,
                 'message' => $e->getMessage(),
             ]);
 
             return null;
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $context
+     */
+    private function logSoft(string $message, array $context = []): void
+    {
+        try {
+            Log::warning($message, $context);
+        } catch (\Throwable $e) {
+            // EC2 often has storage/logs owned by www-data; artisan as ec2-user can't append.
+            @error_log($message . ' ' . json_encode($context));
         }
     }
 
