@@ -2248,7 +2248,7 @@ public function headerWings(Request $request){
     
     // Get filter parameters from request
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
     
     // Get divisions data filtered by season_type and year
     $divisions = DB::table('header_wings')
@@ -2418,7 +2418,7 @@ public function headerWingsGet(Request $request){
 
 public function headerWingsGetData(Request $request){
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
     
     // Define all NFL divisions in the correct order
     $allDivisions = [
@@ -11676,7 +11676,7 @@ public function cfbHeaderWings(Request $request){
     $conferenceNames = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsConferenceCategoryNames();
 
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
 
     $categories = $wingsService->ensureRows($seasonType, $year);
 
@@ -11854,7 +11854,7 @@ public function cfbHeaderWingsGetData(Request $request) {
     $conferenceNames = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsConferenceCategoryNames();
 
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
 
     $categories = $wingsService->ensureRows($seasonType, $year);
 
