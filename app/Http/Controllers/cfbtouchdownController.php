@@ -994,12 +994,13 @@ $teamStats[$teamName] = $baseQuery
 
     $seasonType = request()->input('season_type', 'regseason');
     $top24Board = app(\App\Services\CfbPlayoffs2026\CfbTop24Service::class)->publicBoard();
-    $preferredYear = request()->input('year', (string) ($top24Board['active_year'] ?? '2026'));
+    // Same year as Top 24 /cfb-header-wings — do not fall back to prior season.
+    $preferredYear = request()->input('year', (string) ($top24Board['year'] ?? $top24Board['active_year'] ?? '2026'));
 
     $wingsService = app(\App\Services\CfbPlayoffs2026\CfbHeaderWingsService::class);
-    $top24Wings = $wingsService->loadTop24ForPublic($preferredYear, $seasonType);
+    $top24Wings = $wingsService->loadTop24ForPublic($preferredYear, $seasonType, false);
     $cfbHeaderWingsData = $top24Wings['by_key'];
-    $cfbConferenceWingsData = $wingsService->loadConferenceStatsForPublic($preferredYear, $seasonType);
+    $cfbConferenceWingsData = $wingsService->loadConferenceStatsForPublic($preferredYear, $seasonType, false);
 
     // Admin-managed Q3 tendencies (/cfb4/{id}/edit-tendencies writes cfb4s.Gdata).
     // Shape: {g1|g2|g3: [ {description, image_url, active} ]}. Cards fall back to
