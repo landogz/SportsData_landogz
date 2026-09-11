@@ -407,9 +407,11 @@ if (config('twomins_admin.legacy_forms_enabled')) {
 
 	Route::controller('AuthLoginRegisterController')->group(function() {
 	Route::get('/register', 'register')->name('register');
-    Route::post('/store_user', 'store_user')->name('store_user');
+    // throttle: cap bot signups from one IP (10 tries / 10 min).
+    Route::post('/store_user', 'store_user')->name('store_user')->middleware('throttle:10,10');
     Route::get('/login', 'login')->name('login');
-    Route::post('/authenticate', 'authenticate')->name('authenticate');
+    // throttle: stop password brute force / credential stuffing (10 tries / min per IP).
+    Route::post('/authenticate', 'authenticate')->name('authenticate')->middleware('throttle:10,1');
     // 2 Mins board forms retired above; /mlbsettings is a separate MLB admin.
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/spotlight_alltime', 'spotlight_alltime')->name('spotlight_alltime');
@@ -421,7 +423,7 @@ if (config('twomins_admin.legacy_forms_enabled')) {
     Route::get('/alltime_nba', 'alltime_nba')->name('alltime_nba');
     Route::get('/alltime_mlb', 'alltime_mlb')->name('alltime_mlb');
     Route::get('/change-password', 'showChangePasswordForm')->name('change-password');
-    Route::post('/change-password', 'updatePassword')->name('change-password.update');
+    Route::post('/change-password', 'updatePassword')->name('change-password.update')->middleware('throttle:10,10');
     Route::post('/logout', 'logout')->name('logout');
 
 	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4')->middleware('auth');
