@@ -120,7 +120,7 @@ a:hover{
             </span> -->
 
             <span class="nba-text009">
-            <span>{{ !empty($nflOldReference) ? 'OLD / REFERENCE' : '&nbsp;' }}</span>
+            <span>@if(!empty($nflOldReference))OLD / REFERENCE@else&nbsp;@endif</span>
             <br>
             <span>{{ $date_database }}</span>
             <br>
