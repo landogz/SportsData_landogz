@@ -244,6 +244,31 @@
         tags: true,
         dropdownParent: jQuery('.swal2-container').length ? jQuery('.swal2-container') : jQuery('body'),
       });
+      $sel.off('change.t4dTop24').on('change.t4dTop24', function () {
+        syncTop24Checkbox(String($sel.val() || '').trim());
+      });
+    }
+
+    function syncTop24Checkbox(teamName) {
+      var box = document.getElementById('t4d-f-t24');
+      if (!box) return;
+      var sport = sportSel ? sportSel.value : 'cfb';
+      if (sport !== 'cfb') {
+        return;
+      }
+      if (!teamName) {
+        box.checked = false;
+        return;
+      }
+      var url = cfg.top24Url || root.getAttribute('data-top24-url') || '/api/v1/twominutes-4d/top24';
+      axios.get(url, { params: { team: teamName } })
+        .then(function (res) {
+          var data = (res.data && res.data.data) ? res.data.data : {};
+          box.checked = !!data.is_top24;
+        })
+        .catch(function () {
+          /* soft-fail — leave checkbox as-is */
+        });
     }
 
     function editRow(row, isNew) {
@@ -280,6 +305,9 @@
               var sel = document.getElementById('t4d-f-team');
               if (sel) sel.innerHTML = html;
               wireTeamSelect();
+              if (sport === 'cfb' && currentTeam) {
+                syncTop24Checkbox(currentTeam);
+              }
             })
             .catch(function () {
               var sel = document.getElementById('t4d-f-team');

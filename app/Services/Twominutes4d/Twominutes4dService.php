@@ -40,7 +40,36 @@ class Twominutes4dService
             $meta['weeks'] = $this->weeks->recentWeeks($sport);
         }
 
+        if ($sport === 'cfb') {
+            $meta['top24'] = $this->top24Status(null);
+        }
+
         return $meta;
+    }
+
+    /**
+     * CFB Playoff Top 24 anchor status for admin UI.
+     *
+     * @return array{is_top24:?bool,team:?string,teams:list<string>,count:int}
+     */
+    public function top24Status(?string $team = null): array
+    {
+        $lookup = $this->top24Sync->top24Lookup();
+        $teams = $this->top24Sync->publicTeamKeysList();
+        sort($teams);
+
+        $team = $team !== null ? trim($team) : null;
+        $isTop24 = null;
+        if ($team !== null && $team !== '') {
+            $isTop24 = $this->top24Sync->teamIsTop24($team, $lookup);
+        }
+
+        return [
+            'is_top24' => $isTop24,
+            'team' => $team,
+            'teams' => $teams,
+            'count' => count($lookup),
+        ];
     }
 
     public function datatable(array $request): array

@@ -1030,6 +1030,7 @@ Route::prefix('api/v1/twominutes-4d')->middleware('auth')->name('api.v1.twominut
     Route::post('/import', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'import'])->name('import');
     Route::get('/meta', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'meta'])->name('meta');
     Route::get('/teams', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'teams'])->name('teams');
+    Route::get('/top24', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'top24'])->name('top24');
     Route::post('/grade', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'grade'])->name('grade');
     Route::post('/records', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'store'])->name('store');
     Route::put('/records/{uuid}', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'update'])->name('update');

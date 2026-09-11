@@ -97,8 +97,8 @@ Resolver: `Twominutes4dConflictResolver` (wired into Matrix Main / Matchup / SMo
 | **Schizo** | Same team has pos + neg actives → Conflict / disqualify |
 | **2-Point** | Play-on vs foe fade (Px), or OU both sides same direction (e.g. both Under) |
 | **Marquee** | Best streak shown in The Good; other actives in foldable More stats |
-| **Top 24** | Auto-flag `is_top24` from CFB Playoff Top 24 slots (`twominutes4d:sync-top24`) |
-| **TV** | Curated `national_tv_tokens` + admin checkbox (no ESPN scrape) |
+| **Top 24** | Auto-flag `is_top24` from CFB Playoff Top 24 slots (`twominutes4d:sync-top24`). Static anchor = Playoff Top 24 page (`/cfb-top-24`). Saving that roster re-syncs 4D flags. Admin Add/Edit auto-ticks Top 24 from the same roster (`GET /api/v1/twominutes-4d/top24`). |
+| **TV** | Marc allow-list ∩ ESPN scoreboard API (`php artisan twominutes4d:sync-tv --week=2` or `--date=YYYY-MM-DD`) — **not** HTML scrape of espn.com/schedule. Soft-fails if ESPN unreachable. Admin checkbox override. Conference nets (ACCN/SECN/BTN) out unless Marc expands list. Stations: ESPN/ESPN2/ESPNU/ESPNEWS · FOX/FS1 · USA · CW · TNT/TRUTV/TBS · CBS/ABC/NBC · Peacock/Prime/Netflix · Nickelodeon. |
 
 ### 4.2 Active Files Summary (per team row)
 

@@ -87,6 +87,18 @@ class Twominutes4dController extends Controller
         ]);
     }
 
+    public function top24(Request $request, Twominutes4dService $service): JsonResponse
+    {
+        $team = $request->query('team');
+        $team = is_string($team) ? $team : null;
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Top 24 anchor loaded',
+            'data' => $service->top24Status($team),
+        ]);
+    }
+
     public function store(StoreTwominutes4dRecordRequest $request, Twominutes4dService $service): JsonResponse
     {
         try {

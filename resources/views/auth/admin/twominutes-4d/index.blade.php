@@ -120,6 +120,7 @@
   data-import-url="{{ url('/api/v1/twominutes-4d/import') }}"
   data-meta-url="{{ url('/api/v1/twominutes-4d/meta') }}"
   data-teams-url="{{ url('/api/v1/twominutes-4d/teams') }}"
+  data-top24-url="{{ url('/api/v1/twominutes-4d/top24') }}"
   data-grade-url="{{ url('/api/v1/twominutes-4d/grade') }}"
   data-store-url="{{ url('/api/v1/twominutes-4d/records') }}"
   data-csrf="{{ csrf_token() }}"
@@ -247,5 +248,5 @@
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=7"></script>
+<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=8"></script>
 @endpush

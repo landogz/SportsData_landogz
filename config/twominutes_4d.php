@@ -18,15 +18,21 @@ return [
     ],
 
     /*
-    | Soft heuristics when import has no TV / Top 24 columns.
-    | Admin can override is_national_tv / is_top24 via CRUD.
+    | Marc National TV allow-list (cross-ref ESPN scoreboard broadcasts).
+    | Conference nets (ACCN, SECN, BTN, …) stay out unless Marc expands later.
+    | Admin can override is_national_tv via CRUD.
     */
     'national_tv_tokens' => [
-        'ESPN', 'ESPN2', 'ESPNU', 'ESPN NEWS', 'ESPNEWS',
-        'ABC', 'CBS', 'NBC', 'FOX', 'FS1', 'FOX SPORTS', 'FOXSPORTS 1', 'FOX SPORTS 1',
-        'USA', 'USA NETWORK', 'CW', 'CW NETWORK',
-        'TNT', 'TRUTV', 'TRU TV', 'TBS',
-        'PEACOCK', 'AMAZON', 'PRIME', 'NETFLIX',
+        'ESPN', 'ESPN2', 'ESPNU', 'ESPN U', 'ESPN NEWS', 'ESPNEWS', 'ESPNNEWS',
+        'ABC', 'CBS', 'NBC', 'FOX',
+        'FS1', 'FOX SPORTS', 'FOXSPORTS 1', 'FOX SPORTS 1', 'FOX SPORTS1',
+        'USA', 'USA NETWORK', 'USA CABLE',
+        'CW', 'CW NETWORK', 'THE CW',
+        'TNT', 'TRUTV', 'TRU TV', 'TRU-TV', 'TBS',
+        'PEACOCK', 'AMAZON', 'PRIME', 'PRIME VIDEO', 'NETFLIX',
+        'NICK', 'NICKELODEON', 'NIKKELODIAN', 'NIKOLODEON',
         'NATIONAL TV', 'NATL TV', 'NATL.TV',
     ],
+
+    'espn_cfb_scoreboard' => 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard',
 ];

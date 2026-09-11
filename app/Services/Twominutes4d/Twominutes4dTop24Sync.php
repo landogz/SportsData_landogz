@@ -15,6 +15,16 @@ class Twominutes4dTop24Sync
     ) {}
 
     /**
+     * Raw Top 24 team keys from the playoff page (active year).
+     *
+     * @return list<string>
+     */
+    public function publicTeamKeysList(?int $year = null): array
+    {
+        return array_values($this->top24->publicTeamKeys($year));
+    }
+
+    /**
      * Normalized lookup set for active-year Top 24 team keys.
      *
      * @return array<string, true>
