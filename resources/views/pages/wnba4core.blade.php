@@ -692,7 +692,7 @@ window.__WNBA4CORE__ = @json($wnba4coreBootstrap);
     </div>
     <div class="header-center">
       <div class="header-logo"><span>W</span>BA 4 Core</div>
-      <div class="header-sub" id="header-subtitle">Aug Games</div>
+      <div class="header-sub" id="header-subtitle">Sep Games</div>
     </div>
     <div class="header-ytd">
       <div class="ytd-label" id="ytd-label">{{ ($ytd['season'] ?? date('Y')) }} YTD</div>
@@ -710,8 +710,8 @@ window.__WNBA4CORE__ = @json($wnba4coreBootstrap);
     <button class="month-btn" data-month="May" onclick="setMonth('May', this)">May</button>
     <button class="month-btn" data-month="Jun" onclick="setMonth('Jun', this)">Jun</button>
     <button class="month-btn" data-month="Jul" onclick="setMonth('Jul', this)">Jul</button>
-    <button class="month-btn active" data-month="Aug" onclick="setMonth('Aug', this)">Aug</button>
-    <button class="month-btn" data-month="Sep" onclick="setMonth('Sep', this)">Sep</button>
+    <button class="month-btn" data-month="Aug" onclick="setMonth('Aug', this)">Aug</button>
+    <button class="month-btn active" data-month="Sep" onclick="setMonth('Sep', this)">Sep</button>
   </div>
 </div>
 

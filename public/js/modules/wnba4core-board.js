@@ -14,7 +14,7 @@
     FRANCHISE_BY_KEY[t.key] = t;
   });
 
-  let currentMonth = 'Aug';
+  let currentMonth = 'Sep';
   let currentSeason = 'all';
   let currentView = 'division';
 
@@ -587,9 +587,9 @@
     if (scheduleClose) scheduleClose.addEventListener('click', closeScheduleModal);
     if (scheduleBackdrop) scheduleBackdrop.addEventListener('click', closeScheduleModal);
 
-    const defaultMonthBtn = document.querySelector('.month-btn[data-month="Aug"]');
+    const defaultMonthBtn = document.querySelector('.month-btn[data-month="Sep"]');
     if (defaultMonthBtn) {
-      window.setMonth('Aug', defaultMonthBtn);
+      window.setMonth('Sep', defaultMonthBtn);
     } else {
       updateYtdDisplay();
       renderTable();
