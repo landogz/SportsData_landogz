@@ -21,6 +21,11 @@ class NflOtTalliesService
         'off_ot_fav_loss' => 'OFF OT FAV LOSS',
     ];
 
+    public static function defaultYear(): int
+    {
+        return (int) date('Y');
+    }
+
     /** @return list<list<array{key:string,label:string}>> */
     public function teamGroups(): array
     {
@@ -76,8 +81,12 @@ class NflOtTalliesService
     /**
      * @return array{year:int,situations:array<string,string>,groups:list<list<array{key:string,label:string}>>,records:array<string,array<string,string>>}
      */
-    public function load(int $year = 2026): array
+    public function load(?int $year = null): array
     {
+        $year = $year ?? self::defaultYear();
+        if ($year < 2000 || $year > 2100) {
+            $year = self::defaultYear();
+        }
         $records = $this->emptyRecords();
         $row = DB::table('nfl4s')
             ->where('team_id', 0)
@@ -185,7 +194,7 @@ class NflOtTalliesService
                 $years[] = (int) $m[1];
             }
         }
-        foreach ([2025, 2026] as $seed) {
+        foreach ([self::defaultYear() - 1, self::defaultYear()] as $seed) {
             if (! in_array($seed, $years, true)) {
                 $years[] = $seed;
             }
@@ -201,7 +210,7 @@ class NflOtTalliesService
     public function ensureYear(int $year): array
     {
         if ($year < 2000 || $year > 2100) {
-            $year = 2026;
+            $year = self::defaultYear();
         }
         $exists = DB::table('nfl4s')
             ->where('team_id', 0)

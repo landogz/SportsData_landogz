@@ -3709,7 +3709,7 @@ public function saveAllNfl4Boxes(Request $request)
 public function getNfl4BackpageData(Request $request)
 {
     try {
-        $year = (int) $request->query('year', \App\Services\NflTouchdown\NflBackpageService::DEFAULT_YEAR);
+        $year = (int) $request->query('year', \App\Services\NflTouchdown\NflBackpageService::defaultYear());
         $data = app(\App\Services\NflTouchdown\NflBackpageService::class)->load($year);
 
         return response()->json([
@@ -3731,7 +3731,7 @@ public function getNfl4BackpageData(Request $request)
 public function saveNfl4BackpageData(Request $request)
 {
     try {
-        $year = (int) $request->input('year', \App\Services\NflTouchdown\NflBackpageService::DEFAULT_YEAR);
+        $year = (int) $request->input('year', \App\Services\NflTouchdown\NflBackpageService::defaultYear());
         $backpageData = $request->input('backpage_data', []);
 
         if (! is_array($backpageData) || empty($backpageData)) {
@@ -3797,7 +3797,7 @@ public function ensureNfl4BackpageYear(Request $request)
 
 public function getNfl4OtTallies(Request $request)
 {
-    $year = (int) $request->query('year', 2026);
+    $year = (int) $request->query('year', \App\Services\NflTouchdown\NflOtTalliesService::defaultYear());
     $service = app(\App\Services\NflTouchdown\NflOtTalliesService::class);
     $data = $service->load($year);
     $data['years'] = $service->listYears();
@@ -3811,7 +3811,7 @@ public function getNfl4OtTallies(Request $request)
 
 public function saveNfl4OtTallies(Request $request)
 {
-    $year = (int) $request->input('year', 2026);
+    $year = (int) $request->input('year', \App\Services\NflTouchdown\NflOtTalliesService::defaultYear());
     $records = $request->input('records', []);
     if (! is_array($records)) {
         return response()->json([

@@ -10,7 +10,10 @@ use App\Repositories\NflTouchdown\NflBackpageRepository;
  */
 class NflBackpageService
 {
-    public const DEFAULT_YEAR = 2026;
+    public static function defaultYear(): int
+    {
+        return (int) date('Y');
+    }
 
     public const FIELD_KEYS = [
         'last_week_home',
@@ -35,7 +38,7 @@ class NflBackpageService
     public function normalizeYear(int $year): int
     {
         if ($year < 2000 || $year > 2100) {
-            return self::DEFAULT_YEAR;
+            return self::defaultYear();
         }
 
         return $year;
@@ -47,14 +50,15 @@ class NflBackpageService
     public function listYears(): array
     {
         $years = $this->repo->listStoredYears();
-        foreach ([2025, self::DEFAULT_YEAR] as $seed) {
+        $current = self::defaultYear();
+        foreach ([$current - 1, $current] as $seed) {
             if (! in_array($seed, $years, true)) {
                 $years[] = $seed;
             }
         }
-        // Legacy today row counts as 2025 until migrated.
-        if ($this->repo->findLegacyToday() && ! in_array(2025, $years, true)) {
-            $years[] = 2025;
+        // Legacy today row counts as prior season until migrated.
+        if ($this->repo->findLegacyToday() && ! in_array($current - 1, $years, true)) {
+            $years[] = $current - 1;
         }
         sort($years);
 
@@ -64,17 +68,16 @@ class NflBackpageService
     /**
      * @return array{year:int,years:list<int>,fields:array<string,string>}
      */
-    public function load(int $year = self::DEFAULT_YEAR): array
+    public function load(?int $year = null): array
     {
-        $year = $this->normalizeYear($year);
+        $year = $this->normalizeYear($year ?? self::defaultYear());
         $fields = $this->emptyFields();
 
         $row = $this->repo->findByYear($year);
         $decoded = $this->decodeFavs($row);
 
-        // Fall back to legacy game=today for years that have no dedicated row yet
-        // (historically all backpage lived on "today" — treat as 2025 source).
-        if ($decoded === null && $year === 2025) {
+        // Fall back to legacy game=today for the prior season when no dedicated row yet.
+        if ($decoded === null && $year === (self::defaultYear() - 1)) {
             $decoded = $this->decodeFavs($this->repo->findLegacyToday());
         }
 

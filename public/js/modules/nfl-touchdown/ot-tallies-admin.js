@@ -4,7 +4,7 @@
  */
 (function () {
   var cfg = window.NFL_OT_TALLIES_ADMIN || {};
-  var year = Number(cfg.year || 2026);
+  var year = Number(cfg.year || new Date().getFullYear());
   var root = null;
   var loaded = false;
 

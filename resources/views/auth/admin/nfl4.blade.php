@@ -1083,27 +1083,28 @@ data-bs-backdrop="static" aria-hidden="true">
         <div class="tab-pane fade" id="backpage" role="tabpanel" aria-labelledby="backpage-tab">
           <div class="card mb-3">
             <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-              <h6 class="mb-0">Backpage Data · <span id="bpYearLabel">2026</span></h6>
+              <h6 class="mb-0">Backpage Data · <span id="bpYearLabel">{{ (int) date('Y') }}</span></h6>
             </div>
             <div class="card-body">
               <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
                 <div>
                   <label for="bpYearSelect" class="form-label mb-1 small fw-semibold">Season year</label>
                   <select id="bpYearSelect" class="form-select" style="min-width:7rem;min-height:44px">
-                    <option value="2025">2025</option>
-                    <option value="2026" selected>2026</option>
+                    @php $bpDefaultYear = (int) date('Y'); @endphp
+                    <option value="{{ $bpDefaultYear - 1 }}">{{ $bpDefaultYear - 1 }}</option>
+                    <option value="{{ $bpDefaultYear }}" selected>{{ $bpDefaultYear }}</option>
                   </select>
                 </div>
                 <div>
                   <label for="bpAddYearInput" class="form-label mb-1 small fw-semibold">Add year</label>
-                  <input type="number" id="bpAddYearInput" class="form-control" placeholder="2027" min="2000" max="2100" style="min-width:6.5rem;min-height:44px">
+                  <input type="number" id="bpAddYearInput" class="form-control" placeholder="{{ $bpDefaultYear + 1 }}" min="2000" max="2100" style="min-width:6.5rem;min-height:44px">
                 </div>
                 <button type="button" class="btn btn-outline-primary" id="bpAddYearBtn" style="min-height:44px">
                   <i class="fas fa-plus me-1"></i>Add year
                 </button>
               </div>
               <p class="text-muted small mb-3">
-                Saves per year for the volume cover. <code>/nfltouchdown2026</code> uses 2026; the 2025 page uses 2025 (legacy shared row until you save that year).
+                Saves per year for the volume cover. Admin defaults to the current year ({{ (int) date('Y') }}). Public pages load their own season year.
               </p>
               <form id="backpageDataForm">
                 @csrf
@@ -1271,7 +1272,7 @@ data-bs-backdrop="static" aria-hidden="true">
         <div class="tab-pane fade" id="ot-tallies" role="tabpanel" aria-labelledby="ot-tallies-tab">
           <div class="card mb-3">
             <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-              <h6 class="mb-0">Overtime Situations · <span id="otYearLabel">2026</span></h6>
+              <h6 class="mb-0">Overtime Situations · <span id="otYearLabel">{{ (int) date('Y') }}</span></h6>
               <div class="d-flex flex-wrap gap-2">
                 <button type="button" class="btn btn-outline-secondary btn-sm" id="otTalliesReloadBtn" style="min-height:44px">
                   <i class="fas fa-sync-alt me-1"></i>Reload
@@ -1283,13 +1284,14 @@ data-bs-backdrop="static" aria-hidden="true">
                 <div>
                   <label for="otYearSelect" class="form-label mb-1 small fw-semibold">Season year</label>
                   <select id="otYearSelect" class="form-select" style="min-width:7rem;min-height:44px">
-                    <option value="2025">2025</option>
-                    <option value="2026" selected>2026</option>
+                    @php $otDefaultYear = (int) date('Y'); @endphp
+                    <option value="{{ $otDefaultYear - 1 }}">{{ $otDefaultYear - 1 }}</option>
+                    <option value="{{ $otDefaultYear }}" selected>{{ $otDefaultYear }}</option>
                   </select>
                 </div>
                 <div>
                   <label for="otAddYearInput" class="form-label mb-1 small fw-semibold">Add year</label>
-                  <input type="number" id="otAddYearInput" class="form-control" placeholder="2027" min="2000" max="2100" style="min-width:6.5rem;min-height:44px">
+                  <input type="number" id="otAddYearInput" class="form-control" placeholder="{{ $otDefaultYear + 1 }}" min="2000" max="2100" style="min-width:6.5rem;min-height:44px">
                 </div>
                 <button type="button" class="btn btn-outline-primary" id="otAddYearBtn" style="min-height:44px">
                   <i class="fas fa-plus me-1"></i>Add year
@@ -1331,14 +1333,14 @@ data-bs-backdrop="static" aria-hidden="true">
 <script src="https://cdn.ckeditor.com/4.19.1/standard/ckeditor.js"></script>
 <script>
   window.NFL_BACKPAGE_ADMIN = {
-    defaultYear: 2026,
+    defaultYear: {{ (int) date('Y') }},
     getUrl: @json(route('nfl4.getBackpageData')),
     saveUrl: @json(route('nfl4.saveBackpageData')),
     ensureYearUrl: @json(route('nfl4.ensureBackpageYear')),
     csrfToken: @json(csrf_token()),
   };
   window.NFL_OT_TALLIES_ADMIN = {
-    year: 2026,
+    year: {{ (int) date('Y') }},
     getUrl: @json(route('nfl4.getOtTallies')),
     saveUrl: @json(route('nfl4.saveOtTallies')),
     ensureYearUrl: @json(route('nfl4.ensureOtTalliesYear')),

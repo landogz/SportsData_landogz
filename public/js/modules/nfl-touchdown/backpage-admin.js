@@ -4,7 +4,7 @@
  */
 (function () {
   var cfg = window.NFL_BACKPAGE_ADMIN || {};
-  var year = Number(cfg.defaultYear || 2026);
+  var year = Number(cfg.defaultYear || new Date().getFullYear());
   var fieldIds = {
     last_week_home: 'bp_last_week_home',
     ytd_home: 'bp_ytd_home',
