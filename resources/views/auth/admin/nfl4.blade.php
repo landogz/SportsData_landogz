@@ -305,7 +305,7 @@
                                       <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
                                   </button>
                                   <button type="button" class="btn btn-info me-2" data-bs-toggle="modal" data-bs-target="#injuriesModal">
-                                      <i class="fas fa-user-injured me-2"></i>Manage Additional Information
+                                      <i class="fas fa-user-injured me-2"></i>Injuries · Backpage · OT
                                   </button>
                               </div>
                           </div>
@@ -755,10 +755,10 @@ data-bs-backdrop="static" aria-hidden="true">
     {{-- Injuries Modal --}}
 <div class="modal fade" id="injuriesModal" tabindex="-1" aria-labelledby="injuriesModalLabel"
 data-bs-backdrop="static" aria-hidden="true">
-<div class="modal-dialog modal-dialog-centered" style="max-width: 75%; width: 75%;">
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" style="max-width: 95%; width: 95%;">
   <div class="modal-content">
-    <div class="modal-header">
-      <h5 class="modal-title" id="injuriesModalLabel">Manage Additional Information</h5>
+      <div class="modal-header">
+      <h5 class="modal-title" id="injuriesModalLabel">Injuries · Backpage · OT Situations</h5>
       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
     </div>
 
@@ -778,6 +778,11 @@ data-bs-backdrop="static" aria-hidden="true">
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="backpage-tab" data-bs-toggle="tab" data-bs-target="#backpage" type="button" role="tab" aria-controls="backpage" aria-selected="false">
             <i class="fas fa-file-alt me-2"></i>Backpage Data
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="ot-tallies-tab" data-bs-toggle="tab" data-bs-target="#ot-tallies" type="button" role="tab" aria-controls="ot-tallies" aria-selected="false">
+            <i class="fas fa-clock me-2"></i>Overtime Situations
           </button>
         </li>
       </ul>
@@ -1077,10 +1082,29 @@ data-bs-backdrop="static" aria-hidden="true">
         <!-- Backpage Data Tab -->
         <div class="tab-pane fade" id="backpage" role="tabpanel" aria-labelledby="backpage-tab">
           <div class="card mb-3">
-            <div class="card-header">
-              <h6 class="mb-0">Backpage Data</h6>
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <h6 class="mb-0">Backpage Data · <span id="bpYearLabel">2026</span></h6>
             </div>
             <div class="card-body">
+              <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+                <div>
+                  <label for="bpYearSelect" class="form-label mb-1 small fw-semibold">Season year</label>
+                  <select id="bpYearSelect" class="form-select" style="min-width:7rem;min-height:44px">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bpAddYearInput" class="form-label mb-1 small fw-semibold">Add year</label>
+                  <input type="number" id="bpAddYearInput" class="form-control" placeholder="2027" min="2000" max="2100" style="min-width:6.5rem;min-height:44px">
+                </div>
+                <button type="button" class="btn btn-outline-primary" id="bpAddYearBtn" style="min-height:44px">
+                  <i class="fas fa-plus me-1"></i>Add year
+                </button>
+              </div>
+              <p class="text-muted small mb-3">
+                Saves per year for the volume cover. <code>/nfltouchdown2026</code> uses 2026; the 2025 page uses 2025 (legacy shared row until you save that year).
+              </p>
               <form id="backpageDataForm">
                 @csrf
                 
@@ -1089,6 +1113,7 @@ data-bs-backdrop="static" aria-hidden="true">
                     display: flex;
                     gap: 1.5rem;
                     margin-bottom: 1.5rem;
+                    flex-wrap: wrap;
                   }
                   
                   .backpage-stat-box {
@@ -1096,15 +1121,18 @@ data-bs-backdrop="static" aria-hidden="true">
                     border-radius: 15px;
                     padding: 1.5rem 2rem;
                     background-color: #ffffff;
-                    flex: 1;
+                    flex: 1 1 16rem;
+                    min-width: 0;
                   }
                   
                   .backpage-stat-item {
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
+                    gap: 0.75rem;
                     padding: 0.75rem 0;
                     border-bottom: 1px solid #e9ecef;
+                    flex-wrap: wrap;
                   }
                   
                   .backpage-stat-item:last-child {
@@ -1128,6 +1156,7 @@ data-bs-backdrop="static" aria-hidden="true">
                     color: #495057;
                     font-size: 0.95rem;
                     width: 80px;
+                    min-height: 44px;
                     background: transparent;
                   }
                   
@@ -1158,21 +1187,21 @@ data-bs-backdrop="static" aria-hidden="true">
                     <div class="backpage-stat-group">
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_last_week_home">Last Week Home</label>
-                        <input type="text" class="backpage-stat-input" id="bp_last_week_home" name="last_week_home" placeholder="4-9">
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_home" name="last_week_home" placeholder="—">
                       </div>
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_ytd_home">YTD Home</label>
-                        <input type="text" class="backpage-stat-input" id="bp_ytd_home" name="ytd_home" placeholder="36-39">
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_home" name="ytd_home" placeholder="—">
                       </div>
                     </div>
                     <div class="backpage-stat-group">
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_last_week_hfs">Last Week HF's</label>
-                        <input type="text" class="backpage-stat-input" id="bp_last_week_hfs" name="last_week_hfs" placeholder="3-7">
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_hfs" name="last_week_hfs" placeholder="—">
                       </div>
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_ytd_home_favs">YTD Home Favs</label>
-                        <input type="text" class="backpage-stat-input" id="bp_ytd_home_favs" name="ytd_home_favs" placeholder="25-23">
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_home_favs" name="ytd_home_favs" placeholder="—">
                       </div>
                     </div>
                   </div>
@@ -1182,21 +1211,21 @@ data-bs-backdrop="static" aria-hidden="true">
                     <div class="backpage-stat-group">
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_last_week_dogs">Last Week Dogs</label>
-                        <input type="text" class="backpage-stat-input" id="bp_last_week_dogs" name="last_week_dogs" placeholder="8-6">
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_dogs" name="last_week_dogs" placeholder="—">
                       </div>
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_ytd_dogs">YTD Dogs</label>
-                        <input type="text" class="backpage-stat-input" id="bp_ytd_dogs" name="ytd_dogs" placeholder="36-42">
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_dogs" name="ytd_dogs" placeholder="—">
                       </div>
                     </div>
                     <div class="backpage-stat-group">
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_last_week_hds">Last Week HD's</label>
-                        <input type="text" class="backpage-stat-input" id="bp_last_week_hds" name="last_week_hds" placeholder="1-2">
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_hds" name="last_week_hds" placeholder="—">
                       </div>
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_ytd_home_dogs">YTD Home Dogs</label>
-                        <input type="text" class="backpage-stat-input" id="bp_ytd_home_dogs" name="ytd_home_dogs" placeholder="11-16">
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_home_dogs" name="ytd_home_dogs" placeholder="—">
                       </div>
                     </div>
                   </div>
@@ -1206,21 +1235,21 @@ data-bs-backdrop="static" aria-hidden="true">
                     <div class="backpage-stat-group">
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_last_week_sufl">Last Week SuFL</label>
-                        <input type="text" class="backpage-stat-input" id="bp_last_week_sufl" name="last_week_sufl" placeholder="2-3">
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_sufl" name="last_week_sufl" placeholder="—">
                       </div>
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_ytd_su_fav_loss">YTD Su Fav Loss</label>
-                        <input type="text" class="backpage-stat-input" id="bp_ytd_su_fav_loss" name="ytd_su_fav_loss" placeholder="9-8">
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_su_fav_loss" name="ytd_su_fav_loss" placeholder="—">
                       </div>
                     </div>
                     <div class="backpage-stat-group">
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_last_week_sudw">Last Week SuDW</label>
-                        <input type="text" class="backpage-stat-input" id="bp_last_week_sudw" name="last_week_sudw" placeholder="1-2">
+                        <input type="text" class="backpage-stat-input" id="bp_last_week_sudw" name="last_week_sudw" placeholder="—">
                       </div>
                       <div class="backpage-stat-item">
                         <label class="backpage-stat-label" for="bp_ytd_su_dog_win">YTD Su Dog Win</label>
-                        <input type="text" class="backpage-stat-input" id="bp_ytd_su_dog_win" name="ytd_su_dog_win" placeholder="7-8">
+                        <input type="text" class="backpage-stat-input" id="bp_ytd_su_dog_win" name="ytd_su_dog_win" placeholder="—">
                       </div>
                     </div>
                   </div>
@@ -1228,10 +1257,54 @@ data-bs-backdrop="static" aria-hidden="true">
                 
                 <div class="row mt-4">
                   <div class="col-md-12">
-                    <button type="submit" class="btn btn-success">
+                    <button type="submit" class="btn btn-success" id="bpSaveBtn" style="min-height:44px">
                       <i class="fas fa-save me-2"></i>Save Backpage Data
                     </button>
                   </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overtime Situations Tab (feeds /nfltouchdown2026 OT grids) -->
+        <div class="tab-pane fade" id="ot-tallies" role="tabpanel" aria-labelledby="ot-tallies-tab">
+          <div class="card mb-3">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <h6 class="mb-0">Overtime Situations · <span id="otYearLabel">2026</span></h6>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="otTalliesReloadBtn" style="min-height:44px">
+                  <i class="fas fa-sync-alt me-1"></i>Reload
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+                <div>
+                  <label for="otYearSelect" class="form-label mb-1 small fw-semibold">Season year</label>
+                  <select id="otYearSelect" class="form-select" style="min-width:7rem;min-height:44px">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="otAddYearInput" class="form-label mb-1 small fw-semibold">Add year</label>
+                  <input type="number" id="otAddYearInput" class="form-control" placeholder="2027" min="2000" max="2100" style="min-width:6.5rem;min-height:44px">
+                </div>
+                <button type="button" class="btn btn-outline-primary" id="otAddYearBtn" style="min-height:44px">
+                  <i class="fas fa-plus me-1"></i>Add year
+                </button>
+              </div>
+              <p class="text-muted small mb-3">
+                Fills the OT grids on <code>/nfltouchdown2026</code> (AFT OT / OFF OT rows). Leave blank for —.
+              </p>
+              <form id="otTalliesForm">
+                @csrf
+                <div id="otTalliesGrid" class="ot-tallies-admin-grid"></div>
+                <div class="mt-3">
+                  <button type="submit" class="btn btn-success" id="otTalliesSaveBtn" style="min-height:44px">
+                    <i class="fas fa-save me-2"></i>Save OT Tallies
+                  </button>
                 </div>
               </form>
             </div>
@@ -1242,7 +1315,7 @@ data-bs-backdrop="static" aria-hidden="true">
     </div>
     
     <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="min-height:44px">Close</button>
     </div>
   </div>
 </div>
@@ -1251,10 +1324,29 @@ data-bs-backdrop="static" aria-hidden="true">
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
   <script src='https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js'></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <!-- Toastr JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <!-- CKEditor 4.19.1 -->
 <script src="https://cdn.ckeditor.com/4.19.1/standard/ckeditor.js"></script>
+<script>
+  window.NFL_BACKPAGE_ADMIN = {
+    defaultYear: 2026,
+    getUrl: @json(route('nfl4.getBackpageData')),
+    saveUrl: @json(route('nfl4.saveBackpageData')),
+    ensureYearUrl: @json(route('nfl4.ensureBackpageYear')),
+    csrfToken: @json(csrf_token()),
+  };
+  window.NFL_OT_TALLIES_ADMIN = {
+    year: 2026,
+    getUrl: @json(route('nfl4.getOtTallies')),
+    saveUrl: @json(route('nfl4.saveOtTallies')),
+    ensureYearUrl: @json(route('nfl4.ensureOtTalliesYear')),
+    csrfToken: @json(csrf_token()),
+  };
+</script>
+<script src="{{ asset('js/modules/nfl-touchdown/backpage-admin.js') }}?v={{ @filemtime(public_path('js/modules/nfl-touchdown/backpage-admin.js')) }}"></script>
+<script src="{{ asset('js/modules/nfl-touchdown/ot-tallies-admin.js') }}?v={{ @filemtime(public_path('js/modules/nfl-touchdown/ot-tallies-admin.js')) }}"></script>
 
 
   <script>
@@ -1929,9 +2021,17 @@ function hide_load(){
         });
 
         // Initialize CKEditor and load margins when margins tab is shown
-        // Load backpage data when tab is clicked
+        // Load backpage / OT when tabs are clicked
         $('#backpage-tab').on('click', function() {
-            loadBackpageData();
+            if (window.NflBackpageAdmin && typeof window.NflBackpageAdmin.load === 'function') {
+                window.NflBackpageAdmin.load();
+            }
+        });
+
+        $('#ot-tallies-tab').on('click', function() {
+            if (window.NflOtTalliesAdmin && typeof window.NflOtTalliesAdmin.load === 'function') {
+                window.NflOtTalliesAdmin.load();
+            }
         });
 
         $('#margins-tab').on('click', function() {
@@ -2265,90 +2365,7 @@ function hide_load(){
         }
     }
 
-    // Load backpage data
-    function loadBackpageData() {
-        $.ajax({
-            url: '{{ route("nfl4.getBackpageData") }}',
-            method: 'GET',
-            success: function(response) {
-                if (response.success && response.data) {
-                    const data = response.data;
-                    $('#bp_last_week_home').val(data.last_week_home || '');
-                    $('#bp_ytd_home').val(data.ytd_home || '');
-                    $('#bp_last_week_hfs').val(data.last_week_hfs || '');
-                    $('#bp_ytd_home_favs').val(data.ytd_home_favs || '');
-                    $('#bp_last_week_dogs').val(data.last_week_dogs || '');
-                    $('#bp_ytd_dogs').val(data.ytd_dogs || '');
-                    $('#bp_last_week_hds').val(data.last_week_hds || '');
-                    $('#bp_ytd_home_dogs').val(data.ytd_home_dogs || '');
-                    $('#bp_last_week_sufl').val(data.last_week_sufl || '');
-                    $('#bp_ytd_su_fav_loss').val(data.ytd_su_fav_loss || '');
-                    $('#bp_last_week_sudw').val(data.last_week_sudw || '');
-                    $('#bp_ytd_su_dog_win').val(data.ytd_su_dog_win || '');
-                }
-            },
-            error: function() {
-                // Failed to load backpage data
-            }
-        });
-    }
-
-    // Save backpage data
-    $('#backpageDataForm').on('submit', function(e) {
-        e.preventDefault();
-        
-        const formData = {
-            last_week_home: $('#bp_last_week_home').val(),
-            ytd_home: $('#bp_ytd_home').val(),
-            last_week_hfs: $('#bp_last_week_hfs').val(),
-            ytd_home_favs: $('#bp_ytd_home_favs').val(),
-            last_week_dogs: $('#bp_last_week_dogs').val(),
-            ytd_dogs: $('#bp_ytd_dogs').val(),
-            last_week_hds: $('#bp_last_week_hds').val(),
-            ytd_home_dogs: $('#bp_ytd_home_dogs').val(),
-            last_week_sufl: $('#bp_last_week_sufl').val(),
-            ytd_su_fav_loss: $('#bp_ytd_su_fav_loss').val(),
-            last_week_sudw: $('#bp_last_week_sudw').val(),
-            ytd_su_dog_win: $('#bp_ytd_su_dog_win').val()
-        };
-
-        $.ajax({
-            url: '{{ route("nfl4.saveBackpageData") }}',
-            method: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}',
-                backpage_data: formData
-            },
-            success: function(response) {
-                if (response.success) {
-                    Swal.fire({
-                        title: 'Success!',
-                        text: 'Backpage data saved successfully!',
-                        icon: 'success',
-                        timer: 2000,
-                        showConfirmButton: false
-                    });
-                } else {
-                    Swal.fire({
-                        title: 'Error!',
-                        text: response.message || 'Failed to save data.',
-                        icon: 'error'
-                    });
-                }
-            },
-            error: function(xhr) {
-                let errorMessage = 'Failed to save data.';
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    errorMessage = xhr.responseJSON.message;
-                }
-                Swal.fire({
-                    title: 'Error!',
-                    text: errorMessage,
-                    icon: 'error'
-                });
-            }
-        });
-    });
+    // Backpage load/save handled by public/js/modules/nfl-touchdown/backpage-admin.js
 
     // Function to load margins list
     function loadMargins() {

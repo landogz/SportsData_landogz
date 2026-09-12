@@ -469,6 +469,10 @@ if (config('twomins_admin.legacy_forms_enabled')) {
 	Route::get('/nfl4/get-teams', [AdminController::class, 'getNfl4Teams'])->name('nfl4.getTeams')->middleware('auth');
 	Route::get('/nfl4/get-backpage-data', [AdminController::class, 'getNfl4BackpageData'])->name('nfl4.getBackpageData')->middleware('auth');
 	Route::post('/nfl4/save-backpage-data', [AdminController::class, 'saveNfl4BackpageData'])->name('nfl4.saveBackpageData')->middleware('auth');
+	Route::post('/nfl4/backpage-year', [AdminController::class, 'ensureNfl4BackpageYear'])->name('nfl4.ensureBackpageYear')->middleware('auth');
+	Route::get('/nfl4/ot-tallies', [AdminController::class, 'getNfl4OtTallies'])->name('nfl4.getOtTallies')->middleware('auth');
+	Route::post('/nfl4/ot-tallies', [AdminController::class, 'saveNfl4OtTallies'])->name('nfl4.saveOtTallies')->middleware('auth');
+	Route::post('/nfl4/ot-tallies-year', [AdminController::class, 'ensureNfl4OtTalliesYear'])->name('nfl4.ensureOtTalliesYear')->middleware('auth');
 
 
 	//NBA TEST

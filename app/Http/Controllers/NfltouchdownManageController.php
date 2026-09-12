@@ -1216,7 +1216,29 @@ $teamStats[$teamName] = $baseQuery
         // admin's q3_* columns winning when they have been filled in.
         $quarterHeaders = \App\Services\TeamQuarterHeader::forLeague(1, $teamIds);
 
-        return view('pages.nfltouchdown2026', compact('fourcorewinCount','weatherData','injuriesData','marginsData','games','teamStats','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','headerWingsData','tendenciesData','liveOdds','quarterHeaders'));
+        // Volume backpage tallies — admin /nfl4 → Backpage Data tab (year-scoped).
+        $backpageData = app(\App\Services\NflTouchdown\NflBackpageService::class)->load(2026)['fields'];
+
+        $otTallies = app(\App\Services\NflTouchdown\NflOtTalliesService::class)->load(2026);
+
+        return view('pages.nfltouchdown2026', compact(
+            'fourcorewinCount',
+            'weatherData',
+            'injuriesData',
+            'marginsData',
+            'games',
+            'teamStats',
+            'situational',
+            'fourcorelossCount',
+            'fourcorerecordDate',
+            'fourcoreprofit',
+            'headerWingsData',
+            'tendenciesData',
+            'liveOdds',
+            'quarterHeaders',
+            'backpageData',
+            'otTallies'
+        ));
     }
 
     public function destroy(Request $request, $event_id)
