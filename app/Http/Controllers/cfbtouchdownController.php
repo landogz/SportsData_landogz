@@ -845,7 +845,10 @@ $teamStats[$teamName] = $baseQuery
 
     foreach ($teamIds as $teamName => $teamId) {
 
-        if ($teamId == 114) { $teamId = 4580; }
+        // Ole Miss: games + margin records live under team_id 114 (Mississippi);
+        // 4580 ("Ole Miss LIVE") is an empty ranking/boxes identity. The old
+        // 114 -> 4580 remap made this card read the empty id and show 0-0, so
+        // it is dropped here. (index2025 still has the same stale remap.)
 
         $weatherData[$teamName] = null;
 
