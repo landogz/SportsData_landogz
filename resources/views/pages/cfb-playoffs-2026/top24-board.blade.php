@@ -6,18 +6,26 @@
 @foreach (($top24Board['groups'] ?? []) as $group)
     @php
         $stats = $cfbHeaderWingsData[$group['wings_key']] ?? null;
+        // Prefer live /cfb-header-wings row for this year (display_title + display_code + SU/ATS/OU).
         $customTitle = trim((string) (optional($stats)->display_title ?? ''));
         if ($customTitle === '') {
             $customTitle = trim((string) (optional($stats)->category_name ?? ''));
         }
+        if ($customTitle === '') {
+            $customTitle = trim((string) ($group['label'] ?? ''));
+        }
         $customCode = trim((string) (optional($stats)->display_code ?? ''));
-        $bannerName = $customTitle !== '' ? $customTitle : ($group['label'] ?? 'Top 24');
-        $bannerCode = $customCode !== '' ? $customCode : ($group['card_title'] ?? $bannerName);
+        if ($customCode === '') {
+            $customCode = trim((string) ($group['card_title'] ?? ''));
+        }
+        $bannerName = $customTitle !== '' ? $customTitle : 'Top 24';
+        $bannerCode = $customCode !== '' ? $customCode : $bannerName;
     @endphp
     <div
         class="column-span-every-division"
         data-cfb-playoff-banner="1"
         data-cfb-top24-group="{{ $group['key'] }}"
+        data-cfb-wings-key="{{ $group['wings_key'] }}"
     >
         @include('pages.cfb-playoffs-2026.conference-header', [
             'wingsKey' => $group['wings_key'],

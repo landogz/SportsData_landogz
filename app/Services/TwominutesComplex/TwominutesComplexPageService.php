@@ -4,6 +4,7 @@ namespace App\Services\TwominutesComplex;
 
 use App\Repositories\Twominutes4d\Twominutes4dRepository;
 use App\Services\MemberAccess\MemberAccessService;
+use App\Services\Twominutes4d\Twominutes4dLossBands;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,7 +17,8 @@ class TwominutesComplexPageService
 {
     public function __construct(
         private Twominutes4dRepository $repository,
-        private MemberAccessService $memberAccess
+        private MemberAccessService $memberAccess,
+        private Twominutes4dLossBands $lossBands
     ) {}
 
     public function build(?string $sport = null, ?string $gameDate = null, ?string $boardType = null): array
@@ -457,6 +459,12 @@ class TwominutesComplexPageService
             if ($team === '') {
                 continue;
             }
+            if (! $this->lossBands->rowVisibleOnBoard(
+                (string) ($row->streak ?? ''),
+                isset($row->qualify_bucket) ? (string) $row->qualify_bucket : null
+            )) {
+                continue;
+            }
 
             $key = strtolower($team . '|' . (string) ($row->rot ?? '') . '|' . $tc);
             if (isset($seen[$key])) {
@@ -483,7 +491,7 @@ class TwominutesComplexPageService
                 'avg_ld' => $lines['avg_ld'],
                 'gap_vs_line' => $lines['gap_vs_line'],
                 'gap_vs_line_pct' => $lines['gap_vs_line_pct'],
-                'mrt' => (string) ($row->mrt ?? '—'),
+                'mrt' => $this->lossBands->displayMrt(isset($row->mrt) ? (string) $row->mrt : null),
                 'streak' => (string) ($row->streak ?? '—'),
                 'role' => (string) ($row->role ?? ''),
                 'type' => $this->displayTypeLabel((string) ($row->type ?? '')),

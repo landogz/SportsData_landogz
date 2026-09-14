@@ -152,7 +152,7 @@
                     </div>
                     <div class="col-md-2">
                         <label class="form-label"><strong>Year:</strong></label>
-                        <input type="text" class="form-control" id="filter-year" value="{{ $currentYear ?? '2025' }}" placeholder="2025" maxlength="4">
+                        <input type="text" class="form-control" id="filter-year" value="{{ $currentYear ?? '2026' }}" placeholder="2026" maxlength="4">
                     </div>
                     <div class="col-md-3">
                         <button type="button" class="btn btn-primary" id="filter-apply-btn">
@@ -163,7 +163,7 @@
                         </button>
                     </div>
                     <div class="col-md-2 text-end">
-                        <small class="text-muted">Current: {{ ucfirst($currentSeasonType ?? 'regseason') }} {{ $currentYear ?? '2025' }}</small>
+                        <small class="text-muted">Current: {{ ucfirst($currentSeasonType ?? 'regseason') }} {{ $currentYear ?? '2026' }}</small>
                     </div>
                 </div>
             </div>

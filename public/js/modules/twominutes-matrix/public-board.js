@@ -148,6 +148,28 @@
     );
   }
 
+  /** Compact helmet cell for Foe / Play-on columns (no name under logo). */
+  function helmetCellHtml(logoUrl, name, titlePrefix) {
+    var label = (titlePrefix ? titlePrefix + ' ' : '') + (name || '');
+    if (logoUrl) {
+      return (
+        '<div class="tmm-helmet-cell" title="' + esc(label) + '">' +
+          '<img class="tmm-helmet-img" src="' + esc(logoUrl) + '" alt="' + esc(name || '') + '" width="40" height="48" loading="lazy"' +
+          ' onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\';">' +
+          '<div class="tmm-team-logo tmm-helmet-fallback" style="display:none" aria-hidden="true">' + esc(teamInitials(name)) + '</div>' +
+        '</div>'
+      );
+    }
+    if (name) {
+      return (
+        '<div class="tmm-helmet-cell" title="' + esc(label) + '">' +
+          '<div class="tmm-team-logo tmm-helmet-fallback" aria-hidden="true">' + esc(teamInitials(name)) + '</div>' +
+        '</div>'
+      );
+    }
+    return '<div class="tmm-helmet-cell tmm-helmet-empty" aria-hidden="true"><span class="tmm-qual-mute">—</span></div>';
+  }
+
   function hoverCardHtml(team) {
     var pts = parseStreakPts(team.day_week || team.streak || team.misc || '');
     return (
@@ -182,7 +204,8 @@
   function matchesQuery(team, q, chips) {
     var hay = [
       team.team, team.day_week, team.site_day, team.misc, team.mrt, team.one_loss, team.two_loss,
-      team.type, team.the_good, team.ytd, team.mid_right, team.far_right, team.line, team.tone, team.streak,
+      team.type, team.the_good, team.ytd, team.mid_right, team.far_right, team.line, team.avg_line, team.avg_ld,
+      team.tone, team.streak, team.foe,
     ].join(' ').toLowerCase();
     if (q && hay.indexOf(q.toLowerCase()) === -1) return false;
     for (var i = 0; i < chips.length; i++) {
@@ -203,10 +226,21 @@
     return true;
   }
 
-  function funnelBtn(key, label, active) {
+  function funnelBtn(key, label, active, stackLines) {
+    var labelHtml;
+    if (stackLines && stackLines.length) {
+      labelHtml =
+        '<span class="tmm-col-label tmm-col-label--stack">' +
+        stackLines.map(function (line) {
+          return '<span>' + esc(line) + '</span>';
+        }).join('') +
+        '</span>';
+    } else {
+      labelHtml = '<span class="tmm-col-label">' + esc(label) + '</span>';
+    }
     return (
       '<span class="tmm-funnel-wrap">' +
-        '<span class="tmm-col-label">' + esc(label) + '</span>' +
+        labelHtml +
         '<button type="button" class="tmm-funnel-btn' + (active ? ' is-on' : '') + '" data-funnel-key="' + esc(key) + '" aria-label="Filter ' + esc(label) + '">▾</button>' +
       '</span>'
     );
@@ -230,19 +264,51 @@
     );
   }
 
+  /** Classic Excel circle cell for MRT / One Loss / Two Loss. */
+  function lossCircleHtml(value) {
+    var s = String(value == null ? '' : value).trim();
+    if (!s || s === '—' || s === '-') {
+      return '<div class="tmm-loss-circle is-empty" aria-hidden="true"></div>';
+    }
+    return '<div class="tmm-loss-circle"><span>' + esc(s) + '</span></div>';
+  }
+
+  function playLogoHtml(team) {
+    return teamLogoHtml({
+      team: team.team,
+      team_short: team.team_short || team.team,
+      logo_url: team.play_logo_url || team.logo_url,
+    });
+  }
+
   function mainTeamRowUniversal(team) {
+    var fold = Array.isArray(team.fold_stats) ? team.fold_stats : [];
+    var foldHtml = '';
+    if (fold.length) {
+      foldHtml =
+        '<details class="tmm-fold-stats">' +
+          '<summary>More stats · ' + fold.length + '</summary>' +
+          '<ul>' + fold.map(function (f) {
+            return '<li><strong>' + esc(f.streak || '—') + '</strong> · ' + esc(f.role || '—') + '</li>';
+          }).join('') + '</ul>' +
+        '</details>';
+    }
     return (
       '<div class="tmm-team-row tmm-grid-universal ' + esc(team.row_class || 'row-off') + '"' +
-        ' data-team="' + esc(team.team) + '" tabindex="0" role="button">' +
+        ' data-team="' + esc(team.team) + '"' +
+        (team.placement ? ' data-placement="' + esc(team.placement) + '"' : '') +
+        ' tabindex="0" role="button">' +
         teamLogoHtml(team) +
-        '<div class="tmm-team-cell tmm-stat">' + esc(team.mrt || '—') + '</div>' +
-        '<div class="tmm-team-cell tmm-stat">' + esc(team.one_loss || '—') + '</div>' +
-        '<div class="tmm-team-cell tmm-stat">' + esc(team.two_loss || '—') + '</div>' +
+        '<div class="tmm-team-cell tmm-loss-cell">' + lossCircleHtml(team.mrt) + '</div>' +
+        '<div class="tmm-team-cell tmm-loss-cell">' + lossCircleHtml(team.one_loss) + '</div>' +
+        '<div class="tmm-team-cell tmm-loss-cell">' + lossCircleHtml(team.two_loss) + '</div>' +
         '<div class="tmm-team-cell tmm-stat">' + esc(team.type || '—') + '</div>' +
-        '<div class="tmm-misc">' + esc(team.the_good || '—') + '</div>' +
-        '<div class="tmm-team-cell tmm-stat">' + esc(team.ytd || '—') + '</div>' +
+        '<div class="tmm-misc">' + esc(team.the_good || '—') + foldHtml + '</div>' +
         '<div class="tmm-team-cell tmm-line">' + esc(team.line || '—') + '</div>' +
-        '<div class="tmm-team-cell">' + convRing(team.conviction) + '</div>' +
+        '<div class="tmm-team-cell tmm-stat">' + esc(team.avg_line || '—') + '</div>' +
+        '<div class="tmm-team-cell tmm-stat">' + esc(team.avg_ld || '—') + '</div>' +
+        '<div class="tmm-team-cell tmm-stat">' + esc(team.ytd || '—') + '</div>' +
+        playLogoHtml(team) +
         hoverCardHtml(team) +
       '</div>'
     );
@@ -290,17 +356,31 @@
     );
   }
 
-  function smovesPlayCell(row) {
-    if (row.logo_url) {
-      return '<img class="tmm-qual-logo tmm-qual-logo--play" src="' + esc(row.logo_url) + '" alt="" title="Play ' + esc(row.team || '') + '">';
+  function smovesHelmetCell(logoUrl, name, titlePrefix) {
+    var title = (titlePrefix ? titlePrefix + ' ' : '') + (name || '');
+    if (logoUrl) {
+      return '<img class="tmm-qual-logo tmm-qual-logo--play" src="' + esc(logoUrl) + '" alt="" title="' + esc(title) + '">';
     }
-    return '<span class="tmm-qual-logo is-fallback tmm-qual-logo--play" aria-hidden="true">' + esc(teamInitials(row.team)) + '</span>';
+    if (name) {
+      return '<span class="tmm-qual-logo is-fallback tmm-qual-logo--play" title="' + esc(title) + '" aria-hidden="true">' + esc(teamInitials(name)) + '</span>';
+    }
+    return '<span class="tmm-qual-mute" aria-hidden="true">—</span>';
+  }
+
+  function smovesPlayCell(row) {
+    return smovesHelmetCell(row.play_logo_url || row.logo_url, row.team, 'Play-on');
+  }
+
+  function smovesFoeCell(row) {
+    var prefix = (row.play_role === 'px') ? 'Px' : 'Foe';
+    return smovesHelmetCell(row.foe_logo_url, row.foe, prefix);
   }
 
   function smovesSignalLabel(section) {
     if (section === 'bad') return 'The Bad';
     if (section === 'ugly') return 'Ugly';
     if (section === 'misc') return 'Misc';
+    if (section === 'conflict') return 'Conflict';
     return 'The Good';
   }
 
@@ -308,6 +388,7 @@
     if (section === 'good') return 'No Good plays today';
     if (section === 'bad') return 'No Bad plays today';
     if (section === 'ugly') return 'No Ugly plays today';
+    if (section === 'conflict') return 'No Conflict plays — clean slate';
     return 'No Misc plays today — clean slate';
   }
 
@@ -338,7 +419,7 @@
       '<div class="tmm-div-header tmm-grid-qual" role="row">' +
         '<span class="tmm-col-label tmm-qual-team-lab">Team</span>' +
         '<span class="tmm-col-label tmm-qual-mid">Line</span>' +
-        '<span class="tmm-col-label tmm-qual-mid">TC</span>' +
+        '<span class="tmm-col-label tmm-qual-mid">Foe</span>' +
         '<span class="tmm-col-label tmm-qual-mid">Role</span>' +
         '<span class="tmm-col-label tmm-qual-mid">Streak</span>' +
         '<button type="button" class="tmm-col-label tmm-qual-mid tmm-qual-sortable" data-tmm-smoves-sort="' + section + '">' +
@@ -373,7 +454,7 @@
       '<div class="tmm-team-row tmm-grid-qual is-' + section + '" role="row">' +
         '<div class="tmm-qual-cell">' + smovesTeamCell(row) + '</div>' +
         '<div class="tmm-qual-cell tmm-qual-mid tmm-qual-num">' + smovesCellHtml(row.current_line || row.line) + '</div>' +
-        '<div class="tmm-qual-cell tmm-qual-mid">' + smovesCellHtml(row.tc) + '</div>' +
+        '<div class="tmm-qual-cell tmm-qual-mid tmm-qual-foe">' + smovesFoeCell(row) + '</div>' +
         '<div class="tmm-qual-cell tmm-qual-mid tmm-qual-role" title="' + esc(smovesChipOk(roleRaw) ? String(roleRaw).trim() : '') + '">' +
           smovesCellHtml(roleRaw) +
         '</div>' +
@@ -589,6 +670,9 @@
 
     return (
       '<article class="tmm-mc ' + leanCls + (hasCollision ? ' has-collision' : '') + '" data-mc-idx="' + idx + '" data-mc-focus="both">' +
+        (card.badge
+          ? '<div class="tmm-mc-badge" data-badge="' + esc(card.badge) + '">' + esc(card.badge) + '</div>'
+          : '') +
         '<div class="tmm-mc-collision' + (hasCollision ? ' is-on' : '') + '" role="status">' +
           '<span class="tmm-mc-collision-kicker">' + (hasCollision ? 'Collision' : 'Rhythms') + '</span>' +
           '<span class="tmm-mc-collision-text">' + esc(collisionText) + '</span>' +
@@ -724,7 +808,7 @@
       sports: (cfg.initialBoard && cfg.initialBoard.sports) || [],
       dates: (cfg.initialBoard && cfg.initialBoard.dates) || [],
       headerStatus: '',
-      smovesSort: { good: 'desc', bad: 'desc', ugly: 'desc', misc: 'desc' },
+      smovesSort: { good: 'desc', bad: 'desc', ugly: 'desc', misc: 'desc', conflict: 'desc' },
       smovesData: null,
     };
 
@@ -878,21 +962,26 @@
 
     function bindBoardInteractions(board) {
       if (!board) return;
-      board.querySelectorAll('.tmm-div-header').forEach(function (hdr) {
-        hdr.setAttribute('role', 'button');
-        hdr.setAttribute('tabindex', '0');
+      board.querySelectorAll('.tmm-div-banner').forEach(function (banner) {
+        banner.setAttribute('role', 'button');
+        banner.setAttribute('tabindex', '0');
         function toggle() {
-          var block = hdr.parentElement;
+          var block = banner.parentElement;
           if (!block) return;
           block.classList.toggle('is-collapsed');
         }
-        hdr.addEventListener('click', function (e) {
-          if (e.target.closest('[data-funnel-key], .tmm-funnel-menu')) return;
+        banner.addEventListener('click', function () {
           toggle();
         });
-        hdr.addEventListener('keydown', function (e) {
+        banner.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
+      });
+
+      board.querySelectorAll('.tmm-div-header').forEach(function (hdr) {
+        // Excel header stays non-collapsing so funnels stay clean; collapse lives on banner.
+        hdr.removeAttribute('role');
+        hdr.removeAttribute('tabindex');
       });
 
       board.querySelectorAll('[data-funnel-key]').forEach(function (btn) {
@@ -1109,32 +1198,40 @@
         if (!teams.length) return '';
 
         var headerCols;
+        var bannerHtml =
+          '<div class="tmm-div-banner" role="button" tabindex="0">' +
+            '<span class="tmm-div-chevron" aria-hidden="true">&#9660;</span>' +
+            '<span class="tmm-div-name">' + esc(group.name) + ' · ' + teams.length + '</span>' +
+          '</div>';
         if (isMlb) {
           headerCols =
-            '<span class="tmm-div-lead" aria-hidden="true"><span class="tmm-div-chevron">&#9660;</span></span>' +
+            '<span class="tmm-col-label">Team</span>' +
             funnelBtn('line', 'Line', !!state.funnels.line) +
             funnelBtn('day_week', 'Day Week', !!state.funnels.day_week) +
             funnelBtn('site_day', 'Site Day', !!state.funnels.site_day) +
-            '<span class="tmm-div-name">' + esc(group.name) + ' · ' + teams.length + '</span>' +
+            funnelBtn('misc', 'Misc', !!state.funnels.misc) +
             funnelBtn('mid_right', 'Series MRT', !!state.funnels.mid_right) +
             funnelBtn('far_right', 'Series Site', !!state.funnels.far_right) +
             '<span class="tmm-col-label">Line</span>' +
             '<span class="tmm-col-label">+/-</span>';
         } else {
           headerCols =
-            '<span class="tmm-div-lead" aria-hidden="true"><span class="tmm-div-chevron">&#9660;</span></span>' +
+            '<span class="tmm-col-label">Team</span>' +
             funnelBtn('mrt', 'MRT', !!state.funnels.mrt) +
-            funnelBtn('one_loss', 'One', !!state.funnels.one_loss) +
-            funnelBtn('two_loss', 'Two', !!state.funnels.two_loss) +
+            funnelBtn('one_loss', 'One Loss', !!state.funnels.one_loss, ['One', 'Loss']) +
+            funnelBtn('two_loss', 'Two Loss', !!state.funnels.two_loss, ['Two', 'Loss']) +
             funnelBtn('type', 'Type', !!state.funnels.type) +
-            '<span class="tmm-div-name">' + esc(group.name) + ' · ' + teams.length + '</span>' +
-            funnelBtn('ytd', 'YTD', !!state.funnels.ytd) +
+            funnelBtn('the_good', 'The Good', !!state.funnels.the_good) +
             funnelBtn('line', 'Line', !!state.funnels.line) +
-            '<span class="tmm-col-label">+/-</span>';
+            funnelBtn('avg_line', 'Avg Line', !!state.funnels.avg_line, ['Avg', 'Line']) +
+            funnelBtn('avg_ld', 'Avg LDiff', !!state.funnels.avg_ld, ['Avg', 'LDiff']) +
+            funnelBtn('ytd', 'YTD', !!state.funnels.ytd) +
+            '<span class="tmm-col-label">Play</span>';
         }
 
         return (
           '<div class="tmm-div-block" data-division="' + esc(group.name) + '">' +
+            bannerHtml +
             '<div class="tmm-div-header ' + grid + '">' + headerCols + '</div>' +
             teams.map(isMlb ? mainTeamRowMlb : mainTeamRowUniversal).join('') +
           '</div>'
@@ -1439,13 +1536,14 @@
       var locked = !!smoves.locked;
       var board = root.querySelector('[data-tmm-smoves]');
       if (!state.smovesSort) {
-        state.smovesSort = { good: 'desc', bad: 'desc', ugly: 'desc', misc: 'desc' };
+        state.smovesSort = { good: 'desc', bad: 'desc', ugly: 'desc', misc: 'desc', conflict: 'desc' };
       }
       var sections = [
         { key: 'good', title: 'Good' },
         { key: 'bad', title: 'Bad' },
         { key: 'ugly', title: 'Ugly' },
         { key: 'misc', title: 'Misc' },
+        { key: 'conflict', title: 'Conflict' },
       ];
       sections.forEach(function (s) {
         var bucket = Array.isArray(smoves[s.key]) ? smoves[s.key] : [];
@@ -1458,9 +1556,13 @@
           bad: Array.isArray(smoves.bad) ? smoves.bad : [],
           ugly: Array.isArray(smoves.ugly) ? smoves.ugly : [],
           misc: Array.isArray(smoves.misc) ? smoves.misc : [],
+          conflict: Array.isArray(smoves.conflict) ? smoves.conflict : [],
           locked: locked,
         };
         board.innerHTML = sections.map(function (s) {
+          if (s.key === 'conflict' && !(state.smovesData.conflict || []).length && !locked) {
+            return '';
+          }
           return smovesSectionHtml(
             s.key,
             s.title,

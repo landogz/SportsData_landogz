@@ -56,6 +56,10 @@
     var importBtn = root.querySelector('[data-t4d-import]');
     var gradeBtn = root.querySelector('[data-t4d-grade]');
     var addBtn = root.querySelector('[data-t4d-add]');
+    var bananaTeamSel = root.querySelector('[data-t4d-banana-team]');
+    var bananaTypeSel = root.querySelector('[data-t4d-banana-type]');
+    var bananaLoadBtn = root.querySelector('[data-t4d-banana-load]');
+    var bananaOut = root.querySelector('[data-t4d-banana-out]');
 
     function filters() {
       return {
@@ -108,6 +112,30 @@
         { data: 'rot' },
         { data: 'tc' },
         { data: 'team' },
+        {
+          data: 'mrt',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'loss_1',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'loss_2',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'type',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
         { data: 'streak' },
         {
           data: 'qualify_bucket',
@@ -146,6 +174,24 @@
           },
         },
         { data: 'current_line' },
+        {
+          data: 'avg_line',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'avg_ld',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
+        {
+          data: 'this_year',
+          render: function (v) {
+            return v == null || String(v).trim() === '' ? '—' : esc(v);
+          },
+        },
         { data: 'pct' },
         { data: 'su_grade' },
         { data: 'ats_grade' },
@@ -244,6 +290,117 @@
         tags: true,
         dropdownParent: jQuery('.swal2-container').length ? jQuery('.swal2-container') : jQuery('body'),
       });
+      $sel.off('change.t4dTop24').on('change.t4dTop24', function () {
+        syncTop24Checkbox(String($sel.val() || '').trim());
+      });
+    }
+
+    function syncTop24Checkbox(teamName) {
+      var box = document.getElementById('t4d-f-t24');
+      if (!box) return;
+      var sport = sportSel ? sportSel.value : 'cfb';
+      if (sport !== 'cfb') {
+        return;
+      }
+      if (!teamName) {
+        box.checked = false;
+        return;
+      }
+      var url = cfg.top24Url || root.getAttribute('data-top24-url') || '/api/v1/twominutes-4d/top24';
+      axios.get(url, { params: { team: teamName } })
+        .then(function (res) {
+          var data = (res.data && res.data.data) ? res.data.data : {};
+          box.checked = !!data.is_top24;
+        })
+        .catch(function () {
+          /* soft-fail — leave checkbox as-is */
+        });
+    }
+
+    function destroyBananaTeamSelect() {
+      if (!window.jQuery || !jQuery.fn || !jQuery.fn.select2) return;
+      var $sel = jQuery(bananaTeamSel);
+      if ($sel.length && $sel.hasClass('select2-hidden-accessible')) {
+        $sel.select2('destroy');
+      }
+    }
+
+    function wireBananaTeamSelect() {
+      if (!bananaTeamSel || !window.jQuery || !jQuery.fn || !jQuery.fn.select2) return;
+      destroyBananaTeamSelect();
+      jQuery(bananaTeamSel).select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Search team…',
+        allowClear: true,
+        tags: true,
+        dropdownParent: jQuery('body'),
+      });
+    }
+
+    function refreshBananaTeams(keepSelected) {
+      if (!bananaTeamSel) return Promise.resolve();
+      var sport = sportSel ? sportSel.value : 'cfb';
+      var selected = keepSelected ? String(jQuery(bananaTeamSel).val() || '').trim() : '';
+      return loadTeamOptions(sport, selected).then(function (html) {
+        destroyBananaTeamSelect();
+        bananaTeamSel.innerHTML = html;
+        wireBananaTeamSelect();
+      }).catch(function () {
+        toast('error', 'Could not load banana team list');
+      });
+    }
+
+    function renderBananaSplits(data) {
+      if (!bananaOut) return;
+      if (!data) {
+        bananaOut.innerHTML = '';
+        return;
+      }
+      var overall = data.overall || {};
+      var lanes = data.lanes || {};
+      var chips = [
+        { key: 'Overall', rec: overall.record || '0-0' },
+        { key: 'Top 24', rec: (lanes.top24 && lanes.top24.record) || '0-0' },
+        { key: 'On TV', rec: (lanes.tv && lanes.tv.record) || '0-0' },
+        { key: 'P√', rec: (lanes.play && lanes.play.record) || '0-0' },
+        { key: 'Px', rec: (lanes.px && lanes.px.record) || '0-0' },
+      ];
+      var html = '<span class="t4d-banana-meta">'
+        + esc(data.team || '') + ' · ' + esc(String(data.type || 'ats').toUpperCase())
+        + ' · ' + esc(String(data.graded_rows || 0)) + ' graded</span>';
+      chips.forEach(function (c) {
+        html += '<span class="t4d-banana-chip"><span>' + esc(c.key) + '</span> ' + esc(c.rec) + '</span>';
+      });
+      bananaOut.innerHTML = html;
+    }
+
+    function loadBananaSplits() {
+      if (!bananaLoadBtn) return;
+      var team = bananaTeamSel ? String(jQuery(bananaTeamSel).val() || bananaTeamSel.value || '').trim() : '';
+      if (!team) {
+        toast('error', 'Pick a team for banana splits');
+        return;
+      }
+      var url = cfg.bananaSplitsUrl || root.getAttribute('data-banana-url') || '/api/v1/twominutes-4d/banana-splits';
+      bananaLoadBtn.disabled = true;
+      axios.get(url, {
+        params: {
+          sport: sportSel ? sportSel.value : 'cfb',
+          team: team,
+          type: bananaTypeSel ? bananaTypeSel.value : 'ats',
+          week: weekSel && weekSel.value ? weekSel.value : undefined,
+        },
+      }).then(function (res) {
+        if (!res.data || !res.data.status) {
+          throw new Error((res.data && res.data.message) || 'Banana splits failed');
+        }
+        renderBananaSplits(res.data.data || {});
+      }).catch(function (err) {
+        toast('error', (err.response && err.response.data && err.response.data.message) || err.message || 'Banana splits failed');
+      }).finally(function () {
+        bananaLoadBtn.disabled = false;
+      });
     }
 
     function editRow(row, isNew) {
@@ -251,24 +408,44 @@
       var sport = sportSel ? sportSel.value : 'cfb';
       var currentTeam = row.team || '';
       var currentDate = row.game_date || '';
+      function fVal(key) {
+        var v = row[key];
+        return v == null ? '' : String(v);
+      }
 
       Swal.fire({
         title: isNew ? 'Add row' : 'Edit row',
-        width: Math.min(560, window.innerWidth - 24),
+        width: Math.min(640, window.innerWidth - 24),
         html:
-          '<div style="display:grid;gap:10px;text-align:left;">' +
-          '<label class="t4d-swal-field t4d-swal-team-wrap"><span>Team</span>' +
+          '<div class="t4d-swal-grid">' +
+          '<label class="t4d-swal-field t4d-swal-team-wrap t4d-swal-span2"><span>Team</span>' +
           '<select id="t4d-f-team"><option value="">Loading teams…</option></select></label>' +
-          '<label class="t4d-swal-field"><span>Streak (e.g. 10-2)</span>' +
-          '<input id="t4d-f-streak" class="swal2-input" value="' + esc(row.streak || '') + '"></label>' +
-          '<label class="t4d-swal-field"><span>Role</span>' +
-          '<input id="t4d-f-role" class="swal2-input" value="' + esc(row.role || '') + '"></label>' +
+          '<label class="t4d-swal-field"><span>MRT</span>' +
+          '<input id="t4d-f-mrt" class="swal2-input" value="' + esc(fVal('mrt')) + '" placeholder="e.g. 10-0"></label>' +
+          '<label class="t4d-swal-field"><span>One Loss</span>' +
+          '<input id="t4d-f-loss1" class="swal2-input" value="' + esc(fVal('loss_1')) + '" placeholder="e.g. 8-1"></label>' +
+          '<label class="t4d-swal-field"><span>Two Loss</span>' +
+          '<input id="t4d-f-loss2" class="swal2-input" value="' + esc(fVal('loss_2')) + '" placeholder="e.g. 11-2"></label>' +
+          '<label class="t4d-swal-field"><span>Type</span>' +
+          '<input id="t4d-f-type" class="swal2-input" value="' + esc(fVal('type')) + '" placeholder="ATS / OUATS / SU"></label>' +
+          '<label class="t4d-swal-field"><span>Streak</span>' +
+          '<input id="t4d-f-streak" class="swal2-input" value="' + esc(fVal('streak')) + '" placeholder="e.g. 10-2"></label>' +
+          '<label class="t4d-swal-field"><span>Role (The Good)</span>' +
+          '<input id="t4d-f-role" class="swal2-input" value="' + esc(fVal('role')) + '"></label>' +
           '<label class="t4d-swal-field"><span>TC</span>' +
-          '<input id="t4d-f-tc" class="swal2-input" value="' + esc(row.tc || '') + '"></label>' +
+          '<input id="t4d-f-tc" class="swal2-input" value="' + esc(fVal('tc')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>Line</span>' +
+          '<input id="t4d-f-line" class="swal2-input" value="' + esc(fVal('current_line')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>Avg Line</span>' +
+          '<input id="t4d-f-avg-line" class="swal2-input" value="' + esc(fVal('avg_line')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>Avg LDiff</span>' +
+          '<input id="t4d-f-avg-ld" class="swal2-input" value="' + esc(fVal('avg_ld')) + '"></label>' +
+          '<label class="t4d-swal-field"><span>YTD</span>' +
+          '<input id="t4d-f-ytd" class="swal2-input" value="' + esc(fVal('this_year')) + '" placeholder="e.g. 11-3"></label>' +
           '<label class="t4d-swal-field"><span>Game date</span>' +
           '<input id="t4d-f-date" type="date" value="' + esc(currentDate) + '"></label>' +
-          '<label style="display:flex;gap:8px;align-items:center;min-height:44px;"><input type="checkbox" id="t4d-f-tv"' + (row.is_national_tv ? ' checked' : '') + '> National TV</label>' +
-          '<label style="display:flex;gap:8px;align-items:center;min-height:44px;"><input type="checkbox" id="t4d-f-t24"' + (row.is_top24 ? ' checked' : '') + '> Top 24</label>' +
+          '<label class="t4d-swal-check"><input type="checkbox" id="t4d-f-tv"' + (row.is_national_tv ? ' checked' : '') + '> National TV</label>' +
+          '<label class="t4d-swal-check"><input type="checkbox" id="t4d-f-t24"' + (row.is_top24 ? ' checked' : '') + '> Top 24</label>' +
           '</div>',
         showCancelButton: true,
         confirmButtonText: 'Save',
@@ -280,6 +457,9 @@
               var sel = document.getElementById('t4d-f-team');
               if (sel) sel.innerHTML = html;
               wireTeamSelect();
+              if (sport === 'cfb' && currentTeam) {
+                syncTop24Checkbox(currentTeam);
+              }
             })
             .catch(function () {
               var sel = document.getElementById('t4d-f-team');
@@ -296,13 +476,25 @@
         preConfirm: function () {
           var teamEl = document.getElementById('t4d-f-team');
           var teamVal = teamEl ? String(teamEl.value || '').trim() : '';
+          function inp(id) {
+            var el = document.getElementById(id);
+            return el ? String(el.value || '').trim() : '';
+          }
           var payload = {
             sport: sport,
             team: teamVal,
-            streak: (document.getElementById('t4d-f-streak').value || '').trim(),
-            role: (document.getElementById('t4d-f-role').value || '').trim(),
-            tc: (document.getElementById('t4d-f-tc').value || '').trim(),
-            game_date: (document.getElementById('t4d-f-date').value || '').trim(),
+            mrt: inp('t4d-f-mrt'),
+            loss_1: inp('t4d-f-loss1'),
+            loss_2: inp('t4d-f-loss2'),
+            type: inp('t4d-f-type'),
+            streak: inp('t4d-f-streak'),
+            role: inp('t4d-f-role'),
+            tc: inp('t4d-f-tc'),
+            current_line: inp('t4d-f-line'),
+            avg_line: inp('t4d-f-avg-line'),
+            avg_ld: inp('t4d-f-avg-ld'),
+            this_year: inp('t4d-f-ytd'),
+            game_date: inp('t4d-f-date'),
             is_national_tv: document.getElementById('t4d-f-tv').checked ? 1 : 0,
             is_top24: document.getElementById('t4d-f-t24').checked ? 1 : 0,
           };
@@ -471,6 +663,8 @@
     if (sportSel) {
       sportSel.addEventListener('change', function () {
         refreshMeta();
+        refreshBananaTeams(false);
+        if (bananaOut) bananaOut.innerHTML = '';
         dt.ajax.reload();
       });
     }
@@ -563,11 +757,21 @@
 
     if (addBtn) {
       addBtn.addEventListener('click', function () {
-        editRow({ team: '', streak: '', role: '', tc: 'Overall', game_date: '', is_national_tv: false, is_top24: false }, true);
+        editRow({
+          team: '', streak: '', role: '', tc: 'Overall', game_date: '',
+          mrt: '', loss_1: '', loss_2: '', type: '', current_line: '',
+          avg_line: '', avg_ld: '', this_year: '',
+          is_national_tv: false, is_top24: false,
+        }, true);
       });
     }
 
+    if (bananaLoadBtn) {
+      bananaLoadBtn.addEventListener('click', loadBananaSplits);
+    }
+
     refreshMeta();
+    refreshBananaTeams(false);
   }
 
   if (document.readyState === 'loading') {

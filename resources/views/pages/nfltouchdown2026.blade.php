@@ -1045,7 +1045,7 @@
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->
-    @include('pages.sub-sportsdata-schedule-2025_reg.sportsdata-schedule')
+    @include('pages.sub-sportsdata-schedule-2026.sportsdata-schedule')
 </div>
 
 <script>

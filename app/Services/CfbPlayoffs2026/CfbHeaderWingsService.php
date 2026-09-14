@@ -76,14 +76,24 @@ class CfbHeaderWingsService
     }
 
     /**
-     * Load Top 24 wings keyed by file key (one…six), with year fallback when
-     * active year is missing or all Top 24 SU values are blank/0-0.
+     * Load Top 24 wings keyed by file key (one…six).
+     *
+     * When $allowYearFallback is false (public /cfbplayoffs2026), use the
+     * preferred year only — same rows as /cfb-header-wings for that year.
      *
      * @return array{year:string,by_key:array<string,object|null>,by_category:Collection}
      */
-    public function loadTop24ForPublic(string $preferredYear, string $seasonType = 'regseason'): array
-    {
-        $year = $this->resolveYearWithRecords($preferredYear, $seasonType, true);
+    public function loadTop24ForPublic(
+        string $preferredYear,
+        string $seasonType = 'regseason',
+        bool $allowYearFallback = true
+    ): array {
+        $preferredYear = (string) $preferredYear;
+        $year = $allowYearFallback
+            ? $this->resolveYearWithRecords($preferredYear, $seasonType, true)
+            : $preferredYear;
+
+        $this->ensureRows($seasonType, $year);
         $rows = $this->rowsForYear($seasonType, $year)->keyBy('category_name');
 
         $map = [
@@ -112,9 +122,17 @@ class CfbHeaderWingsService
      *
      * @return array<string, array<string, string|null>>
      */
-    public function loadConferenceStatsForPublic(string $preferredYear, string $seasonType = 'regseason'): array
-    {
-        $year = $this->resolveYearWithRecords($preferredYear, $seasonType, false);
+    public function loadConferenceStatsForPublic(
+        string $preferredYear,
+        string $seasonType = 'regseason',
+        bool $allowYearFallback = true
+    ): array {
+        $preferredYear = (string) $preferredYear;
+        $year = $allowYearFallback
+            ? $this->resolveYearWithRecords($preferredYear, $seasonType, false)
+            : $preferredYear;
+
+        $this->ensureRows($seasonType, $year);
         $rows = $this->rowsForYear($seasonType, $year)->keyBy('category_name');
         $out = [];
 

@@ -2248,7 +2248,7 @@ public function headerWings(Request $request){
     
     // Get filter parameters from request
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
     
     // Get divisions data filtered by season_type and year
     $divisions = DB::table('header_wings')
@@ -2418,7 +2418,7 @@ public function headerWingsGet(Request $request){
 
 public function headerWingsGetData(Request $request){
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
     
     // Define all NFL divisions in the correct order
     $allDivisions = [
@@ -3706,33 +3706,24 @@ public function saveAllNfl4Boxes(Request $request)
     }
 }
 
-public function getNfl4BackpageData()
+public function getNfl4BackpageData(Request $request)
 {
     try {
-        // Get backpage data from nfl4s table where team_id = 0
-        $record = DB::table('nfl4s')
-            ->select('favs')
-            ->where('team_id', 0)
-            ->where('game', 'today')
-            ->first();
-        
-        $backpageData = [];
-        if ($record && $record->favs) {
-            $decoded = json_decode($record->favs, true);
-            if ($decoded && is_array($decoded)) {
-                $backpageData = $decoded;
-            }
-        }
-        
+        $year = (int) $request->query('year', \App\Services\NflTouchdown\NflBackpageService::defaultYear());
+        $data = app(\App\Services\NflTouchdown\NflBackpageService::class)->load($year);
+
         return response()->json([
+            'status' => true,
             'success' => true,
-            'data' => $backpageData
+            'message' => 'Backpage data loaded',
+            'data' => $data,
         ]);
-        
     } catch (\Exception $e) {
         return response()->json([
+            'status' => false,
             'success' => false,
-            'message' => 'Error loading backpage data: ' . $e->getMessage()
+            'message' => 'Error loading backpage data: ' . $e->getMessage(),
+            'errors' => [],
         ], 500);
     }
 }
@@ -3740,62 +3731,149 @@ public function getNfl4BackpageData()
 public function saveNfl4BackpageData(Request $request)
 {
     try {
+        $year = (int) $request->input('year', \App\Services\NflTouchdown\NflBackpageService::defaultYear());
         $backpageData = $request->input('backpage_data', []);
-        
-        if (empty($backpageData)) {
+
+        if (! is_array($backpageData) || empty($backpageData)) {
             return response()->json([
+                'status' => false,
                 'success' => false,
-                'message' => 'No data provided to save'
+                'message' => 'No data provided to save',
+                'errors' => [],
             ], 400);
         }
-        
-        // Convert to JSON
-        $backpageDataJson = json_encode($backpageData);
-        
-        // Find or create record with team_id = 0
-        $record = DB::table('nfl4s')
-            ->where('team_id', 0)
-            ->where('game', 'today')
-            ->first();
-        
-        if (!$record) {
-            // Create new record if it doesn't exist
-            DB::table('nfl4s')->insert([
-                'team_id' => 0,
-                'game' => 'today',
-                'favs' => $backpageDataJson,
-                'Active' => 'no',
-                'line' => null,
-                'home' => null,
-                'away' => null,
-                'day' => null,
-                'dogs' => null
-            ]);
-        } else {
-            // Update existing record
-            DB::table('nfl4s')
-                ->where('team_id', 0)
-                ->where('game', 'today')
-                ->update(['favs' => $backpageDataJson]);
-        }
-        
+
+        $data = app(\App\Services\NflTouchdown\NflBackpageService::class)->save($year, $backpageData);
+
         return response()->json([
+            'status' => true,
             'success' => true,
             'message' => 'Backpage data saved successfully',
-            'data' => $backpageData
+            'data' => $data,
         ]);
-        
     } catch (\Exception $e) {
         \Log::error('Error saving NFL4 backpage data: ' . $e->getMessage(), [
-            'trace' => $e->getTraceAsString()
+            'trace' => $e->getTraceAsString(),
         ]);
-        
+
         return response()->json([
+            'status' => false,
             'success' => false,
-            'message' => 'Error saving backpage data: ' . $e->getMessage()
+            'message' => 'Error saving backpage data: ' . $e->getMessage(),
+            'errors' => [],
         ], 500);
     }
 }
+
+public function ensureNfl4BackpageYear(Request $request)
+{
+    $year = (int) $request->input('year', 0);
+    if ($year < 2000 || $year > 2100) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Enter a valid year (2000–2100).',
+            'errors' => ['year' => ['Invalid year']],
+        ], 422);
+    }
+
+    try {
+        $data = app(\App\Services\NflTouchdown\NflBackpageService::class)->ensureYear($year);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Year ' . $year . ' ready.',
+            'data' => $data,
+        ]);
+    } catch (\Throwable $e) {
+        report($e);
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Unable to add year.',
+            'errors' => [],
+        ], 500);
+    }
+}
+
+public function getNfl4OtTallies(Request $request)
+{
+    $year = (int) $request->query('year', \App\Services\NflTouchdown\NflOtTalliesService::defaultYear());
+    $service = app(\App\Services\NflTouchdown\NflOtTalliesService::class);
+    $data = $service->load($year);
+    $data['years'] = $service->listYears();
+
+    return response()->json([
+        'status' => true,
+        'message' => 'OT tallies loaded',
+        'data' => $data,
+    ]);
+}
+
+public function saveNfl4OtTallies(Request $request)
+{
+    $year = (int) $request->input('year', \App\Services\NflTouchdown\NflOtTalliesService::defaultYear());
+    $records = $request->input('records', []);
+    if (! is_array($records)) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Invalid records payload.',
+            'errors' => [],
+        ], 422);
+    }
+
+    try {
+        $service = app(\App\Services\NflTouchdown\NflOtTalliesService::class);
+        $data = $service->save($year, $records);
+        $data['years'] = $service->listYears();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'OT tallies saved.',
+            'data' => $data,
+        ]);
+    } catch (\Throwable $e) {
+        report($e);
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Unable to save OT tallies.',
+            'errors' => [],
+        ], 500);
+    }
+}
+
+public function ensureNfl4OtTalliesYear(Request $request)
+{
+    $year = (int) $request->input('year', 0);
+    if ($year < 2000 || $year > 2100) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Enter a valid year (2000–2100).',
+            'errors' => ['year' => ['Invalid year']],
+        ], 422);
+    }
+
+    try {
+        $service = app(\App\Services\NflTouchdown\NflOtTalliesService::class);
+        $data = $service->ensureYear($year);
+        $data['years'] = $service->listYears();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Year ' . $year . ' ready.',
+            'data' => $data,
+        ]);
+    } catch (\Throwable $e) {
+        report($e);
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Unable to add year.',
+            'errors' => [],
+        ], 500);
+    }
+}
+
 ///TESTT
 
 public function saveNfl4Boxestest(Request $request, $id)
@@ -11676,7 +11754,7 @@ public function cfbHeaderWings(Request $request){
     $conferenceNames = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsConferenceCategoryNames();
 
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
 
     $categories = $wingsService->ensureRows($seasonType, $year);
 
@@ -11854,7 +11932,7 @@ public function cfbHeaderWingsGetData(Request $request) {
     $conferenceNames = \App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::headerWingsConferenceCategoryNames();
 
     $seasonType = $request->input('season_type', 'regseason');
-    $year = $request->input('year', '2025');
+    $year = $request->input('year', '2026');
 
     $categories = $wingsService->ensureRows($seasonType, $year);
 

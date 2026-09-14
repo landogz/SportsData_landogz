@@ -413,7 +413,7 @@
                     </div>
                     <div class="cfb-wings-filter-field cfb-wings-filter-field--year">
                         <label class="form-label" for="filter-year">Year</label>
-                        <input type="text" class="form-control" id="filter-year" value="{{ $currentYear ?? '2025' }}" placeholder="2025" maxlength="4" inputmode="numeric" aria-label="Year">
+                        <input type="text" class="form-control" id="filter-year" value="{{ $currentYear ?? '2026' }}" placeholder="2026" maxlength="4" inputmode="numeric" aria-label="Year">
                     </div>
                     <div class="cfb-wings-filter-actions">
                         <button type="button" class="btn btn-primary" id="filter-apply-btn">
@@ -423,7 +423,7 @@
                             <i class="fas fa-plus"></i> Create new
                         </button>
                         <span class="cfb-wings-filter-current" id="cfb-wings-current-label">
-                            {{ ucfirst($currentSeasonType ?? 'regseason') }} {{ $currentYear ?? '2025' }}
+                            {{ ucfirst($currentSeasonType ?? 'regseason') }} {{ $currentYear ?? '2026' }}
                         </span>
                     </div>
                 </div>

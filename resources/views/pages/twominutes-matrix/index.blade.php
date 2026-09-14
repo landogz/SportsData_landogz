@@ -317,10 +317,11 @@
             $smovesBadN = count($smoves['bad'] ?? []);
             $smovesUglyN = count($smoves['ugly'] ?? []);
             $smovesMiscN = count($smoves['misc'] ?? []);
+            $smovesConflictN = count($smoves['conflict'] ?? []);
           @endphp
           <div class="tmm-smoves-head">
             <h2 class="tmm-sec-title">Smart Moves</h2>
-            <p class="tmm-sec-note">Good · Bad · Ugly · Misc</p>
+            <p class="tmm-sec-note">Good · Bad · Ugly · Misc · Conflict</p>
             <div class="tmm-smoves-counts" aria-label="Jump to Smart Moves section">
               <button type="button" class="tmm-smoves-count is-good" data-tmm-smoves-jump="good">
                 Good <strong data-tmm-smoves-count="good">{{ $smovesGoodN }}</strong>
@@ -333,6 +334,9 @@
               </button>
               <button type="button" class="tmm-smoves-count is-misc" data-tmm-smoves-jump="misc">
                 Misc <strong data-tmm-smoves-count="misc">{{ $smovesMiscN }}</strong>
+              </button>
+              <button type="button" class="tmm-smoves-count is-conflict" data-tmm-smoves-jump="conflict">
+                Conflict <strong data-tmm-smoves-count="conflict">{{ $smovesConflictN }}</strong>
               </button>
             </div>
           </div>
@@ -390,5 +394,5 @@
     initialBoard: @json($P),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-matrix/public-board.js') }}?v=31"></script>
+<script src="{{ asset('js/modules/twominutes-matrix/public-board.js') }}?v=35"></script>
 @endsection

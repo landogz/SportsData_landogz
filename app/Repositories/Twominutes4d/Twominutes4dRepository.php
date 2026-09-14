@@ -92,16 +92,23 @@ class Twominutes4dRepository
                 2 => 'rot',
                 3 => 'tc',
                 4 => 'team',
-                5 => 'streak',
-                6 => 'qualify_bucket',
-                7 => 'is_national_tv',
-                8 => 'is_top24',
-                9 => 'role',
-                10 => 'current_line',
-                11 => 'pct',
-                12 => 'su_grade',
-                13 => 'ats_grade',
-                14 => 'ou_grade',
+                5 => 'mrt',
+                6 => 'loss_1',
+                7 => 'loss_2',
+                8 => 'type',
+                9 => 'streak',
+                10 => 'qualify_bucket',
+                11 => 'is_national_tv',
+                12 => 'is_top24',
+                13 => 'role',
+                14 => 'current_line',
+                15 => 'avg_line',
+                16 => 'avg_ld',
+                17 => 'this_year',
+                18 => 'pct',
+                19 => 'su_grade',
+                20 => 'ats_grade',
+                21 => 'ou_grade',
             ];
             $colIdx = (int) ($order['column'] ?? 0);
             $dir = strtolower((string) ($order['dir'] ?? 'desc')) === 'asc' ? 'asc' : 'desc';
@@ -376,6 +383,46 @@ class Twominutes4dRepository
             ->orderBy('team')
             ->orderByRaw("FIELD(tc, 'Overall', 'Site', 'Series', 'Situational', 'Schedule', 'Game', 'Line')")
             ->orderBy('criteria_num')
+            ->orderBy('id')
+            ->limit(max(1, $limit))
+            ->get();
+    }
+
+    /**
+     * Slate rows for conflict / $Smart engine: Overall 10-x + Misc 9-x (exclude discard).
+     *
+     * @return Collection<int, Twominutes4dRecord>
+     */
+    public function conflictSlateRows(?string $sport, ?string $gameDate, int $limit = 4000, ?string $boardType = null): Collection
+    {
+        $query = Twominutes4dRecord::query();
+
+        if ($sport && $sport !== 'all') {
+            $query->where('sport', $sport);
+        }
+        if ($gameDate) {
+            $query->whereDate('game_date', $gameDate);
+        }
+        $this->applyBoardTypeFilter($query, $boardType);
+
+        $query->where(function ($q) {
+            $q->whereIn('qualify_bucket', ['overall', 'misc'])
+                ->orWhere(function ($inner) {
+                    $inner->whereNull('qualify_bucket')
+                        ->where(function ($streak) {
+                            $streak->whereRaw("TRIM(COALESCE(streak, '')) REGEXP '^10-[012]$'")
+                                ->orWhereRaw("TRIM(COALESCE(streak, '')) REGEXP '^9-[012]$'");
+                        });
+                });
+        });
+        $query->where(function ($q) {
+            $q->whereNull('qualify_bucket')
+                ->orWhere('qualify_bucket', '!=', 'discard');
+        });
+
+        return $query
+            ->orderBy('rot')
+            ->orderBy('team')
             ->orderBy('id')
             ->limit(max(1, $limit))
             ->get();

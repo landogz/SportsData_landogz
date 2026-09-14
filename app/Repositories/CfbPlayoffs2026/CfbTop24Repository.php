@@ -129,7 +129,7 @@ class CfbTop24Repository
         $groups = CfbConferenceRepository::top24Groups();
 
         $wings = app(\App\Services\CfbPlayoffs2026\CfbHeaderWingsService::class)
-            ->loadTop24ForPublic((string) $year, $seasonType);
+            ->loadTop24ForPublic((string) $year, $seasonType, false);
         $rows = $wings['by_category'];
 
         $out = [];

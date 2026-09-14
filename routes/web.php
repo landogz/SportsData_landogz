@@ -471,6 +471,10 @@ if (config('twomins_admin.legacy_forms_enabled')) {
 	Route::get('/nfl4/get-teams', [AdminController::class, 'getNfl4Teams'])->name('nfl4.getTeams')->middleware('auth');
 	Route::get('/nfl4/get-backpage-data', [AdminController::class, 'getNfl4BackpageData'])->name('nfl4.getBackpageData')->middleware('auth');
 	Route::post('/nfl4/save-backpage-data', [AdminController::class, 'saveNfl4BackpageData'])->name('nfl4.saveBackpageData')->middleware('auth');
+	Route::post('/nfl4/backpage-year', [AdminController::class, 'ensureNfl4BackpageYear'])->name('nfl4.ensureBackpageYear')->middleware('auth');
+	Route::get('/nfl4/ot-tallies', [AdminController::class, 'getNfl4OtTallies'])->name('nfl4.getOtTallies')->middleware('auth');
+	Route::post('/nfl4/ot-tallies', [AdminController::class, 'saveNfl4OtTallies'])->name('nfl4.saveOtTallies')->middleware('auth');
+	Route::post('/nfl4/ot-tallies-year', [AdminController::class, 'ensureNfl4OtTalliesYear'])->name('nfl4.ensureOtTalliesYear')->middleware('auth');
 
 
 	//NBA TEST
@@ -1032,6 +1036,8 @@ Route::prefix('api/v1/twominutes-4d')->middleware('auth')->name('api.v1.twominut
     Route::post('/import', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'import'])->name('import');
     Route::get('/meta', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'meta'])->name('meta');
     Route::get('/teams', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'teams'])->name('teams');
+    Route::get('/top24', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'top24'])->name('top24');
+    Route::get('/banana-splits', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'bananaSplits'])->name('banana-splits');
     Route::post('/grade', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'grade'])->name('grade');
     Route::post('/records', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'store'])->name('store');
     Route::put('/records/{uuid}', [\App\Http\Controllers\Api\Twominutes4d\Twominutes4dController::class, 'update'])->name('update');

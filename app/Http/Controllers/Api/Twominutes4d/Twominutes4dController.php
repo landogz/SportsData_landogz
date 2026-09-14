@@ -8,6 +8,7 @@ use App\Http\Requests\Twominutes4d\ImportTwominutes4dRequest;
 use App\Http\Requests\Twominutes4d\StoreTwominutes4dRecordRequest;
 use App\Http\Requests\Twominutes4d\UpdateTwominutes4dRecordRequest;
 use App\Http\Requests\Twominutes4d\UpdateTwominutes4dRoleRequest;
+use App\Services\Twominutes4d\Twominutes4dBananaSplitsService;
 use App\Services\Twominutes4d\Twominutes4dService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -84,6 +85,51 @@ class Twominutes4dController extends Controller
                 'sport' => $sport,
                 'teams' => $service->teams($sport),
             ],
+        ]);
+    }
+
+    public function top24(Request $request, Twominutes4dService $service): JsonResponse
+    {
+        $team = $request->query('team');
+        $team = is_string($team) ? $team : null;
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Top 24 anchor loaded',
+            'data' => $service->top24Status($team),
+        ]);
+    }
+
+    public function bananaSplits(Request $request, Twominutes4dBananaSplitsService $banana): JsonResponse
+    {
+        $team = trim((string) $request->query('team', ''));
+        if ($team === '') {
+            return response()->json([
+                'status' => false,
+                'message' => 'Team is required.',
+                'errors' => ['team' => ['Team is required.']],
+            ], 422);
+        }
+
+        $week = $request->filled('week') ? (int) $request->query('week') : null;
+        $from = $request->query('from');
+        $to = $request->query('to');
+        $from = is_string($from) && $from !== '' ? $from : null;
+        $to = is_string($to) && $to !== '' ? $to : null;
+
+        $data = $banana->forTeam(
+            (string) $request->query('sport', 'cfb'),
+            $team,
+            (string) $request->query('type', 'ats'),
+            $week,
+            $from,
+            $to
+        );
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Banana splits loaded',
+            'data' => $data,
         ]);
     }
 

@@ -54,15 +54,55 @@ Tab keys remain `mainboard` / `matchup` / `smoves`. Public label for SMoves is *
 **MLB (unique):**  
 `LOGO | Line | Day/Week | Site/Day | [DIV HEADER] | Series MRT | Series Site | Line | +/-`
 
-**Universal (NBA / NFL / CFB / CBB — Marc premium header list from `/nba2mins`):**  
-`LOGO | MRT | One Loss | Two Loss | Type | The Good (editable middle) | YTD | Line | +/-`
+**Universal (NBA / NFL / CFB / CBB — classic Excel chrome on `/2mins-matrix`):**  
+`Team | MRT | One Loss | Two Loss | Type | The Good | Line | Avg Line | Avg LDiff | YTD | Play`
 
-> **Juan / Marc:** Headers and chrome text came from Juan’s napkin implementation of Marc’s roadmap. Structure stays. Display labels are a **pending Marc wagering-language pass** (esp. “The Good”, pills, empty states). Do not invent non-betting synonyms — ask Marc for preferred terms. Type picker already uses Marc’s **ATS | OU | SU**.
+- Left **Team** + right **Play**: helmet **and** name under logo  
+- **MRT / One Loss / Two Loss**: stacked headers; **circle badge** cells (the “3 pieces”)  
+- **Avg Line** + **Avg LDiff** required (classic Excel — do not drop)  
+- **No Foe / +/- on Main** (Foe lives on SMoves / Matchup)  
+- **YTD** = `this_year` (may show L≥3; loss-band columns still filter)
+- **Header literals are fixed** — mid column is always **The Good**, never the group title  
+- **Group / division title** (Premium · Hot / Conflict · count) sits on a **banner above** the orange Excel header (collapse control lives there)
 
-- **Hidden by default:** Avg Line, Avg LD, Overall, PCT (analyst expand on Matchup MRT box / later toggles)
-- **Grouped by:** Premium · Hot / On Deck / Playdough / Misc until conference map lands
+> **Juan / Marc:** Headers must match the site Excel row Marc has used for years. Do not invent column swaps. Type picker already uses Marc’s **ATS | OU | SU**.
+
+Admin Raw (`/twominutes-4d`) must expose the same classic pieces from import: **MRT · One Loss · Two Loss · Type · Avg Line · Avg LDiff · YTD** (plus ops: Date/Wk/Rot/TC/Streak/Bucket/TV/T24/Role/grades).
+### 4.1a Loss bands (display filter — Marc)
+
+Shared helper: `Twominutes4dLossBands` (wired into Main + SMoves + Complex premium).
+
+| Column | Show when |
+|--------|-----------|
+| **MRT** | Any undefeated `x-0` |
+| **One Loss** | `3-1` … `8-1`, plus playdough undefeated short `3-0` … `8-0` |
+| **Two Loss** | From `5-2` upward (`6-2`, `7-2`, …) |
+| **Three Loss** | e.g. `10-3` / `11-3` — **hidden from customer boards**, still **graded** in admin |
+
+- **TC** is **not** shown on Main chrome. On **SMoves**, TC is replaced by **Foe** helmet (opponent logo from consecutive rot / slate pair). Empty placeholder if no foe. On 2-point plays, Foe reads as **Px**.
+- **Play** (far right on Main) = Play-on subject helmet + name.
+- Stacked header labels: **One / Loss**, **Two / Loss**, **Avg / Line**, **Avg / LDiff**.
+
+- **Shown on Main:** Line, Avg Line, Avg LDiff, YTD (classic Excel — always visible)
+- **Hidden by default:** Overall, PCT (analyst expand on Matchup / fold)
+- **Grouped by:** Premium · Hot / On Deck / Playdough / **Conflict**
 - **Sorted within group:** Alphabetical by team name
 - Column header **Excel funnels** filter distinct values + A–Z / Z–A sort
+
+### 4.1b Conflict / $Smart engine (Week 2 RAW)
+
+Resolver: `Twominutes4dConflictResolver` (wired into Matrix Main / Matchup / SMoves).
+
+| Placement | Rule |
+|-----------|------|
+| **Conflict** | Both sides Good / Overall $Smart (esp. Top24 or TV) — Conflict zone, not clean Smart |
+| **Nullified** | Foe Misc `9-x` hidden when opposite side is Overall $Smart |
+| **Schizo** | Same team has pos + neg actives → Conflict / disqualify |
+| **2-Point** | Play-on vs foe fade (Px), or OU both sides same direction (e.g. both Under) |
+| **Marquee** | Best streak shown in The Good; other actives in foldable More stats |
+| **Top 24** | Auto-flag `is_top24` from CFB Playoff Top 24 slots (`twominutes4d:sync-top24`). Static anchor = Playoff Top 24 page (`/cfb-top-24`). Saving that roster re-syncs 4D flags. Admin Add/Edit auto-ticks Top 24 from the same roster (`GET /api/v1/twominutes-4d/top24`). |
+| **TV** | Marc allow-list ∩ ESPN scoreboard API (`php artisan twominutes4d:sync-tv --week=2` or `--date=YYYY-MM-DD`) — **not** HTML scrape of espn.com/schedule. Soft-fails if ESPN unreachable. Admin checkbox override. Conference nets (ACCN/SECN/BTN) out unless Marc expands list. Stations: ESPN/ESPN2/ESPNU/ESPNEWS · FOX/FS1 · USA · CW · TNT/TRUTV/TBS · CBS/ABC/NBC · Peacock/Prime/Netflix · Nickelodeon. |
+| **Banana splits** | Per-team graded W-L scoops (not exclusive buckets): **Overall** · **Top 24** (`is_top24`) · **On TV** (`is_national_tv`) · **P√** (play-on / pos shape) · **Px** (fade / `2-10` neg shape). Service: `Twominutes4dBananaSplitsService`. API: `GET /api/v1/twominutes-4d/banana-splits?sport=cfb&team=ALABAMA&type=ats` (optional `week` / `from` / `to`). Admin peek on `/twominutes-4d`. **Deferred:** Favs · home/road · conference · Matrix card chrome. |
 
 ### 4.2 Active Files Summary (per team row)
 
@@ -208,7 +248,12 @@ MLB **$Moves** chrome on `/2mins-matrix`: pill section headers (**Core** | title
 
 Each section: Core | title | MRT (disabled) → table columns:
 
-`Team | Line | TC | Role | Streak | Signal (PCT) | MRT | Gap | Play | LD`
+`Team | Line | Foe | Role | Streak | Signal (PCT) | MRT | Gap | Play | LD`
+
+- **Foe** = opponent helmet (rot-paired); **Px** title when 2-point fade side.
+- **Play** = Play-on subject helmet.
+- **Conflict** section when resolver tags dual-Smart / schizo rows.
+- Three-loss / discard / nullified streaks are filtered out of SMoves paint (still graded elsewhere).
 
 Empty copy per section (e.g. “No Misc plays today — clean slate”). Free guests: Misc hook teaser + login. Members: full four tables.
 
