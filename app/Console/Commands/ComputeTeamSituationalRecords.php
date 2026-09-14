@@ -116,15 +116,18 @@ class ComputeTeamSituationalRecords extends Command
             $base = $baselines[$teamId] ?? null;
             $baselineThrough = $base?->baseline_through;
             $creditedThrough = $baselineThrough;
-            $stats = $this->seed($base, '', $this->blankStats());
-            $suStats = $this->seed($base, 'su_', $this->blankStats());
-            $ouStats = $this->seed($base, 'ou_', $this->blankStats());
-            $confStats = $this->seed($base, 'conf_', $this->blankConfStats());
-            $suConfStats = $this->seed($base, 'su_conf_', $this->blankConfStats());
-            $ouConfStats = $this->seed($base, 'ou_conf_', $this->blankConfStats());
-            $playoffStats = $this->seed($base, 'playoff_', $this->blankPlayoffStats());
-            $suPlayoffStats = $this->seed($base, 'su_playoff_', $this->blankPlayoffStats());
-            $ouPlayoffStats = $this->seed($base, 'ou_playoff_', $this->blankPlayoffStats());
+            // Seeded families take their 4Core numbers from the row; the
+            // derived families (revenge, foe-off, transitions, playoff) start
+            // blank and are rebuilt from every game below, ignoring the baseline.
+            $stats = $this->seed($base, '', $this->blankStats(), self::SEEDED_ALL);
+            $suStats = $this->seed($base, 'su_', $this->blankStats(), self::SEEDED_ALL);
+            $ouStats = $this->seed($base, 'ou_', $this->blankStats(), self::SEEDED_ALL);
+            $confStats = $this->seed($base, 'conf_', $this->blankConfStats(), self::SEEDED_CONF);
+            $suConfStats = $this->seed($base, 'su_conf_', $this->blankConfStats(), self::SEEDED_CONF);
+            $ouConfStats = $this->seed($base, 'ou_conf_', $this->blankConfStats(), self::SEEDED_CONF);
+            $playoffStats = $this->blankPlayoffStats();
+            $suPlayoffStats = $this->blankPlayoffStats();
+            $ouPlayoffStats = $this->blankPlayoffStats();
             $ownConf = $this->normalizeConference($ownConferenceRaw[$teamId] ?? '', $league);
             $prevSu = null;
             $prevSite = null; // 'H', 'A', or 'N'
@@ -148,20 +151,15 @@ class ComputeTeamSituationalRecords extends Command
                     continue;
                 }
 
-                // Games at or before the baseline are already counted in the
-                // figures we seeded from the row, so they are walked for their
-                // context but never credited again - crediting them would
-                // double every split the moment somebody saves an edit.
-                if ($baselineThrough !== null && $game->game_date <= $baselineThrough) {
-                    if ($hasResult) {
-                        $prevSu = trim((string) $game->su);
-                        $prevSite = $parsed['site'];
-                    }
+                // A game at or before the baseline is already inside the seeded
+                // figures, so its SEEDED splits must not be credited again -
+                // that would double them the moment somebody saves an edit. The
+                // DERIVED splits (revenge, foe-off, transitions, playoff) are
+                // never seeded, so they are always credited and rebuild from
+                // the full game history regardless of the baseline.
+                $creditSeeded = $baselineThrough === null || $game->game_date > $baselineThrough;
 
-                    continue;
-                }
-
-                if ($hasResult && $baselineThrough !== null) {
+                if ($hasResult && $creditSeeded && $baselineThrough !== null) {
                     $creditedThrough = $game->game_date;
                 }
 
@@ -180,24 +178,30 @@ class ComputeTeamSituationalRecords extends Command
                     $isPlayoffOpponent = $league === 2 && in_array((int) $game->opp_team_id, self::PLAYOFF_TEAM_IDS, true);
 
                     if ($isNeutral) {
-                        $stats[$isFav ? 'nfav' : 'ndog'][$key]++;
+                        if ($creditSeeded) {
+                            $stats[$isFav ? 'nfav' : 'ndog'][$key]++;
+                        }
                     } elseif ($isHome) {
-                        $stats['home'][$key]++;
-                        $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
-                        if ($sameConf) {
-                            $confStats['home'][$key]++;
-                            $confStats[$isFav ? 'hfav' : 'hdog'][$key]++;
+                        if ($creditSeeded) {
+                            $stats['home'][$key]++;
+                            $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
+                            if ($sameConf) {
+                                $confStats['home'][$key]++;
+                                $confStats[$isFav ? 'hfav' : 'hdog'][$key]++;
+                            }
                         }
                         if ($isPlayoffOpponent) {
                             $playoffStats['home'][$key]++;
                             $playoffStats[$isFav ? 'hfav' : 'hdog'][$key]++;
                         }
                     } else {
-                        $stats['away'][$key]++;
-                        $stats[$isFav ? 'afav' : 'adog'][$key]++;
-                        if ($sameConf) {
-                            $confStats['away'][$key]++;
-                            $confStats[$isFav ? 'afav' : 'adog'][$key]++;
+                        if ($creditSeeded) {
+                            $stats['away'][$key]++;
+                            $stats[$isFav ? 'afav' : 'adog'][$key]++;
+                            if ($sameConf) {
+                                $confStats['away'][$key]++;
+                                $confStats[$isFav ? 'afav' : 'adog'][$key]++;
+                            }
                         }
                         if ($isPlayoffOpponent) {
                             $playoffStats['away'][$key]++;
@@ -210,12 +214,16 @@ class ComputeTeamSituationalRecords extends Command
                     }
 
                     if ($prevSu === 'W') {
-                        $stats['offwin'][$key]++;
+                        if ($creditSeeded) {
+                            $stats['offwin'][$key]++;
+                        }
                         if ($isPlayoffOpponent) {
                             $playoffStats['offwin'][$key]++;
                         }
                     } elseif ($prevSu === 'L') {
-                        $stats['offloss'][$key]++;
+                        if ($creditSeeded) {
+                            $stats['offloss'][$key]++;
+                        }
                         if ($isPlayoffOpponent) {
                             $playoffStats['offloss'][$key]++;
                         }
@@ -281,7 +289,7 @@ class ComputeTeamSituationalRecords extends Command
 
                 $suAll = GameOutcome::straightUp($game);
                 if ($suAll === 'W' || $suAll === 'L') {
-                    $this->creditAll($suStats, $suAll === 'W' ? 'w' : 'l', $allContext);
+                    $this->creditAll($suStats, $suAll === 'W' ? 'w' : 'l', $allContext, $creditSeeded);
                     if ($isPlayoffFoe) {
                         $this->creditPlayoff($suPlayoffStats, $suAll === 'W' ? 'w' : 'l', $playoffContext);
                     }
@@ -290,7 +298,7 @@ class ComputeTeamSituationalRecords extends Command
                 // Over lands in w, under in l, so the pair reads overs-unders.
                 $ouAll = GameOutcome::overUnder($game);
                 if ($ouAll === 'O' || $ouAll === 'U') {
-                    $this->creditAll($ouStats, $ouAll === 'O' ? 'w' : 'l', $allContext);
+                    $this->creditAll($ouStats, $ouAll === 'O' ? 'w' : 'l', $allContext, $creditSeeded);
                     if ($isPlayoffFoe) {
                         $this->creditPlayoff($ouPlayoffStats, $ouAll === 'O' ? 'w' : 'l', $playoffContext);
                     }
@@ -313,7 +321,7 @@ class ComputeTeamSituationalRecords extends Command
 
                     $suResult = GameOutcome::straightUp($game);
                     if ($suResult === 'W' || $suResult === 'L') {
-                        $this->creditDivision($suConfStats, $suResult === 'W' ? 'w' : 'l', $context);
+                        $this->creditDivision($suConfStats, $suResult === 'W' ? 'w' : 'l', $context, $creditSeeded);
                     }
 
                     // Over lands in the w column, under in the l column, so
@@ -321,7 +329,7 @@ class ComputeTeamSituationalRecords extends Command
                     // neither, as a tie does for SU.
                     $ouResult = GameOutcome::overUnder($game);
                     if ($ouResult === 'O' || $ouResult === 'U') {
-                        $this->creditDivision($ouConfStats, $ouResult === 'O' ? 'w' : 'l', $context);
+                        $this->creditDivision($ouConfStats, $ouResult === 'O' ? 'w' : 'l', $context, $creditSeeded);
                     }
                 }
 
@@ -444,13 +452,21 @@ class ComputeTeamSituationalRecords extends Command
      * else $row is null and the group starts at zero, which is how every team
      * behaved before edits could be kept.
      */
-    private function seed(?object $row, string $prefix, array $blank): array
+    private function seed(?object $row, string $prefix, array $blank, ?array $seededOnly = null): array
     {
         if ($row === null) {
             return $blank;
         }
 
         foreach ($blank as $category => $counts) {
+            // Only the categories the 4Core file actually supplies are taken
+            // from the row. Everything else (revenge, foe-off, the home/away
+            // transitions, the whole playoff box) is left at zero so the game
+            // loop rebuilds it from scratch every run, unaffected by the
+            // baseline that protects the seeded numbers.
+            if ($seededOnly !== null && ! in_array($category, $seededOnly, true)) {
+                continue;
+            }
             $blank[$category] = [
                 'w' => (int) ($row->{"{$prefix}{$category}_w"} ?? 0),
                 'l' => (int) ($row->{"{$prefix}{$category}_l"} ?? 0),
@@ -459,6 +475,12 @@ class ComputeTeamSituationalRecords extends Command
 
         return $blank;
     }
+
+    /** All-foes categories the 4Core seed supplies (baseline-protected). */
+    private const SEEDED_ALL = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog', 'offwin', 'offloss'];
+
+    /** Conference categories the 4Core seed supplies (baseline-protected). */
+    private const SEEDED_CONF = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog'];
 
     private function flatten(array $stats): array
     {
@@ -494,27 +516,31 @@ class ComputeTeamSituationalRecords extends Command
      * @param  array<string,array{w:int,l:int}>  $stats
      * @param  array{isNeutral:bool,isHome:bool,isFav:bool,prevSu:?string,prevSite:?string,foePrevSu:?string,revenge:bool}  $context
      */
-    private function creditAll(array &$stats, string $key, array $context): void
+    private function creditAll(array &$stats, string $key, array $context, bool $creditSeeded = true): void
     {
         $isNeutral = $context['isNeutral'];
         $isHome = $context['isHome'];
         $isFav = $context['isFav'];
         $isAway = ! $isNeutral && ! $isHome;
 
-        if ($isNeutral) {
-            $stats[$isFav ? 'nfav' : 'ndog'][$key]++;
-        } elseif ($isHome) {
-            $stats['home'][$key]++;
-            $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
-        } else {
-            $stats['away'][$key]++;
-            $stats[$isFav ? 'afav' : 'adog'][$key]++;
-        }
+        // Seeded splits (site, fav/dog, off-win/loss) are skipped for games
+        // behind the baseline; the derived splits below always credit.
+        if ($creditSeeded) {
+            if ($isNeutral) {
+                $stats[$isFav ? 'nfav' : 'ndog'][$key]++;
+            } elseif ($isHome) {
+                $stats['home'][$key]++;
+                $stats[$isFav ? 'hfav' : 'hdog'][$key]++;
+            } else {
+                $stats['away'][$key]++;
+                $stats[$isFav ? 'afav' : 'adog'][$key]++;
+            }
 
-        if ($context['prevSu'] === 'W') {
-            $stats['offwin'][$key]++;
-        } elseif ($context['prevSu'] === 'L') {
-            $stats['offloss'][$key]++;
+            if ($context['prevSu'] === 'W') {
+                $stats['offwin'][$key]++;
+            } elseif ($context['prevSu'] === 'L') {
+                $stats['offloss'][$key]++;
+            }
         }
 
         $transition = match (true) {
@@ -597,14 +623,18 @@ class ComputeTeamSituationalRecords extends Command
      * @param  array<string,array{w:int,l:int}>  $stats
      * @param  array{isHome:bool,isFav:bool,prevSite:?string,revenge:bool}  $context
      */
-    private function creditDivision(array &$stats, string $key, array $context): void
+    private function creditDivision(array &$stats, string $key, array $context, bool $creditSeeded = true): void
     {
         $isHome = $context['isHome'];
 
-        $stats[$isHome ? 'home' : 'away'][$key]++;
-        $stats[$isHome
-            ? ($context['isFav'] ? 'hfav' : 'hdog')
-            : ($context['isFav'] ? 'afav' : 'adog')][$key]++;
+        // Seeded division splits (site, fav/dog) skip games behind the
+        // baseline; the transition and revenge splits below always credit.
+        if ($creditSeeded) {
+            $stats[$isHome ? 'home' : 'away'][$key]++;
+            $stats[$isHome
+                ? ($context['isFav'] ? 'hfav' : 'hdog')
+                : ($context['isFav'] ? 'afav' : 'adog')][$key]++;
+        }
 
         $transition = match (true) {
             $isHome && $context['prevSite'] === 'A'  => 'hmoffaway',
