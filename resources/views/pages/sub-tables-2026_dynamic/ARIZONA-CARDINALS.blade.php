@@ -774,50 +774,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 @auth
-                <div id="cardinals-tendencies-g1-data">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">7-0 aft allow 35 > vs NDv</h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">10-3 vs Foes Ø DD Su Ls</h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">14-4 vs Foe Ø Su Ls w Rvng</h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">21-8 ( 11-4 Ø BB L ) vs -500</h6>
-                    </div>
-                </div>
+                @include('pages.nfl-touchdown-2026.tendencies-block', ['situational' => $situational ?? [], 'tendIdPrefix' => 'cardinals'])
 
-                <div id="cardinals-tendencies-g2-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                </div>
-
-                <div id="cardinals-tendencies-g3-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                </div>
                 @else
                 <div class="locked-content" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; padding: 5px 0px;">
