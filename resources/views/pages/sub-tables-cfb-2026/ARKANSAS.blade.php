@@ -437,13 +437,13 @@ document.addEventListener('DOMContentLoaded', function() {
         word-break: break-word;
         line-height: 1.2;
     }
-    #arkansasendencies-g1-data .tendecies-score-data-flex h6,
-    #arkansasendencies-g2-data .tendecies-score-data-flex h6 {
+    #arkansas-tendencies-g1-data .tendecies-score-data-flex h6,
+    #arkansas-tendencies-g2-data .tendecies-score-data-flex h6 {
         font-size: 11px !important;
     }
     @media (min-width: 768px) {
-        #arkansasendencies-g1-data,
-        #arkansasendencies-g2-data {
+        #arkansas-tendencies-g1-data,
+        #arkansas-tendencies-g2-data {
             margin-top: 53px;
         }
         .cfb-arkansas-results-col .cfb-arkansas-g-tabs {
@@ -451,8 +451,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     @media (max-width: 767px) {
-        #arkansasendencies-g1-data,
-        #arkansasendencies-g2-data {
+        #arkansas-tendencies-g1-data,
+        #arkansas-tendencies-g2-data {
             margin-top: 0;
         }
         .cfb-arkansas-results-col .cfb-arkansas-g-tabs {
@@ -968,51 +968,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>HOGS {{ \App\Services\TeamQuarterHeader::quarter($qh) }}<br>TENDENCIES</h6>
                 </div>
 
-                @php
-    // Admin-managed lines (cfb4s.Gdata via /cfb4/{id}/edit-tendencies);
-    // falls back to the text this card shipped with when blank.
-    $cfbTendFallback = [
-        'g1' => [
-            '2-10 off DD Su Win & $ATS Loss',
-            '4-10 ( 0-6 Won ) aft 1st Conf Gm',
-            '24-44 vs Foe off Home Game',
-            'Allow 23+ 13-25 | 20-4 if 22-',
-            '1-8 Ø Fav & scor\'d 35 > pts',
-            '14-4 Ø Avenge vs 500+ Ø Win',
-        ],
-        'g2' => [
-            '',
-            '',
-            '',
-        ],
-    ];
-    $cfbTend = [];
-    foreach (['g1', 'g2'] as $gKey) {
-        $count = count($cfbTendFallback[$gKey]);
-        for ($i = 0; $i < $count; $i++) {
-            $d = $tendencies[$gKey][$i]['description'] ?? null;
-            $d = is_string($d) ? trim($d) : '';
-            $cfbTend[$gKey][$i] = $d !== '' ? $d : ($cfbTendFallback[$gKey][$i] ?? '');
-        }
-    }
-@endphp
-                <div id="arkansasendencies-g1-data">
-                        @foreach (range(1, 6) as $tendSlot)
-                            @php $tendLine = $situational["tend_g1_line{$tendSlot}"] ?? ''; @endphp
-                            <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 style="height:20px;">{{ $tendLine }}</h6>
-                            </div>
-                        @endforeach
-                </div>
+                @include('pages.cfb-playoffs-2026.tendencies-block', ['situational' => $situational ?? [], 'tendIdPrefix' => 'arkansas'])
 
-                <div id="arkansasendencies-g2-data" style="display: none;">
-                        @foreach (range(1, 3) as $tendSlot)
-                            @php $tendLine = $situational["tend_g2_line{$tendSlot}"] ?? ''; @endphp
-                            <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 style="height:20px;">{{ $tendLine }}</h6>
-                            </div>
-                        @endforeach
-                </div>
             </div>
 
             @auth
@@ -1024,33 +981,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="tendecies-score-data-flex arkansas-g2-header cfb-arkansas-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnsarkansas('g2')">
                         <h6>G2</h6>
                     </div>
-                </div>
+</div>
 
-                <div class="cfb-arkansas-g-tabs">
-                    <div id="arkansas-g1-column">
-                        <div id="arkansas-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="arkansas-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="arkansas-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-
-                    <div id="arkansas-g2-column" class="is-hidden">
-                        <div id="arkansas-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="arkansas-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="arkansas-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-                </div>
+                @include('pages.cfb-playoffs-2026.results-block', ['situational' => $situational ?? [], 'tendIdPrefix' => 'arkansas', 'resultsTabsClass' => 'cfb-arkansas-g-tabs'])
             </div>
             @else
             <div class="locked-content cfb-arkansas-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -1313,56 +1246,44 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 function toggleColumnsarkansas(selectedColumn) {
-    const g1Column = document.getElementById('arkansas-g1-column');
-    const g2Column = document.getElementById('arkansas-g2-column');
-    const g1Data = document.getElementById('arkansas-g1-data');
-    const g1Data2 = document.getElementById('arkansas-g1-data-2');
-    const g1Data3 = document.getElementById('arkansas-g1-data-3');
-    const g2Data = document.getElementById('arkansas-g2-data');
-    const g2Data2 = document.getElementById('arkansas-g2-data-2');
-    const g2Data3 = document.getElementById('arkansas-g2-data-3');
+    const columns = {
+        g1: document.getElementById('arkansas-g1-column'),
+        g2: document.getElementById('arkansas-g2-column'),
+    };
+    const rows = {
+        g1: [1,2,3].map(function (n) {
+            return document.getElementById(n === 1 ? 'arkansas-g1-data' : 'arkansas-g1-data-' + n);
+        }),
+        g2: [1,2,3].map(function (n) {
+            return document.getElementById(n === 1 ? 'arkansas-g2-data' : 'arkansas-g2-data-' + n);
+        }),
+    };
+    const tendencies = {
+        g1: document.getElementById('arkansas-tendencies-g1-data'),
+        g2: document.getElementById('arkansas-tendencies-g2-data'),
+    };
+    const tabs = {
+        g1: document.querySelector('.arkansas-g1-header'),
+        g2: document.querySelector('.arkansas-g2-header'),
+    };
+    const keys = ['g1', 'g2'];
+    if (keys.indexOf(selectedColumn) === -1) return;
 
-    const tendenciesG1Data = document.getElementById('arkansasendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('arkansasendencies-g2-data');
-
-    const g1Tab = document.querySelector('.arkansas-g1-header');
-    const g2Tab = document.querySelector('.arkansas-g2-header');
-
-    if (selectedColumn === 'g1') {
-        if (g1Column) g1Column.classList.remove('is-hidden');
-        if (g2Column) g2Column.classList.add('is-hidden');
-        if (g1Data) g1Data.style.display = 'flex';
-        if (g1Data2) g1Data2.style.display = 'flex';
-        if (g1Data3) g1Data3.style.display = 'flex';
-        if (g2Data) g2Data.style.display = 'none';
-        if (g2Data2) g2Data2.style.display = 'none';
-        if (g2Data3) g2Data3.style.display = 'none';
-
-        if (tendenciesG1Data) tendenciesG1Data.style.display = 'block';
-        if (tendenciesG2Data) tendenciesG2Data.style.display = 'none';
-
-        if (g1Tab) { g1Tab.classList.add('is-active'); g1Tab.setAttribute('aria-pressed', 'true'); }
-        if (g2Tab) { g2Tab.classList.remove('is-active'); g2Tab.setAttribute('aria-pressed', 'false'); }
-    } else if (selectedColumn === 'g2') {
-        if (g2Column) g2Column.classList.remove('is-hidden');
-        if (g1Column) g1Column.classList.add('is-hidden');
-        if (g2Data) g2Data.style.display = 'flex';
-        if (g2Data2) g2Data2.style.display = 'flex';
-        if (g2Data3) g2Data3.style.display = 'flex';
-        if (g1Data) g1Data.style.display = 'none';
-        if (g1Data2) g1Data2.style.display = 'none';
-        if (g1Data3) g1Data3.style.display = 'none';
-
-        if (tendenciesG2Data) tendenciesG2Data.style.display = 'block';
-        if (tendenciesG1Data) tendenciesG1Data.style.display = 'none';
-
-        if (g2Tab) { g2Tab.classList.add('is-active'); g2Tab.setAttribute('aria-pressed', 'true'); }
-        if (g1Tab) { g1Tab.classList.remove('is-active'); g1Tab.setAttribute('aria-pressed', 'false'); }
-    }
+    keys.forEach(function (key) {
+        const on = key === selectedColumn;
+        if (columns[key]) columns[key].classList.toggle('is-hidden', !on);
+        (rows[key] || []).forEach(function (el) {
+            if (el) el.style.display = on ? 'flex' : 'none';
+        });
+        if (tendencies[key]) tendencies[key].style.display = on ? 'block' : 'none';
+        if (tabs[key]) {
+            tabs[key].classList.toggle('is-active', on);
+            tabs[key].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    });
 }
 
-// Initialize with G1 active by default
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     toggleColumnsarkansas('g1');
 });
 </script>

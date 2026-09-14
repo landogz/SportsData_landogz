@@ -393,13 +393,13 @@ document.addEventListener('DOMContentLoaded', function() {
         word-break: break-word;
         line-height: 1.2;
     }
-    #washingtonendencies-g1-data .tendecies-score-data-flex h6,
-    #washingtonendencies-g2-data .tendecies-score-data-flex h6 {
+    #washington-tendencies-g1-data .tendecies-score-data-flex h6,
+    #washington-tendencies-g2-data .tendecies-score-data-flex h6 {
         font-size: 11px !important;
     }
     @media (min-width: 768px) {
-        #washingtonendencies-g1-data,
-        #washingtonendencies-g2-data {
+        #washington-tendencies-g1-data,
+        #washington-tendencies-g2-data {
             margin-top: 53px;
         }
         .cfb-washington-results-col .cfb-washington-g-tabs {
@@ -407,8 +407,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     @media (max-width: 767px) {
-        #washingtonendencies-g1-data,
-        #washingtonendencies-g2-data {
+        #washington-tendencies-g1-data,
+        #washington-tendencies-g2-data {
             margin-top: 0;
         }
         .cfb-washington-results-col .cfb-washington-g-tabs {
@@ -905,23 +905,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h6>HUSKIES {{ \App\Services\TeamQuarterHeader::quarter($qh) }}<br>TENDENCIES</h6>
                 </div>
 
-                <div id="washingtonendencies-g1-data">
-                        @foreach (range(1, 6) as $tendSlot)
-                            @php $tendLine = $situational["tend_g1_line{$tendSlot}"] ?? ''; @endphp
-                            <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 style="height:20px;">{{ $tendLine }}</h6>
-                            </div>
-                        @endforeach
-                </div>
+                @include('pages.cfb-playoffs-2026.tendencies-block', ['situational' => $situational ?? [], 'tendIdPrefix' => 'washington'])
 
-                <div id="washingtonendencies-g2-data" style="display: none;">
-                        @foreach (range(1, 3) as $tendSlot)
-                            @php $tendLine = $situational["tend_g2_line{$tendSlot}"] ?? ''; @endphp
-                            <div class="tendecies-score-data-flex" style="justify-content: center;">
-                                <h6 style="height:20px;">{{ $tendLine }}</h6>
-                            </div>
-                        @endforeach
-                </div>
             </div>
 
             @auth
@@ -933,33 +918,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="tendecies-score-data-flex washington-g2-header cfb-washington-g-tab" role="button" tabindex="0" aria-pressed="false" onclick="toggleColumnswashington('g2')">
                         <h6>G2</h6>
                     </div>
-                </div>
+</div>
 
-                <div class="cfb-washington-g-tabs">
-                    <div id="washington-g1-column">
-                        <div id="washington-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="washington-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="washington-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-
-                    <div id="washington-g2-column" class="is-hidden">
-                        <div id="washington-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="washington-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="washington-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-                </div>
+                @include('pages.cfb-playoffs-2026.results-block', ['situational' => $situational ?? [], 'tendIdPrefix' => 'washington', 'resultsTabsClass' => 'cfb-washington-g-tabs'])
             </div>
             @else
             <div class="locked-content cfb-washington-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
@@ -1220,56 +1181,44 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 function toggleColumnswashington(selectedColumn) {
-    const g1Column = document.getElementById('washington-g1-column');
-    const g2Column = document.getElementById('washington-g2-column');
-    const g1Data = document.getElementById('washington-g1-data');
-    const g1Data2 = document.getElementById('washington-g1-data-2');
-    const g1Data3 = document.getElementById('washington-g1-data-3');
-    const g2Data = document.getElementById('washington-g2-data');
-    const g2Data2 = document.getElementById('washington-g2-data-2');
-    const g2Data3 = document.getElementById('washington-g2-data-3');
+    const columns = {
+        g1: document.getElementById('washington-g1-column'),
+        g2: document.getElementById('washington-g2-column'),
+    };
+    const rows = {
+        g1: [1,2,3].map(function (n) {
+            return document.getElementById(n === 1 ? 'washington-g1-data' : 'washington-g1-data-' + n);
+        }),
+        g2: [1,2,3].map(function (n) {
+            return document.getElementById(n === 1 ? 'washington-g2-data' : 'washington-g2-data-' + n);
+        }),
+    };
+    const tendencies = {
+        g1: document.getElementById('washington-tendencies-g1-data'),
+        g2: document.getElementById('washington-tendencies-g2-data'),
+    };
+    const tabs = {
+        g1: document.querySelector('.washington-g1-header'),
+        g2: document.querySelector('.washington-g2-header'),
+    };
+    const keys = ['g1', 'g2'];
+    if (keys.indexOf(selectedColumn) === -1) return;
 
-    const tendenciesG1Data = document.getElementById('washingtonendencies-g1-data');
-    const tendenciesG2Data = document.getElementById('washingtonendencies-g2-data');
-
-    const g1Tab = document.querySelector('.washington-g1-header');
-    const g2Tab = document.querySelector('.washington-g2-header');
-
-    if (selectedColumn === 'g1') {
-        if (g1Column) g1Column.classList.remove('is-hidden');
-        if (g2Column) g2Column.classList.add('is-hidden');
-        if (g1Data) g1Data.style.display = 'flex';
-        if (g1Data2) g1Data2.style.display = 'flex';
-        if (g1Data3) g1Data3.style.display = 'flex';
-        if (g2Data) g2Data.style.display = 'none';
-        if (g2Data2) g2Data2.style.display = 'none';
-        if (g2Data3) g2Data3.style.display = 'none';
-
-        if (tendenciesG1Data) tendenciesG1Data.style.display = 'block';
-        if (tendenciesG2Data) tendenciesG2Data.style.display = 'none';
-
-        if (g1Tab) { g1Tab.classList.add('is-active'); g1Tab.setAttribute('aria-pressed', 'true'); }
-        if (g2Tab) { g2Tab.classList.remove('is-active'); g2Tab.setAttribute('aria-pressed', 'false'); }
-    } else if (selectedColumn === 'g2') {
-        if (g2Column) g2Column.classList.remove('is-hidden');
-        if (g1Column) g1Column.classList.add('is-hidden');
-        if (g2Data) g2Data.style.display = 'flex';
-        if (g2Data2) g2Data2.style.display = 'flex';
-        if (g2Data3) g2Data3.style.display = 'flex';
-        if (g1Data) g1Data.style.display = 'none';
-        if (g1Data2) g1Data2.style.display = 'none';
-        if (g1Data3) g1Data3.style.display = 'none';
-
-        if (tendenciesG2Data) tendenciesG2Data.style.display = 'block';
-        if (tendenciesG1Data) tendenciesG1Data.style.display = 'none';
-
-        if (g2Tab) { g2Tab.classList.add('is-active'); g2Tab.setAttribute('aria-pressed', 'true'); }
-        if (g1Tab) { g1Tab.classList.remove('is-active'); g1Tab.setAttribute('aria-pressed', 'false'); }
-    }
+    keys.forEach(function (key) {
+        const on = key === selectedColumn;
+        if (columns[key]) columns[key].classList.toggle('is-hidden', !on);
+        (rows[key] || []).forEach(function (el) {
+            if (el) el.style.display = on ? 'flex' : 'none';
+        });
+        if (tendencies[key]) tendencies[key].style.display = on ? 'block' : 'none';
+        if (tabs[key]) {
+            tabs[key].classList.toggle('is-active', on);
+            tabs[key].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    });
 }
 
-// Initialize with G1 active by default
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     toggleColumnswashington('g1');
 });
 </script>

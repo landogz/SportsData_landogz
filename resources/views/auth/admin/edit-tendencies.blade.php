@@ -277,6 +277,10 @@
                 </ol>
             </nav>
             <h1>Edit Tendencies - {{ $team->team_name }}</h1>
+            <p class="mb-0 mt-2" style="opacity:0.9;font-size:0.95rem;">
+                Live CFB4 board store only. Playoffs public cards read
+                <a href="{{ route('cfbTendencies') }}" style="color:#fff;text-decoration:underline;">CFB Tendencies &amp; Results</a>.
+            </p>
         </div>
     </div>
 
@@ -605,18 +609,22 @@ $(document).ready(function() {
                 console.log('Response:', response); // Debug log
                 if (response.success) {
                     Swal.fire({
+                        toast: true,
+                        position: 'top-end',
                         icon: 'success',
-                        title: 'Success!',
-                        text: response.message || 'Tendencies saved successfully',
+                        title: response.message || 'Tendencies saved successfully',
                         timer: 2000,
                         showConfirmButton: false
                     });
                     $btn.prop('disabled', false).html('<i class="fas fa-save"></i> Save Changes');
                 } else {
                     Swal.fire({
+                        toast: true,
+                        position: 'top-end',
                         icon: 'error',
-                        title: 'Error!',
-                        text: response.message || 'Failed to save tendencies'
+                        title: response.message || 'Failed to save tendencies',
+                        timer: 3000,
+                        showConfirmButton: false
                     });
                     $btn.prop('disabled', false).html('<i class="fas fa-save"></i> Save Changes');
                 }
@@ -628,9 +636,12 @@ $(document).ready(function() {
                     errorMsg = xhr.responseJSON.message;
                 }
                 Swal.fire({
+                    toast: true,
+                    position: 'top-end',
                     icon: 'error',
-                    title: 'Error!',
-                    text: errorMsg
+                    title: errorMsg,
+                    timer: 3000,
+                    showConfirmButton: false
                 });
                 $btn.prop('disabled', false).html('<i class="fas fa-save"></i> Save Changes');
             }

@@ -1819,10 +1819,15 @@ $teamStats[$teamName] = $baseQuery
             ->whereIn('team_id', $teamIds)
             ->pluck('team_name', 'team_id');
 
-        $rows = collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames) {
+        $teamLogos = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('logo', 'team_id');
+
+        $rows = collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $teamLogos) {
             $record = $bySituational->get($teamId);
             $row = $record ? clone $record : (object) ['team_id' => $teamId];
             $row->team_name = $teamNames[$teamId] ?? $label;
+            $row->logo = $teamLogos[$teamId] ?? null;
             return $row;
         })->sortBy('team_name')->values();
 

@@ -33,6 +33,13 @@
     table.ats-table tbody tr:nth-child(even) { background: #f6f7f9; }
     table.ats-table tbody tr:hover { background: #eaf1f8; }
     table.ats-table td.team-name-cell { text-align: left; font-weight: 600; padding-left: 10px; }
+    .tend-team-cell {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    }
+    .tend-team-logo {
+        width: 32px; height: 32px; object-fit: contain; flex: 0 0 32px;
+    }
+    .tend-team-name { line-height: 1.2; }
     .stat-input {
         width: 70px; text-align: center; border: 1px solid #ccc; border-radius: 4px;
         padding: 5px 4px; font-size: 0.85rem; min-height: 44px;
@@ -92,7 +99,14 @@
             <tbody>
                 @foreach ($rows as $row)
                 <tr data-team-id="{{ $row->team_id }}">
-                    <td class="team-name-cell">{{ $row->team_name }}</td>
+                    <td class="team-name-cell">
+                        <span class="tend-team-cell">
+                            @if (! empty($row->logo))
+                                <img src="{{ asset($row->logo) }}" alt="" class="tend-team-logo" width="32" height="32" loading="lazy">
+                            @endif
+                            <span class="tend-team-name">{{ $row->team_name }}</span>
+                        </span>
+                    </td>
                     <td><input type="text" class="stat-input stat-input-sm" name="tend_quarter" value="{{ $row->tend_quarter ?? '' }}" placeholder="Q3"></td>
                     <td><input type="text" class="stat-input stat-input-sm" name="tend_results_year" value="{{ $row->tend_results_year ?? '' }}" placeholder="{{ date('Y') }}"></td>
                     @foreach (['g1','g2','g3'] as $g)
