@@ -69,6 +69,13 @@ class ImportFourCoreTrends extends Command
         foreach ($records as $r) {
             $key = $this->normalizeName($r['team_name']);
             $teamId = $teamIds[$key] ?? null;
+            // The NFL export uses four-letter codes (ARIZ, GBAY, KCTY, SLOU...)
+            // that never match the full teams-table names, so fall back to a
+            // direct code -> id map for league 1. Scoped to NFL so it cannot
+            // clash with a CFB spelling.
+            if ($teamId === null && $league === 1) {
+                $teamId = self::NFL_ABBR[strtoupper(trim((string) $r['team_name']))] ?? null;
+            }
             if ($teamId === null && ! in_array($r['team_name'], $unresolved, true)) {
                 $unresolved[] = $r['team_name'];
             }
@@ -219,6 +226,22 @@ class ImportFourCoreTrends extends Command
      * teams table keeps ("CINCINNATI" vs "Cincinnati U"), so 35 of the 142
      * CFB teams resolved to no team_id at all. Keys are already normalized.
      */
+    /**
+     * NFL 4Core export team codes -> teams.team_id (league 1). The export uses
+     * four-letter codes the name normaliser cannot reach, so they are mapped
+     * straight to ids. SLOU/SFRN/OAKL/SDGO are the franchises' historical homes
+     * (Rams, 49ers, Raiders, Chargers) as the export still labels them.
+     */
+    private const NFL_ABBR = [
+        'ARIZ' => 16, 'ATLA' => 11, 'BALT' => 22, 'BUFF' => 20, 'CARO' => 10,
+        'CHIC' => 5, 'CINC' => 24, 'CLEV' => 21, 'DALL' => 3, 'DENV' => 32,
+        'DETR' => 7, 'GBAY' => 6, 'HOUS' => 26, 'INDY' => 25, 'JACK' => 28,
+        'KCTY' => 30, 'MIAM' => 17, 'MINN' => 8, 'NENG' => 18, 'NORL' => 9,
+        'NYGN' => 4, 'NYJT' => 19, 'OAKL' => 31, 'PHIL' => 2, 'PITT' => 23,
+        'SDGO' => 29, 'SEAT' => 15, 'SFRN' => 13, 'SLOU' => 14, 'TBAY' => 12,
+        'TENN' => 27, 'WASH' => 1,
+    ];
+
     private const NAME_ALIASES = [
         'boston coll' => 'boston college',
         'buffalo' => 'buffalo u',
