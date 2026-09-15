@@ -35,6 +35,15 @@ class BoboBoxScoreBackupService
         $byName = [];
         $sources = [];
 
+        // Football (and anything non-basketball) has no box-score backup yet.
+        if (! in_array($sport, ['NBA', 'WNBA'], true)) {
+            return [
+                'by_name' => [],
+                'sources' => [],
+                'count' => 0,
+            ];
+        }
+
         // 1) Official WNBA.com box scores when game URLs/IDs are known.
         if ($sport === 'WNBA') {
             foreach ($wnbaGameUrls as $urlOrId) {

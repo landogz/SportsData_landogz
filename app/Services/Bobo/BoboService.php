@@ -35,16 +35,16 @@ class BoboService
 
         $sports = config('bobo.sports', []);
         if (! isset($sports[$sport])) {
-            throw new InvalidArgumentException('Select NBA or WNBA.');
+            throw new InvalidArgumentException('Select a configured sport.');
         }
         if ($date === '' || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
             throw new InvalidArgumentException('Select a valid date.');
         }
         if ($markets === []) {
-            throw new InvalidArgumentException('Select at least one market: Pts only and/or Pts + Ast + Reb.');
+            throw new InvalidArgumentException('Select at least one market.');
         }
 
-        $allowed = ['pts', 'pra'];
+        $allowed = array_keys($sports[$sport]['markets'] ?? []);
         foreach ($markets as $marketKey) {
             if (! in_array($marketKey, $allowed, true) || ! isset($sports[$sport]['markets'][$marketKey])) {
                 throw new InvalidArgumentException('Invalid market selection.');
@@ -60,7 +60,8 @@ class BoboService
         $backupSources = [];
 
         $backupLookup = ['by_name' => [], 'sources' => [], 'count' => 0];
-        if ($isYesterday) {
+        // Basketball box-score backup is NBA/WNBA only — skip for NFL until a football grader exists.
+        if ($isYesterday && in_array($sport, ['NBA', 'WNBA'], true)) {
             $wnbaGameUrls = array_values(array_filter(array_map(
                 'strval',
                 (array) config('bobo.wnba_boxscore_urls', [])
