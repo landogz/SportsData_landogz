@@ -776,50 +776,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
 
                 @auth
-                <div id="dolphins-tendencies-g1-data">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">11-2 W/Ls 333- Doggies</h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">8-2 vs Foes Ø DD Ls</h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">14-3 vs +500 Ø Su$ Ws</h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;">22-5 -500 vs Foes Ø NDv</h6>
-                    </div>
-                </div>
+                @include('pages.nfl-touchdown-2026.tendencies-block', ['situational' => $situational ?? [], 'tendIdPrefix' => 'dolphins'])
 
-                <div id="dolphins-tendencies-g2-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                </div>
-
-                <div id="dolphins-tendencies-g3-data" style="display: none;">
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                    <div class="tendecies-score-data-flex" style="justify-content: center;">
-                        <h6 style="height:20px;"></h6>
-                    </div>
-                </div>
                 @else
                 <div class="locked-content" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                     <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; padding: 5px 0px;">
@@ -846,53 +804,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
 
-                <div class="nfl-dolphins-g-tabs">
-                    <div id="dolphins-g1-column">
-                        <div id="dolphins-g1-data" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g1-data-2" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g1-data-3" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g1-data-4" class="tendecies-score-data-flex" style="justify-content: center;">
-                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-
-                    <div id="dolphins-g2-column" class="is-hidden">
-                        <div id="dolphins-g2-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g2-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g2-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g2-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
-
-                    <div id="dolphins-g3-column" class="is-hidden">
-                        <div id="dolphins-g3-data" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g3-data-2" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g3-data-3" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                        <div id="dolphins-g3-data-4" class="tendecies-score-data-flex" style="justify-content: center; display: none;">
-                            <h6><img alt="image" src="img/adds/noimage.png" class="nba-image1 image-right" style="width:20px"></h6>
-                        </div>
-                    </div>
+                @include('pages.nfl-touchdown-2026.results-block', ['situational' => $situational ?? [], 'tendIdPrefix' => 'dolphins', 'resultsTabsClass' => 'nfl-dolphins-g-tabs'])
                 </div>
-            </div>
             @else
             <div class="locked-content nfl-dolphins-results-col" style="cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">

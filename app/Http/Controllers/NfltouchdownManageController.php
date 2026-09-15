@@ -1819,10 +1819,15 @@ $teamStats[$teamName] = $baseQuery
             ->whereIn('team_id', $teamIds)
             ->pluck('team_name', 'team_id');
 
-        $rows = collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames) {
+        $teamLogos = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('logo', 'team_id');
+
+        $rows = collect(self::NFL_TEAM_IDS)->map(function ($teamId, $label) use ($bySituational, $teamNames, $teamLogos) {
             $record = $bySituational->get($teamId);
             $row = $record ? clone $record : (object) ['team_id' => $teamId];
             $row->team_name = $teamNames[$teamId] ?? $label;
+            $row->logo = $teamLogos[$teamId] ?? null;
             return $row;
         })->sortBy('team_name')->values();
 
@@ -1831,31 +1836,23 @@ $teamStats[$teamName] = $baseQuery
 
     public function nflTendenciesUpdate(Request $request)
     {
-        $request->validate([
-            'team_id'           => 'required|integer',
-            'tend_quarter'      => 'nullable|string|max:5',
+        $lineRules = [];
+        $fields = ['tend_quarter', 'tend_results_year'];
+        foreach (['g1', 'g2', 'g3'] as $g) {
+            for ($i = 1; $i <= 4; $i++) {
+                $line = "tend_{$g}_line{$i}";
+                $result = "tend_{$g}_r{$i}";
+                $lineRules[$line] = 'nullable|string|max:100';
+                $lineRules[$result] = 'nullable|string|max:10';
+                $fields[] = $line;
+                $fields[] = $result;
+            }
+        }
+        $request->validate(array_merge([
+            'team_id' => 'required|integer',
+            'tend_quarter' => 'nullable|string|max:5',
             'tend_results_year' => 'nullable|string|max:10',
-            'tend_g1_line1'     => 'nullable|string|max:100',
-            'tend_g1_line2'     => 'nullable|string|max:100',
-            'tend_g1_line3'     => 'nullable|string|max:100',
-            'tend_g2_line1'     => 'nullable|string|max:100',
-            'tend_g2_line2'     => 'nullable|string|max:100',
-            'tend_g2_line3'     => 'nullable|string|max:100',
-            'tend_g1_r1'        => 'nullable|string|max:10',
-            'tend_g1_r2'        => 'nullable|string|max:10',
-            'tend_g1_r3'        => 'nullable|string|max:10',
-            'tend_g2_r1'        => 'nullable|string|max:10',
-            'tend_g2_r2'        => 'nullable|string|max:10',
-            'tend_g2_r3'        => 'nullable|string|max:10',
-        ]);
-
-        $fields = [
-            'tend_quarter', 'tend_results_year',
-            'tend_g1_line1', 'tend_g1_line2', 'tend_g1_line3',
-            'tend_g2_line1', 'tend_g2_line2', 'tend_g2_line3',
-            'tend_g1_r1', 'tend_g1_r2', 'tend_g1_r3',
-            'tend_g2_r1', 'tend_g2_r2', 'tend_g2_r3',
-        ];
+        ], $lineRules));
 
         $values = ['updated_at' => now()];
         foreach ($fields as $f) {
@@ -1868,7 +1865,7 @@ $teamStats[$teamName] = $baseQuery
         );
 
         if ($request->ajax() || $request->wantsJson() || $request->isJson()) {
-            return response()->json(['success' => true, 'message' => 'NFL tendencies updated!']);
+            return response()->json(['success' => true, 'message' => 'NFL tendencies updated.']);
         }
         return redirect()->back()->with('success', 'NFL tendencies updated!');
     }

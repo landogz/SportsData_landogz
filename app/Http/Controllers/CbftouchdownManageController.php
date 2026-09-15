@@ -1294,6 +1294,10 @@ $teamStats[$teamName] = $baseQuery
             ->whereIn('team_id', $teamIds)
             ->pluck('team_name', 'team_id');
 
+        $teamLogos = DB::table('teams')
+            ->whereIn('team_id', $teamIds)
+            ->pluck('logo', 'team_id');
+
         // A team with no stored row still has to hand the views a complete
         // object: start from every column the table actually has (null), then
         // zero the W/L counters the screens render as numbers. Hand-listing
@@ -1308,11 +1312,12 @@ $teamStats[$teamName] = $baseQuery
                 'q3_favs_w', 'q3_favs_l', 'q3_dogs_w', 'q3_dogs_l'], 0)
         );
 
-        return collect($roster)->map(function ($teamId, $label) use ($bySituational, $teamNames, $blank) {
+        return collect($roster)->map(function ($teamId, $label) use ($bySituational, $teamNames, $teamLogos, $blank) {
             $record = $bySituational->get($teamId);
             $row = $record ? clone $record : clone $blank;
             $row->team_id = $teamId;
             $row->team_name = $teamNames[$teamId] ?? $label;
+            $row->logo = $teamLogos[$teamId] ?? null;
 
             return $row;
         })->sortBy('team_name')->values();
@@ -1707,12 +1712,66 @@ $teamStats[$teamName] = $baseQuery
         // edit tendencies for, so the two screens cover the same teams.
         $rows = $this->atsResultsRows($this->cfb4TeamIds());
 
-        return view('auth.admin.cfb-tendencies', compact('rows'));
+        $conferenceRepo = app(\App\Repositories\CfbPlayoffs2026\CfbConferenceRepository::class);
+        $cardToTeamId = \App\Services\CfbCardRoster::teamIds();
+        $teamIdToConference = [];
+        foreach ($conferenceRepo->teamsByConference() as $conferenceId => $cardKeys) {
+            foreach ($cardKeys as $cardKey) {
+                $teamId = $cardToTeamId[$cardKey] ?? null;
+                if ($teamId) {
+                    $teamIdToConference[(int) $teamId] = $conferenceId;
+                }
+            }
+        }
+
+        $rows = $rows->map(function ($row) use ($teamIdToConference) {
+            $row->conference_id = $teamIdToConference[(int) $row->team_id] ?? 'other';
+
+            return $row;
+        });
+
+        $top24TeamIds = [];
+        foreach (app(\App\Services\CfbPlayoffs2026\CfbTop24Service::class)->cfb4Groupings() as $ids) {
+            foreach ($ids as $id) {
+                $top24TeamIds[(int) $id] = true;
+            }
+        }
+
+        $rows = $rows->map(function ($row) use ($top24TeamIds) {
+            $row->is_top24 = isset($top24TeamIds[(int) $row->team_id]);
+
+            return $row;
+        });
+
+        // All + Top 24 (playoff board) + FBS conferences.
+        $conferences = collect($conferenceRepo->all())
+            ->map(function (array $c) {
+                if (! empty($c['is_playoff'])) {
+                    $c['id'] = 'playoff';
+                    $c['short'] = $c['short'] ?? 'TOP 24';
+                }
+
+                return $c;
+            })
+            ->values()
+            ->all();
+
+        $hasOther = $rows->contains(fn ($row) => ($row->conference_id ?? 'other') === 'other');
+        if ($hasOther) {
+            $conferences[] = [
+                'id' => 'other',
+                'code' => 'OTHER',
+                'label' => 'Other',
+                'short' => 'Other',
+            ];
+        }
+
+        return view('auth.admin.cfb-tendencies', compact('rows', 'conferences'));
     }
 
     public function tendenciesUpdate(Request $request)
     {
-        // G3 exists because cfb4s.Gdata has always carried a third group.
+        // Public cards use G1/G2: 3 slots (line pairs 1+2 / 3+4 / 5+6) + r1–r3.
         $fields = ['tend_quarter', 'tend_results_year'];
         $rules = [
             'team_id' => 'required|integer',
@@ -1720,12 +1779,13 @@ $teamStats[$teamName] = $baseQuery
             'tend_results_year' => 'nullable|string|max:10',
         ];
 
-        // Six lines per group, matching the slots the cards render.
-        foreach (['g1', 'g2', 'g3'] as $g) {
+        foreach (['g1', 'g2'] as $g) {
             foreach (range(1, 6) as $n) {
                 $fields[] = $line = "tend_{$g}_line{$n}";
-                $fields[] = $result = "tend_{$g}_r{$n}";
                 $rules[$line] = 'nullable|string|max:100';
+            }
+            foreach (range(1, 3) as $n) {
+                $fields[] = $result = "tend_{$g}_r{$n}";
                 // The form posts '' for an unset dropdown, which an in: rule
                 // would reject — keep it a plain length check.
                 $rules[$result] = 'nullable|string|max:10';

@@ -33,17 +33,27 @@
     table.ats-table tbody tr:nth-child(even) { background: #f6f7f9; }
     table.ats-table tbody tr:hover { background: #eaf1f8; }
     table.ats-table td.team-name-cell { text-align: left; font-weight: 600; padding-left: 10px; }
+    .tend-team-cell {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    }
+    .tend-team-logo {
+        width: 32px; height: 32px; object-fit: contain; flex: 0 0 32px;
+    }
+    .tend-team-name { line-height: 1.2; }
     .stat-input {
         width: 70px; text-align: center; border: 1px solid #ccc; border-radius: 4px;
-        padding: 5px 4px; font-size: 0.85rem;
+        padding: 5px 4px; font-size: 0.85rem; min-height: 44px;
     }
-    .stat-input-wide { width: 180px; text-align: left; }
+    .stat-input-wide { width: 160px; text-align: left; }
     .stat-input-sm { width: 50px; }
-    .btn-save-row { padding: 2px 8px; font-size: 0.75rem; }
+    .btn-save-row { padding: 8px 12px; font-size: 0.75rem; min-height: 44px; }
     th.section-divider { border-left: 2px solid #555; }
     td.section-divider { border-left: 2px solid #ddd; }
     .result-select {
-        width: 70px; padding: 3px; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px;
+        width: 70px; padding: 3px; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; min-height: 44px;
+    }
+    @media (max-width: 767px) {
+        .stat-input-wide { width: 120px; }
     }
 </style>
 
@@ -56,7 +66,8 @@
                     <li class="breadcrumb-item active">NFL Tendencies</li>
                 </ol>
             </nav>
-            <h1>NFL • Box 4 — Tendencies & Results (G1 / G2)</h1>
+            <h1>NFL • Tendencies (this-season chemistry) — G1 / G2 / G3</h1>
+            <p class="mb-0 mt-2" style="opacity:0.9;font-size:0.95rem;">Edits show on <code>/nfltouchdown2026</code> team cards. Lines = chemistry copy; R1–R4 = result icons.</p>
         </div>
     </div>
 
@@ -66,53 +77,61 @@
                 <tr>
                     <th rowspan="2">Team</th>
                     <th colspan="2" style="background:#003d7a;">Info</th>
-                    <th colspan="3" class="section-divider" style="background:#2a5a2a;">G1 Tendencies</th>
-                    <th colspan="3" class="section-divider" style="background:#2a2a8a;">G2 Tendencies</th>
-                    <th colspan="3" class="section-divider" style="background:#5a5a00;">G1 Results</th>
-                    <th colspan="3" class="section-divider" style="background:#5a2a2a;">G2 Results</th>
+                    <th colspan="4" class="section-divider" style="background:#2a5a2a;">G1 Lines</th>
+                    <th colspan="4" class="section-divider" style="background:#2a2a8a;">G2 Lines</th>
+                    <th colspan="4" class="section-divider" style="background:#5a3a6a;">G3 Lines</th>
+                    <th colspan="4" class="section-divider" style="background:#5a5a00;">G1 Results</th>
+                    <th colspan="4" class="section-divider" style="background:#5a2a2a;">G2 Results</th>
+                    <th colspan="4" class="section-divider" style="background:#3a5a5a;">G3 Results</th>
                     <th rowspan="2">Actions</th>
                 </tr>
                 <tr>
                     <th>Qtr</th>
                     <th>Year</th>
-                    <th class="section-divider">Line 1</th>
-                    <th>Line 2</th>
-                    <th>Line 3</th>
-                    <th class="section-divider">Line 1</th>
-                    <th>Line 2</th>
-                    <th>Line 3</th>
-                    <th class="section-divider">R1</th>
-                    <th>R2</th>
-                    <th>R3</th>
-                    <th class="section-divider">R1</th>
-                    <th>R2</th>
-                    <th>R3</th>
+                    @foreach (['G1','G2','G3'] as $g)
+                        <th class="section-divider">L1</th><th>L2</th><th>L3</th><th>L4</th>
+                    @endforeach
+                    @foreach (['G1','G2','G3'] as $g)
+                        <th class="section-divider">R1</th><th>R2</th><th>R3</th><th>R4</th>
+                    @endforeach
                 </tr>
             </thead>
             <tbody>
                 @foreach ($rows as $row)
                 <tr data-team-id="{{ $row->team_id }}">
-                    <td class="team-name-cell">{{ $row->team_name }}</td>
-                    <td><input type="text" class="stat-input stat-input-sm" name="tend_quarter" value="{{ $row->tend_quarter ?? '' }}" placeholder="Q3"></td>
-                    <td><input type="text" class="stat-input stat-input-sm" name="tend_results_year" value="{{ $row->tend_results_year ?? '' }}" placeholder="2025"></td>
-                    <td class="section-divider"><input type="text" class="stat-input stat-input-wide" name="tend_g1_line1" value="{{ $row->tend_g1_line1 ?? '' }}"></td>
-                    <td><input type="text" class="stat-input stat-input-wide" name="tend_g1_line2" value="{{ $row->tend_g1_line2 ?? '' }}"></td>
-                    <td><input type="text" class="stat-input stat-input-wide" name="tend_g1_line3" value="{{ $row->tend_g1_line3 ?? '' }}"></td>
-                    <td class="section-divider"><input type="text" class="stat-input stat-input-wide" name="tend_g2_line1" value="{{ $row->tend_g2_line1 ?? '' }}"></td>
-                    <td><input type="text" class="stat-input stat-input-wide" name="tend_g2_line2" value="{{ $row->tend_g2_line2 ?? '' }}"></td>
-                    <td><input type="text" class="stat-input stat-input-wide" name="tend_g2_line3" value="{{ $row->tend_g2_line3 ?? '' }}"></td>
-                    @foreach(['tend_g1_r1','tend_g1_r2','tend_g1_r3','tend_g2_r1','tend_g2_r2','tend_g2_r3'] as $i => $field)
-                    <td @if(in_array($field,['tend_g1_r1','tend_g2_r1'])) class="section-divider" @endif>
-                        <select class="result-select" name="{{ $field }}">
-                            <option value="" {{ ($row->$field ?? '') == '' ? 'selected' : '' }}>--</option>
-                            <option value="win"  {{ ($row->$field ?? '') == 'win'  ? 'selected' : '' }}>💰 Win</option>
-                            <option value="loss" {{ ($row->$field ?? '') == 'loss' ? 'selected' : '' }}>🗑 Loss</option>
-                            <option value="push" {{ ($row->$field ?? '') == 'push' ? 'selected' : '' }}>➡ Push</option>
-                        </select>
+                    <td class="team-name-cell">
+                        <span class="tend-team-cell">
+                            @if (! empty($row->logo))
+                                <img src="{{ asset($row->logo) }}" alt="" class="tend-team-logo" width="32" height="32" loading="lazy">
+                            @endif
+                            <span class="tend-team-name">{{ $row->team_name }}</span>
+                        </span>
                     </td>
+                    <td><input type="text" class="stat-input stat-input-sm" name="tend_quarter" value="{{ $row->tend_quarter ?? '' }}" placeholder="Q3"></td>
+                    <td><input type="text" class="stat-input stat-input-sm" name="tend_results_year" value="{{ $row->tend_results_year ?? '' }}" placeholder="{{ date('Y') }}"></td>
+                    @foreach (['g1','g2','g3'] as $g)
+                        @foreach (range(1, 4) as $i)
+                            @php $field = "tend_{$g}_line{$i}"; @endphp
+                            <td @if($i === 1) class="section-divider" @endif>
+                                <input type="text" class="stat-input stat-input-wide" name="{{ $field }}" value="{{ $row->$field ?? '' }}">
+                            </td>
+                        @endforeach
+                    @endforeach
+                    @foreach (['g1','g2','g3'] as $g)
+                        @foreach (range(1, 4) as $i)
+                            @php $field = "tend_{$g}_r{$i}"; @endphp
+                            <td @if($i === 1) class="section-divider" @endif>
+                                <select class="result-select" name="{{ $field }}">
+                                    <option value="" {{ ($row->$field ?? '') == '' ? 'selected' : '' }}>--</option>
+                                    <option value="win"  {{ ($row->$field ?? '') == 'win'  ? 'selected' : '' }}>Win</option>
+                                    <option value="loss" {{ ($row->$field ?? '') == 'loss' ? 'selected' : '' }}>Loss</option>
+                                    <option value="push" {{ ($row->$field ?? '') == 'push' ? 'selected' : '' }}>Push</option>
+                                </select>
+                            </td>
+                        @endforeach
                     @endforeach
                     <td>
-                        <button class="btn btn-sm btn-primary btn-save-row" onclick="saveTendRow(this)">Save</button>
+                        <button type="button" class="btn btn-sm btn-primary btn-save-row" onclick="saveTendRow(this)">Save</button>
                     </td>
                 </tr>
                 @endforeach
@@ -128,10 +147,12 @@ function saveTendRow(btn) {
     const teamId = row.dataset.teamId;
     const fields = [
         'tend_quarter','tend_results_year',
-        'tend_g1_line1','tend_g1_line2','tend_g1_line3',
-        'tend_g2_line1','tend_g2_line2','tend_g2_line3',
-        'tend_g1_r1','tend_g1_r2','tend_g1_r3',
-        'tend_g2_r1','tend_g2_r2','tend_g2_r3'
+        'tend_g1_line1','tend_g1_line2','tend_g1_line3','tend_g1_line4',
+        'tend_g2_line1','tend_g2_line2','tend_g2_line3','tend_g2_line4',
+        'tend_g3_line1','tend_g3_line2','tend_g3_line3','tend_g3_line4',
+        'tend_g1_r1','tend_g1_r2','tend_g1_r3','tend_g1_r4',
+        'tend_g2_r1','tend_g2_r2','tend_g2_r3','tend_g2_r4',
+        'tend_g3_r1','tend_g3_r2','tend_g3_r3','tend_g3_r4'
     ];
     const data = { _token: '{{ csrf_token() }}', team_id: teamId };
     fields.forEach(f => {
@@ -139,6 +160,7 @@ function saveTendRow(btn) {
         data[f] = el ? el.value : '';
     });
 
+    btn.disabled = true;
     fetch('{{ route("nflTendencies.update") }}', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': data._token },
@@ -146,13 +168,28 @@ function saveTendRow(btn) {
     })
     .then(r => r.json())
     .then(res => {
-        if (res.success) {
-            Swal.fire({ icon: 'success', title: 'Saved', timer: 1000, showConfirmButton: false });
-        } else {
-            Swal.fire({ icon: 'error', title: 'Error', text: res.message || 'Save failed' });
-        }
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: res.success ? 'success' : 'error',
+            title: res.message || (res.success ? 'Saved' : 'Failed'),
+            showConfirmButton: false,
+            timer: 2800,
+            timerProgressBar: true
+        });
     })
-    .catch(() => Swal.fire({ icon: 'error', title: 'Error', text: 'Network error' }));
+    .catch(() => {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'error',
+            title: 'Failed to save tendencies.',
+            showConfirmButton: false,
+            timer: 3200,
+            timerProgressBar: true
+        });
+    })
+    .finally(() => { btn.disabled = false; });
 }
 </script>
 @endsection

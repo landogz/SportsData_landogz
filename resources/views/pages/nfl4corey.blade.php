@@ -33,6 +33,22 @@
     padding: 4.5rem 7rem;
     display: flex;
 }
+.sports-data-header .fourcore-climate-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: -4px 0 4px;
+    line-height: 1.2;
+}
+@media (max-width: 767px) {
+    .sports-data-header .fourcore-climate-label {
+        font-size: 11px;
+        margin: -2px 0 2px;
+    }
+}
 .sports-data-header span{
     color:white;
     font-weight: 900;
@@ -481,7 +497,7 @@ a:hover{
     }
 }
 
-/* 2025 YTD Wins Loss Section Styles */
+/* YTD Wins Loss Section Styles (season climate) */
 .ytd-wins-loss {
     border-radius: 8px;
     text-align: center;
@@ -611,11 +627,12 @@ a:hover{
                     </div>
                     <div class="col-sm-4 sports-flex-center">
                         <h2>NFL 4 Core</h2>
+                        <span class="fourcore-climate-label">Season climate</span>
                         <span id="middletext">{!! $zeroTeamData->first()->line ?? '' !!}</span>
                     </div>
                     <div class="col-sm-4 sports-flex-end">
                         <div class="ytd-wins-loss">
-                            <span class="ytd-label">2026 YTD</span>
+                            <span class="ytd-label">{{ date('Y') }} YTD</span>
                             <span class="wins-loss-label">Wins Loss</span>
                             <div class="values-container">
                                 <div class="value-box">{{ $zeroTeamData->first()->away ?? '0' }}</div>
