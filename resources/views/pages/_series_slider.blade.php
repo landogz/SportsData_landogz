@@ -1,47 +1,52 @@
 {{--
     Series slider — the "ATS SERIES / GAME NO. MRT" strip (the pink box) rebuilt
-    as a sliding, card-styled panel. It reuses the .gt-* classes and the paging
-    JS that already ship with pages._game_tabs (still included on the card), so
-    the style and the slider come for free: gtRenderPage() auto-inits every
-    .gt-sched[data-gt-page-size] inside a .gt-panel, and one delegated handler
-    drives the .gt-pg chevrons.
+    as a sliding, card-styled panel. Reuses the .gt-* classes and paging JS that
+    pages._game_tabs already ships, so style + slider come for free.
 
-    Expects: $games (collection). Optional: $seriesPageSize (default 3),
-    $seriesTitle (default 'Series').
+    Expects: $games (collection).
+    Optional:
+      $seriesPageSize (default 3)
+      $seriesTitle    (default 'Series')
+      $rvngPos        'last' (default, CFB — RVNG is the last column) or
+                      'second' (NFL — RVNG sits right after Site/Foe, matching
+                      the NFL game-log table above it).
 --}}
 @php
     $seriesRows     = $games ?? [];
     $seriesPageSize = $seriesPageSize ?? 3;
     $seriesTitle    = $seriesTitle ?? 'Series';
+    $rvngPos        = $rvngPos ?? 'last';
+    $rvngSecond     = $rvngPos === 'second';
 @endphp
 
 @if(count($seriesRows) > 0)
-<div class="gt-wrap gt-on-schedule gt-series">
+<div class="gt-wrap gt-on-schedule gt-series {{ $rvngSecond ? 'gt-series--rvng2' : '' }}">
     <div class="gt-body">
         <div class="gt-panel is-active" data-gt-panel="series" role="tabpanel" aria-label="{{ $seriesTitle }}">
             <div style="overflow-x:auto;">
-                {{-- All rows render; the pager shows one window of $seriesPageSize at a time. --}}
                 <table class="gt-sched" data-gt-page-size="{{ $seriesPageSize }}" data-gt-page="0">
                     <thead>
                         <tr>
                             <th>Site/Foe</th>
+                            @if($rvngSecond)<th>RVNG</th>@endif
                             <th>Date</th>
                             <th data-cfb-mode-label
                                 data-label-su="SU Series"
                                 data-label-ats="ATS Series"
                                 data-label-ou="OU Series">ATS Series</th>
                             <th>Game No. MRT</th>
-                            <th>RVNG</th>
+                            @unless($rvngSecond)<th>RVNG</th>@endunless
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($seriesRows as $g)
                             <tr>
                                 <td>{{ $g->team_name }} &bull;</td>
+                                @if($rvngSecond)<td>{{ $g->rvng ?? '' }}</td>@endif
                                 <td>{{ \Carbon\Carbon::parse($g->event_datetime_input ?? $g->game_date)->format('m/d') }}</td>
                                 <td>{{ $g->ats_series }}</td>
                                 <td>{{ $g->game_no_mrt }}</td>
-                                <td>{{ $g->rvng ?? '' }}</td>
+                                @unless($rvngSecond)<td>{{ $g->rvng ?? '' }}</td>@endunless
                             </tr>
                         @endforeach
                     </tbody>

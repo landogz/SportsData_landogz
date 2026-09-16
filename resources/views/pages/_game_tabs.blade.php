@@ -72,6 +72,35 @@
         border-radius: 0 !important;
         box-shadow: none !important;
     }
+    /* Series slider spans the full card width (drop the gutter inset) so its
+       RVNG column lines up under the game-log table's RVNG above it. */
+    .foe-merged .gt-series .gt-body { padding-left: 0 !important; padding-right: 0 !important; }
+    .foe-merged .gt-series .gt-sched { table-layout: fixed; }
+    .foe-merged .gt-series .gt-sched th,
+    .foe-merged .gt-series .gt-sched td { padding-left: 8px; padding-right: 8px; }
+    .foe-merged .gt-series .gt-sched th:nth-child(1),
+    .foe-merged .gt-series .gt-sched td:nth-child(1) { width: auto; }
+    .foe-merged .gt-series .gt-sched th:nth-child(2),
+    .foe-merged .gt-series .gt-sched td:nth-child(2) { width: 64px; }
+    .foe-merged .gt-series .gt-sched th:nth-child(3),
+    .foe-merged .gt-series .gt-sched td:nth-child(3) { width: auto; }
+    .foe-merged .gt-series .gt-sched th:nth-child(4),
+    .foe-merged .gt-series .gt-sched td:nth-child(4) { width: 84px; }
+    /* RVNG: 44px last column, centered — matches the game-log RVNG width above. */
+    .foe-merged .gt-series .gt-sched th:nth-child(5),
+    .foe-merged .gt-series .gt-sched td:nth-child(5) { width: 44px; text-align: center; }
+    /* NFL variant: RVNG is the 2nd column (Site/Foe | RVNG | Date | …), lined up
+       under the NFL game-log table whose RVNG sits right after Site/Foe. */
+    .foe-merged .gt-series--rvng2 .gt-sched th:nth-child(1),
+    .foe-merged .gt-series--rvng2 .gt-sched td:nth-child(1) { width: 99px; }
+    .foe-merged .gt-series--rvng2 .gt-sched th:nth-child(2),
+    .foe-merged .gt-series--rvng2 .gt-sched td:nth-child(2) { width: 45px; text-align: center; }
+    .foe-merged .gt-series--rvng2 .gt-sched th:nth-child(3),
+    .foe-merged .gt-series--rvng2 .gt-sched td:nth-child(3) { width: 64px; }
+    .foe-merged .gt-series--rvng2 .gt-sched th:nth-child(4),
+    .foe-merged .gt-series--rvng2 .gt-sched td:nth-child(4) { width: auto; text-align: left; }
+    .foe-merged .gt-series--rvng2 .gt-sched th:nth-child(5),
+    .foe-merged .gt-series--rvng2 .gt-sched td:nth-child(5) { width: auto; text-align: left; }
     .gt-wrap {
         /* Accent bar keeps the page's serif (.nfl-playoff-header-years). */
         --gt-font: 'Times New Roman', Times, serif;
