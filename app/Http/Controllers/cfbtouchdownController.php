@@ -990,6 +990,15 @@ $teamStats[$teamName] = $baseQuery
             ])
             ->orderBy('ue1.game_date', 'asc')
             ->get();
+
+        // Top game log shows every finished game plus only the next upcoming one
+        // (a settled game has a straight_up_result; blanks are upcoming/live).
+        $seenUpcoming = false;
+        $teamStats[$teamName] = $teamStats[$teamName]->filter(function ($r) use (&$seenUpcoming) {
+            if (trim((string) $r->straight_up_result) !== '') { return true; }
+            if (! $seenUpcoming) { $seenUpcoming = true; return true; }
+            return false;
+        })->values();
     }
 
     $fourcorewinCount = $fourcore->win ?? 0;
