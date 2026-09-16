@@ -169,8 +169,19 @@
       <div class="bobo-card">
         <div class="bobo-card-title">Game</div>
         <div id="bobo-sport-group">
-          <button type="button" class="bobo-sport-btn active" data-sport="WNBA">WNBA</button>
-          <button type="button" class="bobo-sport-btn" data-sport="NBA">NBA</button>
+          @php
+            $sportsCfg = $page['sports'] ?? [];
+            $sportOrder = ['WNBA', 'NBA', 'NFL'];
+            $first = true;
+          @endphp
+          @foreach ($sportOrder as $sportKey)
+            @if (isset($sportsCfg[$sportKey]))
+              <button type="button"
+                class="bobo-sport-btn{{ $first ? ' active' : '' }}"
+                data-sport="{{ $sportKey }}">{{ $sportsCfg[$sportKey]['label'] ?? $sportKey }}</button>
+              @php $first = false; @endphp
+            @endif
+          @endforeach
         </div>
       </div>
 
@@ -189,14 +200,7 @@
 
       <div class="bobo-card">
         <div class="bobo-card-title">Markets</div>
-        <label class="bobo-check">
-          <input type="checkbox" id="bobo-market-pts" value="pts" checked>
-          <span>Pts only</span>
-        </label>
-        <label class="bobo-check">
-          <input type="checkbox" id="bobo-market-pra" value="pra">
-          <span>Pts + Ast + Reb</span>
-        </label>
+        <div id="bobo-markets"></div>
         <button type="button" id="bobo-generate" class="btn bobo-btn-generate w-100 mt-2">
           <i class="bi bi-play-fill me-1"></i>Generate Board
         </button>
@@ -234,7 +238,8 @@
     generateUrl: @json(url('/api/v1/bobos/generate')),
     downloadUrl: @json(url('/api/v1/bobos/download')),
     csrfToken: @json(csrf_token()),
+    sports: @json($page['sports'] ?? []),
   };
 </script>
-<script src="{{ asset('js/modules/bobo/bobo-board.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/bobo/bobo-board.js') }}?v=3"></script>
 @endpush

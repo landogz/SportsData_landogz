@@ -2,6 +2,7 @@
   'use strict';
 
   var config = window.BoboConfig || {};
+  var sportsConfig = config.sports || {};
   var selectedSport = 'WNBA';
   var lastPayload = null;
 
@@ -34,12 +35,45 @@
     return d.getFullYear() + '-' + m + '-' + day;
   }
 
+  function marketLabel(key, marketCfg) {
+    if (marketCfg && marketCfg.label) {
+      if (key === 'pts') return 'Pts only';
+      return marketCfg.label;
+    }
+    return key;
+  }
+
+  function renderMarkets(sport) {
+    var wrap = document.getElementById('bobo-markets');
+    if (!wrap) return;
+
+    var sportCfg = sportsConfig[sport] || {};
+    var markets = sportCfg.markets || {};
+    var keys = Object.keys(markets);
+    if (!keys.length) {
+      wrap.innerHTML = '<div class="text-muted small">No markets for this sport.</div>';
+      return;
+    }
+
+    var html = '';
+    keys.forEach(function (key, index) {
+      var cfg = markets[key] || {};
+      var id = 'bobo-market-' + key;
+      var checked = index === 0 ? ' checked' : '';
+      html +=
+        '<label class="bobo-check">' +
+        '<input type="checkbox" class="bobo-market-input" id="' + id + '" value="' + key + '"' + checked + '>' +
+        '<span>' + marketLabel(key, cfg) + '</span>' +
+        '</label>';
+    });
+    wrap.innerHTML = html;
+  }
+
   function selectedMarkets() {
     var markets = [];
-    var pts = document.getElementById('bobo-market-pts');
-    var pra = document.getElementById('bobo-market-pra');
-    if (pts && pts.checked) markets.push('pts');
-    if (pra && pra.checked) markets.push('pra');
+    document.querySelectorAll('#bobo-markets .bobo-market-input:checked').forEach(function (el) {
+      if (el.value) markets.push(el.value);
+    });
     return markets;
   }
 
@@ -85,6 +119,12 @@
   }
 
   function initSports() {
+    var active = document.querySelector('#bobo-sport-group .bobo-sport-btn.active');
+    if (active) {
+      selectedSport = active.getAttribute('data-sport') || selectedSport;
+    }
+    renderMarkets(selectedSport);
+
     document.querySelectorAll('#bobo-sport-group .bobo-sport-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         document.querySelectorAll('#bobo-sport-group .bobo-sport-btn').forEach(function (b) {
@@ -92,6 +132,7 @@
         });
         btn.classList.add('active');
         selectedSport = btn.getAttribute('data-sport') || 'WNBA';
+        renderMarkets(selectedSport);
       });
     });
   }

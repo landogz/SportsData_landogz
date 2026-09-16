@@ -57,5 +57,35 @@ return [
                 ],
             ],
         ],
+        'NFL' => [
+            'label' => 'NFL',
+            'markets' => [
+                'pass_yds' => [
+                    'id' => '103',
+                    'label' => 'Pass Yds',
+                    'prop_suffix' => 'Pass Yds',
+                ],
+                'rush_yds' => [
+                    'id' => '107',
+                    'label' => 'Rush Yds',
+                    'prop_suffix' => 'Rush Yds',
+                ],
+                'rec_yds' => [
+                    'id' => '105',
+                    'label' => 'Rec Yds',
+                    'prop_suffix' => 'Rec Yds',
+                ],
+                'receptions' => [
+                    'id' => '104',
+                    'label' => 'Receptions',
+                    'prop_suffix' => 'Receptions',
+                ],
+                'anytime_td' => [
+                    'id' => '78',
+                    'label' => 'Anytime TD',
+                    'prop_suffix' => 'Anytime TD',
+                ],
+            ],
+        ],
     ],
 ];
