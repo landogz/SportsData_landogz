@@ -743,32 +743,14 @@
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-            <tr style="background-color: #CE1126;color:white;">
-                <td class="first-column"></td>
-                <td>DATE</td>
-                <td colspan="2" >ATS SERIES</td>                
-                <td colspan="3">GAME NO. MRT</td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
-       <!-- START AUTOMATION -->
-    @forelse($games as $game)
-        <tr>
-                <td class="first-column">{{ $game->team_name }} •</td>
-                <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
-                  <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
-                <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>
-                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
-            </tr>
-                   @empty
-        
-        @endforelse
-   <!-- END AUTOMATION -->
      
     
 
         </tbody>
     </table>
     
+@include('pages._series_slider', ['games' => $games ?? []])
+
 @include('pages._game_tabs', [
     'teamSlug'        => 'ole-miss',
     'teamDisplayName' => 'Ole Miss',
