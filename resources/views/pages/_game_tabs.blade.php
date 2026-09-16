@@ -25,14 +25,14 @@
         'weather'  => 'Weather',
         'injuries' => 'Injuries',
         'synopsis' => 'Synopsis',
-        'schedule' => 'Schedule',
     ];
 
-    // Schedule is public; everything else needs an account. Locked panels are
-    // not just disabled — their contents are never rendered, so the data does
-    // not reach a guest's page source.
+    // The schedule/series now lives in the merged card above, so it is no longer
+    // a tab here. Everything left needs an account. Locked panels are not just
+    // disabled — their contents are never rendered, so the data does not reach a
+    // guest's page source.
     $signedIn     = auth()->check();
-    $unlockedTabs = $signedIn ? array_keys($tabs) : ['schedule'];
+    $unlockedTabs = $signedIn ? array_keys($tabs) : [];
     $isLocked     = fn (string $key) => ! in_array($key, $unlockedTabs, true);
 
     // Schedule shows this many games per page, arrows step through the rest.
@@ -1265,53 +1265,8 @@ function gtWeatherHtml(d, name) {
             @endif
         </div>
 
-        {{-- Schedule --}}
-        <div class="gt-panel {{ $defaultTab === 'schedule' ? 'is-active' : '' }}" data-gt-panel="schedule" role="tabpanel">
-            @if(count($scheduleRows) > 0)
-                <div style="overflow-x:auto;">
-                    {{-- Rows are all rendered; gtPage() shows one window of
-                         $schedulePageSize at a time. --}}
-                    <table class="gt-sched" data-gt-page-size="{{ $schedulePageSize }}" data-gt-page="0">
-                        <thead>
-                            <tr><th>Date</th><th>Opponent</th><th>RVNG</th></tr>
-                        </thead>
-                        <tbody>
-                            @foreach($scheduleRows as $g)
-                                <tr>
-                                    <td>{{ \Carbon\Carbon::parse($g->event_datetime_input ?? $g->game_date)->format('m/d') }}</td>
-                                    <td>{{ $g->team_name }}</td>
-                                    <td>{{ $g->rvng ?? '' }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-                @if(count($scheduleRows) > $schedulePageSize)
-                    @php $pageCount = (int) ceil(count($scheduleRows) / $schedulePageSize); @endphp
-                    <div class="gt-pager">
-                        <button type="button" class="gt-pg" data-gt-page-step="-1" aria-label="Previous games">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="15 18 9 12 15 6"></polyline>
-                            </svg>
-                        </button>
-                        <span class="gt-dots" aria-hidden="true">
-                            @for($i = 0; $i < $pageCount; $i++)
-                                <span class="gt-dot {{ $i === 0 ? 'is-on' : '' }}"></span>
-                            @endfor
-                        </span>
-                        <button type="button" class="gt-pg" data-gt-page-step="1" aria-label="Next games">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg>
-                        </button>
-                    </div>
-                @endif
-            @else
-                <p class="gt-empty">No schedule available.</p>
-            @endif
-        </div>
+        {{-- Schedule tab removed: the schedule/series now lives in the merged
+             card above (_series_slider). --}}
 
     </div>
 </div>
