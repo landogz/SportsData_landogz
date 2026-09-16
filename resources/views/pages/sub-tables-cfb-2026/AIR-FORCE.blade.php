@@ -611,7 +611,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="foe-merged">
+<div class="foe-merged">
 <table class="table_ou" id="airforcetable">
         <thead>
             <tr>
@@ -696,6 +696,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
+@include('pages._series_slider', ['games' => $games ?? []])
+</div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-airforce"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
@@ -830,8 +832,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div> 
    </div>
 
-@include('pages._series_slider', ['games' => $games ?? []])
-</div>
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'air-force',

@@ -639,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="foe-merged">
+<div class="foe-merged">
 <table id="lactable">
         <thead>
             <tr>
@@ -693,9 +693,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
-
 @include('pages._series_slider', ['games' => $games ?? [], 'rvngPos' => 'second'])
 </div>
+
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'los-angeles-chargers',

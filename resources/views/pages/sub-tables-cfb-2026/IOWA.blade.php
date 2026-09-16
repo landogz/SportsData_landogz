@@ -595,7 +595,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <div class="foe-merged">
+<div class="foe-merged">
 <table class="table_ou" id="iowatable">
         <thead>
             <tr>
@@ -681,10 +681,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
-
-    
 @include('pages._series_slider', ['games' => $games ?? []])
 </div>
+
+    
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'iowa',

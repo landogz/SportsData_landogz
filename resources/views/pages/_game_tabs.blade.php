@@ -74,7 +74,7 @@
     }
     /* Series slider spans the full card width (drop the gutter inset) so its
        RVNG column lines up under the game-log table's RVNG above it. */
-    .foe-merged .gt-series .gt-body { padding-left: 0 !important; padding-right: 0 !important; }
+    .foe-merged .gt-series .gt-body { padding-top: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
     .foe-merged .gt-series .gt-sched { table-layout: fixed; }
     .foe-merged .gt-series .gt-sched th,
     .foe-merged .gt-series .gt-sched td { padding-left: 8px; padding-right: 8px; }
