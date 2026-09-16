@@ -610,7 +610,8 @@
         </div>
     </div>
 
-    <table class="table_ou" id="indianatable">
+    <div class="foe-merged">
+<table class="table_ou" id="indianatable">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -696,6 +697,7 @@
 
     
 @include('pages._series_slider', ['games' => $games ?? []])
+</div>
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'indiana',

@@ -655,7 +655,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <h6>PASS: {{ $situational["pass_def"] ?? '-' }}</h6>
         </div>
     </div>
-    <table class="table_ou" id="alabamatable">
+    <div class="foe-merged">
+<table class="table_ou" id="alabamatable">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -743,6 +744,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </table>
     
 @include('pages._series_slider', ['games' => $games ?? []])
+</div>
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'alabama',

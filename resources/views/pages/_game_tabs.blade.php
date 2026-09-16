@@ -55,6 +55,23 @@
      card's tabs unstyle at once, panels included. --}}
 @push('gt-head')
 <style>
+    /* Merge the SITE/FOE game-log table and the series slider into one card:
+       one border round both, inner borders dropped, a divider between them. */
+    .foe-merged {
+        border: 1px solid #d5dde5;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        margin-bottom: 14px;
+    }
+    .foe-merged > table { margin: 0 !important; }
+    .foe-merged .gt-wrap.gt-series {
+        margin: 0 !important;
+        border: 0 !important;
+        border-top: 1px solid #d5dde5 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
     .gt-wrap {
         /* Accent bar keeps the page's serif (.nfl-playoff-header-years). */
         --gt-font: 'Times New Roman', Times, serif;

@@ -665,7 +665,8 @@
         </div>
     </div>
 
-    <table class="table_ou" id="olemisstable">
+    <div class="foe-merged">
+<table class="table_ou" id="olemisstable">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -750,6 +751,7 @@
     </table>
     
 @include('pages._series_slider', ['games' => $games ?? []])
+</div>
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'ole-miss',

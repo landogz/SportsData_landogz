@@ -647,7 +647,8 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <table class="table_ou" id="phitable">
+    <div class="foe-merged">
+<table class="table_ou" id="phitable">
         <thead>
             <tr>
                 <th class="categories-border-right-headerphil">SITE/FOE</th>
@@ -701,6 +702,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </table>
 
 @include('pages._series_slider', ['games' => $games ?? []])
+</div>
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'philadelphia-eagles',

@@ -599,7 +599,8 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <table class="table_ou" id="unlvtable">
+    <div class="foe-merged">
+<table class="table_ou" id="unlvtable">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -686,6 +687,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     
 @include('pages._series_slider', ['games' => $games ?? []])
+</div>
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'unlv',
