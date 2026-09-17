@@ -776,6 +776,7 @@
                 'anchorId' => 'division_1',
                 'bannerId' => 'nfl-banner-1',
                 'divisionName' => 'NFC East',
+                'scoreConfId' => 'nfc_east',
             ])
         </div>
 
@@ -810,6 +811,7 @@
                 'anchorId' => 'division_2',
                 'bannerId' => 'nfl-banner-2',
                 'divisionName' => 'NFC North',
+                'scoreConfId' => 'nfc_north',
             ])
          </div>
 
@@ -845,6 +847,7 @@
                 'anchorId' => 'division_3',
                 'bannerId' => 'nfl-banner-3',
                 'divisionName' => 'NFC South',
+                'scoreConfId' => 'nfc_south',
             ])
          </div>
 
@@ -879,6 +882,7 @@
                 'anchorId' => 'division_4',
                 'bannerId' => 'nfl-banner-4',
                 'divisionName' => 'NFC West',
+                'scoreConfId' => 'nfc_west',
             ])
          </div>
 
@@ -913,6 +917,7 @@
                 'anchorId' => 'division_5',
                 'bannerId' => 'nfl-banner-5',
                 'divisionName' => 'AFC East',
+                'scoreConfId' => 'afc_east',
             ])
          </div>
 
@@ -947,6 +952,7 @@
                 'anchorId' => 'division_6',
                 'bannerId' => 'nfl-banner-6',
                 'divisionName' => 'AFC North',
+                'scoreConfId' => 'afc_north',
             ])
          </div>
 
@@ -981,6 +987,7 @@
                 'anchorId' => 'division_7',
                 'bannerId' => 'nfl-banner-7',
                 'divisionName' => 'AFC South',
+                'scoreConfId' => 'afc_south',
             ])
          </div>
 
@@ -1015,6 +1022,7 @@
                 'anchorId' => 'division_8',
                 'bannerId' => 'nfl-banner-8',
                 'divisionName' => 'AFC West',
+                'scoreConfId' => 'afc_west',
             ])
          </div>
 
@@ -1106,6 +1114,7 @@ function applyScheduleFilter(scope) {
 document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(document); });
 </script>
 <script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/scoreboard-carousel.js') }}?v=7"></script>
 <script src="{{ asset('js/modules/nfl-touchdown/division-nav.js') }}?v=1"></script>
 <script src="{{ asset('js/modules/nfl-touchdown/page-mode.js') }}?v=2"></script>
 

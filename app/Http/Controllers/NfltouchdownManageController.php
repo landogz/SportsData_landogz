@@ -1227,6 +1227,10 @@ $teamStats[$teamName] = $baseQuery
 
         $otTallies = app(\App\Services\NflTouchdown\NflOtTalliesService::class)->load(2026);
 
+        // Plasma Phase D — division odds scoreboards (left logo column).
+        $nflDivScoreboards = app(\App\Services\NflTouchdown\NflDivisionScoreboardService::class)
+            ->chunksByDivision('2026');
+
         return view('pages.nfltouchdown2026', compact(
             'fourcorewinCount',
             'weatherData',
@@ -1243,7 +1247,8 @@ $teamStats[$teamName] = $baseQuery
             'liveOdds',
             'quarterHeaders',
             'backpageData',
-            'otTallies'
+            'otTallies',
+            'nflDivScoreboards'
         ));
     }
 

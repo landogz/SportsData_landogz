@@ -13,18 +13,30 @@
     $awayTabId = $bannerId . '-tab-away';
     $homePanelId = $bannerId . '-panel-home';
     $awayPanelId = $bannerId . '-panel-away';
+
+    // Plasma Phase D — odds carousel in the left logo column (same as CFB).
+    $scoreConfId = isset($scoreConfId) ? strtolower((string) $scoreConfId) : '';
+    $scoreChunk = (int) ($scoreChunk ?? 0);
+    $hasScoreboard = $scoreConfId !== '';
 @endphp
 
 @if($stats)
 <div class="every-division-wrapper cfb-conf-banner items-stretch" id="{{ $anchorId }}" data-nfl-division="{{ $divisionName }}" data-nfl-conference="{{ $conference }}">
-    <div class="every-division-column-left cfb-conf-banner__logo-col">
-        <img
-            src="{{ asset(ltrim($bannerLogo, '/')) }}"
-            alt="{{ $conference }}"
-            class="cfb-conf-banner__logo"
-            width="132"
-            height="164"
-        >
+    <div class="every-division-column-left cfb-conf-banner__logo-col{{ $hasScoreboard ? ' cfb-conf-banner__logo-col--scores' : '' }}">
+        @if ($hasScoreboard)
+            @include('pages.cfb-playoffs-2026.conference-scoreboard-strip', [
+                'confId' => $scoreConfId,
+                'chunk' => $scoreChunk,
+            ])
+        @else
+            <img
+                src="{{ asset(ltrim($bannerLogo, '/')) }}"
+                alt="{{ $conference }}"
+                class="cfb-conf-banner__logo"
+                width="132"
+                height="164"
+            >
+        @endif
     </div>
 
     <div class="every-division-column-middle cfb-conf-banner__mid">
