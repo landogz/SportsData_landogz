@@ -413,7 +413,8 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
 
 .cfb-conf-empty.is-hidden,
 [data-cfb-playoff-banner].is-hidden,
-[data-cfb-conference-banner].is-hidden {
+[data-cfb-conference-banner].is-hidden,
+[data-cfb-conference-scoreboard].is-hidden {
   display: none !important;
 }
 
@@ -637,6 +638,7 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
   }
 
+
   .cfb-conf-banner__logo {
     height: 96px;
     max-width: min(150px, 100%);
@@ -858,6 +860,628 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   grid-row: 1;
   min-width: 0;
   max-width: 100%;
+}
+
+/* Plasma Phase D — compact left scoreboard matching original logo-box height. Mid/right unchanged. */
+.cfb-conf-banner__logo-col--scores {
+  flex-direction: column;
+  justify-content: center !important;
+  align-items: stretch !important;
+  padding: 0.2rem !important;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cfb-conf-banner__score-slot {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cfb-conf-banner__score-slot.is-hidden,
+.cfb-conf-banner__logo--fallback.is-hidden {
+  display: none !important;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__carousel {
+  width: 100%;
+  max-width: 100%;
+  border-width: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  gap: 0;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__viewport {
+  margin: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  border: 1px solid #e8edf2;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__hint {
+  display: none;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__controls {
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  height: 30px;
+  margin-top: 0.12rem;
+  gap: 0.15rem;
+  align-items: center;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__btn {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  border-radius: 6px;
+  border: 1px solid #d7dde5;
+  background: #fff;
+  color: #374151;
+  box-shadow: none;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__chevron {
+  width: 14px;
+  height: 14px;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__dots {
+  gap: 2px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  min-height: 8px;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__dot::after {
+  width: 5px;
+  height: 5px;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__dot.is-active::after {
+  width: 6px;
+  height: 6px;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card {
+  flex: 0 0 100%;
+  min-width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.28rem 0.4rem 0.3rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__head {
+  margin-bottom: 0.1rem;
+  padding-bottom: 0.15rem;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__when {
+  gap: 0.05rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__time,
+.cfb-conf-banner__logo-col--scores .cfb-score-card__clock {
+  font-size: 0.66rem;
+  line-height: 1.15;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__date {
+  font-size: 0.62rem;
+  line-height: 1.15;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__badge {
+  min-height: 1rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.55rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card.has-stats .cfb-score-card__row,
+.cfb-conf-banner__logo-col--scores .cfb-score-card.is-pregame .cfb-score-card__row,
+.cfb-conf-banner__logo-col--scores .cfb-score-card__row {
+  grid-template-columns: minmax(0, 1.2fr) 28px 28px 44px;
+  gap: 0.1rem;
+  min-height: 0;
+  padding: 0.18rem 0;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card.has-stats .cfb-score-card__cols,
+.cfb-conf-banner__logo-col--scores .cfb-score-card__cols {
+  grid-template-columns: 28px 28px 44px;
+  font-size: 0.55rem;
+  gap: 0.1rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card.is-pregame .cfb-score-card__cols--pregame {
+  display: none;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__rot {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  font-size: 0.58rem;
+  color: #6b7280;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__cols {
+  font-size: 0.55rem;
+  gap: 0.1rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__logo {
+  width: 18px;
+  height: 18px;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__name {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__stat {
+  font-size: 0.72rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__ats {
+  min-height: 0;
+  font-size: 0.62rem;
+  gap: 0.1rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__lock {
+  min-width: 28px;
+  min-height: 28px;
+  font-size: 0.8rem;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card--empty {
+  min-height: 4.5rem;
+  border: 0;
+  box-shadow: none;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-card__empty-copy {
+  font-size: 0.72rem;
+  text-align: center;
+  padding: 0 0.35rem;
+}
+
+.cfb-score-strip__carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.2rem 0.1rem 0.25rem;
+}
+
+.cfb-score-strip__viewport {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+  margin-bottom: 0.2rem;
+}
+
+.cfb-score-strip__track {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0;
+}
+
+.cfb-score-strip__track::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.cfb-score-strip__controls {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  height: 30px;
+  margin-top: 0.15rem;
+  gap: 0.25rem;
+}
+
+.cfb-score-strip__btn {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  margin: 0;
+  border: 1px solid #d7dde5;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  box-shadow: none;
+  cursor: pointer;
+  transform: none;
+  padding: 0;
+}
+
+.cfb-score-strip__btn--prev,
+.cfb-score-strip__btn--next {
+  left: auto;
+  right: auto;
+}
+
+.cfb-score-strip__btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.cfb-score-strip__chevron {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cfb-score-card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  padding: 0.55rem 0.65rem 0.6rem;
+}
+
+.cfb-score-card__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.cfb-score-card__when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.cfb-score-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.25rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fff;
+  background: #6b7280;
+}
+
+.cfb-score-card__badge.is-live {
+  background: #dc2626;
+}
+
+.cfb-score-card__badge.is-half {
+  background: #059669;
+}
+
+.cfb-score-card__badge.is-final {
+  background: #111827;
+}
+
+.cfb-score-card__time {
+  color: #111827;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cfb-score-card__clock {
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cfb-score-card__date {
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.cfb-score-card__cols {
+  display: grid;
+  grid-template-columns: 44px 44px 64px;
+  gap: 0.25rem;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.cfb-score-card__row {
+  display: grid;
+  gap: 0.25rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0;
+}
+
+.cfb-score-card.has-stats .cfb-score-card__row,
+.cfb-score-card.is-pregame .cfb-score-card__row,
+.cfb-score-card__row {
+  grid-template-columns: minmax(0, 1fr) 44px 44px 64px;
+}
+
+.cfb-score-card__cols--pregame {
+  display: none;
+}
+
+.cfb-score-card__row + .cfb-score-card__row {
+  border-top: 1px solid #f1f5f9;
+}
+
+.cfb-score-card__team {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.cfb-score-card__rot {
+  flex-shrink: 0;
+  width: 1.75rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-align: right;
+}
+
+.cfb-score-card__logo {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.cfb-score-card__name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: none;
+}
+
+.cfb-score-card__name::after,
+.cfb-score-card__name::before {
+  content: none !important;
+}
+
+.cfb-score-card__stat {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+}
+
+.cfb-score-card__stat.is-lead {
+  color: #e11d48;
+}
+
+.cfb-score-card__ats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.cfb-score-card__lock {
+  text-decoration: none;
+  font-size: 1rem;
+  line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cfb-score-card__ou {
+  color: #c2410c;
+  white-space: nowrap;
+}
+
+.cfb-score-card--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 7rem;
+  color: #6b7280;
+}
+
+.cfb-score-card__empty-copy {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.cfb-score-strip__hint {
+  margin: 0.35rem 0.5rem 0.05rem;
+  text-align: center;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #6b7280;
+}
+
+.cfb-score-strip__pager {
+  margin: 0;
+  text-align: center;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #4b5563;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.cfb-conf-banner__logo-col--scores .cfb-score-strip__pager {
+  font-size: 0.68rem;
+  color: #6b7280;
+}
+
+.cfb-score-strip__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  justify-self: center;
+}
+
+.cfb-score-strip__dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  min-height: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cfb-score-strip__dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transform: translate(-50%, -50%);
+}
+
+.cfb-score-strip__dot.is-active::after {
+  background: #e87722;
+  width: 6px;
+  height: 6px;
+}
+
+@media (max-width: 991px) {
+  .cfb-conf-banner__logo-col--scores {
+    order: -1;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .cfb-conf-banner__logo-col--scores .cfb-score-strip__carousel {
+    padding: 0;
+  }
+
+  .cfb-conf-banner__logo-col--scores .cfb-score-card.has-stats .cfb-score-card__cols,
+  .cfb-conf-banner__logo-col--scores .cfb-score-card__cols {
+    grid-template-columns: 30px 30px 44px;
+  }
+
+  .cfb-conf-banner__logo-col--scores .cfb-score-card.has-stats .cfb-score-card__row,
+  .cfb-conf-banner__logo-col--scores .cfb-score-card.is-pregame .cfb-score-card__row,
+  .cfb-conf-banner__logo-col--scores .cfb-score-card__row {
+    grid-template-columns: minmax(0, 1fr) 30px 30px 44px;
+  }
+
+  .cfb-conf-banner__logo-col--scores .cfb-score-card__name {
+    font-size: 0.7rem;
+  }
+
+  .cfb-conf-banner__logo-col--scores .cfb-score-card__row {
+    padding: 0.2rem 0;
+  }
+
+  .cfb-conf-banner__logo-col--scores .cfb-score-strip__controls {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    height: 32px;
+  }
+
+  .cfb-conf-banner__logo-col--scores .cfb-score-strip__btn {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+
+  .cfb-conf-banner__logo-col--scores .cfb-score-strip__dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    min-height: 10px;
+  }
 }
 
 [data-cfb-access="free"] .cfb-mode-tab[data-cfb-mode="ats"],

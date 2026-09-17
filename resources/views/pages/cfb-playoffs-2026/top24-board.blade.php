@@ -35,6 +35,8 @@
             'bannerName' => $bannerName,
             'bannerLogo' => '/img/cfb-playoffs-2026/sportsdata-orange.png',
             'isPlayoff' => true,
+            'scoreConfId' => 'top24_' . $group['key'],
+            'scoreChunk' => 0,
         ])
     </div>
 

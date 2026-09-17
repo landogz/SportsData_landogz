@@ -15,7 +15,8 @@ Same team-card layout and actions on every view. Filter only changes **which tea
 | **Conference dropdown** | Defaults to **CFB Playoff · Top 24**. Axios filter, no page reload. |
 | **Gold badge** | Prestige pill on Top 24. Conference pages drop gold and use ember. |
 | **Conference strip** | Bottom nav. Active conference lit, others dim. Same Axios filter as the dropdown. |
-| **Conference header** | 3 boxes. Left = conference logo (Top 24 uses `/img/cfb-playoffs-2026/sportsdata-orange.png`). Middle = SU/ATS/OU + gold **TOP 24** badge. Right = Home vs Away stats stepper (HF / DD HF / H Dogs, then R Favs / DD RF / R Dogs). |
+| **Conference header** | 3 boxes. Left = conference logo on Top 24 was SportsData mark; **now also the score carousel** for that Top 24 section’s teams. Middle = SU/ATS/OU + gold **TOP 24** badge. Right = Home vs Away stats stepper (HF / DD HF / H Dogs, then R Favs / DD RF / R Dogs). |
+| **Conf scoreboard strip (Phase D)** | Odds-style **carousel in the banner LEFT column** on **conference filters and Top 24** (per section). **Middle SU · ATS · OU + badge** and **right HOME/AWAY wings** stay unchanged. Auto-advance · swipe / prev-next. |
 | **SU free / ATS+OU paid** | Guests see SU results. ATS and OU stay locked until login. |
 | **URL** | `/cfbplayoffs2026` always opens Top 24. `?conference=acc` is shareable. Back/forward works. |
 
@@ -31,12 +32,15 @@ Master roster (ESPN order): ACC · American · Big 12 · Big Ten · CUSA · FBS 
 | `resources/views/pages/cfb-playoffs-2026/conference-branding.blade.php` | Dark scoreboard card: gold badge, year + conference selects, strip |
 | `resources/views/pages/cfb-playoffs-2026/conference-header.blade.php` | Shared 3-box turf banner: logo · SU/ATS/OU + badge · Home/Away stepper |
 | `resources/views/pages/cfb-playoffs-2026/conference-header-stat.blade.php` | Reusable banner stat cell (record or guest lock) |
+| `resources/views/pages/cfb-playoffs-2026/conference-scoreboard-strip.blade.php` | Plasma Phase D — 4-tile Conf score strip (fixed height) |
+| `app/Services/CfbPlayoffs2026/CfbConferenceScoreboardService.php` | Unique conf games → chunks of 4 for strips |
 | `public/js/modules/cfb-playoffs/conference-filter.js` | Axios filter + branding. Default is Top 24 unless `?conference=` is set. |
 | `public/js/modules/cfb-playoffs/banner-stats.js` | Home / Away stepper (tap tabs, tap records, or auto-cycle ~11s) |
 | `public/js/modules/cfb-playoffs/page-mode.js` | Blocks ATS/OU for guests; defaults them to SU |
 | `app/Http/Controllers/Api/CfbPlayoffs2026/CfbConferenceController.php` | `GET /api/v1/cfb-playoffs-2026/conferences` |
 | `app/Services/CfbPlayoffs2026/CfbConferenceService.php` | Catalog + access flags |
 | `app/Repositories/CfbPlayoffs2026/CfbConferenceRepository.php` | 11 conferences + team keys |
+| `scripts/cfb-playoffs-2026/rebuild-conference-includes.php` | A–Z teams + Conf header + score strip every 4 |
 | `public/img/cfb-playoffs-2026/conferences/*.png` | Official conference logos shown on the selected strip chip |
 | `resources/css/app.css` | Conference bar + hide utilities |
 | `docs/cfb-playoffs-2026/helmet-audit.md` | Manual list of **79** cards that still need a proper helmet |

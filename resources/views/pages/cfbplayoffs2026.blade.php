@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-35">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-46">
 
 <style>
     .sports-data-header {
@@ -1298,6 +1298,7 @@
                 'bannerId' => 'cfb-conf-banner-main',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreMulti' => true,
             ])
         </div>
 
@@ -1324,6 +1325,8 @@
                 'bannerId' => 'cfb-conf-banner-aac-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'aac',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="aac">
@@ -1348,6 +1351,8 @@
                 'bannerId' => 'cfb-conf-banner-aac-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'aac',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="aac">
@@ -1372,6 +1377,8 @@
                 'bannerId' => 'cfb-conf-banner-aac-3',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'aac',
+                'scoreChunk' => 3,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="aac">
@@ -1406,6 +1413,8 @@
                 'bannerId' => 'cfb-conf-banner-acc-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'acc',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="acc">
@@ -1430,6 +1439,8 @@
                 'bannerId' => 'cfb-conf-banner-acc-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'acc',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="acc">
@@ -1454,6 +1465,8 @@
                 'bannerId' => 'cfb-conf-banner-acc-3',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'acc',
+                'scoreChunk' => 3,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="acc">
@@ -1478,6 +1491,8 @@
                 'bannerId' => 'cfb-conf-banner-acc-4',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'acc',
+                'scoreChunk' => 4,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="acc">
@@ -1508,6 +1523,8 @@
                 'bannerId' => 'cfb-conf-banner-big12-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'big12',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="big12">
@@ -1532,6 +1549,8 @@
                 'bannerId' => 'cfb-conf-banner-big12-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'big12',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="big12">
@@ -1556,6 +1575,8 @@
                 'bannerId' => 'cfb-conf-banner-big12-3',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'big12',
+                'scoreChunk' => 3,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="big12">
@@ -1598,6 +1619,8 @@
                 'bannerId' => 'cfb-conf-banner-big10-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'big10',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="big10">
@@ -1622,6 +1645,8 @@
                 'bannerId' => 'cfb-conf-banner-big10-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'big10',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="big10">
@@ -1646,6 +1671,8 @@
                 'bannerId' => 'cfb-conf-banner-big10-3',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'big10',
+                'scoreChunk' => 3,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="big10">
@@ -1670,6 +1697,8 @@
                 'bannerId' => 'cfb-conf-banner-big10-4',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'big10',
+                'scoreChunk' => 4,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="big10">
@@ -1714,6 +1743,8 @@
                 'bannerId' => 'cfb-conf-banner-mac-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'mac',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="mac">
@@ -1738,6 +1769,8 @@
                 'bannerId' => 'cfb-conf-banner-mac-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'mac',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="mac">
@@ -1762,6 +1795,8 @@
                 'bannerId' => 'cfb-conf-banner-mac-3',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'mac',
+                'scoreChunk' => 3,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="mac">
@@ -1792,6 +1827,8 @@
                 'bannerId' => 'cfb-conf-banner-mwc-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'mwc',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="mwc">
@@ -1816,6 +1853,8 @@
                 'bannerId' => 'cfb-conf-banner-mwc-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'mwc',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="mwc">
@@ -1850,6 +1889,8 @@
                 'bannerId' => 'cfb-conf-banner-pac10-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'pac10',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="pac10">
@@ -1892,6 +1933,8 @@
                 'bannerId' => 'cfb-conf-banner-sec-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'sec',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="sec">
@@ -1916,6 +1959,8 @@
                 'bannerId' => 'cfb-conf-banner-sec-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'sec',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="sec">
@@ -1940,6 +1985,8 @@
                 'bannerId' => 'cfb-conf-banner-sec-3',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'sec',
+                'scoreChunk' => 3,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="sec">
@@ -1982,6 +2029,8 @@
                 'bannerId' => 'cfb-conf-banner-sbt-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'sbt',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="sbt">
@@ -2006,6 +2055,8 @@
                 'bannerId' => 'cfb-conf-banner-sbt-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'sbt',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="sbt">
@@ -2030,6 +2081,8 @@
                 'bannerId' => 'cfb-conf-banner-sbt-3',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'sbt',
+                'scoreChunk' => 3,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="sbt">
@@ -2064,6 +2117,8 @@
                 'bannerId' => 'cfb-conf-banner-usa-1',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'usa',
+                'scoreChunk' => 1,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="usa">
@@ -2088,6 +2143,8 @@
                 'bannerId' => 'cfb-conf-banner-usa-2',
                 'bindLiveWings' => true,
                 'stats' => null,
+                'scoreConfId' => 'usa',
+                'scoreChunk' => 2,
             ])
         </div>
         <div class="cfb-team-bundle" data-cfb-conference="usa">
@@ -2110,13 +2167,23 @@
 
 
 
+
+
+
+
+
+
+
+
+
     </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/page-mode.js') }}?v=9"></script>
-<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=20"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/conference-filter.js') }}?v=22"></script>
+<script src="{{ asset('js/modules/cfb-playoffs/scoreboard-carousel.js') }}?v=7"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/banner-stats.js') }}?v=2"></script>
 <script src="{{ asset('js/modules/cfb-playoffs/rvng-lock.js') }}?v=2"></script>
 <script>
