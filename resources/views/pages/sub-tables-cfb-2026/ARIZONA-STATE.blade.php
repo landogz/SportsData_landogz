@@ -606,7 +606,8 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <table class="table_ou" id="arizonastable">
+<div class="foe-merged">
+<table class="table_ou" id="arizonastable">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -686,39 +687,17 @@ document.addEventListener('DOMContentLoaded', function() {
             </tr>
             @endforeach
              <!-- END AUTOMATION -->
-        <tr style="background-color: #FEC559;color:#A2224B;">
-                <td class="first-column"> </td>
-                <td style="color: #A2224B !important;">DATE</td>
-                
-                <td colspan="2" style="color: #A2224B !important;"
-                    data-cfb-mode-label
-                    data-label-su="SU SERIES"
-                    data-label-ats="ATS SERIES"
-                    data-label-ou="OU SERIES">ATS SERIES</td>                
-                <td colspan="3" style="color: #A2224B !important;">GAME NO. MRT</td>
-                <td class="first-column" style="text-align: center !important;"></td>
-            </tr>
-      <!-- START AUTOMATION -->
-    @forelse($games as $game)
-        <tr>
-                <td class="first-column">{{ $game->team_name }} •</td>
-                <td class="categories-border-right">  {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
-                  <td colspan="2" style="color: black !important;">{{ $game->ats_series }}</td>
-                <td colspan="3" style="color: black !important;">{{ $game->game_no_mrt }}</td>
-                <td class="first-column" class="categories-border-right second-column-background" style="text-align: center !important;">{{ $game->rvng ?? '' }}</td>
-            </tr>
-                   @empty
-        
-        @endforelse
-   <!-- END AUTOMATION -->
      
     
         
 
         </tbody>
     </table>
+@include('pages._series_slider', ['games' => $games ?? []])
+</div>
 
     
+
 @include('pages._game_tabs', [
     'teamSlug'        => 'arizona-state',
     'teamDisplayName' => 'Arizona State',

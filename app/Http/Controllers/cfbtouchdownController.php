@@ -986,6 +986,15 @@ $teamStats[$teamName] = $baseQuery
             ])
             ->orderBy('ue1.game_date', 'asc')
             ->get();
+
+        // Top game log shows every finished game plus only the next upcoming one
+        // (a settled game has a straight_up_result; blanks are upcoming/live).
+        $seenUpcoming = false;
+        $teamStats[$teamName] = $teamStats[$teamName]->filter(function ($r) use (&$seenUpcoming) {
+            if (trim((string) $r->straight_up_result) !== '') { return true; }
+            if (! $seenUpcoming) { $seenUpcoming = true; return true; }
+            return false;
+        })->values();
     }
 
     $fourcorewinCount = $fourcore->win ?? 0;
@@ -1034,11 +1043,18 @@ $teamStats[$teamName] = $baseQuery
     // q3_* columns winning when they have been filled in.
     $quarterHeaders = \App\Services\TeamQuarterHeader::forLeague(2, $teamIds);
 
+    // Score Buzz — per-team series, loaded once for the league and keyed by
+    // team_id; _game_tabs picks its own team's rows out of it, like $liveOdds.
+    $scoreBuzz = \App\Models\ScoreBuzzSeries::where('league', 2)
+        ->orderBy('foe_name')->orderBy('game_date')
+        ->get()
+        ->groupBy('team_id');
+
     // Plasma Phase D — Conf scoreboard strips (chunked ×4 per conference).
     $cfbConfScoreboards = app(\App\Services\CfbPlayoffs2026\CfbConferenceScoreboardService::class)
         ->chunksByConference('2026');
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','cfbConfScoreboards'));
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz','cfbConfScoreboards'));
     }
 
     public function index2024(){

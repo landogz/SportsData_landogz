@@ -585,14 +585,14 @@
           <li>
             <a href="{{ route('nflAtsResults') }}" class="nav-link {{ request()->routeIs('nflAtsResults') ? 'active' : '' }}">
               <i class="fas fa-chart-bar"></i>
-              <span>NFL ATS Results vs All Foes</span>
+              <span>NFL ATS/SU/OU vs All Foes</span>
             </a>
           </li>
           <li>
             {{-- One entry for all three tabs: ATS, SU and OU share the page. --}}
             <a href="{{ route('nflAtsResults.divIndex') }}" class="nav-link {{ request()->routeIs('nflAtsResults.divIndex', 'nflSuResults.divIndex', 'nflOuResults.divIndex') ? 'active' : '' }}">
               <i class="fas fa-chart-bar"></i>
-              <span>NFL ATS Results vs Division</span>
+              <span>NFL ATS/SU/OU vs Division</span>
             </a>
           </li>
           <li>
@@ -663,20 +663,20 @@
           <li>
             <a href="{{ route('cfbAtsResults') }}" class="nav-link {{ request()->routeIs('cfbAtsResults') ? 'active' : '' }}">
               <i class="fas fa-table"></i>
-              <span>ATS Results vs All Foes</span>
+              <span>ATS/SU/OU vs All Foes</span>
             </a>
           </li>
           <li>
             {{-- One entry for all three tabs: ATS, SU and OU share the page. --}}
             <a href="{{ route('cfbAtsResults.confIndex') }}" class="nav-link {{ request()->routeIs('cfbAtsResults.confIndex', 'cfbSuResults.confIndex', 'cfbOuResults.confIndex') ? 'active' : '' }}">
               <i class="fas fa-table"></i>
-              <span>ATS Results vs Conference Foes</span>
+              <span>ATS/SU/OU vs Conference Foes</span>
             </a>
           </li>
           <li>
             <a href="{{ route('cfbAtsResults.playoffIndex') }}" class="nav-link {{ request()->routeIs('cfbAtsResults.playoffIndex') ? 'active' : '' }}">
               <i class="fas fa-table"></i>
-              <span>vs CFB Playoff Teams</span>
+              <span>ATS/SU/OU vs CFB Playoffs</span>
             </a>
           </li>
           <li>

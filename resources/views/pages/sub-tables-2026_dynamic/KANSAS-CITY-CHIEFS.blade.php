@@ -637,7 +637,8 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <table id="kctable">
+<div class="foe-merged">
+<table id="kctable">
         <thead>
             <tr>
                 <th class="categories-border-right-headerkan">SITE/FOE</th>
@@ -686,38 +687,12 @@ document.addEventListener('DOMContentLoaded', function() {
         </tr>
 
 @endforeach
-            <tr style="background-color: #FFC20E;color: white;">
-                <td class="first-column"></td>
-                <td style="color: white !important;"></td>
-                <td style="color: white !important;">DATE</td>
-                <td colspan="2"
-                    style="color: white !important;"
-                    data-nfl-mode-label
-                    data-label-su="SU SERIES"
-                    data-label-ats="ATS SERIES"
-                    data-label-ou="OU SERIES">ATS SERIES</td>
-                
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-
-            @forelse($games as $game)
-            <tr>
-                 <td class="first-column">{{ $game->team_name }} •</td>
-                  <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $game->rvng ?? '' }}</td>
-                <td class="categories-border-right">   
-                    {{ \Carbon\Carbon::parse($game->event_datetime_input ?? $game->game_date)->format('m/d') }}</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-          
-           
-                
-            </tr>
-        @empty
-        
-        @endforelse
 
         </tbody>
     </table>
+@include('pages._series_slider', ['games' => $games ?? [], 'rvngPos' => 'second'])
+</div>
+
 
 @include('pages._game_tabs', [
     'teamSlug'        => 'kansas-city-chiefs',
