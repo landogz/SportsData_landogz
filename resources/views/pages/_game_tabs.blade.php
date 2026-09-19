@@ -21,11 +21,37 @@
     $scheduleRows   = $games   ?? [];
 
     $tabs = [
-        'odds'     => 'Live Odds',
-        'weather'  => 'Weather',
-        'injuries' => 'Injuries',
-        'synopsis' => 'Synopsis',
+        'odds'      => 'Live Odds',
+        'weather'   => 'Weather',
+        'injuries'  => 'Injuries',
+        'synopsis'  => 'Synopsis',
     ];
+
+    // Score Buzz — shared page-wide as $scoreBuzz (grouped by team_id) like
+    // $liveOdds. The tab renders a board (Results / By foe / 2026 Slate) from
+    // this team's meetings, embedded as JSON and filtered client-side.
+    $sbGroup = $scoreBuzz ?? null;
+    $sbAll   = $sbGroup
+        ? ($sbGroup->get($teamId) ?? $sbGroup->get((string) $teamId) ?? collect())
+        : collect();
+
+    $sbBoard = $sbAll->map(fn ($r) => [
+        'foe'    => $r->foe_name,
+        'date'   => optional($r->game_date)->format('Y-m-d'),
+        'line'   => $r->line,
+        'ts'     => (int) $r->team_score,
+        'fs'     => (int) $r->foe_score,
+        'su'     => $r->su,
+        'ats'    => $r->ats,
+        'oul'    => $r->ou_line,
+        'ou'     => $r->ou_ats,
+        'played' => (bool) $r->played,
+    ])->values();
+
+    // Only surface the Score Buzz tab when this team carries a series.
+    if ($sbBoard->isNotEmpty()) {
+        $tabs['scorebuzz'] = 'Score Buzz';
+    }
 
     // The schedule/series now lives in the merged card above, so it is no longer
     // a tab here. Everything left needs an account. Locked panels are not just
@@ -797,6 +823,67 @@
         }
         .gt-tab { padding: 2px 3px 6px; }
     }
+
+    /* ---- Score Buzz board — a board inside the tab ------------------------
+       Views (Results / By foe / 2026 Slate) + opponent filter + search, all
+       client-side. Inherits the card's --gt-accent. */
+    .sbb { padding-top: 2px; }
+    .sbb-data { display: none; }
+    .sbb-scopes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sbb-scope { appearance: none; border: 0; background: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 14px; color: #8a97a5; padding: 2px 0 5px; position: relative; transition: color .12s; }
+    .sbb-scope:hover { color: #33404d; }
+    .sbb-scope.is-on { color: #1f2a36; }
+    .sbb-scope.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px; background: var(--gt-accent); border-radius: 3px 3px 0 0; }
+    .sbb-search-wrap { margin-left: auto; position: relative; }
+    .sbb-search-wrap svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; color: #9aa4af; }
+    .sbb-search { font-family: inherit; font-size: 13px; color: #1f2a36; background: #f6f8fa; border: 1px solid #d5dde5; border-radius: 8px; padding: 6px 10px 6px 28px; width: 150px; max-width: 46vw; }
+    .sbb-search:focus { outline: none; border-color: var(--gt-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gt-accent) 18%, transparent); }
+    .sbb-foes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e6ebf1; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .sbb-foe { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1px solid #d5dde5; background: #f6f8fa; color: #33404d; border-radius: 8px; padding: 4px 9px; cursor: pointer; line-height: 1.1; font-family: inherit; transition: background .12s, border-color .12s, color .12s; }
+    .sbb-foe:hover { border-color: var(--gt-accent); }
+    .sbb-foe-name { font-size: 11px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; }
+    .sbb-foe-rec { font-size: 10px; opacity: .7; }
+    .sbb-foe.is-on { background: var(--gt-accent); border-color: var(--gt-accent); color: #fff; }
+    .sbb-foe.is-on .sbb-foe-rec { opacity: .9; }
+    .sbb-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; font-size: 12px; color: #6b7683; }
+    .sbb-summary .n { font-weight: 700; color: #1f2a36; }
+    .sbb-summary .st { display: inline-flex; align-items: baseline; gap: 4px; }
+    .sbb-summary .st b { font-weight: 800; color: #1f2a36; font-variant-numeric: tabular-nums; }
+    .sbb-summary .dot { color: #cfd6de; }
+    .sbb-body { max-height: 360px; overflow-y: auto; scrollbar-width: thin; }
+    .sbb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
+    .sbb-ghead { display: flex; align-items: center; gap: 8px; margin: 14px 2px 8px; }
+    .sbb-ghead:first-child { margin-top: 2px; }
+    .sbb-ghead h4 { margin: 0; font-weight: 800; font-size: 14px; letter-spacing: .3px; text-transform: uppercase; color: #1f2a36; }
+    .sbb-ghead .ln { flex: 1; height: 1px; background: #e6ebf1; }
+    .sbb-ghead .rc { font-size: 11px; color: #6b7683; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sbb-game { background: #fff; border: 1px solid #e6ebf1; border-radius: 10px; padding: 9px 11px 8px; display: flex; flex-direction: column; gap: 7px; }
+    .sbb-game.up { background: color-mix(in srgb, var(--gt-accent) 6%, #fff); border-color: color-mix(in srgb, var(--gt-accent) 30%, #e6ebf1); }
+    .sbb-gtop { display: flex; align-items: center; gap: 7px; }
+    .sbb-badge { font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #fff; background: var(--gt-accent); border-radius: 5px; padding: 2px 6px; }
+    .sbb-when { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #8a97a5; }
+    .sbb-when.up { color: var(--gt-accent); }
+    .sbb-date { margin-left: auto; font-size: 11px; color: #9aa4af; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .sbb-team { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 2px 3px; border-radius: 6px; }
+    .sbb-team.win { background: color-mix(in srgb, var(--gt-accent) 9%, transparent); }
+    .sbb-tn { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .sbb-tn .nm { font-weight: 700; font-size: 14px; color: #4a5764; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sbb-team.win .nm { color: #1f2a36; }
+    .sbb-tick { width: 5px; display: inline-block; color: transparent; font-weight: 700; }
+    .sbb-team.win .sbb-tick { color: var(--gt-accent); }
+    .sbb-fav { font-size: 10.5px; font-weight: 700; color: #97a2ad; font-variant-numeric: tabular-nums; }
+    .sbb-sc { font-weight: 800; font-size: 17px; color: #4a5764; font-variant-numeric: tabular-nums; min-width: 22px; text-align: right; }
+    .sbb-team.win .sbb-sc { color: #1f2a36; }
+    .sbb-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 4px; border-top: 1px solid #eef1f4; }
+    .sbb-pill { display: inline-flex; align-items: baseline; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #f2f5f8; color: #4a5764; font-variant-numeric: tabular-nums; }
+    .sbb-pill .k { color: #97a2ad; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+    .sbb-pill.good { background: #e7f3ec; color: #0f7a4d; }
+    .sbb-pill.bad { background: #f6e9eb; color: #b23a48; }
+    .sbb-pill.push { background: #f4efdd; color: #8a6d00; }
+    .sbb-pill.good .k, .sbb-pill.bad .k, .sbb-pill.push .k { color: inherit; opacity: .7; }
+    .sbb-empty { text-align: center; padding: 34px 16px; color: #8a97a5; }
+    .sbb-empty b { display: block; font-size: 15px; color: #4a5764; margin-bottom: 3px; }
+
 </style>
 @endpush
 
@@ -825,6 +912,171 @@ document.addEventListener('click', function (e) {
 
     if (key === 'weather') { gtLoadWeather(wrap); }
 });
+
+/* Score Buzz board — a self-contained board inside the tab. Each card's board
+   reads its own embedded JSON and keeps its own state in a Map keyed by the
+   board element, so many boards can live on one page. */
+(function () {
+    var STATE = new Map();
+    var FOE_DISP = {
+        "MICHIGAN":"Michigan","NEBRASKA":"Nebraska","NORTHWESTERN":"Northwestern","OREGON":"Oregon",
+        "USC":"USC","INDIANA":"Indiana","MARYLAND":"Maryland","IOWA":"Iowa","ILLINOIS":"Illinois",
+        "KENT ST":"Kent St","S CAROLINA":"S Carolina","MIAMI OH":"Miami (OH)"
+    };
+    function disp(f){ return FOE_DISP[f] || (f ? f.charAt(0) + f.slice(1).toLowerCase() : ''); }
+    function esc(s){ return String(s).replace(/[&<>"]/g, function (c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function fmtMdy(d){ if(!d) return ''; var p = d.split('-'); return (+p[1])+'/'+(+p[2])+'/'+p[0].slice(2); }
+    function fmtLine(n){ if(n===null||n===undefined||n==='') return ''; n = +n; return (n>0?'+':'')+n; }
+    function rec(w,l,t){ return w+'-'+l+(t?'-'+t:''); }
+
+    function tally(list){
+        var w=0,l=0,t=0,aw=0,al=0,at=0,ov=0,un=0,op=0;
+        list.forEach(function(g){ if(!g.played) return;
+            var su=(g.su||'').toUpperCase(); if(su==='W')w++; else if(su==='L')l++; else if(su)t++;
+            var a=(g.ats||'').toUpperCase(); if(a[0]==='W')aw++; else if(a[0]==='L')al++; else if(a)at++;
+            var o=(g.ou||'').toUpperCase(); if(o==='O')ov++; else if(o==='U')un++; else if(o)op++;
+        });
+        return {w:w,l:l,t:t,aw:aw,al:al,at:at,ov:ov,un:un,op:op,n:list.length};
+    }
+
+    function gameCard(g, teamName){
+        var up = !g.played;
+        var osuWin = (g.su||'').toUpperCase()==='W';
+        var foeWin = (g.su||'').toUpperCase()==='L';
+        var osuLine = (g.line===null||g.line==='') ? null : +g.line;
+        var foeLine = osuLine===null ? null : -osuLine;
+        function row(name,score,win,line,showScore){
+            var fav = (line!==null && line!==0) ? '<span class="sbb-fav">'+fmtLine(line)+'</span>' : '';
+            return '<div class="sbb-team'+(win?' win':'')+'"><span class="sbb-tn"><span class="sbb-tick">▸</span>'+
+                '<span class="nm">'+esc(name)+'</span>'+fav+'</span>'+
+                '<span class="sbb-sc">'+(showScore?score:'—')+'</span></div>';
+        }
+        var foot;
+        if(up){
+            foot = '<div class="sbb-foot">'+
+                (osuLine!==null&&osuLine!==0 ? '<span class="sbb-pill"><span class="k">Line</span>'+esc(teamName)+' '+fmtLine(osuLine)+'</span>' : '<span class="sbb-pill"><span class="k">Line</span>TBD</span>')+
+                (g.oul ? '<span class="sbb-pill"><span class="k">O/U</span>'+g.oul+'</span>' : '')+'</div>';
+        } else {
+            var a=(g.ats||'').toUpperCase();
+            var atsPill = a[0]==='W' ? '<span class="sbb-pill good"><span class="k">ATS</span>Cover</span>'
+                        : a[0]==='L' ? '<span class="sbb-pill bad"><span class="k">ATS</span>No cover</span>'
+                        : a ? '<span class="sbb-pill push"><span class="k">ATS</span>Push</span>' : '';
+            var o=(g.ou||'').toUpperCase();
+            var ouPill = o==='O' ? '<span class="sbb-pill good"><span class="k">O/U</span>'+(g.oul||'')+' Over</span>'
+                       : o==='U' ? '<span class="sbb-pill bad"><span class="k">O/U</span>'+(g.oul||'')+' Under</span>'
+                       : o ? '<span class="sbb-pill push"><span class="k">O/U</span>'+(g.oul||'')+' Push</span>' : '';
+            foot = '<div class="sbb-foot"><span class="sbb-pill"><span class="k">Total</span>'+(g.ts+g.fs)+'</span>'+atsPill+ouPill+'</div>';
+        }
+        return '<div class="sbb-game'+(up?' up':'')+'">'+
+            '<div class="sbb-gtop"><span class="sbb-badge">'+esc(disp(g.foe))+'</span>'+
+            '<span class="sbb-when'+(up?' up':'')+'">'+(up?'Upcoming':'Final')+'</span>'+
+            '<span class="sbb-date">'+fmtMdy(g.date)+'</span></div>'+
+            '<div>'+row(teamName, g.ts, osuWin, osuLine, !up)+row(disp(g.foe), g.fs, foeWin, foeLine, !up)+'</div>'+
+            foot+'</div>';
+    }
+
+    function render(root){
+        var s = STATE.get(root);
+        var team = s.team;
+        var list = s.games.slice();
+        if (s.scope === 'slate') list = list.filter(function(g){ return !g.played; });
+        else list = list.filter(function(g){ return g.played; });
+        if (s.foe !== 'ALL') list = list.filter(function(g){ return g.foe === s.foe; });
+        if (s.q){ var q=s.q.toLowerCase(); list = list.filter(function(g){
+            return disp(g.foe).toLowerCase().indexOf(q)>=0 || (g.foe||'').toLowerCase().indexOf(q)>=0 ||
+                   fmtMdy(g.date).indexOf(q)>=0 || (g.date||'').indexOf(q)>=0; }); }
+        list.sort(function(a,b){ return a.date<b.date?1:a.date>b.date?-1:0; });
+
+        var sum = root.querySelector('.sbb-summary');
+        var body = root.querySelector('.sbb-body');
+        var t = tally(list);
+        var scopeName = s.scope==='results'?'Results':s.scope==='byfoe'?'By foe':'2026 Slate';
+        if (!list.length){
+            sum.innerHTML = '<span class="n">No games</span>';
+            body.innerHTML = '<div class="sbb-empty"><b>Nothing on the board</b>No games match this filter — try “All” or clear the search.</div>';
+            return;
+        }
+        if (s.scope==='slate'){
+            sum.innerHTML = '<span class="n">'+list.length+' game'+(list.length!==1?'s':'')+'</span><span class="dot">•</span>2026 schedule ahead';
+        } else {
+            sum.innerHTML = '<span class="n">'+t.n+' game'+(t.n!==1?'s':'')+'</span><span class="dot">•</span>'+(s.foe==='ALL'?scopeName:disp(s.foe))+
+                '<span class="dot">•</span><span class="st">SU <b>'+rec(t.w,t.l,t.t)+'</b></span>'+
+                '<span class="dot">•</span><span class="st">ATS <b>'+rec(t.aw,t.al,t.at)+'</b></span>'+
+                '<span class="dot">•</span><span class="st">O/U <b>'+rec(t.ov,t.un,t.op)+'</b></span>';
+        }
+        if (s.scope==='byfoe'){
+            var html='';
+            var order = s.foeOrder.filter(function(f){ return s.foe==='ALL'||f===s.foe; });
+            order.forEach(function(f){
+                var gs = list.filter(function(g){ return g.foe===f; });
+                if (!gs.length) return;
+                var m = s.foeMeta[f];
+                html += '<div class="sbb-ghead"><h4>'+esc(disp(f))+'</h4><span class="ln"></span>'+
+                    '<span class="rc">SU '+rec(m.w,m.l,m.t)+' · ATS '+rec(m.aw,m.al,m.at)+' · O/U '+rec(m.ov,m.un,m.op)+'</span></div>'+
+                    '<div class="sbb-grid">'+gs.map(function(g){return gameCard(g,team);}).join('')+'</div>';
+            });
+            body.innerHTML = html;
+        } else {
+            body.innerHTML = '<div class="sbb-grid">'+list.map(function(g){return gameCard(g,team);}).join('')+'</div>';
+        }
+    }
+
+    function initBoard(root){
+        if (STATE.has(root)) return;
+        var raw = [];
+        try { raw = JSON.parse(root.querySelector('.sbb-data').textContent); } catch (e) { raw = []; }
+        var meta = {};
+        raw.forEach(function(g){
+            var m = meta[g.foe] || (meta[g.foe]={foe:g.foe,sched:null,w:0,l:0,t:0,aw:0,al:0,at:0,ov:0,un:0,op:0});
+            if (!g.played && (!m.sched || g.date>m.sched)) m.sched=g.date;
+            if (g.played){
+                var su=(g.su||'').toUpperCase(); if(su==='W')m.w++; else if(su==='L')m.l++; else if(su)m.t++;
+                var a=(g.ats||'').toUpperCase(); if(a[0]==='W')m.aw++; else if(a[0]==='L')m.al++; else if(a)m.at++;
+                var o=(g.ou||'').toUpperCase(); if(o==='O')m.ov++; else if(o==='U')m.un++; else if(o)m.op++;
+            }
+        });
+        var order = Object.keys(meta).sort(function(a,b){
+            var ka=meta[a].sched||'9999', kb=meta[b].sched||'9999'; return ka<kb?-1:ka>kb?1:0;
+        });
+        STATE.set(root, { games:raw, foeMeta:meta, foeOrder:order,
+            team: root.getAttribute('data-sbb-team') || 'Team', scope:'results', foe:'ALL', q:'' });
+
+        var foesEl = root.querySelector('.sbb-foes');
+        var chips = '<button type="button" class="sbb-foe is-on" role="tab" aria-selected="true" data-foe="ALL"><span class="sbb-foe-name">All</span></button>';
+        order.forEach(function(f){
+            var m = meta[f];
+            chips += '<button type="button" class="sbb-foe" role="tab" aria-selected="false" data-foe="'+esc(f)+'">'+
+                '<span class="sbb-foe-name">'+esc(disp(f))+'</span>'+
+                '<span class="sbb-foe-rec">'+rec(m.w,m.l,m.t)+'</span></button>';
+        });
+        foesEl.innerHTML = chips;
+        render(root);
+    }
+
+    function initAll(){ document.querySelectorAll('.sbb[data-sbb]').forEach(initBoard); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+    else initAll();
+
+    document.addEventListener('click', function (e){
+        var sc = e.target.closest('.sbb-scope');
+        if (sc){ var root=sc.closest('.sbb'); if(!root) return; initBoard(root);
+            STATE.get(root).scope = sc.getAttribute('data-scope');
+            root.querySelectorAll('.sbb-scope').forEach(function(b){ var on=b===sc; b.classList.toggle('is-on',on); b.setAttribute('aria-selected',on); });
+            render(root); return;
+        }
+        var ch = e.target.closest('.sbb-foe');
+        if (ch){ var r=ch.closest('.sbb'); if(!r) return; initBoard(r);
+            STATE.get(r).foe = ch.getAttribute('data-foe');
+            r.querySelectorAll('.sbb-foe').forEach(function(b){ var on=b===ch; b.classList.toggle('is-on',on); b.setAttribute('aria-selected',on); });
+            render(r);
+        }
+    });
+    document.addEventListener('input', function (e){
+        var inp = e.target.closest('.sbb-search'); if(!inp) return;
+        var root = inp.closest('.sbb'); if(!root) return; initBoard(root);
+        STATE.get(root).q = inp.value.trim(); render(root);
+    });
+})();
 
 /* Schedule paging — one delegated handler for every card's arrows. */
 document.addEventListener('click', function (e) {
@@ -1262,6 +1514,33 @@ function gtWeatherHtml(d, name) {
             @empty
                 <p class="gt-empty">No synopsis available.</p>
             @endforelse
+            @endif
+        </div>
+
+        {{-- Score Buzz — a board inside the tab. Three views (Results / By foe /
+             2026 Slate) plus an opponent filter and a foe/date search, rendered
+             client-side from this team's meetings embedded as JSON. --}}
+        <div class="gt-panel {{ $defaultTab === 'scorebuzz' ? 'is-active' : '' }}" data-gt-panel="scorebuzz" role="tabpanel">
+            @if($isLocked('scorebuzz'))
+                <p class="gt-empty">Sign in to view Score Buzz.</p>
+            @elseif($sbBoard->isEmpty())
+                <p class="gt-empty">No head-to-head series on file.</p>
+            @else
+                <div class="sbb" data-sbb data-sbb-team="{{ $teamDisplayName }}">
+                    <script type="application/json" class="sbb-data">{!! $sbBoard->toJson() !!}</script>
+                    <div class="sbb-scopes" role="tablist" aria-label="Score Buzz view">
+                        <button type="button" class="sbb-scope is-on" role="tab" aria-selected="true"  data-scope="results">Results</button>
+                        <button type="button" class="sbb-scope"       role="tab" aria-selected="false" data-scope="byfoe">By foe</button>
+                        <button type="button" class="sbb-scope"       role="tab" aria-selected="false" data-scope="slate">2026 Slate</button>
+                        <label class="sbb-search-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="search" class="sbb-search" placeholder="Foe or date…" autocomplete="off" aria-label="Search by foe or date">
+                        </label>
+                    </div>
+                    <div class="sbb-foes" role="tablist" aria-label="Opponent"></div>
+                    <div class="sbb-summary"></div>
+                    <div class="sbb-body"></div>
+                </div>
             @endif
         </div>
 

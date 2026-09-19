@@ -1047,7 +1047,14 @@ $teamStats[$teamName] = $baseQuery
     // q3_* columns winning when they have been filled in.
     $quarterHeaders = \App\Services\TeamQuarterHeader::forLeague(2, $teamIds);
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board'));
+    // Score Buzz — per-team series, loaded once for the league and keyed by
+    // team_id; _game_tabs picks its own team's rows out of it, like $liveOdds.
+    $scoreBuzz = \App\Models\ScoreBuzzSeries::where('league', 2)
+        ->orderBy('foe_name')->orderBy('game_date')
+        ->get()
+        ->groupBy('team_id');
+
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz'));
     }
 
     public function index2024(){
