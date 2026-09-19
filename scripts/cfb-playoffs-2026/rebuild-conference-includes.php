@@ -43,6 +43,8 @@ function headerBlock(string $confId, int $n): string
         . "                'bannerId' => '{$bannerId}',\n"
         . "                'bindLiveWings' => true,\n"
         . "                'stats' => null,\n"
+        . "                'scoreConfId' => '{$confId}',\n"
+        . "                'scoreChunk' => {$n},\n"
         . "            ])\n"
         . "        </div>\n";
 }
@@ -91,7 +93,7 @@ $out .= "\n        <div class=\"column-span-every-division cfb-conf-empty is-hid
     . "            <p data-cfb-empty-copy>Teams for this conference are being added.</p>\n"
     . "        </div>\n";
 
-$startMarker = '{{-- Conference: acc';
+$startMarker = '{{-- Conference: aac';
 $endMarker = '        <div class="column-span-every-division cfb-conf-empty is-hidden" data-cfb-empty-state>';
 
 $startPos = strpos($page, $startMarker);

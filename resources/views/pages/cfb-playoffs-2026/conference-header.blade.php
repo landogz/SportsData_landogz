@@ -24,18 +24,53 @@
     $awayTabId = $bannerId . '-tab-away';
     $homePanelId = $bannerId . '-panel-home';
     $awayPanelId = $bannerId . '-panel-away';
+
+    // Plasma Phase D — odds carousel lives only in the left (image) column on Conf filters.
+    $scoreConfId = isset($scoreConfId) ? strtolower((string) $scoreConfId) : '';
+    $scoreChunk = (int) ($scoreChunk ?? 0);
+    $scoreMulti = ! empty($scoreMulti);
+    $hasScoreboard = $scoreMulti || $scoreConfId !== '';
+    $scoreConfOrder = ['aac', 'acc', 'big12', 'big10', 'indep', 'mac', 'mwc', 'pac10', 'sec', 'sbt', 'usa'];
 @endphp
 
 <div class="every-division-wrapper cfb-conf-banner items-stretch" id="{{ $bannerId }}">
-    <div class="every-division-column-left cfb-conf-banner__logo-col">
-        <img
-            src="{{ asset(ltrim($bannerLogo, '/')) }}"
-            alt="{{ $bannerName }}"
-            class="cfb-conf-banner__logo"
-            data-cfb-conf-banner-logo
-            width="132"
-            height="164"
-        >
+    <div class="every-division-column-left cfb-conf-banner__logo-col{{ $hasScoreboard ? ' cfb-conf-banner__logo-col--scores' : '' }}">
+        @if ($scoreMulti)
+            @foreach ($scoreConfOrder as $slotConfId)
+                <div
+                    class="cfb-conf-banner__score-slot is-hidden"
+                    data-cfb-scoreboard-slot="{{ $slotConfId }}"
+                >
+                    @include('pages.cfb-playoffs-2026.conference-scoreboard-strip', [
+                        'confId' => $slotConfId,
+                        'chunk' => 0,
+                    ])
+                </div>
+            @endforeach
+            <img
+                src="{{ asset(ltrim($bannerLogo, '/')) }}"
+                alt="{{ $bannerName }}"
+                class="cfb-conf-banner__logo cfb-conf-banner__logo--fallback is-hidden"
+                data-cfb-conf-banner-logo
+                data-cfb-scoreboard-logo-fallback
+                width="132"
+                height="164"
+            >
+        @elseif ($scoreConfId !== '')
+            @include('pages.cfb-playoffs-2026.conference-scoreboard-strip', [
+                'confId' => $scoreConfId,
+                'chunk' => $scoreChunk,
+            ])
+        @else
+            <img
+                src="{{ asset(ltrim($bannerLogo, '/')) }}"
+                alt="{{ $bannerName }}"
+                class="cfb-conf-banner__logo"
+                data-cfb-conf-banner-logo
+                width="132"
+                height="164"
+            >
+        @endif
     </div>
 
     <div class="every-division-column-middle cfb-conf-banner__mid">

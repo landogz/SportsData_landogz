@@ -920,10 +920,6 @@ $teamStats[$teamName] = $baseQuery
             ->whereRaw(\App\Services\ProvisionalEvents::notSupersededSql('ue1'))
             ->whereRaw(\App\Services\ProvisionalEvents::dedupedSql('ue1'))
             ->whereRaw(\App\Services\ProvisionalEvents::inSeasonSql(2, 'ue1'))
-            // The upcoming strip drops finished games: keep a row only if it has
-            // no settled result yet, or a scoreboard that is still not FINAL
-            // (a live game). A settled game belongs in the game log, not here.
-            ->whereRaw('(COALESCE(ue1.su, "") = "" OR EXISTS (SELECT 1 FROM scores s WHERE s.event_id = ue1.event_id AND UPPER(COALESCE(s.period, "")) <> "FINAL"))')
             ->select([
                 DB::raw('COALESCE(ue2.team_name, "TBD") as team_name'),
                 DB::raw('COALESCE(ue1.ats_series,  "") as ats_series'),
@@ -1054,7 +1050,11 @@ $teamStats[$teamName] = $baseQuery
         ->get()
         ->groupBy('team_id');
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz'));
+    // Plasma Phase D — Conf scoreboard strips (chunked ×4 per conference).
+    $cfbConfScoreboards = app(\App\Services\CfbPlayoffs2026\CfbConferenceScoreboardService::class)
+        ->chunksByConference('2026');
+
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz','cfbConfScoreboards'));
     }
 
     public function index2024(){

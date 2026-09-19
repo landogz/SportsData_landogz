@@ -179,6 +179,15 @@
       var match = !isPlayoff && (target === '' || target === 'all' || target === '1' || target === id);
       banner.classList.toggle('is-hidden', !match);
     });
+    // Left-column score carousel slots inside the main banner (chunk 0 per conf).
+    document.querySelectorAll('[data-cfb-scoreboard-slot]').forEach(function (slot) {
+      var target = String(slot.getAttribute('data-cfb-scoreboard-slot') || '').toLowerCase();
+      var match = !isPlayoff && target === id;
+      slot.classList.toggle('is-hidden', !match);
+    });
+    document.querySelectorAll('[data-cfb-scoreboard-logo-fallback]').forEach(function (img) {
+      img.classList.toggle('is-hidden', !isPlayoff);
+    });
 
     var empty = document.querySelector('[data-cfb-empty-state]');
     if (empty) {
