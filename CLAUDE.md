@@ -62,6 +62,15 @@ A card should answer in ~3s: edge/even → key rhythm live? → where do they co
 - Toast (SweetAlert2 toast) for success/error where the module already uses Swal
 - Prefer Service + Repository + thin controller for new features
 
+## Scheduled commands (Kernel.php) — read before adding or changing one
+
+- **Incident record:** `docs/incident-2026-09-21-binlog-growth.md` — the odds pipeline rewrote the whole season's 4D rows every 5 min; 150 MB/h of binlog, 700 s runs, pipeline disabled in prod. Second occurrence (first: 2024).
+- A timer-driven command must **bound its scope** to rows that can still change (`--days`, `--week`); the Kernel passes the window.
+- **Write only what changed.** Do not stamp `updated_at` / `graded_at` before deciding to write — set real attributes and let `isDirty()` decide. `updated_at => now()` in an `upsert()` update list forces a write for every row, every run.
+- No query inside a per-row loop; prefetch and match in PHP. No `whereDate()` on hot paths (kills index use) — `whereBetween` with day bounds.
+- Every scheduled command prints counts (`graded / unchanged / skipped`) so a repeat run visibly does no writes.
+- When adding a command to the `odds-pipeline` closure, re-read and re-verify the comment on it (run time, write pattern) — it went stale once already.
+
 ## Romper (related)
 
 - Lobby: `/romper-lobby`
