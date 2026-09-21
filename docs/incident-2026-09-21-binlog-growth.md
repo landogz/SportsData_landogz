@@ -193,8 +193,10 @@ These are the checks that would have caught this in review.
       2026-07-31 and the file-store lock shards under `storage/framework/cache/data`
       are all `apache`-owned, so the locks `mlb:qualify` already relies on do work.
       Known hole: the hourly `cache:clear` in the same Kernel flushes that store.
-- [ ] Review the 618 `skipped` rows: expected for games without results yet;
-      persistent skips for finished games indicate team-name normalisation gaps.
+- [ ] Review the 618 `skipped` rows — investigated 2026-09-21: 598 of them are 16 team
+      names Marc abbreviates and the feed does not (`N CAROLINA`, `LA TECH`, …), for
+      games long since final. Handed to Ian as
+      `docs/todo-twominutes4d-team-name-matching.md`.
 - [x] `disable_log_bin` confirmed in place 2026-09-21; leftover `binlog.002648` and
       `binlog.index` removed after the restart.
 

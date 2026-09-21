@@ -30,6 +30,7 @@ Pathway live: `/mlb2026` → **$Moves** → RH **2nd Half Reverse**.
 - Public teaser: `/2mins-complex` (default sport CFB) · Admin ingest: `/twominutes-4d`
 - Sample: `docs/samples/2Mins_Week1_CFB2026.txt`
 - Admin import accepts **TXT / CSV / XLSX** (`phpoffice/phpspreadsheet`)
+- **Open TODO (Ian):** `docs/todo-twominutes4d-team-name-matching.md` — ~10% of CFB rows never grade because Marc's team shorthand doesn't match the feed
 
 ### Juan / Marc role split (Matrix chrome)
 
