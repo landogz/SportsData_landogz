@@ -197,3 +197,24 @@ These are the checks that would have caught this in review.
       persistent skips for finished games indicate team-name normalisation gaps.
 - [x] `disable_log_bin` confirmed in place 2026-09-21; leftover `binlog.002648` and
       `binlog.index` removed after the restart.
+
+## Housekeeping done alongside: remote branch cleanup (2026-09-21)
+
+Not part of the incident, recorded here because it happened in the same session and
+the archive tags need explaining to whoever finds them.
+
+Method: a branch is safe to delete when every commit is reachable from `main`
+(`git branch -r --merged origin/main`) or when its patches are already in `main`
+under other commits (`git cherry origin/main <branch>` shows only `-`). Anything with
+genuinely unique commits was tagged before deletion so it can be restored with
+`git branch <name> archive/<name>`.
+
+| Branch | Action | Why |
+|---|---|---|
+| `landogz`, `rollback-50abfd11`, `header`, `ejkrollback1`, `timothy` | deleted | ancestors of `main`, zero unique commits |
+| `Aris` | deleted | one commit, patch-identical to `main` |
+| `aris-nba-clean` | tagged `archive/aris-nba-clean`, deleted | 21/22 commits already in `main`; the rest was one layout doc and three images |
+| `jocel-v2` | tagged `archive/jocel-v2`, deleted | salvaged into `main` by `adcc8222` ("cherry-picked from jocel-v2 with fixes") |
+| `Jocel` | tagged `archive/Jocel`, **kept** | season-awareness for `nba4s`/`cbb4s` (3 migrations) never landed; decision pending |
+| `feat-insidescore-aris1` | tagged `archive/feat-insidescore-aris1`, **kept** | ~6k lines of InsideScore invites / Gmail inbox / automation, none in `main`; ask landogz before deleting |
+| `master` | **kept** | the original 2023 default branch, not stale: ianzky still commits to it (last 2026-08-06) and merges to `main`. Deleting it would be recreated by their next push; coordinate first |
