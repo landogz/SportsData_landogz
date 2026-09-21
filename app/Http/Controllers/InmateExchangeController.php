@@ -196,11 +196,16 @@ class InmateExchangeController extends Controller
         $today = $now->copy()->startOfDay();
         $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
         $includeFinalScore = $isEarlyMorning || $selectedDate->lt($today);
+        // Overnight "Today" runs still need last night's finals. Do not prepend
+        // when the operator already picked Yesterday (or any past day).
+        $prependPriorDay = $isEarlyMorning
+            && count($leagues) === count(self::allLeagues())
+            && $selectedDate->equalTo($today);
         $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
         $nextDate = $date;
 
         $parts = [];
-        if ($isEarlyMorning && count($leagues) === count(self::allLeagues())) {
+        if ($prependPriorDay) {
             foreach ($leagues as $l) {
                 $gen = $this->generateLeagueText($oddsController, $l, $lastDay, true);
                 if ($gen['text'] !== '') {
@@ -218,7 +223,7 @@ class InmateExchangeController extends Controller
 
         $wnbaSyncStats = null;
         if ($feedWnba4Core && in_array('WNBA', $leagues, true)) {
-            $wnbaSyncStats = $this->syncWnba4Core($date, $isEarlyMorning, $includeFinalScore);
+            $wnbaSyncStats = $this->syncWnba4Core($date, $prependPriorDay, $includeFinalScore);
         }
 
         $displayLeague = count($leagues) === count(self::allLeagues()) ? 'ALL' : implode(', ', $leagues);
@@ -284,12 +289,12 @@ class InmateExchangeController extends Controller
     /**
      * @return array{inserted: int, updated: int, skipped: int, dates: array<string>}
      */
-    protected function syncWnba4Core(string $date, bool $isEarlyMorning, bool $includeFinalScore): array
+    protected function syncWnba4Core(string $date, bool $prependPriorDay, bool $includeFinalScore): array
     {
         $sync = app(WnbaInmateExchangeSyncService::class);
         $stats = ['inserted' => 0, 'updated' => 0, 'skipped' => 0, 'dates' => []];
 
-        if ($isEarlyMorning) {
+        if ($prependPriorDay) {
             $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
             $stats = $sync->mergeStats($stats, $sync->syncForDate($lastDay, true));
         }

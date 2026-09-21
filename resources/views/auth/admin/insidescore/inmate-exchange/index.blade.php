@@ -385,33 +385,56 @@ $(function() {
 
     $('#run-date').on('change', function() { updateSummary(); updateQuickDateActive(); });
 
+    // Tabs / default calendar follow America/New_York (same as backend headers).
+    function getEtParts(dateObj) {
+        var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/New_York',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(dateObj || new Date());
+        var map = {};
+        parts.forEach(function(p) {
+            if (p.type !== 'literal') map[p.type] = p.value;
+        });
+        return map;
+    }
+
+    function getEtYMD(dateObj) {
+        var p = getEtParts(dateObj);
+        return p.year + '-' + p.month + '-' + p.day;
+    }
+
+    function addEtDays(offset) {
+        // Noon UTC avoids DST edge cases when shifting calendar days in ET.
+        var base = getEtYMD(new Date());
+        var noonUtc = new Date(base + 'T12:00:00Z');
+        noonUtc.setUTCDate(noonUtc.getUTCDate() + offset);
+        return getEtYMD(noonUtc);
+    }
+
     $('.ie-btn-quick-date').on('click', function() {
         var offset = parseInt($(this).data('offset'), 10) || 0;
-        var d = new Date();
-        d.setDate(d.getDate() + offset);
-        var y = d.getFullYear();
-        var m = String(d.getMonth() + 1).padStart(2, '0');
-        var day = String(d.getDate()).padStart(2, '0');
-        $('#run-date').val(y + '-' + m + '-' + day);
+        $('#run-date').val(addEtDays(offset));
         updateSummary();
         updateQuickDateActive();
     });
 
     function getTodayYMD() {
-        var d = new Date();
-        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        return getEtYMD(new Date());
     }
 
     function updateQuickDateActive() {
         var val = $('#run-date').val() || '';
         var today = getTodayYMD();
-        var d = val ? new Date(val + 'T00:00:00') : null;
         $('.ie-btn-quick-date').removeClass('active');
         if (!val) return;
-        var oneDay = 24 * 60 * 60 * 1000;
-        var todayStart = new Date(today + 'T00:00:00').getTime();
-        var valStart = d.getTime();
-        var diff = Math.round((valStart - todayStart) / oneDay);
+        var todayParts = today.split('-').map(Number);
+        var valParts = val.split('-').map(Number);
+        if (todayParts.length !== 3 || valParts.length !== 3) return;
+        var todayUtc = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]);
+        var valUtc = Date.UTC(valParts[0], valParts[1] - 1, valParts[2]);
+        var diff = Math.round((valUtc - todayUtc) / (24 * 60 * 60 * 1000));
         var $btn = $('.ie-btn-quick-date[data-offset="' + diff + '"]');
         if ($btn.length) $btn.addClass('active');
     }
