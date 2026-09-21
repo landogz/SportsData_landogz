@@ -10,6 +10,14 @@ return [
         'nfl' => env('T4D_NFL_WEEK0_TUESDAY', '2026-09-08'),
     ],
 
+    /*
+    | How far back (days) the scheduled twominutes4d:grade pass looks. Results
+    | land in upcoming_events within hours of a game, so a 10-day window covers
+    | a full Tue-Mon sport week plus late corrections. Manual runs with --week
+    | or --date are unaffected.
+    */
+    'grade_window_days' => (int) env('T4D_GRADE_WINDOW_DAYS', 10),
+
     'league_ids' => [
         'nfl' => 1,
         'cfb' => 2,
