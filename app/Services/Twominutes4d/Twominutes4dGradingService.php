@@ -20,15 +20,29 @@ class Twominutes4dGradingService
     ) {}
 
     /**
-     * @return array{graded:int,skipped:int,discarded:int,errors:list<string>}
+     * Grade rows for a sport. With no week/date/recentDays this is the whole
+     * season; the scheduler passes $recentDays so a 5-minute tick only visits
+     * games that can still change.
+     *
+     * Only rows whose grades or streak actually differ are written. This ran
+     * every five minutes over the full season and stamped graded_at on every
+     * row each time, so ~300k full-row UPDATEs a day hit a table with a
+     * LONGTEXT column - it was the bulk of the server's binlog volume.
+     *
+     * @return array{graded:int,unchanged:int,skipped:int,discarded:int,errors:list<string>}
      */
-    public function gradeSportWeek(string $sport, ?int $week = null, ?string $gameDate = null): array
-    {
+    public function gradeSportWeek(
+        string $sport,
+        ?int $week = null,
+        ?string $gameDate = null,
+        ?int $recentDays = null
+    ): array {
         $sport = strtolower(trim($sport));
         $leagueId = (int) config('twominutes_4d.league_ids.' . $sport, 0);
         if ($leagueId < 1) {
             return [
                 'graded' => 0,
+                'unchanged' => 0,
                 'skipped' => 0,
                 'discarded' => 0,
                 'errors' => ['Grading is available for CFB and NFL only.'],
@@ -45,15 +59,30 @@ class Twominutes4dGradingService
             }
         }
 
-        $rows = $this->repository->rowsForGrading($sport, $week, $gameDate, $weekFrom, $weekTo);
+        $recentFrom = null;
+        $recentTo = null;
+        if ($recentDays !== null && $recentDays >= 0) {
+            $recentTo = Carbon::today()->format('Y-m-d');
+            $recentFrom = Carbon::today()->subDays($recentDays)->format('Y-m-d');
+        }
+
+        $rows = $this->repository->rowsForGrading(
+            $sport, $week, $gameDate, $weekFrom, $weekTo, $recentFrom, $recentTo
+        );
+
+        // One query for every event the rows could match, instead of one
+        // whereDate() scan of upcoming_events per row.
+        $eventsByDate = $this->loadUpcomingEvents($leagueId, $rows);
+
         $graded = 0;
+        $unchanged = 0;
         $skipped = 0;
         $discarded = 0;
         $errors = [];
 
         foreach ($rows as $row) {
             try {
-                $event = $this->findUpcomingEvent($leagueId, $row);
+                $event = $this->matchUpcomingEvent($eventsByDate, $row);
                 if (! $event) {
                     $skipped++;
                     continue;
@@ -68,7 +97,10 @@ class Twominutes4dGradingService
                     continue;
                 }
 
-                $this->applyGrades($row, $su, $ats, $ou);
+                if (! $this->applyGrades($row, $su, $ats, $ou)) {
+                    $unchanged++;
+                    continue;
+                }
                 if ($row->qualify_bucket === Twominutes4dQualifier::DISCARD) {
                     $discarded++;
                 }
@@ -78,15 +110,20 @@ class Twominutes4dGradingService
             }
         }
 
-        return compact('graded', 'skipped', 'discarded', 'errors');
+        return compact('graded', 'unchanged', 'skipped', 'discarded', 'errors');
     }
 
+    /**
+     * Returns false, without touching the database, when the row already
+     * carries these grades. graded_at therefore records the last time the
+     * grades changed, not the last time the grader looked.
+     */
     private function applyGrades(
         Twominutes4dRecord $row,
         ?string $su,
         ?string $ats,
         ?string $ou
-    ): void {
+    ): bool {
         if (! $row->pre_grade_streak) {
             $row->pre_grade_streak = $row->streak;
         }
@@ -109,8 +146,15 @@ class Twominutes4dGradingService
         $row->streak_losses = $losses;
         $row->streak = $this->qualifier->formatWl($wins, $losses);
         $row->qualify_bucket = $this->qualifier->bucket($wins, $losses);
+
+        if (! $row->isDirty()) {
+            return false;
+        }
+
         $row->graded_at = now();
         $row->save();
+
+        return true;
     }
 
     private function resultForBoardType(string $type, ?string $su, ?string $ats, ?string $ou): ?string
@@ -126,18 +170,30 @@ class Twominutes4dGradingService
         return $ats ?? $su;
     }
 
-    private function findUpcomingEvent(int $leagueId, Twominutes4dRecord $row): ?object
+    /**
+     * Fetch every graded upcoming_events row the given 4D rows could match,
+     * in one query, grouped by game date (Y-m-d) with the team name already
+     * normalised. game_date on upcoming_events carries a time, so the range
+     * is bracketed to whole days.
+     *
+     * @param  \Illuminate\Support\Collection<int, Twominutes4dRecord>  $rows
+     * @return array<string, list<array{key:string,event:object}>>
+     */
+    private function loadUpcomingEvents(int $leagueId, $rows): array
     {
-        if (! $row->game_date) {
-            return null;
-        }
+        $dates = $rows->map(fn (Twominutes4dRecord $r) => $r->game_date
+                ? Carbon::parse($r->game_date)->format('Y-m-d')
+                : null)
+            ->filter()
+            ->values();
 
-        $date = Carbon::parse($row->game_date)->format('Y-m-d');
-        $teamKey = $this->normalizeTeam((string) $row->team);
+        if ($dates->isEmpty()) {
+            return [];
+        }
 
         $candidates = DB::table('upcoming_events')
             ->where('league', $leagueId)
-            ->whereDate('game_date', $date)
+            ->whereBetween('game_date', [$dates->min() . ' 00:00:00', $dates->max() . ' 23:59:59'])
             ->where(function ($q) {
                 $q->whereNotNull('su')->where('su', '!=', '')
                     ->orWhere(function ($inner) {
@@ -147,19 +203,47 @@ class Twominutes4dGradingService
                         $inner->whereNotNull('ou')->where('ou', '!=', '');
                     });
             })
+            ->orderBy('id')
             ->get(['id', 'team_name', 'su', 'role', 'ou', 'game_date']);
 
+        $byDate = [];
         foreach ($candidates as $c) {
-            if ($this->normalizeTeam((string) $c->team_name) === $teamKey) {
-                return $c;
+            $day = substr((string) $c->game_date, 0, 10);
+            $byDate[$day][] = [
+                'key' => $this->normalizeTeam((string) $c->team_name),
+                'event' => $c,
+            ];
+        }
+
+        return $byDate;
+    }
+
+    /**
+     * @param  array<string, list<array{key:string,event:object}>>  $eventsByDate
+     */
+    private function matchUpcomingEvent(array $eventsByDate, Twominutes4dRecord $row): ?object
+    {
+        if (! $row->game_date) {
+            return null;
+        }
+
+        $date = Carbon::parse($row->game_date)->format('Y-m-d');
+        $teamKey = $this->normalizeTeam((string) $row->team);
+        $candidates = $eventsByDate[$date] ?? [];
+
+        foreach ($candidates as $c) {
+            if ($c['key'] === $teamKey) {
+                return $c['event'];
             }
         }
 
         // Soft contains match (e.g. "S FLORIDA" vs "SOUTH FLORIDA")
-        foreach ($candidates as $c) {
-            $n = $this->normalizeTeam((string) $c->team_name);
-            if ($n !== '' && ($teamKey !== '') && (str_contains($n, $teamKey) || str_contains($teamKey, $n))) {
-                return $c;
+        if ($teamKey !== '') {
+            foreach ($candidates as $c) {
+                $n = $c['key'];
+                if ($n !== '' && (str_contains($n, $teamKey) || str_contains($teamKey, $n))) {
+                    return $c['event'];
+                }
             }
         }
 

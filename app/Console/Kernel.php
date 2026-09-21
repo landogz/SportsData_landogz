@@ -49,9 +49,9 @@ class Kernel extends ConsoleKernel
         // tick's rows and a finished game took two cycles to reach the cards.
         // A comment claimed they followed the sync; nothing made them.
         //
-        // Run sequentially instead. The whole pipeline takes about five
-        // seconds, and cron starts a fresh schedule:run each minute, so
-        // holding this slot does not delay anything else.
+        // Run sequentially instead. The whole pipeline should take seconds,
+        // and cron starts a fresh schedule:run each minute, so holding this
+        // slot does not delay anything else.
         //
         // One command failing does not stop the rest: the sync talks to an
         // external feed and can fail on its own, and the readers still have
@@ -70,9 +70,13 @@ class Kernel extends ConsoleKernel
                     Log::error("Odds pipeline: {$command} failed", ['error' => $e->getMessage()]);
                 }
             }
+            // Bounded to recent games: without --days this graded the whole
+            // season every tick, which is what made the run take minutes and
+            // what filled the binlog (see Twominutes4dGradingService).
+            $gradeDays = (int) config('twominutes_4d.grade_window_days', 10);
             foreach (['cfb', 'nfl'] as $sport) {
                 try {
-                    Artisan::call('twominutes4d:grade', ['sport' => $sport]);
+                    Artisan::call('twominutes4d:grade', ['sport' => $sport, '--days' => $gradeDays]);
                 } catch (\Throwable $e) {
                     Log::error("Odds pipeline: twominutes4d:grade {$sport} failed", ['error' => $e->getMessage()]);
                 }
@@ -83,9 +87,11 @@ class Kernel extends ConsoleKernel
         // this app's cache is the file store under storage/, which the deploy
         // user cannot always write - cache:clear fails there. A lock that
         // cannot be taken would stop the pipeline running at all, which is a
-        // far worse failure than the overlap it guards against. The run takes
-        // about five seconds against a five-minute interval, and every write
-        // in it is an upsert, so a rare overlap is harmless.
+        // far worse failure than the overlap it guards against. The run should
+        // take seconds against a five-minute interval. Note twominutes4d:grade
+        // is a read-modify-write, not an upsert, so an overlap is not entirely
+        // harmless - it is just bounded now that a tick only touches rows
+        // whose grades changed.
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
 

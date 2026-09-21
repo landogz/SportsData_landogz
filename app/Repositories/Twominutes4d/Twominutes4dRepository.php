@@ -182,6 +182,11 @@ class Twominutes4dRepository
     }
 
     /**
+     * $recentFrom/$recentTo (Y-m-d, inclusive) bound the scheduled run to
+     * games that can still change; without them this is every row for the
+     * sport. game_date here is a DATE column, so a plain range compare is
+     * index-friendly.
+     *
      * @return Collection<int, Twominutes4dRecord>
      */
     public function rowsForGrading(
@@ -189,9 +194,14 @@ class Twominutes4dRepository
         ?int $week = null,
         ?string $gameDate = null,
         ?string $weekFrom = null,
-        ?string $weekTo = null
+        ?string $weekTo = null,
+        ?string $recentFrom = null,
+        ?string $recentTo = null
     ): Collection {
         $query = Twominutes4dRecord::query()->where('sport', $sport);
+        if ($recentFrom && $recentTo) {
+            $query->whereBetween('game_date', [$recentFrom, $recentTo]);
+        }
         if ($weekFrom && $weekTo) {
             $query->where(function ($q) use ($week, $weekFrom, $weekTo) {
                 $q->whereDate('game_date', '>=', $weekFrom)
