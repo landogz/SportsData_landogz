@@ -48,6 +48,26 @@ return [
     'api_timeout' => (int) env('PICKS_API_TIMEOUT', 8),
 
     /*
+    | Base URL of the sportsdata-experts app, which serves the get_featured and
+    | get_matchuphelper endpoints consumed by ProxyController and
+    | MatchupController.
+    |
+    | These were hardcoded in those controllers and pointed at the retired
+    | server: http://18.235.249.51/sportsdata-experts and http://test.sdxperts.com.
+    | Note the path prefix is gone — the current server serves at the domain root.
+    |
+    | Currently the preview host; change when production is provisioned.
+    | Set SDXPERTS_API_BASE in .env. No trailing slash.
+    */
+    'sdxperts_api_base' => rtrim(env('SDXPERTS_API_BASE', 'https://devexperts.sportsdataodds.com'), '/'),
+
+    /*
+    | Optional full-URL override for the get_featured endpoint used by
+    | ProxyController::fetchData. Leave unset to build it from sdxperts_api_base.
+    */
+    'featured_api_url' => env('FEATURED_API_URL'),
+
+    /*
     | Days to keep released PENDING picks on Today's Picks after create date
     | (grading lists by created_date; event may already have started).
     */

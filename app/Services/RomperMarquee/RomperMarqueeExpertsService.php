@@ -10,8 +10,17 @@ use Illuminate\Support\Facades\Http;
  */
 class RomperMarqueeExpertsService
 {
-    private const FEATURED_URL = 'https://devexperts.sportsdataodds.com/api/get_featured';
     private const YESTERDAY_URL = 'https://www.playbooksports.com/sdexperts/api.php';
+
+    /**
+     * sportsdata-experts get_featured endpoint. A method rather than a const so
+     * it can read config -- this previously hardcoded the retired server's IP
+     * and its /sportsdata-experts/ subdirectory path. See config/picks.php.
+     */
+    private function featuredUrl(): string
+    {
+        return config('picks.sdxperts_api_base') . '/api/get_featured';
+    }
 
     public function get(): array
     {
@@ -185,7 +194,7 @@ class RomperMarqueeExpertsService
     private function fetchFeatured(): ?array
     {
         try {
-            $response = Http::timeout(12)->get(self::FEATURED_URL, ['req_from' => 'odds']);
+            $response = Http::timeout(12)->get($this->featuredUrl(), ['req_from' => 'odds']);
             if (! $response->successful()) {
                 return null;
             }

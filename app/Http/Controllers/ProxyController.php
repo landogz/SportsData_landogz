@@ -12,15 +12,12 @@ class ProxyController extends Controller
     /** Card sets the featured API exposes. Anything else falls back to recent. */
     private const FEATURED_STATUSES = ['recent', 'previous'];
 
-    /**
-     * Featured endpoint. Override with FEATURED_API_URL in .env to point at a
-     * different host without a code change.
-     *
-     * Stay on v1 (get_featured): the v2 endpoint answers
+    /*
+     * Featured endpoint lives in config/picks.php (sdxperts_api_base /
+     * featured_api_url). Stay on v1 (get_featured): the v2 endpoint answers
      * {"error":"No featured found"} even with req_from=odds, so pointing here
      * at v2 blanks the /home marquee.
      */
-    private const FEATURED_URL_DEFAULT = 'https://devexperts.sportsdataodds.com/api/get_featured';
 
     public function fetchData(Request $request)
     {
@@ -31,11 +28,17 @@ class ProxyController extends Controller
             $status = 'recent';
         }
 
-        $base = rtrim((string) env('FEATURED_API_URL', self::FEATURED_URL_DEFAULT), '?&');
+        // Endpoint is config-driven (config/picks.php). picks.featured_api_url
+        // (FEATURED_API_URL) overrides the full URL; otherwise it's built from
+        // picks.sdxperts_api_base (SDXPERTS_API_BASE).
+        // req_from is functional -- the API varies its response on it, so keep it.
+        $base = rtrim((string) (config('picks.featured_api_url')
+            ?: config('picks.sdxperts_api_base').'/api/get_featured'), '?&');
         $targetUrl = $base.'?req_from=odds&status='.$status;
 
-        // Use Laravel's HTTP client to fetch data
-        $response = Http::get($targetUrl);
+        // Use Laravel's HTTP client to fetch data. Timeout matters: this runs on
+        // a public page, and without one an unreachable API stalls the request.
+        $response = Http::timeout((int) config('picks.api_timeout', 8))->get($targetUrl);
 
         // Check if the request was successful (status code 2xx)
         if ($response->successful()) {

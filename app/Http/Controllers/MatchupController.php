@@ -14,11 +14,12 @@ use App\Models\Odds;
 class MatchupController extends Controller
 {
     public function index(){
-        $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
-        // $targetUrl = 'https://devexperts.sportsdataodds.com/api/get_matchuphelper' ;
-        
-        // Use Laravel's HTTP client to fetch data
-        $response = Http::get($targetUrl);
+        // Endpoint is config-driven (config/picks.php, SDXPERTS_API_BASE in .env).
+        $targetUrl = config('picks.sdxperts_api_base') . '/api/get_matchuphelper';
+
+        // Use Laravel's HTTP client to fetch data. Timeout matters: this runs on
+        // a public page, and without one an unreachable API stalls the request.
+        $response = Http::timeout((int) config('picks.api_timeout', 8))->get($targetUrl);
         $countNotVs = 0;
         
         // Check if the request was successful (status code 2xx)
