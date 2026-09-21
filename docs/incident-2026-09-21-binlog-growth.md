@@ -195,5 +195,5 @@ These are the checks that would have caught this in review.
       Known hole: the hourly `cache:clear` in the same Kernel flushes that store.
 - [ ] Review the 618 `skipped` rows: expected for games without results yet;
       persistent skips for finished games indicate team-name normalisation gaps.
-- [ ] Confirm `disable_log_bin` is in place and leftover `binlog.*` files removed
-      after the restart.
+- [x] `disable_log_bin` confirmed in place 2026-09-21; leftover `binlog.002648` and
+      `binlog.index` removed after the restart.
