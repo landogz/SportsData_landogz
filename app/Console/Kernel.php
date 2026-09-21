@@ -82,16 +82,24 @@ class Kernel extends ConsoleKernel
                 }
             }
         })->everyFiveMinutes()
-          ->name('odds-pipeline');
-        // Deliberately no withoutOverlapping(): that takes a cache lock, and
-        // this app's cache is the file store under storage/, which the deploy
-        // user cannot always write - cache:clear fails there. A lock that
-        // cannot be taken would stop the pipeline running at all, which is a
-        // far worse failure than the overlap it guards against. The run should
-        // take seconds against a five-minute interval. Note twominutes4d:grade
-        // is a read-modify-write, not an upsert, so an overlap is not entirely
-        // harmless - it is just bounded now that a tick only touches rows
-        // whose grades changed.
+          ->name('odds-pipeline')
+          // Overlap guard. This was left off while cron ran as root/ec2-user
+          // and could not write the file cache store under storage/; cron
+          // has run as apache since 2026-07-31 (see the apache crontab), the
+          // same user that already holds the mlb:qualify and nba:fetch-games
+          // locks there. name() must come first: a closure event needs it
+          // for the lock key. The 10-minute expiry means a run that dies
+          // without releasing cannot wedge the pipeline for the default day.
+          //
+          // Two things to know: running this by hand as ec2-user while the
+          // scheduler is live will fail on the lock (storage-permissions.md);
+          // and the hourly cache:clear above flushes this store, so a lock
+          // held at the top of the hour is dropped - a small, known hole.
+          //
+          // Why it matters now: twominutes4d:grade is a read-modify-write,
+          // not an upsert, so two copies racing is not harmless the way the
+          // original all-upsert pipeline was (incident-2026-09-21).
+          ->withoutOverlapping(10);
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
 

@@ -188,11 +188,11 @@ These are the checks that would have caught this in review.
       (`App\Support\UpsertTouch`, branch `fix/pipeline-noop-upserts`). `upcoming_events`
       was #2 in the binlog breakdown at 11k updates per file. `ComputeTeamQuarterRecords`
       deliberately deletes and re-inserts its (small) table each run and was left as is.
-- [ ] Add `withoutOverlapping()` to the `odds-pipeline` closure. First check whether
-      the file-store locks already used by `mlb:qualify` and `nba:fetch-games`
-      actually work on the server (`ls -la storage/framework/cache/data`). If not,
-      `php artisan cache:table`, migrate, and `$schedule->useCache('database')`.
-      Note the hourly `cache:clear` in the same Kernel wipes that lock store.
+- [x] `withoutOverlapping(10)` on the `odds-pipeline` closure (branch
+      `fix/pipeline-noop-upserts`). Verified first: cron has run as `apache` since
+      2026-07-31 and the file-store lock shards under `storage/framework/cache/data`
+      are all `apache`-owned, so the locks `mlb:qualify` already relies on do work.
+      Known hole: the hourly `cache:clear` in the same Kernel flushes that store.
 - [ ] Review the 618 `skipped` rows: expected for games without results yet;
       persistent skips for finished games indicate team-name normalisation gaps.
 - [ ] Confirm `disable_log_bin` is in place and leftover `binlog.*` files removed
