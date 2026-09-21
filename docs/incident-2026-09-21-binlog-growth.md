@@ -184,9 +184,10 @@ These are the checks that would have caught this in review.
 
 ## Follow-ups
 
-- [ ] Remove `updated_at => now()` from the upsert/update column lists in the other
-      five pipeline commands, or make it conditional. `upcoming_events` was #2 in
-      the binlog breakdown at 11k updates per file.
+- [x] Make `updated_at` conditional in the other pipeline commands' upserts/updates
+      (`App\Support\UpsertTouch`, branch `fix/pipeline-noop-upserts`). `upcoming_events`
+      was #2 in the binlog breakdown at 11k updates per file. `ComputeTeamQuarterRecords`
+      deliberately deletes and re-inserts its (small) table each run and was left as is.
 - [ ] Add `withoutOverlapping()` to the `odds-pipeline` closure. First check whether
       the file-store locks already used by `mlb:qualify` and `nba:fetch-games`
       actually work on the server (`ls -la storage/framework/cache/data`). If not,
