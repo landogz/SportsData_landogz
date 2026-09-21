@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Services\SeasonQuarters;
 use App\Services\TeamQuarterHeader;
 use App\Support\GameOutcome;
+use App\Support\UpsertTouch;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -194,7 +195,12 @@ class ComputeTeamQuarterRecords extends Command
     {
         $targets = DB::table('team_situational_records')
             ->where('league', $league)
-            ->get(['team_id', 'q3_quarter']);
+            ->get([
+                'team_id', 'q3_quarter',
+                'q3_home_w', 'q3_home_l', 'q3_away_w', 'q3_away_l',
+                'q3_favs_w', 'q3_favs_l', 'q3_dogs_w', 'q3_dogs_l',
+                'q3_game_range', 'q3_year',
+            ]);
 
         if ($targets->isEmpty()) {
             return;
@@ -219,17 +225,24 @@ class ComputeTeamQuarterRecords extends Command
                 continue;
             }
 
+            $payload = [
+                'q3_home_w' => $row->home_w, 'q3_home_l' => $row->home_l,
+                'q3_away_w' => $row->away_w, 'q3_away_l' => $row->away_l,
+                'q3_favs_w' => $row->favs_w, 'q3_favs_l' => $row->favs_l,
+                'q3_dogs_w' => $row->dogs_w, 'q3_dogs_l' => $row->dogs_l,
+                'q3_game_range' => $row->game_range,
+                'q3_year' => $row->season,
+            ];
+
+            // Skip teams whose mirrored columns already match; otherwise the
+            // updated_at bump forces a full-row write every run.
+            if (! UpsertTouch::differs($t, $payload)) {
+                continue;
+            }
+
             DB::table('team_situational_records')
                 ->where('team_id', $t->team_id)->where('league', $league)
-                ->update([
-                    'q3_home_w' => $row->home_w, 'q3_home_l' => $row->home_l,
-                    'q3_away_w' => $row->away_w, 'q3_away_l' => $row->away_l,
-                    'q3_favs_w' => $row->favs_w, 'q3_favs_l' => $row->favs_l,
-                    'q3_dogs_w' => $row->dogs_w, 'q3_dogs_l' => $row->dogs_l,
-                    'q3_game_range' => $row->game_range,
-                    'q3_year' => $row->season,
-                    'updated_at' => now(),
-                ]);
+                ->update($payload + ['updated_at' => now()]);
             $written++;
         }
 

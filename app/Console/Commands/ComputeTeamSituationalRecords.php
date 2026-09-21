@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Support\GameOutcome;
+use App\Support\UpsertTouch;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -360,21 +361,25 @@ class ComputeTeamSituationalRecords extends Command
             return;
         }
 
+        $dataColumns = array_merge(
+            array_keys($this->flatten($this->blankStats())),
+            array_keys($this->flattenPrefixed($this->blankStats(), 'su_')),
+            array_keys($this->flattenPrefixed($this->blankStats(), 'ou_')),
+            array_keys($this->flattenConf($this->blankConfStats())),
+            array_keys($this->flattenSuConf($this->blankConfStats())),
+            array_keys($this->flattenOuConf($this->blankConfStats())),
+            array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
+            array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'su_playoff_')),
+            array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'ou_playoff_')),
+            ['conference', 'wins', 'losses', 'baseline_through']
+        );
+
+        // updated_at only moves when a stat moves; unchanged teams are a
+        // no-op write. This runs every five minutes for the whole league.
         DB::table('team_situational_records')->upsert(
             $records,
             ['team_id', 'league'],
-            array_merge(
-                array_keys($this->flatten($this->blankStats())),
-                array_keys($this->flattenPrefixed($this->blankStats(), 'su_')),
-                array_keys($this->flattenPrefixed($this->blankStats(), 'ou_')),
-                array_keys($this->flattenConf($this->blankConfStats())),
-                array_keys($this->flattenSuConf($this->blankConfStats())),
-                array_keys($this->flattenOuConf($this->blankConfStats())),
-                array_keys($this->flattenPlayoff($this->blankPlayoffStats())),
-                array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'su_playoff_')),
-                array_keys($this->flattenPlayoffPrefixed($this->blankPlayoffStats(), 'ou_playoff_')),
-                ['conference', 'wins', 'losses', 'baseline_through', 'updated_at']
-            )
+            UpsertTouch::updateList($dataColumns)
         );
 
         $this->info("✅ Situational records computed for league {$league} (" . count($records) . ' teams).');

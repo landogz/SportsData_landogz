@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Support\UpsertTouch;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -82,6 +83,12 @@ class ComputeHeaderWings extends Command
                         $year, $division, $payload['su'], $payload['ats'], $payload['ou'],
                         $payload['non_div_hf'], $payload['non_div_rf'],
                         $payload['non_div_hd'], $payload['non_div_rd']));
+                    continue;
+                }
+
+                // $row is the full header_wings row; only write when the
+                // computed wing differs, so a quiet week is a no-op.
+                if (! UpsertTouch::differs($row, $payload)) {
                     continue;
                 }
 

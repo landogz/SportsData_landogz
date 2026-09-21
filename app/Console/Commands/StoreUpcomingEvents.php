@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Support\UpsertTouch;
 use Illuminate\Console\Command;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -45,7 +46,7 @@ class StoreUpcomingEvents extends Command
      */
     private const UPDATE_COLUMNS = [
         'team_name', 'su', 'pf_pa', 'line', 'ou', 'role', 'rot',
-        'game_date', 'league', 'season', 'updated_at',
+        'game_date', 'league', 'season',
     ];
 
     /**
@@ -122,10 +123,13 @@ class StoreUpcomingEvents extends Command
             return 0;
         }
 
+        // updated_at moves only when a data column moves. Unchanged rows are
+        // then a no-op for MySQL - no write, no binlog row image - which
+        // matters at one full-league sync every five minutes.
         DB::table('upcoming_events')->upsert(
             $batch,
             ['event_id', 'team_id'],
-            self::UPDATE_COLUMNS
+            UpsertTouch::updateList(self::UPDATE_COLUMNS)
         );
 
         $this->clearSupersededProvisionalRows($batch);
