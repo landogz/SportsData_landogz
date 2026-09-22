@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Leagues;
 use App\Models\Sports;
 use App\Models\Teams;
+use App\Services\CfbHelmet\CfbHelmetService;
+use App\Services\NflHelmet\NflHelmetService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -18,6 +20,12 @@ class TeamsController extends Controller
      * that are rendered with asset($team->logo).
      */
     private const LOGO_DIR = 'img/logos';
+
+    public function __construct(
+        protected NflHelmetService $nflHelmetService,
+        protected CfbHelmetService $cfbHelmetService
+    ) {
+    }
 
     /**
      * Display a filterable, paginated listing of teams.
@@ -40,6 +48,12 @@ class TeamsController extends Controller
             ->paginate(25)
             ->appends($request->query());
 
+        $teams->getCollection()->transform(function (Teams $team) {
+            $team->setAttribute('display_logo', $this->displayLogoPath($team));
+
+            return $team;
+        });
+
         return view('auth.admin.teams.index', array_merge(
             compact('teams'),
             $this->lookups()
@@ -52,9 +66,10 @@ class TeamsController extends Controller
     public function create()
     {
         $team = new Teams();
+        $displayLogo = null;
 
         return view('auth.admin.teams.create', array_merge(
-            compact('team'),
+            compact('team', 'displayLogo'),
             $this->lookups()
         ));
     }
@@ -79,9 +94,10 @@ class TeamsController extends Controller
     public function edit($id)
     {
         $team = Teams::findOrFail($id);
+        $displayLogo = $this->displayLogoPath($team);
 
         return view('auth.admin.teams.edit', array_merge(
-            compact('team'),
+            compact('team', 'displayLogo'),
             $this->lookups()
         ));
     }
@@ -124,6 +140,36 @@ class TeamsController extends Controller
 
         return redirect()->route('teams.index')
             ->with('success', 'Team removed successfully.');
+    }
+
+    /**
+     * Public-facing image path for admin list/preview.
+     * NFL/CFB use mapped helmets when available; otherwise the stored logo.
+     */
+    private function displayLogoPath(Teams $team): ?string
+    {
+        $leagueId = (int) ($team->league_id ?? 0);
+        $teamId = isset($team->team_id) ? (int) $team->team_id : null;
+        $name = $team->team_name ?? null;
+        $abbr = $team->team_abbreviation ?? null;
+
+        if ($leagueId === 1) {
+            $helmet = $this->nflHelmetService->pathForOddsTeam($teamId, $name, $abbr);
+            if ($helmet !== null) {
+                return $helmet;
+            }
+        }
+
+        if ($leagueId === 2) {
+            $helmet = $this->cfbHelmetService->pathForOddsTeam($teamId, $name, $abbr);
+            if ($helmet !== null) {
+                return $helmet;
+            }
+        }
+
+        $logo = $team->logo ?? null;
+
+        return is_string($logo) && $logo !== '' ? $logo : null;
     }
 
     /**

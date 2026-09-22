@@ -90,17 +90,27 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white fw-semibold"><i class="bi bi-image me-2"></i>Logo</div>
                 <div class="card-body text-center">
+                    @php
+                        $previewLogo = $displayLogo ?? ($team->logo ?? null);
+                        $isHelmetPreview = is_string($previewLogo)
+                            && (str_contains($previewLogo, 'CFB_Helmets') || str_contains($previewLogo, 'img/helmets/'));
+                    @endphp
                     <div class="mb-3">
                         <img id="logoPreview"
-                             src="{{ $team->logo ? asset($team->logo) : '' }}"
+                             src="{{ $previewLogo ? asset($previewLogo) : '' }}"
                              alt="Logo preview"
                              class="img-fluid rounded border p-2 bg-light"
-                             style="max-height: 140px; {{ $team->logo ? '' : 'display:none;' }}">
+                             style="max-height: 140px; {{ $previewLogo ? '' : 'display:none;' }}">
                         <div id="logoPlaceholder" class="rounded border border-dashed p-4 bg-light text-muted"
-                             style="{{ $team->logo ? 'display:none;' : '' }}">
+                             style="{{ $previewLogo ? 'display:none;' : '' }}">
                             <i class="bi bi-image fs-1 d-block mb-1"></i>No logo yet
                         </div>
                     </div>
+                    @if($isHelmetPreview)
+                        <p class="small text-muted text-start mb-3">
+                            Preview shows the mapped NFL/CFB helmet (same as /odds). Stored logo path below is unchanged unless you upload or edit it.
+                        </p>
+                    @endif
 
                     <div class="mb-3 text-start">
                         <label class="form-label">Upload new logo</label>
@@ -115,7 +125,7 @@
                         <label class="form-label">Logo path</label>
                         <input type="text" name="logo" class="form-control @error('logo') is-invalid @enderror"
                                value="{{ old('logo', $team->logo) }}" placeholder="img/logos/example.png">
-                        <div class="form-text">Auto-filled on upload. You can also point to an existing path (e.g. <code>img/nfllogo/DAL.png</code>).</div>
+                        <div class="form-text">Auto-filled on upload. You can also point to an existing path (e.g. <code>img/nfllogo/DAL.png</code>). NFL/CFB list &amp; odds prefer mapped helmets when available.</div>
                         @error('logo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                 </div>

@@ -147,8 +147,9 @@
                                 @forelse($teams as $team)
                                     <tr>
                                         <td>
-                                            @if($team->logo)
-                                                <img src="{{ asset($team->logo) }}" alt="" class="logo-thumb"
+                                            @php $thumb = $team->display_logo ?? $team->logo; @endphp
+                                            @if($thumb)
+                                                <img src="{{ asset($thumb) }}" alt="" class="logo-thumb"
                                                      onerror="this.outerHTML='<span class=&quot;logo-missing&quot;><i class=&quot;bi bi-image&quot;></i></span>';">
                                             @else
                                                 <span class="logo-missing"><i class="bi bi-image"></i></span>
