@@ -2,7 +2,10 @@
 
 Open the rendered page:
 
-**[`docs/membership-activity-master.html`](membership-activity-master.html)**
+**Local / repo:** [`docs/membership-activity-master.html`](membership-activity-master.html)
+
+**Live (after deploy):** [https://sportsdata.com/docs/membership-activity-master.html](https://sportsdata.com/docs/membership-activity-master.html)  
+(served from `public/docs/` — do **not** put `/public/` in the URL if the web root is Laravel `public/`)
 
 Coach / Tim map of **login · permissions · levels · member page**.
 

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Access Ecosystem — Build Plan</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0e1626; --panel: #16223a; --panel-2: #1c2b47; --line: #2a3c5e;
+    --text: #eaf0fa; --soft: #9fb0cc; --dim: #7189ab;
+    --accent: #FF6B2C; --good: #2fbf71; --warn: #f5b53d; --bad: #ef5b5b; --new: #a97bff;
+  }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    line-height: 1.55; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+  .hero {
+    background: linear-gradient(180deg, #0b1220 0%, #16223a 100%);
+    border-bottom: 3px solid var(--accent); padding: 28px 16px 24px;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: clamp(22px, 4.4vw, 36px); line-height: 1.15; margin: 6px 0 10px; font-weight: 800; }
+  .lede { color: var(--soft); font-size: clamp(14px, 2.2vw, 16px); max-width: 78ch; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--soft);
+  }
+  .tag.accent { border-color: var(--accent); color: var(--accent); }
+  nav.toc {
+    margin: 22px 0 34px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  }
+  nav.toc h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  nav.toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a {
+    display: flex; align-items: center; min-height: 44px;
+    padding: 8px 12px; border-radius: 9px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600;
+  }
+  nav.toc a:active { border-color: var(--accent); }
+  section { margin-bottom: 40px; scroll-margin-top: 16px; }
+  h2.sec {
+    font-size: clamp(18px, 3vw, 24px); font-weight: 800;
+    padding-bottom: 8px; margin-bottom: 6px; border-bottom: 2px solid var(--line);
+  }
+  .sec-note { color: var(--soft); font-size: 14px; margin: 10px 0 18px; max-width: 84ch; }
+  h3 { font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
+  p + p { margin-top: 10px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em; background: #0b1220; border: 1px solid var(--line);
+    padding: 1px 5px; border-radius: 5px; color: #cfe0ff; overflow-wrap: anywhere;
+  }
+  strong { color: #fff; }
+  .grid { display: grid; gap: 14px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .card.p1 { border-left-color: var(--accent); }
+  .card.p2 { border-left-color: var(--warn); }
+  .card.p3 { border-left-color: var(--new); }
+  .card.good { border-left-color: var(--good); }
+  .card .kicker {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 6px;
+  }
+  .card p, .card li { font-size: 13.5px; color: var(--soft); }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card ul li { padding-left: 14px; position: relative; margin-bottom: 5px; }
+  .card ul li::before { content: '—'; position: absolute; left: 0; color: var(--dim); }
+  .flow { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .lane-label {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 7px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: 600;
+  }
+  .chip.ec6 { border-color: var(--good); color: #b9f0d1; }
+  .chip.ec4 { border-color: var(--warn); color: #f7d79a; }
+  .chip.ec7 { border-color: var(--new); color: #ddc9ff; }
+  .arrow { color: var(--accent); font-size: 16px; margin: 6px 0; }
+  .phase {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .phase-head { display: flex; gap: 12px; align-items: flex-start; }
+  .num {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent); color: #10192b;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px;
+  }
+  .phase-title { font-size: 16px; font-weight: 800; }
+  .phase-sub { font-size: 12.5px; color: var(--dim); margin-top: 2px; }
+  .phase ul { list-style: none; margin-top: 12px; }
+  .phase ul li {
+    font-size: 13.5px; color: var(--soft);
+    padding-left: 16px; position: relative; margin-bottom: 7px;
+  }
+  .phase ul li::before {
+    content: ''; position: absolute; left: 0; top: 8px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--line);
+  }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  th, td {
+    text-align: left; padding: 10px 12px; font-size: 13.5px;
+    border-bottom: 1px solid var(--line);
+  }
+  th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  td { color: var(--soft); }
+  td strong { color: #fff; }
+  .callout {
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--warn);
+  }
+  .callout.good { border-left-color: var(--good); }
+  .callout.accent { border-left-color: var(--accent); }
+  .callout p, .callout blockquote { font-size: 13.5px; color: var(--soft); margin-top: 8px; }
+  blockquote {
+    border-left: 3px solid var(--accent); padding-left: 14px; margin: 10px 0;
+    font-style: italic; color: var(--soft);
+  }
+  .checklist { list-style: none; }
+  .checklist li {
+    font-size: 13.5px; color: var(--soft); padding: 8px 0 8px 28px;
+    position: relative; border-bottom: 1px solid var(--line);
+  }
+  .checklist li::before {
+    content: '☐'; position: absolute; left: 0; color: var(--dim); font-size: 16px;
+  }
+  .tier-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tier {
+    flex: 1 1 140px; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; font-weight: 600;
+  }
+  .gap-table td:first-child { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  footer {
+    border-top: 1px solid var(--line); margin-top: 8px; padding-top: 18px;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  }
+  @media (max-width: 480px) {
+    nav.toc ol { flex-direction: column; }
+    nav.toc a { width: 100%; }
+    .phase-head { flex-wrap: wrap; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .hero { background: none; border-bottom: 2px solid #000; }
+    nav.toc { display: none; }
+    .card, .phase, .flow, .callout { border-color: #999; background: none; }
+    .lede, .sec-note, td, .card p { color: #222; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">SportsData Odds · Build Plan</div>
+    <h1>Member Access Ecosystem</h1>
+    <p class="lede">
+      Wire <strong>Member Center</strong> subscriptions to content gates — starting with
+      <strong>2 Mins</strong> as the hub. Admin controls subscriptions and promo codes on User Accounts.
+      Phase 2 connects EC4 VIP store; Phase 3 is Picks React last.
+    </p>
+    <div class="hero-meta">
+      <span class="tag accent">Phase 1 · Local billing</span>
+      <span class="tag">Phase 2 · EC4 VIP store</span>
+      <span class="tag">Phase 3 · Picks React</span>
+      <span class="tag">Marc / Rolan / Ian</span>
+    </div>
+    <p class="lede" style="margin-top:14px">
+      <strong>Coach / Tim activity map:</strong>
+      <a href="./membership-activity-master.html">membership-activity-master.html</a>
+      — login · permissions · levels · member page (share w/ Tim).
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Contents">
+  <h2>On this page</h2>
+  <ol>
+    <li><a href="./membership-activity-master.html">Activity master</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#gaps">Current gaps</a></li>
+    <li><a href="#decisions">Launch decisions</a></li>
+    <li><a href="#tiers">Access tiers</a></li>
+    <li><a href="#infra">Infrastructure</a></li>
+    <li><a href="#phase1">Phase 1 build</a></li>
+    <li><a href="#admin">Admin · Users</a></li>
+    <li><a href="#promo">Admin · Promos</a></li>
+    <li><a href="#phase2">Phase 2 · Store + VIP</a></li>
+    <li><a href="#phase3">Phase 3 · Picks</a></li>
+    <li><a href="#order">Build order</a></li>
+    <li><a href="#test">Testing</a></li>
+  </ol>
+</nav>
+
+<section id="vision">
+  <h2 class="sec">Vision (Marc)</h2>
+  <p class="sec-note">Selling ecosystem — pathways to register and protected access. 2 Mins unifies the experience.</p>
+  <div class="grid three">
+    <div class="card good">
+      <div class="kicker">Desired flow</div>
+      <p>Tim logs in → tries MLB → lands on <strong>Member Center</strong> → subscribes → unlocks board. Redirect is correct; next step is <strong>permissions</strong>.</p>
+    </div>
+    <div class="card p1">
+      <div class="kicker">Free slices stay public</div>
+      <ul>
+        <li>Misc 9-row hook (2 Mins SMoves)</li>
+        <li>SU column on CFB / NFL</li>
+        <li>Promo trials (EARLY3, WEEK15)</li>
+      </ul>
+    </div>
+    <div class="card p3">
+      <div class="kicker">Later</div>
+      <ul>
+        <li>EC4 store + devexperts VIP assignment</li>
+        <li>Picks React (picksite.com)</li>
+        <li>Ian payment gateway (Auth.net)</li>
+        <li>DonBest long-polling feed (Ian)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="gaps">
+  <h2 class="sec">Current gaps</h2>
+  <div class="table-scroll">
+    <table class="gap-table">
+      <thead><tr><th>Area</th><th>Today</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Paid check</td><td><code>Auth::check()</code> on CFB/NFL/2 Mins</td><td><code>hasActiveSubscription()</code> + <code>permission_level</code></td></tr>
+        <tr><td>Subscriptions</td><td>Set in Member Center only</td><td>Enforced on board APIs + services</td></tr>
+        <tr><td>MLB</td><td><code>/mlb2026</code> public</td><td>Soft gate → subscribe to unlock full board</td></tr>
+        <tr><td>NFL SU</td><td>Blade locks SU for guests</td><td>Match CFB: SU free, ATS/OU paid</td></tr>
+        <tr><td>Admin</td><td>Plan badges read-only</td><td>Edit subscription in User Accounts modal</td></tr>
+        <tr><td>Promos</td><td>3 codes in config file</td><td>DB admin CRUD + rule engine</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decisions">
+  <h2 class="sec">Recommended launch decisions</h2>
+  <p class="sec-note">Defaults unless Marc overrides.</p>
+
+  <h3>Q1 — Which products are paid on launch?</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Product</th><th>Launch model</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2 Mins Matrix + Complex</strong></td><td>Primary paid hub — guest slice, paid unlocks full board / SMoves / search</td></tr>
+        <tr><td><strong>CFB / NFL 2026</strong></td><td>SU free · ATS + OU require paid (not whole-page paywall)</td></tr>
+        <tr><td><strong>MLB 2026</strong></td><td>Soft gate — public preview, full unlock needs paid (no hard redirect on load)</td></tr>
+        <tr><td><strong>Legacy 2mins pages</strong></td><td>Unchanged until Matrix migration</td></tr>
+        <tr><td><strong>Picks</strong></td><td>Phase 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Q2 — Logged-in, no plan?</h3>
+  <div class="callout good">
+    <p><strong>Preview on the board</strong> — show free tier. Redirect to <code>/subscriptions?redirect=...</code> only when user clicks <strong>Unlock</strong> or <strong>Subscribe</strong>. Do not auto-redirect on every page load.</p>
+  </div>
+
+  <h3>Q3 — Early plan sport codes</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Code</th><th>Label</th><th>Routes</th></tr></thead>
+      <tbody>
+        <tr><td><code>mlb</code></td><td>MLB</td><td>/mlb2026, /mlb2mins</td></tr>
+        <tr><td><code>nfl</code></td><td>NFL</td><td>/nfltouchdown2026, /nfl2mins</td></tr>
+        <tr><td><code>cfb</code></td><td>CFB</td><td>/cfbplayoffs2026, /cfb2mins</td></tr>
+        <tr><td><code>cbb</code></td><td>CBB</td><td>/cbb2mins</td></tr>
+        <tr><td><code>nba</code></td><td>NBA</td><td>/nba2mins</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sec-note"><code>daily</code> / <code>weekly</code> plans: <code>entitled_sports = null</code> → all sports.</p>
+
+  <h3>Q4 — Existing users when enforce turns on?</h3>
+  <div class="callout accent">
+    <p><strong>30-day grandfather grace</strong> — auto-apply complimentary <code>weekly</code> to existing User accounts. Never hard-cut everyone on flag day.</p>
+    <p style="margin-top:8px"><code>MEMBER_ACCESS_ENFORCE=false</code> until Marc approves</p>
+    <p><code>MEMBER_ACCESS_GRACE_UNTIL=2026-10-01</code> optional cutoff</p>
+  </div>
+  <blockquote>“2 Mins is the paid hub; CFB/NFL keep SU free; MLB stays visible with soft lock; logged-in users preview until they click unlock; Early plan = one sport; existing members get 30 days grace.”</blockquote>
+</section>
+
+<section id="tiers">
+  <h2 class="sec">Access tiers</h2>
+  <div class="tier-row">
+    <div class="tier">Guest<br><span style="color:var(--dim);font-weight:400;font-size:12px">Free slices only</span></div>
+    <div class="tier">Member<br><span style="color:var(--dim);font-weight:400;font-size:12px">Logged in, no plan</span></div>
+    <div class="tier">Paid<br><span style="color:var(--dim);font-weight:400;font-size:12px">Active subscription</span></div>
+    <div class="tier">Admin<br><span style="color:var(--dim);font-weight:400;font-size:12px">Bypass all gates</span></div>
+  </div>
+  <p class="sec-note">Split <code>is_authenticated</code> vs <code>is_paid</code> in <code>MemberAccessService</code> — do not use login as paid proxy.</p>
+</section>
+
+<section id="infra">
+  <h2 class="sec">Infrastructure map</h2>
+  <div class="flow">
+    <div class="lane-label">AWS ecosystem</div>
+    <div class="chips">
+      <span class="chip ec6">EC6 · sportsdata.com · Member Center + boards</span>
+      <span class="arrow">→ Phase 2</span>
+      <span class="chip ec4">EC4 · Sports Store · VIP · Auth.net</span>
+      <span class="arrow">→</span>
+      <span class="chip" style="border-color:var(--dim)">devexperts · VIP assignment</span>
+    </div>
+    <div class="arrow" style="margin-top:12px">↓ Phase 3 last</div>
+    <div class="chips">
+      <span class="chip ec7">EC7 · picksite.com · Picks React</span>
+      <span class="chip" style="border-style:dashed">picks-api.php JSON contract</span>
+    </div>
+  </div>
+  <p class="sec-note" style="margin-top:12px">Phase 1 billing: local Member Center (<code>config/member_center.php</code>) — plans early $3 / daily $5 / weekly $15.</p>
+</section>
+
+<section id="phase1">
+  <h2 class="sec">Phase 1 — Core build</h2>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="num">1A</div>
+      <div>
+        <div class="phase-title">MemberAccessService + migration</div>
+        <div class="phase-sub">app/Services/MemberAccess/ · config/member_access.php</div>
+      </div>
+    </div>
+    <ul>
+      <li><code>canView()</code> · <code>accessLevel()</code> · <code>redirectIfDenied()</code></li>
+      <li><code>users.permission_level</code> + <code>entitled_sports</code> JSON</li>
+      <li>Derive <code>permission_level</code> from subscription — single source of truth</li>
+      <li><code>grantSubscription()</code> shared by subscribe, promo, admin</li>
+      <li><code>GET /api/v1/member-center/entitlements</code></li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="num">1D</div>
+      <div>
+        <div class="phase-title">Member Center dashboard</div>
+        <div class="phase-sub">resources/views/auth/members/members.blade.php</div>
+      </div>
+    </div>
+    <ul>
+      <li>Product cards: 2 Mins Matrix, Complex, CFB, NFL, MLB</li>
+      <li>Lock state + CTA: Login · Subscribe · Open board</li>
+      <li>Mobile-first · 44px tap targets</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="num">1B</div>
+      <div>
+        <div class="phase-title">2 Mins Matrix pilot gate</div>
+        <div class="phase-sub">TwominutesMatrixPageService · TwominutesComplexPageService</div>
+      </div>
+    </div>
+    <ul>
+      <li>Replace <code>is_member = Auth::check()</code></li>
+      <li>Guest caps · SMoves lock · 9 misc hook unchanged</li>
+      <li>Server-side API field stripping (not CSS-only hiding)</li>
+      <li>Then CFB/NFL column gates + NFL SU fix (1E)</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="num">1E</div>
+      <div>
+        <div class="phase-title">Free-tier fixes</div>
+        <div class="phase-sub">Marc’s list</div>
+      </div>
+    </div>
+    <ul>
+      <li>Misc 9-row hook — keep <code>array_slice($misc, 0, 9)</code></li>
+      <li>CFB SU free — verify API does not leak ATS/OU</li>
+      <li>NFL — unlock SU for guests; page-mode.js gate for ATS/OU</li>
+      <li>Surface trial promos on dashboard + subscriptions page</li>
+    </ul>
+  </div>
+</section>
+
+<section id="admin">
+  <h2 class="sec">Admin — User Accounts subscription</h2>
+  <p class="sec-note">Extend <code>/users</code> — plan badges exist; add subscription section to edit modal (User privilege only).</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Control</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Plan dropdown</td><td>early · daily · weekly · None (from member_center.plans)</td></tr>
+        <tr><td>Expires at</td><td>datetime-local</td></tr>
+        <tr><td>Entitled sport</td><td>When plan = early (mlb/nfl/cfb/cbb/nba)</td></tr>
+        <tr><td>Quick actions</td><td>Grant 1 day · Grant 7 days · Revoke</td></tr>
+        <tr><td>Apply promo</td><td>Admin override — bypass time window</td></tr>
+        <tr><td>API</td><td><code>PUT /api/v1/users/{id}/subscription</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sec-note">Swal toast on save. Context menu: Manage subscription. Audit log recommended.</p>
+</section>
+
+<section id="promo">
+  <h2 class="sec">Admin — Promo codes</h2>
+  <p class="sec-note">Route: <code>/member-promo-codes</code> · Member redeem: <code>/promo</code> (unchanged)</p>
+  <div class="grid two">
+    <div class="card p1">
+      <div class="kicker">Example rules Marc asked for</div>
+      <ul>
+        <li><strong>3 users only</strong> — <code>max_redemptions_total = 3</code></li>
+        <li><strong>9:00 AM – 12:00 PM only</strong> — daily time window + timezone</li>
+        <li>Valid date range · Mon–Fri only · 1 per user</li>
+        <li>New users only · whitelist specific accounts</li>
+      </ul>
+    </div>
+    <div class="card p1">
+      <div class="kicker">Module structure</div>
+      <ul>
+        <li><code>member_promo_codes</code> + <code>member_promo_redemptions</code></li>
+        <li>MemberPromoService · Repository · API controller</li>
+        <li>DataTable: Code, Redemptions 3/3, Window, Status</li>
+        <li>Seed EARLY3, WEEK15, WELCOME from config</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Redeem validation (server-side order)</h3>
+  <ol style="color:var(--soft);font-size:13.5px;padding-left:20px;margin-top:8px;line-height:1.7">
+    <li>Active code · starts_at / ends_at</li>
+    <li>Day of week · daily time window (timezone-aware)</li>
+    <li>Global cap · per-user cap · new-users-only · whitelist</li>
+    <li>Apply benefit in transaction · member_orders + redemption row</li>
+  </ol>
+  <div class="callout">
+    <p><strong>Phase 1 promo MVP:</strong> date range + max total + per-user first. Daily 9–12 window in fast follow if needed.</p>
+  </div>
+</section>
+
+<section id="phase2">
+  <h2 class="sec">Phase 2 — Store + VIP bridge</h2>
+  <p class="sec-note">After Phase 1 is stable. Connect the existing Playbook-style store and Tim’s VIP assignment app to sportsdata.com entitlements. Do <strong>not</strong> run two billing systems long-term.</p>
+
+  <div class="grid three">
+    <div class="card p2">
+      <div class="kicker">EC4 · Sports Store</div>
+      <ul>
+        <li>AWS EC4 — Playbook-modeled shopping cart (Michael, PHP)</li>
+        <li>Auth.net connected · SSL</li>
+        <li>Tokens + VIP products</li>
+        <li>Store auto-recognizes new VIP products (Tim’s app)</li>
+      </ul>
+    </div>
+    <div class="card p2">
+      <div class="kicker">devexperts · VIP assignment</div>
+      <ul>
+        <li><code>devexperts.sportsdataodds.com/admin/vip/assignment</code></li>
+        <li>Source of truth for VIP entitlements post-purchase</li>
+        <li>“Lots of cool toys” — Marc’s words</li>
+        <li>Read/sync into EC6 users table</li>
+      </ul>
+    </div>
+    <div class="card p2">
+      <div class="kicker">EC6 · sportsdata.com</div>
+      <ul>
+        <li>Member Center receives synced access</li>
+        <li><code>permission_level</code> + <code>subscription_expires_at</code></li>
+        <li>Local Member Center = promos + admin override only</li>
+        <li>Ian wires real Auth.net when ready</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Sync architecture</h3>
+  <div class="flow">
+    <div class="lane-label">Purchase → access flow</div>
+    <div class="chips" style="flex-direction:column;align-items:flex-start">
+      <span class="chip ec4">Customer buys VIP product on EC4 Sports Store</span>
+      <span class="arrow">↓</span>
+      <span class="chip" style="border-color:var(--dim)">Tim’s app registers product · VIP assignment updated</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec4">Webhook or scheduled sync job (EC4 / devexperts → EC6)</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec6">users.subscription_plan · expires_at · permission_level = 1</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec6">MemberAccessService unlocks boards on next request</span>
+    </div>
+  </div>
+
+  <h3>Phase 2 deliverables</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Item</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>VIP sync service</strong></td><td><code>app/Services/VipSync/VipEntitlementSyncService.php</code> — map VIP product → sport scope + expiry</td></tr>
+        <tr><td><strong>Webhook endpoint</strong></td><td><code>POST /api/v1/vip-sync/webhook</code> — signed payload from store / devexperts</td></tr>
+        <tr><td><strong>Artisan fallback</strong></td><td><code>php artisan vip:sync-entitlements</code> — cron every 15 min if no webhook</td></tr>
+        <tr><td><strong>Member Center link</strong></td><td>“Manage subscription” → store URL when purchase originated externally</td></tr>
+        <tr><td><strong>Admin visibility</strong></td><td>User Accounts shows <em>source</em>: local · promo · vip_store · migration_grace</td></tr>
+        <tr><td><strong>Conflict rule</strong></td><td>Latest expiry wins; never downgrade active paid to free mid-window</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout accent">
+    <p><strong>Marc’s intent:</strong> “We do not have to use Tim’s app to sell sportsdata stuff — but the VIP stuff is already inside there to use in the store. The store recognizes when you make a new VIP product.”</p>
+    <p style="margin-top:8px">Phase 1 local billing stays as <strong>fallback</strong> for promos and admin grants until store sync is live and verified.</p>
+  </div>
+
+  <h3>Phase 2 testing</h3>
+  <ul class="checklist">
+    <li>VIP purchase on store → user on EC6 has active plan within sync window</li>
+    <li>Expired VIP → permission_level drops to 0 after expiry (respect grace if configured)</li>
+    <li>Local promo + VIP store: longer expiry preserved</li>
+    <li>Member Center shows correct subscription source label</li>
+  </ul>
+
+  <h3>Out of scope (Phase 2)</h3>
+  <p class="sec-note">Rebuilding the store in Laravel · full VIP admin UI inside sportsdata-odds repo · replacing Tim’s assignment app</p>
+</section>
+
+<section id="phase3">
+  <h2 class="sec">Phase 3 — Picks (last)</h2>
+  <p class="sec-note">Marc: “Do the Picks last.” React app is the <strong>grand master plan</strong> — connect store, member center, member pages, and picks in succession.</p>
+
+  <div class="grid two">
+    <div class="card p3">
+      <div class="kicker">EC7 · React Picks app</div>
+      <ul>
+        <li><strong>Production:</strong> picksite.com/picks · sportsdataexperts.com</li>
+        <li><strong>Dev:</strong> localhost:3000</li>
+        <li>SSL · Auth.net e-comm</li>
+        <li>WiseGuysContest codebase lineage</li>
+      </ul>
+    </div>
+    <div class="card p3">
+      <div class="kicker">picks-api.php contract</div>
+      <ul>
+        <li>Marc’s simple PHP API (no React in file)</li>
+        <li>Tables: <code>picks2</code>, <code>ecappers</code></li>
+        <li>DB: sports (10.0.0.120:9306) or RDS via <code>config/picks.php</code></li>
+        <li>CORS: picksite.com + localhost:3000</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>API surface (port to Laravel)</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/v1/picks</code></td><td>List released picks — filter sport, expert, SOLO/MULTI</td></tr>
+        <tr><td><code>GET /api/v1/picks/{id}</code></td><td>Single pick detail + ecapper bio/photo</td></tr>
+        <tr><td><code>GET /api/v1/picks/meta</code></td><td>Sports list, ecappers, filters for React</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sec-note">Response shape mirrors <code>picks-api.php</code>: <code>{ success, count, generated, picks[] }</code> with fields pick_id, ecapper_name, title, sport, active_date, expiration_date, price, rating, tplay_designation, etc.</p>
+
+  <h3>Module structure</h3>
+  <div class="phase">
+    <div class="phase-head">
+      <div class="num">3</div>
+      <div>
+        <div class="phase-title">Laravel Picks module</div>
+        <div class="phase-sub">Enterprise API · mobile-ready</div>
+      </div>
+    </div>
+    <ul>
+      <li><code>app/Services/Picks/PicksPublicService.php</code></li>
+      <li><code>app/Repositories/Picks/PicksRepository.php</code> — uses <code>SPORTS_DB_*</code> connection</li>
+      <li><code>app/Http/Controllers/Api/Picks/PicksPublicController.php</code></li>
+      <li>CORS middleware for picksite.com origins</li>
+      <li>No Blade form posts — React consumes JSON only</li>
+    </ul>
+  </div>
+
+  <h3>Entitlement gate</h3>
+  <div class="callout good">
+    <p>Picks pages link from Member Center <strong>only after</strong> Phase 1 <code>MemberAccessService</code> is live.</p>
+    <ul style="list-style:none;margin-top:10px;color:var(--soft);font-size:13.5px">
+      <li>— Guest: public teaser / locked picks list (TBD with Marc)</li>
+      <li>— Paid: full pick detail + purchase flow via store</li>
+      <li>— Token packs from Member Center may apply to pick purchases (future)</li>
+    </ul>
+  </div>
+
+  <h3>Connection map (full ecosystem)</h3>
+  <div class="flow">
+    <div class="chips" style="flex-direction:column;align-items:flex-start">
+      <span class="chip ec6">Member Center · product cards · entitlements API</span>
+      <span class="arrow">↔</span>
+      <span class="chip ec4">EC4 Store · cart · VIP · tokens</span>
+      <span class="arrow">↔</span>
+      <span class="chip ec7">EC7 Picks React · picksite.com</span>
+      <span class="arrow">↔</span>
+      <span class="chip ec6">2 Mins · CFB · NFL · MLB boards (gated)</span>
+    </div>
+  </div>
+
+  <h3>Phase 3 testing</h3>
+  <ul class="checklist">
+    <li><code>GET /api/v1/picks?sport=NBA</code> returns JSON matching picks-api.php shape</li>
+    <li>CORS preflight from localhost:3000 and picksite.com succeeds</li>
+    <li>React app loads picks without full page reload</li>
+    <li>Member Center “Picks” card respects entitlement lock state</li>
+    <li>Mobile: pick cards stack; ecapper photos responsive</li>
+  </ul>
+
+  <h3>Out of scope (Phase 3)</h3>
+  <p class="sec-note">Rewriting React app in Blade · moving ecappers admin into this repo · grading automation port (unless Marc requests)</p>
+</section>
+
+<section id="order">
+  <h2 class="sec">Suggested build order</h2>
+  <div class="flow">
+    <div class="chips" style="flex-direction:column;align-items:flex-start">
+      <span class="chip ec6">1 · MemberAccessService + migration + MEMBER_ACCESS_ENFORCE flag</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec6">2 · Admin user subscription (1G) — grant Tim access manually</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec6">3 · Entitlements API + member dashboard product cards</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec6">4 · 2 Mins Matrix pilot gate</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec6">5 · Promo admin (MVP then full rules)</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec6">6 · CFB/NFL gates + NFL SU fix + grandfather migration</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec4">Phase 2 · EC4 VIP sync → devexperts</span>
+      <span class="arrow">↓</span>
+      <span class="chip ec7">Phase 3 · Picks API + React (last)</span>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <h2 class="sec">Testing checklist</h2>
+  <ul class="checklist">
+    <li>Guest: 2 Mins capped rows + 9 misc hook; CFB SU visible</li>
+    <li>Logged-in Tim, no plan: preview board; unlock click → /subscriptions?redirect=</li>
+    <li>Admin grants weekly on User Accounts → boards unlock on refresh</li>
+    <li>Admin revokes → gated unlock redirects to subscribe</li>
+    <li>Promo max 3 users: 4th gets limit-reached toast</li>
+    <li>Promo 9:00–12:00 ET: 11:59 OK · 12:01 clear error message</li>
+    <li>MEMBER_ACCESS_ENFORCE=false: legacy login=access until Marc flips</li>
+    <li>Grandfather: existing Users get 30-day weekly on enforce</li>
+    <li>Mobile 320px: member cards stack; admin modals usable; tables scroll</li>
+    <li>iOS Safari: tap targets 44px; no horizontal overflow</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec">Out of scope (Phase 1 only)</h2>
+  <p class="sec-note">Ian DonBest long-polling · real Auth.net in Phase 1 (Phase 2 store) · full 9-x/10-x qualifier bands · VIP admin UI in this repo (Phase 2 sync) · promo A/B analytics · Picks React (Phase 3). See Phase 2 and Phase 3 sections above for their scope.</p>
+</section>
+
+<footer>
+  SportsData Odds · Member Access Ecosystem · docs/member-access-ecosystem.html · Sep 2026
+</footer>
+
+</div>
+</body>
+</html>

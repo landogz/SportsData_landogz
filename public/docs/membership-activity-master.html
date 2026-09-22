@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership Activity Master — Login · Permissions · Levels · Member Page</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0e1626; --panel: #16223a; --panel-2: #1c2b47; --line: #2a3c5e;
+    --text: #eaf0fa; --soft: #9fb0cc; --dim: #7189ab;
+    --accent: #FF6B2C; --good: #2fbf71; --warn: #f5b53d; --bad: #ef5b5b; --new: #a97bff;
+  }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    line-height: 1.55; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+  .hero {
+    background: linear-gradient(180deg, #0b1220 0%, #16223a 100%);
+    border-bottom: 3px solid var(--accent); padding: 28px 16px 24px;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: clamp(22px, 4.4vw, 36px); line-height: 1.15; margin: 6px 0 10px; font-weight: 800; }
+  .lede { color: var(--soft); font-size: clamp(14px, 2.2vw, 16px); max-width: 78ch; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--soft);
+  }
+  .tag.accent { border-color: var(--accent); color: var(--accent); }
+  .tag.good { border-color: var(--good); color: #b9f0d1; }
+  a { color: #7eb6ff; overflow-wrap: anywhere; }
+  a:hover { color: #a8d0ff; }
+  nav.toc {
+    margin: 22px 0 34px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  }
+  nav.toc h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  nav.toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a {
+    display: flex; align-items: center; min-height: 44px;
+    padding: 8px 12px; border-radius: 9px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600;
+  }
+  nav.toc a:active { border-color: var(--accent); }
+  section { margin-bottom: 40px; scroll-margin-top: 16px; }
+  h2.sec {
+    font-size: clamp(18px, 3vw, 24px); font-weight: 800;
+    padding-bottom: 8px; margin-bottom: 6px; border-bottom: 2px solid var(--line);
+  }
+  .sec-note { color: var(--soft); font-size: 14px; margin: 10px 0 18px; max-width: 84ch; }
+  h3 { font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
+  p + p { margin-top: 10px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em; background: #0b1220; border: 1px solid var(--line);
+    padding: 1px 5px; border-radius: 5px; color: #cfe0ff; overflow-wrap: anywhere;
+  }
+  strong { color: #fff; }
+  .grid { display: grid; gap: 14px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .card.p1 { border-left-color: var(--accent); }
+  .card.p2 { border-left-color: var(--warn); }
+  .card.p3 { border-left-color: var(--new); }
+  .card.good { border-left-color: var(--good); }
+  .card .kicker {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 6px;
+  }
+  .card p, .card li { font-size: 13.5px; color: var(--soft); }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card ul li { padding-left: 14px; position: relative; margin-bottom: 5px; }
+  .card ul li::before { content: '—'; position: absolute; left: 0; color: var(--dim); }
+  .flow { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .lane-label {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 7px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: 600;
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .chip.accent { border-color: var(--accent); color: #ffc4a8; }
+  .chip.good { border-color: var(--good); color: #b9f0d1; }
+  .chip.warn { border-color: var(--warn); color: #f7d79a; }
+  .arrow { color: var(--accent); font-size: 16px; margin: 6px 0; font-weight: 700; }
+  .callout {
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+  }
+  .callout.good { border-left-color: var(--good); }
+  .callout.warn { border-left-color: var(--warn); }
+  .callout p { color: var(--soft); font-size: 14px; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+  table {
+    width: 100%; border-collapse: collapse; min-width: 520px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  th, td {
+    text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line);
+    font-size: 13.5px; vertical-align: top;
+  }
+  th {
+    background: var(--panel-2); color: var(--dim); font-size: 11px;
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  td { color: var(--soft); }
+  tr:last-child td { border-bottom: none; }
+  .tier-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .tier {
+    flex: 1 1 140px; min-height: 72px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    font-weight: 800; font-size: 15px; text-align: center;
+  }
+  .links {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .links a {
+    display: flex; align-items: center; min-height: 48px;
+    padding: 12px 14px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+    text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px;
+  }
+  .links a span { display: block; font-size: 12px; color: var(--dim); font-weight: 500; margin-top: 2px; }
+  .checklist { list-style: none; }
+  .checklist li {
+    position: relative; padding: 10px 10px 10px 28px; margin-bottom: 6px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--soft); font-size: 14px;
+  }
+  .checklist li::before {
+    content: ''; position: absolute; left: 10px; top: 16px;
+    width: 10px; height: 10px; border-radius: 3px; border: 2px solid var(--accent);
+  }
+  footer {
+    border-top: 1px solid var(--line); margin-top: 8px; padding-top: 18px;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  }
+  @media (max-width: 767px) {
+    nav.toc ol { flex-direction: column; }
+    nav.toc a { width: 100%; }
+    table { min-width: 0; }
+    .tier { flex: 1 1 100%; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .hero { background: none; border-bottom: 2px solid #000; }
+    nav.toc { display: none; }
+    .card, .flow, .callout, .tier { border-color: #999; background: none; }
+    .lede, .sec-note, td, .card p { color: #222; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">SportsData Odds · Coach / Tim · Sep 2026</div>
+    <h1>Membership Activity Master</h1>
+    <p class="lede">
+      One map of <strong>login → permissions → levels → member page</strong>.
+      Tim plays the live site; Marc adds it to the ecosystem; Tim’s app closes the loop on entitlements.
+    </p>
+    <div class="hero-meta">
+      <span class="tag accent">Login · Permissions</span>
+      <span class="tag">Levels</span>
+      <span class="tag">Member Page</span>
+      <span class="tag good">Share w/ Tim</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Contents">
+  <h2>On this page</h2>
+  <ol>
+    <li><a href="#play">Tim play path</a></li>
+    <li><a href="#login">Login · permissions</a></li>
+    <li><a href="#levels">Levels</a></li>
+    <li><a href="#member">Member pages</a></li>
+    <li><a href="#products">Product gates</a></li>
+    <li><a href="#tim-app">Tim’s app</a></li>
+    <li><a href="#admin">Admin tools</a></li>
+    <li><a href="#docs">Related docs</a></li>
+    <li><a href="#magic">Magic · Coach</a></li>
+  </ol>
+</nav>
+
+<section id="play">
+  <h2 class="sec">Tim play path</h2>
+  <p class="sec-note">Coach provides a <strong>User-privilege</strong> test account (credentials stay out of this file).</p>
+
+  <div class="flow">
+    <div class="lane-label">Live walk</div>
+    <div class="chips">
+      <a class="chip accent" href="https://devexperts.sportsdataodds.com/login" target="_blank" rel="noopener">1 · Login</a>
+      <span class="arrow">→</span>
+      <span class="chip">2 · /member</span>
+      <span class="arrow">→</span>
+      <span class="chip">3 · Subscriptions / Card / Promo</span>
+      <span class="arrow">→</span>
+      <span class="chip good">4 · Boards</span>
+    </div>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card p1">
+      <div class="kicker">Entry</div>
+      <ul>
+        <li><a href="https://devexperts.sportsdataodds.com/login" target="_blank" rel="noopener">devexperts.sportsdataodds.com/login</a></li>
+        <li>Must be <code>privilege = User</code> (not Admin)</li>
+        <li>After login → public home; open <code>/member</code> for Member Center</li>
+      </ul>
+    </div>
+    <div class="card good">
+      <div class="kicker">What to click</div>
+      <ul>
+        <li><code>/member</code> — dashboard, plan, tokens, product locks</li>
+        <li><code>/subscriptions</code> · <code>/memberships</code> · <code>/promo</code> · <code>/token</code></li>
+        <li>Boards: <code>/2mins-matrix</code> · <code>/2mins-complex</code> · CFB / NFL · MLB</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <p><strong>Live note:</strong> <code>MEMBER_ACCESS_ENFORCE</code> defaults <strong>false</strong>. While off, any logged-in user keeps legacy full-board access (login ≈ access). Paid locks show correctly after Coach flips enforce — see Phase 1 companion.</p>
+  </div>
+</section>
+
+<section id="login">
+  <h2 class="sec">Login · permissions</h2>
+  <p class="sec-note">Session cookie auth. Post-login redirect uses <strong>privilege only</strong> — not <code>permission_level</code>.</p>
+
+  <div class="flow">
+    <div class="lane-label">Flow</div>
+    <div class="chips">
+      <span class="chip">GET /login</span>
+      <span class="arrow">→</span>
+      <span class="chip">POST /authenticate</span>
+      <span class="arrow">→</span>
+      <span class="chip warn">privilege?</span>
+    </div>
+    <div class="chips" style="margin-top:10px">
+      <span class="chip good">User → /home · Member Center</span>
+      <span class="chip accent">Admin → /dashboard</span>
+    </div>
+  </div>
+
+  <div class="table-scroll" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Piece</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>privilege</code></td><td><code>User</code> = member lane. Anything else = admin. Registration always creates <code>User</code>.</td></tr>
+        <tr><td><code>RedirectMemberFromAdmin</code></td><td>User hitting admin URLs → redirect <code>/member</code> (JSON 403).</td></tr>
+        <tr><td><code>EnsureAdmin</code></td><td>Admin middleware on <code>/dashboard</code> and admin tools.</td></tr>
+        <tr><td>Remember me</td><td>Optional 30-day session cookie.</td></tr>
+        <tr><td>Membership “key”</td><td>Laravel session + DB fields. No separate membership token cookie (CFB master language is aspirational).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="levels">
+  <h2 class="sec">Levels</h2>
+  <p class="sec-note">Two axes: <strong>who you are</strong> (privilege) and <strong>what you unlock</strong> (access / plan).</p>
+
+  <div class="tier-row">
+    <div class="tier">Guest<br><span style="color:var(--dim);font-weight:400;font-size:12px">Free slices</span></div>
+    <div class="tier">Member<br><span style="color:var(--dim);font-weight:400;font-size:12px">Logged in, unpaid*</span></div>
+    <div class="tier">Paid<br><span style="color:var(--dim);font-weight:400;font-size:12px">Active plan / level 1</span></div>
+    <div class="tier">Admin<br><span style="color:var(--dim);font-weight:400;font-size:12px">Bypass all gates</span></div>
+  </div>
+  <p class="sec-note">*When enforce is off, logged-in “member” still sees paid boards (legacy).</p>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Axis</th><th>Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>privilege</strong></td><td><code>User</code> vs Admin</td><td>Member Center vs Admin chrome</td></tr>
+        <tr><td><strong>accessLevel()</strong></td><td><code>guest</code> · <code>member</code> · <code>paid</code> · <code>admin</code></td><td><code>MemberAccessService</code></td></tr>
+        <tr><td><strong>permission_level</strong></td><td><code>0</code> free · <code>1</code> paid</td><td>Synced on grant / revoke</td></tr>
+        <tr><td><strong>Plans</strong></td><td><code>early</code> $3 · <code>daily</code> $5 · <code>weekly</code> $15</td><td><code>config/member_center.php</code></td></tr>
+        <tr><td><strong>entitled_sports</strong></td><td>JSON or <code>null</code></td><td>Early = one sport; daily/weekly = all</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Single grant path</h3>
+  <div class="chips">
+    <span class="chip">Subscribe API</span>
+    <span class="chip">Promo redeem</span>
+    <span class="chip">Admin grant</span>
+    <span class="arrow">→</span>
+    <span class="chip good">MemberCenterService::grantSubscription()</span>
+  </div>
+  <p class="sec-note" style="margin-top:10px">Sets <code>subscription_plan</code>, <code>subscription_expires_at</code>, <code>permission_level</code>, <code>entitled_sports</code>.</p>
+</section>
+
+<section id="member">
+  <h2 class="sec">Member pages</h2>
+  <p class="sec-note">Auth-required Member Center. SPA actions via Axios + Swal toast (<code>public/js/modules/member-center/app.js</code>).</p>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Route</th><th>Job</th></tr></thead>
+      <tbody>
+        <tr><td><code>/member</code></td><td>Dashboard — plan, tokens, product cards, quick links</td></tr>
+        <tr><td><code>/subscriptions</code></td><td>Gateway plans (early / daily / weekly)</td></tr>
+        <tr><td><code>/memberships</code></td><td>Membership Card</td></tr>
+        <tr><td><code>/orders</code></td><td>Order history</td></tr>
+        <tr><td><code>/promo</code></td><td>Redeem promo (EARLY3 · WEEK15 · WELCOME + DB codes)</td></tr>
+        <tr><td><code>/token</code></td><td>Token packs</td></tr>
+        <tr><td><code>/memberprofile</code></td><td>Profile / password</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Member Center APIs (session auth today)</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>GET</td><td><code>/api/v1/member-center/entitlements</code></td><td>Plan, expiry, products locked + CTA</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/member-center/subscribe</code></td><td>Activate plan (+ sport for early)</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/member-center/tokens</code></td><td>Buy token pack</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/member-center/promo</code></td><td>Redeem promo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sec-note">These routes live in <code>routes/web.php</code> with session <code>auth</code> (same-origin SPA). Not Sanctum bearer tokens yet.</p>
+</section>
+
+<section id="products">
+  <h2 class="sec">Product gates</h2>
+  <p class="sec-note">Registry: <code>config/member_access.php</code>. Marc terms on boards: <strong>ATS · OU · SU</strong>.</p>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Product</th><th>Route</th><th>Gate</th><th>Free slice</th></tr></thead>
+      <tbody>
+        <tr><td>2 Mins Matrix</td><td><code>/2mins-matrix</code></td><td>paid</td><td>Guest preview + Misc hook</td></tr>
+        <tr><td>2 Mins Complex</td><td><code>/2mins-complex</code></td><td>paid</td><td>Guest preview</td></tr>
+        <tr><td>CFB Playoffs 2026</td><td><code>/cfbplayoffs2026</code></td><td>column</td><td>SU only</td></tr>
+        <tr><td>NFL Touchdown 2026</td><td><code>/nfltouchdown2026</code></td><td>column</td><td>SU only</td></tr>
+        <tr><td>MLB 2026</td><td><code>/mlb2026</code></td><td>soft</td><td>Public; inline lock (enforce later)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="tim-app">
+  <h2 class="sec">Full circle with Tim’s app</h2>
+  <p class="sec-note">Handshake map for DevExperts / VIP — what exists today vs Phase 2.</p>
+
+  <div class="grid two">
+    <div class="card good">
+      <div class="kicker">Today (Phase 1)</div>
+      <ul>
+        <li><code>entitlementsPayload()</code> — mobile-ready JSON shape</li>
+        <li>Coach can grant Tim manually on <code>/users</code></li>
+        <li>Same-origin session APIs work for web Member Center</li>
+        <li><code>User</code> model has Sanctum <code>HasApiTokens</code> scaffold</li>
+      </ul>
+    </div>
+    <div class="card p3">
+      <div class="kicker">Phase 2 (not coded yet)</div>
+      <ul>
+        <li>EC4 store + DevExperts VIP assignment sync</li>
+        <li>Sanctum / bearer auth for Tim’s native app</li>
+        <li>Webhook / artisan VIP sync into EC6 <code>users</code></li>
+        <li>Picks React = Phase 3 (last)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <p><strong>Contract to share with Tim:</strong> consume <code>GET /api/v1/member-center/entitlements</code> once token auth lands — plan, expiry, <code>permission_level</code>, each product <code>locked</code> + CTA. Until then, play the web Member Center and Coach-granted accounts.</p>
+  </div>
+</section>
+
+<section id="admin">
+  <h2 class="sec">Admin tools (Coach)</h2>
+  <div class="grid three">
+    <div class="card p1">
+      <div class="kicker">User Accounts</div>
+      <p><code>/users</code> — grant / extend / revoke, plan, expiry, <code>permission_level</code>, entitled sport. Audit: <code>users_subscription_audit</code>.</p>
+    </div>
+    <div class="card p2">
+      <div class="kicker">Promo Codes</div>
+      <p><code>/member-promo-codes</code> — DB CRUD. Seeds / fallbacks: EARLY3, WEEK15, WELCOME.</p>
+    </div>
+    <div class="card good">
+      <div class="kicker">Grace</div>
+      <p><code>php artisan member-access:grant-grace --days=30</code> before flipping enforce.</p>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <h2 class="sec">Related docs (ecosystem)</h2>
+  <p class="sec-note">This master is the Coach/Tim activity map. Engineering companions stay linked below.</p>
+  <div class="links">
+    <a href="./member-access-ecosystem.html">
+      Member Access Ecosystem (HTML)
+      <span>Phase 1–3 build plan · VIP · Picks</span>
+    </a>
+    <a href="./member-access-ecosystem.md">
+      Member Access Ecosystem (MD)
+      <span>Phase 1 spine · APIs · enforce checklist</span>
+    </a>
+    <a href="./CFB_NFL_2026_Master.md">
+      CFB / NFL 2026 Master
+      <span>Two-tier access · SU free · ATS / OU paid</span>
+    </a>
+    <a href="./starshiip-job-jar.md">
+      Starshiip · Job Jar
+      <span>Coach / Magic / Claude lanes</span>
+    </a>
+    <a href="./4D_Sports_Analyzer_Master_Spec.md">
+      4D Sports Analyzer Master
+      <span>Free / Member / Premium dove filters</span>
+    </a>
+    <a href="./mlb2026-matrix-v2.0.md">
+      MLB 2026 Matrix v2.0
+      <span>Soft-gate board · $Moves</span>
+    </a>
+    <a href="./plasma-views-master.html">
+      Plasma Views Master
+      <span>Related board chrome master</span>
+    </a>
+    <a href="./membership-activity-master.md">
+      This master (MD pointer)
+      <span>Short index for Cursor / CLAUDE.md</span>
+    </a>
+  </div>
+</section>
+
+<section id="magic">
+  <h2 class="sec">Magic — play to Coach</h2>
+  <ul class="checklist">
+    <li>Create Tim a <code>User</code> account on DevExperts; grant weekly (or EARLY3) from <code>/users</code>.</li>
+    <li>Send Tim this HTML + the login URL so he can walk Member Center ↔ boards.</li>
+    <li>Decide when to flip <code>MEMBER_ACCESS_ENFORCE=true</code> (run grace first) — see Phase 1 companion.</li>
+  </ul>
+</section>
+
+<footer>
+  SportsData Odds · Membership Activity Master · docs/membership-activity-master.html · Sep 2026 · Share w/ Tim
+</footer>
+
+</div>
+</body>
+</html>
