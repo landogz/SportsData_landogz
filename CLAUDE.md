@@ -77,3 +77,22 @@ A card should answer in ~3s: edge/even → key rhythm live? → where do they co
 - Lobby: `/romper-lobby`
 - Marquee photos admin: `/romper-lobby-marquee-photos` (Settings → Marquee Photos)
 - Marquee risk/return modal on `/romper-marquee`
+
+## Membership Activity (login · permissions · levels · member page)
+
+- **Master (share w/ Tim):** `docs/membership-activity-master.html` · pointer `docs/membership-activity-master.md`
+- **Play path:** `https://devexperts.sportsdataodds.com/login` → `/member` (User privilege)
+- **Phase 1 engineering:** `docs/member-access-ecosystem.md` · build plan `docs/member-access-ecosystem.html`
+- **Admin:** `/member` · `/users` (grant/revoke) · `/member-promo-codes` · API `/api/v1/member-center/*`
+- **Enforce:** `MEMBER_ACCESS_ENFORCE` (default `false` = legacy login≈access until Coach flips)
+- Tim’s app / VIP / Sanctum bearer = Phase 2 (handshake in the master HTML)
+
+## Starshiip · Job Jar
+
+- **Master OS:** `docs/starshiip-job-jar.md`
+- **Admin:** `/starshiip-job-jar` · API `/api/v1/job-jar/*`
+- **Coach** = Marc · **Magic** = builder · **Claude** = define tickets + encourage (never yell) + Magic briefs
+- Lanes: **Daily (MJR)** · **Active** · **Wish List** · priority **1–5** · definition · goals · dates · input vs **$Money**
+- Marc manages 2 Mins MLB daily items through **2026-09-30**; weekly 2 Mins feed is the operating example
+- Prefer Marc terms (**ATS · OU · SU**); Us help Them (visitors / pilots)
+- AI chat: Anthropic (`ANTHROPIC_API_KEY`); Cursor Agents = Phase 2

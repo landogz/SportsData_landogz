@@ -34,6 +34,8 @@ The "2025 Results" panel on each team card serves as the **page-level mode selec
 
 ## TWO-TIER ACCESS / MEMBER CENTER PERMISSION SYSTEM
 
+**Activity master (login · permissions · levels · member page):** [membership-activity-master.html](./membership-activity-master.html) · Phase 1 engineering: [member-access-ecosystem.md](./member-access-ecosystem.md)
+
 ### Free View (Public)
 - Schedule shell visible — teams, dates, game times
 - Static data only — no ATS lines, no tendency data, no results

@@ -2,6 +2,8 @@
 
 Companion to [member-access-ecosystem.html](./member-access-ecosystem.html). Phase 1 ships behind `MEMBER_ACCESS_ENFORCE=false` until Marc approves the flip.
 
+**Coach / Tim activity master:** [membership-activity-master.html](./membership-activity-master.html) · [membership-activity-master.md](./membership-activity-master.md) — login · permissions · levels · member page.
+
 ## Environment
 
 ```env
