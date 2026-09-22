@@ -231,6 +231,12 @@ color: black;
     width: 80px;
     padding: 20px;
   }
+  .page-image2[src*="CFB_Helmets"] {
+    width: 64px;
+    max-height: 56px;
+    padding: 12px 16px;
+    object-fit: contain;
+  }
   .page-container07 {
     width: 40%;
     height: 100%;
@@ -373,6 +379,12 @@ color: black;
   .page-image2 {
     width: 50px;
     padding: 7px;
+  }
+  .page-image2[src*="CFB_Helmets"] {
+    width: 44px;
+    max-height: 40px;
+    padding: 6px 8px;
+    object-fit: contain;
   }
   .page-container07 {
     width: 40%;
@@ -790,6 +802,12 @@ color: black;
 .desktop-image1 {
   width: 35px;
   object-fit: cover;
+}
+.desktop-image1[src*="CFB_Helmets"],
+.page-image2[src*="CFB_Helmets"] {
+  object-fit: contain;
+  height: auto;
+  max-height: 40px;
 }
 .desktop-text15 {
   font-size: 14px;

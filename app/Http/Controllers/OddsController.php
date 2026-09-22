@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 
 
 use Carbon\Carbon;
+use App\Services\CfbHelmet\CfbHelmetService;
 use App\Services\WnbaTeamService;
 
 class OddsController extends Controller
@@ -56,6 +57,7 @@ class OddsController extends Controller
         $odd_arr = array();
         $odds = $this->getCompleteOddsDetails($league_id = $league_id, $sport_id = $sport_id, $sportsbook_id = $sportsbook_id, $default);
         $wnbaTeamService = app(WnbaTeamService::class);
+        $cfbHelmetService = app(CfbHelmetService::class);
 
         // Loop Odds details
         foreach( $odds as $odd):
@@ -66,6 +68,17 @@ class OddsController extends Controller
                 $wnbaLogo = $wnbaTeamService->logoPathForTeamName($odd->team_name ?? '');
                 if ($wnbaLogo !== null) {
                     $odd['logo'] = $wnbaLogo;
+                }
+            }
+            // NCAAF/CFB (league_id 2): show helmets from CFB_Helmets when mapped.
+            if ((int) $odd->league_id === 2) {
+                $helmet = $cfbHelmetService->pathForOddsTeam(
+                    isset($odd->team_id) ? (int) $odd->team_id : null,
+                    $odd->team_name ?? null,
+                    $odd->team_abbreviation ?? null
+                );
+                if ($helmet !== null) {
+                    $odd['logo'] = $helmet;
                 }
             }
             // Added event date formatted for display
