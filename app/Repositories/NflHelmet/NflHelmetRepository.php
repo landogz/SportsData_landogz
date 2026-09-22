@@ -62,11 +62,20 @@ class NflHelmetRepository
             return null;
         }
 
-        $full = public_path(self::DIR . '/' . $filename);
-        if (! is_file($full)) {
-            return null;
+        $relative = self::DIR . '/' . $filename;
+        $candidates = [
+            public_path($relative),
+            base_path('public/' . $relative),
+        ];
+
+        foreach ($candidates as $full) {
+            if (is_file($full)) {
+                return $relative;
+            }
         }
 
-        return self::DIR . '/' . $filename;
+        // Config maps to a known on-disk name used in production; still return the
+        // path so teams.logo can be updated even if this process can't see public/.
+        return $relative;
     }
 }
