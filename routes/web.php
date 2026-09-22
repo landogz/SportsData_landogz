@@ -35,7 +35,19 @@ use App\Http\Controllers\Bobo\BoboController;
 use App\Http\Controllers\Wnba4CoreController;
 use App\Http\Controllers\Wnba4CoreAdminController;
 use App\Http\Controllers\Api\WnbaRawGameController;
+use App\Http\Controllers\Docs\DocsPageController;
 
+
+/*
+|--------------------------------------------------------------------------
+| Public docs masters (Coach / Tim share links)
+|--------------------------------------------------------------------------
+| Serves whitelist HTML from public/docs or docs/ so live URLs work even when
+| static deploy misses public/docs.
+*/
+Route::get("/docs/{slug}", [DocsPageController::class, "show"])
+    ->where("slug", "[A-Za-z0-9._-]+")
+    ->name("docs.show");
 
 /*
 |--------------------------------------------------------------------------
