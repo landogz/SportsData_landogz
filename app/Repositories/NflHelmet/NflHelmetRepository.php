@@ -20,11 +20,25 @@ class NflHelmetRepository
 
     public function filenameFromNameOrAbbr(?string $teamName, ?string $abbr = null): ?string
     {
+        $aliases = config('nfl_helmets.name_aliases', []);
+        $candidates = [];
+
         $name = strtolower(trim((string) $teamName));
         if ($name !== '') {
-            $aliases = config('nfl_helmets.name_aliases', []);
-            if (isset($aliases[$name]) && is_string($aliases[$name])) {
-                return $aliases[$name];
+            $candidates[] = $name;
+            // "Atlanta Falcons" → also try "atlanta" and "falcons"
+            $parts = preg_split('/\s+/', $name) ?: [];
+            if (count($parts) >= 2) {
+                $candidates[] = $parts[0];
+                $candidates[] = $parts[count($parts) - 1];
+                // "New York Jets" / "LA Rams" / "Green Bay Packers"
+                $candidates[] = implode(' ', array_slice($parts, 0, -1));
+            }
+        }
+
+        foreach (array_unique($candidates) as $candidate) {
+            if (isset($aliases[$candidate]) && is_string($aliases[$candidate])) {
+                return $aliases[$candidate];
             }
         }
 
