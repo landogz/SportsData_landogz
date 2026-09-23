@@ -707,7 +707,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
-@include('pages._series_slider', ['games' => $games ?? []])
+@include('pages._series_slider', ['games' => $games ?? [], 'accent' => '#5E0009'])
 </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-missouristate"  style="margin-top:10px;">
@@ -851,6 +851,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
+    'accent'          => '#5E0009',
 ])
 </div>
 

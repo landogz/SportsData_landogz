@@ -734,7 +734,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
-@include('pages._series_slider', ['games' => $games ?? []])
+@include('pages._series_slider', ['games' => $games ?? [], 'accent' => '#CE181E'])
 </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-louisiana"  style="margin-top:10px;">

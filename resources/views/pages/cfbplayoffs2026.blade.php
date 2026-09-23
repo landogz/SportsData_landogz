@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-47">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=cfb-hero-48">
 
 <style>
     .sports-data-header {
@@ -1232,6 +1232,146 @@
       background:rgba(158,126,56,0.12);
       font-weight:700;
     }
+
+    /* Series .gt-pager outline inherits team accent (all conferences) */
+    [data-cfb-team-card="AIR-FORCE"] { --gt-accent: #003087; }
+    [data-cfb-team-card="AKRON"] { --gt-accent: #041E42; }
+    [data-cfb-team-card="ALABAMA"] { --gt-accent: #9F1C34; }
+    [data-cfb-team-card="APPALACHIAN-ST"] { --gt-accent: #FFCC00; }
+    [data-cfb-team-card="ARIZONA"] { --gt-accent: #CC0033; }
+    [data-cfb-team-card="ARIZONA-STATE"] { --gt-accent: #FEC559; }
+    [data-cfb-team-card="ARKANSAS"] { --gt-accent: #9D2235; }
+    [data-cfb-team-card="ARKANSAS-ST"] { --gt-accent: #CC092F; }
+    [data-cfb-team-card="ARMY"] { --gt-accent: #D4BF91; }
+    [data-cfb-team-card="AUBURN"] { --gt-accent: #0C2340; }
+    [data-cfb-team-card="BALL-ST"] { --gt-accent: #BA0C2F; }
+    [data-cfb-team-card="BAYLOR"] { --gt-accent: #154734; }
+    [data-cfb-team-card="BOISE-ST"] { --gt-accent: #D64309; }
+    [data-cfb-team-card="BOSTON-COLLEGE"] { --gt-accent: #98002E; }
+    [data-cfb-team-card="BOWLING-GREEN"] { --gt-accent: #FE5000; }
+    [data-cfb-team-card="BUFFALO"] { --gt-accent: #005BBB; }
+    [data-cfb-team-card="BYU"] { --gt-accent: #002D65; }
+    [data-cfb-team-card="CALIFORNIA"] { --gt-accent: #003262; }
+    [data-cfb-team-card="CENTRAL-MICHIGAN"] { --gt-accent: #6A0032; }
+    [data-cfb-team-card="CHARLOTTE"] { --gt-accent: #046A38; }
+    [data-cfb-team-card="CINCINNATI"] { --gt-accent: #E00122; }
+    [data-cfb-team-card="CLEMSON"] { --gt-accent: #34297B; }
+    [data-cfb-team-card="COASTAL-CAROLINA"] { --gt-accent: #006F71; }
+    [data-cfb-team-card="COLORADO"] { --gt-accent: #CFB87C; }
+    [data-cfb-team-card="COLORADO-ST"] { --gt-accent: #1E4D2B; }
+    [data-cfb-team-card="DELAWARE"] { --gt-accent: #00539F; }
+    [data-cfb-team-card="DUKE"] { --gt-accent: #003087; }
+    [data-cfb-team-card="EAST-CAROLINA"] { --gt-accent: #592A8A; }
+    [data-cfb-team-card="EASTERN-MICHIGAN"] { --gt-accent: #006633; }
+    [data-cfb-team-card="FIU"] { --gt-accent: #081E3F; }
+    [data-cfb-team-card="FLORIDA-ATLANTIC"] { --gt-accent: #003366; }
+    [data-cfb-team-card="FLORIDA-STATE"] { --gt-accent: #782F40; }
+    [data-cfb-team-card="FLORIDA1"] { --gt-accent: #0021A5; }
+    [data-cfb-team-card="FRESNO-ST"] { --gt-accent: #DB0032; }
+    [data-cfb-team-card="GEORGIA"] { --gt-accent: #CD1735; }
+    [data-cfb-team-card="GEORGIA-SOUTHERN"] { --gt-accent: #011E41; }
+    [data-cfb-team-card="GEORGIA-ST"] { --gt-accent: #0039A6; }
+    [data-cfb-team-card="GEORGIA-TECH"] { --gt-accent: #003057; }
+    [data-cfb-team-card="HAWAII"] { --gt-accent: #024731; }
+    [data-cfb-team-card="HOUSTON"] { --gt-accent: #C8102E; }
+    [data-cfb-team-card="ILLINOIS"] { --gt-accent: #003876; }
+    [data-cfb-team-card="INDIANA"] { --gt-accent: #990000; }
+    [data-cfb-team-card="IOWA"] { --gt-accent: #030919; }
+    [data-cfb-team-card="IOWA-STATE"] { --gt-accent: #C8102E; }
+    [data-cfb-team-card="JACKSONVILLE-STATE"] { --gt-accent: #CC0000; }
+    [data-cfb-team-card="JAMES-MADISON"] { --gt-accent: #450084; }
+    [data-cfb-team-card="KANSAS"] { --gt-accent: #0051BA; }
+    [data-cfb-team-card="KANSAS-ST"] { --gt-accent: #4F2683; }
+    [data-cfb-team-card="KENNESAW-STATE"] { --gt-accent: #FDBB30; }
+    [data-cfb-team-card="KENT-ST"] { --gt-accent: #002664; }
+    [data-cfb-team-card="KENTUCKY"] { --gt-accent: #0033A0; }
+    [data-cfb-team-card="LIBERTY"] { --gt-accent: #002D62; }
+    [data-cfb-team-card="LOUISIANA"] { --gt-accent: #CE181E; }
+    [data-cfb-team-card="LOUISIANA-TECH"] { --gt-accent: #E31C3D; }
+    [data-cfb-team-card="LOUISVILLE"] { --gt-accent: #C8102E; }
+    [data-cfb-team-card="LSU"] { --gt-accent: #461D7C; }
+    [data-cfb-team-card="MARSHALL"] { --gt-accent: #00B140; }
+    [data-cfb-team-card="MARYLAND"] { --gt-accent: #E03A3E; }
+    [data-cfb-team-card="MEMPHIS"] { --gt-accent: #F8992E; }
+    [data-cfb-team-card="MIAMI"] { --gt-accent: #00502F; }
+    [data-cfb-team-card="MIAMI-OH"] { --gt-accent: #C41230; }
+    [data-cfb-team-card="MICHIGAN"] { --gt-accent: #002E5E; }
+    [data-cfb-team-card="MICHIGAN-STATE"] { --gt-accent: #18453B; }
+    [data-cfb-team-card="MIDDLE-TENNESSEE"] { --gt-accent: #0066CC; }
+    [data-cfb-team-card="MINNESOTA"] { --gt-accent: #7A0019; }
+    [data-cfb-team-card="MISSISSIPPI-STATE"] { --gt-accent: #5D1725; }
+    [data-cfb-team-card="MISSOURI"] { --gt-accent: #F1B82D; }
+    [data-cfb-team-card="MISSOURI-STATE"] { --gt-accent: #5E0009; }
+    [data-cfb-team-card="NAVY"] { --gt-accent: #00205B; }
+    [data-cfb-team-card="NC-STATE"] { --gt-accent: #CC0000; }
+    [data-cfb-team-card="NEBRASKA"] { --gt-accent: #E41C38; }
+    [data-cfb-team-card="NEVADA"] { --gt-accent: #003366; }
+    [data-cfb-team-card="NEW-MEXICO"] { --gt-accent: #BA0C2F; }
+    [data-cfb-team-card="NEW-MEXICO-STATE"] { --gt-accent: #891216; }
+    [data-cfb-team-card="NORTH-CAROLINA"] { --gt-accent: #7BAFD4; }
+    [data-cfb-team-card="NORTH-DAKOTA-ST"] { --gt-accent: #FFC72C; }
+    [data-cfb-team-card="NORTH-TEXAS"] { --gt-accent: #00853E; }
+    [data-cfb-team-card="NORTHERN-ILLINOIS"] { --gt-accent: #BA0C2F; }
+    [data-cfb-team-card="NORTHWESTERN"] { --gt-accent: #4E2A84; }
+    [data-cfb-team-card="NOTRE-DAME"] { --gt-accent: #001641; }
+    [data-cfb-team-card="OHIO"] { --gt-accent: #00694E; }
+    [data-cfb-team-card="OHIO-STATE"] { --gt-accent: #CD1446; }
+    [data-cfb-team-card="OKLAHOMA"] { --gt-accent: #841617; }
+    [data-cfb-team-card="OKLAHOMA-ST"] { --gt-accent: #FF7300; }
+    [data-cfb-team-card="OLD-DOMINION"] { --gt-accent: #003057; }
+    [data-cfb-team-card="OLE-MISS"] { --gt-accent: #CE1126; }
+    [data-cfb-team-card="OREGON"] { --gt-accent: #104735; }
+    [data-cfb-team-card="OREGON-ST"] { --gt-accent: #DC4405; }
+    [data-cfb-team-card="PENN-ST"] { --gt-accent: #00325B; }
+    [data-cfb-team-card="PITTSBURGH"] { --gt-accent: #003594; }
+    [data-cfb-team-card="PURDUE"] { --gt-accent: #CEB888; }
+    [data-cfb-team-card="RICE"] { --gt-accent: #00205B; }
+    [data-cfb-team-card="RUTGERS"] { --gt-accent: #CC0033; }
+    [data-cfb-team-card="SACRAMENTO-STATE"] { --gt-accent: #043927; }
+    [data-cfb-team-card="SAM-HOUSTON"] { --gt-accent: #F47321; }
+    [data-cfb-team-card="SAN-DIEGO-ST"] { --gt-accent: #A6192E; }
+    [data-cfb-team-card="SAN-JOSE-ST"] { --gt-accent: #E5A823; }
+    [data-cfb-team-card="SMU"] { --gt-accent: #005FAF; }
+    [data-cfb-team-card="SOUTH-ALABAMA"] { --gt-accent: #00205B; }
+    [data-cfb-team-card="SOUTH-CAROLINA"] { --gt-accent: #73000A; }
+    [data-cfb-team-card="SOUTH-FLORIDA"] { --gt-accent: #006747; }
+    [data-cfb-team-card="SOUTHERN-MISS"] { --gt-accent: #FFAA3C; }
+    [data-cfb-team-card="STANFORD"] { --gt-accent: #8C1515; }
+    [data-cfb-team-card="SYRACUSE"] { --gt-accent: #F76900; }
+    [data-cfb-team-card="TCU"] { --gt-accent: #4D1979; }
+    [data-cfb-team-card="TEMPLE"] { --gt-accent: #9D2235; }
+    [data-cfb-team-card="TENNESSEE"] { --gt-accent: #FF8200; }
+    [data-cfb-team-card="TEXAS"] { --gt-accent: #BF5700; }
+    [data-cfb-team-card="TEXAS-A-M"] { --gt-accent: #500000; }
+    [data-cfb-team-card="TEXAS-ST"] { --gt-accent: #501214; }
+    [data-cfb-team-card="TEXAS-TECH"] { --gt-accent: #000000; }
+    [data-cfb-team-card="TOLEDO"] { --gt-accent: #15397F; }
+    [data-cfb-team-card="TROY"] { --gt-accent: #8B2332; }
+    [data-cfb-team-card="TULANE"] { --gt-accent: #006747; }
+    [data-cfb-team-card="TULSA"] { --gt-accent: #002D72; }
+    [data-cfb-team-card="UAB"] { --gt-accent: #1E6B52; }
+    [data-cfb-team-card="UCF"] { --gt-accent: #BA9B37; }
+    [data-cfb-team-card="UCLA"] { --gt-accent: #2D68C4; }
+    [data-cfb-team-card="UCONN"] { --gt-accent: #000E2F; }
+    [data-cfb-team-card="ULM"] { --gt-accent: #8B0015; }
+    [data-cfb-team-card="UMASS"] { --gt-accent: #881C1C; }
+    [data-cfb-team-card="UNLV"] { --gt-accent: #CF0A2C; }
+    [data-cfb-team-card="USC"] { --gt-accent: #A90432; }
+    [data-cfb-team-card="UTAH"] { --gt-accent: #CC0000; }
+    [data-cfb-team-card="UTAH-ST"] { --gt-accent: #0F2439; }
+    [data-cfb-team-card="UTEP"] { --gt-accent: #FF8200; }
+    [data-cfb-team-card="UTSA"] { --gt-accent: #0C2340; }
+    [data-cfb-team-card="VANDERBILT"] { --gt-accent: #866D4B; }
+    [data-cfb-team-card="VIRGINIA"] { --gt-accent: #232D4B; }
+    [data-cfb-team-card="VIRGINIA-TECH"] { --gt-accent: #630031; }
+    [data-cfb-team-card="WAKE-FOREST"] { --gt-accent: #9E7E38; }
+    [data-cfb-team-card="WASHINGTON"] { --gt-accent: #4B2E83; }
+    [data-cfb-team-card="WASHINGTON-ST"] { --gt-accent: #981E32; }
+    [data-cfb-team-card="WEST-VIRGINIA"] { --gt-accent: #002855; }
+    [data-cfb-team-card="WESTERN-KENTUCKY"] { --gt-accent: #C60C30; }
+    [data-cfb-team-card="WESTERN-MICHIGAN"] { --gt-accent: #6C4023; }
+    [data-cfb-team-card="WISCONSIN"] { --gt-accent: #C5050C; }
+    [data-cfb-team-card="WYOMING"] { --gt-accent: #492F24; }
 
     /* Mobile + Apple: tap-friendly mode tabs + no hover-only cues */
     @media (max-width: 767px) {

@@ -742,7 +742,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         </tbody>
     </table>
-@include('pages._series_slider', ['games' => $games ?? []])
+@include('pages._series_slider', ['games' => $games ?? [], 'accent' => '#9F1C34'])
 </div>
     
 
