@@ -7,6 +7,7 @@
     Optional:
       $seriesPageSize (default 3)
       $seriesTitle    (default 'Series')
+      $accent         team color for pager outline / chevrons (e.g. '#BF5700')
       $rvngPos        'last' (default, CFB — RVNG is the last column) or
                       'second' (NFL — RVNG sits right after Site/Foe, matching
                       the NFL game-log table above it).
@@ -17,10 +18,12 @@
     $seriesTitle    = $seriesTitle ?? 'Series';
     $rvngPos        = $rvngPos ?? 'last';
     $rvngSecond     = $rvngPos === 'second';
+    $accent         = $accent ?? null;
 @endphp
 
 @if(count($seriesRows) > 0)
-<div class="gt-wrap gt-on-schedule gt-series {{ $rvngSecond ? 'gt-series--rvng2' : '' }}">
+<div class="gt-wrap gt-on-schedule gt-series {{ $rvngSecond ? 'gt-series--rvng2' : '' }}"
+     @if($accent) style="--gt-accent: {{ $accent }};" @endif>
     <div class="gt-body">
         <div class="gt-panel is-active" data-gt-panel="series" role="tabpanel" aria-label="{{ $seriesTitle }}">
             <div style="overflow-x:auto;">

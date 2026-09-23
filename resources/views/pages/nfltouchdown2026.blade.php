@@ -1,6 +1,6 @@
 ﻿@extends('layouts.default')
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=nfl-div-hero-4">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v=nfl-div-hero-5">
 <style>
     .sports-data-header {
         background-image: url('{{ asset("img/helmets/backgroundWithLogo.png") }}');
@@ -733,6 +733,41 @@
     [data-nfl-team-card="SEATTLE-SEAHAWKS"][data-nfl-card-mode="ou"] .nfl-col-ou{
       background:rgba(0,34,68,.16);
     }
+
+    /* Series .gt-pager outline inherits team accent (Marc thin outline) */
+    [data-nfl-team-card="DALLAS-COWBOYS"] { --gt-accent: #003594; }
+    [data-nfl-team-card="NY-GIANTS"] { --gt-accent: #0B2265; }
+    [data-nfl-team-card="PHILADELPHIA-EAGLES"] { --gt-accent: #004C54; }
+    [data-nfl-team-card="WASHINGTON-COMMANDERS"] { --gt-accent: #5A1414; }
+    [data-nfl-team-card="CHICAGO-BEARS"] { --gt-accent: #0B162A; }
+    [data-nfl-team-card="DETROIT-LIONS"] { --gt-accent: #0076B6; }
+    [data-nfl-team-card="GREEN-BAY-PACKERS"] { --gt-accent: #203731; }
+    [data-nfl-team-card="MINNESOTA-VIKINGS"] { --gt-accent: #4F2683; }
+    [data-nfl-team-card="BUFFALO-BILLS"] { --gt-accent: #00338D; }
+    [data-nfl-team-card="MIAMI-DOLPHINS"] { --gt-accent: #008E97; }
+    [data-nfl-team-card="NEW-ENGLAND-PATRIOTS"] { --gt-accent: #002244; }
+    [data-nfl-team-card="NEW-YORK-JETS"] { --gt-accent: #125740; }
+    [data-nfl-team-card="BALTIMORE-RAVENS"] { --gt-accent: #241773; }
+    [data-nfl-team-card="CINCINNATI-BENGALS"] { --gt-accent: #FB4F14; }
+    [data-nfl-team-card="CLEVELAND-BROWNS"] { --gt-accent: #311D00; }
+    [data-nfl-team-card="PITTSBURGH-STEELERS"] { --gt-accent: #000000; }
+    [data-nfl-team-card="HOUSTON-TEXANS"] { --gt-accent: #03202F; }
+    [data-nfl-team-card="INDIANAPOLIS-COLTS"] { --gt-accent: #002C5F; }
+    [data-nfl-team-card="JACKSONVILLE-JAGUARS"] { --gt-accent: #006778; }
+    [data-nfl-team-card="TENNESSEE-TITANS"] { --gt-accent: #0C2340; }
+    [data-nfl-team-card="DENVER-BRONCOS"] { --gt-accent: #FB4F14; }
+    [data-nfl-team-card="KANSAS-CITY-CHIEFS"] { --gt-accent: #E31837; }
+    [data-nfl-team-card="LAS-VEGAS-RAIDERS"] { --gt-accent: #000000; }
+    [data-nfl-team-card="LOS-ANGELES-CHARGERS"] { --gt-accent: #0080C6; }
+    [data-nfl-team-card="ATLANTA-FALCONS"] { --gt-accent: #A71930; }
+    [data-nfl-team-card="CAROLINA-PANTHERS"] { --gt-accent: #0085CA; }
+    [data-nfl-team-card="NEW-ORLEANS-SAINTS"] { --gt-accent: #D3BC8D; }
+    [data-nfl-team-card="TAMPA-BAY-BUCCANEERS"] { --gt-accent: #D50A0A; }
+    [data-nfl-team-card="ARIZONA-CARDINALS"] { --gt-accent: #97233F; }
+    [data-nfl-team-card="LA-RAMS"] { --gt-accent: #003594; }
+    [data-nfl-team-card="SAN-FRANCISCO-49ERS"] { --gt-accent: #AA0000; }
+    [data-nfl-team-card="SEATTLE-SEAHAWKS"] { --gt-accent: #002244; }
+
     @media (max-width: 767px) {
       .nfl-mode-tab{
         font-size:9px;

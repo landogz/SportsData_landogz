@@ -753,13 +753,22 @@
     /* Inherit thead/tr color so dark team bars get white text, light bars stay dark. */
     .gt-sched th { font-weight: 700; color: inherit; }
 
-    /* Schedule pager: chevrons either side of one dot per page. */
+    /* Schedule pager: chevrons either side of one dot per page.
+       Thin outline breaks white (Marc) — pager strip only; team accent color. */
     .gt-pager {
         display: flex;
         justify-content: center;
         align-items: center;
         gap: 12px;
-        padding-top: 8px;
+        margin-top: 8px;
+        margin-left: 10px;
+        margin-right: 10px;
+        padding: 8px 10px;
+        border: 1px solid var(--gt-accent, #C55E18);
+        border-radius: 10px;
+        background: #fff;
+        box-sizing: border-box;
+        min-height: 44px;
     }
     .gt-pg {
         appearance: none;
@@ -1115,6 +1124,24 @@ function gtRenderPage(table, page) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+    /* Series pager sits above Options; copy that wrap's team accent onto the card
+       so .gt-pager border / chevrons / dots use the same team color. */
+    document.querySelectorAll('.gt-wrap:not(.gt-series)').forEach(function (tabs) {
+        var accent = (tabs.style.getPropertyValue('--gt-accent') || '').trim();
+        if (!accent) {
+            accent = (getComputedStyle(tabs).getPropertyValue('--gt-accent') || '').trim();
+        }
+        if (!accent) return;
+
+        var root = tabs.closest('[data-cfb-team-card], [data-nfl-team-card]') || tabs.parentElement;
+        if (root) {
+            root.style.setProperty('--gt-accent', accent);
+            root.querySelectorAll('.gt-wrap.gt-series, .gt-pager').forEach(function (el) {
+                el.style.setProperty('--gt-accent', accent);
+            });
+        }
+    });
+
     document.querySelectorAll('.gt-sched[data-gt-page-size]').forEach(function (table) {
         gtRenderPage(table, 0);
     });

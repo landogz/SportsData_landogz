@@ -701,7 +701,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         </tbody>
     </table>
-@include('pages._series_slider', ['games' => $games ?? [], 'rvngPos' => 'second'])
+@include('pages._series_slider', ['games' => $games ?? [], 'rvngPos' => 'second', 'accent' => '#0B162A'])
 </div>
 
 
@@ -712,6 +712,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'injuries'        => $injuries ?? null,
     'margins'         => $margins ?? [],
     'games'           => $games ?? [],
+    'accent'          => '#0B162A',
 ])
 </div>
 

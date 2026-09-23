@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plasma Views Master — SportsData</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a222c;
+      --surface-2: #243040;
+      --text: #e8eef4;
+      --muted: #8b9aab;
+      --line: #2e3c4d;
+      --accent: #e87722;
+      --accent-dim: #9a4f12;
+      --ok: #3d9a6a;
+      --ian: #4a7fd4;
+      --rolan: #c45c8a;
+      --magic: #c9a227;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    header {
+      border-left: 4px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1rem;
+      margin-bottom: 1.75rem;
+    }
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      letter-spacing: 0.02em;
+    }
+    header .overview {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 52rem;
+    }
+    h2 {
+      margin: 2rem 0 0.85rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.02rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+    .mermaid {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 1rem 0.5rem;
+      overflow-x: auto;
+      min-height: 220px;
+    }
+    .flow-fallback {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      color: #c5d4e4;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+    }
+    body.no-mermaid .flow-fallback { display: block; }
+    body.no-mermaid .mermaid { display: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    ul, ol { padding-left: 1.25rem; margin: 0.4rem 0; }
+    li { margin: 0.4rem 0; }
+    a { color: #7eb8ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .path, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82em;
+      background: var(--surface-2);
+      padding: 0.12em 0.4em;
+      border-radius: 4px;
+      color: #c5d4e4;
+    }
+    .owners { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.85rem 0 0; }
+    .pill {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .pill-a { background: var(--magic); color: #1a1508; }
+    .pill-b, .pill-c { background: var(--ian); color: #fff; }
+    .pill-d { background: var(--rolan); color: #fff; }
+    .pill-e { background: var(--ok); color: #fff; }
+    .todo {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .todo:last-child { border-bottom: 0; }
+    .todo .box {
+      width: 1rem; height: 1rem;
+      border: 2px solid var(--muted);
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .todo .status {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .done-when {
+      border-color: var(--accent-dim);
+      background: linear-gradient(135deg, var(--surface) 0%, #2a1f14 100%);
+    }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.8rem; }
+    @media (max-width: 640px) {
+      .wrap { padding: 1rem 0.85rem 2.5rem; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 0.45rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Plasma views master (from Marc chats)</h1>
+      <p class="overview">
+        Master plan from Marc’s Sep 15–16 chats: lock 2 modes × 2 view regions on CFB/NFL foundation cards,
+        Series/history (2023+, 5-high fixed), game-time Live Odds into the tendy box, Conf scoreboards with headers,
+        and drive/vitals data sources—phased by owner (Rolan / Ian / Magic).
+      </p>
+      <div class="owners">
+        <span class="pill pill-a">A Magic + Claude</span>
+        <span class="pill pill-b">B Ian + Marc</span>
+        <span class="pill pill-c">C Ian</span>
+        <span class="pill pill-d">D Rolan</span>
+        <span class="pill pill-e">E Later</span>
+      </div>
+    </header>
+
+    <h2>Locked product (Coach)</h2>
+    <div class="card">
+      <div class="mermaid">
+flowchart TB
+  subgraph modes [2 Modes]
+    pregame[Pregame]
+    gametime[Game_time]
+  end
+  subgraph top [Top half]
+    schedSeries[Schedule_or_Series]
+    tendys[Tendys]
+  end
+  subgraph bottom [Bottom half Options]
+    opts[Injuries_Weather_Synopsis_GameOdds]
+  end
+  pregame --> top
+  pregame --> bottom
+  gametime -->|"Live Odds replaces tendy"| liveTendy[LiveOdds_in_tendy_box]
+  gametime --> bigScore[Ian_quarter_scoreboard_JuiceBox_size]
+  gametime -->|"history off"| noHist[No_history_in_live]
+      </div>
+      <div class="flow-fallback" aria-hidden="true">2 Modes: Pregame | Game_time
+
+Pregame → Top half (Schedule_or_Series + Tendys)
+Pregame → Bottom Options (Injuries · Weather · Synopsis · GameOdds)
+
+Game_time → LiveOdds_in_tendy_box  ("Live Odds replaces tendy")
+Game_time → Ian_quarter_scoreboard_JuiceBox_size
+Game_time → No_history_in_live  ("history off")</div>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Lock</th><th>Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Modes</strong></td>
+            <td><strong>Pregame</strong> = stats / original card · <strong>Game time</strong> = Live Odds in tendy box (tendencies off); Ian quarter scoreboard much bigger (Days-of-Week / Juice Box size); white open box for AI Drive data</td>
+          </tr>
+          <tr>
+            <td><strong>Top half</strong></td>
+            <td>Schedule options + <strong>history/Series</strong> views (move out of Options)</td>
+          </tr>
+          <tr>
+            <td><strong>Bottom Options</strong></td>
+            <td>Injuries · Weather · Synopsis · <strong>Game Odds</strong> (default Game Odds). No Schedule tab here</td>
+          </tr>
+          <tr>
+            <td><strong>White box</strong></td>
+            <td>Default <strong>Series/history</strong> · click orange <strong>SU · ATS · OU</strong> / Stats → <strong>Vitals</strong> in same white area (season totals + conf | Rank)</td>
+          </tr>
+          <tr>
+            <td><strong>History</strong></td>
+            <td><strong>2023+ only</strong> (3 years); beyond 2023 = noise; Ala–Geo 5× OK if in-window</td>
+          </tr>
+          <tr>
+            <td><strong>Height</strong></td>
+            <td><strong>Always 5 rows fixed</strong> · pad if short · no card expansion · accordion OK <strong>inside</strong> same height (mobile) · overflow = Read more / +N inside tile</td>
+          </tr>
+          <tr>
+            <td><strong>Thin outline</strong></td>
+            <td><strong>Only</strong> on <code>.gt-pager</code> (prev / dots / next): <strong>1px</strong> team accent via <code>var(--gt-accent)</code> · radius <strong>10px</strong> · min-height 44px tap. Not on Options (<code>.gt-wrap</code>), Series wrap, or YTD boxes. Accent copied from Options wrap onto the card so Series pager matches. Middle SU·ATS·OU + helmet + tendencies stay open. Mobile: never hover-only.</td>
+          </tr>
+          <tr>
+            <td><strong>Live</strong></td>
+            <td>History <strong>disabled</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Conf scoreboards</strong></td>
+            <td>Big scores on page views; <strong>Conf headers every 4 sections</strong> (Rolan) — shipped on <code>/cfbplayoffs2026</code> conference filters via <code>conference-scoreboard-strip</code></td>
+          </tr>
+          <tr>
+            <td><strong>Drives</strong></td>
+            <td>FootballDB play-selection / team-splits + TeamRankings as drive-info sources (wire later)</td>
+          </tr>
+          <tr>
+            <td><strong>Out of this plan’s first build</strong></td>
+            <td>Free SU Suicide Squeeze · Member Center · 2 Mins tidy · Jan 1 2026 4 Core cutover (queued separately)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Current code anchors</h2>
+    <div class="card">
+      <ul>
+        <li>Options box = <a href="../resources/views/pages/_game_tabs.blade.php"><code>resources/views/pages/_game_tabs.blade.php</code></a> (<code>.gt-wrap</code> · tabs Live Odds / Weather / Injuries / Synopsis / Schedule · orange <code>.gt-bar</code> on Schedule only)</li>
+        <li>Included from CFB <a href="../resources/views/pages/sub-tables-cfb-2026/"><code>sub-tables-cfb-2026/</code></a> and NFL <a href="../resources/views/pages/sub-tables-2026_dynamic/"><code>sub-tables-2026_dynamic/</code></a></li>
+        <li>Tendy = <a href="../resources/views/pages/cfb-playoffs-2026/tendencies-block.blade.php"><code>cfb-playoffs-2026/tendencies-block.blade.php</code></a> / <a href="../resources/views/pages/nfl-touchdown-2026/tendencies-block.blade.php"><code>nfl-touchdown-2026/tendencies-block.blade.php</code></a></li>
+        <li>Live gate = <a href="../app/Services/TeamLiveOdds.php"><code>app/Services/TeamLiveOdds.php</code></a> (<code>live</code> true on game day)</li>
+        <li><strong>No</strong> Series panel or Conf results scoreboard strip in-repo yet; Ian’s <code>cfb_results_nav_strip</code> mock is external WhatsApp HTML</li>
+      </ul>
+    </div>
+
+    <h2>Phases by owner</h2>
+
+    <div class="card">
+      <h3><span class="pill pill-a">A</span> Phase A — Card chrome (Magic + Claude) — <code>_game_tabs</code> plasma</h3>
+      <ol>
+        <li>Split card into <strong>top</strong> (schedule / Series / Standings surface) and <strong>bottom</strong> Options (Injuries · Weather · Synopsis · Game Odds; default Game Odds).</li>
+        <li>Use a <strong>thin outline on <code>.gt-pager</code> only</strong> (prev / dots / next) to break white — not on Options, Series wrap, or YTD boxes.</li>
+        <li>Rename Schedule tab role: <strong>Series</strong> content (2023+, 5 rows fixed, pad empties).</li>
+        <li>Wire orange bar click → swap white body to <strong>Vitals</strong> (SU / ATS / OU YTD + conf record + Rank placeholder from ESPN-style feed later).</li>
+        <li>Mode switch from <code>TeamLiveOdds</code>: when <code>live</code>, hide history/Series, inject Live Odds into tendy slot, hide tendencies block.</li>
+        <li>Mobile: fixed tile height; accordion only within the 5-row frame.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="pill pill-b">B</span> Phase B — History library (Ian + Marc data)</h3>
+      <ol>
+        <li>Branch history off <strong>Event key</strong> / edit-game key (Marc’s CFB Schedules edit fields: RVNG, ATS SERIES, etc.).</li>
+        <li>Slow start: <strong>4 teams · 12 games · ×3 history</strong>; Options/Series shows what fits <strong>5 high</strong>.</li>
+        <li>Marc feeds first-4-games file; Claude/Ian do not invent pre-2023 rows.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="pill pill-c">C</span> Phase C — Game-time scoreboard (Ian)</h3>
+      <ol>
+        <li>Enlarge quarter / game-score “Ian box” to Juice Box size; AI Drive data in white open area.</li>
+        <li>Import / adapt <code>cfb_results_nav_strip</code> pattern for dedicated Buzz scoreboard page later (not stuffed into tendy).</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="pill pill-d">D</span> Phase D — Conf scoreboards (Rolan)</h3>
+      <ol>
+        <li>Big conference score views on foundation page shells (start <strong><code>/cfbplayoffs2026</code></strong>, then NFL if Marc expands).</li>
+        <li><strong>Conf headers every 4 sections</strong> (treat as every 4 <strong>game rows / score tiles</strong> in the strip).</li>
+        <li>Same visual discipline as cards: uniform tile height; align with Ian’s nav-strip skeleton when available.</li>
+        <li>Do <strong>not</strong> own Options/Series plasma (Phase A) or history DB (Phase B).</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="pill pill-e">E</span> Phase E — Drives / vitals data (later)</h3>
+      <ul>
+        <li>Source notes only until scrape/API chosen: footballdb play-selection + team-splits; TeamRankings; ESPN rankings for Rank on Vitals.</li>
+      </ul>
+    </div>
+
+    <h2>Defaults used in this plan (no open options)</h2>
+    <div class="card">
+      <ul>
+        <li>First Conf scoreboard surface = CFB Playoffs 2026 board.</li>
+        <li>“Every 4 sections” = every 4 score tiles/rows, then a Conf header.</li>
+        <li>Series height = exactly 5 rows; pad blanks; no floating expand containers.</li>
+        <li>Phase order for shipping: <strong>A (chrome) → B (history data) → C (live scoreboard) → D (Conf strip)</strong> can parallelize D once strip mock is in-repo; E last.</li>
+      </ul>
+    </div>
+
+    <h2>Todos</h2>
+    <div class="card">
+      <div class="todo">
+        <span class="box"></span>
+        <div>
+          <strong>Phase A:</strong> Refactor <code>_game_tabs</code> into top Series/schedule + bottom Options; Vitals swap; live→tendy
+          <div class="status">pending</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="box"></span>
+        <div>
+          <strong>Phase B:</strong> Event-key history library 2023+; 5-row Series; Marc first-4 file
+          <div class="status">pending</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="box"></span>
+        <div>
+          <strong>Phase C:</strong> Enlarge Ian quarter/Live score box + AI Drive white area
+          <div class="status">pending</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="box"></span>
+        <div>
+          <strong>Phase D (Rolan):</strong> Conf scoreboards + headers every 4 tiles on <code>/cfbplayoffs2026</code>
+          <div class="status">pending</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="box"></span>
+        <div>
+          <strong>Phase E:</strong> Wire FootballDB/TeamRankings drives + Rank into Vitals (later)
+          <div class="status">pending</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Done when</h2>
+    <div class="card done-when">
+      Marc can open a CFB/NFL card and see top Series/schedule vs bottom Options (Game Odds default), 5-high Series,
+      Vitals on orange tap, live mode with Live Odds in tendy and no history, and a Conf-headered scoreboard strip on the CFB board.
+    </div>
+
+    <footer>
+      Source: <code>.cursor/plans/plasma_views_master_cb041891.plan.md</code> ·
+      File: <code>docs/plasma-views-master.html</code> ·
+      Mermaid needs network; text fallback shows if CDN fails
+    </footer>
+  </div>
+  <script>
+    (function () {
+      function showFallback() {
+        document.body.classList.add('no-mermaid');
+      }
+      try {
+        if (!window.mermaid) {
+          showFallback();
+          return;
+        }
+        mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+        mermaid.run().catch(showFallback);
+        setTimeout(function () {
+          var svg = document.querySelector('.mermaid svg');
+          if (!svg) showFallback();
+        }, 2500);
+      } catch (e) {
+        showFallback();
+      }
+    })();
+  </script>
+</body>
+</html>
