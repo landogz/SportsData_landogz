@@ -42,6 +42,14 @@
                         if ($ouLabel === '') {
                             $ouLabel = trim((string) ($tile['ou'] ?? ''));
                         }
+                        $suSide = $tile['su_side'] ?? null;
+                        $atsSide = $tile['ats_side'] ?? null;
+                        $ouResult = $tile['ou_result'] ?? null;
+                        $ouArrowClass = match ($ouResult) {
+                            'over' => 'is-over',
+                            'under' => 'is-under',
+                            default => '',
+                        };
                     @endphp
                     <article class="cfb-score-card has-stats is-{{ $status }}" data-cfb-score-slide="{{ $index }}">
                         <header class="cfb-score-card__head">
@@ -71,9 +79,14 @@
                                 $ht = $side === 'away' ? $awayHt : $homeHt;
                                 $fn = $side === 'away' ? $awayFn : $homeFn;
                                 $htWin = $showHt && $ht !== '' && (int) $ht === $htHigh && $htHigh > 0 && $awayHt !== $homeHt;
+                                $htTrail = $showHt && $ht !== '' && $awayHt !== '' && $homeHt !== '' && $awayHt !== $homeHt && ! $htWin;
                                 $fnWin = $showFn && $fn !== '' && (int) $fn === $fnHigh && $fnHigh > 0 && $awayFn !== $homeFn;
+                                $fnTrail = $showFn && $fn !== '' && $awayFn !== '' && $homeFn !== '' && $awayFn !== $homeFn && ! $fnWin;
                                 $htCell = $showHt ? ($ht !== '' ? $ht : '') : '';
                                 $fnCell = $showFn ? ($fn !== '' ? $fn : '') : '';
+                                $isSuWinner = $suSide === $side;
+                                $isAtsWinner = $atsSide === $side;
+                                $sideAbbr = $abbr !== '' ? $abbr : strtoupper(substr($name, 0, 3));
                             @endphp
                             <div class="cfb-score-card__row">
                                 <div class="cfb-score-card__team">
@@ -88,22 +101,38 @@
                                         onerror="this.src='{{ asset('img/noimage.png') }}'"
                                     >
                                     <span class="cfb-score-card__name">{{ $name }}</span>
+                                    @if ($isSuWinner)
+                                        <span
+                                            class="cfb-score-card__su-arrow {{ $ouArrowClass }}"
+                                            title="SU{{ $ouResult ? ' · '.strtoupper($ouResult) : '' }}"
+                                            aria-label="Straight-up winner{{ $ouResult ? ', '. $ouResult : '' }}"
+                                        ></span>
+                                    @else
+                                        <span class="cfb-score-card__su-slot" aria-hidden="true"></span>
+                                    @endif
                                 </div>
-                                <div class="cfb-score-card__stat {{ $htWin ? 'is-lead' : '' }}">{{ $htCell }}</div>
-                                <div class="cfb-score-card__stat {{ $fnWin ? 'is-lead' : '' }}">{{ $fnCell }}</div>
+                                <div class="cfb-score-card__stat {{ $htWin ? 'is-lead' : ($htTrail ? 'is-trail' : '') }}">{{ $htCell }}</div>
+                                <div class="cfb-score-card__stat {{ $fnWin ? 'is-lead' : ($fnTrail ? 'is-trail' : '') }}">{{ $fnCell }}</div>
                                 <div class="cfb-score-card__ats">
                                     @if ($isGuest)
                                         <a href="{{ $loginUrl }}" class="cfb-score-card__lock" aria-label="Login to view ATS">🔒</a>
-                                    @elseif ($side === 'away')
-                                        <span class="cfb-score-card__abbr">{{ $abbr !== '' ? $abbr : strtoupper(substr($name, 0, 3)) }}</span>
-                                        @if ($line !== '')
-                                            <span class="cfb-score-card__line">{{ $line }}</span>
-                                        @endif
+                                    @elseif ($isAtsWinner)
+                                        <img
+                                            src="{{ asset('img/adds/money_odds.png') }}"
+                                            alt="ATS winner"
+                                            class="cfb-score-card__money"
+                                            width="23"
+                                            height="23"
+                                            loading="lazy"
+                                        >
+                                    @elseif ($atsSide === 'push' && $side === 'away')
+                                        <span class="cfb-score-card__abbr" title="ATS push">PUSH</span>
                                     @else
-                                        @if ($ouLabel !== '')
-                                            <span class="cfb-score-card__ou" title="OU">{{ str_starts_with($ouLabel, '↓') ? $ouLabel : '↓ '.$ouLabel }}</span>
-                                        @else
-                                            <span class="cfb-score-card__abbr">{{ $abbr !== '' ? $abbr : strtoupper(substr($name, 0, 3)) }}</span>
+                                        <span class="cfb-score-card__abbr">{{ $sideAbbr }}</span>
+                                        @if ($side === 'away' && $line !== '' && $atsSide === null)
+                                            <span class="cfb-score-card__line">{{ $line }}</span>
+                                        @elseif ($side === 'home' && $ouLabel !== '' && $ouResult === null && $atsSide === null)
+                                            <span class="cfb-score-card__ou" title="OU">{{ $ouLabel }}</span>
                                         @endif
                                     @endif
                                 </div>

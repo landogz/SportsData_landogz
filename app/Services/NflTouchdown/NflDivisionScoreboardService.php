@@ -3,6 +3,7 @@
 namespace App\Services\NflTouchdown;
 
 use App\Services\ProvisionalEvents;
+use App\Services\Scoreboard\ScoreboardResultGrader;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -11,6 +12,11 @@ use Illuminate\Support\Facades\DB;
  */
 class NflDivisionScoreboardService
 {
+    public function __construct(
+        private readonly ScoreboardResultGrader $grader
+    ) {
+    }
+
     /**
      * Division key => NFL team_ids (same order as board sections).
      *
@@ -204,6 +210,16 @@ class NflDivisionScoreboardService
             $ou = trim((string) ($r->ou ?? ''));
             $ouNum = $this->extractOuNumber($ou);
             $badge = $this->statusBadge($status, $period);
+            $graded = $this->grader->grade(
+                $awayScore,
+                $homeScore,
+                $line,
+                $ou,
+                $ouNum,
+                $status,
+                trim((string) ($r->su ?? '')),
+                $isHome
+            );
 
             $seen[$eventId] = true;
             $tiles[] = [
@@ -223,6 +239,9 @@ class NflDivisionScoreboardService
                 'line' => $line,
                 'ou' => $ou,
                 'ou_number' => $ouNum,
+                'su_side' => $graded['su_side'],
+                'ats_side' => $graded['ats_side'],
+                'ou_result' => $graded['ou_result'],
                 'status' => $status,
                 'badge' => $badge,
                 'period' => $period !== '' ? $period : ($status === 'final' ? 'FINAL' : ''),
