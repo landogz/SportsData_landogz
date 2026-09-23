@@ -1037,8 +1037,9 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
 }
 
 .cfb-conf-banner__logo-col--scores .cfb-score-card__logo {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
 }
 
 .cfb-conf-banner__logo-col--scores .cfb-score-card__name {

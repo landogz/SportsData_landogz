@@ -4,6 +4,7 @@ namespace App\Services\CfbPlayoffs2026;
 
 use App\Repositories\CfbPlayoffs2026\CfbConferenceRepository;
 use App\Repositories\CfbPlayoffs2026\CfbTeamIdMap;
+use App\Services\CfbHelmet\CfbHelmetService;
 use App\Services\ProvisionalEvents;
 use App\Services\Scoreboard\ScoreboardResultGrader;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +20,8 @@ class CfbConferenceScoreboardService
     public function __construct(
         private readonly CfbConferenceRepository $conferences,
         private readonly CfbTop24Service $top24,
-        private readonly ScoreboardResultGrader $grader
+        private readonly ScoreboardResultGrader $grader,
+        private readonly CfbHelmetService $helmets
     ) {
     }
 
@@ -194,6 +196,18 @@ class CfbConferenceScoreboardService
             );
             $homeLogo = $isHome ? (string) ($r->self_logo ?? '') : (string) ($r->foe_logo ?? '');
             $awayLogo = $isHome ? (string) ($r->foe_logo ?? '') : (string) ($r->self_logo ?? '');
+            $selfId = isset($r->team_id) ? (int) $r->team_id : null;
+            $foeId = isset($r->foe_id) ? (int) $r->foe_id : null;
+            $homeId = $isHome ? $selfId : $foeId;
+            $awayId = $isHome ? $foeId : $selfId;
+            $homeHelmet = $this->helmets->pathForOddsTeam($homeId, $homeName, $homeAbbr);
+            $awayHelmet = $this->helmets->pathForOddsTeam($awayId, $awayName, $awayAbbr);
+            if ($homeHelmet !== null) {
+                $homeLogo = $homeHelmet;
+            }
+            if ($awayHelmet !== null) {
+                $awayLogo = $awayHelmet;
+            }
 
             $awayRot = trim((string) ($r->score_away_rot ?? $r->away_rot ?? ''));
             $homeRot = trim((string) ($r->score_home_rot ?? $r->home_rot ?? ''));
