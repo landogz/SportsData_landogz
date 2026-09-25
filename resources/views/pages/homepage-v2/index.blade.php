@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
     <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=48">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=50">
 </head>
 <body class="homepage-v2">
 <!-- preloader begin -->
@@ -95,7 +95,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-4">
+                    <div class="col-xl-4 col-lg-4 col-md-4 col-12 hv2-hero-visual">
                         <div class="part-img">
                             <img src="{{ asset('peredion/assets/img/banner/banner-img-13.png') }}" alt="" class="bg-img">
                             @include('pages.homepage-v2._hero_kpi')

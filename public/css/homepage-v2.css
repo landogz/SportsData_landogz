@@ -641,54 +641,52 @@ body.homepage-v2 .hv2-results-actions .hv2-results-btn-ghost {
   }
 }
 
-/* —— Hero KPI overlay on original banner-9 part-img (no layout overrides) —— */
-body.homepage-v2 .banner-9,
+/* —— Hero KPI + bg-img: fill from column to viewport right —— */
+body.homepage-v2 .banner-9 {
+  overflow: hidden;
+}
+
 body.homepage-v2 .banner-9 .container,
-body.homepage-v2 .banner-9 .row,
-body.homepage-v2 .banner-9 .row > [class*="col-"] {
+body.homepage-v2 .banner-9 .row {
   overflow: visible;
+}
+
+body.homepage-v2 .banner-9 .hv2-hero-visual {
+  position: relative;
+  z-index: 2;
 }
 
 body.homepage-v2 .banner-9 .part-img {
   position: relative;
-  overflow: visible;
-}
-
-/* Restore Peredion bleed: bg-img is wider than the column and fills toward the right edge */
-body.homepage-v2 .banner-9 .part-img img.bg-img {
-  display: block;
-  width: 748px;
+  overflow: hidden;
+  /* Stretch from this column’s left edge all the way past the viewport right */
+  width: 100vw;
   max-width: none;
-  height: auto;
-  position: relative;
+  min-height: 560px;
+  height: 100%;
+  background: #0e1528;
+}
+
+body.homepage-v2 .banner-9 .part-img img.bg-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center center;
   z-index: 1;
-}
-
-@media (max-width: 1399.98px) {
-  body.homepage-v2 .banner-9 .part-img img.bg-img {
-    width: 640px;
-  }
-}
-
-@media (max-width: 1199.98px) {
-  body.homepage-v2 .banner-9 .part-img img.bg-img {
-    width: 540px;
-  }
-}
-
-@media (max-width: 991.98px) {
-  body.homepage-v2 .banner-9 .part-img img.bg-img {
-    width: 440px;
-  }
 }
 
 body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
   position: absolute;
   z-index: 3;
-  left: 309px;
+  left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(420px, 100%);
+  /* Center in the visible slice (column → viewport right), not full 100vw */
+  width: min(420px, calc(100vw - 3rem));
   max-width: 439px;
   margin: 0;
   padding: 0.85rem 0.75rem 0.7rem;
@@ -702,19 +700,61 @@ body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
   box-sizing: border-box;
 }
 
-@media (max-width: 1399.98px) {
+/* Keep KPI inside the on-screen photo area (not out in the overflow past the right edge) */
+@media (min-width: 768px) {
   body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
-    left: 320px; /* half of 640px bg-img */
-    width: min(380px, 88%);
-    max-width: 380px;
+    left: min(50%, 280px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 1399.98px) {
+  body.homepage-v2 .banner-9 .part-img {
+    min-height: 520px;
   }
 }
 
 @media (max-width: 1199.98px) {
+  body.homepage-v2 .banner-9 .part-img {
+    min-height: 480px;
+  }
+
   body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
-    left: 270px; /* half of 540px bg-img */
-    width: min(340px, 88%);
+    width: min(380px, calc(100vw - 3rem));
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.homepage-v2 .banner-9 .part-img {
+    min-height: 440px;
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
+    width: min(340px, calc(100vw - 2.5rem));
     max-width: 340px;
+    padding: 0.7rem 0.6rem 0.55rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-n {
+    font-size: 0.85rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-tab {
+    padding: 0.45rem 0.55rem;
+    font-size: 0.8rem;
+    min-height: 44px;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-wheel {
+    width: 46px;
+    height: 46px;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-wheel span {
+    width: 28px;
+    height: 28px;
+    font-size: 0.62rem;
   }
 }
 
@@ -919,63 +959,40 @@ body.homepage-v2 .hv2-hero-kpi-week--soon {
   opacity: 0.9;
 }
 
-@media (max-width: 991.98px) {
-  body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
-    left: 220px; /* half of 440px bg-img */
-    width: min(300px, 88%);
-    max-width: 300px;
-    padding: 0.7rem 0.6rem 0.55rem;
-  }
-
-  body.homepage-v2 .hv2-hero-kpi-n {
-    font-size: 0.85rem;
-  }
-
-  body.homepage-v2 .hv2-hero-kpi-tab {
-    padding: 0.45rem 0.55rem;
-    font-size: 0.8rem;
-    min-height: 44px;
-  }
-
-  body.homepage-v2 .hv2-hero-kpi-wheel {
-    width: 46px;
-    height: 46px;
-  }
-
-  body.homepage-v2 .hv2-hero-kpi-wheel span {
-    width: 28px;
-    height: 28px;
-    font-size: 0.62rem;
-  }
-}
-
-/* Mobile: Peredion hides .part-img — force KPI + hero photo visible */
+/* Mobile: full-bleed photo edge-to-edge, KPI centered */
 @media (max-width: 767.98px) {
   body.homepage-v2 .banner-9 .part-img {
     display: block !important;
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    margin: 1.25rem auto 1.75rem;
-    overflow: hidden;
-    border-radius: 14px;
+    width: 100vw !important;
+    max-width: none !important;
+    margin: 0;
+    margin-left: calc(50% - 50vw) !important;
+    min-height: 70vw;
+    max-height: none;
+    border-radius: 0;
   }
 
   body.homepage-v2 .banner-9 .part-img img.bg-img {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto;
-    display: block;
+    min-height: 70vw;
   }
 
   body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
-    position: absolute;
-    left: 50%;
+    left: 50% !important;
     top: 50%;
-    transform: translate(-50%, -50%);
-    width: calc(100% - 1.25rem);
-    max-width: 100%;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100vw - 1.5rem);
+    max-width: 420px;
     padding: 0.7rem 0.55rem 0.55rem;
+  }
+
+  body.homepage-v2 .banner-9 .header-9 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  body.homepage-v2 .banner-9 .banner-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   body.homepage-v2 .hv2-hero-kpi-label {
@@ -1022,17 +1039,26 @@ body.homepage-v2 .hv2-hero-kpi-week--soon {
 }
 
 @media (max-width: 479.98px) {
+  body.homepage-v2 .banner-9 .part-img {
+    min-height: 85vw;
+  }
+
+  body.homepage-v2 .banner-9 .part-img img.bg-img {
+    min-height: 85vw;
+  }
+
   body.homepage-v2 .banner-9 .part-img .hv2-hero-kpi {
-    width: calc(100% - 0.75rem);
+    width: calc(100vw - 1rem);
+    max-width: 100%;
     padding: 0.55rem 0.4rem 0.45rem;
   }
 
   body.homepage-v2 .hv2-hero-kpi-hint {
-    display: none; /* free header space on very small phones */
+    display: none;
   }
 
   body.homepage-v2 .hv2-hero-kpi-wheel {
-    display: none; /* keep metrics readable at 320px */
+    display: none;
   }
 }
 
