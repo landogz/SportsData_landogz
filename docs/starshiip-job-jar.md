@@ -38,7 +38,7 @@ Marc betting terms stay Marc’s: **ATS · OU · SU** (DB may store `OUATS`; UI 
 - API: `/api/v1/job-jar/*`
 - Submit Ticket → Claude defines → Save to Daily / Active / Wish List
 - Coach room chat per project
-- AI: Anthropic Claude Messages API (`ANTHROPIC_API_KEY`); Cursor Cloud Agents = Phase 2 (code runs)
+- AI: Anthropic Claude Messages API (`ANTHROPIC_API_KEY`); Cursor Cloud Agents on Active (`CURSOR_API_KEY` + GitHub `JOB_JAR_CURSOR_REPO_URL`)
 
 ## Seeded examples
 
@@ -46,14 +46,48 @@ Marc betting terms stay Marc’s: **ATS · OU · SU** (DB may store `OUATS`; UI 
 2. **Daily:** 2 Mins MLB ops through **2026-09-30**
 3. **Active ticket example:** Define ATS & OU on the 2 Mins entry / Matrix page — Type picker **ATS \| OU \| SU** on `/2mins-matrix` (see `docs/4D_Page_View_Spec.md`)
 
+## Phase 2 (shipped)
+
+### Cursor Cloud Agents — Launch on Active
+
+- Active plan cards: **Launch Cursor** → `POST /api/v1/job-jar/plans/{id}/launch-agent`
+- Refresh status → `POST /api/v1/job-jar/plans/{id}/refresh-agent`
+- Env:
+  - `CURSOR_API_KEY` — Cursor Dashboard → Integrations / API Keys (not Anthropic)
+  - `JOB_JAR_CURSOR_REPO_URL` — **GitHub** clone URL Cursor can access (GitLab-only remotes need a GitHub mirror)
+  - `JOB_JAR_CURSOR_STARTING_REF` (default `main`)
+  - `JOB_JAR_CURSOR_AUTO_PR` (default true)
+  - `JOB_JAR_CURSOR_ENABLED` (default true)
+- Stored in `job_jar_agent_runs` (agent id, run id, URL, status)
+
+### $Money outcome ledger tags
+
+- Plan fields: `money_tag` · `money_result` · `money_outcome`
+- Tags: `friction` | `visitor` | `revenue` | `retention` | `ops`
+- Results: `pending` | `win` | `lose` | `unknown`
+- UI: **$Money** on each card → `POST /api/v1/job-jar/plans/{id}/money`
+- Ledger table: `job_jar_money_ledger` (appended on each tag)
+
+### Multi-tenant SaaS pilots (scaffold)
+
+- `job_jar_projects.tenant_slug`
+- `JOB_JAR_PILOTS_ENABLED=true` filters board by `?tenant=` / `JOB_JAR_DEFAULT_TENANT`
+- Full SaaS isolation (auth domains, billing) = later
+
+## Env cheat sheet
+
+```bash
+# Coach room (Claude)
+ANTHROPIC_API_KEY=sk-ant-...
+
+# Phase 2 Launch agent (Cursor)
+CURSOR_API_KEY=crsr_...   # or key from cursor.com/dashboard
+JOB_JAR_CURSOR_REPO_URL=https://github.com/org/sportsdata-odds
+JOB_JAR_CURSOR_STARTING_REF=main
+```
+
 ## Horizon
 
 Smoother UX → more visitors → bigger Bus → fleet → full-service Magic → SaaS SportsData pilots managing their own.
 
 **Membership activity (share w/ Tim):** [membership-activity-master.html](./membership-activity-master.html) — login · permissions · levels · member page.
-
-## Phase 2
-
-- Cursor Cloud Agents “Launch agent” on Active plans
-- $Money outcome ledger tags
-- Multi-tenant SaaS pilots

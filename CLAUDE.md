@@ -77,6 +77,7 @@ A card should answer in ~3s: edge/even → key rhythm live? → where do they co
 - Lobby: `/romper-lobby`
 - Marquee photos admin: `/romper-lobby-marquee-photos` (Settings → Marquee Photos)
 - Marquee risk/return modal on `/romper-marquee`
+- **Pillar days (11 / 22 · 30 vs 31 months):** `docs/2mins/marquee-pillar-11-22-study.md` · NFL 2 Mins shares in `docs/2mins/samples/`
 
 ## Membership Activity (login · permissions · levels · member page)
 

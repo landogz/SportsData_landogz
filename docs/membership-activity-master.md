@@ -4,8 +4,12 @@ Open the rendered page:
 
 **Local / repo:** [`docs/membership-activity-master.html`](membership-activity-master.html)
 
-**Live (after deploy):** [https://sportsdata.com/docs/membership-activity-master.html](https://sportsdata.com/docs/membership-activity-master.html)  
-(served from `public/docs/` — do **not** put `/public/` in the URL if the web root is Laravel `public/`)
+**Live (after server pull/deploy):**  
+https://sportsdata.com/docs/membership-activity-master.html  
+
+(also works without `.html`: `/docs/membership-activity-master`)
+
+Served by Laravel route `docs.show` from `public/docs/` or `docs/` — not a bare static path. If you see 404, the server has not pulled the latest `main` yet.
 
 Coach / Tim map of **login · permissions · levels · member page**.
 

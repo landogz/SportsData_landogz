@@ -44,6 +44,19 @@ return [
             ],
         ],
         [
+            'key' => 'starshiip',
+            'label' => 'Starshiip',
+            'icon' => 'bi-rocket-takeoff',
+            'items' => [
+                [
+                    'label' => 'Job Jar',
+                    'route' => 'job-jar.index',
+                    'icon' => 'bi-briefcase',
+                    'keywords' => ['starshiip', 'job jar', 'ticket', 'coach', 'magic', 'claude', 'daily', 'mjr', 'wishlist'],
+                ],
+            ],
+        ],
+        [
             'key' => 'nba',
             'label' => 'NBA',
             'icon' => 'bi-layout-text-window-reverse',

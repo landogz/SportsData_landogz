@@ -1,0 +1,92 @@
+
+
+
+week 2
+
+5-4
+
+6-6 Ou
+
+
+Week 1
+
+3-1
+1-0 Ou
+
+
+
+Week 2
+
+103	9/17/26	DETR		 0-3	 1-9	 2-10		ATS	OFF ATS Loss AND SU Win	4.5	-3	-6.3	103	9/17/26	DETR		 2-14		 2-14		ATS	Game 2 Road	4.5	3.2	-9.3	
+w
+251	9/20/26	GBAY		 0-5	 1-9	 2-10		ATS	Non Division 	-3.5	-5	-9		251	9/20/26	GBAY		 8-0	 8-1	 11-2		ATS	Game 2 	-3.5	-3.5	5.9	
+
+
+253	9/20/26	MINN		 0-3	 1-6	 2-9		ATS	OFF Same Division Home	5.5	-1.7	-10.3	
+
+
+	257	9/20/26	CARO		 8-0	 11-1	 11-2		ATS	OFF SUDog Loss	-1	6.8	11.1		258	9/20/26	ATLA		 10-1, Lost last	 10-1	 10-2		ATS	Game 2 Home	1	-3.2	6.8
+
+	
+259	9/20/26	CLEV		 2-12		 2-12		ATS	Road	9	7.2	-7.8	0-1|0%259	9/20/26	CLEV		 2-10		 2-10		ATS	Road Dogs	9	8.7	-6.5	0-1|0%	260	9/20/26	TBAY		 0-10	 1-11	 2-11		ATS	Currently 	-9	-1.4	-7	0-1|0%
+
+
+262	9/20/26	HOUS		 7-0	 7-1	 10-2		ATS	OFF SU Home Dog Loss	-3	1.5	10.5	x
+x
+	263	9/20/26	NORL		 1-8	 1-8	 2-12		ATS	Game 2 	9	-0.2	-5.4	
+x
+265	9/20/26	PHIL		 7-1	 7-1	 12-2		ATS	OFF Same Division  vs FOE OFF Non Division 	-7	-2.9	5.4
+x	266	9/20/26	TENN		 0-5	 1-6	 2-9		ATS	Fav SU Loss vs FOE OFF Fav SU Win	7	9.2	-11.8	266	9/20/26	TENN		 2-9		 2-9		ATS	OFF Home vs OFF Home	7	3.4	-7.7	266	9/20/26	TENN		 0-6	 1-6	 2-9		ATS	OFF Fav vs OFF Fav	7	7.3	-4.2
+
+	
+268	9/20/26	SDGO		 10-1, Lost last	 10-1	 10-2		ATS	Same Division 	-7	-0.2	5.5
+x	
+269	9/20/26	JACK		 0-4	 1-5	 2-12		ATS	Game 2  Non Division 	2.5	2.4	-4.4
+w	
+272	9/20/26	DALL		 3-1, Lost last	 3-1	 10-2		ATS	OFF SUFav Loss	-3.5	0.1	5.6	
+w
+273	9/20/26	SEAT		 8-1	 8-1	 10-2		ATS	OFF SU Win	-4	-5.1	9.9	
+w274	9/20/26	ARIZ		 0-4	 1-8	 2-9		ATS	Against SEAT	4	0.9	-10.9	
+
+278	9/20/26	KCTY		 0-7	 1-8	 2-9		ATS	OFF Same Division  vs FOE OFF Non Division 	-6.5	-4.1	-8.3	278	9/20/26	KCTY		 0-3	 1-8	 2-10		ATS	Game 2 Home	-6.5	-3.2	-2.8	
+w
+279	9/21/26	NYGN		 10-2		 10-2		ATS	Against SLOU	7	3.6	5.3	280	9/21/26	SLOU		 2-10		 2-10		ATS	Against NYGN	-7	-3.6	-5.3		
+
+
+
+Totals
+6-6
+	104	9/17/26	BUFF		 10-2, Lost last		 10-2		OUATS	OFF SU Road Fav Win	53.5	46.5	9.2	104	9/17/26	BUFF		 5-0	 10-1	 10-2		OUATS	Game 2 Home	53.5	43.1	14.6	w		255	9/20/26	PITT		 4-0	 10-1	 10-2		OUATS	OFF Fav vs OFF Dog	41.5	46.5	10	255	9/20/26	PITT		 5-0	 10-1	 10-2		OUATS	OFF Dogs Today Favorites Last Game 	41.5	45.5	8		256	9/20/26	NENG		 5-0	 8-1	 11-2		OUATS	OFF SU Loss	41.5	42.3	8.6	256	9/20/26	NENG		 4-0	 7-1	 10-2		OUATS	OFF SUDog Loss	41.5	42.3	6.3	xx257	9/20/26	CARO		 0-3	 1-10	 2-13		OUATS	Road Favorites	44	41.7	11.7	w262	9/20/26	HOUS		 1-5, Won last	 1-5	 2-10		OUATS	OFF SU Loss	46.5	43	12.7		w265	9/20/26	PHIL		 0-3	 1-3	 2-10		OUATS	OFF Home vs OFF Home	39	43.5	10.3	265	9/20/26	PHIL		 0-5	 1-5	 2-10		OUATS	OFF Same Division Home	39	43.5	11.4		x	269	9/20/26	JACK		 3-0	 10-1	 10-2		OUATS	OFF SUFav Win	44.5	45.8	6.7		269	9/20/26	JACK		 9-0	 10-1	 10-2		OUATS	OFF Dogs Today Favorites Last Game 	44.5	44.8	11.2		x	272	9/20/26	DALL		 4-0	 7-1	 10-2		OUATS	OFF SU Loss	50.5	48.8	4.8		272	9/20/26	DALL		 11-1	 11-1	 11-2		OUATS	OFF SU Loss vs FOE OFF SU Loss	50.5	46.7	12.7	w	274	9/20/26	ARIZ		 3-1	 3-1	 12-2		OUATS	OFF Road vs OFF Home	41	45	12.5	x	275	9/20/26	MIAM		 9-1	 9-1	 11-2		OUATS	OFF Non Division Road	45	44.3	11.7	276	9/20/26	SFRN		 11-2		 11-2		OUATS	Game 2  Non Division 	45	44.4	10.5	ww	279	9/21/26	NYGN		 0-12	 1-14	 2-15		OUATS	OFF SU Win vs FOE OFF SU Loss	48.5	44.8	10.2		
+w
+
+
+
+
+452	9/9/26	SEAT		 4-1	 4-1	 9-2		ATS	Currently 	-4.5	-7.3	9.3
+	455	9/13/26	CLEV		 2-11, Won last		 2-11		ATS	Road	7.5	7.2	-7.2	455	9/13/26	CLEV		 2-9, Won last		 2-9		ATS	Road Dogs	7.5	8.7	-5.6
+	457	9/13/26	TBAY		 0-9	 1-10	 2-10		ATS	Currently 	3	-1.9	-7.5	
+459	9/13/26	BALT		 1-4	 1-4	 2-12		ATS	Against INDY	-3.5	-5	-1.6	460	9/13/26	INDY		 4-1	 4-1	 12-2		ATS	Against BALT	3.5	5	1.6	460	9/13/26	INDY		 2-9, Won last		 2-9		ATS	Game 1 	3.5	-0.1	-6.9	460	9/13/26	INDY		 1-6, Won last	 1-6	 2-9		ATS	Game 1  Non Division 	3.5	1	-7	
+465	9/13/26	CHIC		 3-0	 4-1	 9-2		ATS	Non Division 	-2.5	-1	12.3	466	9/13/26	CARO		 3-1	 3-1	 9-2		ATS	Home Dogs	2.5	7.5	4	466	9/13/26	CARO		 1-3	 1-3	 2-9		ATS	Game 1 Home	2.5	-0.1	-1.1	
+467	9/13/26	NYJT		 5-0	 5-1	 11-2		ATS	Against TENN	2.5	0.2	6.8	468	9/13/26	TENN		 0-5	 1-5	 2-11		ATS	Against NYJT	-2.5	-0.2	-6.8	468	9/13/26	TENN		 0-6	 1-9	 2-9		ATS	Favorites	-2.5	-2.5	-9.5
+	469	9/13/26	NORL		 1-8	 1-8	 2-9		ATS	Game 1  Non Division 	6.5	-0.2	-1.1	
+471	9/13/26	ARIZ		 5-0	 9-1	 10-2		ATS	Game 1 Road	10.5	3.4	8.6	472	9/13/26	SDGO		 5-1	 5-1	 10-2		ATS	Game 1 	-10.5	-1.8	3.3	
+
+454	9/14/26	KCTY		 1-3	 1-3	 2-9		ATS	Same Division 	-2.5	0	-3.8	
+
+
+
+
+Rot	Date	Team	MRT	Streak	1-Loss	2-loss	3-Loss	Type	Role	Current Line	AVG Line	AVG LD	This Year	Overall	PCT
+451	9/9/26	NENG		 1-7	 1-7	 2-9		OUATS	Game 1 	45	44.8	10.3		 24-21	53%
+
+
+453	9/10/26	SFRN		 1-3	 1-3	 2-10		OUATS	Game 1 	48.5	41.8	9.3		 21-24	47%
+459	9/13/26	BALT		 1-9	 1-9	 2-13		OUATS	Against INDY	48	44.6	10.7		 10-19	34%460	9/13/26	INDY		 1-9	 1-9	 2-13		OUATS	Against BALT	48	44.6	10.7		 10-19	34%
+
+463	9/13/26	BUFF		 0-5	 1-8	 2-10	 3-10|23%	OUATS	Against HOUS	44.5	44.7	5.2		 3-10	23%464	9/13/26	HOUS		 0-5	 1-8	 2-10	 3-10|23%	OUATS	Against BUFF	44.5	44.7	5.2		 3-10	23%
+468	9/13/26	TENN		 0-4	 1-8	 2-14		OUATS	Favorites	39.5	39.6	9.3		 166-167	50%468	9/13/26	TENN		 0-3	 1-6	 2-13		OUATS	Home Favorites	39.5	40	10.3		 113-112	50%
+
+
+471	9/13/26	ARIZ		 3-1	 3-1	 9-2		OUATS	Playing on Sun	46	47.3	10.5		 350-310	53%
+480	9/13/26	NYGN		 0-6	 1-9	 2-9		OUATS	Game 1 	48	43.5	6.3		 24-22	52%
+454	9/14/26	KCTY		 0-5	 1-11	 2-11		OUATS	Currently 	42.5	38.9	8.6		 351-403	47%454	9/14/26	KCTY		 0-7	 1-8	 2-9		OUATS	Home	42.5	44.9	9.7		 161-216	43%454	9/14/26	KCTY		 0-4	 1-10	 2-11		OUATS	Favorites	42.5	39.1	9.5		 193-230	46%454	9/14/26	KCTY		 10-1	 10-1	 10-2		OUATS	Game 1 	42.5	49	10.3		 24-22	52%

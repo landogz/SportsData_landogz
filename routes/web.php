@@ -45,9 +45,9 @@ use App\Http\Controllers\Docs\DocsPageController;
 | Serves whitelist HTML from public/docs or docs/ so live URLs work even when
 | static deploy misses public/docs.
 */
-Route::get("/docs/{slug}", [DocsPageController::class, "show"])
-    ->where("slug", "[A-Za-z0-9._-]+")
-    ->name("docs.show");
+Route::get('/docs/{slug}', [DocsPageController::class, 'show'])
+    ->where('slug', '[A-Za-z0-9._-]+')
+    ->name('docs.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -89,6 +89,7 @@ Route::middleware('auth')->group(function () {
 Route::redirect('/','/home');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/homev2', [App\Http\Controllers\HomeController::class, 'indexV2'])->name('homev2');
+Route::get('/homepage_v2', [App\Http\Controllers\HomepageV2\HomepageV2PageController::class, 'index'])->name('homepage_v2');
 // Route::get('/blog','HomeController@blog')->name('blog');
 Route::get('/blogdetails','HomeController@blogdetails')->name('blogdetails');
 Route::get('/blogdetails1','HomeController@blogdetails1')->name('blogdetails1');
@@ -281,6 +282,30 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/twominutes_overall', [App\Http\Controllers\TwoMinutesOverall\TwoMinutesOverallPageController::class, 'index'])
         ->name('twominutes_overall');
+
+    /*
+    | Starshiip · Job Jar — Coach tickets, Daily MJR, Claude love chat.
+    */
+    Route::get('/starshiip-job-jar', [App\Http\Controllers\JobJar\JobJarPageController::class, 'index'])
+        ->name('job-jar.index');
+
+    Route::prefix('api/v1/job-jar')->name('api.v1.job-jar.')->group(function () {
+        $jj = App\Http\Controllers\Api\JobJar\JobJarController::class;
+
+        Route::get('/', [$jj, 'board'])->name('board');
+        Route::post('projects', [$jj, 'storeProject'])->name('projects.store');
+        Route::put('projects/{id}', [$jj, 'updateProject'])->name('projects.update');
+        Route::post('plans', [$jj, 'storePlan'])->name('plans.store');
+        Route::put('plans/{id}', [$jj, 'updatePlan'])->name('plans.update');
+        Route::delete('plans/{id}', [$jj, 'destroyPlan'])->name('plans.destroy');
+        Route::post('tickets/define', [$jj, 'defineTicket'])->name('tickets.define');
+        Route::post('tickets/{id}/accept', [$jj, 'acceptTicket'])->name('tickets.accept');
+        Route::get('thread', [$jj, 'thread'])->name('thread');
+        Route::post('messages', [$jj, 'sendMessage'])->name('messages.store');
+        Route::post('plans/{id}/launch-agent', [$jj, 'launchAgent'])->name('plans.launch-agent');
+        Route::post('plans/{id}/refresh-agent', [$jj, 'refreshAgent'])->name('plans.refresh-agent');
+        Route::post('plans/{id}/money', [$jj, 'tagMoney'])->name('plans.money');
+    });
 
     Route::prefix('api/v1/twomins-admin')->name('api.v1.twomins-admin.')->group(function () {
         $board = App\Http\Controllers\Api\TwoMinsAdmin\TwoMinsAdminBoardController::class;
