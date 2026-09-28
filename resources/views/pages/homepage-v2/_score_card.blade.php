@@ -87,6 +87,16 @@
         @foreach (['away', 'home'] as $side)
             @php
                 $name = (string) ($tile[$side] ?? 'TBD');
+                $abbr = strtoupper(trim((string) ($tile[$side.'_abbr'] ?? '')));
+                if ($abbr === '') {
+                    $abbr = strtoupper(\Illuminate\Support\Str::substr(preg_replace('/[^A-Za-z]/', '', $name) ?: 'TBD', 0, 4));
+                }
+                // Match /cfbplayoffs2026 density: short school label when it fits,
+                // otherwise the board abbr so names stay one clean line.
+                $displayName = $name;
+                if (mb_strlen($name) > 12 && $abbr !== '') {
+                    $displayName = $abbr;
+                }
                 $logo = (string) ($tile[$side.'_logo'] ?? '');
                 $ht = $side === 'away' ? $awayHt : $homeHt;
                 $fn = $side === 'away' ? $awayFn : $homeFn;
@@ -96,6 +106,11 @@
                 $rowWin = $fnWin || ($isSuWinner && $status === 'final');
                 $htCell = $showHt ? ($ht !== '' ? $ht : '–') : null;
                 $fnCell = $showFn ? ($fn !== '' ? $fn : '–') : null;
+                $ouArrowClass = match ($tile['ou_result'] ?? null) {
+                    'over' => 'is-over',
+                    'under' => 'is-under',
+                    default => '',
+                };
             @endphp
             <div class="hv2-sc__row{{ $rowWin ? ' is-winner' : ($fnTrail ? ' is-loser' : '') }}">
                 <div class="hv2-sc__team">
@@ -113,7 +128,16 @@
                         loading="lazy"
                         onerror="this.src='{{ asset('img/noimage.png') }}'"
                     >
-                    <span class="hv2-sc__name" title="{{ $name }}">{{ $name }}</span>
+                    <span class="hv2-sc__name" title="{{ $name }}">{{ $displayName }}</span>
+                    @if ($isSuWinner)
+                        <span
+                            class="hv2-sc__su {{ $ouArrowClass }}"
+                            title="SU{{ ($tile['ou_result'] ?? null) ? ' · '.strtoupper((string) $tile['ou_result']) : '' }}"
+                            aria-label="Straight-up winner"
+                        ></span>
+                    @else
+                        <span class="hv2-sc__su-slot" aria-hidden="true"></span>
+                    @endif
                 </div>
 
                 @if ($showHt)

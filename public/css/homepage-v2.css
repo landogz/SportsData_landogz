@@ -3166,7 +3166,7 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__logo {
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__name {
   color: var(--hv2-text);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -3174,6 +3174,31 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__name {
   text-overflow: ellipsis;
   min-width: 0;
   flex: 1 1 auto;
+}
+
+body.homepage-v2 .hv2-live-bar .hv2-sc__su-slot {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+body.homepage-v2 .hv2-live-bar .hv2-sc__su {
+  flex: 0 0 14px;
+  width: 0;
+  height: 0;
+  display: inline-block;
+  margin-left: 2px;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 10px solid var(--hv2-muted);
+}
+
+body.homepage-v2 .hv2-live-bar .hv2-sc__su.is-over {
+  border-left-color: var(--hv2-accent);
+}
+
+body.homepage-v2 .hv2-live-bar .hv2-sc__su.is-under {
+  border-left-color: #7c3aed;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__row.is-loser .hv2-sc__name,
