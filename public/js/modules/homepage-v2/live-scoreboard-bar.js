@@ -15,9 +15,12 @@
     var track = rail.querySelector('[data-hv2-live-cards]');
     var prev = rail.querySelector('[data-hv2-live-prev]');
     var next = rail.querySelector('[data-hv2-live-next]');
-    if (!track || !prev || !next) return;
+    if (!track) return;
 
     var canScroll = track.scrollWidth > track.clientWidth + 4;
+    rail.classList.toggle('is-overflow', canScroll);
+
+    if (!prev || !next) return;
     if (!canScroll) {
       prev.hidden = true;
       next.hidden = true;

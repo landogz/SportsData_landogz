@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=54">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=55">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -402,7 +402,7 @@
     <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('js/modules/homepage-v2/kpi-tabs.js') }}?v=1"></script>
-    <script src="{{ asset('js/modules/homepage-v2/live-scoreboard-bar.js') }}?v=2"></script>
+    <script src="{{ asset('js/modules/homepage-v2/live-scoreboard-bar.js') }}?v=3"></script>
     <script src="{{ asset('js/modules/homepage-v2/romper-lobby-mirror.js') }}?v=1"></script>
     <script>
         (function () {

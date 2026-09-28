@@ -1,4 +1,4 @@
-{{-- Homepage V2 LIVE bar score card (dark chrome) --}}
+{{-- Homepage V2 LIVE bar score card — full name, HT/FNL, footer markets --}}
 @php
     $tile = $tile ?? [];
     $index = (int) ($index ?? 0);
@@ -13,12 +13,12 @@
         'gameday' => 'Today',
         default => 'Upcoming',
     };
+    $isLive = $status === 'live';
 
     $awayHt = (string) ($tile['away_ht'] ?? '');
     $homeHt = (string) ($tile['home_ht'] ?? '');
     $awayFn = (string) ($tile['away_score'] ?? '');
     $homeFn = (string) ($tile['home_score'] ?? '');
-    $htHigh = max((int) $awayHt, (int) $homeHt);
     $fnHigh = max((int) $awayFn, (int) $homeFn);
     $showHt = $awayHt !== '' || $homeHt !== '';
     $showFn = $awayFn !== '' || $homeFn !== '' || in_array($status, ['live', 'final'], true);
@@ -53,19 +53,11 @@
         $ouLabel = trim((string) ($tile['ou'] ?? ''));
     }
     $suSide = $tile['su_side'] ?? null;
-    $atsSide = $tile['ats_side'] ?? null;
-    $ouResult = $tile['ou_result'] ?? null;
-    $ouArrowClass = match ($ouResult) {
-        'over' => 'is-over',
-        'under' => 'is-under',
-        default => '',
-    };
 
     $gridCols = $showScoreCols
         ? ('minmax(0, 1fr)'
-            .($showHt ? ' 40px' : '')
-            .($showFn ? ' 40px' : '')
-            .' 72px')
+            .($showHt ? ' 36px' : '')
+            .($showFn ? ' 44px' : ''))
         : 'minmax(0, 1fr)';
 @endphp
 <article
@@ -83,102 +75,69 @@
         <div class="hv2-sc__cols" aria-hidden="true">
             <span class="hv2-sc__cols-spacer"></span>
             @if ($showHt)
-                <span title="Halftime score">HT</span>
+                <span title="Halftime">HT</span>
             @endif
             @if ($showFn)
-                <span title="Final score">FNL</span>
+                <span title="Final">FNL</span>
             @endif
-            <span title="Against the spread">Spread</span>
         </div>
     @endif
 
-    @foreach (['away', 'home'] as $side)
-        @php
-            $name = (string) ($tile[$side] ?? 'TBD');
-            $abbr = strtoupper(trim((string) ($tile[$side.'_abbr'] ?? '')));
-            if ($abbr === '') {
-                $abbr = strtoupper(\Illuminate\Support\Str::substr(preg_replace('/[^A-Za-z]/', '', $name) ?: 'TBD', 0, 4));
-            }
-            $logo = (string) ($tile[$side.'_logo'] ?? '');
-            $ht = $side === 'away' ? $awayHt : $homeHt;
-            $fn = $side === 'away' ? $awayFn : $homeFn;
-            $htWin = $showHt && $ht !== '' && (int) $ht === $htHigh && $htHigh > 0 && $awayHt !== $homeHt;
-            $htTrail = $showHt && $ht !== '' && $awayHt !== '' && $homeHt !== '' && $awayHt !== $homeHt && ! $htWin;
-            $fnWin = $showFn && $fn !== '' && (int) $fn === $fnHigh && $fnHigh > 0 && $awayFn !== $homeFn;
-            $fnTrail = $showFn && $fn !== '' && $awayFn !== '' && $homeFn !== '' && $awayFn !== $homeFn && ! $fnWin;
-            $htCell = $showHt ? ($ht !== '' ? $ht : '–') : null;
-            $fnCell = $showFn ? ($fn !== '' ? $fn : '–') : null;
-            $isSuWinner = $suSide === $side;
-            $isAtsWinner = $atsSide === $side;
-        @endphp
-        <div class="hv2-sc__row">
-            <div class="hv2-sc__team">
-                <img
-                    src="{{ $logo !== '' ? asset(ltrim($logo, '/')) : asset('img/noimage.png') }}"
-                    alt="{{ $abbr }}"
-                    class="hv2-sc__logo"
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                    onerror="this.src='{{ asset('img/noimage.png') }}'"
-                >
-                <div class="hv2-sc__identity">
-                    <span class="hv2-sc__abbr" title="{{ $name }}">{{ $abbr }}</span>
-                    <span class="hv2-sc__fullname">{{ $name }}</span>
+    <div class="hv2-sc__teams">
+        @foreach (['away', 'home'] as $side)
+            @php
+                $name = (string) ($tile[$side] ?? 'TBD');
+                $logo = (string) ($tile[$side.'_logo'] ?? '');
+                $ht = $side === 'away' ? $awayHt : $homeHt;
+                $fn = $side === 'away' ? $awayFn : $homeFn;
+                $fnWin = $showFn && $fn !== '' && (int) $fn === $fnHigh && $fnHigh > 0 && $awayFn !== $homeFn;
+                $fnTrail = $showFn && $fn !== '' && $awayFn !== '' && $homeFn !== '' && $awayFn !== $homeFn && ! $fnWin;
+                $isSuWinner = $suSide === $side;
+                $rowWin = $fnWin || ($isSuWinner && $status === 'final');
+                $htCell = $showHt ? ($ht !== '' ? $ht : '–') : null;
+                $fnCell = $showFn ? ($fn !== '' ? $fn : '–') : null;
+            @endphp
+            <div class="hv2-sc__row{{ $rowWin ? ' is-winner' : ($fnTrail ? ' is-loser' : '') }}">
+                <div class="hv2-sc__team">
+                    <span class="hv2-sc__live-slot" aria-hidden="true">
+                        @if ($isLive)
+                            <span class="hv2-sc__live-dot"></span>
+                        @endif
+                    </span>
+                    <img
+                        src="{{ $logo !== '' ? asset(ltrim($logo, '/')) : asset('img/noimage.png') }}"
+                        alt="{{ $name }}"
+                        class="hv2-sc__logo"
+                        width="32"
+                        height="32"
+                        loading="lazy"
+                        onerror="this.src='{{ asset('img/noimage.png') }}'"
+                    >
+                    <span class="hv2-sc__name" title="{{ $name }}">{{ $name }}</span>
                 </div>
-                @if ($isSuWinner)
-                    <span
-                        class="hv2-sc__su {{ $ouArrowClass }}"
-                        title="SU{{ $ouResult ? ' · '.strtoupper($ouResult) : '' }}"
-                        aria-label="Straight-up winner{{ $ouResult ? ', '.$ouResult : '' }}"
-                    ></span>
+
+                @if ($showHt)
+                    <div class="hv2-sc__stat hv2-sc__stat--ht">{{ $htCell }}</div>
+                @endif
+                @if ($showFn)
+                    <div class="hv2-sc__stat hv2-sc__stat--fnl {{ $fnWin ? 'is-lead' : ($fnTrail ? 'is-trail' : '') }}">{{ $fnCell }}</div>
                 @endif
             </div>
-
-            @if ($showHt)
-                <div class="hv2-sc__stat {{ $htWin ? 'is-lead' : ($htTrail ? 'is-trail' : '') }}">{{ $htCell }}</div>
-            @endif
-            @if ($showFn)
-                <div class="hv2-sc__stat {{ $fnWin ? 'is-lead' : ($fnTrail ? 'is-trail' : '') }}">{{ $fnCell }}</div>
-            @endif
-
-            @if ($showScoreCols)
-                <div class="hv2-sc__spread">
-                    @if ($isAtsWinner)
-                        <img
-                            src="{{ asset('img/adds/money_odds.png') }}"
-                            alt="ATS winner"
-                            class="hv2-sc__money"
-                            width="22"
-                            height="22"
-                            loading="lazy"
-                        >
-                    @elseif ($atsSide === 'push' && $side === 'away')
-                        <span class="hv2-sc__push">PUSH</span>
-                    @elseif ($side === 'away' && $line !== '')
-                        <span class="hv2-sc__line{{ $isGuest ? ' is-blurred' : '' }}">{{ $line }}</span>
-                    @elseif ($side === 'home' && $ouLabel !== '')
-                        <span class="hv2-sc__ou{{ $isGuest ? ' is-blurred' : '' }}" title="Over / Under">O/U {{ $ouLabel }}</span>
-                    @else
-                        <span class="hv2-sc__dash">–</span>
-                    @endif
-                </div>
-            @endif
-        </div>
-    @endforeach
+        @endforeach
+    </div>
 
     <footer class="hv2-sc__foot">
-        <div class="hv2-sc__markets" aria-label="Markets">
+        <div class="hv2-sc__markets{{ $isGuest ? ' is-locked-group' : '' }}" aria-label="Markets">
             @if ($line !== '')
-                <span class="hv2-sc__pill{{ $isGuest ? ' is-locked-pill' : '' }}">
+                <span class="hv2-sc__pill">
                     <span class="hv2-sc__pill-label">Spread</span>
-                    <span class="hv2-sc__pill-val{{ $isGuest ? ' is-blurred' : '' }}">{{ $line }}</span>
+                    <span class="hv2-sc__pill-val">{{ $isGuest ? '−−−' : $line }}</span>
                 </span>
             @endif
             @if ($ouLabel !== '')
-                <span class="hv2-sc__pill{{ $isGuest ? ' is-locked-pill' : '' }}">
+                <span class="hv2-sc__pill">
                     <span class="hv2-sc__pill-label">Total</span>
-                    <span class="hv2-sc__pill-val{{ $isGuest ? ' is-blurred' : '' }}">{{ $ouLabel }}</span>
+                    <span class="hv2-sc__pill-val">{{ $isGuest ? '−−−' : $ouLabel }}</span>
                 </span>
             @endif
             @if ($line === '' && $ouLabel === '')
@@ -186,7 +145,10 @@
             @endif
         </div>
         @if ($isGuest)
-            <a href="{{ $loginUrl }}" class="hv2-sc__unlock" data-hv2-sc-unlock>Unlock picks</a>
+            <a href="{{ $loginUrl }}" class="hv2-sc__unlock" data-hv2-sc-unlock aria-label="Unlock picks">
+                <span class="hv2-sc__unlock-ico" aria-hidden="true">🔒</span>
+                Unlock
+            </a>
         @endif
     </footer>
 </article>
