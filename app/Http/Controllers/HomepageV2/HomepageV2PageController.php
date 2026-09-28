@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\HomepageV2;
 
 use App\Http\Controllers\Controller;
-use App\Services\RomperLobby\RomperBuzzContentService;
+use App\Services\HomepageV2\HomepageV2ScoreboardBarService;
 use App\Services\RomperLobby\RomperLobbyPageService;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
@@ -11,23 +11,25 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Standalone Peredion index-9 homepage at /homepage_v2.
- * Design source: public/peredion/index-9.html (SportsData branded).
- * What's Buzzing + Results Center: same stores as /romper-lobby.
- * Featured Marquee scoreboard: same spotlight alltimes counts as /home.
+ * LIVE bar + romper-lobby mirror (feeds / marquee / buzz) share lobby build().
  */
 class HomepageV2PageController extends Controller
 {
     public function index(
-        RomperBuzzContentService $buzzService,
-        RomperLobbyPageService $lobbyPageService
+        RomperLobbyPageService $lobbyPageService,
+        HomepageV2ScoreboardBarService $scoreboardBar
     ): View {
         $lobby = $lobbyPageService->build();
         $spotlight = $this->spotlightScoreboard();
+        $featured = $scoreboardBar->featured('2026');
 
         return view('pages.homepage-v2.index', [
-            'buzz' => $buzzService->get(),
+            'lobby' => $lobby,
+            'buzz' => $lobby['buzz'] ?? [],
             'results' => $lobby['results'] ?? [],
             'indicationTabs' => $lobby['indication_tabs'] ?? [],
+            'scoreboardCfb' => $featured['cfb'] ?? [],
+            'scoreboardNfl' => $featured['nfl'] ?? [],
             'winCount' => $spotlight['winCount'],
             'lossCount' => $spotlight['lossCount'],
             'formattedRecordDate' => $spotlight['formattedRecordDate'],

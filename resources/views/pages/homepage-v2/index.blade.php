@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>SportsData Odds — Homepage V2</title>
+        <title>SportsData Odds — Homepage V2</title>
     <link rel="shortcut icon" href="{{ asset('img/SportsData.png') }}" type="image/x-icon">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/animate.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/odometer.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/OverlayScrollbars.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
-    <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=50">
-</head>
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/animate.css') }}">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/animate.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/all.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/owl.carousel.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/odometer.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/OverlayScrollbars.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
+        <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
+        <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=54">
+    </head>
 <body class="homepage-v2">
-<!-- preloader begin -->
+        <!-- preloader begin -->
         <div class="preloader">
             <div class="icon">
                 <img src="{{ asset('peredion/assets/img/preloader/preload-1.gif') }}" alt="">
@@ -106,39 +106,12 @@
         </div>
         <!-- banner end -->
 
-        <!-- get live begin -->
-        <div class="get-live">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xxl-5 col-xl-3 col-lg-4 col-md-3">
-                        <div class="part-play-video">
-                            <img class="video-img" src="{{ asset('peredion/assets/img/get-live/img-1.png') }}" alt="">
-                            <a class="js-video-button video-play-button" href="#0" data-video-id="5hhlW_SYJBA">
-                                <i class="fa-regular fa-play"></i>
-                                <img src="{{ asset('peredion/assets/img/icon/icon-2.png') }}" alt="">
-                            </a>
-                        </div>
-                    </div>
-                    <div style="position: relative;" class="col-xxl-7 col-xl-9 col-lg-8 col-md-9 d-xl-flex d-lg-flex d-md-flex d-block align-items-center">
-                        <div class="part-text">
-                            <img class="icon-img" src="{{ asset('peredion/assets/img/icon/icon-1.png') }}" alt="" data-aos="fade-up" data-aos-delay="400" data-aos-duration="500" data-aos-easing="ease-in">
-                            <h2 class="title" data-aos="fade-up" data-aos-delay="450" data-aos-duration="500" data-aos-easing="ease-in">See the boards. Read ATS · OU · SU. Play with clarity.</h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- get live end -->
+        @include('pages.homepage-v2._live_scoreboard_bar')
 
-        <!-- what's buzzing (from /romper-lobby) -->
-        @include('pages.homepage-v2._whats_buzzing')
-
+        @include('pages.homepage-v2._romper_lobby_mirror')
 
         <!-- results center (romper-lobby ledger) -->
         @include('pages.homepage-v2._results_boards')
-
-
-        @include('pages.homepage-v2._featured_marquee')
 
 
         <!-- call to action begin -->
@@ -196,8 +169,8 @@
                                 <span class="step-number"><span class="gradient-number">2.</span></span>
                                 <span class="step-title">Open the boards.</span>
                                 <p>Hit Odds, Featured Marquee, and 2 Mins Matrix. No deposit required — this is intelligence, not a sportsbook wallet.</p>
-                            </div>
                         </div>
+                    </div>
                     </div>
                     <div class="col-xl-3 col-lg-3 col-sm-6 col-12">
                         <div class="single-process">
@@ -416,20 +389,21 @@
         </div>
         <!-- back to top button end -->
 
-    <script src="{{ asset('peredion/assets/js/jquery-3.6.0.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/clock.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/jquery.appear.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/odometer.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/jquery.overlayScrollbars.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/modal-video.min.js') }}"></script>
-    <script src="{{ asset('peredion/assets/js/aos.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/jquery-3.6.0.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/owl.carousel.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/clock.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/jquery.appear.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/odometer.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/jquery.overlayScrollbars.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/modal-video.min.js') }}"></script>
+        <script src="{{ asset('peredion/assets/js/aos.js') }}"></script>
     <script src="{{ asset('peredion/assets/js/main.js') }}?v=3"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('js/modules/homepage-v2/kpi-tabs.js') }}?v=1"></script>
-    <script src="{{ asset('js/modules/homepage-v2/featured-marquee.js') }}?v=3"></script>
+    <script src="{{ asset('js/modules/homepage-v2/live-scoreboard-bar.js') }}?v=2"></script>
+    <script src="{{ asset('js/modules/homepage-v2/romper-lobby-mirror.js') }}?v=1"></script>
     <script>
         (function () {
             function hidePreloader() {
