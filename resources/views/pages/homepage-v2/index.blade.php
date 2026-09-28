@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=56">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=73">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -86,9 +86,19 @@
                         </div>
                         <div class="banner-content">
                             <h3 class="sub-title" data-aos="fade-up" data-aos-delay="150" data-aos-duration="500" data-aos-easing="ease-in">Game Day Odds · Game Day Insights</h3>
-                            <h1 class="title" data-aos="fade-up" data-aos-delay="300" data-aos-duration="500" data-aos-easing="ease-in">SportsData<br/>
-                                ODDS<br/>
-                                <span class="special">EDGE.</span></h1>
+                            <h1 class="title hv2-hero-title" data-aos="fade-up" data-aos-delay="300" data-aos-duration="500" data-aos-easing="ease-in">
+                                <span class="hv2-hero-brandline">SportsData Odds</span>
+                                <span class="hv2-hero-tagline">
+                                    Unfold Your<img
+                                        class="hv2-hero-edge-logo"
+                                        src="{{ asset('img/homepage-v2/edgeedge-logo.png') }}?v=3"
+                                        alt="EDGE"
+                                        width="320"
+                                        height="51"
+                                        loading="eager"
+                                    >
+                                </span>
+                            </h1>
                             <div class="all-btn" data-aos="fade-up" data-aos-delay="350" data-aos-duration="500" data-aos-easing="ease-in">
                                 <a class='prd-btn-1' href="{{ url('odds') }}">View Odds <i class="fa-duotone fa-arrow-right"></i></a>
                                 <a class="prd-btn-4" href="{{ url('blog') }}">Explore Blog <i class="fa-duotone fa-arrow-right"></i></a>

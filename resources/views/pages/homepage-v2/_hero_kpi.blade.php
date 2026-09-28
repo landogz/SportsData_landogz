@@ -27,6 +27,14 @@
       ],
     ]];
   }
+
+  $wheelAssets = [
+    '2mins' => 'img/homepage-v2/2-mins-wheel.jpg',
+    '2M' => 'img/homepage-v2/2-mins-wheel.jpg',
+    '4core' => 'img/homepage-v2/4-core-wheel.png',
+    '4C' => 'img/homepage-v2/4-core-wheel.png',
+  ];
+  $defaultWheelAsset = 'img/homepage-v2/4-core-wheel.png';
 @endphp
 
 <div class="hv2-hero-kpi" data-hv2-kpi-tabs>
@@ -54,6 +62,10 @@
       $ready = !empty($tab['ready']);
       $groups = $tab['groups'] ?? [];
       $footnote = $tab['footnote'] ?? null;
+      $tabId = (string) ($tab['id'] ?? '');
+      $wheelKey = (string) ($tab['wheel'] ?? '');
+      $wheelSrc = $wheelAssets[$tabId] ?? $wheelAssets[$wheelKey] ?? $defaultWheelAsset;
+      $isTwoMinsWheel = in_array($tabId, ['2mins'], true) || $wheelKey === '2M';
     @endphp
     <div
       class="hv2-hero-kpi-panel {{ $ti === 0 ? 'is-active' : '' }}"
@@ -64,7 +76,16 @@
       @if($ti !== 0) hidden @endif
     >
       <div class="hv2-hero-kpi-body">
-        <div class="hv2-hero-kpi-wheel" aria-hidden="true"><span>{{ $tab['wheel'] ?? '4C' }}</span></div>
+        <div class="hv2-hero-kpi-wheel {{ $isTwoMinsWheel ? 'hv2-hero-kpi-wheel--2mins' : '' }}" aria-hidden="true">
+          <img
+            src="{{ asset($wheelSrc) }}?v=2"
+            alt=""
+            class="hv2-hero-kpi-wheel-img"
+            width="112"
+            height="112"
+            loading="lazy"
+          >
+        </div>
         <div class="hv2-hero-kpi-models">
           @foreach($groups as $group)
             <div class="hv2-hero-kpi-model hv2-hero-kpi-model--{{ $group['variant'] ?? 'energy' }}">
