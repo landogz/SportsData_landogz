@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=77">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=89">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -76,9 +76,9 @@
                     <div class="col-xl-8 col-lg-8 col-md-8 d-xl-flex d-lg-flex d-md-flex d-block align-items-center" style="position: relative;">
                         <div class="header-9">
                             <div class="logo">
-                                <a href="{{ url('homepage_v2') }}">
+                                <!-- <a href="{{ url('homepage_v2') }}">
                                     <img src="{{ asset('img/SportsData_NFL.png') }}" alt="">
-                                </a>
+                                </a> -->
                             </div>
                             <button class="nav-btn menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
                                 <img src="{{ asset('peredion/assets/img/icon/nav-btn.png') }}" alt="">
@@ -108,6 +108,9 @@
                     <div class="col-xl-4 col-lg-4 col-md-4 col-12 hv2-hero-visual">
                         <div class="part-img">
                             <img src="{{ asset('peredion/assets/img/banner/banner-img-13.png') }}" alt="" class="bg-img">
+                            <a class="hv2-hero-scoreboard-logo" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
+                                <img src="{{ asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy">
+                            </a>
                             @include('pages.homepage-v2._hero_kpi')
                         </div>
                     </div>

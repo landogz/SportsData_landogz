@@ -154,6 +154,7 @@ class RomperLobbyPageService
     {
         return [
             $this->marqueeTab($marquee),
+            $this->moneyTab($marquee),
             $this->twoMinutesTab($this->twoMinutes->combined()),
             $this->fourCoreTab($core),
             $this->reservedTab('tendencies', 'Tendencies'),
@@ -161,21 +162,38 @@ class RomperLobbyPageService
     }
 
     /**
+     * Featured capper on the bar-room card (same panel as /romper-marquee).
+     *
      * @param  array<string, mixed>  $marquee
      * @return array<string, mixed>
      */
     private function marqueeTab(array $marquee): array
     {
-        $featured = $this->marqueeFeaturedForKpi();
-
         return [
             'id' => 'marquee',
             'label' => 'Marquee',
             'ready' => true,
             'wheel' => 'MQ',
             'layout' => 'featured',
-            'featured' => $featured,
-            // Ledger groups kept as fallback if featured photo/name are empty.
+            'featured' => $this->marqueeFeaturedForKpi(),
+            'groups' => [],
+            'footnote' => $marquee['week_label'] ?? null,
+        ];
+    }
+
+    /**
+     * Energy / Pleasure $ ledger — former Marquee default, now its own tab.
+     *
+     * @param  array<string, mixed>  $marquee
+     * @return array<string, mixed>
+     */
+    private function moneyTab(array $marquee): array
+    {
+        return [
+            'id' => 'money',
+            'label' => 'Money',
+            'ready' => true,
+            'wheel' => 'MQ',
             'groups' => [
                 $this->metricGroup('Energy', 'energy', [
                     ['label' => 'Risk', 'value' => $marquee['risk_display'] ?? '$0'],
@@ -199,7 +217,7 @@ class RomperLobbyPageService
     }
 
     /**
-     * Same featured panel as /romper-marquee (photo · odds · risk · result).
+     * Same featured panel as /romper-marquee (photo · odds · risk · result · matchup).
      *
      * @return array{
      *   name: string,
@@ -208,7 +226,10 @@ class RomperLobbyPageService
      *   risk: string,
      *   result: string,
      *   result_emoji: string,
-     *   url: string
+     *   url: string,
+     *   period: string,
+     *   away: array{name: string, logo: string},
+     *   home: array{name: string, logo: string}
      * }
      */
     private function marqueeFeaturedForKpi(): array
@@ -224,6 +245,9 @@ class RomperLobbyPageService
             default => '🏆',
         };
 
+        $away = is_array($featured['away'] ?? null) ? $featured['away'] : [];
+        $home = is_array($featured['home'] ?? null) ? $featured['home'] : [];
+
         return [
             'name' => (string) ($featured['name'] ?? 'Featured'),
             'photo' => (string) ($featured['photo'] ?? ''),
@@ -233,6 +257,14 @@ class RomperLobbyPageService
             'result_emoji' => $resultEmoji,
             'url' => (string) ($featured['url'] ?? '#'),
             'period' => (string) ($featured['period'] ?? 'yday') === 'last7' ? 'last7' : 'yday',
+            'away' => [
+                'name' => (string) ($away['name'] ?? 'Away'),
+                'logo' => (string) ($away['logo'] ?? ''),
+            ],
+            'home' => [
+                'name' => (string) ($home['name'] ?? 'Home'),
+                'logo' => (string) ($home['logo'] ?? ''),
+            ],
         ];
     }
 

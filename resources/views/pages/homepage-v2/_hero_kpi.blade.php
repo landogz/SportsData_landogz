@@ -1,46 +1,59 @@
 @php
   $indicationTabs = $indicationTabs ?? [];
   if ($indicationTabs === []) {
-    $indicationTabs = [[
-      'id' => 'marquee',
-      'label' => 'Marquee',
-      'ready' => false,
-      'wheel' => 'MQ',
-      'layout' => 'featured',
-      'featured' => [
-        'name' => 'Featured',
-        'photo' => '',
-        'odds' => '+0',
-        'risk' => '100',
-        'result' => '',
-        'result_emoji' => '🏆',
-        'url' => '#',
-        'period' => 'yday',
+    $indicationTabs = [
+      [
+        'id' => 'marquee',
+        'label' => 'Marquee',
+        'ready' => false,
+        'wheel' => 'MQ',
+        'layout' => 'featured',
+        'featured' => [
+          'name' => 'Featured',
+          'photo' => '',
+          'odds' => '+0',
+          'risk' => '100',
+          'result' => '',
+          'result_emoji' => '🏆',
+          'url' => '#',
+          'period' => 'yday',
+          'away' => ['name' => 'Away', 'logo' => ''],
+          'home' => ['name' => 'Home', 'logo' => ''],
+        ],
+        'footnote' => 'Ledger coming soon · same Energy / Pleasure model',
+        'groups' => [],
       ],
-      'footnote' => 'Ledger coming soon · same Energy / Pleasure model',
-      'groups' => [
-        [
-          'label' => 'Energy',
-          'variant' => 'energy',
-          'metrics' => [
-            ['label' => 'Risk', 'value' => '—', 'tone' => null],
-            ['label' => 'Potential', 'value' => '—', 'tone' => null],
+      [
+        'id' => 'money',
+        'label' => 'Money',
+        'ready' => false,
+        'wheel' => 'MQ',
+        'footnote' => 'Ledger coming soon · same Energy / Pleasure model',
+        'groups' => [
+          [
+            'label' => 'Energy',
+            'variant' => 'energy',
+            'metrics' => [
+              ['label' => 'Risk', 'value' => '—', 'tone' => null],
+              ['label' => 'Potential', 'value' => '—', 'tone' => null],
+            ],
+          ],
+          [
+            'label' => 'Pleasure',
+            'variant' => 'pleasure',
+            'metrics' => [
+              ['label' => 'Actual', 'value' => '—', 'tone' => null],
+              ['label' => 'ROI', 'value' => '—', 'tone' => null],
+            ],
           ],
         ],
-        [
-          'label' => 'Pleasure',
-          'variant' => 'pleasure',
-          'metrics' => [
-            ['label' => 'Actual', 'value' => '—', 'tone' => null],
-            ['label' => 'ROI', 'value' => '—', 'tone' => null],
-          ],
-        ],
       ],
-    ]];
+    ];
   }
 
   $wheelAssets = [
     'marquee' => 'img/romper-marquee/mlogo.png',
+    'money' => 'img/romper-marquee/mlogo.png',
     'MQ' => 'img/romper-marquee/mlogo.png',
     '2mins' => 'img/homepage-v2/2-mins-wheel.jpg',
     '2M' => 'img/homepage-v2/2-mins-wheel.jpg',
@@ -48,6 +61,18 @@
     '4C' => 'img/homepage-v2/4-core-wheel.png',
   ];
   $defaultWheelAsset = 'img/homepage-v2/4-core-wheel.png';
+
+  $teamLogoSrc = static function (string $logo): string {
+    $logo = trim($logo);
+    if ($logo === '') {
+      return asset('img/nbalogo/noimage.png');
+    }
+    if (str_starts_with($logo, 'http://') || str_starts_with($logo, 'https://')) {
+      return $logo;
+    }
+
+    return asset(ltrim($logo, '/'));
+  };
 @endphp
 
 <div class="hv2-hero-kpi" data-hv2-kpi-tabs>
@@ -89,9 +114,15 @@
           ? $featuredPhoto
           : asset(ltrim($featuredPhoto, '/'));
       }
+      $away = is_array($featured['away'] ?? null) ? $featured['away'] : [];
+      $home = is_array($featured['home'] ?? null) ? $featured['home'] : [];
+      $awayName = trim((string) ($away['name'] ?? 'Away'));
+      $homeName = trim((string) ($home['name'] ?? 'Home'));
+      $awayLogo = $teamLogoSrc((string) ($away['logo'] ?? ''));
+      $homeLogo = $teamLogoSrc((string) ($home['logo'] ?? ''));
       $wheelSrc = $wheelAssets[$tabId] ?? $wheelAssets[$wheelKey] ?? $defaultWheelAsset;
       $isTwoMinsWheel = in_array($tabId, ['2mins'], true) || $wheelKey === '2M';
-      $isMarqueeLogo = $isMarqueeFeatured || in_array($tabId, ['marquee'], true) || $wheelKey === 'MQ';
+      $isMarqueeLogo = $isMarqueeFeatured || in_array($tabId, ['marquee', 'money'], true) || $wheelKey === 'MQ';
       $wheelMod = $isTwoMinsWheel ? 'hv2-hero-kpi-wheel--2mins' : ($isMarqueeLogo ? 'hv2-hero-kpi-wheel--marquee' : '');
     @endphp
     <div
@@ -116,6 +147,11 @@
           </div>
 
           <div class="hv2-hero-kpi-marquee-card" aria-label="SportsData Marquee">
+            <div class="hv2-hero-kpi-marquee-card-head">
+              <span class="hv2-hero-kpi-marquee-energy">Energy</span>
+              <span class="hv2-hero-kpi-marquee-feature">feature</span>
+            </div>
+
             @if($featuredHasLink)
               <a class="hv2-hero-kpi-marquee-profile" href="{{ $featuredUrl }}" target="_blank" rel="noopener" aria-label="{{ $featuredName }}">
                 @if($featuredPhotoSrc !== '')
@@ -152,6 +188,38 @@
               <div class="hv2-hero-kpi-marquee-stat" role="listitem">
                 <span class="hv2-hero-kpi-marquee-k">Result</span>
                 <span class="hv2-hero-kpi-marquee-v hv2-hero-kpi-marquee-v--emoji" title="{{ strtoupper((string) ($featured['result'] ?? 'WIN')) }}">{{ $featured['result_emoji'] ?? '🏆' }}</span>
+              </div>
+            </div>
+
+            <div class="hv2-hero-kpi-marquee-matchup">
+              <div class="hv2-hero-kpi-marquee-team">
+                <img
+                  class="hv2-hero-kpi-marquee-team-logo"
+                  src="{{ $awayLogo }}"
+                  alt="{{ $awayName }}"
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  onerror="this.src='{{ asset('img/nbalogo/noimage.png') }}'"
+                >
+                <span class="hv2-hero-kpi-marquee-team-name">{{ $awayName }}</span>
+              </div>
+              @if($featuredHasLink)
+                <a class="hv2-hero-kpi-marquee-ticket" href="{{ $featuredUrl }}" target="_blank" rel="noopener">Buy Ticket</a>
+              @else
+                <span class="hv2-hero-kpi-marquee-ticket">Buy Ticket</span>
+              @endif
+              <div class="hv2-hero-kpi-marquee-team">
+                <img
+                  class="hv2-hero-kpi-marquee-team-logo"
+                  src="{{ $homeLogo }}"
+                  alt="{{ $homeName }}"
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  onerror="this.src='{{ asset('img/nbalogo/noimage.png') }}'"
+                >
+                <span class="hv2-hero-kpi-marquee-team-name">{{ $homeName }}</span>
               </div>
             </div>
           </div>
