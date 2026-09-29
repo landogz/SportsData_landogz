@@ -129,7 +129,10 @@
     $glmRvOn = fn ($v) => ($v = strtoupper(trim((string) $v))) !== '' && $v !== 'Z0';
 @endphp
 
+{{-- Pushed to the <head> (not left inside a card) so the board's auto-refresh,
+     which swaps each card's innerHTML, can never strip these styles. --}}
 @once
+@push('gt-head')
 <style>
   .glm{--glm-accent:#b3123a;--glm-win:#1f9d63;--glm-win-bg:#e9f6ef;--glm-loss:#d23b4e;--glm-loss-bg:#fdecee;
     --glm-ink:#1f2a37;--glm-muted:#9aa4af;--glm-line:#e6eaef;--glm-head:#eef1f5;
@@ -195,13 +198,21 @@
   .glm-foot .sp{flex:1 1 auto;}
   .glm-foot i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:3px;vertical-align:middle;}
 </style>
+@endpush
 @endonce
 
 <div class="glm" style="--glm-accent: {{ $glmAccent }};" data-team="{{ $teamName ?? '' }}">
   @if ($glmWeekBadge || $glmSeasonBadge)
-    <div class="glm-status">
-      @if ($glmWeekBadge)<span class="b" title="Most recent game vs the spread">{{ $glmWeekBadge }}<i>Week</i></span>@endif
-      @if ($glmSeasonBadge)<span class="b" title="Season vs the spread ({{ $atsRec }})">{{ $glmSeasonBadge }}<i>Season</i></span>@endif
+    @php
+      // Styles inlined (not only in the @once <style>) so the badge strip keeps
+      // its look even when the page re-renders a card fragment after a refresh.
+      $glmBadgeStrip = 'display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:6px 12px 5px;border-bottom:1px solid #e6eaef;';
+      $glmBadgeSpan  = 'display:inline-flex;align-items:center;gap:4px;font-size:15px;line-height:1;';
+      $glmBadgeLbl   = 'font-style:normal;font-weight:800;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:#9aa4af;';
+    @endphp
+    <div class="glm-status" style="{{ $glmBadgeStrip }}">
+      @if ($glmWeekBadge)<span class="b" style="{{ $glmBadgeSpan }}" title="Most recent game vs the spread">{{ $glmWeekBadge }}<i style="{{ $glmBadgeLbl }}">Week</i></span>@endif
+      @if ($glmSeasonBadge)<span class="b" style="{{ $glmBadgeSpan }}" title="Season vs the spread ({{ $atsRec }})">{{ $glmSeasonBadge }}<i style="{{ $glmBadgeLbl }}">Season</i></span>@endif
     </div>
   @endif
   <table class="glm-tbl">
