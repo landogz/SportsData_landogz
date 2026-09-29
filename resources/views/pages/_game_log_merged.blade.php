@@ -53,7 +53,37 @@
     };
 
     $glmPlayed = $glmRows->filter($glmIsPlayed)->values();
-    $glmNext   = $glmRows->reject($glmIsPlayed)->first();
+
+    // Next + schedule come from the schedule feed ($games), taken strictly
+    // after the last completed game, so already-played games never reappear.
+    // The teamStats "next" row is unreliable — the odds pipeline can leave a
+    // placeholder/TBD row dated before the results — so we schedule from
+    // $games and only borrow that row's line/role when it is the same foe.
+    $glmLastDate = null;
+    foreach ($glmPlayed as $s) {
+        $d = \Carbon\Carbon::parse($s->created_at)->toDateString();
+        if ($glmLastDate === null || $d > $glmLastDate) { $glmLastDate = $d; }
+    }
+    $glmUpcoming = collect($games ?? [])->map(function ($g) {
+        $g->_d = \Carbon\Carbon::parse($g->event_datetime_input ?? $g->game_date)->toDateString();
+        return $g;
+    })->filter(fn ($g) => $glmLastDate === null || $g->_d > $glmLastDate)
+      ->sortBy('_d')->values();
+    $glmNextGame = $glmUpcoming->first();
+    $glmAhead    = $glmUpcoming->slice(1)->values();
+
+    $glmNorm     = fn ($s) => preg_replace('/[^a-z0-9]/', '', strtolower((string) $s));
+    $glmTsNext   = $glmRows->reject($glmIsPlayed)->first();
+    $glmNextLine = null;
+    $glmNextRole = '';
+    if ($glmNextGame && $glmTsNext) {
+        [, $glmA] = $glmFoe($glmNextGame->team_name);
+        [, $glmB] = $glmFoe($glmTsNext->team_name);
+        if ($glmNorm($glmA) !== '' && $glmNorm($glmA) === $glmNorm($glmB)) {
+            $glmNextLine = $glmTsNext->game_line;
+            $glmNextRole = $glmRole($glmTsNext);
+        }
+    }
 
     $glmTally = function ($rows, $pick) {
         $w = $l = 0;
@@ -85,8 +115,8 @@
 
     // Last meeting vs the next opponent, from the Score Buzz series.
     $glmLast = null;
-    if ($glmNext && Schema::hasTable('score_buzz_series')) {
-        [, $nextClean] = $glmFoe($glmNext->team_name);
+    if ($glmNextGame && Schema::hasTable('score_buzz_series')) {
+        [, $nextClean] = $glmFoe($glmNextGame->team_name);
         $key = preg_replace('/[^a-z0-9]+/', '', strtolower($nextClean));
         if ($key !== '') {
             $glmLast = DB::table('score_buzz_series')
@@ -220,11 +250,10 @@
       @endforeach
 
       {{-- ---------- NEXT ---------- --}}
-      @if ($glmNext)
+      @if ($glmNextGame)
         @php
-          [$naway, $nclean, $ndisp] = $glmFoe($glmNext->team_name);
-          $nRole = $glmRole($glmNext);
-          $nrv   = strtoupper(trim((string) ($glmNext->rvng ?? '')));
+          [$naway, $nclean, $ndisp] = $glmFoe($glmNextGame->team_name);
+          $nrv = strtoupper(trim((string) ($glmNextGame->rvng ?? '')));
         @endphp
         <tr class="glm-div"><td colspan="8">Next · this week</td></tr>
         <tr class="glm-next-row">
@@ -233,11 +262,11 @@
               <span class="nm">@if($naway)<span class="at">@</span>@endif{{ $ndisp }}</span>
             </div>
           </td>
-          <td>{{ \Carbon\Carbon::parse($glmNext->created_at)->format('m/d') }}</td>
+          <td>{{ \Carbon\Carbon::parse($glmNextGame->_d)->format('m/d') }}</td>
           <td class="glm-su">–</td>
           <td class="glm-pf">—</td>
-          <td>{{ $glmNext->game_line }}</td>
-          <td>{{ $nRole }}</td>
+          <td>{{ $glmNextLine }}</td>
+          <td>{{ $glmNextRole }}</td>
           <td class="glm-ou">—</td>
           <td>@if($glmRvOn($nrv))<span class="glm-rv">{{ $nrv }}</span>@endif</td>
         </tr>
@@ -262,14 +291,7 @@
         @endif
       @endif
 
-      {{-- ---------- SCHEDULE AHEAD ---------- --}}
-      @php
-        $glmNextDate = $glmNext ? \Carbon\Carbon::parse($glmNext->created_at)->toDateString() : null;
-        $glmAhead = collect($games ?? [])->filter(function ($g) use ($glmNextDate) {
-            $d = \Carbon\Carbon::parse($g->event_datetime_input ?? $g->game_date)->toDateString();
-            return $glmNextDate === null || $d > $glmNextDate;
-        })->values();
-      @endphp
+      {{-- ---------- SCHEDULE AHEAD (already excludes played games) ---------- --}}
       @foreach ($glmAhead as $g)
         @php
           [$away, $clean, $disp] = $glmFoe($g->team_name);
@@ -281,7 +303,7 @@
               <span class="nm">@if($away)<span class="at">@</span>@endif{{ $disp }}</span>
             </div>
           </td>
-          <td>{{ \Carbon\Carbon::parse($g->event_datetime_input ?? $g->game_date)->format('m/d') }}</td>
+          <td>{{ \Carbon\Carbon::parse($g->_d)->format('m/d') }}</td>
           <td></td><td></td><td></td><td></td><td></td>
           <td>@if($glmRvOn($rv))<span class="glm-rv">{{ $rv }}</span>@endif</td>
         </tr>
