@@ -4241,4 +4241,108 @@ body.homepage-v2 .hv2-lobby .rr-updates-top {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+/* ============================================================
+   Score Buzz — recent finals board (mirrors .hv2-results tokens)
+   ============================================================ */
+body.homepage-v2 .hv2-buzz {
+  --hv2-rc-ink: #0e1528;
+  --hv2-rc-panel: #121a2f;
+  --hv2-rc-accent: #e83a2c;
+  --hv2-rc-warm: #ff7a3d;
+  --hv2-rc-win: #1f9d63;
+  --hv2-rc-loss: #d64545;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  background: linear-gradient(180deg, #f4f6fb 0%, #ffffff 45%, #f7f8fc 100%);
+}
+body.homepage-v2 .hv2-buzz .global-shape { pointer-events: none; opacity: 0.35; z-index: 0; }
+body.homepage-v2 .hv2-buzz .container { position: relative; z-index: 1; }
+body.homepage-v2 .hv2-buzz-head { text-align: center; margin-bottom: 2rem; }
+body.homepage-v2 .hv2-buzz-head .sub-title { color: var(--hv2-rc-accent) !important; }
+body.homepage-v2 .hv2-buzz-lead {
+  margin: 0.75rem auto 0; max-width: 36rem;
+  color: rgba(14, 21, 40, 0.65); font-size: 0.95rem; line-height: 1.5;
+}
+body.homepage-v2 .hv2-buzz-empty { text-align: center; color: rgba(14, 21, 40, 0.6); padding: 2rem 1rem; }
+
+body.homepage-v2 .hv2-buzz-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem;
+}
+body.homepage-v2 .hv2-buzz-card {
+  background: #fff; border: 1px solid rgba(14, 21, 40, 0.08); border-radius: 14px;
+  padding: 0.95rem 1rem 1rem; box-shadow: 0 10px 28px rgba(14, 21, 40, 0.06);
+  display: flex; flex-direction: column; gap: 0.7rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+body.homepage-v2 .hv2-buzz-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(14, 21, 40, 0.1); }
+
+body.homepage-v2 .hv2-buzz-card-head { display: flex; align-items: center; gap: 0.5rem; }
+body.homepage-v2 .hv2-buzz-final {
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #fff; background: var(--hv2-rc-ink); border-radius: 5px; padding: 0.18rem 0.5rem;
+}
+body.homepage-v2 .hv2-buzz-confs { display: inline-flex; gap: 0.3rem; }
+body.homepage-v2 .hv2-buzz-conf {
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--hv2-rc-accent); background: rgba(232, 58, 44, 0.1); border-radius: 5px; padding: 0.18rem 0.45rem;
+}
+body.homepage-v2 .hv2-buzz-conf.is-foe { color: rgba(14,21,40,0.55); background: rgba(14, 21, 40, 0.06); }
+body.homepage-v2 .hv2-buzz-date {
+  margin-left: auto; font-size: 0.75rem; font-weight: 700; color: rgba(14, 21, 40, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+body.homepage-v2 .hv2-buzz-teams { display: flex; flex-direction: column; gap: 0.15rem; }
+body.homepage-v2 .hv2-buzz-team {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  padding: 0.3rem 0.4rem; border-radius: 8px;
+}
+body.homepage-v2 .hv2-buzz-team.is-cover { background: rgba(232, 58, 44, 0.07); }
+body.homepage-v2 .hv2-buzz-tn { display: flex; align-items: center; gap: 0.35rem; min-width: 0; }
+body.homepage-v2 .hv2-buzz-arrow { color: var(--hv2-rc-accent); font-weight: 900; font-size: 1rem; line-height: 1; }
+body.homepage-v2 .hv2-buzz-name {
+  font-size: 1.02rem; font-weight: 800; color: rgba(14, 21, 40, 0.62); letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.homepage-v2 .hv2-buzz-team.is-win .hv2-buzz-name { color: var(--hv2-rc-ink); }
+body.homepage-v2 .hv2-buzz-fav { font-size: 0.72rem; font-weight: 700; color: rgba(14, 21, 40, 0.42); font-variant-numeric: tabular-nums; }
+body.homepage-v2 .hv2-buzz-score {
+  font-size: 1.35rem; font-weight: 800; color: rgba(14, 21, 40, 0.6);
+  font-variant-numeric: tabular-nums; min-width: 1.5rem; text-align: right;
+}
+body.homepage-v2 .hv2-buzz-team.is-win .hv2-buzz-score { color: var(--hv2-rc-ink); }
+
+body.homepage-v2 .hv2-buzz-foot {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; padding-top: 0.55rem;
+  border-top: 1px solid rgba(14, 21, 40, 0.08);
+}
+body.homepage-v2 .hv2-buzz-chip {
+  display: inline-flex; align-items: baseline; gap: 0.3rem;
+  font-size: 0.72rem; font-weight: 700; color: rgba(14, 21, 40, 0.7);
+  background: #f6f7fb; border-radius: 6px; padding: 0.22rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+body.homepage-v2 .hv2-buzz-chip-k {
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+  color: rgba(14, 21, 40, 0.42);
+}
+body.homepage-v2 .hv2-buzz-chip.is-money { background: rgba(31, 157, 99, 0.12); color: #12855a; }
+body.homepage-v2 .hv2-buzz-chip.is-money .hv2-buzz-chip-k { color: rgba(18, 133, 90, 0.7); }
+body.homepage-v2 .hv2-buzz-chip.is-win { background: rgba(31, 157, 99, 0.12); color: var(--hv2-rc-win); }
+body.homepage-v2 .hv2-buzz-chip.is-win .hv2-buzz-chip-k { color: rgba(31, 157, 99, 0.7); }
+body.homepage-v2 .hv2-buzz-chip.is-loss { background: rgba(214, 69, 69, 0.1); color: var(--hv2-rc-loss); }
+body.homepage-v2 .hv2-buzz-chip.is-loss .hv2-buzz-chip-k { color: rgba(214, 69, 69, 0.7); }
+
+body.homepage-v2 .hv2-buzz-actions { display: flex; justify-content: center; margin-top: 2rem; }
+body.homepage-v2 .hv2-buzz-actions .prd-btn-1 { min-height: 48px; }
+
+@media (max-width: 1199.98px) {
+  body.homepage-v2 .hv2-buzz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  body.homepage-v2 .hv2-buzz { padding: 2rem 0 2.5rem; }
+  body.homepage-v2 .hv2-buzz-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+  body.homepage-v2 .hv2-buzz-actions a { width: 100%; text-align: center; }
 }

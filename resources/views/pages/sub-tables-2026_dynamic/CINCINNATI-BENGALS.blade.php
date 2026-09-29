@@ -637,60 +637,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
 <div class="foe-merged">
-<table id="cintable">
-        <thead>
-            <tr>
-                <th class="categories-border-right-header">SITE/FOE</th>
-                <th class="categories-border-right-header" style="padding-inline: 0px !important; text-align: center !important;">RVNG</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">DATE</th>
-                <th class="categories-border-right-header nfl-col-su" style="text-align: center !important;">SU</th>
-                <th class="categories-border-right-header" style="text-align: center !important;">PF-PA</th>
-                <th class="categories-border-right-header nfl-col-ats" style="padding: 0px !important;text-align: center !important;">LINE</th>
-                <th class="categories-border-right-header nfl-col-ats" style="text-align: center !important;">ROLE</th>
-                <th class="nfl-col-ou" style="text-align: center !important;">OU</th>
-
-            </tr>
-        </thead>
-
-        <tbody class="table_ou">
-                         @foreach ($teamStats as $stat)
-
-        <tr>
-            <td class="first-column">{{  $stat->team_name }}</td>
-            <td class="categories-border-right second-column-background" style=" text-align: center !important;">{{ $stat->rvng ?? '' }}</td>
-                <td class="categories-border-right" style="text-align: center !important;">{{ \Carbon\Carbon::parse($stat->created_at ?? $stat->created_at)->format('m/d') }}</td>
-        @auth
-            <td class="categories-border-right nfl-col-su" style="text-align: center !important;">{{ $stat->straight_up_result }}</td>
-           
-            <td style="text-align: center !important;">{{ $stat->points_summary }}</td>
-            <td class="nfl-col-ats" style="padding: 0px !important; text-align: center !important;">{{ $stat->game_line }}</td>
-             <td class="categories-border-right nfl-col-ats" style="text-align: center !important;">{{ $stat->RH }}{{ $stat->DF }}{{ $stat->WLP }}</td>
-             <td class="categories-border-right nfl-col-ou" style="text-align: center !important;">{{ $stat->over_under_result }}</td>
-               @else
-                <td class="categories-border-right locked-table-cell nfl-col-su" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                <td class="nfl-col-ats" style="text-align: center;">{{ $stat->game_line }}</td>
-                <td class="categories-border-right locked-table-cell nfl-col-ats" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-               
-             <td class="categories-border-right locked-table-cell nfl-col-ou" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
-                    <span style="font-size: 14px;">🔒</span>
-                </td>
-                   @endauth   
-        
-        </tr>
-
-@endforeach
-
-
-        </tbody>
-    </table>
-@include('pages._series_slider', ['games' => $games ?? [], 'rvngPos' => 'second', 'accent' => '#FB4F14'])
+@include('pages._game_log_merged', ['teamStats' => $teamStats ?? [], 'games' => $games ?? [], 'teamId' => 24, 'teamName' => 'Cincinnati Bengals', 'accent' => '#FB4F14', 'league' => 1])
 </div>
 
 

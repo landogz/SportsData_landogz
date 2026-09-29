@@ -30,6 +30,8 @@ class ScoreBuzzBoardController extends Controller
             ->orderBy('game_date', 'desc')
             ->get();
 
+        $cal = app(\App\Services\Twominutes4d\Twominutes4dWeekCalendar::class);
+
         $seen = [];
         $games = [];
         foreach ($rows as $r) {
@@ -46,8 +48,11 @@ class ScoreBuzzBoardController extends Controller
             if (isset($seen[$key])) { continue; }
             $seen[$key] = true;
 
+            $weekIdx = $cal->weekIndex('cfb', $date);   // 0-based, null if unknown
+
             $games[] = [
                 'date'     => $date,
+                'week'     => $weekIdx === null ? null : $weekIdx + 1,   // Marc: Week 1 = first week
                 'team'     => $teamName,
                 'teamConf' => $confMap[(string) $r->team_id] ?? 'Ind',
                 'foe'      => $this->displayFoe($r->foe_name),
@@ -62,9 +67,59 @@ class ScoreBuzzBoardController extends Controller
             ];
         }
 
+        // Week tabs (newest first). The most recent week with games is "This
+        // Week"; the rest show their CFB week number.
+        $weeks = collect($games)->pluck('week')->filter()->unique()->sortDesc()->values()->all();
+        $currentWeek = $weeks[0] ?? null;
+
+        // Per-team Score Buzz board (Results / By foe / 2026 Slate) — same
+        // component as the team cards, team chosen via ?team.
+        $helmets = app(\App\Services\CfbHelmet\CfbHelmetService::class);
+        $sbTeams = DB::table('score_buzz_series as s')
+            ->join('teams as t', function ($j) use ($league) {
+                $j->on('t.team_id', '=', 's.team_id')->where('t.league_id', '=', $league);
+            })
+            ->where('s.league', $league)
+            ->select('s.team_id', 't.team_name')
+            ->distinct()
+            ->orderBy('t.team_name')
+            ->get()
+            ->map(function ($t) use ($helmets) {
+                $t->logo = $helmets->pathForOddsTeam((int) $t->team_id, $t->team_name, null) ?: 'img/football.png';
+
+                return $t;
+            });
+
+        $teamId = (int) request('team', 56);
+        if (! $sbTeams->firstWhere('team_id', $teamId)) {
+            $teamId = (int) ($sbTeams->first()->team_id ?? 0);
+        }
+        $sbTeamName  = $names[$teamId] ?? ('Team '.$teamId);
+        $sbTeamBoard = ScoreBuzzSeries::where('team_id', $teamId)->where('league', $league)
+            ->orderBy('game_date')
+            ->get()
+            ->map(fn ($r) => [
+                'foe'    => $r->foe_name,
+                'date'   => optional($r->game_date)->format('Y-m-d'),
+                'line'   => $r->line,
+                'ts'     => (int) $r->team_score,
+                'fs'     => (int) $r->foe_score,
+                'su'     => $r->su,
+                'ats'    => $r->ats,
+                'oul'    => $r->ou_line,
+                'ou'     => $r->ou_ats,
+                'played' => (bool) $r->played,
+            ])->values()->all();
+
         return view('pages.scorebuzz-board', [
-            'games'      => $games,
-            'latestDate' => $rows->first()?->game_date?->toDateString(),
+            'games'       => $games,
+            'weeks'       => $weeks,
+            'currentWeek' => $currentWeek,
+            'latestDate'  => $rows->first()?->game_date?->toDateString(),
+            'sbTeams'     => $sbTeams,
+            'sbTeamId'    => $teamId,
+            'sbTeamName'  => $sbTeamName,
+            'sbTeamBoard' => $sbTeamBoard,
         ]);
     }
 
