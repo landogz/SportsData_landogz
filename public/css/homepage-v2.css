@@ -1209,6 +1209,154 @@ body.homepage-v2 .hv2-hero-kpi-wheel--2mins .hv2-hero-kpi-wheel-img {
   transform: scale(1.06);
 }
 
+body.homepage-v2 .hv2-hero-kpi-wheel--marquee {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  padding: 0.1rem;
+  box-sizing: border-box;
+  align-self: center;
+}
+
+body.homepage-v2 .hv2-hero-kpi-wheel--marquee .hv2-hero-kpi-wheel-img {
+  object-fit: contain;
+  transform: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+}
+
+/* Marquee featured card — mirror /romper-marquee panel; mlogo stays left */
+body.homepage-v2 .hv2-hero-kpi-body--featured {
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+body.homepage-v2 .hv2-hero-kpi-panel--featured .hv2-hero-kpi-week {
+  display: none;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-card {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid rgba(251, 197, 75, 0.35);
+  padding: 0.55rem 0.55rem 0.7rem;
+  text-align: center;
+  color: #f4f6fb;
+  background-color: #121a2e;
+  background-image:
+    linear-gradient(180deg, rgba(8, 12, 22, 0.55) 0%, rgba(8, 12, 22, 0.72) 100%),
+    url("../img/backgroundmarquee.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.1rem 0 0.3rem;
+  text-decoration: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-photo {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #243556;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(10, 16, 32, 0.45), 0 0 18px rgba(120, 180, 255, 0.28);
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-photo-fallback {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #a83204, #fbc54b);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-name {
+  display: block;
+  margin: 0 0 0.45rem;
+  width: 100%;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.hv2-hero-kpi-marquee-name:hover,
+a.hv2-hero-kpi-marquee-name:focus-visible {
+  color: #fbc54b;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-stat {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  padding: 0.45rem 0.2rem;
+  text-align: center;
+  min-width: 0;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-k {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 246, 251, 0.65);
+  margin-bottom: 0.15rem;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-v {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+body.homepage-v2 .hv2-hero-kpi-marquee-v--emoji {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
 body.homepage-v2 .hv2-hero-kpi-wheel span {
   display: none;
 }
@@ -1444,6 +1592,37 @@ body.homepage-v2 .hv2-hero-kpi-l {
     height: 76px;
   }
 
+  body.homepage-v2 .hv2-hero-kpi-body--featured {
+    gap: 0.4rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-card {
+    padding: 0.45rem 0.4rem 0.55rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-photo,
+  body.homepage-v2 .hv2-hero-kpi-marquee-photo-fallback {
+    width: 64px;
+    height: 64px;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-photo-fallback {
+    font-size: 1.35rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-name {
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-v {
+    font-size: 0.88rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-v--emoji {
+    font-size: 1.05rem;
+  }
+
   body.homepage-v2 .hv2-hero-kpi-n {
     font-size: 1rem;
   }
@@ -1490,8 +1669,35 @@ body.homepage-v2 .hv2-hero-kpi-l {
   }
 
   body.homepage-v2 .hv2-hero-kpi-wheel {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-card {
+    padding: 0.4rem 0.35rem 0.5rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-photo,
+  body.homepage-v2 .hv2-hero-kpi-marquee-photo-fallback {
+    width: 56px;
+    height: 56px;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-name {
+    font-size: 0.85rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-k {
+    font-size: 0.55rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-v {
+    font-size: 0.8rem;
+  }
+
+  body.homepage-v2 .hv2-hero-kpi-marquee-stats {
+    gap: 0.25rem;
+    max-width: 100%;
   }
 }
 

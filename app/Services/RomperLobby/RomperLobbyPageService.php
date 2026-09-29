@@ -166,14 +166,16 @@ class RomperLobbyPageService
      */
     private function marqueeTab(array $marquee): array
     {
-        $roi = (float) ($marquee['roi'] ?? 0);
-        $actual = (float) ($marquee['actual'] ?? 0);
+        $featured = $this->marqueeFeaturedForKpi();
 
         return [
             'id' => 'marquee',
             'label' => 'Marquee',
             'ready' => true,
             'wheel' => 'MQ',
+            'layout' => 'featured',
+            'featured' => $featured,
+            // Ledger groups kept as fallback if featured photo/name are empty.
             'groups' => [
                 $this->metricGroup('Energy', 'energy', [
                     ['label' => 'Risk', 'value' => $marquee['risk_display'] ?? '$0'],
@@ -183,16 +185,54 @@ class RomperLobbyPageService
                     [
                         'label' => 'Actual',
                         'value' => $marquee['actual_display'] ?? '$0',
-                        'tone' => $this->tone($actual),
+                        'tone' => $this->tone((float) ($marquee['actual'] ?? 0)),
                     ],
                     [
                         'label' => 'ROI',
                         'value' => $marquee['roi_display'] ?? '0.0%',
-                        'tone' => $this->tone($roi),
+                        'tone' => $this->tone((float) ($marquee['roi'] ?? 0)),
                     ],
                 ]),
             ],
             'footnote' => $marquee['week_label'] ?? null,
+        ];
+    }
+
+    /**
+     * Same featured panel as /romper-marquee (photo · odds · risk · result).
+     *
+     * @return array{
+     *   name: string,
+     *   photo: string,
+     *   odds: string,
+     *   risk: string,
+     *   result: string,
+     *   result_emoji: string,
+     *   url: string
+     * }
+     */
+    private function marqueeFeaturedForKpi(): array
+    {
+        $page = $this->marqueePage->build();
+        $featured = is_array($page['featured'] ?? null) ? $page['featured'] : [];
+        $result = strtolower(trim((string) ($featured['result'] ?? '')));
+        $resultEmoji = match ($result) {
+            'win' => '💰',
+            'loss' => '❌',
+            'rain', 'rain1' => '🌧️',
+            'push' => '🤝',
+            default => '🏆',
+        };
+
+        return [
+            'name' => (string) ($featured['name'] ?? 'Featured'),
+            'photo' => (string) ($featured['photo'] ?? ''),
+            'odds' => (string) ($featured['odds'] ?? '+0'),
+            'risk' => (string) ($featured['risk'] ?? '100'),
+            'result' => (string) ($featured['result'] ?? ''),
+            'result_emoji' => $resultEmoji,
+            'url' => (string) ($featured['url'] ?? '#'),
+            'period' => (string) ($featured['period'] ?? 'yday') === 'last7' ? 'last7' : 'yday',
         ];
     }
 
