@@ -124,6 +124,9 @@
         @include('pages.homepage-v2._results_boards')
 
 
+        <!-- score buzz (recent finals from score_buzz_series) -->
+        @include('pages.homepage-v2._score_buzz')
+
         <!-- call to action begin -->
         <div class="call-to-action">
             <div class="container">

@@ -27,7 +27,7 @@
     <div class="gt-body">
         <div class="gt-panel is-active" data-gt-panel="series" role="tabpanel" aria-label="{{ $seriesTitle }}">
             <div style="overflow-x:auto;">
-                <table class="gt-sched" data-gt-page-size="{{ $seriesPageSize }}" data-gt-page="0">
+                <table class="gt-sched">
                     <thead>
                         <tr>
                             <th>Site/Foe</th>
@@ -56,28 +56,6 @@
                 </table>
             </div>
 
-            @if(count($seriesRows) > $seriesPageSize)
-                @php $seriesPages = (int) ceil(count($seriesRows) / $seriesPageSize); @endphp
-                <div class="gt-pager">
-                    <button type="button" class="gt-pg" data-gt-page-step="-1" aria-label="Previous games">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="15 18 9 12 15 6"></polyline>
-                        </svg>
-                    </button>
-                    <span class="gt-dots" aria-hidden="true">
-                        @for($i = 0; $i < $seriesPages; $i++)
-                            <span class="gt-dot {{ $i === 0 ? 'is-on' : '' }}"></span>
-                        @endfor
-                    </span>
-                    <button type="button" class="gt-pg" data-gt-page-step="1" aria-label="Next games">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </button>
-                </div>
-            @endif
         </div>
     </div>
 </div>
