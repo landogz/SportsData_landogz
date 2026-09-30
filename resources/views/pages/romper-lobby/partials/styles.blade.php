@@ -383,17 +383,19 @@
   .rr-kpi-panel .rr-card-body{padding-top:10px;}
 
   .rr-marquee{
-    display:flex;align-items:stretch;min-height:220px;height:auto;
+    display:flex;align-items:flex-start;gap:0;min-height:0;height:auto;
     /* Ceiling so a long blurb scrolls in .rr-marquee-mid instead of stretching
        the card, which was dragging the photo into an ever taller crop. */
-    max-height:400px;
+    max-height:420px;
     border-radius:12px;overflow:hidden;border:1px solid var(--rr-line);
     background:#122445;
   }
+  /* Navy hugs badge + blurb only — no forced stretch to photo height. */
   .rr-marquee-text{
-    flex:0 0 50%;width:50%;min-width:0;position:relative;
-    display:flex;flex-direction:column;justify-content:flex-start;gap:10px;
-    background:#122445;min-height:100%;padding:12px 12px 14px;box-sizing:border-box;
+    flex:0 1 40%;max-width:42%;width:auto;min-width:0;position:relative;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:8px;
+    background:#122445;height:auto;min-height:0;align-self:flex-start;
+    padding:10px 10px 12px;box-sizing:border-box;
   }
   .rr-marquee-band{
     display:inline-block;align-self:flex-start;box-sizing:border-box;
@@ -405,10 +407,10 @@
     box-shadow:0 2px 8px rgba(255,107,44,.35);
   }
   .rr-marquee-mid{
-    flex:1 1 auto;position:relative;min-height:0;
-    display:flex;align-items:center;justify-content:center;
+    flex:0 1 auto;position:relative;min-height:0;max-height:min(280px,55vh);
+    display:flex;align-items:flex-start;justify-content:center;
     padding:2px 4px;
-    /* Long blurbs scroll here instead of being clipped mid-sentence. */
+    /* Long blurbs scroll here instead of inventing empty navy. */
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;
   }
@@ -421,37 +423,60 @@
     letter-spacing:.01em;
     overflow-wrap:break-word;word-break:break-word;
   }
+  /* Score lives under the photo stage — centered around the subject. */
   .rr-marquee-score{
-    color:#fff;text-align:center;padding:0 4px;margin-top:auto;flex:0 0 auto;
+    color:#fff;text-align:center;padding:8px 10px 10px;margin:0;flex:0 0 auto;width:100%;
+    box-sizing:border-box;
     font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(16px,1.85vw,22px);
     line-height:1.2;letter-spacing:.01em;word-break:break-word;
   }
   .rr-marquee-photo{
-    flex:0 0 50%;width:50%;min-width:0;position:relative;overflow:hidden;background:#122445;
-    min-height:220px;
+    flex:1 1 60%;width:auto;min-width:0;position:relative;overflow:hidden;
+    background:#122445;min-height:260px;align-self:stretch;
+    display:flex;flex-direction:column;
+  }
+  .rr-marquee-media{
+    flex:1 1 auto;position:relative;min-height:220px;width:100%;
+    display:flex;align-items:center;justify-content:center;
+    background:transparent;
   }
   .rr-marquee-photo img,
   .rr-marquee-slide{
-    display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+    display:block;width:100%;height:100%;max-height:100%;
+    object-fit:contain;object-position:center;
+    filter:drop-shadow(0 10px 22px rgba(0,0,0,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.3));
+  }
+  .rr-marquee-media > img{
+    position:relative;width:auto;max-width:100%;height:auto;max-height:100%;
+    margin:0 auto;
   }
   .rr-marquee-slides{
     position:absolute;inset:0;
   }
   .rr-marquee-slide{
     position:absolute;inset:0;opacity:0;transition:opacity .55s ease;
-    pointer-events:none;
+    pointer-events:none;margin:auto;
   }
   .rr-marquee-slide.is-active{opacity:1;pointer-events:auto;}
   .rr-marquee-dots{
-    position:absolute;z-index:2;left:0;right:0;bottom:8px;
-    display:flex;justify-content:center;gap:6px;pointer-events:auto;
+    position:absolute;z-index:2;left:0;right:0;bottom:10px;
+    display:flex;justify-content:center;align-items:center;gap:4px;pointer-events:auto;
   }
   .rr-marquee-dot{
-    appearance:none;border:0;width:7px;height:7px;border-radius:999px;
-    background:rgba(255,255,255,.45);padding:0;cursor:pointer;
+    appearance:none;border:0;padding:0;margin:0;
+    width:44px;height:44px;border-radius:999px;
+    background:transparent;cursor:pointer;position:relative;flex:0 0 auto;
   }
-  .rr-marquee-dot.is-active{background:#FF6B2C;width:16px;}
-  .rr-marquee-photo:not([data-rr-carousel]) img{
+  .rr-marquee-dot::after{
+    content:'';position:absolute;left:50%;top:50%;
+    width:11px;height:11px;border-radius:999px;
+    transform:translate(-50%,-50%);
+    background:rgba(255,255,255,.45);
+  }
+  .rr-marquee-dot.is-active::after{
+    background:#FF6B2C;width:20px;height:11px;
+  }
+  .rr-marquee-photo:not([data-rr-carousel]):not([data-hv2-marquee-carousel]) .rr-marquee-media > img{
     position:relative;
   }
 
@@ -527,15 +552,16 @@
   }
   @media (max-width:768px){
     .rr-lobby{grid-template-columns:minmax(0,1fr);}
-    .rr-marquee{height:auto;min-height:0;max-height:none;flex-direction:column;}
-    .rr-marquee-text,.rr-marquee-photo{width:100%;flex:1 1 auto;}
+    .rr-marquee{height:auto;min-height:0;max-height:none;flex-direction:column;align-items:stretch;}
+    .rr-marquee-text,.rr-marquee-photo{width:100%;max-width:none;flex:1 1 auto;}
     .rr-marquee-text{min-height:0;padding:12px;}
-    .rr-marquee-photo{height:170px;min-height:170px;}
+    .rr-marquee-photo{min-height:0;height:auto;}
+    .rr-marquee-media{height:clamp(220px,58vw,260px);min-height:220px;}
     .rr-marquee-band{font-size:11px;padding:6px 10px;}
     .rr-marquee-body{font-size:13px;}
     /* Stacked on phones the card grows, so no inner scroll needed. */
-    .rr-marquee-mid{overflow-y:visible;}
-    .rr-marquee-score{font-size:clamp(16px,4.8vw,20px);}
+    .rr-marquee-mid{overflow-y:visible;max-height:none;}
+    .rr-marquee-score{font-size:clamp(16px,4.8vw,20px);padding:10px 12px 12px;}
     .rr-kpi-row-layout{align-items:flex-start;gap:10px;}
   }
   /* Two results boxes side by side leave ~130px each, too narrow for the

@@ -10,12 +10,11 @@ class RomperMarqueeContentService
     private const STORAGE_PATH = 'romper_marquee.json';
 
     /**
-     * Which part of a photo survives the marquee's object-fit: cover crop.
+     * Which part of a photo survives the marquee's object-fit crop/letterbox.
      *
-     * The lobby box is landscape, so a portrait photo loses roughly half its
-     * height; this lets an editor say which half matters. Values reach the page
-     * as an inline object-position, so the list is a whitelist rather than free
-     * text.
+     * Default is contain so the full subject stays visible (isolated on navy).
+     * Cover remains available when an editor wants a hard fill crop. Values
+     * reach the page as inline object-fit / object-position.
      */
     public const FOCAL_POINTS = [
         'center' => 'Center',
@@ -45,7 +44,7 @@ class RomperMarqueeContentService
         'scale-down' => 'Scale down — never enlarge',
     ];
 
-    public const FIT_DEFAULT = 'cover';
+    public const FIT_DEFAULT = 'contain';
 
     public function __construct(
         private RomperMarqueeAutoCopyService $autoCopy

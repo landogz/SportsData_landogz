@@ -269,36 +269,38 @@
                     <p class="rr-marquee-body" data-rr-marquee-body hidden></p>
                   @endif
                 </div>
-                <div class="rr-marquee-score">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE' }}</div>
               </div>
               <div class="rr-marquee-photo" @if(count($heroSlides) > 1) data-rr-carousel @endif>
-                @if(count($heroSlides) > 1)
-                  <div class="rr-marquee-slides">
-                    @foreach($heroSlides as $idx => $slide)
-                      <img
-                        class="rr-marquee-slide{{ $idx === 0 ? ' is-active' : '' }}"
-                        src="{{ $slide['url'] }}"
-                        alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
-                        data-rr-caption="{{ e($slide['caption'] ?? '') }}"
-                        style="object-fit:{{ $slide['fit'] ?? 'cover' }};object-position:{{ $slide['focal'] ?? 'center' }};"
-                        loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
-                      >
-                    @endforeach
-                  </div>
-                  <div class="rr-marquee-dots" aria-hidden="true">
-                    @foreach($heroSlides as $idx => $slide)
-                      <button type="button" class="rr-marquee-dot{{ $idx === 0 ? ' is-active' : '' }}" data-rr-dot="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
-                    @endforeach
-                  </div>
-                @else
-                  <img
-                    src="{{ $heroSlides[0]['url'] }}"
-                    alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
-                    data-rr-caption="{{ e($heroSlides[0]['caption'] ?? '') }}"
-                    style="object-fit:{{ $heroSlides[0]['fit'] ?? 'cover' }};object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
-                    loading="lazy"
-                  >
-                @endif
+                <div class="rr-marquee-media">
+                  @if(count($heroSlides) > 1)
+                    <div class="rr-marquee-slides">
+                      @foreach($heroSlides as $idx => $slide)
+                        <img
+                          class="rr-marquee-slide{{ $idx === 0 ? ' is-active' : '' }}"
+                          src="{{ $slide['url'] }}"
+                          alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                          data-rr-caption="{{ e($slide['caption'] ?? '') }}"
+                          style="object-fit:contain;object-position:{{ $slide['focal'] ?? 'center' }};"
+                          loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
+                        >
+                      @endforeach
+                    </div>
+                    <div class="rr-marquee-dots" aria-hidden="true">
+                      @foreach($heroSlides as $idx => $slide)
+                        <button type="button" class="rr-marquee-dot{{ $idx === 0 ? ' is-active' : '' }}" data-rr-dot="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
+                      @endforeach
+                    </div>
+                  @else
+                    <img
+                      src="{{ $heroSlides[0]['url'] }}"
+                      alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                      data-rr-caption="{{ e($heroSlides[0]['caption'] ?? '') }}"
+                      style="object-fit:contain;object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
+                      loading="lazy"
+                    >
+                  @endif
+                </div>
+                <div class="rr-marquee-score">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE' }}</div>
               </div>
             </div>
           </div>
