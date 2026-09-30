@@ -383,19 +383,18 @@
   .rr-kpi-panel .rr-card-body{padding-top:10px;}
 
   .rr-marquee{
-    display:flex;align-items:flex-start;gap:0;min-height:0;height:auto;
-    /* Ceiling so a long blurb scrolls in .rr-marquee-mid instead of stretching
-       the card, which was dragging the photo into an ever taller crop. */
-    max-height:420px;
+    display:flex;align-items:stretch;gap:0;min-height:0;height:auto;
+    /* Room for a larger concept photo + score under it; blurb scrolls in mid. */
+    max-height:520px;
     border-radius:12px;overflow:hidden;border:1px solid var(--rr-line);
     background:#122445;
   }
-  /* Navy hugs badge + blurb only — no forced stretch to photo height. */
+  /* Navy hugs badge + blurb only — score moved under the photo. */
   .rr-marquee-text{
-    flex:0 1 40%;max-width:42%;width:auto;min-width:0;position:relative;
+    flex:0 1 34%;max-width:36%;width:auto;min-width:0;position:relative;
     display:flex;flex-direction:column;justify-content:flex-start;gap:8px;
-    background:#122445;height:auto;min-height:0;align-self:flex-start;
-    padding:10px 10px 12px;box-sizing:border-box;
+    background:#122445;height:auto;min-height:0;align-self:stretch;
+    padding:12px 12px 14px;box-sizing:border-box;
   }
   .rr-marquee-band{
     display:inline-block;align-self:flex-start;box-sizing:border-box;
@@ -407,7 +406,7 @@
     box-shadow:0 2px 8px rgba(255,107,44,.35);
   }
   .rr-marquee-mid{
-    flex:0 1 auto;position:relative;min-height:0;max-height:min(280px,55vh);
+    flex:1 1 auto;position:relative;min-height:0;max-height:min(360px,60vh);
     display:flex;align-items:flex-start;justify-content:center;
     padding:2px 4px;
     /* Long blurbs scroll here instead of inventing empty navy. */
@@ -423,43 +422,41 @@
     letter-spacing:.01em;
     overflow-wrap:break-word;word-break:break-word;
   }
-  /* Score lives under the photo stage — centered around the subject. */
-  .rr-marquee-score{
-    color:#fff;text-align:center;padding:8px 10px 10px;margin:0;flex:0 0 auto;width:100%;
-    box-sizing:border-box;
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(16px,1.85vw,22px);
-    line-height:1.2;letter-spacing:.01em;word-break:break-word;
-  }
+  /* Concept stage: photo dominates; score centered under the subject. */
   .rr-marquee-photo{
-    flex:1 1 60%;width:auto;min-width:0;position:relative;overflow:hidden;
-    background:#122445;min-height:260px;align-self:stretch;
-    display:flex;flex-direction:column;
+    flex:1 1 66%;width:auto;min-width:0;position:relative;overflow:hidden;
+    background:#0f1c36;min-height:320px;align-self:stretch;
+    display:flex;flex-direction:column;justify-content:center;
   }
   .rr-marquee-media{
-    flex:1 1 auto;position:relative;min-height:220px;width:100%;
+    flex:1 1 auto;position:relative;min-height:280px;width:100%;
     display:flex;align-items:center;justify-content:center;
+    padding:10px 12px 4px;box-sizing:border-box;
     background:transparent;
   }
   .rr-marquee-photo img,
   .rr-marquee-slide{
     display:block;width:100%;height:100%;max-height:100%;
     object-fit:contain;object-position:center;
-    filter:drop-shadow(0 10px 22px rgba(0,0,0,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.3));
+    filter:drop-shadow(0 12px 28px rgba(0,0,0,.5)) drop-shadow(0 2px 8px rgba(0,0,0,.35));
   }
+  /* Single concept art — scale up for affect, not tiny in empty panel. */
   .rr-marquee-media > img{
-    position:relative;width:auto;max-width:100%;height:auto;max-height:100%;
+    position:relative;width:auto;max-width:min(100%,440px);height:auto;
+    max-height:340px;
     margin:0 auto;
   }
   .rr-marquee-slides{
-    position:absolute;inset:0;
+    position:absolute;inset:8px 10px 6px;
   }
   .rr-marquee-slide{
     position:absolute;inset:0;opacity:0;transition:opacity .55s ease;
     pointer-events:none;margin:auto;
+    width:100%;height:100%;object-fit:contain;object-position:center;
   }
   .rr-marquee-slide.is-active{opacity:1;pointer-events:auto;}
   .rr-marquee-dots{
-    position:absolute;z-index:2;left:0;right:0;bottom:10px;
+    position:absolute;z-index:2;left:0;right:0;bottom:8px;
     display:flex;justify-content:center;align-items:center;gap:4px;pointer-events:auto;
   }
   .rr-marquee-dot{
@@ -478,6 +475,14 @@
   }
   .rr-marquee-photo:not([data-rr-carousel]):not([data-hv2-marquee-carousel]) .rr-marquee-media > img{
     position:relative;
+  }
+  /* Score under photo — headline centered on the concept. */
+  .rr-marquee-score{
+    color:#fff;text-align:center;padding:8px 14px 14px;margin:0;flex:0 0 auto;width:100%;
+    box-sizing:border-box;
+    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(18px,2.1vw,26px);
+    line-height:1.15;letter-spacing:.02em;word-break:break-word;
+    text-shadow:0 2px 10px rgba(0,0,0,.45);
   }
 
   .rr-wheel-row{display:flex;gap:12px;align-items:center;}
@@ -556,12 +561,17 @@
     .rr-marquee-text,.rr-marquee-photo{width:100%;max-width:none;flex:1 1 auto;}
     .rr-marquee-text{min-height:0;padding:12px;}
     .rr-marquee-photo{min-height:0;height:auto;}
-    .rr-marquee-media{height:clamp(220px,58vw,260px);min-height:220px;}
+    .rr-marquee-media{
+      height:clamp(260px,68vw,340px);min-height:260px;padding:12px 10px 6px;
+    }
+    .rr-marquee-media > img{
+      max-width:min(100%,360px);max-height:300px;
+    }
     .rr-marquee-band{font-size:11px;padding:6px 10px;}
     .rr-marquee-body{font-size:13px;}
     /* Stacked on phones the card grows, so no inner scroll needed. */
     .rr-marquee-mid{overflow-y:visible;max-height:none;}
-    .rr-marquee-score{font-size:clamp(16px,4.8vw,20px);padding:10px 12px 12px;}
+    .rr-marquee-score{font-size:clamp(18px,5.2vw,22px);padding:8px 12px 14px;}
     .rr-kpi-row-layout{align-items:flex-start;gap:10px;}
   }
   /* Two results boxes side by side leave ~130px each, too narrow for the

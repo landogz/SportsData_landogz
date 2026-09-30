@@ -280,7 +280,7 @@
                           src="{{ $slide['url'] }}"
                           alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
                           data-rr-caption="{{ e($slide['caption'] ?? '') }}"
-                          style="object-fit:contain;object-position:{{ $slide['focal'] ?? 'center' }};"
+                          style="object-fit:{{ $slide['fit'] ?? 'contain' }};object-position:{{ $slide['focal'] ?? 'center' }};"
                           loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
                         >
                       @endforeach
@@ -295,7 +295,7 @@
                       src="{{ $heroSlides[0]['url'] }}"
                       alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
                       data-rr-caption="{{ e($heroSlides[0]['caption'] ?? '') }}"
-                      style="object-fit:contain;object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
+                      style="object-fit:{{ $heroSlides[0]['fit'] ?? 'contain' }};object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
                       loading="lazy"
                     >
                   @endif
