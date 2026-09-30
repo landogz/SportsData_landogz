@@ -95,6 +95,8 @@
     transition:background .8s ease;
   }
   .rr-stack{display:flex;flex-direction:column;gap:14px;min-width:0;}
+  /* Overview stack (Marquee + Buzz): one section rhythm. */
+  .rr-col--fat > .rr-stack{gap:18px;}
 
   .rr-card{
     background:var(--rr-surface);border:1px solid var(--rr-line);
@@ -110,6 +112,20 @@
     background:var(--rr-col-wash,var(--rr-mood-soft,#F2F4F7));
     transition:background .8s ease,border-color .8s ease;
   }
+  /* Paired Overview cards: neutral header, shared border — not peach wash. */
+  .rr-card--overview{
+    border-radius:var(--rr-radius);
+  }
+  .rr-card--overview .rr-card-head{
+    background:#F8FAFC;
+    border-left:0;
+    border-bottom:1px solid var(--rr-line);
+    padding:11px 14px;
+  }
+  .rr-card--overview.rr-mood-live .rr-card-head{
+    border-bottom-color:#F0E4DC;
+  }
+  .rr-card--overview .rr-card-body{padding:14px;}
   /* Weather is a neutral billboard and sits out the hue entirely. */
   .rr-hue-exempt .rr-card-head{background:#F2F4F7;}
   .rr-card-head--live-odds{
@@ -318,12 +334,57 @@
     .rr-weather-banner .rm-weather-emoji{font-size:52px;}
   }
 
+  .rr-buzz{
+    display:flex;flex-direction:column;gap:0;min-width:0;
+  }
+  /* Same pill language as Live Feeds — orange dot + copy + mark. */
+  .rr-buzz-item{
+    display:flex;align-items:flex-start;gap:10px;min-width:0;
+    padding:10px 11px;border-radius:9px;background:#F2F4F7;
+  }
+  .rr-buzz-item .rr-dot{
+    width:7px;height:7px;border-radius:50%;background:var(--rr-orange);
+    flex-shrink:0;margin-top:8px;
+  }
+  .rr-buzz-mark{
+    flex:0 0 auto;width:36px;height:36px;border-radius:9px;
+    background:var(--rr-orange-soft);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:18px;line-height:1;margin-top:1px;
+  }
+  .rr-buzz-copy{flex:1 1 auto;min-width:0;}
   .rr-buzz-greeting{
-    font-size:clamp(14px,1.45vw,15px);font-weight:600;color:var(--rr-text);
-    line-height:1.4;margin:0 0 9px;
+    font-family:Oswald,Arial,sans-serif;
+    font-size:clamp(15px,1.55vw,17px);font-weight:700;color:var(--rr-navy);
+    line-height:1.3;margin:0 0 4px;letter-spacing:.01em;
   }
   .rr-buzz-body{
-    font-size:clamp(13px,1.35vw,14px);line-height:1.55;color:var(--rr-text-soft);
+    font-size:clamp(12px,1.3vw,13px);line-height:1.5;color:var(--rr-text-soft);
+  }
+  .rr-buzz-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    flex-wrap:wrap;
+    padding-top:12px;margin-top:12px;border-top:1px solid var(--rr-line);
+  }
+  .rr-buzz-meta{
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--rr-text-soft);
+  }
+  .rr-buzz-tabs{
+    display:inline-flex;align-items:center;gap:0;
+    padding:3px;border-radius:8px;background:#EEF1F6;
+    border:1px solid var(--rr-line);
+  }
+  .rr-buzz-tab{
+    appearance:none;border:0;margin:0;
+    min-height:32px;padding:6px 12px;border-radius:6px;
+    font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:600;
+    color:var(--rr-text-soft);background:transparent;cursor:default;
+    line-height:1.2;white-space:nowrap;
+  }
+  .rr-buzz-tab.is-active{
+    color:#fff;background:var(--rr-navy);
+    box-shadow:0 1px 2px rgba(11,37,69,.18);
   }
   .rr-ticker-row{
     display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--rr-text-soft);
@@ -383,76 +444,84 @@
   .rr-kpi-panel .rr-card-body{padding-top:10px;}
 
   .rr-marquee{
-    display:flex;align-items:stretch;gap:0;min-height:0;height:auto;
-    /* Room for a larger concept photo + score under it; blurb scrolls in mid. */
-    max-height:520px;
-    border-radius:12px;overflow:hidden;border:1px solid var(--rr-line);
+    display:flex;align-items:stretch;gap:0;min-height:280px;height:auto;
+    max-height:480px;
+    border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
     background:#122445;
   }
-  /* Navy hugs badge + blurb only — score moved under the photo. */
+  /* Tag + headline + body — clear hierarchy, no empty navy void. */
   .rr-marquee-text{
-    flex:0 1 34%;max-width:36%;width:auto;min-width:0;position:relative;
-    display:flex;flex-direction:column;justify-content:flex-start;gap:12px;
+    flex:0 1 42%;max-width:46%;width:auto;min-width:0;position:relative;
+    display:flex;flex-direction:column;justify-content:center;gap:10px;
     background:#122445;height:auto;min-height:0;align-self:stretch;
-    padding:18px 18px 20px;box-sizing:border-box;
+    padding:18px 16px 18px 18px;box-sizing:border-box;
   }
+  /* Category tag — quiet, not a primary CTA. */
   .rr-marquee-band{
-    display:inline-block;align-self:center;box-sizing:border-box;
+    display:inline-block;align-self:flex-start;box-sizing:border-box;
     max-width:100%;margin:0;flex:0 0 auto;
-    background:#FF6B2C;color:#fff;text-align:center;
-    font-family:Inter,Arial,sans-serif;font-size:clamp(10px,1.05vw,12px);font-weight:800;
-    letter-spacing:.05em;text-transform:uppercase;line-height:1.25;
-    padding:7px 12px;border:0;border-radius:6px;
-    box-shadow:0 2px 8px rgba(255,107,44,.35);
+    background:rgba(255,107,44,.14);color:#FFB089;text-align:left;
+    font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;line-height:1.2;
+    padding:4px 8px;border:1px solid rgba(255,107,44,.35);border-radius:4px;
+    box-shadow:none;
+  }
+  .rr-marquee-headline{
+    margin:0;padding:0;color:#fff;text-align:left;
+    font-family:Oswald,Arial,sans-serif;font-weight:700;
+    font-size:clamp(18px,2vw,24px);line-height:1.2;letter-spacing:.01em;
+    word-break:break-word;
   }
   .rr-marquee-mid{
-    flex:1 1 auto;position:relative;min-height:0;max-height:min(360px,60vh);
-    display:flex;align-items:flex-start;justify-content:center;
-    padding:6px 8px 4px;
-    /* Long blurbs scroll here instead of inventing empty navy. */
+    flex:0 1 auto;position:relative;min-height:0;max-height:min(220px,42vh);
+    display:flex;align-items:flex-start;justify-content:flex-start;
+    padding:0;
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;
   }
   .rr-marquee-mid::-webkit-scrollbar{width:4px;}
   .rr-marquee-mid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:4px;}
   .rr-marquee-body{
-    margin:0;color:#fff;text-align:center;
+    margin:0;color:rgba(255,255,255,.82);text-align:left;
     font-family:Georgia,'Times New Roman',Times,serif;
-    font-size:clamp(12px,1.25vw,14px);font-weight:400;line-height:1.45;
+    font-size:clamp(12px,1.2vw,14px);font-weight:400;line-height:1.5;
     letter-spacing:.01em;
     overflow-wrap:break-word;word-break:break-word;
   }
-  /* Concept stage: photo dominates; score centered under the subject. */
+  /* Photo column fills card height; caption muted under subject. */
   .rr-marquee-photo{
-    flex:1 1 66%;width:auto;min-width:0;position:relative;overflow:hidden;
-    background:#0f1c36;min-height:320px;align-self:stretch;
-    display:flex;flex-direction:column;justify-content:center;
+    flex:1 1 58%;width:auto;min-width:0;position:relative;overflow:hidden;
+    background:#0b1a33;min-height:280px;align-self:stretch;
+    display:flex;flex-direction:column;
   }
   .rr-marquee-media{
-    flex:1 1 auto;position:relative;min-height:280px;width:100%;
+    flex:1 1 auto;position:relative;min-height:220px;width:100%;
     display:flex;align-items:center;justify-content:center;
-    padding:10px 12px 4px;box-sizing:border-box;
-    background:transparent;
+    padding:0;box-sizing:border-box;
+    background:#0b1a33;
   }
   .rr-marquee-photo img,
   .rr-marquee-slide{
     display:block;width:100%;height:100%;max-height:100%;
-    object-fit:contain;object-position:center;
-    filter:drop-shadow(0 12px 28px rgba(0,0,0,.5)) drop-shadow(0 2px 8px rgba(0,0,0,.35));
+    object-fit:cover;object-position:center;
+    filter:none;
   }
-  /* Single concept art — scale up for affect, not tiny in empty panel. */
+  /* Concept art (contain) — subject fills stage, no white box. */
   .rr-marquee-media > img{
-    position:relative;width:auto;max-width:min(100%,440px);height:auto;
-    max-height:340px;
-    margin:0 auto;
+    position:absolute;inset:0;width:100%;height:100%;
+    max-width:none;max-height:none;margin:0;
+    object-fit:contain;object-position:center;
+    filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));
+    padding:12px 12px 4px;box-sizing:border-box;
   }
   .rr-marquee-slides{
-    position:absolute;inset:8px 10px 6px;
+    position:absolute;inset:0;
   }
   .rr-marquee-slide{
     position:absolute;inset:0;opacity:0;transition:opacity .55s ease;
     pointer-events:none;margin:auto;
     width:100%;height:100%;object-fit:contain;object-position:center;
+    padding:12px;box-sizing:border-box;
   }
   .rr-marquee-slide.is-active{opacity:1;pointer-events:auto;}
   .rr-marquee-dots{
@@ -474,15 +543,20 @@
     background:#FF6B2C;width:20px;height:11px;
   }
   .rr-marquee-photo:not([data-rr-carousel]):not([data-hv2-marquee-carousel]) .rr-marquee-media > img{
-    position:relative;
+    position:absolute;
   }
-  /* Score under photo — headline centered on the concept. */
+  /* Caption under photo — quieter than the left headline. */
+  .rr-marquee-caption,
   .rr-marquee-score{
-    color:#fff;text-align:center;padding:8px 14px 14px;margin:0;flex:0 0 auto;width:100%;
+    color:rgba(255,255,255,.72);text-align:center;
+    padding:6px 12px 10px;margin:0;flex:0 0 auto;width:100%;
     box-sizing:border-box;
-    font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(18px,2.1vw,26px);
-    line-height:1.15;letter-spacing:.02em;word-break:break-word;
-    text-shadow:0 2px 10px rgba(0,0,0,.45);
+    font-family:Inter,Arial,sans-serif;font-weight:600;
+    font-size:clamp(11px,1.15vw,13px);
+    line-height:1.25;letter-spacing:.04em;text-transform:uppercase;
+    word-break:break-word;
+    text-shadow:0 1px 6px rgba(0,0,0,.35);
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.22));
   }
 
   .rr-wheel-row{display:flex;gap:12px;align-items:center;}
@@ -559,19 +633,24 @@
     .rr-lobby{grid-template-columns:minmax(0,1fr);}
     .rr-marquee{height:auto;min-height:0;max-height:none;flex-direction:column;align-items:stretch;}
     .rr-marquee-text,.rr-marquee-photo{width:100%;max-width:none;flex:1 1 auto;}
-    .rr-marquee-text{min-height:0;padding:16px 16px 18px;}
+    .rr-marquee-text{min-height:0;padding:16px;justify-content:flex-start;}
     .rr-marquee-photo{min-height:0;height:auto;}
     .rr-marquee-media{
-      height:clamp(260px,68vw,340px);min-height:260px;padding:12px 10px 6px;
+      height:clamp(240px,64vw,320px);min-height:240px;
     }
     .rr-marquee-media > img{
-      max-width:min(100%,360px);max-height:300px;
+      position:absolute;inset:0;max-width:none;max-height:none;padding:10px;
     }
-    .rr-marquee-band{font-size:11px;padding:6px 10px;}
+    .rr-marquee-band{font-size:10px;padding:4px 8px;}
+    .rr-marquee-headline{font-size:clamp(17px,5vw,22px);}
     .rr-marquee-body{font-size:13px;}
     /* Stacked on phones the card grows, so no inner scroll needed. */
     .rr-marquee-mid{overflow-y:visible;max-height:none;}
-    .rr-marquee-score{font-size:clamp(18px,5.2vw,22px);padding:8px 12px 14px;}
+    .rr-marquee-caption,
+    .rr-marquee-score{font-size:11px;padding:6px 10px 10px;letter-spacing:.03em;}
+    .rr-buzz-foot{align-items:flex-start;}
+    .rr-buzz-tabs{width:100%;justify-content:stretch;}
+    .rr-buzz-tab{flex:1 1 0;text-align:center;min-height:36px;}
     .rr-kpi-row-layout{align-items:flex-start;gap:10px;}
   }
   /* Two results boxes side by side leave ~130px each, too narrow for the

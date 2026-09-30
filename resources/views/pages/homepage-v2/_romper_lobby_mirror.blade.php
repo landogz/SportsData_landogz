@@ -203,17 +203,23 @@
         <div class="rr-col rr-col--fat">
           <div class="rr-col-label">Overview · Recap</div>
           <div class="rr-stack">
-            <div class="rr-card rr-mood-live">
+            <div class="rr-card rr-mood-live rr-card--overview">
               <div class="rr-card-head">
                 <span class="rr-label">Sports Marquee</span>
                 <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
               </div>
               <div class="rr-card-body">
+                    @php
+                      $marqueeHeadline = \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE';
+                      // Photo caption stays the short score/headline — never the long body blurb.
+                      $marqueeCaption = $marqueeHeadline;
+                    @endphp
                 <div class="rr-marquee">
                   <div class="rr-marquee-text">
                     @if(!empty($marquee['badge']))
                       <div class="rr-marquee-band">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['badge']) }}</div>
                     @endif
+                    <h3 class="rr-marquee-headline">{{ $marqueeHeadline }}</h3>
                     <div class="rr-marquee-mid">
                       @if($activeMarqueeBody !== '')
                         <p class="rr-marquee-body" data-hv2-marquee-body>{{ $activeMarqueeBody }}</p>
@@ -227,51 +233,73 @@
                       @if(count($heroSlides) > 1)
                         <div class="rr-marquee-slides">
                           @foreach($heroSlides as $idx => $slide)
-                            <img
-                              class="rr-marquee-slide{{ $idx === 0 ? ' is-active' : '' }}"
-                              src="{{ $slide['url'] }}"
-                              alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
-                              data-hv2-marquee-caption="{{ e($slide['caption'] ?? '') }}"
-                              style="object-fit:{{ $slide['fit'] ?? 'contain' }};object-position:{{ $slide['focal'] ?? 'center' }};"
-                              loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
-                            >
+                          <img
+                            class="rr-marquee-slide{{ $idx === 0 ? ' is-active' : '' }}"
+                            src="{{ $slide['url'] }}"
+                            alt="{{ $marqueeHeadline }}"
+                            data-hv2-marquee-caption="{{ e($slide['caption'] ?? '') }}"
+                            style="object-fit:{{ $slide['fit'] ?? 'contain' }};object-position:{{ $slide['focal'] ?? 'center' }};"
+                            loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
+                          >
                           @endforeach
                         </div>
                         <div class="rr-marquee-dots" aria-hidden="true">
                           @foreach($heroSlides as $idx => $slide)
-                            <button type="button" class="rr-marquee-dot{{ $idx === 0 ? ' is-active' : '' }}" data-hv2-marquee-dot="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
+                          <button type="button" class="rr-marquee-dot{{ $idx === 0 ? ' is-active' : '' }}" data-hv2-marquee-dot="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
                           @endforeach
                         </div>
                       @else
                         <img
                           src="{{ $heroSlides[0]['url'] }}"
-                          alt="{{ $marquee['score'] ?? 'Live Marquee' }}"
+                          alt="{{ $marqueeHeadline }}"
                           data-hv2-marquee-caption="{{ e($heroSlides[0]['caption'] ?? '') }}"
                           style="object-fit:{{ $heroSlides[0]['fit'] ?? 'contain' }};object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
                           loading="lazy"
                         >
                       @endif
                     </div>
-                    <div class="rr-marquee-score">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE' }}</div>
+                    <div class="rr-marquee-caption" data-hv2-marquee-caption-label>{{ $marqueeCaption }}</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="rr-card rr-mood-neutral">
+            <div class="rr-card rr-mood-neutral rr-card--overview">
               <div class="rr-card-head"><span class="rr-label">What's Buzzing</span></div>
               <div class="rr-card-body">
-                @if(!empty($buzz['greeting']))
-                  <p class="rr-buzz-greeting">
-                    {{ \App\Support\RomperLobby\LobbyText::plain($buzz['greeting']) }}
-                  </p>
-                @endif
-                <div class="rr-buzz-body">
-                  {!! nl2br(e(\App\Support\RomperLobby\LobbyText::plain($buzz['body'] ?? ''))) !!}
-                </div>
-                <div class="rr-ticker-row">
-                  <span>{{ $buzz['ticker_left'] ?? 'Real-Time Overview' }}</span>
-                  <span>{{ $buzz['ticker_right'] ?? 'Today · Tomorrow' }}</span>
+                @php
+                  $buzzTabsRaw = (string) ($buzz['ticker_right'] ?? 'Today · Tomorrow');
+                  $buzzTabs = preg_split('/\s*[·•|\/]\s*/u', $buzzTabsRaw, -1, PREG_SPLIT_NO_EMPTY) ?: ['Today', 'Tomorrow'];
+                @endphp
+                <div class="rr-buzz">
+                  <div class="rr-buzz-item">
+                    <span class="rr-dot" aria-hidden="true"></span>
+                    <div class="rr-buzz-copy">
+                      @if(!empty($buzz['greeting']))
+                        <p class="rr-buzz-greeting">
+                          {{ \App\Support\RomperLobby\LobbyText::plain($buzz['greeting']) }}
+                        </p>
+                      @endif
+                      <div class="rr-buzz-body">
+                        {!! nl2br(e(\App\Support\RomperLobby\LobbyText::plain($buzz['body'] ?? ''))) !!}
+                      </div>
+                    </div>
+                    @if(!empty($buzz['icon']))
+                      <span class="rr-buzz-mark" aria-hidden="true">{{ $buzz['icon'] }}</span>
+                    @endif
+                  </div>
+                  <div class="rr-buzz-foot">
+                    <span class="rr-buzz-meta">{{ $buzz['ticker_left'] ?? 'Real-Time Overview' }}</span>
+                    <div class="rr-buzz-tabs" role="tablist" aria-label="Buzz window">
+                      @foreach($buzzTabs as $tabIdx => $tabLabel)
+                        <span
+                          class="rr-buzz-tab{{ $tabIdx === 0 ? ' is-active' : '' }}"
+                          role="tab"
+                          aria-selected="{{ $tabIdx === 0 ? 'true' : 'false' }}"
+                        >{{ $tabLabel }}</span>
+                      @endforeach
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

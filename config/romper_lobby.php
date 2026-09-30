@@ -35,7 +35,7 @@ return [
     'feeds' => [
         ['label' => 'CFB Playoffs', 'url' => '/cfbplayoffs2026', 'icon' => '🏈'],
         ['label' => 'NFL Touchdown', 'url' => '/nfltouchdown2026', 'icon' => ''],
-        ['label' => '4 Core', 'url' => '/fourcore_football', 'icon' => '🎯', 'auth' => true],
+        ['label' => '4 Core', 'url' => '/fourcore_football', 'icon' => '🔥', 'auth' => true],
     ],
     // Fallback only when the odds table has no spread rows (same source as /odds).
     'live_odds' => [
@@ -61,6 +61,7 @@ return [
     'buzz' => [
         'greeting' => '🌅 Good Morning Everyone 🌿 Taco Tue, March 17th 🍀',
         'body' => "An Absolute Double Mint Double Take on this Taco Tuesday… Happy St. Patrick's Day Everyone (( Irish & All - Green Eggs & Ham !! ))\n\nThe 🐊 Gators are feeling the Heat — Vanderbilt train wreak beatdown last week. Florida HC:\n\n\"If we have to run into that issue, there's worse problems in the world\" Gators HC Todd Golden said earlier this week.\n\n\"[But] I would enjoy somebody else in Houston [rather] than Houston.\"\n\nHouston… Do we have a problem? Florida finished the season 1-7 when trailing at the Half… guess who they came back to defeat 98-94 earlier in Tennessee 🌅\n\nPotential Toxic: Runaway train derailment — Sweet 16 Kiner… Mark Your Calendar",
+        'icon' => '⚡',
         'ticker_left' => 'Real-Time Overview',
         'ticker_right' => 'Today · Tomorrow',
     ],
