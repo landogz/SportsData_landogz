@@ -392,23 +392,23 @@
   /* Navy hugs badge + blurb only — score moved under the photo. */
   .rr-marquee-text{
     flex:0 1 34%;max-width:36%;width:auto;min-width:0;position:relative;
-    display:flex;flex-direction:column;justify-content:flex-start;gap:8px;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:12px;
     background:#122445;height:auto;min-height:0;align-self:stretch;
-    padding:12px 12px 14px;box-sizing:border-box;
+    padding:18px 18px 20px;box-sizing:border-box;
   }
   .rr-marquee-band{
-    display:inline-block;align-self:flex-start;box-sizing:border-box;
+    display:inline-block;align-self:center;box-sizing:border-box;
     max-width:100%;margin:0;flex:0 0 auto;
-    background:#FF6B2C;color:#fff;text-align:left;
+    background:#FF6B2C;color:#fff;text-align:center;
     font-family:Inter,Arial,sans-serif;font-size:clamp(10px,1.05vw,12px);font-weight:800;
     letter-spacing:.05em;text-transform:uppercase;line-height:1.25;
-    padding:6px 10px;border:0;border-radius:6px;
+    padding:7px 12px;border:0;border-radius:6px;
     box-shadow:0 2px 8px rgba(255,107,44,.35);
   }
   .rr-marquee-mid{
     flex:1 1 auto;position:relative;min-height:0;max-height:min(360px,60vh);
     display:flex;align-items:flex-start;justify-content:center;
-    padding:2px 4px;
+    padding:6px 8px 4px;
     /* Long blurbs scroll here instead of inventing empty navy. */
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;
@@ -559,7 +559,7 @@
     .rr-lobby{grid-template-columns:minmax(0,1fr);}
     .rr-marquee{height:auto;min-height:0;max-height:none;flex-direction:column;align-items:stretch;}
     .rr-marquee-text,.rr-marquee-photo{width:100%;max-width:none;flex:1 1 auto;}
-    .rr-marquee-text{min-height:0;padding:12px;}
+    .rr-marquee-text{min-height:0;padding:16px 16px 18px;}
     .rr-marquee-photo{min-height:0;height:auto;}
     .rr-marquee-media{
       height:clamp(260px,68vw,340px);min-height:260px;padding:12px 10px 6px;
