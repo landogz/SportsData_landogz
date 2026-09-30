@@ -444,8 +444,8 @@
   .rr-kpi-panel .rr-card-body{padding-top:10px;}
 
   .rr-marquee{
-    display:flex;align-items:stretch;gap:0;min-height:280px;height:auto;
-    max-height:480px;
+    display:flex;align-items:stretch;gap:0;min-height:320px;height:auto;
+    max-height:540px;
     border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
     background:#122445;
   }
@@ -456,14 +456,14 @@
     background:#122445;height:auto;min-height:0;align-self:stretch;
     padding:18px 16px 18px 18px;box-sizing:border-box;
   }
-  /* Category tag — quiet, not a primary CTA. */
+  /* Badge under photo — reddish outline (Marc). Caption under photo removed. */
   .rr-marquee-band{
-    display:inline-block;align-self:flex-start;box-sizing:border-box;
-    max-width:100%;margin:0;flex:0 0 auto;
-    background:rgba(255,107,44,.14);color:#FFB089;text-align:left;
-    font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:700;
+    display:inline-block;align-self:center;box-sizing:border-box;
+    max-width:calc(100% - 24px);margin:8px 12px 12px;flex:0 0 auto;
+    background:rgba(220,60,50,.16);color:#FFB0A0;text-align:center;
+    font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:700;
     letter-spacing:.08em;text-transform:uppercase;line-height:1.2;
-    padding:4px 8px;border:1px solid rgba(255,107,44,.35);border-radius:4px;
+    padding:6px 12px;border:1px solid rgba(220,60,50,.75);border-radius:4px;
     box-shadow:none;
   }
   .rr-marquee-headline{
@@ -473,7 +473,7 @@
     word-break:break-word;
   }
   .rr-marquee-mid{
-    flex:0 1 auto;position:relative;min-height:0;max-height:min(220px,42vh);
+    flex:0 1 auto;position:relative;min-height:0;max-height:min(240px,42vh);
     display:flex;align-items:flex-start;justify-content:flex-start;
     padding:0;
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
@@ -484,18 +484,22 @@
   .rr-marquee-body{
     margin:0;color:rgba(255,255,255,.82);text-align:left;
     font-family:Georgia,'Times New Roman',Times,serif;
-    font-size:clamp(12px,1.2vw,14px);font-weight:400;line-height:1.5;
+    font-size:clamp(12px,1.2vw,15px);font-weight:400;line-height:1.5;
     letter-spacing:.01em;
     overflow-wrap:break-word;word-break:break-word;
+    /* Thin white box around copy — lighter than the navy panel edge. */
+    border:1px solid rgba(255,255,255,.45);border-radius:4px;
+    padding:8px 10px;box-sizing:border-box;width:100%;
   }
-  /* Photo column fills card height; caption muted under subject. */
+  .rr-marquee-body[hidden]{display:none !important;border:0;padding:0;}
+  /* Photo column fills card height; badge + caption under subject. */
   .rr-marquee-photo{
     flex:1 1 58%;width:auto;min-width:0;position:relative;overflow:hidden;
-    background:#0b1a33;min-height:280px;align-self:stretch;
+    background:#0b1a33;min-height:320px;align-self:stretch;
     display:flex;flex-direction:column;
   }
   .rr-marquee-media{
-    flex:1 1 auto;position:relative;min-height:220px;width:100%;
+    flex:1 1 auto;position:relative;min-height:240px;width:100%;
     display:flex;align-items:center;justify-content:center;
     padding:0;box-sizing:border-box;
     background:#0b1a33;
@@ -641,9 +645,9 @@
     .rr-marquee-media > img{
       position:absolute;inset:0;max-width:none;max-height:none;padding:10px;
     }
-    .rr-marquee-band{font-size:10px;padding:4px 8px;}
+    .rr-marquee-band{font-size:11px;padding:6px 12px;margin:8px auto 0;}
     .rr-marquee-headline{font-size:clamp(17px,5vw,22px);}
-    .rr-marquee-body{font-size:13px;}
+    .rr-marquee-body{font-size:13px;padding:8px 10px;}
     /* Stacked on phones the card grows, so no inner scroll needed. */
     .rr-marquee-mid{overflow-y:visible;max-height:none;}
     .rr-marquee-caption,
@@ -659,7 +663,7 @@
     .rr-results-grid{grid-template-columns:1fr;}
   }
   @media (max-width:380px){
-    .rr-marquee-band{font-size:13px;}
+    .rr-marquee-band{font-size:12px;}
     .rr-marquee-body{font-size:13px;}
     .rr-league-row{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;}
     .rr-league-profit{grid-column:2;text-align:right;}

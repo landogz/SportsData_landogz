@@ -211,14 +211,9 @@
               <div class="rr-card-body">
                     @php
                       $marqueeHeadline = \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE';
-                      // Photo caption stays the short score/headline — never the long body blurb.
-                      $marqueeCaption = $marqueeHeadline;
                     @endphp
                 <div class="rr-marquee">
                   <div class="rr-marquee-text">
-                    @if(!empty($marquee['badge']))
-                      <div class="rr-marquee-band">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['badge']) }}</div>
-                    @endif
                     <h3 class="rr-marquee-headline">{{ $marqueeHeadline }}</h3>
                     <div class="rr-marquee-mid">
                       @if($activeMarqueeBody !== '')
@@ -258,7 +253,9 @@
                         >
                       @endif
                     </div>
-                    <div class="rr-marquee-caption" data-hv2-marquee-caption-label>{{ $marqueeCaption }}</div>
+                    @if(!empty($marquee['badge']))
+                      <div class="rr-marquee-band">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['badge']) }}</div>
+                    @endif
                   </div>
                 </div>
               </div>
