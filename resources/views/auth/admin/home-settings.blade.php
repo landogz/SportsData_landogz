@@ -251,7 +251,7 @@
                     <div class="col-md-6 mb-3">
                         <label for="hero_scoreboard_logo" class="form-label">Scoreboard Logo</label>
                         <input type="file" class="form-control" id="hero_scoreboard_logo" name="hero_scoreboard_logo" accept="image/*">
-                        <small class="text-muted">Shield / crest on the jumbotron underside hang point.</small>
+                        <small class="text-muted">Shield / crest on the jumbotron — also used in the Homepage V2 footer.</small>
                         @php
                             $logoPath = trim((string) ($homeSettings->Hero_Scoreboard_Logo ?? ''));
                             $logoUrl = $logoPath !== ''
