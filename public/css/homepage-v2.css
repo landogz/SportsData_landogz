@@ -1057,11 +1057,10 @@ body.homepage-v2 .hv2-hero__live-dot {
   box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.25);
 }
 
-/* Brand hangs on the jumbotron underside plate (bottom-center) */
+/* Brand on jumbotron — position via --top / --bottom (home-settings) */
 body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
   position: absolute;
   z-index: 4;
-  top: 11.65rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -1078,6 +1077,17 @@ body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
   text-decoration: none;
   line-height: 0;
   box-sizing: border-box;
+}
+
+/* Default + bottom: underside hang point */
+body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--bottom {
+  top: 11.65rem;
+  bottom: auto;
+}
+
+body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--top {
+  top: 0.65rem;
+  bottom: auto;
 }
 
 body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo img {
@@ -1184,10 +1194,16 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
   body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
     width: 84px;
     height: 84px;
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--bottom {
     top: auto;
     bottom: 0.65rem;
-    left: 50%;
-    transform: translateX(-50%);
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--top {
+    top: 0.55rem;
+    bottom: auto;
   }
 }
 
@@ -1195,10 +1211,16 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
   body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
     width: 72px;
     height: 72px;
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--bottom {
     top: auto;
     bottom: 0.55rem;
-    left: 50%;
-    transform: translateX(-50%);
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--top {
+    top: 0.5rem;
+    bottom: auto;
   }
 }
 
@@ -1206,12 +1228,18 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
   body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
     width: 64px;
     height: 64px;
-    top: auto;
-    bottom: 0.45rem;
-    left: 50%;
-    transform: translateX(-50%);
     min-width: 44px;
     min-height: 44px;
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--bottom {
+    top: auto;
+    bottom: 0.45rem;
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--top {
+    top: 0.45rem;
+    bottom: auto;
   }
 }
 
@@ -1222,7 +1250,7 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
     height: 240px;
   }
 
-  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo--bottom {
     top: auto;
     bottom: 0.55rem;
   }

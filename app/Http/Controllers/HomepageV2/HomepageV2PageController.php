@@ -22,6 +22,13 @@ class HomepageV2PageController extends Controller
         $lobby = $lobbyPageService->build();
         $spotlight = $this->spotlightScoreboard();
         $featured = $scoreboardBar->featured('2026');
+        $homeSettings = DB::table('home_settings')->where('ID', 1)->first();
+
+        $heroJumbotron = trim((string) ($homeSettings->Hero_Jumbotron ?? ''));
+        $heroScoreboardLogo = trim((string) ($homeSettings->Hero_Scoreboard_Logo ?? ''));
+        $heroScoreboardLogoPosition = strtolower(trim((string) ($homeSettings->Hero_Scoreboard_Logo_Position ?? 'bottom'))) === 'top'
+            ? 'top'
+            : 'bottom';
 
         return view('pages.homepage-v2.index', [
             'lobby' => $lobby,
@@ -35,6 +42,13 @@ class HomepageV2PageController extends Controller
             'formattedRecordDate' => $spotlight['formattedRecordDate'],
             'dateString' => $spotlight['dateString'],
             'scoreBuzz' => $this->scoreBuzzBlock(),
+            'heroJumbotronUrl' => $heroJumbotron !== ''
+                ? asset('storage/' . ltrim($heroJumbotron, '/'))
+                : asset('img/homepage-v2/jumbotron-underside.jpg'),
+            'heroScoreboardLogoUrl' => $heroScoreboardLogo !== ''
+                ? asset('storage/' . ltrim($heroScoreboardLogo, '/'))
+                : asset('img/SportsData_NFL.png'),
+            'heroScoreboardLogoPosition' => $heroScoreboardLogoPosition,
         ]);
     }
 

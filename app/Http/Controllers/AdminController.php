@@ -11712,13 +11712,17 @@ public function updateHomeSettings(Request $request)
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'team_id' => 'nullable|integer',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'hero_jumbotron' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:8192',
+            'hero_scoreboard_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+            'hero_scoreboard_logo_position' => 'nullable|in:top,bottom',
         ]);
 
         $updateData = [
             'Title' => $request->title,
             'Description' => $request->description,
             'Team_ID' => $request->team_id ?? 0,
+            'Hero_Scoreboard_Logo_Position' => $request->input('hero_scoreboard_logo_position', 'bottom') === 'top' ? 'top' : 'bottom',
             'updated_at' => now(),
         ];
 
@@ -11728,6 +11732,18 @@ public function updateHomeSettings(Request $request)
             $imageName = time() . '_' . $image->getClientOriginalName();
             $imagePath = $image->storeAs('home_settings', $imageName, 'public');
             $updateData['Image'] = $imagePath;
+        }
+
+        if ($request->hasFile('hero_jumbotron')) {
+            $file = $request->file('hero_jumbotron');
+            $name = 'jumbotron_' . time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+            $updateData['Hero_Jumbotron'] = $file->storeAs('home_settings', $name, 'public');
+        }
+
+        if ($request->hasFile('hero_scoreboard_logo')) {
+            $file = $request->file('hero_scoreboard_logo');
+            $name = 'scoreboard_logo_' . time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+            $updateData['Hero_Scoreboard_Logo'] = $file->storeAs('home_settings', $name, 'public');
         }
 
         // Update the home settings record

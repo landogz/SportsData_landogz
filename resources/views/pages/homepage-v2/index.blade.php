@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=128">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=129">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -108,9 +108,9 @@
                     <div class="col-xl-4 col-lg-4 col-md-4 col-12 hv2-hero-visual">
                         <div class="hv2-hero-visual-stack">
                             <div class="part-img hv2-hero__visual">
-                                <img src="{{ asset('img/homepage-v2/jumbotron-underside.jpg') }}?v=1" alt="" class="bg-img hv2-hero-jumbotron-bg">
-                                <a class="hv2-hero-scoreboard-logo" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
-                                    <img src="{{ asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy">
+                                <img src="{{ $heroJumbotronUrl ?? asset('img/homepage-v2/jumbotron-underside.jpg') }}" alt="" class="bg-img hv2-hero-jumbotron-bg">
+                                <a class="hv2-hero-scoreboard-logo hv2-hero-scoreboard-logo--{{ ($heroScoreboardLogoPosition ?? 'bottom') === 'top' ? 'top' : 'bottom' }}" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
+                                    <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy">
                                 </a>
                             </div>
                             <div class="hv2-hero-kpi-hang" aria-hidden="false">

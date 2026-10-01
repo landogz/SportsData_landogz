@@ -223,6 +223,67 @@
                         </div>
                     </div>
                 </div>
+
+                <hr class="my-4">
+                <h6 class="fw-bold text-secondary mb-3">
+                    <i class="bi bi-display me-2"></i>Homepage V2 — Hero Scoreboard
+                </h6>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="hero_jumbotron" class="form-label">Jumbotron Underside Image</label>
+                        <input type="file" class="form-control" id="hero_jumbotron" name="hero_jumbotron" accept="image/*">
+                        <small class="text-muted">Arena scoreboard / underside photo behind the hero KPI hang.</small>
+                        @php
+                            $jumbotronPath = trim((string) ($homeSettings->Hero_Jumbotron ?? ''));
+                            $jumbotronUrl = $jumbotronPath !== ''
+                                ? asset('storage/' . ltrim($jumbotronPath, '/'))
+                                : asset('img/homepage-v2/jumbotron-underside.jpg');
+                        @endphp
+                        <div class="mt-2">
+                            <p class="text-muted mb-1">Current:</p>
+                            <img src="{{ $jumbotronUrl }}" alt="Jumbotron underside" class="image-preview">
+                        </div>
+                        <div id="hero_jumbotron_preview" class="mt-2" style="display: none;">
+                            <p class="text-muted mb-1">New Preview:</p>
+                            <img src="" alt="Jumbotron preview" class="image-preview" id="hero_jumbotron_preview_img">
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="hero_scoreboard_logo" class="form-label">Scoreboard Logo</label>
+                        <input type="file" class="form-control" id="hero_scoreboard_logo" name="hero_scoreboard_logo" accept="image/*">
+                        <small class="text-muted">Shield / crest on the jumbotron underside hang point.</small>
+                        @php
+                            $logoPath = trim((string) ($homeSettings->Hero_Scoreboard_Logo ?? ''));
+                            $logoUrl = $logoPath !== ''
+                                ? asset('storage/' . ltrim($logoPath, '/'))
+                                : asset('img/SportsData_NFL.png');
+                        @endphp
+                        <div class="mt-2">
+                            <p class="text-muted mb-1">Current:</p>
+                            <img src="{{ $logoUrl }}" alt="Scoreboard logo" class="image-preview" style="max-width: 140px; max-height: 140px;">
+                        </div>
+                        <div id="hero_scoreboard_logo_preview" class="mt-2" style="display: none;">
+                            <p class="text-muted mb-1">New Preview:</p>
+                            <img src="" alt="Logo preview" class="image-preview" id="hero_scoreboard_logo_preview_img" style="max-width: 140px; max-height: 140px;">
+                        </div>
+                        @php
+                            $logoPos = strtolower(trim((string) ($homeSettings->Hero_Scoreboard_Logo_Position ?? 'bottom'))) === 'top' ? 'top' : 'bottom';
+                        @endphp
+                        <div class="mt-3">
+                            <label class="form-label d-block">Logo position on Homepage V2</label>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="hero_scoreboard_logo_position" id="logo_pos_bottom" value="bottom" {{ $logoPos === 'bottom' ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="logo_pos_bottom">Bottom (underside hang)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="hero_scoreboard_logo_position" id="logo_pos_top" value="top" {{ $logoPos === 'top' ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="logo_pos_top">Top</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="row">
                     <div class="col-md-12">
@@ -307,6 +368,36 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('#image_preview').hide();
             }
         });
+
+        function bindFilePreview(inputId, wrapId, imgId) {
+            $('#' + inputId).on('change', function(e) {
+                var file = e.target.files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function(ev) {
+                        $('#' + imgId).attr('src', ev.target.result);
+                        $('#' + wrapId).show();
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    $('#' + wrapId).hide();
+                }
+            });
+        }
+        bindFilePreview('hero_jumbotron', 'hero_jumbotron_preview', 'hero_jumbotron_preview_img');
+        bindFilePreview('hero_scoreboard_logo', 'hero_scoreboard_logo_preview', 'hero_scoreboard_logo_preview_img');
+
+        function toast(icon, title) {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: icon,
+                title: title,
+                showConfirmButton: false,
+                timer: 2500,
+                timerProgressBar: true
+            });
+        }
         
         // Form submission
         $('#homeSettingsForm').on('submit', function(e) {
@@ -322,21 +413,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 contentType: false,
                 success: function(response) {
                     if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success!',
-                            text: response.message,
-                            timer: 2000,
-                            showConfirmButton: false
-                        }).then(function() {
-                            location.reload();
-                        });
+                        toast('success', response.message || 'Home settings updated successfully!');
+                        setTimeout(function() { location.reload(); }, 900);
                     } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error!',
-                            text: response.message || 'Failed to update home settings.'
-                        });
+                        toast('error', response.message || 'Failed to update home settings.');
                     }
                 },
                 error: function(xhr) {
@@ -344,11 +424,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         errorMessage = xhr.responseJSON.message;
                     }
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error!',
-                        text: errorMessage
-                    });
+                    toast('error', errorMessage);
                 }
             });
         });
