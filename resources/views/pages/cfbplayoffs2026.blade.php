@@ -607,13 +607,14 @@
     .cfb-mode-tab{
       flex:1 1 0;appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
       font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:700;
-      letter-spacing:.03em;text-transform:uppercase;color:#6b5e52;
+      letter-spacing:.03em;text-transform:uppercase;color:#111;
       padding:6px 4px 5px;border-bottom:3px solid transparent;line-height:1.1;
       min-width:0;min-height:36px;border-radius:6px 6px 0 0;
       transition:color .15s ease,border-color .15s ease,background .15s ease;
       touch-action:manipulation;
     }
-    .cfb-mode-tab:hover{color:#3b2f26;background:rgba(197,94,24,.08);}
+    /* Inactive = black text, no orange. Active = accent box + white text. */
+    .cfb-mode-tab:hover:not(.is-active){color:#000;background:rgba(0,0,0,.05);}
     .cfb-mode-tab.is-active{
       color:#fff;font-weight:800;
       background:#C55E18;

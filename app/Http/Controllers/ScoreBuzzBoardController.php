@@ -146,6 +146,10 @@ class ScoreBuzzBoardController extends Controller
         $s = preg_replace('/[^a-z0-9]+/', ' ', $s) ?? $s;
         $s = trim($s);
         $s = preg_replace('/\bst\b/', 'state', $s) ?? $s;
+        // Our teams table suffixes some names ("Pittsburgh U", "Cincinnati U");
+        // the foe side doesn't, so drop a standalone "u"/"university" — without
+        // this the same game shows twice (once per perspective) on the board.
+        $s = preg_replace('/\b(u|university)\b/', '', $s) ?? $s;
         $s = preg_replace('/\s+/', ' ', $s) ?? $s;
         return trim($s);
     }

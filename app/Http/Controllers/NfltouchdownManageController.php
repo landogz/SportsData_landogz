@@ -1063,6 +1063,13 @@ $teamStats[$teamName] = $baseQuery
                     $join->on('ue1.event_id', '=', 'ue2.event_id')
                          ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
                 })
+                // Opponent must be NFL (or genuinely TBD). Provisional event_ids
+                // collide across leagues, so a dual-league name (Minnesota,
+                // Pittsburgh) otherwise inherits its CFB namesake's opponents.
+                ->leftJoin('teams as ue2team', 'ue2.team_id', '=', 'ue2team.team_id')
+                ->where(function ($q) {
+                    $q->whereNull('ue2.team_id')->orWhere('ue2team.league_id', 1);
+                })
                 ->where('ue1.team_id', $teamId)
                 ->where('ue1.season', '2026')
                 ->whereNull('ue1.game_type') // hide NFLx preseason from the 2026 page
@@ -1089,6 +1096,13 @@ $teamStats[$teamName] = $baseQuery
                 ->leftJoin('upcoming_events as ue2', function ($join) {
                     $join->on('ue1.event_id', '=', 'ue2.event_id')
                          ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
+                })
+                // Opponent must be NFL (or genuinely TBD). Provisional event_ids
+                // collide across leagues, so a dual-league name (Minnesota,
+                // Pittsburgh) otherwise inherits its CFB namesake's opponents.
+                ->leftJoin('teams as ue2team', 'ue2.team_id', '=', 'ue2team.team_id')
+                ->where(function ($q) {
+                    $q->whereNull('ue2.team_id')->orWhere('ue2team.league_id', 1);
                 })
                 // A live game already has su/pf_pa/ou written by the sync, so
                 // "su is populated" cannot mean "settled" — a game at half was
