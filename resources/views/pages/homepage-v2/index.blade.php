@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=91">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=127">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -70,7 +70,7 @@
         <!-- side-menu offcanvas end -->
 
         <!-- banner begin -->
-        <div class="banner-9">
+        <div class="banner-9 hv2-hero">
             <div class="container">
                 <div class="row g-0 justify-content-center">
                     <div class="col-xl-8 col-lg-8 col-md-8 d-xl-flex d-lg-flex d-md-flex d-block align-items-center" style="position: relative;">
@@ -106,12 +106,16 @@
                         </div>
                     </div>
                     <div class="col-xl-4 col-lg-4 col-md-4 col-12 hv2-hero-visual">
-                        <div class="part-img">
-                            <img src="{{ asset('peredion/assets/img/banner/banner-img-13.png') }}" alt="" class="bg-img">
-                            <a class="hv2-hero-scoreboard-logo" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
-                                <img src="{{ asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy">
-                            </a>
-                            @include('pages.homepage-v2._hero_kpi')
+                        <div class="hv2-hero-visual-stack">
+                            <div class="part-img hv2-hero__visual">
+                                <img src="{{ asset('img/homepage-v2/jumbotron-underside.jpg') }}?v=1" alt="" class="bg-img hv2-hero-jumbotron-bg">
+                                <a class="hv2-hero-scoreboard-logo" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
+                                    <img src="{{ asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="hv2-hero-kpi-hang" aria-hidden="false">
+                                @include('pages.homepage-v2._hero_kpi')
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -123,8 +127,8 @@
 
         @include('pages.homepage-v2._romper_lobby_mirror')
 
-        <!-- results center (romper-lobby ledger) -->
-        @include('pages.homepage-v2._results_boards')
+        <!-- featured marquee (spotlight pick) -->
+        @include('pages.homepage-v2._featured_marquee_section')
 
 
         <!-- score buzz (recent finals from score_buzz_series) -->
