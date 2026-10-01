@@ -1057,11 +1057,11 @@ body.homepage-v2 .hv2-hero__live-dot {
   box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.25);
 }
 
-/* Brand sits on the scoreboard face — not covering the underside hang */
+/* Brand hangs on the jumbotron underside plate (bottom-center) */
 body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
   position: absolute;
   z-index: 4;
-  top: 0.65rem;
+  top: 11.65rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -1184,7 +1184,8 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
   body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
     width: 84px;
     height: 84px;
-    top: 0.55rem;
+    top: auto;
+    bottom: 0.65rem;
     left: 50%;
     transform: translateX(-50%);
   }
@@ -1194,7 +1195,8 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
   body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
     width: 72px;
     height: 72px;
-    top: 0.5rem;
+    top: auto;
+    bottom: 0.55rem;
     left: 50%;
     transform: translateX(-50%);
   }
@@ -1204,7 +1206,8 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
   body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
     width: 64px;
     height: 64px;
-    top: 0.45rem;
+    top: auto;
+    bottom: 0.45rem;
     left: 50%;
     transform: translateX(-50%);
     min-width: 44px;
@@ -1217,6 +1220,11 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi .hv2-hero-kpi-panel.
   body.homepage-v2 .banner-9 .hv2-hero-visual .part-img {
     min-height: 240px;
     height: 240px;
+  }
+
+  body.homepage-v2 .banner-9 .part-img .hv2-hero-scoreboard-logo {
+    top: auto;
+    bottom: 0.55rem;
   }
 }
 
