@@ -91,10 +91,10 @@
                                 <span class="hv2-hero-tagline">
                                     Unfold Your<img
                                         class="hv2-hero-edge-logo"
-                                        src="{{ asset('img/homepage-v2/edgeedge-logo.png') }}?v=3"
+                                        src="{{ asset('img/homepage-v2/edgeedge-logo.png') }}?v=4"
                                         alt="EDGE"
-                                        width="320"
-                                        height="51"
+                                        width="251"
+                                        height="72"
                                         loading="eager"
                                     >
                                 </span>
