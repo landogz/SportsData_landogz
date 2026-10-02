@@ -215,22 +215,21 @@
   }
 
   function init() {
-    var overlay = document.getElementById('rm-marquee-qualifications');
-    var openBtn = document.querySelector('[data-rm-qual-open]');
-    if (!overlay || !openBtn) return;
+    var panel = document.getElementById('rm-marquee-risk');
+    if (!panel) return;
 
-    var apiUrl = overlay.getAttribute('data-rm-risk-api') || '/api/v1/romper-marquee/risk-return';
-    var dashRoot = overlay.querySelector('[data-rm-dash]');
-    var yearSel = overlay.querySelector('[data-rm-filter-year]');
-    var monthSel = overlay.querySelector('[data-rm-filter-month]');
-    var resetBtn = overlay.querySelector('[data-rm-filter-reset]');
-    var lastFocus = null;
+    var apiUrl = panel.getAttribute('data-rm-risk-api') || '/api/v1/romper-marquee/risk-return';
+    var dashRoot = panel.querySelector('[data-rm-dash]');
+    var yearSel = panel.querySelector('[data-rm-filter-year]');
+    var monthSel = panel.querySelector('[data-rm-filter-month]');
+    var resetBtn = panel.querySelector('[data-rm-filter-reset]');
+    var scrollBtns = document.querySelectorAll('[data-rm-qual-open]');
     var loading = false;
 
     function setLoading(isLoading) {
       loading = isLoading;
-      var status = overlay.querySelector('[data-rm-dash-status]');
-      var content = overlay.querySelector('[data-rm-dash-content]');
+      var status = panel.querySelector('[data-rm-dash-status]');
+      var content = panel.querySelector('[data-rm-dash-content]');
       if (isLoading) {
         if (status) {
           status.hidden = false;
@@ -256,8 +255,8 @@
           renderDashboard(dashRoot, parts[0]);
         })
         .catch(function () {
-          var status = overlay.querySelector('[data-rm-dash-status]');
-          var content = overlay.querySelector('[data-rm-dash-content]');
+          var status = panel.querySelector('[data-rm-dash-status]');
+          var content = panel.querySelector('[data-rm-dash-content]');
           if (status) {
             status.hidden = false;
             status.textContent = 'Unable to load spotlight all-time data.';
@@ -269,29 +268,20 @@
         });
     }
 
-    function open(e) {
+    function scrollToPanel(e) {
       if (e) e.preventDefault();
-      lastFocus = document.activeElement;
-      overlay.hidden = false;
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('rm-qual-open');
-      var closeBtn = overlay.querySelector('.rm-qual-close');
-      if (closeBtn) closeBtn.focus();
-      load();
-    }
-
-    function close() {
-      overlay.hidden = true;
-      overlay.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('rm-qual-open');
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        panel.focus({ preventScroll: true });
+      } catch (err) {
+        /* ignore */
+      }
     }
 
     if (yearSel) {
       yearSel.addEventListener('change', function () {
         if (loading) return;
         state.year = yearSel.value || '';
-        // Month options depend on year — clear month when year changes
         state.month = '';
         load();
       });
@@ -314,13 +304,15 @@
       });
     }
 
-    openBtn.addEventListener('click', open);
-    overlay.querySelectorAll('[data-rm-qual-close]').forEach(function (el) {
-      el.addEventListener('click', close);
+    scrollBtns.forEach(function (btn) {
+      btn.addEventListener('click', scrollToPanel);
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !overlay.hidden) close();
-    });
+
+    if (!panel.hasAttribute('tabindex')) {
+      panel.setAttribute('tabindex', '-1');
+    }
+
+    load();
   }
 
   if (document.readyState === 'loading') {

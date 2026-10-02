@@ -89,36 +89,7 @@
     </header>
 
     <div class="rm-grid">
-      <section class="rm-experts" aria-label="SDXperts">
-        <div class="rm-experts-box">
-          <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
-          @foreach($experts as $expert)
-            @php
-              $expPhoto = trim((string) ($expert['photo'] ?? ''));
-              $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
-              $expPhotoOk = $expPhoto !== '' && (
-                str_starts_with($expPhoto, 'http://') ||
-                str_starts_with($expPhoto, 'https://') ||
-                ($expPhotoPublic !== '' && file_exists($expPhotoPublic))
-              );
-              $expUrl = (string) ($expert['url'] ?? '#');
-              $yday = (string) ($expert['yday'] ?? '0-0');
-            @endphp
-            <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
-              @if($expPhotoOk)
-                <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
-              @else
-                <span class="rm-avatar">{{ $expert['initials'] ?? $yday }}</span>
-              @endif
-              <div class="rm-expert-meta">
-                <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
-                <div class="rm-expert-yday">{{ $yday }} Y'D</div>
-              </div>
-              <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
-            </a>
-          @endforeach
-        </div>
-      </section>
+      @include('pages.romper-marquee.partials.badge-cards')
 
       <section class="rm-buzz" aria-label="What's Buzzing">
         <div class="rm-buzz-head">
@@ -222,13 +193,47 @@
       </section>
     </div>
 
-    {{-- Today's Picks + Key Performance Indicators, below the marquee --}}
+    <div class="rm-board">
+      @include('pages.romper-marquee.partials.risk-return-panel')
+
+      <section class="rm-experts" aria-label="SDXperts">
+        <div class="rm-experts-box">
+          <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
+          @foreach($experts as $expert)
+            @php
+              $expPhoto = trim((string) ($expert['photo'] ?? ''));
+              $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
+              $expPhotoOk = $expPhoto !== '' && (
+                str_starts_with($expPhoto, 'http://') ||
+                str_starts_with($expPhoto, 'https://') ||
+                ($expPhotoPublic !== '' && file_exists($expPhotoPublic))
+              );
+              $expUrl = (string) ($expert['url'] ?? '#');
+              $yday = (string) ($expert['yday'] ?? '0-0');
+            @endphp
+            <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
+              @if($expPhotoOk)
+                <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
+              @else
+                <span class="rm-avatar">{{ $expert['initials'] ?? $yday }}</span>
+              @endif
+              <div class="rm-expert-meta">
+                <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
+                <div class="rm-expert-yday">{{ $yday }} Y'D</div>
+              </div>
+              <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
+            </a>
+          @endforeach
+        </div>
+      </section>
+    </div>
+
+    {{-- Hidden for now — Today's Picks + KPI strip
     @include('pages.romper-marquee.partials.kpi-picks', [
         'kpi' => $kpi ?? [],
         'picks' => $picks ?? [],
     ])
-
-    @include('pages.romper-marquee.partials.badge-cards')
+    --}}
 
     <footer class="rm-authbar">
       <div class="rm-auth-left">
@@ -238,29 +243,15 @@
           <a class="rm-btn rm-btn-signin" href="{{ $loginUrl }}">Sign in</a>
         </form>
       </div>
-      <nav class="rm-auth-nav" aria-label="Marquee sections">
-        <a href="{{ route('romper-lobby') }}">Magic</a>
-        <a
-          class="is-active"
-          href="{{ route('romper-marquee') }}"
-          data-rm-qual-open
-          aria-haspopup="dialog"
-          aria-controls="rm-marquee-qualifications"
-        >Marquee</a>
-        <a href="{{ route('picks.index') }}">Metrics</a>
-      </nav>
       <div class="rm-auth-right">
         <img class="rm-auth-flag" src="{{ asset('img/romper-marquee/us.svg') }}" alt="United States" width="28" height="21">
         <div class="rm-tagline">{{ $P['tagline'] ?? 'May The Ball Bounce Our Way' }}</div>
       </div>
     </footer>
-
-    @include('pages.romper-marquee.partials.qualifications-modal')
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/daypart-countdown.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=7" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=4" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=5" defer></script>
 @endsection
