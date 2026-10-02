@@ -1067,9 +1067,13 @@ document.addEventListener('click', function (e) {
         render(root);
     }
 
-    function initAll(){ document.querySelectorAll('.sbb[data-sbb]').forEach(initBoard); }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+    function initAll(scope){ (scope || document).querySelectorAll('.sbb[data-sbb]').forEach(initBoard); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ initAll(); });
     else initAll();
+    // The board auto-refresh replaces a card's innerHTML, which drops a freshly
+    // swapped-in board out of STATE. Expose the initializer so the refresh can
+    // re-init just the cards it touched (STATE.has() skips the untouched ones).
+    window.__gtSbbInit = initAll;
 
     document.addEventListener('click', function (e){
         var sc = e.target.closest('.sbb-scope');
