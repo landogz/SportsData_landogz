@@ -890,8 +890,10 @@ Route::get('/cfbplayoffs2025', 'cfbtouchdownController@index2025');
 Route::get('/cfbplayoffs2026', 'cfbtouchdownController@index2026');
 // Polled by the board to spot new data without rebuilding the whole page.
 Route::get('/cfbplayoffs2026/version', 'cfbtouchdownController@cfb2026Version')->name('cfb2026.version');
-// Marc's national Score Buzz board — current-season slate by conference.
+// Marc's national Score Buzz board — current-season slate by conference (CFB)
+// or by division (NFL). Same controller; sport comes from the route default.
 Route::get('/score-buzz', [\App\Http\Controllers\ScoreBuzzBoardController::class, 'index'])->name('scorebuzz.board');
+Route::get('/nfl-score-buzz', [\App\Http\Controllers\ScoreBuzzBoardController::class, 'index'])->defaults('sport', 'nfl')->name('scorebuzz.board.nfl');
 
 // One-time: run the pending migration + schedule fill-in + revenge flag
 // computation for NFL/CFB 2026 on a server with no CLI access.

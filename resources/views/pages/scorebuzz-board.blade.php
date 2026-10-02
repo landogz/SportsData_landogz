@@ -1,6 +1,6 @@
 @extends('layouts.default')
 
-@section('seo_title', 'Score Buzz')
+@section('seo_title', ($leagueLabel ?? 'CFB').' Score Buzz')
 
 @push('gt-head')
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,9 +171,10 @@
 @section('content')
 <div id="sbz-root" class="sbz-page">
 <div class="wrap">
+  @php $isNfl = ($sport ?? 'cfb') === 'nfl'; $confWord = $isNfl ? 'division' : 'conference'; @endphp
   <header class="sbz-title">
-    <h1>Score Buzz</h1>
-    <p>CFB 2026 finals — ATS, O/U and totals, by week or conference.</p>
+    <h1>{{ $leagueLabel ?? 'CFB' }} Score Buzz</h1>
+    <p>{{ $leagueLabel ?? 'CFB' }} 2026 finals — ATS, O/U and totals, by week or {{ $confWord }}.</p>
   </header>
   <div class="board">
     <div class="board-head">
@@ -183,7 +184,7 @@
         @empty
           <button class="scope on" role="tab" data-scope="byconf" aria-selected="true">All games</button>
         @endforelse
-        <button class="scope" role="tab" data-scope="byconf" aria-selected="false">By conf</button>
+        <button class="scope" role="tab" data-scope="byconf" aria-selected="false">{{ $isNfl ? 'By division' : 'By conf' }}</button>
         <label class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input id="search" class="search" type="search" placeholder="Team or date…" autocomplete="off" aria-label="Search by team or date">
@@ -194,14 +195,14 @@
     <div class="summary" id="summary"></div>
     <div class="body"><div id="board"></div></div>
   </div>
-  <p class="foot-note">Score Buzz — CFB 2026 season, live from score_buzz_series.@if($latestDate) Latest games {{ \Carbon\Carbon::parse($latestDate)->format('M j') }}.@endif</p>
+  <p class="foot-note">Score Buzz — {{ $leagueLabel ?? 'CFB' }} 2026 season, live from score_buzz_series.@if($latestDate) Latest games {{ \Carbon\Carbon::parse($latestDate)->format('M j') }}.@endif</p>
 </div>
 
   <section class="sbz-team" id="team-score-buzz" aria-label="Team Score Buzz">
     <div class="sbz-team-head">
       <h2>Team Score Buzz</h2>
       @php $sbCur = $sbTeams->firstWhere('team_id', $sbTeamId); @endphp
-      <div class="sbz-select" id="sbzTeamPicker" data-url="{{ url('score-buzz') }}">
+      <div class="sbz-select" id="sbzTeamPicker" data-url="{{ $boardUrl ?? url('score-buzz') }}">
         <button type="button" class="sbz-select-btn" aria-haspopup="listbox" aria-expanded="false">
           <img class="sbz-team-logo" src="{{ asset($sbCur->logo ?? 'img/football.png') }}" alt=""
                onerror="this.onerror=null;this.src='{{ asset('img/football.png') }}'">
@@ -248,12 +249,8 @@
 @section('pagescript')
 <script>
 const GAMES = @json($games);
-const CONFS = [
-  {code:"ALL",label:"All"},{code:"SEC",label:"SEC",color:"#8a1538"},{code:"Big Ten",label:"Big Ten",color:"#0b1f4d"},
-  {code:"Big 12",label:"Big 12",color:"#c8102e"},{code:"ACC",label:"ACC",color:"#013ca6"},{code:"MWC",label:"MWC",color:"#1f7a4d"},
-  {code:"AAC",label:"AAC",color:"#0088ce"},{code:"MAC",label:"MAC",color:"#b5651d"},{code:"Sun Belt",label:"Sun Belt",color:"#d2492a"},
-  {code:"C-USA",label:"C-USA",color:"#3d5a80"},{code:"Pac-10",label:"Pac-10",color:"#2d6a4f"},{code:"Ind",label:"Ind",color:"#4a4a4a"},
-];
+const CONFS = @json($confs);
+const CONF_WORD = @json($confWord ?? 'conference');   // "conference" (CFB) / "division" (NFL)
 const CONF_COLOR = Object.fromEntries(CONFS.filter(c=>c.color).map(c=>[c.code,c.color]));
 const CONF_ORDER = CONFS.filter(c=>c.code!=="ALL").map(c=>c.code);
 
@@ -339,7 +336,7 @@ function viewToggle(){
 function render(){
   const list=current();
   const sum=document.getElementById("summary"), board=document.getElementById("board");
-  const scopeName=scope==="byconf"?"Season by conference":(document.querySelector('.scope.on')?.textContent.trim()||"This week");
+  const scopeName=scope==="byconf"?("Season by "+CONF_WORD):(document.querySelector('.scope.on')?.textContent.trim()||"This week");
   const info=list.length?`<span class="count">${list.length} game${list.length!==1?'s':''}</span><span class="sep">•</span>${scopeName}${conf!=="ALL"?' <span class="sep">•</span> '+conf:''}`:`<span class="count">No games</span>`;
   sum.innerHTML=info+viewToggle();
   if(!list.length){board.innerHTML=`<div class="empty"><div class="big">Nothing on the board</div><div>No finals match this filter. Try “All”, another view, or clear the search.</div></div>`;return;}
@@ -582,7 +579,8 @@ syncViewBtns();
     });
     picker.querySelectorAll('.sbz-opt').forEach(function(opt){
         opt.addEventListener('click', function(){
-            window.location.href = base + '?team=' + encodeURIComponent(opt.getAttribute('data-team')) + '#team-score-buzz';
+            var sep = base.indexOf('?') >= 0 ? '&' : '?';
+            window.location.href = base + sep + 'team=' + encodeURIComponent(opt.getAttribute('data-team')) + '#team-score-buzz';
         });
     });
     document.addEventListener('click', function(e){ if(!picker.contains(e.target)) close(); });

@@ -17,12 +17,37 @@ class ScoreBuzzBoardController extends Controller
 {
     private const SEASON_START = '2026-08-01';
 
+    /** Division display labels + badge colors for the NFL board (By conf = divisions). */
+    private const NFL_DIVISIONS = [
+        'afc_east'  => ['AFC East',  '#0f4c81'],
+        'afc_north' => ['AFC North', '#241773'],
+        'afc_south' => ['AFC South', '#008e97'],
+        'afc_west'  => ['AFC West',  '#e31837'],
+        'nfc_east'  => ['NFC East',  '#003594'],
+        'nfc_north' => ['NFC North', '#0b7a3b'],
+        'nfc_south' => ['NFC South', '#d50a0a'],
+        'nfc_west'  => ['NFC West',  '#855736'],
+    ];
+
     public function index()
     {
-        $league   = 2;
-        $confMap  = $this->json('conference_map.json');   // ourTeamId => conf
-        $foeConf  = $this->json('foe_conf_map.json');     // normalized name => conf
-        $names    = DB::table('teams')->where('league_id', $league)->pluck('team_name', 'team_id');
+        // The same board drives CFB (/score-buzz) and NFL (/nfl-score-buzz or
+        // ?sport=nfl). Everything below is keyed off $sport / $league.
+        $sport = request('sport', request()->route('sport'));
+        $sport = $sport === 'nfl' ? 'nfl' : 'cfb';
+        $league = $sport === 'nfl' ? 1 : 2;
+
+        $names = DB::table('teams')->where('league_id', $league)->pluck('team_name', 'team_id');
+
+        if ($sport === 'nfl') {
+            // Divisions stand in for conferences; derive both maps from the
+            // board's own division roster so the NFL board needs no JSON files.
+            [$confMap, $foeConf, $confs] = $this->nflMaps($names);
+        } else {
+            $confMap = $this->json('conference_map.json');   // ourTeamId => conf
+            $foeConf = $this->json('foe_conf_map.json');     // normalized name => conf
+            $confs   = $this->cfbConfs();
+        }
 
         $rows = ScoreBuzzSeries::where('league', $league)
             ->where('played', true)
@@ -48,7 +73,7 @@ class ScoreBuzzBoardController extends Controller
             if (isset($seen[$key])) { continue; }
             $seen[$key] = true;
 
-            $weekIdx = $cal->weekIndex('cfb', $date);   // 0-based, null if unknown
+            $weekIdx = $cal->weekIndex($sport, $date);   // 0-based, null if unknown
 
             $games[] = [
                 'date'     => $date,
@@ -74,7 +99,9 @@ class ScoreBuzzBoardController extends Controller
 
         // Per-team Score Buzz board (Results / By foe / 2026 Slate) — same
         // component as the team cards, team chosen via ?team.
-        $helmets = app(\App\Services\CfbHelmet\CfbHelmetService::class);
+        $helmets = $sport === 'nfl'
+            ? app(\App\Services\NflHelmet\NflHelmetService::class)
+            : app(\App\Services\CfbHelmet\CfbHelmetService::class);
         $sbTeams = DB::table('score_buzz_series as s')
             ->join('teams as t', function ($j) use ($league) {
                 $j->on('t.team_id', '=', 's.team_id')->where('t.league_id', '=', $league);
@@ -120,7 +147,64 @@ class ScoreBuzzBoardController extends Controller
             'sbTeamId'    => $teamId,
             'sbTeamName'  => $sbTeamName,
             'sbTeamBoard' => $sbTeamBoard,
+            'sport'       => $sport,
+            'leagueLabel' => $sport === 'nfl' ? 'NFL' : 'CFB',
+            'confs'       => $confs,
+            'boardUrl'    => $sport === 'nfl' ? url('score-buzz').'?sport=nfl' : url('score-buzz'),
         ]);
+    }
+
+    /**
+     * Build the NFL conference maps + badge list from the division roster.
+     *
+     * @param  \Illuminate\Support\Collection<int,string>  $names
+     * @return array{0:array<string,string>,1:array<string,string>,2:list<array<string,string>>}
+     */
+    private function nflMaps($names): array
+    {
+        $confMap = [];
+        $foeConf = [];
+        $confs   = [['code' => 'ALL', 'label' => 'All']];
+
+        foreach (self::NFL_DIVISIONS as $divKey => [$label, $color]) {
+            $confs[] = ['code' => $label, 'label' => $label, 'color' => $color];
+            foreach (\App\Services\NflTouchdown\NflDivisionScoreboardService::DIVISION_TEAMS[$divKey] ?? [] as $tid) {
+                $confMap[(string) $tid] = $label;
+                if ($nm = ($names[$tid] ?? null)) {
+                    $foeConf[$this->normKey($nm)] = $label;
+                }
+            }
+        }
+        $confs[] = ['code' => 'Ind', 'label' => 'Ind', 'color' => '#4a4a4a'];
+
+        // Relocated franchises the division roster still lists under their old
+        // city (Chargers = San Diego, Raiders = Oakland) but Score Buzz seeded
+        // under modern team_ids / names — pin both to AFC West.
+        foreach ([14369 => 'LAChargers', 21835 => 'Las Vegas'] as $tid => $nm) {
+            $confMap[(string) $tid] = 'AFC West';
+            $foeConf[$this->normKey($nm)] = 'AFC West';
+        }
+
+        return [$confMap, $foeConf, $confs];
+    }
+
+    /** The CFB conference badges (kept identical to the long-standing board). */
+    private function cfbConfs(): array
+    {
+        return [
+            ['code' => 'ALL', 'label' => 'All'],
+            ['code' => 'SEC', 'label' => 'SEC', 'color' => '#8a1538'],
+            ['code' => 'Big Ten', 'label' => 'Big Ten', 'color' => '#0b1f4d'],
+            ['code' => 'Big 12', 'label' => 'Big 12', 'color' => '#c8102e'],
+            ['code' => 'ACC', 'label' => 'ACC', 'color' => '#013ca6'],
+            ['code' => 'MWC', 'label' => 'MWC', 'color' => '#1f7a4d'],
+            ['code' => 'AAC', 'label' => 'AAC', 'color' => '#0088ce'],
+            ['code' => 'MAC', 'label' => 'MAC', 'color' => '#b5651d'],
+            ['code' => 'Sun Belt', 'label' => 'Sun Belt', 'color' => '#d2492a'],
+            ['code' => 'C-USA', 'label' => 'C-USA', 'color' => '#3d5a80'],
+            ['code' => 'Pac-10', 'label' => 'Pac-10', 'color' => '#2d6a4f'],
+            ['code' => 'Ind', 'label' => 'Ind', 'color' => '#4a4a4a'],
+        ];
     }
 
     private function json(string $file): array

@@ -189,7 +189,10 @@
 
     <div class="sbz-actions">
       <a class="prd-btn-1" href="{{ url('score-buzz') }}">
-        Open Score Buzz <i class="fa-duotone fa-arrow-right"></i>
+        CFB Score Buzz <i class="fa-duotone fa-arrow-right"></i>
+      </a>
+      <a class="prd-btn-1" href="{{ url('nfl-score-buzz') }}">
+        NFL Score Buzz <i class="fa-duotone fa-arrow-right"></i>
       </a>
     </div>
   </div>
