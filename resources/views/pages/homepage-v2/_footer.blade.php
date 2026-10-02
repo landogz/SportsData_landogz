@@ -10,7 +10,7 @@
                     <div class="part-about hv2-footer-about">
                         <div class="footer-logo" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
                             <a href="{{ url('homepage_v2') }}">
-                                <img src="{{ asset('img/SportsData_NFL.png') }}" alt="SportsData" class="logo">
+                                <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData" class="logo">
                             </a>
                         </div>
                         <h5 class="hv2-footer-tagline" data-aos="fade-up" data-aos-delay="120" data-aos-duration="500" data-aos-easing="ease-in">Discover more from SportsData.com</h5>
