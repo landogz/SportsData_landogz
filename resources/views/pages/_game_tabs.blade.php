@@ -898,6 +898,24 @@
     .sbb-empty { text-align: center; padding: 34px 16px; color: #8a97a5; }
     .sbb-empty b { display: block; font-size: 15px; color: #4a5764; margin-bottom: 3px; }
 
+    /* Dense list view (default) — one line per game to save vertical space. */
+    .sbb-list { display: flex; flex-direction: column; border: 1px solid #e6ebf1; border-radius: 10px; overflow: hidden; background: #fff; }
+    .sbb-lrow { display: grid; grid-template-columns: minmax(108px, auto) 76px minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 11px; border-top: 1px solid #eef1f4; }
+    .sbb-lrow:first-child { border-top: 0; }
+    .sbb-lrow:hover { background: #f8fafc; }
+    .sbb-lrow.up { background: color-mix(in srgb, var(--gt-accent) 5%, #fff); }
+    .sbb-lhead { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .sbb-ldate { font-size: 11px; color: #9aa4af; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .sbb-lscore { font-weight: 700; font-size: 14px; color: #6b7683; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sbb-lscore b { color: #1f2a36; }
+    .sbb-lscore .sep { color: #c0c8d0; margin: 0 1px; }
+    .sbb-lscore.win b { color: var(--gt-accent); }
+    .sbb-lscore .vs { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #9aa4af; }
+    .sbb-lpills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .sbb-lrow { grid-template-columns: minmax(96px, auto) 64px minmax(0, 1fr); gap: 7px; padding: 6px 9px; }
+    }
+
 </style>
 @endpush
 
@@ -989,6 +1007,40 @@ document.addEventListener('click', function (e) {
             foot+'</div>';
     }
 
+    // Dense one-line row (default view). Score reads team–foe, winner bold;
+    // the foe sits in the badge, so the team name stays implicit to save width.
+    function listRow(g, teamName){
+        var up = !g.played;
+        var teamWin = (g.su||'').toUpperCase()==='W';
+        var osuLine = (g.line===null||g.line==='') ? null : +g.line;
+        var score = up
+            ? '<span class="vs">vs</span>'
+            : (teamWin ? '<b>'+g.ts+'</b><span class="sep">–</span>'+g.fs
+                       : g.ts+'<span class="sep">–</span><b>'+g.fs+'</b>');
+        var pills;
+        if (up){
+            pills = (osuLine!==null&&osuLine!==0 ? '<span class="sbb-pill"><span class="k">Line</span>'+fmtLine(osuLine)+'</span>' : '<span class="sbb-pill"><span class="k">Line</span>TBD</span>')+
+                    (g.oul ? '<span class="sbb-pill"><span class="k">O/U</span>'+g.oul+'</span>' : '');
+        } else {
+            var a=(g.ats||'').toUpperCase();
+            var atsPill = a[0]==='W' ? '<span class="sbb-pill good"><span class="k">ATS</span>Cover</span>'
+                        : a[0]==='L' ? '<span class="sbb-pill bad"><span class="k">ATS</span>No cover</span>'
+                        : a ? '<span class="sbb-pill push"><span class="k">ATS</span>Push</span>' : '';
+            var o=(g.ou||'').toUpperCase();
+            var ouPill = o==='O' ? '<span class="sbb-pill good"><span class="k">O/U</span>'+(g.oul||'')+' Over</span>'
+                       : o==='U' ? '<span class="sbb-pill bad"><span class="k">O/U</span>'+(g.oul||'')+' Under</span>'
+                       : o ? '<span class="sbb-pill push"><span class="k">O/U</span>Push</span>' : '';
+            pills = atsPill+ouPill;
+        }
+        return '<div class="sbb-lrow'+(up?' up':'')+'">'+
+            '<span class="sbb-lhead"><span class="sbb-badge">'+esc(disp(g.foe))+'</span><span class="sbb-ldate">'+fmtMdy(g.date)+'</span></span>'+
+            '<span class="sbb-lscore'+(teamWin?' win':'')+'">'+score+'</span>'+
+            '<span class="sbb-lpills">'+pills+'</span></div>';
+    }
+    function listBlock(arr, teamName){
+        return '<div class="sbb-list">'+arr.map(function(g){return listRow(g,teamName);}).join('')+'</div>';
+    }
+
     function render(root){
         var s = STATE.get(root);
         var team = s.team;
@@ -1027,11 +1079,11 @@ document.addEventListener('click', function (e) {
                 var m = s.foeMeta[f];
                 html += '<div class="sbb-ghead"><h4>'+esc(disp(f))+'</h4><span class="ln"></span>'+
                     '<span class="rc">SU '+rec(m.w,m.l,m.t)+' · ATS '+rec(m.aw,m.al,m.at)+' · O/U '+rec(m.ov,m.un,m.op)+'</span></div>'+
-                    '<div class="sbb-grid">'+gs.map(function(g){return gameCard(g,team);}).join('')+'</div>';
+                    listBlock(gs, team);
             });
             body.innerHTML = html;
         } else {
-            body.innerHTML = '<div class="sbb-grid">'+list.map(function(g){return gameCard(g,team);}).join('')+'</div>';
+            body.innerHTML = listBlock(list, team);
         }
     }
 
