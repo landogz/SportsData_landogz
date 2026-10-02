@@ -128,6 +128,7 @@ class HomepageV2PageController extends Controller
             $ats = strtoupper((string) $r->ats);
             $games[] = [
                 'date'      => Carbon::parse($r->game_date)->format('M j'),
+                'game_date' => Carbon::parse($r->game_date)->format('Y-m-d'),
                 'team'      => $teamName,
                 'foe'       => $this->displayFoe($r->foe_name),
                 'teamLogo'  => $helmets->pathForOddsTeam((int) $r->team_id, $teamName, null) ?: 'img/football.png',

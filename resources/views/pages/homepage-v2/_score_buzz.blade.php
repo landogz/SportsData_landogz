@@ -87,6 +87,28 @@
     .sbz-tiles .sbz-tile.dark{grid-column:1/-1;}
     .sbz-ticker{grid-template-columns:1fr;}
   }
+
+  /* Today's Games — one featured game per sport (Today-tab order).
+     We borrow the .hv2-live-bar class for the score-card styling, but drop its
+     dark band + ember-smoke fade + negative margin so the cards sit cleanly on
+     the light Score Buzz section like the other rows. */
+  body.homepage-v2 .sbz-today.hv2-live-bar{margin-top:0;padding:0;min-height:0;background:transparent;border-bottom:0;
+    /* White scoreboard cards (Marc): flip the live-bar's dark tokens to light. */
+    --hv2-card:#ffffff;--hv2-band:#ffffff;--hv2-text:#0e1528;--hv2-muted:#5a6675;--hv2-border:rgba(14,21,40,.10);}
+  body.homepage-v2 .sbz-today.hv2-live-bar::before,
+  body.homepage-v2 .sbz-today.hv2-live-bar::after{content:none;display:none;}
+  body.homepage-v2 .sbz-today.hv2-live-bar .hv2-sc{box-shadow:0 8px 22px rgba(14,21,40,.08);}
+  .sbz-today{margin-bottom:clamp(1.75rem,4vw,2.75rem);}
+  .sbz-today-kicker{text-align:center;margin:0 0 1rem;font-weight:800;font-size:.8rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--sbz-muted);}
+  .sbz-today-grid{display:grid;grid-template-columns:repeat(var(--sbz-today-n),minmax(0,1fr));gap:14px;
+    max-width:1040px;margin:0 auto;align-items:start;}
+  .sbz-today-cell{position:relative;padding-top:10px;}
+  .sbz-today-badge{position:absolute;top:0;left:14px;z-index:3;font-weight:800;font-size:.66rem;letter-spacing:.05em;
+    text-transform:uppercase;color:#fff;background:var(--sbz-ink);border-radius:999px;padding:3px 11px;text-decoration:none;
+    box-shadow:0 4px 10px rgba(14,21,40,.2);}
+  .sbz-today-badge:hover{background:var(--sbz-accent);}
+  @media (max-width:720px){ .sbz-today-grid{grid-template-columns:1fr;max-width:420px;} }
 </style>
 
   <div class="global-shape style-2" aria-hidden="true">
@@ -98,6 +120,28 @@
       <h2 class="title" id="hv2-buzz-title">The Slate Pulse</h2>
       <p class="hv2-buzz-lead">How the board is running — favorites against the spread and the over/under lean, live from the Score Buzz feed.</p>
     </div>
+
+    @php
+      // Marc's "scorebuzz row": the first game from each sport's Today tab —
+      // one per sport, in Today-tab order, only the sports that have games.
+      $sbToday = [];
+      if (! empty($scoreboardCfb ?? [])) { $sbToday[] = ['sport' => 'CFB', 'url' => url('cfbplayoffs2026'), 'tile' => $scoreboardCfb[0]]; }
+      if (! empty($scoreboardNfl ?? [])) { $sbToday[] = ['sport' => 'NFL', 'url' => url('nfltouchdown2026'), 'tile' => $scoreboardNfl[0]]; }
+      $sbToday = array_slice($sbToday, 0, 4);   // up to 4 across
+    @endphp
+    @if (count($sbToday))
+      <div class="sbz-today hv2-live-bar" aria-label="Today's games, one per sport">
+        <p class="sbz-today-kicker">Today's Games · one per sport</p>
+        <div class="sbz-today-grid" style="--sbz-today-n: {{ count($sbToday) }};">
+          @foreach ($sbToday as $i => $g)
+            <div class="sbz-today-cell">
+              <a class="sbz-today-badge" href="{{ $g['url'] }}" title="Go to {{ $g['sport'] }}">{{ $g['sport'] }}</a>
+              @include('pages.homepage-v2._score_card', ['tile' => $g['tile'], 'index' => $i])
+            </div>
+          @endforeach
+        </div>
+      </div>
+    @endif
 
     @if($gCount === 0)
       <p class="hv2-buzz-lead" style="text-align:center">No finals on the board yet — check back after the next slate.</p>
@@ -141,44 +185,14 @@
           </div>
         </div>
       </div>
-
-      <div class="sbz-ticker">
-        @foreach($games as $g)
-          @php
-            $teamCoverArrow = $g['atsCover'];
-            $foeWin = !$g['teamWin'] && $g['teamScore'] !== $g['foeScore'];
-            $foeCoverArrow = !$g['atsCover'] && $g['ats'] !== '' && $g['ats'] !== 'Z';
-          @endphp
-          <div class="sbz-chip">
-            <div class="sbz-chip-top">
-              <span class="sbz-final">Final</span>
-              <span class="sbz-chip-conf">{{ $g['teamConf'] }}</span>
-              <span class="sbz-chip-date">{{ $g['date'] }}</span>
-            </div>
-            <div class="sbz-line {{ $g['teamWin'] ? 'win' : '' }}">
-              <span class="sbz-tn">
-                <img class="sbz-helm" src="{{ asset(ltrim($g['teamLogo'], '/')) }}" alt="{{ $g['team'] }}" width="26" height="26" loading="lazy" onerror="this.src='{{ asset('img/football.png') }}'">
-                @if($teamCoverArrow)<span class="sbz-arrow" aria-hidden="true">&#8656;</span>@endif
-                <span class="sbz-name">{{ $g['team'] }}</span>
-              </span>
-              <span class="sbz-pts">{{ $g['teamScore'] }}</span>
-            </div>
-            <div class="sbz-line {{ $foeWin ? 'win' : '' }}">
-              <span class="sbz-tn">
-                <img class="sbz-helm" src="{{ asset(ltrim($g['foeLogo'], '/')) }}" alt="{{ $g['foe'] }}" width="26" height="26" loading="lazy" onerror="this.src='{{ asset('img/football.png') }}'">
-                @if($foeCoverArrow)<span class="sbz-arrow" aria-hidden="true">&#8656;</span>@endif
-                <span class="sbz-name">{{ $g['foe'] }}</span>
-              </span>
-              <span class="sbz-pts">{{ $g['foeScore'] }}</span>
-            </div>
-          </div>
-        @endforeach
-      </div>
     @endif
 
     <div class="sbz-actions">
       <a class="prd-btn-1" href="{{ url('score-buzz') }}">
-        Open Score Buzz <i class="fa-duotone fa-arrow-right"></i>
+        CFB Score Buzz <i class="fa-duotone fa-arrow-right"></i>
+      </a>
+      <a class="prd-btn-1" href="{{ url('nfl-score-buzz') }}">
+        NFL Score Buzz <i class="fa-duotone fa-arrow-right"></i>
       </a>
     </div>
   </div>

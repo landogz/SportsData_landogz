@@ -150,6 +150,11 @@
         box-sizing: border-box;
         overflow: hidden;
     }
+    /* Options box keeps its natural size and anchors to the TOP of its column.
+       The Live Odds panel is often sparse, so forcing the box taller just made
+       an empty void; instead, when the stats column beside it is taller the
+       leftover space is plain background, not a big empty bordered box. */
+    .gt-wrap:not(.gt-series){ align-self: flex-start; }
 
     /* Accent bar: SU • ATS • OU YTD | Season Schedule | STANDINGS.
        Belongs to the Schedule view, so it stays hidden until that tab is open. */

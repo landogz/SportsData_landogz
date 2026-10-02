@@ -103,16 +103,6 @@
     $atsRec = $glmTally($glmPlayed, fn ($s) => substr($glmRole($s), -1));
     $ouRec  = $glmTally($glmPlayed, $glmOuLetter);
 
-    // Marc's glance badges, both on ATS: 🏆/🗑️ = did they cover their most
-    // recent game (the "week"); 🥇/🙃 = are they a winning ATS season.
-    $glmWeekBadge = null;
-    if ($glmPlayed->isNotEmpty()) {
-        $lastAts = substr($glmRole($glmPlayed->last()), -1);
-        $glmWeekBadge = $lastAts === 'W' ? '🏆' : ($lastAts === 'L' ? '🗑️' : null);
-    }
-    [$glmAw, $glmAl] = array_map('intval', array_pad(explode('-', $atsRec), 2, 0));
-    $glmSeasonBadge = $glmAw > $glmAl ? '🥇' : ($glmAw < $glmAl ? '🙃' : null);
-
     // Last meeting vs the next opponent, from the Score Buzz series.
     $glmLast = null;
     if ($glmNextGame && Schema::hasTable('score_buzz_series')) {
@@ -139,10 +129,6 @@
     background:#fff;border-radius:12px;box-shadow:0 8px 22px rgba(31,42,58,.12);overflow:hidden;
     font-family:"Nunito Sans",-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--glm-ink);margin-bottom:10px;}
   .glm *{box-sizing:border-box;}
-  .glm-status{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:6px 12px 5px;
-    border-bottom:1px solid var(--glm-line);}
-  .glm-status .b{display:inline-flex;align-items:center;gap:4px;font-size:15px;line-height:1;}
-  .glm-status .b i{font-size:8.5px;font-style:normal;font-weight:800;letter-spacing:.06em;color:var(--glm-muted);text-transform:uppercase;}
   /* width:100% is forced (a site rule otherwise lets the table grow to its
      content and spill OU/RVNG past the ~360px card). Columns sum well under
      the card so the foe column absorbs the rest and nothing clips. */
@@ -202,19 +188,8 @@
 @endonce
 
 <div class="glm" style="--glm-accent: {{ $glmAccent }};" data-team="{{ $teamName ?? '' }}">
-  @if ($glmWeekBadge || $glmSeasonBadge)
-    @php
-      // Styles inlined (not only in the @once <style>) so the badge strip keeps
-      // its look even when the page re-renders a card fragment after a refresh.
-      $glmBadgeStrip = 'display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:6px 12px 5px;border-bottom:1px solid #e6eaef;';
-      $glmBadgeSpan  = 'display:inline-flex;align-items:center;gap:4px;font-size:15px;line-height:1;';
-      $glmBadgeLbl   = 'font-style:normal;font-weight:800;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:#9aa4af;';
-    @endphp
-    <div class="glm-status" style="{{ $glmBadgeStrip }}">
-      @if ($glmWeekBadge)<span class="b" style="{{ $glmBadgeSpan }}" title="Most recent game vs the spread">{{ $glmWeekBadge }}<i style="{{ $glmBadgeLbl }}">Week</i></span>@endif
-      @if ($glmSeasonBadge)<span class="b" style="{{ $glmBadgeSpan }}" title="Season vs the spread ({{ $atsRec }})">{{ $glmSeasonBadge }}<i style="{{ $glmBadgeLbl }}">Season</i></span>@endif
-    </div>
-  @endif
+  {{-- Week/Season glance badges live on the Score Buzz board (weekly/monthly),
+       not the per-team card. --}}
   <table class="glm-tbl">
     <colgroup>
       <col class="c-foe"><col class="c-date"><col class="c-su"><col class="c-pf">
@@ -238,6 +213,8 @@
           $roleCls = $atsR === 'W' ? 'cover' : ($atsR === 'L' ? 'nocover' : '');
           $ou     = strtoupper((string) $s->over_under_result);
           $ouUnder = str_contains($ou, 'UN') || preg_match('/\bU\b/', $ou);
+          // Marc: show just O / U (not OVR / Und).
+          $ouDisp = str_ireplace(['OVER', 'UNDER', 'OVR', 'UND'], ['O', 'U', 'O', 'U'], (string) $s->over_under_result);
           $rv     = strtoupper(trim((string) ($s->rvng ?? '')));
         @endphp
         <tr>
@@ -252,7 +229,7 @@
             <td class="glm-pf">{{ $s->points_summary }}</td>
             <td>{{ $s->game_line }}</td>
             <td><span class="glm-role {{ $roleCls }}" style="padding:2px 5px;">{{ $role }}</span></td>
-            <td class="glm-ou"><span class="{{ $ouUnder ? 'u' : 'o' }}">{{ $s->over_under_result }}</span></td>
+            <td class="glm-ou"><span class="{{ $ouUnder ? 'u' : 'o' }}">{{ $ouDisp }}</span></td>
           @else
             <td colspan="4"><a class="glm-lock" href="{{ route('login') }}?redirect={{ urlencode(request()->url()) }}">🔒 members</a></td>
           @endauth

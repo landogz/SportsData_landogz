@@ -1,6 +1,6 @@
 @extends('layouts.default')
 
-@section('seo_title', 'Score Buzz')
+@section('seo_title', ($leagueLabel ?? 'CFB').' Score Buzz')
 
 @push('gt-head')
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,12 +94,88 @@
     #sbz-root .sbz-opt.is-sel{ background:var(--gt-accent,#b3123a); color:#fff; }
     #sbz-root .sbz-opt img{ width:22px; height:22px; flex:0 0 auto; object-fit:contain; }
     #sbz-root .sbz-team-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px 16px; }
+
+    /* Card view: a touch denser so more fit per row. */
+    #sbz-root .grid{ grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); }
+
+    /* Card / List view toggle (rides in the summary bar, right-aligned). */
+    #sbz-root .sbz-view{ margin-left:auto; display:inline-flex; background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    #sbz-root .vbtn{ appearance:none; border:0; background:none; cursor:pointer; font-family:inherit; font-weight:700; font-size:12px; color:var(--muted); padding:5px 11px; display:inline-flex; align-items:center; gap:5px; }
+    #sbz-root .vbtn+.vbtn{ border-left:1px solid var(--line); }
+    #sbz-root .vbtn.on{ background:var(--accent); color:#fff; }
+
+    /* List view: dense one-line ledger. */
+    #sbz-root .sbz-list{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface); }
+    #sbz-root .lhead,#sbz-root .lrow{ display:grid; grid-template-columns:72px minmax(0,1.9fr) 132px 120px 46px; align-items:center; gap:12px; padding:8px 14px; }
+    #sbz-root .lhead{ background:var(--surface-2); font-size:10px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--faint); }
+    #sbz-root .lhead span:last-child{ justify-self:end; }
+    #sbz-root .lrow{ border-top:1px solid var(--line); }
+    #sbz-root .lrow:hover{ background:var(--surface-2); }
+    #sbz-root .lconf{ display:flex; gap:3px; flex-wrap:wrap; }
+    #sbz-root .lconf .ldate{ flex:0 0 100%; margin-top:3px; font-size:10.5px; color:var(--faint); font-weight:600; font-variant-numeric:tabular-nums; }
+    #sbz-root .lmu{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+    #sbz-root .lt{ display:flex; align-items:center; gap:6px; min-width:0; }
+    #sbz-root .lt .tick{ width:7px; color:transparent; }
+    #sbz-root .lt.win .tick{ color:var(--accent); }
+    #sbz-root .lt .nm{ font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:16px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #sbz-root .lt.win .nm{ font-weight:700; color:var(--ink); }
+    #sbz-root .lt .t-fav{ flex:0 0 auto; }
+    #sbz-root .lt .sc{ margin-left:auto; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; color:var(--ink-2); font-variant-numeric:tabular-nums; padding-left:8px; }
+    #sbz-root .lt.win .sc{ color:var(--ink); }
+    #sbz-root .lats,#sbz-root .lou{ justify-self:start; }
+    #sbz-root .ltot{ justify-self:end; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:15px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    @media (max-width:640px){
+      #sbz-root .lhead,#sbz-root .lrow{ grid-template-columns:56px minmax(0,1.6fr) 112px 104px; }
+      #sbz-root .ltot,#sbz-root .lhead span:last-child{ display:none; }
+    }
+
+    /* List view — two columns side by side (collapses on narrow screens). */
+    #sbz-root .sbz-list-2col{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+    #sbz-root .sbz-list-2col .lhead,#sbz-root .sbz-list-2col .lrow{ grid-template-columns:54px minmax(0,1.4fr) 104px 100px 38px; gap:8px; padding:7px 11px; }
+    #sbz-root .sbz-list-2col .sbb-lrow{ grid-template-columns:minmax(66px,auto) minmax(0,1.3fr) 92px 100px 38px; gap:8px; padding:7px 10px; }
+    @media (max-width:820px){ #sbz-root .sbz-list-2col{ grid-template-columns:1fr; } }
+
+    /* Page title */
+    #sbz-root .sbz-title{ margin:2px 2px 16px; }
+    #sbz-root .sbz-title h1{ margin:0; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:34px; letter-spacing:.4px; color:var(--ink); line-height:1.05; }
+    #sbz-root .sbz-title h1::after{ content:""; display:block; width:46px; height:4px; margin-top:7px; background:var(--accent); border-radius:3px; }
+    #sbz-root .sbz-title p{ margin:9px 0 0; color:var(--muted); font-size:14px; }
+    @media (max-width:520px){ #sbz-root .sbz-title h1{ font-size:28px; } }
+
+    /* Team-board toggle: no auto margin (search already pushes right). */
+    #sbz-root .sbb-view{ margin-left:8px; }
+
+    /* Team Score Buzz — List view (mirrors the national list). */
+    #sbz-root .sbb-list{ border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface); }
+    #sbz-root .sbb-lrow{ display:grid; grid-template-columns:minmax(96px,auto) minmax(0,1.7fr) 100px 116px 44px; align-items:center; gap:10px; padding:7px 12px; border-top:1px solid var(--line); }
+    #sbz-root .sbb-lrow:first-child{ border-top:0; }
+    #sbz-root .sbb-lrow:hover{ background:var(--surface-2); }
+    #sbz-root .sbb-lconf{ display:flex; align-items:center; gap:7px; min-width:0; }
+    #sbz-root .sbb-ldate{ font-size:11px; color:var(--faint); font-weight:600; font-variant-numeric:tabular-nums; }
+    #sbz-root .sbb-lmu{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+    #sbz-root .sbb-lt{ display:flex; align-items:center; gap:6px; min-width:0; }
+    #sbz-root .sbb-lt .sbb-tick{ width:7px; color:transparent; font-weight:700; }
+    #sbz-root .sbb-lt.win .sbb-tick{ color:var(--accent); }
+    #sbz-root .sbb-lt .nm{ font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:15px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #sbz-root .sbb-lt.win .nm{ font-weight:700; color:var(--ink); }
+    #sbz-root .sbb-lt .sc{ margin-left:auto; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:16px; color:var(--ink-2); font-variant-numeric:tabular-nums; padding-left:8px; }
+    #sbz-root .sbb-lt.win .sc{ color:var(--ink); }
+    #sbz-root .sbb-ltot{ justify-self:end; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    @media (max-width:640px){
+      #sbz-root .sbb-lrow{ grid-template-columns:minmax(80px,auto) minmax(0,1.5fr) 92px 104px; }
+      #sbz-root .sbb-ltot{ display:none; }
+    }
 </style>
 @endpush
 
 @section('content')
 <div id="sbz-root" class="sbz-page">
 <div class="wrap">
+  @php $isNfl = ($sport ?? 'cfb') === 'nfl'; $confWord = $isNfl ? 'division' : 'conference'; @endphp
+  <header class="sbz-title">
+    <h1>{{ $leagueLabel ?? 'CFB' }} Score Buzz</h1>
+    <p>{{ $leagueLabel ?? 'CFB' }} 2026 finals — ATS, O/U and totals, by week or {{ $confWord }}.</p>
+  </header>
   <div class="board">
     <div class="board-head">
       <div class="scope-row" id="scopeRow" role="tablist" aria-label="Week">
@@ -108,7 +184,7 @@
         @empty
           <button class="scope on" role="tab" data-scope="byconf" aria-selected="true">All games</button>
         @endforelse
-        <button class="scope" role="tab" data-scope="byconf" aria-selected="false">By conf</button>
+        <button class="scope" role="tab" data-scope="byconf" aria-selected="false">{{ $isNfl ? 'By division' : 'By conf' }}</button>
         <label class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input id="search" class="search" type="search" placeholder="Team or date…" autocomplete="off" aria-label="Search by team or date">
@@ -119,14 +195,14 @@
     <div class="summary" id="summary"></div>
     <div class="body"><div id="board"></div></div>
   </div>
-  <p class="foot-note">Score Buzz — CFB 2026 season, live from score_buzz_series.@if($latestDate) Latest games {{ \Carbon\Carbon::parse($latestDate)->format('M j') }}.@endif</p>
+  <p class="foot-note">Score Buzz — {{ $leagueLabel ?? 'CFB' }} 2026 season, live from score_buzz_series.@if($latestDate) Latest games {{ \Carbon\Carbon::parse($latestDate)->format('M j') }}.@endif</p>
 </div>
 
   <section class="sbz-team" id="team-score-buzz" aria-label="Team Score Buzz">
     <div class="sbz-team-head">
       <h2>Team Score Buzz</h2>
       @php $sbCur = $sbTeams->firstWhere('team_id', $sbTeamId); @endphp
-      <div class="sbz-select" id="sbzTeamPicker" data-url="{{ url('score-buzz') }}">
+      <div class="sbz-select" id="sbzTeamPicker" data-url="{{ $boardUrl ?? url('score-buzz') }}">
         <button type="button" class="sbz-select-btn" aria-haspopup="listbox" aria-expanded="false">
           <img class="sbz-team-logo" src="{{ asset($sbCur->logo ?? 'img/football.png') }}" alt=""
                onerror="this.onerror=null;this.src='{{ asset('img/football.png') }}'">
@@ -156,6 +232,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             <input type="search" class="sbb-search" placeholder="Foe or date…" autocomplete="off" aria-label="Search by foe or date">
           </label>
+          <span class="sbz-view sbb-view" role="tablist" aria-label="View">
+            <button type="button" class="vbtn" data-view="card" role="tab">▦ Cards</button>
+            <button type="button" class="vbtn" data-view="list" role="tab">☰ List</button>
+          </span>
         </div>
         <div class="sbb-foes" role="tablist" aria-label="Opponent"></div>
         <div class="sbb-summary"></div>
@@ -169,12 +249,8 @@
 @section('pagescript')
 <script>
 const GAMES = @json($games);
-const CONFS = [
-  {code:"ALL",label:"All"},{code:"SEC",label:"SEC",color:"#8a1538"},{code:"Big Ten",label:"Big Ten",color:"#0b1f4d"},
-  {code:"Big 12",label:"Big 12",color:"#c8102e"},{code:"ACC",label:"ACC",color:"#013ca6"},{code:"MWC",label:"MWC",color:"#1f7a4d"},
-  {code:"AAC",label:"AAC",color:"#0088ce"},{code:"MAC",label:"MAC",color:"#b5651d"},{code:"Sun Belt",label:"Sun Belt",color:"#d2492a"},
-  {code:"C-USA",label:"C-USA",color:"#3d5a80"},{code:"Pac-10",label:"Pac-10",color:"#2d6a4f"},{code:"Ind",label:"Ind",color:"#4a4a4a"},
-];
+const CONFS = @json($confs);
+const CONF_WORD = @json($confWord ?? 'conference');   // "conference" (CFB) / "division" (NFL)
 const CONF_COLOR = Object.fromEntries(CONFS.filter(c=>c.color).map(c=>[c.code,c.color]));
 const CONF_ORDER = CONFS.filter(c=>c.code!=="ALL").map(c=>c.code);
 
@@ -185,6 +261,8 @@ const CURRENT_WEEK = @json($currentWeek);
 
 // Start on the active week tab ("This Week"), falling back to By conf.
 let scope = document.querySelector('.scope.on')?.dataset.scope || "byconf", conf="ALL", q="";
+// Card (compact) vs List (dense) — remembered per viewer.
+let view = (()=>{ try { return localStorage.getItem("sbzView")==="list" ? "list" : "card"; } catch(_) { return "card"; } })();
 function fmtLine(n){ if(n===null||n===undefined) return ""; return (n>0?"+":"")+n; }
 function fmtDate(d){ const [Y,M,D]=d.split("-"); return (+M)+"/"+(+D); }
 
@@ -222,11 +300,45 @@ function card(g){
     <div class="teams">${row(g.team,g.ts,teamWin,g.line)}${row(g.foe,g.fs,foeWin,foeLine)}</div>
     <div class="g-foot"><span class="pill"><span class="k">Total</span>${g.ts+g.fs}</span>${atsPill}${ouPill}</div></div>`;
 }
+// Dense one-line ledger row (List view).
+function listRow(g){
+  const teamWin=(g.su||"").toUpperCase()==="W", foeWin=(g.su||"").toUpperCase()==="L";
+  const foeLine=g.line===null?null:-g.line;
+  const badge=`<span class="conf-badge" style="background:${CONF_COLOR[g.teamConf]||'#4a4a4a'}">${g.teamConf}</span>`+
+    (g.foeConf&&g.foeConf!==g.teamConf?`<span class="conf-badge" style="background:${CONF_COLOR[g.foeConf]||'#4a4a4a'};opacity:.7">${g.foeConf}</span>`:"");
+  const lt=(name,score,win,line)=>`<div class="lt ${win?'win':''}"><span class="tick">▸</span><span class="nm">${name}</span>${(line!==null&&line!==0)?`<span class="t-fav">${fmtLine(line)}</span>`:''}<span class="sc">${score}</span></div>`;
+  const a=(g.ats||"").toUpperCase();
+  const atsPill = a==="W"?`<span class="pill good"><span class="k">ATS</span>${g.team} cover</span>`
+                : a==="L"?`<span class="pill bad"><span class="k">ATS</span>${g.team} no cover</span>`
+                : a?`<span class="pill push"><span class="k">ATS</span>Push</span>`:"";
+  const o=(g.ou||"").toUpperCase();
+  const ouPill = o==="O"?`<span class="pill good"><span class="k">O/U</span>${g.oul??''} Over</span>`
+               : o==="U"?`<span class="pill bad"><span class="k">O/U</span>${g.oul??''} Under</span>`
+               : o?`<span class="pill push"><span class="k">O/U</span>${g.oul??''} Push</span>`:"";
+  return `<div class="lrow"><div class="lconf">${badge}<span class="ldate">${fmtDate(g.date)}</span></div>`+
+    `<div class="lmu">${lt(g.team,g.ts,teamWin,g.line)}${lt(g.foe,g.fs,foeWin,foeLine)}</div>`+
+    `<div class="lats">${atsPill}</div><div class="lou">${ouPill}</div><div class="ltot">${g.ts+g.fs}</div></div>`;
+}
+function renderGames(games){
+  if(view==="list"){
+    const head=`<div class="lhead"><span>Conf</span><span>Matchup</span><span>ATS</span><span>O/U</span><span>Tot</span></div>`;
+    if(games.length<=1){ return `<div class="sbz-list">${head}${games.map(listRow).join("")}</div>`; }
+    const half=Math.ceil(games.length/2), c1=games.slice(0,half), c2=games.slice(half);
+    return `<div class="sbz-list-2col"><div class="sbz-list">${head}${c1.map(listRow).join("")}</div><div class="sbz-list">${head}${c2.map(listRow).join("")}</div></div>`;
+  }
+  return `<div class="grid">${games.map(card).join("")}</div>`;
+}
+function viewToggle(){
+  return `<span class="sbz-view" role="tablist" aria-label="View">`+
+    `<button type="button" class="vbtn ${view==="card"?"on":""}" data-view="card" role="tab" aria-selected="${view==="card"}">▦ Cards</button>`+
+    `<button type="button" class="vbtn ${view==="list"?"on":""}" data-view="list" role="tab" aria-selected="${view==="list"}">☰ List</button></span>`;
+}
 function render(){
   const list=current();
   const sum=document.getElementById("summary"), board=document.getElementById("board");
-  const scopeName=scope==="byconf"?"Season by conference":(document.querySelector('.scope.on')?.textContent.trim()||"This week");
-  sum.innerHTML=list.length?`<span class="count">${list.length} game${list.length!==1?'s':''}</span><span class="sep">•</span>${scopeName}${conf!=="ALL"?' <span class="sep">•</span> '+conf:''}`:`<span class="count">No games</span>`;
+  const scopeName=scope==="byconf"?("Season by "+CONF_WORD):(document.querySelector('.scope.on')?.textContent.trim()||"This week");
+  const info=list.length?`<span class="count">${list.length} game${list.length!==1?'s':''}</span><span class="sep">•</span>${scopeName}${conf!=="ALL"?' <span class="sep">•</span> '+conf:''}`:`<span class="count">No games</span>`;
+  sum.innerHTML=info+viewToggle();
   if(!list.length){board.innerHTML=`<div class="empty"><div class="big">Nothing on the board</div><div>No finals match this filter. Try “All”, another view, or clear the search.</div></div>`;return;}
   if(scope==="byconf"){
     let html="";
@@ -235,17 +347,21 @@ function render(){
       if(!gs.length) return;
       // de-dupe within a conference section
       const seen=new Set(); const uniq=gs.filter(g=>{const k=g.date+g.team+g.foe; if(seen.has(k))return false;seen.add(k);return true;});
-      html+=`<div class="group-head"><h3>${code}</h3><span class="gline"></span><span class="gcount">${uniq.length} game${uniq.length!==1?'s':''}</span></div><div class="grid">${uniq.map(card).join("")}</div>`;
+      html+=`<div class="group-head"><h3>${code}</h3><span class="gline"></span><span class="gcount">${uniq.length} game${uniq.length!==1?'s':''}</span></div>`+renderGames(uniq);
     });
     board.innerHTML=html;
   } else {
-    board.innerHTML=`<div class="grid">${list.map(card).join("")}</div>`;
+    board.innerHTML=renderGames(list);
   }
 }
 document.getElementById("scopeRow").addEventListener("click",e=>{const b=e.target.closest(".scope");if(!b)return;scope=b.dataset.scope;document.querySelectorAll(".scope").forEach(s=>{const on=s===b;s.classList.toggle("on",on);s.setAttribute("aria-selected",on);});render();});
 confRow.addEventListener("click",e=>{const b=e.target.closest(".conf");if(!b)return;conf=b.dataset.conf;document.querySelectorAll(".conf").forEach(s=>s.classList.toggle("on",s===b));render();});
 document.getElementById("search").addEventListener("input",e=>{q=e.target.value.trim();render();});
+// One Card/List toggle (in the national bar and on the team board) drives both.
+function syncViewBtns(){ document.querySelectorAll(".vbtn").forEach(function(x){ const on=x.dataset.view===view; x.classList.toggle("on",on); x.setAttribute("aria-selected",on); }); }
+document.addEventListener("click",function(e){ const b=e.target.closest(".vbtn"); if(!b) return; view=b.dataset.view; try{localStorage.setItem("sbzView",view);}catch(_){} render(); if(window.__sbbRenderAll){ window.__sbbRenderAll(); } syncViewBtns(); });
 render();
+syncViewBtns();
 
 /* ---- Per-team Score Buzz board (reused from the team cards) ---- */
 (function () {
@@ -307,6 +423,41 @@ render();
             foot+'</div>';
     }
 
+    // Dense one-line row for the List view (mirrors gameCard's data).
+    function sbbRow(g, teamName){
+        var up = !g.played;
+        var osuWin=(g.su||'').toUpperCase()==='W', foeWin=(g.su||'').toUpperCase()==='L';
+        var osuLine=(g.line===null||g.line==='')?null:+g.line;
+        var foeLine=osuLine===null?null:-osuLine;
+        function lt(name,score,win,line,showScore){
+            var fav=(line!==null&&line!==0)?'<span class="sbb-fav">'+fmtLine(line)+'</span>':'';
+            return '<div class="sbb-lt'+(win?' win':'')+'"><span class="sbb-tick">▸</span><span class="nm">'+esc(name)+'</span>'+fav+'<span class="sc">'+(showScore?score:'—')+'</span></div>';
+        }
+        var right;
+        if(up){
+            right='<div class="sbb-lats">'+(osuLine!==null&&osuLine!==0?'<span class="sbb-pill"><span class="k">Line</span>'+fmtLine(osuLine)+'</span>':'<span class="sbb-pill"><span class="k">Line</span>TBD</span>')+'</div>'+
+                  '<div class="sbb-lou">'+(g.oul?'<span class="sbb-pill"><span class="k">O/U</span>'+g.oul+'</span>':'')+'</div><div class="sbb-ltot">—</div>';
+        } else {
+            var a=(g.ats||'').toUpperCase();
+            var atsPill=a[0]==='W'?'<span class="sbb-pill good"><span class="k">ATS</span>Cover</span>':a[0]==='L'?'<span class="sbb-pill bad"><span class="k">ATS</span>No cover</span>':a?'<span class="sbb-pill push"><span class="k">ATS</span>Push</span>':'';
+            var o=(g.ou||'').toUpperCase();
+            var ouPill=o==='O'?'<span class="sbb-pill good"><span class="k">O/U</span>'+(g.oul||'')+' Over</span>':o==='U'?'<span class="sbb-pill bad"><span class="k">O/U</span>'+(g.oul||'')+' Under</span>':o?'<span class="sbb-pill push"><span class="k">O/U</span>'+(g.oul||'')+' Push</span>':'';
+            right='<div class="sbb-lats">'+atsPill+'</div><div class="sbb-lou">'+ouPill+'</div><div class="sbb-ltot">'+(g.ts+g.fs)+'</div>';
+        }
+        return '<div class="sbb-lrow'+(up?' up':'')+'"><div class="sbb-lconf"><span class="sbb-badge">'+esc(disp(g.foe))+'</span><span class="sbb-ldate">'+fmtMdy(g.date)+'</span></div>'+
+            '<div class="sbb-lmu">'+lt(teamName,g.ts,osuWin,osuLine,!up)+lt(disp(g.foe),g.fs,foeWin,foeLine,!up)+'</div>'+right+'</div>';
+    }
+    // Card grid or dense list, per the shared board view.
+    function sbbCards(arr, teamName){
+        if (typeof view!=='undefined' && view==='list'){
+            if (arr.length<=1) return '<div class="sbb-list">'+arr.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>';
+            var half=Math.ceil(arr.length/2), c1=arr.slice(0,half), c2=arr.slice(half);
+            return '<div class="sbz-list-2col"><div class="sbb-list">'+c1.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>'+
+                   '<div class="sbb-list">'+c2.map(function(g){return sbbRow(g,teamName);}).join('')+'</div></div>';
+        }
+        return '<div class="sbb-grid">'+arr.map(function(g){return gameCard(g,teamName);}).join('')+'</div>';
+    }
+
     function renderSbb(root){
         var s = STATE.get(root);
         var team = s.team;
@@ -345,11 +496,11 @@ render();
                 var m = s.foeMeta[f];
                 html += '<div class="sbb-ghead"><h4>'+esc(disp(f))+'</h4><span class="ln"></span>'+
                     '<span class="rc">SU '+rec(m.w,m.l,m.t)+' · ATS '+rec(m.aw,m.al,m.at)+' · O/U '+rec(m.ov,m.un,m.op)+'</span></div>'+
-                    '<div class="sbb-grid">'+gs.map(function(g){return gameCard(g,team);}).join('')+'</div>';
+                    sbbCards(gs, team);
             });
             body.innerHTML = html;
         } else {
-            body.innerHTML = '<div class="sbb-grid">'+list.map(function(g){return gameCard(g,team);}).join('')+'</div>';
+            body.innerHTML = sbbCards(list, team);
         }
     }
 
@@ -408,6 +559,9 @@ render();
         var root = inp.closest('.sbb'); if(!root) return; initBoard(root);
         STATE.get(root).q = inp.value.trim(); renderSbb(root);
     });
+
+    // Let the shared Card/List toggle re-render every team board too.
+    window.__sbbRenderAll = function(){ STATE.forEach(function(_, root){ renderSbb(root); }); };
 })();
 
 /* Team picker: custom dropdown with logos (native select can't show images) */
@@ -425,7 +579,8 @@ render();
     });
     picker.querySelectorAll('.sbz-opt').forEach(function(opt){
         opt.addEventListener('click', function(){
-            window.location.href = base + '?team=' + encodeURIComponent(opt.getAttribute('data-team')) + '#team-score-buzz';
+            var sep = base.indexOf('?') >= 0 ? '&' : '?';
+            window.location.href = base + sep + 'team=' + encodeURIComponent(opt.getAttribute('data-team')) + '#team-score-buzz';
         });
     });
     document.addEventListener('click', function(e){ if(!picker.contains(e.target)) close(); });
