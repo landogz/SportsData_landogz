@@ -13,6 +13,11 @@ use Illuminate\Support\Facades\DB;
  */
 class NflDivisionScoreboardService
 {
+    // The strip shows only the latest slate, not the whole season: results
+    // from the trailing window, plus live/today games and the week on deck.
+    public const RECENT_DAYS_BACK = 14;
+    public const RECENT_DAYS_AHEAD = 7;
+
     public function __construct(
         private readonly ScoreboardResultGrader $grader,
         private readonly NflHelmetService $helmets
@@ -266,6 +271,8 @@ class NflDivisionScoreboardService
             ];
         }
 
+        $tiles = $this->recentTiles($tiles);
+
         usort($tiles, static function (array $a, array $b): int {
             $rank = static function (array $t): int {
                 return match ($t['status']) {
@@ -284,6 +291,31 @@ class NflDivisionScoreboardService
         });
 
         return $tiles;
+    }
+
+    /**
+     * Trim the season-long pool to the current slate: live/today games are
+     * always kept; everything else must fall inside the trailing results
+     * window or the short upcoming window. Keeps the strip (and its pager)
+     * on the latest ~2 weeks instead of the whole schedule.
+     *
+     * @param  list<array<string, mixed>>  $tiles
+     * @return list<array<string, mixed>>
+     */
+    private function recentTiles(array $tiles): array
+    {
+        $today = \Carbon\Carbon::parse($this->activeGameDate(), 'America/New_York');
+        $from = $today->copy()->subDays(self::RECENT_DAYS_BACK)->toDateString();
+        $to = $today->copy()->addDays(self::RECENT_DAYS_AHEAD)->toDateString();
+
+        return array_values(array_filter($tiles, static function (array $t) use ($from, $to): bool {
+            if (in_array($t['status'] ?? '', ['live', 'gameday'], true)) {
+                return true;
+            }
+            $d = (string) ($t['game_date'] ?? '');
+
+            return $d !== '' && $d >= $from && $d <= $to;
+        }));
     }
 
     /**
