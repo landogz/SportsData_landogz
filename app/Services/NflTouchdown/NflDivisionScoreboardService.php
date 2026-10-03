@@ -13,10 +13,10 @@ use Illuminate\Support\Facades\DB;
  */
 class NflDivisionScoreboardService
 {
-    // The strip shows only the latest slate, not the whole season: results
-    // from the trailing window, plus live/today games and the week on deck.
+    // The strip is a results view (HT / FNL / ATS): it shows games that have
+    // scores — finals from the trailing window plus anything live right now —
+    // not future or pre-kickoff games that would render as blank cards.
     public const RECENT_DAYS_BACK = 14;
-    public const RECENT_DAYS_AHEAD = 7;
 
     public function __construct(
         private readonly ScoreboardResultGrader $grader,
@@ -294,27 +294,36 @@ class NflDivisionScoreboardService
     }
 
     /**
-     * Trim the season-long pool to the current slate: live/today games are
-     * always kept; everything else must fall inside the trailing results
-     * window or the short upcoming window. Keeps the strip (and its pager)
-     * on the latest ~2 weeks instead of the whole schedule.
+     * Keep only games that actually have scores: anything live right now, and
+     * finals from the trailing window. Upcoming and pre-kickoff (gameday, no
+     * score yet) tiles are dropped so the results strip never shows a blank
+     * card, and the pager stays on the latest ~2 weeks of finals.
      *
      * @param  list<array<string, mixed>>  $tiles
      * @return list<array<string, mixed>>
      */
     private function recentTiles(array $tiles): array
     {
-        $today = \Carbon\Carbon::parse($this->activeGameDate(), 'America/New_York');
-        $from = $today->copy()->subDays(self::RECENT_DAYS_BACK)->toDateString();
-        $to = $today->copy()->addDays(self::RECENT_DAYS_AHEAD)->toDateString();
+        $from = \Carbon\Carbon::parse($this->activeGameDate(), 'America/New_York')
+            ->subDays(self::RECENT_DAYS_BACK)->toDateString();
 
-        return array_values(array_filter($tiles, static function (array $t) use ($from, $to): bool {
-            if (in_array($t['status'] ?? '', ['live', 'gameday'], true)) {
-                return true;
+        return array_values(array_filter($tiles, static function (array $t) use ($from): bool {
+            $status = $t['status'] ?? '';
+            if ($status === 'live') {
+                return true;              // in progress now — has a score
+            }
+            if ($status !== 'final') {
+                return false;             // upcoming / pre-kickoff — no score yet
+            }
+            // Some finals carry only a winner (su) with no box score; those
+            // would still render as blank cards, so require an actual score.
+            $hasScore = (string) ($t['away_score'] ?? '') !== '' || (string) ($t['home_score'] ?? '') !== '';
+            if (! $hasScore) {
+                return false;
             }
             $d = (string) ($t['game_date'] ?? '');
 
-            return $d !== '' && $d >= $from && $d <= $to;
+            return $d === '' || $d >= $from;   // finals within the last ~2 weeks
         }));
     }
 
