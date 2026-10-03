@@ -1,19 +1,6 @@
-{{-- Bottom row — matches Morning Card mockup --}}
+{{-- Middle-left stack: Yesterday Tickets + Purchase Special --}}
 @php
-  $footer = $footer ?? [];
-  $footerPeriod = $footerPeriod ?? 'yday';
-  $flexNote = $P['flex_note'] ?? 'Think of this like a Flex Box what we are selling maybe this is the product - after auth';
-  $daypart = $P['daypart'] ?? [];
-  $daypartCurrent = $daypart['current'] ?? ['key' => 'morning', 'label' => 'Morning Review'];
-  $daypartNext = $daypart['next'] ?? ['key' => 'afternoon', 'label' => 'Afternoon'];
-  $startsAtMs = (int) ($daypart['starts_at_ms'] ?? 0);
-  $daypartImage = (string) ($daypartCurrent['image'] ?? ($P['skyline'] ?? 'img/romper-marquee/skyline-morning.jpg'));
-  $daypartBgUrl = asset(ltrim($daypartImage, '/'));
-  $daypartKey = (string) ($daypartCurrent['key'] ?? ($P['mood'] ?? 'morning'));
-  $isAfternoon = $daypartKey === 'afternoon';
-  $wins = (string) ($footer['wins'] ?? '4');
-  $losses = (string) ($footer['losses'] ?? '1');
-  $profit = (string) ($footer['profit'] ?? ($footer['units'] ?? '+375'));
+  $P = $P ?? [];
   $purchase = $P['purchase_special'] ?? [];
   $purchaseTitle = (string) ($purchase['title'] ?? 'Purchase Special');
   $purchaseProduct = (string) ($purchase['product'] ?? 'Marquee');
@@ -21,7 +8,7 @@
   $purchaseSteps = $purchase['steps'] ?? [1, 2, 3, 4];
 @endphp
 
-<div class="rm-footer">
+<div class="rm-mid-left">
   <section class="rm-foot-card rm-foot-sdx" aria-label="SDXperts report card" data-rm-foot-stats>
     <div class="rm-sdx-tabs" role="tablist" aria-label="Results period">
       <button type="button" class="rm-sdx-tab is-active" data-rm-foot-period="yday" role="tab" aria-selected="true">Yesterday Tickets</button>
@@ -38,100 +25,22 @@
     </div>
   </section>
 
-  @if($isAfternoon)
-    <section class="rm-foot-card rm-foot-flex rm-foot-purchase" aria-label="Purchase Special">
-      <div class="rm-purchase">
-        <div class="rm-purchase-steps" aria-hidden="true">
-          @foreach($purchaseSteps as $step)
-            <span>{{ $step }}</span>
+  <section class="rm-foot-card rm-foot-flex rm-foot-purchase" aria-label="Purchase Special">
+    <div class="rm-purchase">
+      <div class="rm-purchase-steps" aria-hidden="true">
+        @foreach($purchaseSteps as $step)
+          <span>{{ $step }}</span>
+        @endforeach
+      </div>
+      <div class="rm-purchase-copy">
+        <div class="rm-purchase-title">{{ $purchaseTitle }}</div>
+        <div class="rm-purchase-product">{{ $purchaseProduct }}</div>
+        <div class="rm-purchase-prices">
+          @foreach($purchasePrices as $price)
+            <div>{{ $price }}</div>
           @endforeach
         </div>
-        <div class="rm-purchase-copy">
-          <div class="rm-purchase-title">{{ $purchaseTitle }}</div>
-          <div class="rm-purchase-product">{{ $purchaseProduct }}</div>
-          <div class="rm-purchase-prices">
-            @foreach($purchasePrices as $price)
-              <div>{{ $price }}</div>
-            @endforeach
-          </div>
-        </div>
       </div>
-    </section>
-  @else
-    <section class="rm-foot-card rm-foot-flex" aria-label="Product flex note">
-      <p class="rm-foot-note">{{ $flexNote }}</p>
-    </section>
-  @endif
-
-  @if($isAfternoon)
-    <section class="rm-foot-card rm-foot-mix rm-foot-records" aria-label="Records win loss">
-      <div class="rm-records">
-        <div class="rm-records-brand">
-          Sports <span class="rm-records-data">Data</span> <em class="rm-records-marquee">Marquee</em>
-          <span class="rm-records-dot">·</span> SDXperts
-        </div>
-        <div class="rm-records-body">
-          <div class="rm-records-side">
-            <span class="{{ $footerPeriod === 'yday' ? 'is-active' : '' }}">Y'Day</span>
-            <span class="{{ $footerPeriod === 'last7' ? 'is-active' : '' }}">Last 7</span>
-          </div>
-          <div class="rm-records-board">
-            <div class="rm-records-wl">
-              <div class="rm-records-cell">
-                <div class="rm-records-h">Wins</div>
-                <div class="rm-records-v">{{ $wins }}</div>
-              </div>
-              <div class="rm-records-cell">
-                <div class="rm-records-h">Loss</div>
-                <div class="rm-records-v">{{ $losses }}</div>
-              </div>
-            </div>
-            <div class="rm-records-profit">
-              <span class="rm-records-profit-k">Profit</span>
-              <span class="rm-records-profit-v">{{ $profit }}</span>
-            </div>
-          </div>
-          <div class="rm-records-side">
-            <span class="{{ $footerPeriod === 'last30' ? 'is-active' : '' }}">Last 30</span>
-            <span class="{{ $footerPeriod === 'months' ? 'is-active' : '' }}">Months</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  @else
-    <section
-      class="rm-foot-card rm-foot-mix"
-      aria-label="Daypart countdown"
-      data-rm-starts-at="{{ $startsAtMs }}"
-      style="--rm-daypart-bg: url('{{ $daypartBgUrl }}');"
-    >
-      <div class="rm-daypart">
-        <div class="rm-countdown" role="timer" aria-live="polite">
-          <div class="rm-countdown-label">
-            <span class="rm-countdown-kicker">Starting On</span>
-            <span class="rm-countdown-next">{{ $daypartNext['label'] ?? 'Next' }}</span>
-            <span class="rm-countdown-arrow" aria-hidden="true">➜</span>
-          </div>
-          <div class="rm-countdown-grid">
-            <div class="rm-countdown-unit">
-              <span class="rm-countdown-val" data-rm-unit="days">0</span>
-              <span class="rm-countdown-lab">Days</span>
-            </div>
-            <div class="rm-countdown-unit">
-              <span class="rm-countdown-val" data-rm-unit="hours">00</span>
-              <span class="rm-countdown-lab">Hours</span>
-            </div>
-            <div class="rm-countdown-unit">
-              <span class="rm-countdown-val" data-rm-unit="minutes">00</span>
-              <span class="rm-countdown-lab">Minutes</span>
-            </div>
-            <div class="rm-countdown-unit">
-              <span class="rm-countdown-val" data-rm-unit="seconds">00</span>
-              <span class="rm-countdown-lab">Seconds</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  @endif
+    </div>
+  </section>
 </div>
