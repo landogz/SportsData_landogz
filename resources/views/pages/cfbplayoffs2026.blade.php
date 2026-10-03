@@ -2698,8 +2698,10 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             if (! fresh) { return; }
 
             // The card's own <script> blocks defined their toggle function on
-            // first load and are already global.
-            fresh.querySelectorAll('script').forEach(s => s.remove());
+            // first load and are already global. Keep JSON data islands though
+            // (the Score Buzz board's .sbb-data) — stripping them leaves the
+            // re-initialized board with no games to render.
+            fresh.querySelectorAll('script:not([type="application/json"])').forEach(s => s.remove());
 
             if (fresh.innerHTML === mine.innerHTML) { return; }
 
@@ -2720,6 +2722,9 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             (tabs[tab] || tabs[0])?.click();
 
             restorePanel(mine, gtKey);
+            // The Score Buzz board renders its body client-side; the fresh
+            // markup arrives empty, so re-init the boards in this swapped card.
+            if (window.__gtSbbInit) { window.__gtSbbInit(mine); }
             // Resting colours first: the flash direction is chosen by which
             // of the two a cell is wearing.
             markScoreState(mine);

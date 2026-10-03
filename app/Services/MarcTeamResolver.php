@@ -50,6 +50,11 @@ class MarcTeamResolver
         'ZGRAMBLING ST' => 263,
         'ZC CONNECTICUT ST' => 212,   // Central Conn.
         'ZE TEXAS A&M' => 29650,      // Texas A&M Commerce, renamed East Texas A&M
+        // The teams table abbreviates these, so the spelling rules miss them:
+        // "Ga Tech", "Miami Fla", "Western Ky".
+        'GEORGIA TECH' => 37,
+        'MIAMI FLA' => 65,
+        'W KENTUCKY' => 175,
     ];
 
     /** @var array<string,int>|null */
@@ -83,16 +88,42 @@ class MarcTeamResolver
         }
 
         $index = [];
-        foreach (DB::table('teams')->select('team_id', 'team_name')->get() as $team) {
+        // This resolver only ever maps Marc's CFB export, so CFB (league 2)
+        // must win a name shared across sports — otherwise crossover cities
+        // (Washington, Tennessee, Houston) resolve to the lower NFL team_id
+        // and those games land on the wrong team. Order league 2 first so it
+        // claims the key; FCS/other-league names with no CFB twin still index.
+        foreach (DB::table('teams')->select('team_id', 'team_name')
+            ->orderByRaw('(league_id = 2) DESC')
+            ->get() as $team) {
             // The table holds rows with a null name.
-            $k = self::key(self::normalise((string) ($team->team_name ?? '')));
-            // First id wins: the table holds duplicates across sports.
-            if ($k !== '' && ! isset($index[$k])) {
-                $index[$k] = (int) $team->team_id;
+            $norm = self::normalise((string) ($team->team_name ?? ''));
+            $id = (int) $team->team_id;
+            // First id wins: the table holds duplicates across sports, and the
+            // league-2-first ordering means a CFB team claims the key.
+            self::put($index, self::key($norm), $id);
+            // The teams table suffixes some CFB names with " U" (Tennessee U,
+            // Pittsburgh U) while Marc's file uses the bare city; index that
+            // form too so "Tennessee" reaches CFB (110) and not NFL (27).
+            $bare = preg_replace('/\s+U$/', '', $norm);
+            if ($bare !== $norm) {
+                self::put($index, self::key($bare), $id);
             }
         }
 
         return self::$index = $index;
+    }
+
+    /**
+     * Register a name key the first time it is seen (first id wins).
+     *
+     * @param  array<string,int>  $index
+     */
+    private static function put(array &$index, string $key, int $id): void
+    {
+        if ($key !== '' && ! isset($index[$key])) {
+            $index[$key] = $id;
+        }
     }
 
     private static function normalise(string $s): string

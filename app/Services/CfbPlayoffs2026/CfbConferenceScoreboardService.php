@@ -17,6 +17,11 @@ class CfbConferenceScoreboardService
 {
     public const CHUNK_SIZE = 4;
 
+    // The strip is a results view (HT / FNL / ATS): it shows games that have
+    // scores — finals from the trailing window plus anything live right now —
+    // not future or pre-kickoff games that would render as blank cards.
+    public const RECENT_DAYS_BACK = 14;
+
     public function __construct(
         private readonly CfbConferenceRepository $conferences,
         private readonly CfbTop24Service $top24,
@@ -257,9 +262,22 @@ class CfbConferenceScoreboardService
 
             $awayScore = $this->cleanScore($r->away_score ?? null);
             $homeScore = $this->cleanScore($r->home_score ?? null);
+            // Fallback for graded finals whose box score never linked from the
+            // scores table: the final still lives in ue.pf_pa (self PF-PA), so
+            // derive the FNL from it instead of dropping the game as blank.
+            if ($awayScore === '' && $homeScore === '' && trim((string) ($r->su ?? '')) !== '') {
+                [$pf, $pa] = $this->splitPfPa((string) ($r->pf_pa ?? ''));
+                if ($pf !== '' || $pa !== '') {
+                    $homeScore = $isHome ? $pf : $pa;
+                    $awayScore = $isHome ? $pa : $pf;
+                }
+            }
             $period = trim((string) ($r->score_period ?? ''));
             $hasScore = $awayScore !== '' || $homeScore !== '';
-            $isFinal = strcasecmp($period, 'FINAL') === 0;
+            // A graded game (su set) with a score is final even when the box
+            // score carries no FINAL period — e.g. the pf_pa-derived fallback.
+            $suSet = trim((string) ($r->su ?? '')) !== '';
+            $isFinal = strcasecmp($period, 'FINAL') === 0 || ($suSet && $hasScore);
             $isLive = $hasScore && ! $isFinal;
 
             $ht = $this->halfScores((string) ($r->period_summary ?? ''));
@@ -321,6 +339,8 @@ class CfbConferenceScoreboardService
             ];
         }
 
+        $tiles = $this->recentTiles($tiles);
+
         usort($tiles, static function (array $a, array $b): int {
             $rank = static function (array $t): int {
                 return match ($t['status']) {
@@ -339,6 +359,40 @@ class CfbConferenceScoreboardService
         });
 
         return $tiles;
+    }
+
+    /**
+     * Keep only games that actually have scores: anything live right now, and
+     * finals from the trailing window. Upcoming and pre-kickoff (gameday, no
+     * score yet) tiles are dropped so the results strip never shows a blank
+     * card, and the pager stays on the latest ~2 weeks of finals.
+     *
+     * @param  list<array<string, mixed>>  $tiles
+     * @return list<array<string, mixed>>
+     */
+    private function recentTiles(array $tiles): array
+    {
+        $from = \Carbon\Carbon::parse($this->activeGameDate(), 'America/New_York')
+            ->subDays(self::RECENT_DAYS_BACK)->toDateString();
+
+        return array_values(array_filter($tiles, static function (array $t) use ($from): bool {
+            $status = $t['status'] ?? '';
+            if ($status === 'live') {
+                return true;              // in progress now — has a score
+            }
+            if ($status !== 'final') {
+                return false;             // upcoming / pre-kickoff — no score yet
+            }
+            // Some finals carry only a winner (su) with no box score; those
+            // would still render as blank cards, so require an actual score.
+            $hasScore = (string) ($t['away_score'] ?? '') !== '' || (string) ($t['home_score'] ?? '') !== '';
+            if (! $hasScore) {
+                return false;
+            }
+            $d = (string) ($t['game_date'] ?? '');
+
+            return $d === '' || $d >= $from;   // finals within the last ~2 weeks
+        }));
     }
 
     /**
@@ -423,6 +477,25 @@ class CfbConferenceScoreboardService
         }
 
         return $v;
+    }
+
+    /**
+     * Split a "PF-PA" string (e.g. "29-22") into [pf, pa], both digit strings
+     * or '' when the value isn't a clean two-number score.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function splitPfPa(string $s): array
+    {
+        $s = trim($s);
+        if ($s === '' || ! str_contains($s, '-')) {
+            return ['', ''];
+        }
+        [$pf, $pa] = array_pad(explode('-', $s, 2), 2, '');
+        $pf = trim($pf);
+        $pa = trim($pa);
+
+        return [ctype_digit($pf) ? $pf : '', ctype_digit($pa) ? $pa : ''];
     }
 
     private function activeGameDate(): string
