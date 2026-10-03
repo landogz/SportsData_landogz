@@ -50,6 +50,11 @@ class MarcTeamResolver
         'ZGRAMBLING ST' => 263,
         'ZC CONNECTICUT ST' => 212,   // Central Conn.
         'ZE TEXAS A&M' => 29650,      // Texas A&M Commerce, renamed East Texas A&M
+        // The teams table abbreviates these, so the spelling rules miss them:
+        // "Ga Tech", "Miami Fla", "Western Ky".
+        'GEORGIA TECH' => 37,
+        'MIAMI FLA' => 65,
+        'W KENTUCKY' => 175,
     ];
 
     /** @var array<string,int>|null */
