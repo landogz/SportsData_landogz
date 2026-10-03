@@ -207,9 +207,22 @@ class NflDivisionScoreboardService
 
             $awayScore = $this->cleanScore($r->away_score ?? null);
             $homeScore = $this->cleanScore($r->home_score ?? null);
+            // Fallback for graded finals whose box score never linked from the
+            // scores table: the final still lives in ue.pf_pa (self PF-PA), so
+            // derive the FNL from it instead of dropping the game as blank.
+            if ($awayScore === '' && $homeScore === '' && trim((string) ($r->su ?? '')) !== '') {
+                [$pf, $pa] = $this->splitPfPa((string) ($r->pf_pa ?? ''));
+                if ($pf !== '' || $pa !== '') {
+                    $homeScore = $isHome ? $pf : $pa;
+                    $awayScore = $isHome ? $pa : $pf;
+                }
+            }
             $period = trim((string) ($r->score_period ?? ''));
             $hasScore = $awayScore !== '' || $homeScore !== '';
-            $isFinal = strcasecmp($period, 'FINAL') === 0;
+            // A graded game (su set) with a score is final even when the box
+            // score carries no FINAL period — e.g. the pf_pa-derived fallback.
+            $suSet = trim((string) ($r->su ?? '')) !== '';
+            $isFinal = strcasecmp($period, 'FINAL') === 0 || ($suSet && $hasScore);
             $isLive = $hasScore && ! $isFinal;
 
             $ht = $this->halfScores((string) ($r->period_summary ?? ''));
@@ -408,6 +421,25 @@ class NflDivisionScoreboardService
         }
 
         return $v;
+    }
+
+    /**
+     * Split a "PF-PA" string (e.g. "29-22") into [pf, pa], both digit strings
+     * or '' when the value isn't a clean two-number score.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function splitPfPa(string $s): array
+    {
+        $s = trim($s);
+        if ($s === '' || ! str_contains($s, '-')) {
+            return ['', ''];
+        }
+        [$pf, $pa] = array_pad(explode('-', $s, 2), 2, '');
+        $pf = trim($pf);
+        $pa = trim($pa);
+
+        return [ctype_digit($pf) ? $pf : '', ctype_digit($pa) ? $pa : ''];
     }
 
     private function activeGameDate(): string
