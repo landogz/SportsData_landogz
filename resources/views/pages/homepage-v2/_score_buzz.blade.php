@@ -31,6 +31,23 @@
   body.homepage-v2 .hv2-buzz .container{position:relative;z-index:1;}
   body.homepage-v2 .hv2-buzz-head{text-align:center;margin-bottom:2rem;}
   body.homepage-v2 .hv2-buzz-head .sub-title{color:var(--sbz-accent)!important;}
+  /* "The <sports> Pulse" — the sport balls stand in for the word "Slate". */
+  body.homepage-v2 .hv2-buzz-head .title{display:inline-flex;align-items:center;justify-content:center;
+    flex-wrap:wrap;gap:.12em;line-height:1.1;}
+  body.homepage-v2 .sbz-balls{display:inline-flex;align-items:center;gap:.02em;margin:0 .22em;
+    line-height:1;vertical-align:middle;}
+  body.homepage-v2 .sbz-balls span{width:1.05em;height:1.05em;line-height:1;display:inline-block;
+    filter:drop-shadow(0 4px 6px rgba(14,21,40,.22));}
+  body.homepage-v2 .sbz-balls svg{display:block;width:100%;height:100%;}
+  body.homepage-v2 .sbz-balls span:nth-child(1){transform:rotate(-14deg) translateY(.03em);}
+  body.homepage-v2 .sbz-balls span:nth-child(2){transform:translateY(-.08em) scale(1.12);z-index:1;}
+  body.homepage-v2 .sbz-balls span:nth-child(3){transform:rotate(12deg) translateY(.03em);}
+  @media (prefers-reduced-motion:no-preference){
+    body.homepage-v2 .sbz-balls span{transition:transform .25s ease;}
+    body.homepage-v2 .hv2-buzz-head:hover .sbz-balls span:nth-child(1){transform:rotate(-20deg) translateY(0);}
+    body.homepage-v2 .hv2-buzz-head:hover .sbz-balls span:nth-child(2){transform:translateY(-.14em) scale(1.16);}
+    body.homepage-v2 .hv2-buzz-head:hover .sbz-balls span:nth-child(3){transform:rotate(18deg) translateY(0);}
+  }
   body.homepage-v2 .hv2-buzz-lead{margin:.75rem auto 0;max-width:36rem;color:var(--sbz-muted);font-size:.95rem;line-height:1.5;}
 
   /* Pulse panel */
@@ -117,7 +134,11 @@
   <div class="container">
     <div class="section-title hv2-buzz-head">
       <h3 class="sub-title">Score Buzz</h3>
-      <h2 class="title" id="hv2-buzz-title">The Slate Pulse</h2>
+      <h2 class="title" id="hv2-buzz-title">The <span class="sbz-balls" role="img" aria-label="sports">
+        <span aria-hidden="true"><svg viewBox="0 0 44 30"><ellipse cx="22" cy="15" rx="20" ry="12.5" fill="#7c4327"/><ellipse cx="22" cy="15" rx="20" ry="12.5" fill="none" stroke="#5c3017" stroke-width="2"/><path d="M8 15H36" stroke="#f5ecdb" stroke-width="2.4" stroke-linecap="round"/><g stroke="#f5ecdb" stroke-width="2" stroke-linecap="round"><path d="M15 11.5v7"/><path d="M19 10.5v9"/><path d="M23 10.5v9"/><path d="M27 11.5v7"/></g><path d="M6.5 10.5Q4.5 15 6.5 19.5" stroke="#f5ecdb" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M37.5 10.5Q39.5 15 37.5 19.5" stroke="#f5ecdb" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <span aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#e3772b"/><g stroke="#1c1c1c" stroke-width="1.6" fill="none"><circle cx="17" cy="17" r="16"/><path d="M1 17h32"/><path d="M17 1v32"/><path d="M5 5Q17 17 5 29"/><path d="M29 5Q17 17 29 29"/></g></svg></span>
+        <span aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#fbfaf4" stroke="#d9d4c5" stroke-width="1.2"/><path d="M8 4.5Q14 17 8 29.5" stroke="#d93a3a" stroke-width="1.8" fill="none"/><path d="M26 4.5Q20 17 26 29.5" stroke="#d93a3a" stroke-width="1.8" fill="none"/><g stroke="#d93a3a" stroke-width="1.1" stroke-linecap="round"><path d="M9.5 8l2 .6M9 12l2.2.4M9 16l2.2 0M9 20l2.2-.4M9.5 24l2-.6"/><path d="M24.5 8l-2 .6M25 12l-2.2.4M25 16l-2.2 0M25 20l-2.2-.4M24.5 24l-2-.6"/></g></svg></span>
+      </span> Pulse</h2>
       <p class="hv2-buzz-lead">How the board is running — favorites against the spread and the over/under lean, live from the Score Buzz feed.</p>
     </div>
 

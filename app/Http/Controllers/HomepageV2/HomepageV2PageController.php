@@ -42,14 +42,27 @@ class HomepageV2PageController extends Controller
             'formattedRecordDate' => $spotlight['formattedRecordDate'],
             'dateString' => $spotlight['dateString'],
             'scoreBuzz' => $this->scoreBuzzBlock(),
-            'heroJumbotronUrl' => $heroJumbotron !== ''
-                ? asset('storage/' . ltrim($heroJumbotron, '/'))
-                : asset('img/homepage-v2/jumbotron-underside.jpg'),
-            'heroScoreboardLogoUrl' => $heroScoreboardLogo !== ''
-                ? asset('storage/' . ltrim($heroScoreboardLogo, '/'))
-                : asset('img/SportsData_NFL.png'),
+            'heroJumbotronUrl' => $this->heroImage($heroJumbotron, 'img/homepage-v2/jumbotron-underside.jpg'),
+            'heroScoreboardLogoUrl' => $this->heroImage($heroScoreboardLogo, 'img/SportsData_NFL.png'),
             'heroScoreboardLogoPosition' => $heroScoreboardLogoPosition,
         ]);
+    }
+
+    /**
+     * Resolve a hero image: the admin-uploaded file under storage when it
+     * actually exists on disk, otherwise the bundled default. A home_settings
+     * value can point at an upload that never reached this environment (a DB
+     * dump without its storage files), which would otherwise render broken.
+     */
+    private function heroImage(string $setting, string $default): string
+    {
+        $setting = ltrim($setting, '/');
+
+        if ($setting !== '' && is_file(storage_path('app/public/' . $setting))) {
+            return asset('storage/' . $setting);
+        }
+
+        return asset($default);
     }
 
     /**

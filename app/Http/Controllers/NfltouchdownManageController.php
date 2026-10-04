@@ -1254,6 +1254,13 @@ $teamStats[$teamName] = $baseQuery
         $nflDivScoreboards = app(\App\Services\NflTouchdown\NflDivisionScoreboardService::class)
             ->chunksByDivision('2026');
 
+        // Score Buzz — per-team series for league 1, keyed by team_id;
+        // _game_tabs picks its own team's rows out of it, like $liveOdds.
+        $scoreBuzz = \App\Models\ScoreBuzzSeries::where('league', 1)
+            ->orderBy('foe_name')->orderBy('game_date')
+            ->get()
+            ->groupBy('team_id');
+
         return view('pages.nfltouchdown2026', compact(
             'fourcorewinCount',
             'weatherData',
@@ -1271,7 +1278,8 @@ $teamStats[$teamName] = $baseQuery
             'quarterHeaders',
             'backpageData',
             'otTallies',
-            'nflDivScoreboards'
+            'nflDivScoreboards',
+            'scoreBuzz'
         ));
     }
 
