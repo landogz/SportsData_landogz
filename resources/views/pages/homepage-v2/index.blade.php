@@ -57,7 +57,7 @@
         <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
             <div class="offcanvas-header">
             <a class='offcanvas-logo' href="{{ url('homepage_v2') }}">
-                <img src="{{ asset('img/SportsData_NFL.png') }}" alt="" srcset="#">
+                <img src="{{ asset('img/SportsData_NFL.png') }}" alt="">
             </a>
               <button type="button" class="btn-offcanvas-reset text-reset" data-bs-dismiss="offcanvas" aria-label="Close">
                 <i class="fa-solid fa-xmark"></i>
@@ -108,9 +108,9 @@
                     <div class="col-xl-4 col-lg-4 col-md-4 col-12 hv2-hero-visual">
                         <div class="hv2-hero-visual-stack">
                             <div class="part-img hv2-hero__visual">
-                                <img src="{{ $heroJumbotronUrl ?? asset('img/homepage-v2/jumbotron-underside.jpg') }}" alt="" class="bg-img hv2-hero-jumbotron-bg">
+                                <img src="{{ $heroJumbotronUrl ?? asset('img/homepage-v2/jumbotron-underside.jpg') }}" alt="" class="bg-img hv2-hero-jumbotron-bg" onerror="this.onerror=null;this.src='{{ asset('img/homepage-v2/jumbotron-underside.jpg') }}'">
                                 <a class="hv2-hero-scoreboard-logo hv2-hero-scoreboard-logo--{{ ($heroScoreboardLogoPosition ?? 'bottom') === 'top' ? 'top' : 'bottom' }}" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
-                                    <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy">
+                                    <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('img/SportsData_NFL.png') }}'">
                                 </a>
                             </div>
                             <div class="hv2-hero-kpi-hang" aria-hidden="false">
