@@ -10,7 +10,7 @@
 #sbz-root{
     --bg:#f7f8fa; --surface:#fff; --surface-2:#fbfcfd;
     --ink:#141a22; --ink-2:#3c4753; --muted:#6b7683; --faint:#9aa4af;
-    --line:#e6e9ee; --line-2:#eef1f4; --accent:#d7263d;
+    --line:#e6e9ee; --line-2:#eef1f4; --accent:#c0561f;
     --good:#0f7a4d; --good-bg:#e7f3ec; --bad:#b23a48; --bad-bg:#f6e9eb;
     --push:#8a6d00; --push-bg:#f4efdd;
     --shadow:0 1px 2px rgba(20,26,34,.05),0 6px 18px rgba(20,26,34,.05); --radius:14px;
@@ -18,7 +18,7 @@
   #sbz-root .board-head{position:static;}   /* site header already sticky; drop the board's own sticky */
   #sbz-root{padding-block:8px 0;}
     /* ---- Score Buzz per-team board (reused from the team cards) ---- */
-    .sbb { --gt-accent:#b3123a; padding-top: 2px; }
+    .sbb { --gt-accent:#c0561f; padding-top: 2px; }
     .sbb-data { display: none; }
     .sbb-scopes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
     .sbb-scope { appearance: none; border: 0; background: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 14px; color: #8a97a5; padding: 2px 0 5px; position: relative; transition: color .12s; }
@@ -106,7 +106,7 @@
 
     /* List view: dense one-line ledger. */
     #sbz-root .sbz-list{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface); }
-    #sbz-root .lhead,#sbz-root .lrow{ display:grid; grid-template-columns:72px minmax(0,1.9fr) 132px 120px 46px; align-items:center; gap:12px; padding:8px 14px; }
+    #sbz-root .lhead,#sbz-root .lrow{ display:grid; grid-template-columns:72px minmax(0,2.3fr) 40px 60px 40px; align-items:center; gap:12px; padding:8px 14px; }
     #sbz-root .lhead{ background:var(--surface-2); font-size:10px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--faint); }
     #sbz-root .lhead span:last-child{ justify-self:end; }
     #sbz-root .lrow{ border-top:1px solid var(--line); }
@@ -122,17 +122,20 @@
     #sbz-root .lt .t-fav{ justify-self:end; font-variant-numeric:tabular-nums; }
     #sbz-root .lt .sc{ justify-self:end; text-align:right; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
     #sbz-root .lt.win .sc{ color:var(--ink); }
-    #sbz-root .lats,#sbz-root .lou{ justify-self:start; }
+    #sbz-root .lats,#sbz-root .lou{ justify-self:center; text-align:center; }
     #sbz-root .ltot{ justify-self:end; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:15px; color:var(--muted); font-variant-numeric:tabular-nums; }
     @media (max-width:640px){
-      #sbz-root .lhead,#sbz-root .lrow{ grid-template-columns:56px minmax(0,1.6fr) 112px 104px; }
+      #sbz-root .lhead,#sbz-root .lrow{ grid-template-columns:56px minmax(0,2.4fr) 32px 52px; }
+      #sbz-root .lhead span:nth-child(5){ display:none; }
       #sbz-root .ltot,#sbz-root .lhead span:last-child{ display:none; }
     }
 
     /* List view — two columns side by side (collapses on narrow screens). */
     #sbz-root .sbz-list-2col{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
-    #sbz-root .sbz-list-2col .lhead,#sbz-root .sbz-list-2col .lrow{ grid-template-columns:54px minmax(0,1.4fr) 104px 100px 38px; gap:8px; padding:7px 11px; }
-    #sbz-root .sbz-list-2col .sbb-lrow{ grid-template-columns:minmax(52px,84px) minmax(0,2fr) minmax(58px,1fr) minmax(66px,1.1fr) 26px; gap:8px; padding:7px 10px; }
+    #sbz-root .sbz-list-2col .lhead,#sbz-root .sbz-list-2col .lrow{ grid-template-columns:54px minmax(0,2.2fr) 30px 50px 28px; gap:8px; padding:7px 11px; }
+    #sbz-root .sbz-list-2col .sbb-lrow,#sbz-root .sbz-list-2col .sbb-lhead{ grid-template-columns:minmax(50px,82px) minmax(0,2.6fr) 28px 46px 24px; gap:8px; }
+    #sbz-root .sbz-list-2col .sbb-lrow{ padding:7px 10px; }
+    #sbz-root .sbz-list-2col .sbb-lhead{ padding:7px 10px; }
     @media (max-width:820px){ #sbz-root .sbz-list-2col{ grid-template-columns:1fr; } }
 
     /* Page title */
@@ -147,9 +150,23 @@
 
     /* Team Score Buzz — List view (mirrors the national list). */
     #sbz-root .sbb-list{ border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface); }
-    #sbz-root .sbb-lrow{ display:grid; grid-template-columns:minmax(72px,108px) minmax(0,2fr) 96px 110px 40px; align-items:center; gap:10px; padding:7px 12px; border-top:1px solid var(--line); }
+    #sbz-root .sbb-lrow,#sbz-root .sbb-lhead{ display:grid; grid-template-columns:minmax(72px,108px) minmax(0,2.3fr) 38px 56px 34px; gap:10px; }
+    #sbz-root .sbb-lrow{ align-items:center; padding:7px 12px; border-top:1px solid var(--line); }
     #sbz-root .sbb-lrow:first-child{ border-top:0; }
     #sbz-root .sbb-lrow:hover{ background:var(--surface-2); }
+    /* Column header (ATS / O/U once, not repeated per row) */
+    #sbz-root .sbb-lhead{ align-items:center; padding:8px 12px; background:var(--surface-2); border-bottom:1px solid var(--line); font-size:10px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--faint); }
+    #sbz-root .sbb-lhead span:nth-child(3),#sbz-root .sbb-lhead span:nth-child(4){ text-align:center; }
+    #sbz-root .sbb-lhead span:last-child{ justify-self:end; }
+    /* ATS result as an icon; O/U as a compact coloured value */
+    #sbz-root .sbb-lats,#sbz-root .sbb-lou{ justify-self:center; text-align:center; }
+    #sbz-root .ats-ico{ display:inline-flex; line-height:0; }
+    #sbz-root .ats-ico svg{ display:block; }
+    #sbz-root .ats-ico.push{ color:var(--muted); font-weight:800; font-size:15px; line-height:1; }
+    #sbz-root .ou-v{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    #sbz-root .ou-v.over{ color:var(--good); }
+    #sbz-root .ou-v.under{ color:var(--bad); }
+    #sbz-root .ou-v.push{ color:var(--push); }
     #sbz-root .sbb-lconf{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; }
     #sbz-root .sbb-lconf .sbb-badge{ white-space:normal; overflow-wrap:break-word; line-height:1.1; }
     #sbz-root .sbb-ldate{ font-size:11px; color:var(--faint); font-weight:600; font-variant-numeric:tabular-nums; }
@@ -166,7 +183,8 @@
     #sbz-root .sbb-lt.win .sc{ color:var(--ink); }
     #sbz-root .sbb-ltot{ justify-self:end; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; }
     @media (max-width:640px){
-      #sbz-root .sbb-lrow{ grid-template-columns:minmax(60px,92px) minmax(0,1.8fr) 84px 96px; }
+      #sbz-root .sbb-lrow,#sbz-root .sbb-lhead{ grid-template-columns:minmax(58px,90px) minmax(0,2.4fr) 30px 48px; }
+      #sbz-root .sbb-lhead span:nth-child(5){ display:none; }
       #sbz-root .sbb-ltot{ display:none; }
     }
 </style>
@@ -304,6 +322,19 @@ function card(g){
     <div class="teams">${row(g.team,g.ts,teamWin,g.line)}${row(g.foe,g.fs,foeWin,foeLine)}</div>
     <div class="g-foot"><span class="pill"><span class="k">Total</span>${g.ts+g.fs}</span>${atsPill}${ouPill}</div></div>`;
 }
+// ATS result as an icon (trophy = cover, no-entry = no cover) + compact O/U.
+const ATS_WIN_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0z" fill="#d99a2b"/><path d="M7 5H4.3v1.6a3 3 0 0 0 3 3" fill="none" stroke="#d99a2b" stroke-width="1.6"/><path d="M17 5h2.7v1.6a3 3 0 0 1-3 3" fill="none" stroke="#d99a2b" stroke-width="1.6"/><rect x="10.6" y="11.4" width="2.8" height="3.6" fill="#d99a2b"/><rect x="8" y="15" width="8" height="2.3" rx="1.1" fill="#c0561f"/></svg>';
+const ATS_LOSS_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#cf4b3a"/><rect x="6.6" y="10.6" width="10.8" height="2.8" rx="1.4" fill="#fff"/></svg>';
+function atsIconNat(a){ a=(a||"").toUpperCase();
+  if(a==="W") return `<span class="ats-ico" title="Cover" role="img" aria-label="Cover">${ATS_WIN_SVG}</span>`;
+  if(a==="L") return `<span class="ats-ico" title="No cover" role="img" aria-label="No cover">${ATS_LOSS_SVG}</span>`;
+  return a?`<span class="ats-ico push" title="Push">–</span>`:"";
+}
+function ouCompactNat(o,line){ o=(o||"").toUpperCase(); const l=(line==null||line==="")?"":line;
+  if(o==="O") return `<span class="ou-v over">O ${l}</span>`;
+  if(o==="U") return `<span class="ou-v under">U ${l}</span>`;
+  return o?`<span class="ou-v push">P ${l}</span>`:"";
+}
 // Dense one-line ledger row (List view).
 function listRow(g){
   const teamWin=(g.su||"").toUpperCase()==="W", foeWin=(g.su||"").toUpperCase()==="L";
@@ -311,17 +342,9 @@ function listRow(g){
   const badge=`<span class="conf-badge" style="background:${CONF_COLOR[g.teamConf]||'#4a4a4a'}">${g.teamConf}</span>`+
     (g.foeConf&&g.foeConf!==g.teamConf?`<span class="conf-badge" style="background:${CONF_COLOR[g.foeConf]||'#4a4a4a'};opacity:.7">${g.foeConf}</span>`:"");
   const lt=(name,score,win,line)=>`<div class="lt ${win?'win':''}"><span class="tick">▸</span><span class="nm">${name}</span>${(line!==null&&line!==0)?`<span class="t-fav">${fmtLine(line)}</span>`:''}<span class="sc">${score}</span></div>`;
-  const a=(g.ats||"").toUpperCase();
-  const atsPill = a==="W"?`<span class="pill good"><span class="k">ATS</span>${g.team} cover</span>`
-                : a==="L"?`<span class="pill bad"><span class="k">ATS</span>${g.team} no cover</span>`
-                : a?`<span class="pill push"><span class="k">ATS</span>Push</span>`:"";
-  const o=(g.ou||"").toUpperCase();
-  const ouPill = o==="O"?`<span class="pill good"><span class="k">O/U</span>${g.oul??''} Over</span>`
-               : o==="U"?`<span class="pill bad"><span class="k">O/U</span>${g.oul??''} Under</span>`
-               : o?`<span class="pill push"><span class="k">O/U</span>${g.oul??''} Push</span>`:"";
   return `<div class="lrow"><div class="lconf">${badge}<span class="ldate">${fmtDate(g.date)}</span></div>`+
     `<div class="lmu">${lt(g.team,g.ts,teamWin,g.line)}${lt(g.foe,g.fs,foeWin,foeLine)}</div>`+
-    `<div class="lats">${atsPill}</div><div class="lou">${ouPill}</div><div class="ltot">${g.ts+g.fs}</div></div>`;
+    `<div class="lats">${atsIconNat(g.ats)}</div><div class="lou">${ouCompactNat(g.ou,g.oul)}</div><div class="ltot">${g.ts+g.fs}</div></div>`;
 }
 function renderGames(games){
   if(view==="list"){
@@ -427,6 +450,21 @@ syncViewBtns();
             foot+'</div>';
     }
 
+    // ATS result as an icon (Marc: trophy = cover, no-entry = no cover) and a
+    // compact coloured O/U value, so the columns need no repeated labels.
+    var ATS_WIN='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0z" fill="#d99a2b"/><path d="M7 5H4.3v1.6a3 3 0 0 0 3 3" fill="none" stroke="#d99a2b" stroke-width="1.6"/><path d="M17 5h2.7v1.6a3 3 0 0 1-3 3" fill="none" stroke="#d99a2b" stroke-width="1.6"/><rect x="10.6" y="11.4" width="2.8" height="3.6" fill="#d99a2b"/><rect x="8" y="15" width="8" height="2.3" rx="1.1" fill="#c0561f"/></svg>';
+    var ATS_LOSS='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#cf4b3a"/><rect x="6.6" y="10.6" width="10.8" height="2.8" rx="1.4" fill="#fff"/></svg>';
+    function atsIcon(a){ a=(a||'').toUpperCase();
+        if(a[0]==='W') return '<span class="ats-ico" title="Cover" role="img" aria-label="Cover">'+ATS_WIN+'</span>';
+        if(a[0]==='L') return '<span class="ats-ico" title="No cover" role="img" aria-label="No cover">'+ATS_LOSS+'</span>';
+        if(a) return '<span class="ats-ico push" title="Push">–</span>';
+        return ''; }
+    function ouCompact(o,line){ o=(o||'').toUpperCase(); var l=(line==null||line==='')?'':line;
+        if(o==='O') return '<span class="ou-v over">O '+l+'</span>';
+        if(o==='U') return '<span class="ou-v under">U '+l+'</span>';
+        if(o) return '<span class="ou-v push">P '+l+'</span>';
+        return ''; }
+
     // Dense one-line row for the List view (mirrors gameCard's data).
     function sbbRow(g, teamName){
         var up = !g.played;
@@ -439,14 +477,10 @@ syncViewBtns();
         }
         var right;
         if(up){
-            right='<div class="sbb-lats">'+(osuLine!==null&&osuLine!==0?'<span class="sbb-pill"><span class="k">Line</span>'+fmtLine(osuLine)+'</span>':'<span class="sbb-pill"><span class="k">Line</span>TBD</span>')+'</div>'+
-                  '<div class="sbb-lou">'+(g.oul?'<span class="sbb-pill"><span class="k">O/U</span>'+g.oul+'</span>':'')+'</div><div class="sbb-ltot">—</div>';
+            right='<div class="sbb-lats"><span class="ats-ico push">–</span></div>'+
+                  '<div class="sbb-lou">'+(g.oul?'<span class="ou-v push">'+g.oul+'</span>':'')+'</div><div class="sbb-ltot">—</div>';
         } else {
-            var a=(g.ats||'').toUpperCase();
-            var atsPill=a[0]==='W'?'<span class="sbb-pill good"><span class="k">ATS</span>Cover</span>':a[0]==='L'?'<span class="sbb-pill bad"><span class="k">ATS</span>No cover</span>':a?'<span class="sbb-pill push"><span class="k">ATS</span>Push</span>':'';
-            var o=(g.ou||'').toUpperCase();
-            var ouPill=o==='O'?'<span class="sbb-pill good"><span class="k">O/U</span>'+(g.oul||'')+' Over</span>':o==='U'?'<span class="sbb-pill bad"><span class="k">O/U</span>'+(g.oul||'')+' Under</span>':o?'<span class="sbb-pill push"><span class="k">O/U</span>'+(g.oul||'')+' Push</span>':'';
-            right='<div class="sbb-lats">'+atsPill+'</div><div class="sbb-lou">'+ouPill+'</div><div class="sbb-ltot">'+(g.ts+g.fs)+'</div>';
+            right='<div class="sbb-lats">'+atsIcon(g.ats)+'</div><div class="sbb-lou">'+ouCompact(g.ou,g.oul)+'</div><div class="sbb-ltot">'+(g.ts+g.fs)+'</div>';
         }
         return '<div class="sbb-lrow'+(up?' up':'')+'"><div class="sbb-lconf"><span class="sbb-badge">'+esc(disp(g.foe))+'</span><span class="sbb-ldate">'+fmtMdy(g.date)+'</span></div>'+
             '<div class="sbb-lmu">'+lt(teamName,g.ts,osuWin,osuLine,!up)+lt(disp(g.foe),g.fs,foeWin,foeLine,!up)+'</div>'+right+'</div>';
@@ -454,10 +488,11 @@ syncViewBtns();
     // Card grid or dense list, per the shared board view.
     function sbbCards(arr, teamName){
         if (typeof view!=='undefined' && view==='list'){
-            if (arr.length<=1) return '<div class="sbb-list">'+arr.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>';
+            var head='<div class="sbb-lhead"><span></span><span>Matchup</span><span>ATS</span><span>O/U</span><span>Tot</span></div>';
+            if (arr.length<=1) return '<div class="sbb-list">'+head+arr.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>';
             var half=Math.ceil(arr.length/2), c1=arr.slice(0,half), c2=arr.slice(half);
-            return '<div class="sbz-list-2col"><div class="sbb-list">'+c1.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>'+
-                   '<div class="sbb-list">'+c2.map(function(g){return sbbRow(g,teamName);}).join('')+'</div></div>';
+            return '<div class="sbz-list-2col"><div class="sbb-list">'+head+c1.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>'+
+                   '<div class="sbb-list">'+head+c2.map(function(g){return sbbRow(g,teamName);}).join('')+'</div></div>';
         }
         return '<div class="sbb-grid">'+arr.map(function(g){return gameCard(g,teamName);}).join('')+'</div>';
     }
