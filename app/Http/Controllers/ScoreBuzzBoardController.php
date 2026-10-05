@@ -56,6 +56,9 @@ class ScoreBuzzBoardController extends Controller
             ->get();
 
         $cal = app(\App\Services\Twominutes4d\Twominutes4dWeekCalendar::class);
+        $helmets = $sport === 'nfl'
+            ? app(\App\Services\NflHelmet\NflHelmetService::class)
+            : app(\App\Services\CfbHelmet\CfbHelmetService::class);
 
         $seen = [];
         $games = [];
@@ -89,6 +92,8 @@ class ScoreBuzzBoardController extends Controller
                 'su'       => $r->su,
                 'ats'      => $r->ats,
                 'ou'       => $r->ou_ats,
+                'teamLogo' => asset($helmets->pathForOddsTeam((int) $r->team_id, $teamName, null) ?: 'img/helmets/default.png'),
+                'foeLogo'  => asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/helmets/default.png'),
             ];
         }
 
@@ -99,9 +104,6 @@ class ScoreBuzzBoardController extends Controller
 
         // Per-team Score Buzz board (Results / By foe / 2026 Slate) — same
         // component as the team cards, team chosen via ?team.
-        $helmets = $sport === 'nfl'
-            ? app(\App\Services\NflHelmet\NflHelmetService::class)
-            : app(\App\Services\CfbHelmet\CfbHelmetService::class);
         $sbTeams = DB::table('score_buzz_series as s')
             ->join('teams as t', function ($j) use ($league) {
                 $j->on('t.team_id', '=', 's.team_id')->where('t.league_id', '=', $league);
@@ -112,7 +114,7 @@ class ScoreBuzzBoardController extends Controller
             ->orderBy('t.team_name')
             ->get()
             ->map(function ($t) use ($helmets) {
-                $t->logo = $helmets->pathForOddsTeam((int) $t->team_id, $t->team_name, null) ?: 'img/football.png';
+                $t->logo = $helmets->pathForOddsTeam((int) $t->team_id, $t->team_name, null) ?: 'img/helmets/default.png';
 
                 return $t;
             });
@@ -122,6 +124,7 @@ class ScoreBuzzBoardController extends Controller
             $teamId = (int) ($sbTeams->first()->team_id ?? 0);
         }
         $sbTeamName  = $names[$teamId] ?? ('Team '.$teamId);
+        $sbTeamLogo  = asset($helmets->pathForOddsTeam($teamId, $sbTeamName, null) ?: 'img/helmets/default.png');
         $sbTeamBoard = ScoreBuzzSeries::where('team_id', $teamId)->where('league', $league)
             ->orderBy('game_date')
             ->get()
@@ -136,6 +139,7 @@ class ScoreBuzzBoardController extends Controller
                 'oul'    => $r->ou_line,
                 'ou'     => $r->ou_ats,
                 'played' => (bool) $r->played,
+                'foeLogo'=> asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/helmets/default.png'),
             ])->values()->all();
 
         return view('pages.scorebuzz-board', [
@@ -146,6 +150,7 @@ class ScoreBuzzBoardController extends Controller
             'sbTeams'     => $sbTeams,
             'sbTeamId'    => $teamId,
             'sbTeamName'  => $sbTeamName,
+            'sbTeamLogo'  => $sbTeamLogo,
             'sbTeamBoard' => $sbTeamBoard,
             'sport'       => $sport,
             'leagueLabel' => $sport === 'nfl' ? 'NFL' : 'CFB',
