@@ -241,6 +241,13 @@
     width:20px;height:20px;border-radius:5px;background:#E8EBF0;
     display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;
   }
+  .rr-odds-pill .rr-odds-team-logo{
+    width:28px;height:28px;border-radius:6px;background:rgba(16,24,40,.04);
+    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;
+  }
+  .rr-odds-pill .rr-odds-team-logo img{
+    width:28px;height:28px;object-fit:contain;display:block;
+  }
   .rr-odds-pill .rr-odds-mark img{
     width:16px;height:16px;object-fit:contain;display:block;
   }

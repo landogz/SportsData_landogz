@@ -116,8 +116,28 @@
                   @forelse ($items as $odd)
                     @php
                       $mark = $showIcons ? $resultMark($odd['result'] ?? null) : null;
+                      $teamLogoRaw = trim((string) ($odd['team_logo'] ?? ''));
+                      if ($teamLogoRaw !== '' && preg_match('#^https?://#i', $teamLogoRaw)) {
+                        $teamLogoUrl = $teamLogoRaw;
+                      } elseif ($teamLogoRaw !== '') {
+                        $teamLogoUrl = asset(ltrim($teamLogoRaw, '/'));
+                      } else {
+                        $teamLogoUrl = '';
+                      }
                     @endphp
                     <a class="rr-icon-pill rr-odds-pill" href="{{ url($odd['url'] ?? '/odds') }}">
+                      @if ($teamLogoUrl !== '')
+                        <span class="rr-odds-team-logo" aria-hidden="true">
+                          <img
+                            src="{{ $teamLogoUrl }}"
+                            alt=""
+                            width="28"
+                            height="28"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='{{ $defaultLogo }}';"
+                          >
+                        </span>
+                      @endif
                       @if ($mark)
                         <span class="rr-odds-mark" aria-hidden="true">
                           @if (($mark['type'] ?? '') === 'emoji')

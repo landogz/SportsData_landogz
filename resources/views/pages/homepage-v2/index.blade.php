@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=133">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=134">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->

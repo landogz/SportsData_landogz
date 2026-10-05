@@ -4794,6 +4794,25 @@ body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-mark {
   flex: 0 0 22px;
 }
 
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-team-logo {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(16, 24, 40, 0.04);
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-team-logo img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
 body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-mark img {
   width: 22px;
   height: 22px;

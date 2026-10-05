@@ -190,6 +190,7 @@ class RomperLiveOddsService
                     'league_id' => $meta['league_id'],
                     'league' => $meta['league'],
                     'logo' => $meta['logo'],
+                    'team_logo' => (string) ($row['team_logo'] ?? ''),
                     'result' => null,
                 ];
             }
@@ -278,6 +279,7 @@ class RomperLiveOddsService
                 'leagues.logo_one',
                 'teams.team_abbreviation',
                 'teams.team_fullname',
+                'teams.logo as team_logo',
             ]);
     }
 
@@ -337,6 +339,7 @@ class RomperLiveOddsService
             'league_id' => $meta['league_id'],
             'league' => $meta['league'],
             'logo' => $meta['logo'],
+            'team_logo' => $this->teamLogoPath($pick),
             'result' => null,
         ];
 
@@ -429,6 +432,19 @@ class RomperLiveOddsService
             'league' => $league !== '' ? $league : 'Odds',
             'logo' => $logo,
         ];
+    }
+
+    private function teamLogoPath(object $row): string
+    {
+        $logo = trim((string) ($row->team_logo ?? ''));
+        if ($logo === '') {
+            return '';
+        }
+        if (preg_match('#^https?://#i', $logo)) {
+            return $logo;
+        }
+
+        return ltrim($logo, '/');
     }
 
     /**
