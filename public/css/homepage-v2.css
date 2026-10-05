@@ -4786,6 +4786,16 @@ body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-pill-text {
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-pill-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-mark {

@@ -126,18 +126,6 @@
                       }
                     @endphp
                     <a class="rr-icon-pill rr-odds-pill" href="{{ url($odd['url'] ?? '/odds') }}">
-                      @if ($teamLogoUrl !== '')
-                        <span class="rr-odds-team-logo" aria-hidden="true">
-                          <img
-                            src="{{ $teamLogoUrl }}"
-                            alt=""
-                            width="28"
-                            height="28"
-                            loading="lazy"
-                            onerror="this.onerror=null;this.src='{{ $defaultLogo }}';"
-                          >
-                        </span>
-                      @endif
                       @if ($mark)
                         <span class="rr-odds-mark" aria-hidden="true">
                           @if (($mark['type'] ?? '') === 'emoji')
@@ -155,7 +143,21 @@
                         </span>
                       @endif
                       <span class="rr-dot"></span>
-                      <span class="rr-pill-text">{{ $odd['label'] ?? '' }}</span>
+                      <span class="rr-pill-team">
+                        @if ($teamLogoUrl !== '')
+                          <span class="rr-odds-team-logo" aria-hidden="true">
+                            <img
+                              src="{{ $teamLogoUrl }}"
+                              alt=""
+                              width="28"
+                              height="28"
+                              loading="lazy"
+                              onerror="this.onerror=null;this.src='{{ $defaultLogo }}';"
+                            >
+                          </span>
+                        @endif
+                        <span class="rr-pill-text">{{ $odd['label'] ?? '' }}</span>
+                      </span>
                     </a>
                   @empty
                     <div class="rr-icon-pill">

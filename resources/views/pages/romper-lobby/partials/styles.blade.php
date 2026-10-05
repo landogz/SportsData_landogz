@@ -236,6 +236,9 @@
   a.rr-icon-pill:hover{background:#E8EBF0;}
   .rr-icon-pill .rr-dot{width:7px;height:7px;border-radius:50%;background:var(--rr-orange);flex-shrink:0;}
   .rr-pill-text{flex:1;min-width:0;line-height:1.25;}
+  .rr-pill-team{
+    display:inline-flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;
+  }
   .rr-pill-icon{font-size:15px;line-height:1;flex-shrink:0;}
   .rr-odds-pill .rr-odds-mark{
     width:20px;height:20px;border-radius:5px;background:#E8EBF0;
