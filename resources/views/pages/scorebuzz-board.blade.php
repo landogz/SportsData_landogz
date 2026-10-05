@@ -114,7 +114,8 @@
     #sbz-root .lconf{ display:flex; gap:3px; flex-wrap:wrap; }
     #sbz-root .lconf .ldate{ flex:0 0 100%; margin-top:3px; font-size:10.5px; color:var(--faint); font-weight:600; font-variant-numeric:tabular-nums; }
     #sbz-root .lmu{ display:flex; flex-direction:column; gap:1px; min-width:0; }
-    #sbz-root .lt{ display:grid; grid-template-columns:7px minmax(0,1fr) auto 2.6ch; align-items:start; column-gap:6px; min-width:0; }
+    #sbz-root .lt{ display:grid; grid-template-columns:7px 20px minmax(0,1fr) auto 2.6ch; align-items:start; column-gap:6px; min-width:0; }
+    #sbz-root .lt-logo{ width:20px; height:20px; object-fit:contain; align-self:center; }
     #sbz-root .lt .tick{ color:transparent; line-height:1.14; }
     #sbz-root .lt.win .tick{ color:var(--accent); }
     #sbz-root .lt .nm{ font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:16px; line-height:1.14; color:var(--ink-2); white-space:normal; overflow-wrap:break-word; }
@@ -173,7 +174,8 @@
     #sbz-root .sbb-lmu{ display:flex; flex-direction:column; gap:1px; min-width:0; }
     /* Grid so scores line up and long names wrap (2–3 lines) instead of
        truncating: tick | name (wraps) | spread | score (fixed, right). */
-    #sbz-root .sbb-lt{ display:grid; grid-template-columns:7px minmax(0,1fr) auto 2.6ch; align-items:start; column-gap:6px; min-width:0; }
+    #sbz-root .sbb-lt{ display:grid; grid-template-columns:7px 20px minmax(0,1fr) auto 2.6ch; align-items:start; column-gap:6px; min-width:0; }
+    #sbz-root .sbb-lt-logo{ width:20px; height:20px; object-fit:contain; align-self:center; }
     #sbz-root .sbb-lt .sbb-tick{ color:transparent; font-weight:700; line-height:1.14; }
     #sbz-root .sbb-lt.win .sbb-tick{ color:var(--accent); }
     #sbz-root .sbb-lt .nm{ font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:15px; line-height:1.14; color:var(--ink-2); white-space:normal; overflow-wrap:break-word; }
@@ -244,7 +246,7 @@
       </div>
     </div>
     <div class="sbz-team-card">
-      <div class="sbb" data-sbb data-sbb-team="{{ $sbTeamName }}">
+      <div class="sbb" data-sbb data-sbb-team="{{ $sbTeamName }}" data-sbb-logo="{{ $sbTeamLogo ?? '' }}">
         <script type="application/json" class="sbb-data">{!! json_encode($sbTeamBoard) !!}</script>
         <div class="sbb-scopes" role="tablist" aria-label="Score Buzz view">
           <button type="button" class="sbb-scope is-on" role="tab" aria-selected="true"  data-scope="results">Results</button>
@@ -272,6 +274,7 @@
 <script>
 const GAMES = @json($games);
 const CONFS = @json($confs);
+const SBZ_BALL = @json(asset('img/football.png'));
 const CONF_WORD = @json($confWord ?? 'conference');   // "conference" (CFB) / "division" (NFL)
 const CONF_COLOR = Object.fromEntries(CONFS.filter(c=>c.color).map(c=>[c.code,c.color]));
 const CONF_ORDER = CONFS.filter(c=>c.code!=="ALL").map(c=>c.code);
@@ -341,9 +344,9 @@ function listRow(g){
   const foeLine=g.line===null?null:-g.line;
   const badge=`<span class="conf-badge" style="background:${CONF_COLOR[g.teamConf]||'#4a4a4a'}">${g.teamConf}</span>`+
     (g.foeConf&&g.foeConf!==g.teamConf?`<span class="conf-badge" style="background:${CONF_COLOR[g.foeConf]||'#4a4a4a'};opacity:.7">${g.foeConf}</span>`:"");
-  const lt=(name,score,win,line)=>`<div class="lt ${win?'win':''}"><span class="tick">▸</span><span class="nm">${name}</span>${(line!==null&&line!==0)?`<span class="t-fav">${fmtLine(line)}</span>`:''}<span class="sc">${score}</span></div>`;
+  const lt=(name,score,win,line,logo)=>`<div class="lt ${win?'win':''}"><span class="tick">▸</span><img class="lt-logo" src="${logo||SBZ_BALL}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${SBZ_BALL}'"><span class="nm">${name}</span>${(line!==null&&line!==0)?`<span class="t-fav">${fmtLine(line)}</span>`:''}<span class="sc">${score}</span></div>`;
   return `<div class="lrow"><div class="lconf">${badge}<span class="ldate">${fmtDate(g.date)}</span></div>`+
-    `<div class="lmu">${lt(g.team,g.ts,teamWin,g.line)}${lt(g.foe,g.fs,foeWin,foeLine)}</div>`+
+    `<div class="lmu">${lt(g.team,g.ts,teamWin,g.line,g.teamLogo)}${lt(g.foe,g.fs,foeWin,foeLine,g.foeLogo)}</div>`+
     `<div class="lats">${atsIconNat(g.ats)}</div><div class="lou">${ouCompactNat(g.ou,g.oul)}</div><div class="ltot">${g.ts+g.fs}</div></div>`;
 }
 function renderGames(games){
@@ -466,14 +469,14 @@ syncViewBtns();
         return ''; }
 
     // Dense one-line row for the List view (mirrors gameCard's data).
-    function sbbRow(g, teamName){
+    function sbbRow(g, teamName, teamLogo){
         var up = !g.played;
         var osuWin=(g.su||'').toUpperCase()==='W', foeWin=(g.su||'').toUpperCase()==='L';
         var osuLine=(g.line===null||g.line==='')?null:+g.line;
         var foeLine=osuLine===null?null:-osuLine;
-        function lt(name,score,win,line,showScore){
+        function lt(name,score,win,line,showScore,logo){
             var fav=(line!==null&&line!==0)?'<span class="sbb-fav">'+fmtLine(line)+'</span>':'';
-            return '<div class="sbb-lt'+(win?' win':'')+'"><span class="sbb-tick">▸</span><span class="nm">'+esc(name)+'</span>'+fav+'<span class="sc">'+(showScore?score:'—')+'</span></div>';
+            return '<div class="sbb-lt'+(win?' win':'')+'"><span class="sbb-tick">▸</span><img class="sbb-lt-logo" src="'+(logo||SBZ_BALL)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+SBZ_BALL+'\'"><span class="nm">'+esc(name)+'</span>'+fav+'<span class="sc">'+(showScore?score:'—')+'</span></div>';
         }
         var right;
         if(up){
@@ -483,16 +486,16 @@ syncViewBtns();
             right='<div class="sbb-lats">'+atsIcon(g.ats)+'</div><div class="sbb-lou">'+ouCompact(g.ou,g.oul)+'</div><div class="sbb-ltot">'+(g.ts+g.fs)+'</div>';
         }
         return '<div class="sbb-lrow'+(up?' up':'')+'"><div class="sbb-lconf"><span class="sbb-badge">'+esc(disp(g.foe))+'</span><span class="sbb-ldate">'+fmtMdy(g.date)+'</span></div>'+
-            '<div class="sbb-lmu">'+lt(teamName,g.ts,osuWin,osuLine,!up)+lt(disp(g.foe),g.fs,foeWin,foeLine,!up)+'</div>'+right+'</div>';
+            '<div class="sbb-lmu">'+lt(teamName,g.ts,osuWin,osuLine,!up,teamLogo)+lt(disp(g.foe),g.fs,foeWin,foeLine,!up,g.foeLogo)+'</div>'+right+'</div>';
     }
     // Card grid or dense list, per the shared board view.
-    function sbbCards(arr, teamName){
+    function sbbCards(arr, teamName, teamLogo){
         if (typeof view!=='undefined' && view==='list'){
             var head='<div class="sbb-lhead"><span></span><span>Matchup</span><span>ATS</span><span>O/U</span><span>Tot</span></div>';
-            if (arr.length<=1) return '<div class="sbb-list">'+head+arr.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>';
+            if (arr.length<=1) return '<div class="sbb-list">'+head+arr.map(function(g){return sbbRow(g,teamName,teamLogo);}).join('')+'</div>';
             var half=Math.ceil(arr.length/2), c1=arr.slice(0,half), c2=arr.slice(half);
-            return '<div class="sbz-list-2col"><div class="sbb-list">'+head+c1.map(function(g){return sbbRow(g,teamName);}).join('')+'</div>'+
-                   '<div class="sbb-list">'+head+c2.map(function(g){return sbbRow(g,teamName);}).join('')+'</div></div>';
+            return '<div class="sbz-list-2col"><div class="sbb-list">'+head+c1.map(function(g){return sbbRow(g,teamName,teamLogo);}).join('')+'</div>'+
+                   '<div class="sbb-list">'+head+c2.map(function(g){return sbbRow(g,teamName,teamLogo);}).join('')+'</div></div>';
         }
         return '<div class="sbb-grid">'+arr.map(function(g){return gameCard(g,teamName);}).join('')+'</div>';
     }
@@ -535,11 +538,11 @@ syncViewBtns();
                 var m = s.foeMeta[f];
                 html += '<div class="sbb-ghead"><h4>'+esc(disp(f))+'</h4><span class="ln"></span>'+
                     '<span class="rc">SU '+rec(m.w,m.l,m.t)+' · ATS '+rec(m.aw,m.al,m.at)+' · O/U '+rec(m.ov,m.un,m.op)+'</span></div>'+
-                    sbbCards(gs, team);
+                    sbbCards(gs, team, s.teamLogo);
             });
             body.innerHTML = html;
         } else {
-            body.innerHTML = sbbCards(list, team);
+            body.innerHTML = sbbCards(list, team, s.teamLogo);
         }
     }
 
@@ -561,7 +564,9 @@ syncViewBtns();
             var ka=meta[a].sched||'9999', kb=meta[b].sched||'9999'; return ka<kb?-1:ka>kb?1:0;
         });
         STATE.set(root, { games:raw, foeMeta:meta, foeOrder:order,
-            team: root.getAttribute('data-sbb-team') || 'Team', scope:'results', foe:'ALL', q:'' });
+            team: root.getAttribute('data-sbb-team') || 'Team',
+            teamLogo: root.getAttribute('data-sbb-logo') || '',
+            scope:'results', foe:'ALL', q:'' });
 
         var foesEl = root.querySelector('.sbb-foes');
         var chips = '<button type="button" class="sbb-foe is-on" role="tab" aria-selected="true" data-foe="ALL"><span class="sbb-foe-name">All</span></button>';
