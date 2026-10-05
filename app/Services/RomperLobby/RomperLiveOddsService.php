@@ -3,70 +3,410 @@
 namespace App\Services\RomperLobby;
 
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Live Odds pills for Romper Lobby — same odds table / sportsbook as /odds.
+ * Game Odds packs for Romper Lobby / homepage mirror — Live | Yday, per-league quotas.
  */
 class RomperLiveOddsService
 {
     public function forLobby(): array
     {
-        $fallback = array_values(config('romper_lobby.live_odds', []));
-        $limit = max(1, (int) config('romper_lobby.live_odds_limit', 2));
         $url = (string) config('romper_lobby.live_odds_url', '/odds');
+        $rotateMs = max(3000, (int) config('romper_lobby.live_odds_rotate_ms', 12000));
+        $packsCfg = $this->packQuotas();
 
         try {
-            $fromDb = $this->fetchFromOddsTable($limit, $url);
-            if ($fromDb !== []) {
-                return $this->withFeatured($fromDb);
+            $live = $this->buildPacks('live', $packsCfg, $url);
+            $yday = $this->buildPacks('yday', $packsCfg, $url);
+            if ($live !== [] || $yday !== []) {
+                return $this->payload($live, $yday, $rotateMs);
             }
         } catch (\Throwable $e) {
             // Fall through to config placeholders.
         }
 
-        $items = array_map(function ($row) use ($url) {
-            $label = (string) ($row['label'] ?? '');
-            $line = (string) ($row['line'] ?? '');
-            if ($line === '' && preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', $label, $m)) {
-                $line = $m[1];
-            }
-            $leagueId = (int) ($row['league_id'] ?? 0);
-            $meta = $this->leagueMeta($leagueId, (string) ($row['league'] ?? ''), (string) ($row['logo'] ?? ''));
+        $fallback = $this->fallbackPacks($packsCfg, $url);
 
-            return [
-                'label' => $label,
-                'line' => $line,
-                'url' => (string) ($row['url'] ?? $url),
-                'league_id' => $meta['league_id'],
-                'league' => $meta['league'],
-                'logo' => $meta['logo'],
-            ];
-        }, array_slice($fallback, 0, $limit));
-
-        return $this->withFeatured($items);
+        return $this->payload($fallback, [], $rotateMs);
     }
 
     /**
-     * @param  array<int, array<string, mixed>>  $items
-     * @return array{items: array<int, array<string, mixed>>, league: string, logo: string, league_id: int}
+     * @param  array<int, array<string, mixed>>  $live
+     * @param  array<int, array<string, mixed>>  $yday
+     * @return array{
+     *   live: array{packs: array<int, array<string, mixed>>},
+     *   yday: array{packs: array<int, array<string, mixed>>},
+     *   rotate_ms: int,
+     *   items: array<int, array<string, mixed>>,
+     *   league: string,
+     *   logo: string,
+     *   league_id: int
+     * }
      */
-    private function withFeatured(array $items): array
+    private function payload(array $live, array $yday, int $rotateMs): array
     {
-        $first = $items[0] ?? [];
-        $leagueId = (int) ($first['league_id'] ?? 0);
-        $meta = $this->leagueMeta(
-            $leagueId,
-            (string) ($first['league'] ?? ''),
-            (string) ($first['logo'] ?? '')
-        );
+        $first = $live[0] ?? $yday[0] ?? null;
+        $meta = $first
+            ? $this->leagueMeta((int) ($first['league_id'] ?? 0), (string) ($first['league'] ?? ''), (string) ($first['logo'] ?? ''))
+            : $this->leagueMeta(0, 'Odds', 'img/logos/default.png');
+
+        $flat = [];
+        foreach ($live as $pack) {
+            foreach ($pack['items'] ?? [] as $item) {
+                $flat[] = $item;
+            }
+        }
 
         return [
-            'items' => $items,
+            'live' => ['packs' => array_values($live)],
+            'yday' => ['packs' => array_values($yday)],
+            'rotate_ms' => $rotateMs,
+            // Legacy flatten (first live pack items) for any leftover callers.
+            'items' => $flat !== [] ? array_slice($flat, 0, 2) : (($live[0]['items'] ?? []) ?: []),
             'league_id' => $meta['league_id'],
             'league' => $meta['league'],
             'logo' => $meta['logo'],
         ];
+    }
+
+    /**
+     * @return array<int, int> league_id => quota
+     */
+    private function packQuotas(): array
+    {
+        $raw = config('romper_lobby.live_odds_packs');
+        if (! is_array($raw) || $raw === []) {
+            $ids = config('romper_lobby.live_odds_league_ids', [1, 3, 7]);
+            $out = [];
+            foreach ((array) $ids as $id) {
+                $out[(int) $id] = ((int) $id === 1) ? 1 : 2;
+            }
+
+            return $out;
+        }
+
+        $out = [];
+        foreach ($raw as $leagueId => $quota) {
+            $out[(int) $leagueId] = max(1, (int) $quota);
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param  array<int, int>  $packsCfg
+     * @return array<int, array<string, mixed>>
+     */
+    private function buildPacks(string $mode, array $packsCfg, string $url): array
+    {
+        $sportsbook = (int) config('romper_lobby.live_odds_sportsbook', 158);
+        $now = Carbon::now('America/New_York');
+        $packs = [];
+
+        foreach ($packsCfg as $leagueId => $quota) {
+            $leagueId = (int) $leagueId;
+            $quota = max(1, (int) $quota);
+            $rows = $mode === 'yday'
+                ? $this->queryYdayRows($sportsbook, $leagueId, $now)
+                : $this->queryLiveRows($sportsbook, $leagueId, $now);
+
+            if ($rows->isEmpty()) {
+                continue;
+            }
+
+            $grouped = $this->groupByEvent($rows);
+            $this->sortGroups($grouped, $mode === 'live');
+
+            $items = [];
+            foreach ($grouped as $pair) {
+                $item = $this->itemFromPair($pair, $url, $mode === 'yday');
+                if ($item === null) {
+                    continue;
+                }
+                $items[] = $item;
+                if (count($items) >= $quota) {
+                    break;
+                }
+            }
+
+            if ($items === []) {
+                continue;
+            }
+
+            $meta = $this->leagueMeta(
+                $leagueId,
+                (string) ($items[0]['league'] ?? ''),
+                (string) ($items[0]['logo'] ?? '')
+            );
+
+            $packs[] = [
+                'league_id' => $meta['league_id'],
+                'league' => $meta['league'],
+                'logo' => $meta['logo'],
+                'items' => $items,
+            ];
+        }
+
+        return $packs;
+    }
+
+    /**
+     * @param  array<int, int>  $packsCfg
+     * @return array<int, array<string, mixed>>
+     */
+    private function fallbackPacks(array $packsCfg, string $url): array
+    {
+        $rows = array_values(config('romper_lobby.live_odds', []));
+        $byLeague = [];
+        foreach ($rows as $row) {
+            $leagueId = (int) ($row['league_id'] ?? 0);
+            if ($leagueId === 0) {
+                continue;
+            }
+            $byLeague[$leagueId][] = $row;
+        }
+
+        $packs = [];
+        foreach ($packsCfg as $leagueId => $quota) {
+            $leagueId = (int) $leagueId;
+            $slice = array_slice($byLeague[$leagueId] ?? [], 0, max(1, (int) $quota));
+            if ($slice === []) {
+                continue;
+            }
+            $items = [];
+            foreach ($slice as $row) {
+                $label = (string) ($row['label'] ?? '');
+                $line = (string) ($row['line'] ?? '');
+                if ($line === '' && preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', $label, $m)) {
+                    $line = $m[1];
+                }
+                $meta = $this->leagueMeta($leagueId, (string) ($row['league'] ?? ''), (string) ($row['logo'] ?? ''));
+                $items[] = [
+                    'label' => $label,
+                    'line' => $line,
+                    'url' => (string) ($row['url'] ?? $url),
+                    'league_id' => $meta['league_id'],
+                    'league' => $meta['league'],
+                    'logo' => $meta['logo'],
+                    'result' => null,
+                ];
+            }
+            $meta = $this->leagueMeta($leagueId, (string) ($items[0]['league'] ?? ''), (string) ($items[0]['logo'] ?? ''));
+            $packs[] = [
+                'league_id' => $meta['league_id'],
+                'league' => $meta['league'],
+                'logo' => $meta['logo'],
+                'items' => $items,
+            ];
+        }
+
+        return $packs;
+    }
+
+    private function queryLiveRows(int $sportsbook, int $leagueId, Carbon $now): Collection
+    {
+        $from = $now->copy()->startOfDay();
+        $rows = $this->baseOddsQuery($sportsbook, $leagueId)
+            ->where('odds.event_datetime_input', '>=', $from->format('Y-m-d H:i:s'))
+            ->orderBy('odds.event_datetime_input', 'asc')
+            ->orderBy('odds.rot', 'asc')
+            ->limit(80)
+            ->get();
+
+        if ($rows->isNotEmpty()) {
+            return $rows;
+        }
+
+        return $this->baseOddsQuery($sportsbook, $leagueId)
+            ->orderBy('odds.event_datetime_input', 'desc')
+            ->orderBy('odds.rot', 'asc')
+            ->limit(40)
+            ->get();
+    }
+
+    private function queryYdayRows(int $sportsbook, int $leagueId, Carbon $now): Collection
+    {
+        $start = $now->copy()->subDay()->startOfDay();
+        $end = $now->copy()->subDay()->endOfDay();
+
+        return $this->baseOddsQuery($sportsbook, $leagueId)
+            ->leftJoin('scores', function ($join) {
+                $join->on('scores.event_id', '=', 'odds.event_id')
+                    ->on('scores.league_id', '=', 'odds.league_id');
+            })
+            ->addSelect([
+                'scores.away_score',
+                'scores.home_score',
+                'scores.away_rot',
+                'scores.home_rot',
+                'scores.period as score_period',
+            ])
+            ->whereBetween('odds.event_datetime_input', [
+                $start->format('Y-m-d H:i:s'),
+                $end->format('Y-m-d H:i:s'),
+            ])
+            ->where(function ($q) {
+                $q->whereRaw("UPPER(COALESCE(scores.period, '')) LIKE ?", ['%FINAL%'])
+                    ->orWhereNotNull('scores.away_score');
+            })
+            ->orderBy('odds.event_datetime_input', 'desc')
+            ->orderBy('odds.rot', 'asc')
+            ->limit(80)
+            ->get();
+    }
+
+    private function baseOddsQuery(int $sportsbook, int $leagueId)
+    {
+        return DB::table('odds')
+            ->leftJoin('teams', 'teams.team_id', '=', 'odds.team_id')
+            ->join('leagues', 'leagues.league_id', '=', 'odds.league_id')
+            ->where('leagues.active', 1)
+            ->where('odds.sportsbook', $sportsbook)
+            ->where('odds.league_id', $leagueId)
+            ->select([
+                'odds.event_id',
+                'odds.team_name',
+                'odds.game',
+                'odds.side',
+                'odds.rot',
+                'odds.event_datetime_input',
+                'odds.league_id',
+                'leagues.league_name',
+                'leagues.league_abbreviation',
+                'leagues.logo_one',
+                'teams.team_abbreviation',
+                'teams.team_fullname',
+            ]);
+    }
+
+    /**
+     * @return array<string, array<int, object>>
+     */
+    private function groupByEvent(Collection $rows): array
+    {
+        $grouped = [];
+        foreach ($rows as $row) {
+            $eid = (string) ($row->event_id ?? '');
+            if ($eid === '') {
+                continue;
+            }
+            $grouped[$eid][] = $row;
+        }
+
+        return $grouped;
+    }
+
+    /**
+     * @param  array<string, array<int, object>>  $grouped
+     */
+    private function sortGroups(array &$grouped, bool $upcoming): void
+    {
+        $now = Carbon::now('America/New_York');
+        uasort($grouped, static function (array $a, array $b) use ($now, $upcoming) {
+            $ta = isset($a[0]->event_datetime_input) ? Carbon::parse($a[0]->event_datetime_input) : $now;
+            $tb = isset($b[0]->event_datetime_input) ? Carbon::parse($b[0]->event_datetime_input) : $now;
+
+            return $upcoming
+                ? ($ta->timestamp <=> $tb->timestamp)
+                : ($tb->timestamp <=> $ta->timestamp);
+        });
+    }
+
+    /**
+     * @param  array<int, object>  $pair
+     * @return array<string, mixed>|null
+     */
+    private function itemFromPair(array $pair, string $url, bool $withResult): ?array
+    {
+        $label = $this->labelForPair($pair);
+        if ($label === '') {
+            return null;
+        }
+        $pick = $this->favoriteRow($pair) ?? $pair[0];
+        $leagueId = (int) ($pick->league_id ?? 0);
+        $league = strtoupper(trim((string) ($pick->league_abbreviation ?? $pick->league_name ?? '')));
+        $logo = trim((string) ($pick->logo_one ?? ''));
+        $meta = $this->leagueMeta($leagueId, $league, $logo);
+
+        $item = [
+            'label' => $label,
+            'line' => $this->lineFromLabel($label, $pair),
+            'url' => $url,
+            'league_id' => $meta['league_id'],
+            'league' => $meta['league'],
+            'logo' => $meta['logo'],
+            'result' => null,
+        ];
+
+        if ($withResult) {
+            $item['result'] = $this->gradeAts($pick, $pair);
+        }
+
+        return $item;
+    }
+
+    /**
+     * @param  array<int, object>  $pair
+     */
+    private function gradeAts(object $pick, array $pair): ?string
+    {
+        $line = $this->numericLine($pick->game ?? null);
+        if ($line === null) {
+            $raw = strtolower(trim((string) ($pick->game ?? '')));
+            if ($raw === 'pk' || $raw === '0' || $raw === '+0' || $raw === '-0') {
+                $line = 0.0;
+            } else {
+                return null;
+            }
+        }
+
+        $awayScore = null;
+        $homeScore = null;
+        foreach ($pair as $row) {
+            if (isset($row->away_score) && $row->away_score !== null && $row->away_score !== '') {
+                $awayScore = (float) $row->away_score;
+            }
+            if (isset($row->home_score) && $row->home_score !== null && $row->home_score !== '') {
+                $homeScore = (float) $row->home_score;
+            }
+        }
+
+        if ($awayScore === null || $homeScore === null) {
+            return null;
+        }
+
+        $side = strtoupper((string) ($pick->side ?? ''));
+        if ($side === 'AWAY') {
+            $teamScore = $awayScore;
+            $oppScore = $homeScore;
+        } elseif ($side === 'HOME') {
+            $teamScore = $homeScore;
+            $oppScore = $awayScore;
+        } else {
+            // Infer from rot vs score rots when side missing.
+            $rot = (int) ($pick->rot ?? 0);
+            $awayRot = (int) ($pair[0]->away_rot ?? 0);
+            $homeRot = (int) ($pair[0]->home_rot ?? 0);
+            if ($rot > 0 && $rot === $awayRot) {
+                $teamScore = $awayScore;
+                $oppScore = $homeScore;
+            } else {
+                $teamScore = $homeScore;
+                $oppScore = $awayScore;
+            }
+        }
+
+        $adjusted = $teamScore + $line;
+        if ($adjusted > $oppScore) {
+            return 'win';
+        }
+        if (abs($adjusted - $oppScore) < 0.0001) {
+            return 'push';
+        }
+
+        return 'loss';
     }
 
     /**
@@ -91,73 +431,6 @@ class RomperLiveOddsService
         ];
     }
 
-    private function fetchFromOddsTable(int $limit, string $url): array
-    {
-        $sportsbook = (int) config('romper_lobby.live_odds_sportsbook', 158);
-        $leagueIds = config('romper_lobby.live_odds_league_ids', [1, 2, 3, 4, 8]);
-        if (! is_array($leagueIds) || $leagueIds === []) {
-            $leagueIds = [1, 2, 3, 4, 8];
-        }
-
-        $now = Carbon::now('America/New_York');
-        $upcoming = true;
-        $rows = $this->queryOddsRows($sportsbook, $leagueIds, $now->copy()->startOfDay());
-
-        if ($rows->isEmpty()) {
-            $upcoming = false;
-            $rows = $this->queryOddsRows($sportsbook, $leagueIds, null);
-        }
-
-        if ($rows->isEmpty()) {
-            return [];
-        }
-
-        $grouped = [];
-        foreach ($rows as $row) {
-            $eid = (string) ($row->event_id ?? '');
-            if ($eid === '') {
-                continue;
-            }
-            $grouped[$eid][] = $row;
-        }
-
-        uasort($grouped, static function (array $a, array $b) use ($now, $upcoming) {
-            $ta = isset($a[0]->event_datetime_input) ? Carbon::parse($a[0]->event_datetime_input) : $now;
-            $tb = isset($b[0]->event_datetime_input) ? Carbon::parse($b[0]->event_datetime_input) : $now;
-
-            return $upcoming
-                ? ($ta->timestamp <=> $tb->timestamp)
-                : ($tb->timestamp <=> $ta->timestamp);
-        });
-
-        $items = [];
-        foreach ($grouped as $pair) {
-            $label = $this->labelForPair($pair);
-            if ($label === '') {
-                continue;
-            }
-            $pick = $pair[0];
-            $leagueId = (int) ($pick->league_id ?? 0);
-            $league = strtoupper(trim((string) ($pick->league_abbreviation ?? $pick->league_name ?? '')));
-            $logo = trim((string) ($pick->logo_one ?? ''));
-            $meta = $this->leagueMeta($leagueId, $league, $logo);
-
-            $items[] = [
-                'label' => $label,
-                'line' => $this->lineFromLabel($label, $pair),
-                'url' => $url,
-                'league_id' => $meta['league_id'],
-                'league' => $meta['league'],
-                'logo' => $meta['logo'],
-            ];
-            if (count($items) >= $limit) {
-                break;
-            }
-        }
-
-        return $items;
-    }
-
     /**
      * @param  array<int, object>  $pair
      */
@@ -166,44 +439,12 @@ class RomperLiveOddsService
         if (preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', $label, $m)) {
             return $m[1];
         }
-        $pick = $pair[0] ?? null;
+        $pick = $this->favoriteRow($pair) ?? ($pair[0] ?? null);
         if ($pick) {
             return $this->formatLine($pick->game ?? null);
         }
 
         return '';
-    }
-
-    private function queryOddsRows(int $sportsbook, array $leagueIds, ?Carbon $from)
-    {
-        $q = DB::table('odds')
-            ->leftJoin('teams', 'teams.team_id', '=', 'odds.team_id')
-            ->join('leagues', 'leagues.league_id', '=', 'odds.league_id')
-            ->where('leagues.active', 1)
-            ->where('odds.sportsbook', $sportsbook)
-            ->whereIn('odds.league_id', $leagueIds)
-            ->select([
-                'odds.event_id',
-                'odds.team_name',
-                'odds.game',
-                'odds.side',
-                'odds.event_datetime_input',
-                'odds.league_id',
-                'leagues.league_name',
-                'leagues.league_abbreviation',
-                'leagues.logo_one',
-                'teams.team_abbreviation',
-                'teams.team_fullname',
-            ])
-            ->orderBy('odds.event_datetime_input', $from ? 'asc' : 'desc')
-            ->orderBy('odds.rot', 'asc')
-            ->limit(80);
-
-        if ($from) {
-            $q->where('odds.event_datetime_input', '>=', $from->format('Y-m-d H:i:s'));
-        }
-
-        return $q->get();
     }
 
     /**
@@ -215,6 +456,22 @@ class RomperLiveOddsService
             return '';
         }
 
+        $pick = $this->favoriteRow($pair) ?? $pair[0];
+        $name = $this->oddsPageTeamName($pick);
+        $line = $this->formatLine($pick->game ?? null);
+
+        if ($name === '' || $line === '') {
+            return '';
+        }
+
+        return $name . ' ' . $line;
+    }
+
+    /**
+     * @param  array<int, object>  $pair
+     */
+    private function favoriteRow(array $pair): ?object
+    {
         $favorite = null;
         $bestAbs = null;
         foreach ($pair as $row) {
@@ -228,15 +485,7 @@ class RomperLiveOddsService
             }
         }
 
-        $pick = $favorite ?? $pair[0];
-        $name = $this->oddsPageTeamName($pick);
-        $line = $this->formatLine($pick->game ?? null);
-
-        if ($name === '' || $line === '') {
-            return '';
-        }
-
-        return $name . ' ' . $line;
+        return $favorite;
     }
 
     private function oddsPageTeamName(object $row): string

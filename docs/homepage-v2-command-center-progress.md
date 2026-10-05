@@ -1,0 +1,105 @@
+# Homepage V2 / Romper Lobby — Progress Log (for Claude)
+
+**Coach** = Marc · **Magic** = builder · Share this when Claude needs context.
+
+Updated: **2026-10-05**
+
+---
+
+## Two “Command Centers” (don’t confuse)
+
+| Name | What it is |
+|------|------------|
+| **SD Command Center** (Claude artifact) | Marc’s **ops board** for the week — Mjr priorities, Moving, Up next, Blocked. Paste below. |
+| **Lobby Command Center** (product) | **Today’s Lobby** UI — homepage-v2 mirror + `/romper-lobby`. Footnote: `SPORTSDATA ODDS · COMMAND CENTER`. |
+
+Marc’s “Command center?” message points at the **ops board**. The lobby is the visitor-facing command surface that the **Romper Lobby & Growth** lane is polishing.
+
+---
+
+## SD Command Center — Week of Oct 5 – Oct 9
+
+**Snapshot (pasted from Claude artifact 2026-10-05)**
+
+Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked · **0** Overdue
+
+### SportsData Platform — 10 open
+
+| Task | Status | Owner | Notes |
+|------|--------|-------|-------|
+| ★ CFB / NFL pages: button up what's left | Moving | Mjr | due Oct 7 — Mjr lists leftovers; Claude → closeout list |
+| Token app API access (David’s API) | Blocked | Mjr | David holds API — ask again vs Rolan rebuild |
+| CBB team pages live on ODDS | Moving | Jocel | Confirm how many of 25 teams done |
+| Auto email template | Moving | Rolan | ULTRA important — share draft for sign-off |
+| Season-aware system 2026–27 | Moving | Jocel | URL season fetch done; finish reusable engine |
+| Homepage intro | Up next | Mjr | due Oct 9 — write Friday once Lobby, 2 Mins, CFB/NFL set |
+| AWS consolidation 8→3 | Up next | Eric | Plan documented; pick first server to retire |
+| Don Best security notice | Up next | Eric | Forwarded Sep 26; confirm + act |
+| NBA Fastbreak team pages (30) | Up next | Aris | Confirm progress; set due before tip-off |
+| Picks / VIP: what VIP includes | Up next | Mjr | Scope this week; build next; payments need Token API |
+
+### 4Core / 4D Engine — 3 open
+
+| Task | Status | Owner | Notes |
+|------|--------|-------|-------|
+| CBB 4Core model for basketball season | Moving | Mjr | Top Claude priority — lock qualifying rules |
+| 4D database naming glossary | Up next | Juan | One sheet: field names → meanings |
+| Connect Claude to the 4D app | Up next | Eric | Start read access to 4D DB on AWS |
+
+### Inmate Exchange / Corrlinks — 1 open
+
+| Task | Status | Owner | Notes |
+|------|--------|-------|-------|
+| Corrlinks automation: act on code review | Blocked | Aris | Waiting Rolan + Mjr alignment on review doc |
+
+### Romper Lobby & Growth — 5 open
+
+| Task | Status | Owner | Notes |
+|------|--------|-------|-------|
+| ★ Lobby / marquee polish | Moving | Mjr | due Oct 8 — Mjr settling text this week |
+| ★ 2 Mins construct: build the slider | Up next | Rolan | due Oct 9 — midweek w/ Lobby text; Rolan + Claude |
+| GA4 analytics story for advertiser rate card | Moving | Diana | Weekly snapshot: sessions, time on page, top MLB/WNBA |
+| Logo and YouTube channel art | Up next | Hassan | Fiverr — send brief |
+| Hire YouTube video presenter | Up next | Mjr | PH shortlist of 2 |
+
+---
+
+## Shipped on Lobby (Magic — this week)
+
+### Game Odds — Live | Yday rotate packs (2026-10-05)
+
+- **Live Odds → Game Odds**; bigger panel; Live Picks compact
+- **Live | Yday** tabs; packs **NFL 1 · NBA 2 · NHL 2**; rotate **12s**
+- Live: line only (no money/trash from sign)
+- Yday: graded ATS → **💵** / trash / push
+- Files: `RomperLiveOddsService.php`, `game-odds-card.blade.php`, `game-odds-carousel.js`, `config/romper_lobby.php`
+
+### Inmate Exchange (same day)
+
+- Double blank between blocks → **single** blank (all leagues)
+
+### Earlier same arc
+
+- Game Odds enlarge + type; romper-marquee remap + dark theme
+
+---
+
+## Next on Lobby (queued with Coach)
+
+### Updates section — ring with live ops
+
+After Game Odds settles, coordinate **Updates** to ring with:
+
+1. Win / loss updates  
+2. Page updates  
+3. New entries  
+
+Maps under **★ Lobby / marquee polish** (Moving · Mjr · due Oct 8).
+
+---
+
+## Magic — play to Coach
+
+1. Confirm Game Odds Live|Yday on homepage (hard refresh).
+2. Treat **SD Command Center** as the weekly ops board; Lobby polish stays under **Romper Lobby & Growth**.
+3. When ready: lock Updates “ring” sources → Active under Lobby / marquee polish.

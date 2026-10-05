@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=131">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=133">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -424,6 +424,7 @@
     <script src="{{ asset('js/modules/homepage-v2/kpi-tabs.js') }}?v=1"></script>
     <script src="{{ asset('js/modules/homepage-v2/live-scoreboard-bar.js') }}?v=3"></script>
     <script src="{{ asset('js/modules/homepage-v2/romper-lobby-mirror.js') }}?v=1"></script>
+    <script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=1"></script>
     <script>
         (function () {
             function hidePreloader() {
