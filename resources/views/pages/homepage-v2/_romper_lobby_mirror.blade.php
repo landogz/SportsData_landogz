@@ -2,6 +2,7 @@
 @php
   $L = $lobby ?? [];
   $feeds = $L['feeds'] ?? [];
+  $gameOdds = $L['game_odds'] ?? [];
   $liveOdds = $L['live_odds'] ?? [];
   $liveOddsLeague = (string) ($L['live_odds_league'] ?? 'Odds');
   $liveOddsLogo = (string) ($L['live_odds_logo'] ?? 'img/logos/default.png');
@@ -125,56 +126,9 @@
               </div>
             </div>
 
-            <div class="rr-card rr-mood-live">
-              <div class="rr-card-head rr-card-head--live-odds">
-                <span class="rr-label">Live Odds</span>
-                <span class="rr-head-logo" title="{{ $liveOddsLeague }}">
-                  <img
-                    class="rr-league-logo"
-                    src="{{ $liveOddsLogoUrl }}"
-                    alt="{{ $liveOddsLeague }}"
-                    width="34"
-                    height="34"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='{{ asset('img/logos/default.png') }}';"
-                  >
-                </span>
-                <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
-              </div>
-              <div class="rr-card-body rr-icon-row">
-                @forelse($liveOdds as $odd)
-                  @php
-                    $lineRaw = strtolower(trim((string) ($odd['line'] ?? '')));
-                    if ($lineRaw === '' && preg_match('/\s([+\-]?\d+(?:\.\d+)?|pk)\s*$/i', (string) ($odd['label'] ?? ''), $m)) {
-                      $lineRaw = strtolower($m[1]);
-                    }
-                    if ($lineRaw === 'pk' || $lineRaw === '0' || $lineRaw === '+0' || $lineRaw === '-0') {
-                      $markIcon = 'push.png';
-                    } elseif (str_starts_with($lineRaw, '-')) {
-                      $markIcon = 'money.png';
-                    } else {
-                      $markIcon = 'trash.png';
-                    }
-                    $markUrl = asset('img/adds/' . $markIcon);
-                  @endphp
-                  <a class="rr-icon-pill rr-odds-pill" href="{{ url($odd['url'] ?? '/odds') }}">
-                    <span class="rr-odds-mark" aria-hidden="true">
-                      <img src="{{ $markUrl }}" alt="" width="18" height="18" loading="lazy"
-                        onerror="this.onerror=null;this.src='{{ asset('img/logos/' . $markIcon) }}';">
-                    </span>
-                    <span class="rr-dot"></span>
-                    <span class="rr-pill-text">{{ $odd['label'] ?? '' }}</span>
-                  </a>
-                @empty
-                  <div class="rr-icon-pill">
-                    <span class="rr-dot"></span>
-                    <span class="rr-pill-text">Odds posting soon</span>
-                  </div>
-                @endforelse
-              </div>
-            </div>
+            @include('pages.romper-lobby.partials.game-odds-card', ['gameOdds' => $gameOdds])
 
-            <div class="rr-card rr-mood-neutral">
+            <div class="rr-card rr-mood-neutral rr-card--live-picks">
               <div class="rr-card-head">
                 <span class="rr-label">Live Picks</span>
                 <span class="rr-experts-brand">{{ $livePicksBrand }}</span>

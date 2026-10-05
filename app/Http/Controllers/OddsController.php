@@ -637,7 +637,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * - Line 2: blank
      * - Line 3: Header with first game time in col 1: "06:00PM EST    Open    Current MLine   (1st HL) 1HSc   Public%"
      * - Lines 4–5: First game’s two team rows (rot + name, then Open, Current, MLine, (1st HL), 1HSc, Public%). No time line before them.
-     * - Two blank lines, then for each following game: time line (e.g. "06:00PM EST"), then two team rows, then two blank lines.
+     * - One blank line, then for each following game: time line (e.g. "06:00PM EST"), then two team rows, then one blank line.
      * - Last line: "thanks and be safe"
      * - Sort: by rot. No "N/A"; use empty string. Column widths: numName 22, open 8, current 8, line 8, f5l 8, f5sc 6, public 8.
      */
@@ -841,7 +841,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         if ($formatLeague === 'GOLF') {
             return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'golf', $includeFinalScore);
         }
-        // NCAAB, NFL, and default: NCAAB-style (header only at top, two blank lines between blocks)
+        // NCAAB, NFL, and default: NCAAB-style (header only at top, one blank line between blocks)
         return $this->buildInmateExchangeOutput($filtered, $lines, $na, 'ncaab', $includeFinalScore);
     }
 
@@ -971,7 +971,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     }
                 }
                 $lines[] = '';
-                $lines[] = '';
                 $index++;
             }
             $lines[] = 'thanks and be safe';
@@ -1025,12 +1024,8 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                         );
                     }
                 }
-                // Two blank lines between blocks; only one after the last block (before "thanks and be safe")
-                $isLast = ($index === $total - 1);
+                // Single blank line between blocks (and before "thanks and be safe")
                 $lines[] = '';
-                if (!$isLast) {
-                    $lines[] = '';
-                }
                 $index++;
             }
             $lines[] = 'thanks and be safe';
@@ -1228,11 +1223,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                         $m['ats']
                     );
                 }
-                $isLast = ($index === $total - 1);
                 $lines[] = '';
-                if (!$isLast) {
-                    $lines[] = '';
-                }
                 $index++;
             }
             $lines[] = 'thanks and be safe';
@@ -1268,7 +1259,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     $rowIndex++;
                 }
                 $lines[] = '';
-                $lines[] = '';
                 $index++;
             }
             $lines[] = 'thanks and be safe';
@@ -1298,7 +1288,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                         $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $d['ats']
                     );
                 }
-                $lines[] = '';
                 $lines[] = '';
                 $index++;
             }
@@ -1331,7 +1320,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                         (string)($row->rot ?? ''), $golfer, $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
                     );
                 }
-                $lines[] = '';
                 $lines[] = '';
                 $index++;
             }
@@ -1389,7 +1377,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     );
                 }
             }
-            $lines[] = '';
             $lines[] = '';
             $index++;
         }

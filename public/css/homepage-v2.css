@@ -4732,6 +4732,257 @@ body.homepage-v2 .hv2-lobby .rr-icon-pill {
   min-height: 44px;
 }
 
+body.homepage-v2 .hv2-lobby .rr-col--skinny > .rr-stack {
+  display: flex;
+  flex-direction: column;
+  min-height: min(720px, 85vh);
+  height: 100%;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-card-head--live-odds {
+  flex: 0 0 auto;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-card-head--live-odds .rr-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-league-logo {
+  width: 40px;
+  height: 40px;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  padding: 1rem 0.9rem 1.1rem;
+  min-height: 0;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-pill,
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-icon-pill {
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  align-items: center;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-pill-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-pill-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-mark {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-team-logo {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(16, 24, 40, 0.04);
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-team-logo img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-mark img {
+  width: 22px;
+  height: 22px;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-mark-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-dot {
+  width: 8px;
+  height: 8px;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-tabs {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(16, 24, 40, 0.06);
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-tab {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(16, 24, 40, 0.55);
+  font-family: Oswald, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-tab.is-active {
+  background: #fff;
+  color: #101828;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-panel {
+  display: none;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-panel.is-active {
+  display: flex;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-carousel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-track {
+  display: flex;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  min-height: 0;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-track::-webkit-scrollbar {
+  display: none;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  scroll-snap-align: start;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0.75rem 0.75rem;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-dot {
+  width: 10px;
+  height: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: rgba(16, 24, 40, 0.22);
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-dot.is-active::after {
+  background: var(--rr-orange, #e85d04);
+  width: 10px;
+  height: 10px;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--live-picks {
+  flex: 0 0 auto;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--live-picks .rr-card-head .rr-label {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--live-picks .rr-card-body {
+  padding: 0.65rem 0.75rem 0.75rem;
+  gap: 0.35rem;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--live-picks .rr-icon-pill {
+  min-height: 40px;
+  padding: 0.4rem 0.65rem;
+}
+
+body.homepage-v2 .hv2-lobby .rr-card--live-picks .rr-pill-text {
+  font-size: 0.78rem;
+}
+
 body.homepage-v2 .hv2-lobby .rr-menu-btn {
   min-width: 36px;
   min-height: 36px;
@@ -4754,6 +5005,14 @@ body.homepage-v2 .hv2-lobby .rr-updates-top {
   body.homepage-v2 .hv2-lobby .hv2-lobby__grid.rr-lobby {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  body.homepage-v2 .hv2-lobby .rr-col--skinny > .rr-stack {
+    min-height: 0;
+  }
+
+  body.homepage-v2 .hv2-lobby .rr-card--game-odds {
+    min-height: 240px;
+  }
 }
 
 @media (max-width: 575.98px) {
@@ -4768,6 +5027,24 @@ body.homepage-v2 .hv2-lobby .rr-updates-top {
 
   body.homepage-v2 .hv2-lobby .rr-card-head--live-odds .rr-head-logo {
     display: none;
+  }
+
+  body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-game-odds-tabs {
+    justify-self: end;
+  }
+
+  body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-card-head--live-odds .rr-label {
+    font-size: 0.95rem;
+  }
+
+  body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-odds-pill,
+  body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-icon-pill {
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+  }
+
+  body.homepage-v2 .hv2-lobby .rr-card--game-odds .rr-pill-text {
+    font-size: 0.88rem;
   }
 
   body.homepage-v2 .hv2-lobby .rr-experts-brand {

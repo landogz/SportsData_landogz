@@ -42,16 +42,23 @@ return [
         ['label' => 'Denver Nuggets -4.5', 'line' => '-4.5', 'url' => '/odds', 'league_id' => 3],
         ['label' => 'Boston Celtics -3', 'line' => '-3', 'url' => '/odds', 'league_id' => 3],
     ],
-    'live_odds_limit' => 2,
     'live_odds_url' => '/odds',
     'live_odds_sportsbook' => 158,
-    // NFL, CFB, NBA, NCAAB, WNBA
-    'live_odds_league_ids' => [1, 2, 3, 4, 8],
+    // Auto-rotate pack interval (ms) — same idea as NFL/CFB scoreboard, 12s for Game Odds.
+    'live_odds_rotate_ms' => 12000,
+    // Per-league pack quotas for Live and Yday (NFL 1 · NBA 2 · NHL 2).
+    'live_odds_packs' => [
+        1 => 1, // NFL
+        3 => 2, // NBA
+        7 => 2, // NHL
+    ],
+    'live_odds_league_ids' => [1, 3, 7],
     'live_odds_league_logos' => [
         1 => ['league' => 'NFL', 'logo' => 'img/logos/NFL.png'],
         2 => ['league' => 'CFB', 'logo' => 'img/logos/ncaafb_logo.png'],
         3 => ['league' => 'NBA', 'logo' => 'img/logos/nba.png'],
         4 => ['league' => 'NCAAB', 'logo' => 'img/logos/ncaab.png'],
+        7 => ['league' => 'NHL', 'logo' => 'img/logos/nhl.png'],
         8 => ['league' => 'WNBA', 'logo' => 'img/logos/wnba.png'],
     ],
     'live_picks' => [
