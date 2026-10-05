@@ -92,8 +92,8 @@ class ScoreBuzzBoardController extends Controller
                 'su'       => $r->su,
                 'ats'      => $r->ats,
                 'ou'       => $r->ou_ats,
-                'teamLogo' => asset($helmets->pathForOddsTeam((int) $r->team_id, $teamName, null) ?: 'img/football.png'),
-                'foeLogo'  => asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/football.png'),
+                'teamLogo' => asset($helmets->pathForOddsTeam((int) $r->team_id, $teamName, null) ?: 'img/helmets/default.png'),
+                'foeLogo'  => asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/helmets/default.png'),
             ];
         }
 
@@ -114,7 +114,7 @@ class ScoreBuzzBoardController extends Controller
             ->orderBy('t.team_name')
             ->get()
             ->map(function ($t) use ($helmets) {
-                $t->logo = $helmets->pathForOddsTeam((int) $t->team_id, $t->team_name, null) ?: 'img/football.png';
+                $t->logo = $helmets->pathForOddsTeam((int) $t->team_id, $t->team_name, null) ?: 'img/helmets/default.png';
 
                 return $t;
             });
@@ -124,7 +124,7 @@ class ScoreBuzzBoardController extends Controller
             $teamId = (int) ($sbTeams->first()->team_id ?? 0);
         }
         $sbTeamName  = $names[$teamId] ?? ('Team '.$teamId);
-        $sbTeamLogo  = asset($helmets->pathForOddsTeam($teamId, $sbTeamName, null) ?: 'img/football.png');
+        $sbTeamLogo  = asset($helmets->pathForOddsTeam($teamId, $sbTeamName, null) ?: 'img/helmets/default.png');
         $sbTeamBoard = ScoreBuzzSeries::where('team_id', $teamId)->where('league', $league)
             ->orderBy('game_date')
             ->get()
@@ -139,7 +139,7 @@ class ScoreBuzzBoardController extends Controller
                 'oul'    => $r->ou_line,
                 'ou'     => $r->ou_ats,
                 'played' => (bool) $r->played,
-                'foeLogo'=> asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/football.png'),
+                'foeLogo'=> asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/helmets/default.png'),
             ])->values()->all();
 
         return view('pages.scorebuzz-board', [

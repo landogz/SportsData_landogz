@@ -228,8 +228,8 @@
       @php $sbCur = $sbTeams->firstWhere('team_id', $sbTeamId); @endphp
       <div class="sbz-select" id="sbzTeamPicker" data-url="{{ $boardUrl ?? url('score-buzz') }}">
         <button type="button" class="sbz-select-btn" aria-haspopup="listbox" aria-expanded="false">
-          <img class="sbz-team-logo" src="{{ asset($sbCur->logo ?? 'img/football.png') }}" alt=""
-               onerror="this.onerror=null;this.src='{{ asset('img/football.png') }}'">
+          <img class="sbz-team-logo" src="{{ asset($sbCur->logo ?? 'img/helmets/default.png') }}" alt=""
+               onerror="this.onerror=null;this.src='{{ asset('img/helmets/default.png') }}'">
           <span class="cur-name">{{ $sbTeamName }}</span>
           <svg class="caret" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
         </button>
@@ -238,7 +238,7 @@
             <button type="button" class="sbz-opt {{ (int) $t->team_id === (int) $sbTeamId ? 'is-sel' : '' }}"
                     role="option" aria-selected="{{ (int) $t->team_id === (int) $sbTeamId ? 'true' : 'false' }}"
                     data-team="{{ $t->team_id }}">
-              <img src="{{ asset($t->logo) }}" alt="" onerror="this.onerror=null;this.src='{{ asset('img/football.png') }}'">
+              <img src="{{ asset($t->logo) }}" alt="" onerror="this.onerror=null;this.src='{{ asset('img/helmets/default.png') }}'">
               <span>{{ $t->team_name }}</span>
             </button>
           @endforeach
@@ -274,7 +274,7 @@
 <script>
 const GAMES = @json($games);
 const CONFS = @json($confs);
-const SBZ_BALL = @json(asset('img/football.png'));
+const SBZ_DEFAULT = @json(asset('img/helmets/default.png'));
 const CONF_WORD = @json($confWord ?? 'conference');   // "conference" (CFB) / "division" (NFL)
 const CONF_COLOR = Object.fromEntries(CONFS.filter(c=>c.color).map(c=>[c.code,c.color]));
 const CONF_ORDER = CONFS.filter(c=>c.code!=="ALL").map(c=>c.code);
@@ -344,7 +344,7 @@ function listRow(g){
   const foeLine=g.line===null?null:-g.line;
   const badge=`<span class="conf-badge" style="background:${CONF_COLOR[g.teamConf]||'#4a4a4a'}">${g.teamConf}</span>`+
     (g.foeConf&&g.foeConf!==g.teamConf?`<span class="conf-badge" style="background:${CONF_COLOR[g.foeConf]||'#4a4a4a'};opacity:.7">${g.foeConf}</span>`:"");
-  const lt=(name,score,win,line,logo)=>`<div class="lt ${win?'win':''}"><span class="tick">▸</span><img class="lt-logo" src="${logo||SBZ_BALL}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${SBZ_BALL}'"><span class="nm">${name}</span>${(line!==null&&line!==0)?`<span class="t-fav">${fmtLine(line)}</span>`:''}<span class="sc">${score}</span></div>`;
+  const lt=(name,score,win,line,logo)=>`<div class="lt ${win?'win':''}"><span class="tick">▸</span><img class="lt-logo" src="${logo||SBZ_DEFAULT}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${SBZ_DEFAULT}'"><span class="nm">${name}</span>${(line!==null&&line!==0)?`<span class="t-fav">${fmtLine(line)}</span>`:''}<span class="sc">${score}</span></div>`;
   return `<div class="lrow"><div class="lconf">${badge}<span class="ldate">${fmtDate(g.date)}</span></div>`+
     `<div class="lmu">${lt(g.team,g.ts,teamWin,g.line,g.teamLogo)}${lt(g.foe,g.fs,foeWin,foeLine,g.foeLogo)}</div>`+
     `<div class="lats">${atsIconNat(g.ats)}</div><div class="lou">${ouCompactNat(g.ou,g.oul)}</div><div class="ltot">${g.ts+g.fs}</div></div>`;
@@ -476,7 +476,7 @@ syncViewBtns();
         var foeLine=osuLine===null?null:-osuLine;
         function lt(name,score,win,line,showScore,logo){
             var fav=(line!==null&&line!==0)?'<span class="sbb-fav">'+fmtLine(line)+'</span>':'';
-            return '<div class="sbb-lt'+(win?' win':'')+'"><span class="sbb-tick">▸</span><img class="sbb-lt-logo" src="'+(logo||SBZ_BALL)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+SBZ_BALL+'\'"><span class="nm">'+esc(name)+'</span>'+fav+'<span class="sc">'+(showScore?score:'—')+'</span></div>';
+            return '<div class="sbb-lt'+(win?' win':'')+'"><span class="sbb-tick">▸</span><img class="sbb-lt-logo" src="'+(logo||SBZ_DEFAULT)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+SBZ_DEFAULT+'\'"><span class="nm">'+esc(name)+'</span>'+fav+'<span class="sc">'+(showScore?score:'—')+'</span></div>';
         }
         var right;
         if(up){
