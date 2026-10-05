@@ -21,7 +21,7 @@ Implementation: `App\Http\Controllers\OddsController::generateOddsText()`, `buil
 
 - **Header:** Only at top; first column = first game’s time, then: `Open  Current  MLine  (1st HL)  1HSc  Public%`.
 - **First game:** No time line; two team rows under the header.
-- **Next games:** Time on its own line, then two team rows. **Two blank lines** between blocks.
+- **Next games:** Time on its own line, then two team rows. **One blank line** between blocks.
 - **Column widths:** numName 22, open 8, current 8, line 8, f5l 8, f5sc 6, public 8.
 
 ---
@@ -37,7 +37,7 @@ Implementation: `App\Http\Controllers\OddsController::generateOddsText()`, `buil
 ## NBA
 
 - **Every** game block has a header row: first column = game time; first **block** has full labels; later blocks have time + empty columns.
-- Then two data rows. Two blank lines between blocks.
+- Then two data rows. One blank line between blocks.
 - **Columns:** Include ATS. Widths: numName 26, open 8, current 8, line 8, f5l 8, f5sc 6, fscore 7 (when used), ats 8.
 - **When `includeFinalScore` is true and any listed game has a final score:** `Open`, `Current`, `Mline`, `(1st HL)`, `1HSc`, `FScore`, `ATS`. `(1st HL)` from `first_half_ov_un` / `first_half_game` (same as odds board); `1HSc` from Q1+Q2 scores.
 - **Otherwise:** `Open`, `Current`, `Mline`, `(1st HL)`, `1HSc`, `ATS` (last column header is `ATS`, not blank).
@@ -65,4 +65,4 @@ Implementation: `App\Http\Controllers\OddsController::generateOddsText()`, `buil
 - **Team column:** Rotation + space + 3-letter team (`team_abbreviation`, or first three letters of `team_name` if missing), e.g. `907 SFG`.
 - **Pitcher:** `pitcher_full_name`, else `pitcher_name`.
 - **Column widths (fixed):** timeOrRot 14 (game time or `901 WAS`), pitcher 30, open 6, current 8, line 12, f5l 8, f5sc 6, fscore 7, ats 8. All values truncated/padded with `sprintf` so odds columns stay aligned.
-- **Blocks:** Two team rows per game; two blank lines between games; last block has one blank line before `thanks and be safe`.
+- **Blocks:** Two team rows per game; one blank line between games (and before `thanks and be safe`).
