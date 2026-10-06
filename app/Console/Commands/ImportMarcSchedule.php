@@ -245,6 +245,7 @@ class ImportMarcSchedule extends Command
         }
 
         $rows = [];
+        $foeRows = [];
         $unresolved = [];
         $undated = 0;
 
@@ -281,13 +282,40 @@ class ImportMarcSchedule extends Command
                 continue;
             }
 
+            $eventId = $this->syntheticEventId($when, $teamId, $foeId);
             $rows[] = [
                 'team_id' => $teamId,
                 'team_name' => (str_starts_with($site, 'H') ? '@ ' : '').$this->name($teamId),
                 'game_date' => $when,
                 'rvng' => $entry['rvng'] !== '' ? $entry['rvng'] : null,
-                'event_id' => $this->syntheticEventId($when, $teamId, $foeId),
+                'event_id' => $eventId,
             ];
+            // Opponent companion: the other side of the matchup, under the same
+            // (symmetric) event_id so the card has a row to pair against. FBS
+            // foes also appear as their own "Team" line and are de-duped below;
+            // FCS foes (prefixed Z, never a Team row) exist only here — without
+            // this their games show a blank opponent and drop off the board.
+            $foeRows[] = [
+                'team_id' => $foeId,
+                'team_name' => (str_starts_with($site, 'A') ? '@ ' : '').$this->name($foeId),
+                'game_date' => $when,
+                'rvng' => null,
+                'event_id' => $eventId,
+            ];
+        }
+
+        // Keep each team's own authored row (with its RVNG); add a companion
+        // only where a side is otherwise missing — i.e. the FCS opponents.
+        $have = [];
+        foreach ($rows as $r) {
+            $have[$r['event_id'].'|'.$r['team_id']] = true;
+        }
+        foreach ($foeRows as $fr) {
+            $k = $fr['event_id'].'|'.$fr['team_id'];
+            if (! isset($have[$k])) {
+                $have[$k] = true;
+                $rows[] = $fr;
+            }
         }
 
         $this->line(sprintf('  parsed %d rows; %d had no date, %d unresolved names',
