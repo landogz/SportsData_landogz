@@ -92,6 +92,7 @@
         overflow: hidden;
         background: #fff;
         margin-bottom: 14px;
+        height: 447px;
     }
     .foe-merged > table { margin: 0 !important; }
     .foe-merged .gt-wrap.gt-series {
