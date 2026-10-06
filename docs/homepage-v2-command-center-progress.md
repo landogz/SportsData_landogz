@@ -73,6 +73,15 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 - Auto-load weather on init; calmer empty/error fill states
 - Verify first on `/nfltouchdown2026` · **Dallas Cowboys · NFC East** (same partial powers CFB 2026 too)
 
+### Weather vane TLC (2026-10-06)
+
+- Aligned Rain / Wind: value-over-label both columns; dome → `0%` / `Calm`
+- Dome keeps original `dome.png`; condition copy → **Climate controlled**
+- Drop duplicate bottom “Controlled weather” bar (only show distinct forecast detail)
+- Elevation: soft shadow + 1px border; even `gap` between sections
+- Scene-tinted card + accent icon circle; pin / rain / wind SVG marks
+- File: `resources/views/pages/_game_tabs.blade.php`
+
 ### Game Odds — Live | Yday rotate packs (2026-10-05)
 
 - **Live Odds → Game Odds**; bigger panel; Live Picks compact
