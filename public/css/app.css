@@ -2101,15 +2101,20 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   box-sizing: border-box;
 }
 
+/* Schedule + Options split leftover height evenly so bottoms stay flush
+   (foe-merged ≈ Options — e.g. both ~447px when the outline card is tall). */
 .bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .foe-merged,
 .bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) > .foe-merged {
-  flex: 0 0 auto;
+  flex: 1 1 0;
   min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .gt-wrap,
 .bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) > .gt-wrap {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   width: 100%;
   display: flex;
