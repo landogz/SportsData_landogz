@@ -54,7 +54,7 @@ class RomperLobbyPageService
             'game_odds' => [
                 'live' => $liveOddsPayload['live'] ?? ['packs' => []],
                 'yday' => $liveOddsPayload['yday'] ?? ['packs' => []],
-                'rotate_ms' => (int) ($liveOddsPayload['rotate_ms'] ?? ($cfg['live_odds_rotate_ms'] ?? 12000)),
+                'rotate_ms' => (int) ($liveOddsPayload['rotate_ms'] ?? ($cfg['live_odds_rotate_ms'] ?? 20000)),
             ],
             'live_odds' => $liveOddsPayload['items'] ?? [],
             'live_odds_league' => $liveOddsPayload['league'] ?? 'Odds',

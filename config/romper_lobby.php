@@ -44,8 +44,8 @@ return [
     ],
     'live_odds_url' => '/odds',
     'live_odds_sportsbook' => 158,
-    // Auto-rotate pack interval (ms) — same idea as NFL/CFB scoreboard, 12s for Game Odds.
-    'live_odds_rotate_ms' => 12000,
+    // Auto-rotate pack interval (ms) — same idea as NFL/CFB scoreboard, ~20s per Game Odds view.
+    'live_odds_rotate_ms' => 20000,
     // Per-league pack quotas for Live and Yday (NFL 1 · NBA 2 · NHL 2).
     'live_odds_packs' => [
         1 => 1, // NFL

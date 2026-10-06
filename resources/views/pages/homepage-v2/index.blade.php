@@ -424,7 +424,7 @@
     <script src="{{ asset('js/modules/homepage-v2/kpi-tabs.js') }}?v=1"></script>
     <script src="{{ asset('js/modules/homepage-v2/live-scoreboard-bar.js') }}?v=3"></script>
     <script src="{{ asset('js/modules/homepage-v2/romper-lobby-mirror.js') }}?v=1"></script>
-    <script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=1"></script>
+    <script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=2"></script>
     <script>
         (function () {
             function hidePreloader() {

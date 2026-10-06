@@ -73,6 +73,7 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 - Live: line only (no money/trash from sign)
 - Yday: graded ATS → **💵** / trash / push
 - Files: `RomperLiveOddsService.php`, `game-odds-card.blade.php`, `game-odds-carousel.js`, `config/romper_lobby.php`
+- **Tempo (2026-10-06):** pack rotate **20s** per view (`live_odds_rotate_ms => 20000`)
 
 ### Inmate Exchange (same day)
 
