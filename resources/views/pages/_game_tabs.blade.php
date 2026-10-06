@@ -657,12 +657,13 @@
         position: relative;
         overflow: visible;
         border-radius: 12px;
-        padding: 14px 12px 14px 28px;
+        padding: 16px 12px 16px 28px;
         box-sizing: border-box;
         width: 100%;
         display: flex;
-        align-items: center;
-        justify-content: flex-end;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
         background: linear-gradient(90deg,
             hsl(var(--gt-wx-h0), 58%, var(--gt-wx-l0)) 0%,
             hsl(var(--gt-wx-h1), 62%, var(--gt-wx-l1)) 28%,
@@ -678,6 +679,16 @@
         --gt-wx-l2: 56%;
         --gt-wx-l3: 66%;
     }
+    /* Stack centers in the banner; Expand sits outside the glass so dome + outdoor match. */
+    .gt-wx .gt-wx-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+    }
     .gt-wx .rm-weather-card {
         position: relative;
         isolation: isolate;
@@ -687,21 +698,15 @@
         grid-template-areas:
             "copy"
             "stats"
-            "loc"
-            "detail"
-            "expand";
+            "loc";
         align-items: center;
-        justify-items: center;
         column-gap: 0;
         row-gap: 8px;
         min-width: 0;
-        width: 100%;
+        width: calc(100% - 22px);
         max-width: 100%;
-        /* Same compact footprint with or without Expand / long temp. */
-        min-height: 168px;
-        margin: 4px 2px 4px 22px;
+        margin: 0 0 0 22px;
         padding: 14px 14px 12px 64px;
-        box-sizing: border-box;
         border-radius: 16px;
         color: #fff;
         background:
@@ -713,6 +718,7 @@
             inset 0 1px 0 rgba(255, 255, 255, 0.45);
         -webkit-backdrop-filter: blur(14px) saturate(1.25);
         backdrop-filter: blur(14px) saturate(1.25);
+        box-sizing: border-box;
     }
     .gt-wx .rm-weather-card::before {
         content: "";
@@ -730,8 +736,8 @@
         z-index: 4;
         left: -26px;
         top: 50%;
-        -webkit-transform: translateY(-50%);
         transform: translateY(-50%);
+        -webkit-transform: translateY(-50%);
         width: 78px;
         height: 78px;
         display: inline-flex;
@@ -757,14 +763,11 @@
         position: relative;
         z-index: 1;
         min-width: 0;
-        width: 100%;
-        min-height: 42px;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
         gap: 3px;
-        text-align: center;
     }
     .gt-wx .rm-weather-temp {
         font-family: Inter, Arial, sans-serif;
@@ -861,39 +864,28 @@
     }
     .gt-wx .gt-wx-loc-ico svg { width: 100%; height: 100%; display: block; }
     .gt-wx .gt-wx-detail {
-        grid-area: detail;
         display: none;
         margin: 0;
-        padding: 6px 2px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 0 8px;
+        max-width: 100%;
         font-size: 10.5px;
         font-weight: 500;
         line-height: 1.35;
-        color: rgba(255, 255, 255, 0.82);
+        color: rgba(255, 255, 255, 0.9);
         text-align: center;
-        position: relative;
-        z-index: 1;
-    }
-    .gt-wx.is-expanded .gt-wx-detail { display: block; }
-    .gt-wx .gt-wx-expand,
-    .gt-wx .gt-wx-expand-slot {
-        grid-area: expand;
-        position: relative;
-        z-index: 2;
-        justify-self: center;
-        margin: 2px 0 0;
-        min-height: 30px;
-        min-width: 44px;
+        text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
         box-sizing: border-box;
     }
-    .gt-wx .gt-wx-expand-slot {
-        visibility: hidden;
-        pointer-events: none;
-        width: 44px;
-    }
+    .gt-wx.is-expanded .gt-wx-detail { display: block; }
     .gt-wx .gt-wx-expand {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 auto;
         appearance: none;
         -webkit-appearance: none;
+        margin: 0;
+        min-height: 30px;
+        min-width: 44px;
         padding: 6px 14px;
         border-radius: 999px;
         border: 1px solid rgba(255, 255, 255, 0.45);
@@ -917,28 +909,28 @@
     .gt-wx:not(.is-expanded) .gt-wx-expand-label-less { display: none; }
     @media (max-width: 480px) {
         .gt-wx {
-            padding: 12px 10px 12px 22px;
+            padding: 14px 10px 14px 22px;
             border-radius: 10px;
         }
+        .gt-wx .gt-wx-stack { gap: 6px; }
         .gt-wx .rm-weather-card {
-            margin: 2px 0 2px 16px;
+            margin: 0 0 0 16px;
+            width: calc(100% - 16px);
             padding: 12px 12px 10px 54px;
             border-radius: 14px;
             column-gap: 8px;
             row-gap: 6px;
-            min-height: 152px;
         }
         .gt-wx .rm-weather-icon {
             width: 64px;
             height: 64px;
             left: -20px;
             top: 50%;
-            -webkit-transform: translateY(-50%);
             transform: translateY(-50%);
+            -webkit-transform: translateY(-50%);
         }
         .gt-wx .rm-weather-icon img { width: 64px; height: 64px; }
         .gt-wx .rm-weather-emoji { font-size: 52px; }
-        .gt-wx .rm-weather-copy { min-height: 38px; }
         .gt-wx .rm-weather-temp { font-size: 15px; }
         .gt-wx .rm-weather-desc { font-size: 11px; }
         .gt-wx .gt-wx-stat-val { font-size: 12px; }
@@ -1817,32 +1809,34 @@ function gtWeatherHtml(d, name) {
         : '<span class="rm-weather-emoji">' + emoji + '</span>';
 
     return '<div class="gt-wx' + dayClass + '" style="' + hueStyle + '" data-gt-wx-cond="' + gtEsc(cond) + '">' +
-        '<div class="rm-weather-card">' +
-            '<div class="rm-weather-icon" aria-hidden="true">' + iconHtml + '</div>' +
-            '<div class="rm-weather-copy">' +
-                (temp ? '<div class="rm-weather-temp">' + gtEsc(temp) + '</div>' : '') +
-                '<div class="rm-weather-desc">' + gtEsc(cond) + '</div>' +
-            '</div>' +
-            '<div class="gt-wx-stats">' +
-                '<div class="gt-wx-stat">' +
-                    '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
-                    '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
+        '<div class="gt-wx-stack">' +
+            '<div class="rm-weather-card">' +
+                '<div class="rm-weather-icon" aria-hidden="true">' + iconHtml + '</div>' +
+                '<div class="rm-weather-copy">' +
+                    (temp ? '<div class="rm-weather-temp">' + gtEsc(temp) + '</div>' : '') +
+                    '<div class="rm-weather-desc">' + gtEsc(cond) + '</div>' +
                 '</div>' +
-                '<div class="gt-wx-stat">' +
-                    '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
-                    '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
+                '<div class="gt-wx-stats">' +
+                    '<div class="gt-wx-stat">' +
+                        '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
+                        '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
+                    '</div>' +
+                    '<div class="gt-wx-stat">' +
+                        '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
+                        '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
+                    '</div>' +
                 '</div>' +
+                (place
+                    ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
+                    : '') +
             '</div>' +
-            (place
-                ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
-                : '<div class="gt-wx-loc" aria-hidden="true">&nbsp;</div>') +
             (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
             (showDetail
                 ? '<button type="button" class="gt-wx-expand" data-gt-wx-expand aria-expanded="false">' +
                     '<span class="gt-wx-expand-label-more">Expand</span>' +
                     '<span class="gt-wx-expand-label-less">Collapse</span>' +
                   '</button>'
-                : '<span class="gt-wx-expand-slot" aria-hidden="true"></span>') +
+                : '') +
         '</div>' +
     '</div>';
 }

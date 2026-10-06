@@ -89,8 +89,9 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 
 ### Weather glass align (2026-10-07)
 
-- Dome + outdoor glass cards share the same compact footprint (`min-height`, centered copy/stats/loc)
-- Icon vertically centered; Expand footer always reserved (invisible slot when no detail)
+- Glass card = temp · condition · Rain/Wind · place only (same for dome + outdoor)
+- **Expand** + forecast detail sit outside the glass so Summerfield matches Arlington
+- Banner centers the stack; icon vertically centered on the card
 - File: `resources/views/pages/_game_tabs.blade.php`
 
 ### Options compact Weather + flush bottom (2026-10-07)
