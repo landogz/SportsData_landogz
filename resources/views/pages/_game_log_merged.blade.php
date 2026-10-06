@@ -155,6 +155,7 @@
   .glm-role{font-weight:800;font-size:11px;border-radius:5px;}
   .glm-role.cover{background:var(--glm-win-bg);color:var(--glm-win);}
   .glm-role.nocover{background:var(--glm-loss-bg);color:var(--glm-loss);}
+  .glm-role.push{background:#edeef1;color:#5f6675;}
   .glm-ou{font-size:11px;white-space:nowrap;}
   .glm-ou .u{color:var(--glm-loss);} .glm-ou .o{color:var(--glm-win);}
   .glm-rv{font-size:11.5px;font-weight:800;color:var(--glm-ink);white-space:nowrap;}
@@ -210,7 +211,7 @@
           $role   = $glmRole($s);
           $su     = strtoupper((string) $s->straight_up_result);
           $atsR   = substr($role, -1);
-          $roleCls = $atsR === 'W' ? 'cover' : ($atsR === 'L' ? 'nocover' : '');
+          $roleCls = $atsR === 'W' ? 'cover' : ($atsR === 'L' ? 'nocover' : ($atsR === 'P' ? 'push' : ''));
           $ou     = strtoupper((string) $s->over_under_result);
           $ouUnder = str_contains($ou, 'UN') || preg_match('/\bU\b/', $ou);
           // Marc: show just O / U (not OVR / Und).
