@@ -153,24 +153,22 @@
         box-sizing: border-box;
         overflow: hidden;
     }
-    /* Options box keeps natural size and top-aligns — except Weather, which
-       stretches to fill the Options column so Ian's vane isn't a tiny island. */
-    .gt-wrap:not(.gt-series){ align-self: flex-start; width: 100%; }
-    .gt-wrap:not(.gt-series).gt-on-weather {
+    /* Options fills leftover height under the schedule (outline card is a flex
+       column). Every tab fills the same Options height when first selected. */
+    .gt-wrap:not(.gt-series) {
         align-self: stretch;
+        width: 100%;
+        flex: 1 1 auto;
+        min-height: 160px;
         display: flex;
         flex-direction: column;
-        min-height: 240px;
     }
-    .gt-wrap.gt-on-weather .gt-body {
+    .gt-wrap:not(.gt-series).gt-on-weather {
+        overflow: visible;
+    }
+    .gt-wrap:not(.gt-series) .gt-body {
         flex: 1 1 auto;
         display: flex;
-        flex-direction: column;
-        min-height: 0;
-    }
-    .gt-wrap.gt-on-weather .gt-panel.is-active[data-gt-panel="weather"] {
-        display: flex;
-        flex: 1 1 auto;
         flex-direction: column;
         min-height: 0;
     }
@@ -180,11 +178,14 @@
         flex-direction: column;
         min-height: 0;
         width: 100%;
+        overflow: visible;
     }
     .gt-wrap.gt-on-weather .gt-wx,
     .gt-wrap.gt-on-weather .gt-wx-empty {
         flex: 1 1 auto;
-        min-height: 200px;
+        min-height: 0;
+        width: 100%;
+        overflow: visible;
     }
 
     /* Accent bar: SU • ATS • OU YTD | Season Schedule | STANDINGS.
@@ -265,21 +266,83 @@
     .gt-body { padding: 10px var(--gt-gutter) var(--gt-gutter); }
     .gt-panel { display: none; }
     .gt-panel.is-active { display: block; }
+    .gt-wrap:not(.gt-series) .gt-panel.is-active {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .gt-wrap.gt-on-weather .gt-panel.is-active[data-gt-panel="weather"] {
+        overflow: visible;
+    }
 
     .gt-empty { color: #6c757d; font-size: 12px; margin: 0; padding: 10px 0; text-align: center; }
     .gt-wx-empty {
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
+        gap: 6px;
         text-align: center;
-        padding: 16px 12px;
-        border-radius: 8px;
-        background: linear-gradient(160deg, #f2f4f7 0%, #e3e8ee 100%);
+        padding: 18px 14px;
+        border-radius: 12px;
+        background:
+            radial-gradient(120% 140% at 12% 0%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 48%),
+            linear-gradient(135deg, #e8edf4 0%, #d5dde8 100%);
+        border: 1px solid rgba(16, 24, 40, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
         color: #5b6570;
         font-size: 13px;
         font-weight: 600;
         line-height: 1.35;
         box-sizing: border-box;
+        min-height: 120px;
+    }
+    .gt-wx-empty-ico {
+        font-size: 28px;
+        line-height: 1;
+        opacity: .9;
+        filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.12));
+    }
+    .gt-wx-empty-title {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        color: #1f2a36;
+        letter-spacing: -.01em;
+    }
+    .gt-wx-empty-msg {
+        margin: 0;
+        max-width: 22rem;
+        font-size: 12px;
+        font-weight: 500;
+        color: #5b6570;
+        line-height: 1.4;
+    }
+    .gt-wx-empty-retry {
+        appearance: none;
+        -webkit-appearance: none;
+        margin-top: 4px;
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(16, 24, 40, 0.14);
+        background: #fff;
+        color: #1f2a36;
+        font-family: Inter, Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+    }
+    .gt-wx-empty-retry:hover,
+    .gt-wx-empty-retry:focus-visible {
+        border-color: var(--gt-accent, #C55E18);
+        color: var(--gt-accent, #C55E18);
+        outline: none;
     }
 
     .gt-row {
@@ -580,331 +643,284 @@
     .gt-modal-body { font-size: 13px; line-height: 1.6; color: #333; text-align: justify; }
     .gt-modal-body p { margin: 0 0 10px; }
 
-    /* Weather, scaled to card width.
-       Each condition gets a faded scene behind the readings: a tinted sky plus
-       one animated layer. Everything sits under .gt-wx-sky at low opacity so
-       the numbers stay the thing you read. */
+    /* Weather — lobby glass card on a hue-wheel banner.
+       --gt-wx-h0…h3 come from condition → romper_lobby daypart hues. */
     .gt-wx {
+        --gt-wx-h0: 210;
+        --gt-wx-h1: 205;
+        --gt-wx-h2: 200;
+        --gt-wx-h3: 195;
+        --gt-wx-l0: 22%;
+        --gt-wx-l1: 32%;
+        --gt-wx-l2: 42%;
+        --gt-wx-l3: 54%;
         position: relative;
-        overflow: hidden;
-        border-radius: 10px;
-        padding: 16px 14px 14px;
-        isolation: isolate;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 12px;
+        overflow: visible;
+        border-radius: 12px;
+        padding: 14px 12px 14px 28px;
         box-sizing: border-box;
         width: 100%;
-        border: 1px solid rgba(16, 24, 40, 0.1);
-        box-shadow: 0 4px 14px rgba(16, 24, 40, 0.08);
-    }
-    .gt-wx > *:not(.gt-wx-sky) { position: relative; z-index: 1; }
-    .gt-wx-sky {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        opacity: .42;
-        -webkit-mask-image: linear-gradient(to bottom,
-            rgba(0,0,0,.22) 0%,
-            rgba(0,0,0,.5) 40%,
-            rgba(0,0,0,.82) 75%,
-            rgba(0,0,0,1) 100%);
-        mask-image: linear-gradient(to bottom,
-            rgba(0,0,0,.22) 0%,
-            rgba(0,0,0,.5) 40%,
-            rgba(0,0,0,.82) 75%,
-            rgba(0,0,0,1) 100%);
-        pointer-events: none;
-    }
-    /* Soft floor — keeps the panel grounded without a heavy band. */
-    .gt-wx::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background: linear-gradient(to bottom,
-            rgba(0,0,0,0) 50%,
-            rgba(0,0,0,.04) 100%);
-    }
-    .gt-wx--night::after {
-        background: linear-gradient(to bottom,
-            rgba(0,0,0,0) 45%,
-            rgba(0,0,0,.18) 78%,
-            rgba(0,0,0,.30) 100%);
-    }
-    .gt-wx-sky::before,
-    .gt-wx-sky::after { content: ''; position: absolute; inset: 0; }
-
-    /* Sunny — warm wash with a slow breathing glow. */
-    .gt-wx--sunny { background: linear-gradient(160deg, #fff6e0 0%, #ffe9bd 100%); }
-    .gt-wx--sunny .gt-wx-sky::before {
-        background: radial-gradient(circle at 78% 18%, rgba(255,193,64,.95) 0%, rgba(255,193,64,0) 42%);
-        animation: gtSunPulse 6s ease-in-out infinite;
-    }
-    @keyframes gtSunPulse { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.12); opacity: 1; } }
-
-    /* Cloudy — two soft banks drifting at different speeds. */
-    .gt-wx--cloudy { background: linear-gradient(160deg, #eef2f6 0%, #dbe3ec 100%); }
-    .gt-wx--cloudy .gt-wx-sky::before,
-    .gt-wx--cloudy .gt-wx-sky::after {
-        background:
-            radial-gradient(ellipse 60px 22px at 20% 30%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
-            radial-gradient(ellipse 80px 26px at 70% 55%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%);
-        animation: gtDrift 22s linear infinite;
-    }
-    .gt-wx--cloudy .gt-wx-sky::after { animation-duration: 34s; animation-direction: reverse; opacity: .6; }
-    @keyframes gtDrift { from { transform: translateX(-18%); } to { transform: translateX(18%); } }
-
-    /* Rain — angled streaks falling over a grey-blue sky. */
-    .gt-wx--rain { background: linear-gradient(160deg, #e3e9f0 0%, #c3ced9 100%); }
-    .gt-wx--rain .gt-wx-sky::before {
-        background-image: repeating-linear-gradient(
-            105deg,
-            rgba(120,150,180,.55) 0 1px,
-            rgba(120,150,180,0) 1px 9px
-        );
-        animation: gtRain .7s linear infinite;
-    }
-    @keyframes gtRain { from { background-position: 0 0; } to { background-position: -18px 40px; } }
-
-    /* Storm — darker, with an occasional flash. */
-    .gt-wx--storm { background: linear-gradient(160deg, #cdd4dd 0%, #97a3b2 100%); }
-    .gt-wx--storm .gt-wx-sky::before {
-        background-image: repeating-linear-gradient(
-            100deg,
-            rgba(70,90,115,.6) 0 1px,
-            rgba(70,90,115,0) 1px 8px
-        );
-        animation: gtRain .5s linear infinite;
-    }
-    .gt-wx--storm .gt-wx-sky::after {
-        background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,0) 55%);
-        opacity: 0;
-        animation: gtFlash 7s steps(1, end) infinite;
-    }
-    @keyframes gtFlash {
-        0%, 92%, 100% { opacity: 0; }
-        93% { opacity: .85; }
-        94% { opacity: 0; }
-        95% { opacity: .6; }
-        96% { opacity: 0; }
-    }
-
-    /* Snow — drifting flakes on a pale sky. */
-    .gt-wx--snow { background: linear-gradient(160deg, #f4f8fb 0%, #dce7f0 100%); }
-    .gt-wx--snow .gt-wx-sky::before {
-        background-image:
-            radial-gradient(circle at 20% 10%, #fff 1.4px, transparent 1.6px),
-            radial-gradient(circle at 62% 30%, #fff 1.6px, transparent 1.8px),
-            radial-gradient(circle at 85% 15%, #fff 1.2px, transparent 1.4px);
-        background-size: 60px 60px, 80px 80px, 50px 50px;
-        animation: gtSnow 9s linear infinite;
-    }
-    @keyframes gtSnow { from { background-position: 0 -60px, 0 -80px, 0 -50px; } to { background-position: 12px 60px, -14px 80px, 8px 50px; } }
-
-    /* Fog — horizontal haze sliding across. */
-    .gt-wx--fog { background: linear-gradient(160deg, #eceff2 0%, #d7dde2 100%); }
-    .gt-wx--fog .gt-wx-sky::before {
-        background: repeating-linear-gradient(
-            180deg,
-            rgba(255,255,255,.75) 0 6px,
-            rgba(255,255,255,0) 6px 16px
-        );
-        animation: gtDrift 26s ease-in-out infinite alternate;
-    }
-
-    /* Wind — long streaks sweeping through. */
-    .gt-wx--wind { background: linear-gradient(160deg, #eef4f2 0%, #d5e2de 100%); }
-    .gt-wx--wind .gt-wx-sky::before {
-        background: repeating-linear-gradient(
-            88deg,
-            rgba(255,255,255,.9) 0 2px,
-            rgba(255,255,255,0) 2px 22px
-        );
-        animation: gtWind 3.2s linear infinite;
-    }
-    @keyframes gtWind { from { background-position: -60px 0; } to { background-position: 60px 0; } }
-
-    /* Night — deep sky with slow twinkle. */
-    .gt-wx--night { background: linear-gradient(160deg, #2b3550 0%, #151d30 100%); }
-    .gt-wx--night .gt-wx-sky::before {
-        background-image:
-            radial-gradient(circle at 18% 26%, #fff 1.1px, transparent 1.3px),
-            radial-gradient(circle at 54% 14%, #fff 1.4px, transparent 1.6px),
-            radial-gradient(circle at 76% 38%, #fff 1px, transparent 1.2px),
-            radial-gradient(circle at 88% 12%, #fff 1.2px, transparent 1.4px);
-        animation: gtTwinkle 4.5s ease-in-out infinite;
-    }
-    @keyframes gtTwinkle { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-    .gt-wx--night .gt-wx-temp,
-    .gt-wx--night .gt-wx-stat-val { color: #fff; }
-    .gt-wx--night .gt-wx-cond { color: #dfe6f2; }
-    .gt-wx--night .gt-wx-loc,
-    .gt-wx--night .gt-wx-stat-lbl { color: #b6c1d6; }
-    .gt-wx--night .gt-wx-stat-ico { color: #93c5fd; }
-    .gt-wx--night .gt-wx-stats { border-top-color: rgba(255,255,255,.25); }
-
-    .gt-wx--default { background: linear-gradient(160deg, #f2f4f7 0%, #e3e8ee 100%); }
-
-    /* Dome / indoor — cool blue-gray, reads as climate-controlled not outdoor gray. */
-    .gt-wx--dome { background: linear-gradient(160deg, #e8f1f8 0%, #d5e4f0 55%, #c7d8e8 100%); }
-    .gt-wx--dome .gt-wx-sky::before {
-        background: radial-gradient(circle at 72% 16%, rgba(96, 165, 250, .55) 0%, rgba(96, 165, 250, 0) 48%);
-    }
-
-    /* Respect the OS setting: keep the scene, drop the motion. */
-    @media (prefers-reduced-motion: reduce) {
-        .gt-wx-sky::before, .gt-wx-sky::after { animation: none !important; }
-    }
-
-    .gt-wx-top {
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 14px;
+        justify-content: flex-end;
+        background: linear-gradient(90deg,
+            hsl(var(--gt-wx-h0), 58%, var(--gt-wx-l0)) 0%,
+            hsl(var(--gt-wx-h1), 62%, var(--gt-wx-l1)) 28%,
+            hsl(var(--gt-wx-h2), 68%, var(--gt-wx-l2)) 62%,
+            hsl(var(--gt-wx-h3), 72%, var(--gt-wx-l3)) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 10px 24px rgba(11, 37, 69, 0.18);
     }
-    .gt-wx-icon {
-        flex: 0 0 auto;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
+    /* Daytime sky — brighter blues so Partly Cloudy / Clear read as day, not dusk. */
+    .gt-wx.is-day {
+        --gt-wx-l0: 36%;
+        --gt-wx-l1: 46%;
+        --gt-wx-l2: 56%;
+        --gt-wx-l3: 66%;
+    }
+    .gt-wx .rm-weather-card {
+        position: relative;
+        isolation: isolate;
+        overflow: visible;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "copy"
+            "stats"
+            "loc"
+            "detail"
+            "expand";
+        align-items: center;
+        column-gap: 0;
+        row-gap: 8px;
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 4px 2px 4px 22px;
+        padding: 14px 14px 12px 64px;
+        border-radius: 16px;
+        color: #fff;
+        background:
+            radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 45%),
+            linear-gradient(135deg, rgba(120,170,255,.42) 0%, rgba(90,130,230,.38) 45%, rgba(100,90,200,.36) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        box-shadow:
+            0 8px 20px rgba(8, 16, 40, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        -webkit-backdrop-filter: blur(14px) saturate(1.25);
+        backdrop-filter: blur(14px) saturate(1.25);
+    }
+    .gt-wx .rm-weather-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 0;
+        background:
+            radial-gradient(circle at 18% 120%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 42%),
+            radial-gradient(circle at 92% -10%, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 40%);
+    }
+    .gt-wx .rm-weather-icon {
+        position: absolute;
+        z-index: 4;
+        left: -26px;
+        top: 10px;
+        width: 78px;
+        height: 78px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.72);
-        box-shadow: 0 2px 8px rgba(16, 24, 40, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.9);
+        pointer-events: none;
+        filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.45));
     }
-    .gt-wx--sunny .gt-wx-icon { background: rgba(255, 236, 179, 0.9); }
-    .gt-wx--rain .gt-wx-icon,
-    .gt-wx--storm .gt-wx-icon { background: rgba(191, 219, 254, 0.9); }
-    .gt-wx--cloudy .gt-wx-icon,
-    .gt-wx--fog .gt-wx-icon,
-    .gt-wx--wind .gt-wx-icon { background: rgba(226, 232, 240, 0.95); }
-    .gt-wx--snow .gt-wx-icon { background: rgba(241, 245, 249, 0.95); }
-    .gt-wx--dome .gt-wx-icon { background: rgba(186, 230, 253, 0.95); }
-    .gt-wx--night .gt-wx-icon {
-        background: rgba(51, 65, 85, 0.85);
-        border-color: rgba(255, 255, 255, 0.15);
-    }
-    .gt-wx-icon img {
-        width: 34px;
-        height: 34px;
-        object-fit: contain;
+    .gt-wx .rm-weather-icon img {
         display: block;
+        width: 78px;
+        height: 78px;
+        object-fit: contain;
     }
-    .gt-wx-copy { min-width: 0; text-align: left; }
-    .gt-wx-temp { font-family: var(--gt-font); font-size: 28px; font-weight: 700; color: #111; line-height: 1; }
-    .gt-wx-cond { font-size: 12px; color: #555; margin-top: 4px; line-height: 1.3; }
-
-    .gt-wx-stats {
+    .gt-wx .rm-weather-emoji {
+        font-size: 64px;
+        line-height: 1;
+        display: block;
+        filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.35));
+    }
+    .gt-wx .rm-weather-copy {
+        grid-area: copy;
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 3px;
+    }
+    .gt-wx .rm-weather-temp {
+        font-family: Inter, Arial, sans-serif;
+        font-size: clamp(16px, 2.8vw, 20px);
+        font-weight: 800;
+        line-height: 1.15;
+        color: #fff;
+        letter-spacing: -.01em;
+        text-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+        white-space: normal;
+        min-width: 0;
+    }
+    .gt-wx .rm-weather-desc {
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.25;
+        text-shadow: 0 1px 6px rgba(15, 23, 42, 0.2);
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    .gt-wx .gt-wx-stats {
+        grid-area: stats;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 0;
         margin: 0;
-        padding: 0;
-        border: 0;
-        box-shadow: none;
+        padding: 8px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+        position: relative;
+        z-index: 1;
     }
-    .gt-wx-stat {
+    .gt-wx .gt-wx-stat {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 3px;
         text-align: center;
-        padding: 2px 8px;
+        padding: 0 8px;
         min-width: 0;
     }
-    .gt-wx-stat + .gt-wx-stat {
-        border-left: 1px solid rgba(16, 24, 40, 0.1);
+    .gt-wx .gt-wx-stat + .gt-wx-stat {
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
     }
-    .gt-wx-stat-val {
-        display: block;
-        font-family: var(--gt-font);
-        font-size: 14px;
-        font-weight: 700;
-        color: #111;
+    .gt-wx .gt-wx-stat-val {
+        font-family: Inter, Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fff;
         line-height: 1.15;
-        min-height: 1.15em;
+        text-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
     }
-    .gt-wx-stat-lbl {
+    .gt-wx .gt-wx-stat-lbl {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 4px;
         font-size: 9px;
-        color: #6b7280;
+        font-weight: 700;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        letter-spacing: .04em;
-        font-weight: 600;
+        color: rgba(255, 255, 255, 0.72);
         line-height: 1;
     }
-    .gt-wx-stat-ico {
+    .gt-wx .gt-wx-stat-ico {
         display: inline-flex;
-        width: 11px;
-        height: 11px;
-        color: #64748b;
+        width: 10px;
+        height: 10px;
+        color: rgba(255, 255, 255, 0.85);
         flex: 0 0 auto;
     }
-    .gt-wx-stat-ico svg { width: 100%; height: 100%; display: block; }
-
-    .gt-wx-loc {
+    .gt-wx .gt-wx-stat-ico svg { width: 100%; height: 100%; display: block; }
+    .gt-wx .gt-wx-loc {
+        grid-area: loc;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 5px;
-        align-self: center;
+        justify-self: center;
         font-size: 11px;
-        color: #5b6570;
-        margin: 0;
-        font-weight: 600;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.92);
         line-height: 1.2;
+        position: relative;
+        z-index: 1;
     }
-    .gt-wx-loc-ico {
+    .gt-wx .gt-wx-loc-ico {
         display: inline-flex;
-        width: 12px;
-        height: 12px;
-        color: #64748b;
+        width: 11px;
+        height: 11px;
+        color: rgba(255, 255, 255, 0.8);
         flex: 0 0 auto;
-        opacity: .9;
     }
-    .gt-wx-loc-ico svg { width: 100%; height: 100%; display: block; }
-
-    .gt-wx-desc {
+    .gt-wx .gt-wx-loc-ico svg { width: 100%; height: 100%; display: block; }
+    .gt-wx .gt-wx-detail {
+        grid-area: detail;
+        display: none;
         margin: 0;
-        font-size: 11px;
+        padding: 6px 2px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 10.5px;
+        font-weight: 500;
         line-height: 1.35;
-        color: #4b5563;
+        color: rgba(255, 255, 255, 0.82);
         text-align: center;
-        max-height: 4.2em;
-        overflow: hidden;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        padding-top: 0;
-        border-top: 0;
+        position: relative;
+        z-index: 1;
     }
-    .gt-wx--night .gt-wx-stat + .gt-wx-stat { border-left-color: rgba(255,255,255,.22); }
-    .gt-wx--night .gt-wx-stat-val { color: #fff; }
-    .gt-wx--night .gt-wx-stat-lbl,
-    .gt-wx--night .gt-wx-loc { color: #b6c1d6; }
-    .gt-wx--night .gt-wx-desc { color: #dfe6f2; border: 0; }
-
+    .gt-wx.is-expanded .gt-wx-detail { display: block; }
+    .gt-wx .gt-wx-expand {
+        grid-area: expand;
+        position: relative;
+        z-index: 2;
+        justify-self: center;
+        appearance: none;
+        -webkit-appearance: none;
+        margin: 2px 0 0;
+        min-height: 30px;
+        min-width: 44px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        font-family: Inter, Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        line-height: 1;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+        -webkit-tap-highlight-color: transparent;
+    }
+    .gt-wx .gt-wx-expand:hover,
+    .gt-wx .gt-wx-expand:focus-visible {
+        background: rgba(255, 255, 255, 0.28);
+        outline: none;
+    }
+    .gt-wx.is-expanded .gt-wx-expand-label-more { display: none; }
+    .gt-wx:not(.is-expanded) .gt-wx-expand-label-less { display: none; }
     @media (max-width: 480px) {
         .gt-wx {
-            padding: 14px 12px 12px;
-            gap: 10px;
-            border-radius: 8px;
+            padding: 12px 10px 12px 22px;
+            border-radius: 10px;
         }
-        .gt-wx-icon { width: 48px; height: 48px; }
-        .gt-wx-icon img { width: 30px; height: 30px; }
-        .gt-wx-temp { font-size: 24px; }
-        .gt-wx-cond { font-size: 11px; }
-        .gt-wx-stat-val { font-size: 13px; }
-        .gt-wx-loc { font-size: 10px; }
+        .gt-wx .rm-weather-card {
+            margin: 2px 0 2px 16px;
+            padding: 12px 12px 10px 54px;
+            border-radius: 14px;
+            column-gap: 8px;
+            row-gap: 6px;
+        }
+        .gt-wx .rm-weather-icon {
+            width: 64px;
+            height: 64px;
+            left: -20px;
+            top: 8px;
+        }
+        .gt-wx .rm-weather-icon img { width: 64px; height: 64px; }
+        .gt-wx .rm-weather-emoji { font-size: 52px; }
+        .gt-wx .rm-weather-temp { font-size: 15px; }
+        .gt-wx .rm-weather-desc { font-size: 11px; }
+        .gt-wx .gt-wx-stat-val { font-size: 12px; }
+        .gt-wx .gt-wx-detail { font-size: 10px; }
     }
 
     .gt-syn { border-bottom: 1px solid #eee; padding: 6px 0; }
@@ -1017,10 +1033,10 @@
     /* ---- Score Buzz board — a board inside the tab ------------------------
        Views (Results / By foe / 2026 Slate) + opponent filter + search, all
        client-side. Inherits the card's --gt-accent. */
-    .sbb { padding-top: 2px; }
+    .sbb { padding-top: 2px; display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
     .sbb-data { display: none; }
-    .sbb-scopes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-    .sbb-scope { appearance: none; border: 0; background: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 14px; color: #8a97a5; padding: 2px 0 5px; position: relative; transition: color .12s; }
+    .sbb-scopes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; flex: 0 0 auto; }
+    .sbb-scope { appearance: none; border: 0; background: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 14px; color: #8a97a5; padding: 2px 0 5px; position: relative; transition: color .12s; min-height: 44px; }
     .sbb-scope:hover { color: #33404d; }
     .sbb-scope.is-on { color: #1f2a36; }
     .sbb-scope.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px; background: var(--gt-accent); border-radius: 3px 3px 0 0; }
@@ -1028,19 +1044,50 @@
     .sbb-search-wrap svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; color: #9aa4af; }
     .sbb-search { font-family: inherit; font-size: 13px; color: #1f2a36; background: #f6f8fa; border: 1px solid #d5dde5; border-radius: 8px; padding: 6px 10px 6px 28px; width: 150px; max-width: 46vw; }
     .sbb-search:focus { outline: none; border-color: var(--gt-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gt-accent) 18%, transparent); }
-    .sbb-foes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e6ebf1; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-    .sbb-foe { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1px solid #d5dde5; background: #f6f8fa; color: #33404d; border-radius: 8px; padding: 4px 9px; cursor: pointer; line-height: 1.1; font-family: inherit; transition: background .12s, border-color .12s, color .12s; }
+    .sbb-foes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e6ebf1; scrollbar-width: thin; -webkit-overflow-scrolling: touch; flex: 0 0 auto; }
+    .sbb:not(.is-expanded) .sbb-foes { display: none; }
+    .sbb-foe { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1px solid #d5dde5; background: #f6f8fa; color: #33404d; border-radius: 8px; padding: 4px 9px; cursor: pointer; line-height: 1.1; font-family: inherit; transition: background .12s, border-color .12s, color .12s; min-height: 44px; justify-content: center; }
     .sbb-foe:hover { border-color: var(--gt-accent); }
     .sbb-foe-name { font-size: 11px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; }
     .sbb-foe-rec { font-size: 10px; opacity: .7; }
     .sbb-foe.is-on { background: var(--gt-accent); border-color: var(--gt-accent); color: #fff; }
     .sbb-foe.is-on .sbb-foe-rec { opacity: .9; }
-    .sbb-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; font-size: 12px; color: #6b7683; }
+    .sbb-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; font-size: 12px; color: #6b7683; flex: 0 0 auto; }
     .sbb-summary .n { font-weight: 700; color: #1f2a36; }
     .sbb-summary .st { display: inline-flex; align-items: baseline; gap: 4px; }
     .sbb-summary .st b { font-weight: 800; color: #1f2a36; font-variant-numeric: tabular-nums; }
     .sbb-summary .dot { color: #cfd6de; }
-    .sbb-body { max-height: 360px; overflow-y: auto; scrollbar-width: thin; }
+    .sbb-body { max-height: 360px; overflow-y: auto; scrollbar-width: thin; flex: 1 1 auto; min-height: 0; }
+    .sbb:not(.is-expanded) .sbb-body { display: none; }
+    .sbb-expand {
+        appearance: none;
+        -webkit-appearance: none;
+        align-self: center;
+        margin: 4px 0 2px;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid #d5dde5;
+        background: #f6f8fa;
+        color: #1f2a36;
+        font-family: Inter, Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        line-height: 1;
+        flex: 0 0 auto;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .sbb-expand:hover,
+    .sbb-expand:focus-visible {
+        border-color: var(--gt-accent, #C55E18);
+        color: var(--gt-accent, #C55E18);
+        outline: none;
+    }
+    .sbb.is-expanded .sbb-expand-label-more { display: none; }
+    .sbb:not(.is-expanded) .sbb-expand-label-less { display: none; }
     .sbb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
     .sbb-ghead { display: flex; align-items: center; gap: 8px; margin: 14px 2px 8px; }
     .sbb-ghead:first-child { margin-top: 2px; }
@@ -1475,6 +1522,13 @@ function gtLoadWeather(wrap) {
     var box  = document.getElementById(wrap.getAttribute('data-gt-weather-box'));
     if (!id || !box) return;
 
+    box.innerHTML =
+        '<div class="gt-wx-empty" role="status">' +
+            '<span class="gt-wx-empty-ico" aria-hidden="true">⛅</span>' +
+            '<p class="gt-wx-empty-title">Checking the sky…</p>' +
+            '<p class="gt-wx-empty-msg">Pulling the forecast for ' + gtEsc(name) + '.</p>' +
+        '</div>';
+
     fetch(GT_WEATHER_URL + '/' + encodeURIComponent(id), {
         headers: { 'Accept': 'application/json' }
     })
@@ -1484,11 +1538,44 @@ function gtLoadWeather(wrap) {
         })
         .then(function (d) { box.innerHTML = gtWeatherHtml(d, name); })
         .catch(function () {
-            box.innerHTML = '<div class="gt-wx-empty">Unable to load weather for ' + gtEsc(name) + '.</div>';
-            // Let a later click retry rather than latching the failure.
+            box.innerHTML =
+                '<div class="gt-wx-empty" role="alert">' +
+                    '<span class="gt-wx-empty-ico" aria-hidden="true">🌫️</span>' +
+                    '<p class="gt-wx-empty-title">Weather unavailable</p>' +
+                    '<p class="gt-wx-empty-msg">Couldn’t reach the forecast for ' + gtEsc(name) +
+                    '. Try again in a moment.</p>' +
+                    '<button type="button" class="gt-wx-empty-retry" data-gt-wx-retry>Try again</button>' +
+                '</div>';
             wrap.removeAttribute('data-gt-weather-loaded');
         });
 }
+
+document.addEventListener('click', function (e) {
+    var expand = e.target.closest('[data-gt-wx-expand]');
+    if (expand) {
+        var card = expand.closest('.gt-wx');
+        if (!card) return;
+        var on = card.classList.toggle('is-expanded');
+        expand.setAttribute('aria-expanded', on ? 'true' : 'false');
+        return;
+    }
+
+    var sbbExpand = e.target.closest('[data-gt-sbb-expand]');
+    if (sbbExpand) {
+        var board = sbbExpand.closest('.sbb');
+        if (!board) return;
+        var open = board.classList.toggle('is-expanded');
+        sbbExpand.setAttribute('aria-expanded', open ? 'true' : 'false');
+        return;
+    }
+
+    var retry = e.target.closest('[data-gt-wx-retry]');
+    if (!retry) return;
+    var wrap = retry.closest('.gt-wrap');
+    if (!wrap) return;
+    wrap.removeAttribute('data-gt-weather-loaded');
+    gtLoadWeather(wrap);
+});
 
 function gtInitDefaultWeather() {
     document.querySelectorAll('.gt-wrap.gt-on-weather').forEach(function (wrap) {
@@ -1515,23 +1602,114 @@ function gtHas(v) {
     return s !== '' && s !== '°F' && s !== '%' && s !== 'null';
 }
 
-/* Pick a scene from the forecast wording. Order matters: "chance of rain then
-   sunny" should read as rain, so the wetter/rougher terms are tested first. */
-function gtWeatherScene(forecast, icon) {
-    var s = (String(forecast || '') + ' ' + String(icon || '')).toLowerCase();
-    var night = /night|\/night\//.test(s);
+/* Hue wheel = config/romper_lobby.php dayparts. Condition picks a segment;
+   the banner sweeps the shorter arc to the next hue on the wheel. */
+var GT_WX_DAYPARTS = @json(config('romper_lobby.dayparts'));
 
-    if (/dome|controlled weather/.test(s)) return 'dome';
-    if (/thunder|tstorm|storm|lightning/.test(s)) return 'storm';
-    if (/snow|sleet|flurr|blizzard|ice|wintry/.test(s)) return 'snow';
-    if (/rain|shower|drizzle|precip/.test(s))          return 'rain';
-    if (/fog|haze|mist|smoke/.test(s))                 return 'fog';
-    if (/wind|breez|gust/.test(s))                     return 'wind';
-    if (/cloud|overcast/.test(s))                      return night ? 'night' : 'cloudy';
-    if (night)                                         return 'night';
-    if (/sun|clear|fair|hot/.test(s))                  return 'sunny';
+function gtHueNorm(h) {
+    return ((Math.round(h) % 360) + 360) % 360;
+}
 
-    return 'default';
+/* Shorter-arc lerp on the color wheel (same idea as CSS hsl shorter hue). */
+function gtHueLerp(a, b, t) {
+    var d = ((b - a + 540) % 360) - 180;
+    return gtHueNorm(a + d * t);
+}
+
+function gtWxParts() {
+    var raw = GT_WX_DAYPARTS || [];
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+        var s = raw[i] || {};
+        if (!s.key) continue;
+        out.push({
+            key: String(s.key),
+            start: Math.max(0, Math.min(23, parseInt(s.start, 10) || 0)),
+            hue: gtHueNorm(parseInt(s.hue, 10) || 0)
+        });
+    }
+    return out;
+}
+
+function gtWxHueByKey(key) {
+    var parts = gtWxParts();
+    for (var i = 0; i < parts.length; i++) {
+        if (parts[i].key === key) return parts[i].hue;
+    }
+    return 213;
+}
+
+function gtWxNextHue(key) {
+    var parts = gtWxParts();
+    if (!parts.length) return gtWxHueByKey(key);
+    for (var i = 0; i < parts.length; i++) {
+        if (parts[i].key === key) {
+            return parts[(i + 1) % parts.length].hue;
+        }
+    }
+    return gtHueNorm(gtWxHueByKey(key) + 30);
+}
+
+/* Map forecast wording → a daypart key on our wheel. */
+function gtWeatherIsSkyDay(desc) {
+    var d = String(desc || '').toLowerCase();
+    if (/night|tonight|overnight/.test(d)) return false;
+    return /cloud|partly|sun|clear|fair|hot|overcast/.test(d)
+        && !/thunder|storm|rain|snow|fog|dome|controlled/.test(d);
+}
+
+function gtWeatherHueKey(desc) {
+    var d = String(desc || '').toLowerCase();
+
+    if (/dome|controlled weather|climate controlled/.test(d)) return 'midnight';
+    if (/thunder|tstorm|storm|lightning/.test(d)) return 'dusk';
+    if (/snow|sleet|flurr|blizzard|ice|wintry/.test(d)) return 'night';
+    if (/rain|shower|drizzle|precip/.test(d)) return 'midnight';
+    if (/fog|haze|mist|smoke/.test(d)) return 'dawn';
+    if (/wind|breez|gust/.test(d)) return 'midnight';
+    if (/overcast/.test(d)) return 'midnight';
+    // Partly / cloudy / clear → sky blue (midnight 222), not evening magenta.
+    if (/cloud|partly|sun|clear|fair|hot/.test(d)) {
+        return /night|tonight|overnight/.test(d) ? 'evening' : 'midnight';
+    }
+    if (/night/.test(d)) return 'night';
+    return 'morning';
+}
+
+function gtWeatherHueStyle(desc) {
+    var key = gtWeatherHueKey(desc);
+    var a;
+    var b;
+    if (gtWeatherIsSkyDay(desc)) {
+        // Daytime sky blues — cyan→azure (not purple dusk).
+        a = 212;
+        b = 198;
+    } else {
+        a = gtWxHueByKey(key);
+        b = gtWxNextHue(key);
+    }
+
+    return '--gt-wx-h0:' + gtHueLerp(a, b, 0) +
+           ';--gt-wx-h1:' + gtHueLerp(a, b, 0.34) +
+           ';--gt-wx-h2:' + gtHueLerp(a, b, 0.67) +
+           ';--gt-wx-h3:' + gtHueLerp(a, b, 1);
+}
+
+function gtWeatherEmoji(desc) {
+    var d = String(desc || '').toLowerCase();
+    var h = new Date().getHours();
+    var night = h < 6 || h >= 19;
+
+    if (/dome|controlled weather|climate controlled/.test(d)) return '🏟️';
+    if (/thunder|tstorm|storm|lightning/.test(d)) return '⛈️';
+    if (/snow|sleet|flurr|blizzard|ice|wintry/.test(d)) return '❄️';
+    if (/rain|shower|drizzle|precip/.test(d)) return '🌧️';
+    if (/fog|haze|mist|smoke/.test(d)) return '🌫️';
+    if (/wind|breez|gust/.test(d)) return '💨';
+    if (/overcast/.test(d)) return '☁️';
+    if (/partly|cloud/.test(d)) return night ? '☁️' : '⛅';
+    if (/sun|clear|fair|hot/.test(d)) return night ? '🌙' : '☀️';
+    return night ? '🌙' : '⛅';
 }
 
 function gtWeatherIsPlaceholder(v) {
@@ -1539,8 +1717,16 @@ function gtWeatherIsPlaceholder(v) {
     return s === '' || s === 'controlled weather' || s === 'null';
 }
 
-function gtWeatherIconSrc(d) {
-    return String(d.weatherIcon || '');
+function gtWeatherTempDisplay(raw) {
+    if (!gtHas(raw)) return '';
+    var s = String(raw).trim().replace(/\s+/g, ' ');
+    // "68°Fto72°F" / "68°F to 72°F" → always spaced
+    s = s.replace(/(\d)\s*°\s*F?\s*to\s*/i, '$1°F to ');
+    s = s.replace(/\s*to\s*/i, ' to ');
+    if (/°/.test(s)) return s;
+    var m = s.match(/-?\d+/);
+    if (!m) return s;
+    return m[0] + '°F';
 }
 
 function gtWxIco(kind) {
@@ -1560,15 +1746,23 @@ function gtWeatherHtml(d, name) {
     var place = [d.city, d.state].filter(gtHas).join(', ');
     var shortF = gtHas(d.shortForecast) ? String(d.shortForecast).trim() : '';
     var detailF = gtHas(d.detailedForecast) ? String(d.detailedForecast).trim() : '';
-    var scene = gtWeatherScene(shortF || detailF, d.weatherIcon);
-    var isDome = scene === 'dome';
+    var isDome = /dome|controlled weather/i.test(shortF + ' ' + detailF + ' ' + String(d.weatherIcon || ''));
+    var temp = gtWeatherTempDisplay(d.temperature);
 
-    if (!shortF && !gtHas(d.temperature) && !gtHas(d.windSpeed)) {
-        return '<div class="gt-wx-empty">No forecast yet for ' + gtEsc(d.team || name) +
-               (place ? ' &middot; ' + gtEsc(place) : '') + '.</div>';
+    if (!shortF && !temp && !gtHas(d.windSpeed)) {
+        return '<div class="gt-wx-empty" role="status">' +
+            '<span class="gt-wx-empty-ico" aria-hidden="true">📡</span>' +
+            '<p class="gt-wx-empty-title">No forecast yet</p>' +
+            '<p class="gt-wx-empty-msg">Nothing on file for ' + gtEsc(d.team || name) +
+            (place ? ' · ' + gtEsc(place) : '') + '.</p>' +
+        '</div>';
     }
 
-    // Always pair Rain + Wind with matching value-over-label layout.
+    var cond = shortF || detailF || 'Weather';
+    if (isDome || gtWeatherIsPlaceholder(cond)) {
+        cond = 'Climate controlled';
+    }
+
     var rainVal = (gtHas(d.chanceofrain) && !gtWeatherIsPlaceholder(d.chanceofrain))
         ? String(d.chanceofrain).trim()
         : '—';
@@ -1583,44 +1777,51 @@ function gtWeatherHtml(d, name) {
         if (rainVal === '—') rainVal = '0%';
     }
 
-    var condLabel = shortF;
-    if (isDome) {
-        condLabel = 'Climate controlled';
-    }
-
-    // Skip the bottom bar when it only repeats the subtitle / placeholder.
     var showDetail = detailF !== ''
         && detailF.toLowerCase() !== shortF.toLowerCase()
         && !gtWeatherIsPlaceholder(detailF)
         && !(isDome && /controlled weather/i.test(detailF));
 
-    var iconSrc = gtWeatherIconSrc(d);
+    var hueSrc = cond + (isDome ? ' dome' : '');
+    var emoji = gtWeatherEmoji(hueSrc);
+    var hueStyle = gtWeatherHueStyle(hueSrc);
+    var dayClass = gtWeatherIsSkyDay(hueSrc) ? ' is-day' : '';
+    var iconSrc = String(d.weatherIcon || '').trim();
+    if (iconSrc && iconSrc.charAt(0) !== '/' && iconSrc.indexOf('http') !== 0) {
+        iconSrc = '/' + iconSrc.replace(/^\/+/, '');
+    }
+    var iconHtml = iconSrc
+        ? '<img src="' + gtEsc(iconSrc) + '" alt="">'
+        : '<span class="rm-weather-emoji">' + emoji + '</span>';
 
-    return '<div class="gt-wx gt-wx--' + scene + '">' +
-        '<div class="gt-wx-sky" aria-hidden="true"></div>' +
-        '<div class="gt-wx-top">' +
-            (iconSrc
-                ? '<span class="gt-wx-icon" aria-hidden="true"><img src="' + gtEsc(iconSrc) + '" alt=""></span>'
+    return '<div class="gt-wx' + dayClass + '" style="' + hueStyle + '" data-gt-wx-cond="' + gtEsc(cond) + '">' +
+        '<div class="rm-weather-card">' +
+            '<div class="rm-weather-icon" aria-hidden="true">' + iconHtml + '</div>' +
+            '<div class="rm-weather-copy">' +
+                (temp ? '<div class="rm-weather-temp">' + gtEsc(temp) + '</div>' : '') +
+                '<div class="rm-weather-desc">' + gtEsc(cond) + '</div>' +
+            '</div>' +
+            '<div class="gt-wx-stats">' +
+                '<div class="gt-wx-stat">' +
+                    '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
+                    '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
+                '</div>' +
+                '<div class="gt-wx-stat">' +
+                    '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
+                    '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
+                '</div>' +
+            '</div>' +
+            (place
+                ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
                 : '') +
-            '<div class="gt-wx-copy">' +
-                (gtHas(d.temperature) ? '<div class="gt-wx-temp">' + gtEsc(d.temperature) + '</div>' : '') +
-                (condLabel ? '<div class="gt-wx-cond">' + gtEsc(condLabel) + '</div>' : '') +
-            '</div>' +
+            (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
+            (showDetail
+                ? '<button type="button" class="gt-wx-expand" data-gt-wx-expand aria-expanded="false">' +
+                    '<span class="gt-wx-expand-label-more">Expand</span>' +
+                    '<span class="gt-wx-expand-label-less">Collapse</span>' +
+                  '</button>'
+                : '') +
         '</div>' +
-        '<div class="gt-wx-stats">' +
-            '<div class="gt-wx-stat">' +
-                '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
-                '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
-            '</div>' +
-            '<div class="gt-wx-stat">' +
-                '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
-                '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
-            '</div>' +
-        '</div>' +
-        (place
-            ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
-            : '') +
-        (showDetail ? '<p class="gt-wx-desc">' + gtEsc(detailF) + '</p>' : '') +
     '</div>';
 }
 </script>
@@ -1735,7 +1936,11 @@ function gtWeatherHtml(d, name) {
                 <p class="gt-empty">Sign in to view weather.</p>
             @else
                 <div id="gt-weather-{{ $slug }}">
-                    <div class="gt-wx-empty">Loading weather…</div>
+                    <div class="gt-wx-empty" role="status">
+                        <span class="gt-wx-empty-ico" aria-hidden="true">⛅</span>
+                        <p class="gt-wx-empty-title">Checking the sky…</p>
+                        <p class="gt-wx-empty-msg">Pulling the forecast for {{ $teamDisplayName }}.</p>
+                    </div>
                 </div>
             @endif
         </div>
@@ -1869,6 +2074,10 @@ function gtWeatherHtml(d, name) {
                     <div class="sbb-foes" role="tablist" aria-label="Opponent"></div>
                     <div class="sbb-summary"></div>
                     <div class="sbb-body"></div>
+                    <button type="button" class="sbb-expand" data-gt-sbb-expand aria-expanded="false">
+                        <span class="sbb-expand-label-more">Expand</span>
+                        <span class="sbb-expand-label-less">Collapse</span>
+                    </button>
                 </div>
             @endif
         </div>

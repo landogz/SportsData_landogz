@@ -282,6 +282,7 @@ b.text-danger {
     grid-template-columns: repeat(4, 385px);
     column-gap: 20px;
     row-gap: 50px;
+    align-items: stretch;
 }
 
 /* Prevent <style>/<script> direct children from consuming grid column slots */
