@@ -691,13 +691,17 @@
             "detail"
             "expand";
         align-items: center;
+        justify-items: center;
         column-gap: 0;
         row-gap: 8px;
         min-width: 0;
         width: 100%;
         max-width: 100%;
+        /* Same compact footprint with or without Expand / long temp. */
+        min-height: 168px;
         margin: 4px 2px 4px 22px;
         padding: 14px 14px 12px 64px;
+        box-sizing: border-box;
         border-radius: 16px;
         color: #fff;
         background:
@@ -725,7 +729,9 @@
         position: absolute;
         z-index: 4;
         left: -26px;
-        top: 10px;
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+        transform: translateY(-50%);
         width: 78px;
         height: 78px;
         display: inline-flex;
@@ -751,11 +757,14 @@
         position: relative;
         z-index: 1;
         min-width: 0;
+        width: 100%;
+        min-height: 42px;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         justify-content: center;
         gap: 3px;
+        text-align: center;
     }
     .gt-wx .rm-weather-temp {
         font-family: Inter, Arial, sans-serif;
@@ -866,16 +875,25 @@
         z-index: 1;
     }
     .gt-wx.is-expanded .gt-wx-detail { display: block; }
-    .gt-wx .gt-wx-expand {
+    .gt-wx .gt-wx-expand,
+    .gt-wx .gt-wx-expand-slot {
         grid-area: expand;
         position: relative;
         z-index: 2;
         justify-self: center;
-        appearance: none;
-        -webkit-appearance: none;
         margin: 2px 0 0;
         min-height: 30px;
         min-width: 44px;
+        box-sizing: border-box;
+    }
+    .gt-wx .gt-wx-expand-slot {
+        visibility: hidden;
+        pointer-events: none;
+        width: 44px;
+    }
+    .gt-wx .gt-wx-expand {
+        appearance: none;
+        -webkit-appearance: none;
         padding: 6px 14px;
         border-radius: 999px;
         border: 1px solid rgba(255, 255, 255, 0.45);
@@ -908,15 +926,19 @@
             border-radius: 14px;
             column-gap: 8px;
             row-gap: 6px;
+            min-height: 152px;
         }
         .gt-wx .rm-weather-icon {
             width: 64px;
             height: 64px;
             left: -20px;
-            top: 8px;
+            top: 50%;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
         }
         .gt-wx .rm-weather-icon img { width: 64px; height: 64px; }
         .gt-wx .rm-weather-emoji { font-size: 52px; }
+        .gt-wx .rm-weather-copy { min-height: 38px; }
         .gt-wx .rm-weather-temp { font-size: 15px; }
         .gt-wx .rm-weather-desc { font-size: 11px; }
         .gt-wx .gt-wx-stat-val { font-size: 12px; }
@@ -1813,14 +1835,14 @@ function gtWeatherHtml(d, name) {
             '</div>' +
             (place
                 ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
-                : '') +
+                : '<div class="gt-wx-loc" aria-hidden="true">&nbsp;</div>') +
             (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
             (showDetail
                 ? '<button type="button" class="gt-wx-expand" data-gt-wx-expand aria-expanded="false">' +
                     '<span class="gt-wx-expand-label-more">Expand</span>' +
                     '<span class="gt-wx-expand-label-less">Collapse</span>' +
                   '</button>'
-                : '') +
+                : '<span class="gt-wx-expand-slot" aria-hidden="true"></span>') +
         '</div>' +
     '</div>';
 }

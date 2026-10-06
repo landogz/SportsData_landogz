@@ -87,6 +87,12 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 - Night wording (`night` / `tonight`) still uses evening wheel
 - File: `resources/views/pages/_game_tabs.blade.php`
 
+### Weather glass align (2026-10-07)
+
+- Dome + outdoor glass cards share the same compact footprint (`min-height`, centered copy/stats/loc)
+- Icon vertically centered; Expand footer always reserved (invisible slot when no detail)
+- File: `resources/views/pages/_game_tabs.blade.php`
+
 ### Options compact Weather + flush bottom (2026-10-07)
 
 - **1A:** Weather default = compact (temp · condition · Rain/Wind · place); **Expand** reveals forecast detail
