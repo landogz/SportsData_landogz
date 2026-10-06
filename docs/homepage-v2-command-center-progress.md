@@ -89,9 +89,9 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 
 ### Weather glass align (2026-10-07)
 
-- Glass card fills the Options vane (`flex: 1`) so dome + outdoor bottoms match
-- **Expand** + forecast detail overlay absolute — does not push Summerfield taller than Arlington
-- Icon vertically centered on the card
+- Glass card = temp · condition · Rain/Wind · place only (same for dome + outdoor)
+- **Expand** + forecast detail sit outside the glass; **expand-slot** always reserved (30px) so dome + outdoor banners share the same bottom height
+- Banner centers the stack; icon vertically centered on the card
 - File: `resources/views/pages/_game_tabs.blade.php`
 
 ### Options compact Weather + flush bottom (2026-10-07)
