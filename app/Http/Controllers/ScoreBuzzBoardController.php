@@ -55,16 +55,16 @@ class ScoreBuzzBoardController extends Controller
             ->orderBy('game_date', 'desc')
             ->get();
 
-        // Week windows match the /odds board exactly: "this week" is the
-        // Tuesday 3AM → next Tuesday 2:59AM span (ET), so a game is labelled by
-        // how many of those weeks back it sits (0 = this week, 1 = last week).
+        // "This week" matches the ODDS page: a betting week runs Tuesday 2:00 AM
+        // ET -> the next Tuesday 2:00 AM ET, so late Monday-night games stay in
+        // the outgoing week. $weekAnchor is the most recent Tuesday 2 AM at or
+        // before now; each game is then bucketed by how many such weeks ago it
+        // fell (0 = this week, 1 = last week, ...). Mirrors OddsController.
         $nowEt = \Carbon\Carbon::now('America/New_York');
-        $thisWeekStart = $nowEt->copy()->previous(\Carbon\Carbon::TUESDAY)->setTime(3, 0, 0);
-        if ($nowEt->isTuesday() && $nowEt->lt($thisWeekStart)) {
-            $thisWeekStart->subWeek();
+        $weekAnchor = $nowEt->copy()->startOfWeek()->addDay()->setTime(2, 0, 0);
+        if ($nowEt->lt($weekAnchor)) {
+            $weekAnchor->subWeek();
         }
-        $thisWeekStartDay = $thisWeekStart->copy()->startOfDay();
-
         $helmets = $sport === 'nfl'
             ? app(\App\Services\NflHelmet\NflHelmetService::class)
             : app(\App\Services\CfbHelmet\CfbHelmetService::class);
@@ -85,14 +85,12 @@ class ScoreBuzzBoardController extends Controller
             if (isset($seen[$key])) { continue; }
             $seen[$key] = true;
 
-            // Weeks back from the current Tue–Tue window (0 = this week,
-            // 1 = last week, …); negative would be a future week.
-            $gameDay  = \Carbon\Carbon::parse($date, 'America/New_York')->startOfDay();
-            $weeksAgo = (int) ceil(($thisWeekStartDay->timestamp - $gameDay->timestamp) / (7 * 86400));
+            // Weeks ago under the ODDS Tuesday-2 AM window (0 = this week).
+            $weeksAgo = (int) (-floor(($r->game_date->getTimestamp() - $weekAnchor->getTimestamp()) / (7 * 86400)));
 
             $games[] = [
                 'date'     => $date,
-                'week'     => $weeksAgo,
+                'week'     => $weeksAgo,   // 0 = this week, 1 = last week, ... (ODDS weeks)
                 'team'     => $teamName,
                 'teamConf' => $confMap[(string) $r->team_id] ?? 'Ind',
                 'foe'      => $this->displayFoe($r->foe_name),
@@ -111,8 +109,10 @@ class ScoreBuzzBoardController extends Controller
 
         // Week tabs (newest first). The most recent week with games is "This
         // Week"; the rest show their CFB week number.
-        // Smallest weeks-ago first: 0 = this week, then last week, then older.
-        $weeks = collect($games)->pluck('week')->reject(fn ($w) => $w === null)
+        // Week tabs, this week first. filter() with a closure so week 0 (this
+        // week) is kept; future weeks (negative) are dropped — the board is finals.
+        $weeks = collect($games)->pluck('week')
+            ->filter(fn ($w) => $w !== null && $w >= 0)
             ->unique()->sort()->values()->all();
         $currentWeek = $weeks[0] ?? null;
 

@@ -204,7 +204,7 @@
     <div class="board-head">
       <div class="scope-row" id="scopeRow" role="tablist" aria-label="Week">
         @forelse($weeks as $i => $w)
-          <button class="scope {{ $w === $currentWeek ? 'on' : '' }}" role="tab" data-scope="week-{{ $w }}" aria-selected="{{ $w === $currentWeek ? 'true' : 'false' }}">{{ $w === 0 ? 'This Week' : ($w === 1 ? 'Last Week' : $w.' Wks Ago') }}</button>
+          <button class="scope {{ $i === 0 ? 'on' : '' }}" role="tab" data-scope="week-{{ $w }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}">{{ $w === 0 ? 'This Week' : ($w === 1 ? 'Last Week' : $w.' Wks Ago') }}</button>
         @empty
           <button class="scope on" role="tab" data-scope="byconf" aria-selected="true">All games</button>
         @endforelse
