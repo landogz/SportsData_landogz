@@ -698,7 +698,8 @@
         grid-template-areas:
             "copy"
             "stats"
-            "loc";
+            "loc"
+            "detail";
         align-items: center;
         column-gap: 0;
         row-gap: 8px;
@@ -864,17 +865,24 @@
     }
     .gt-wx .gt-wx-loc-ico svg { width: 100%; height: 100%; display: block; }
     .gt-wx .gt-wx-detail {
+        grid-area: detail;
         display: none;
         margin: 0;
-        padding: 0 8px;
-        max-width: 100%;
-        font-size: 10.5px;
-        font-weight: 500;
-        line-height: 1.35;
-        color: rgba(255, 255, 255, 0.9);
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(8, 18, 40, 0.55);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: #fff;
         text-align: center;
-        text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        position: relative;
+        z-index: 1;
         box-sizing: border-box;
+        overflow-wrap: anywhere;
+        word-break: break-word;
     }
     .gt-wx.is-expanded .gt-wx-detail { display: block; }
     /* Always reserve Expand row so dome + outdoor banners share the same bottom. */
@@ -944,7 +952,7 @@
         .gt-wx .rm-weather-temp { font-size: 15px; }
         .gt-wx .rm-weather-desc { font-size: 11px; }
         .gt-wx .gt-wx-stat-val { font-size: 12px; }
-        .gt-wx .gt-wx-detail { font-size: 10px; }
+        .gt-wx .gt-wx-detail { font-size: 11px; padding: 7px 8px; }
     }
 
     .gt-syn { border-bottom: 1px solid #eee; padding: 6px 0; }
@@ -1839,8 +1847,8 @@ function gtWeatherHtml(d, name) {
                 (place
                     ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
                     : '') +
+                (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
             '</div>' +
-            (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
             '<div class="gt-wx-expand-slot">' +
                 (showDetail
                     ? '<button type="button" class="gt-wx-expand" data-gt-wx-expand aria-expanded="false">' +
