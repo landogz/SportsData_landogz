@@ -14,7 +14,7 @@ class RomperLiveOddsService
     public function forLobby(): array
     {
         $url = (string) config('romper_lobby.live_odds_url', '/odds');
-        $rotateMs = max(3000, (int) config('romper_lobby.live_odds_rotate_ms', 12000));
+        $rotateMs = max(3000, (int) config('romper_lobby.live_odds_rotate_ms', 20000));
         $packsCfg = $this->packQuotas();
 
         try {

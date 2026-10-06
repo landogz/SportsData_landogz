@@ -3,7 +3,7 @@
   $gameOdds = is_array($gameOdds ?? null) ? $gameOdds : [];
   $livePacks = is_array($gameOdds['live']['packs'] ?? null) ? $gameOdds['live']['packs'] : [];
   $ydayPacks = is_array($gameOdds['yday']['packs'] ?? null) ? $gameOdds['yday']['packs'] : [];
-  $rotateMs = max(3000, (int) ($gameOdds['rotate_ms'] ?? 12000));
+  $rotateMs = max(3000, (int) ($gameOdds['rotate_ms'] ?? 20000));
   $defaultLogo = asset('img/logos/default.png');
 
   $resolveLogo = function ($logo) use ($defaultLogo) {

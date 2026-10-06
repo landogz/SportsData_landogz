@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var DEFAULT_MS = 12000;
+  var DEFAULT_MS = 20000;
 
   function slides(track) {
     return Array.prototype.slice.call(track.querySelectorAll('[data-game-odds-slide]'));

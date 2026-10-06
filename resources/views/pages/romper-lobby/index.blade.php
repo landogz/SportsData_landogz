@@ -503,5 +503,5 @@
 })();
 </script>
 <script src="{{ asset('js/modules/romper-lobby/kpi-tabs.js') }}?v=1"></script>
-<script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=2"></script>
 @endsection
