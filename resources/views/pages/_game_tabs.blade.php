@@ -657,13 +657,13 @@
         position: relative;
         overflow: visible;
         border-radius: 12px;
-        padding: 16px 12px 16px 28px;
+        padding: 14px 12px 14px 28px;
         box-sizing: border-box;
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        justify-content: center;
+        justify-content: flex-end;
         background: linear-gradient(90deg,
             hsl(var(--gt-wx-h0), 58%, var(--gt-wx-l0)) 0%,
             hsl(var(--gt-wx-h1), 62%, var(--gt-wx-l1)) 28%,
@@ -679,15 +679,17 @@
         --gt-wx-l2: 56%;
         --gt-wx-l3: 66%;
     }
-    /* Stack centers in the banner; Expand sits outside the glass so dome + outdoor match. */
+    /* Fill the Options vane; Expand overlays so it does not push the box taller. */
     .gt-wx .gt-wx-stack {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
+        align-items: stretch;
+        justify-content: flex-end;
+        flex: 1 1 auto;
         width: 100%;
         min-width: 0;
+        min-height: 0;
+        position: relative;
     }
     .gt-wx .rm-weather-card {
         position: relative;
@@ -699,10 +701,13 @@
             "copy"
             "stats"
             "loc";
+        align-content: center;
         align-items: center;
         column-gap: 0;
         row-gap: 8px;
+        flex: 1 1 auto;
         min-width: 0;
+        min-height: 0;
         width: calc(100% - 22px);
         max-width: 100%;
         margin: 0 0 0 22px;
@@ -719,6 +724,12 @@
         -webkit-backdrop-filter: blur(14px) saturate(1.25);
         backdrop-filter: blur(14px) saturate(1.25);
         box-sizing: border-box;
+    }
+    .gt-wx.has-expand .rm-weather-card {
+        padding-bottom: 44px;
+    }
+    .gt-wx.has-expand.is-expanded .rm-weather-card {
+        padding-bottom: 78px;
     }
     .gt-wx .rm-weather-card::before {
         content: "";
@@ -865,22 +876,30 @@
     .gt-wx .gt-wx-loc-ico svg { width: 100%; height: 100%; display: block; }
     .gt-wx .gt-wx-detail {
         display: none;
+        position: absolute;
+        z-index: 3;
+        left: 34px;
+        right: 12px;
+        bottom: 42px;
         margin: 0;
-        padding: 0 8px;
-        max-width: 100%;
+        padding: 0 4px;
         font-size: 10.5px;
         font-weight: 500;
         line-height: 1.35;
-        color: rgba(255, 255, 255, 0.9);
+        color: rgba(255, 255, 255, 0.92);
         text-align: center;
         text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
         box-sizing: border-box;
+        pointer-events: none;
     }
     .gt-wx.is-expanded .gt-wx-detail { display: block; }
     .gt-wx .gt-wx-expand {
-        position: relative;
-        z-index: 2;
-        flex: 0 0 auto;
+        position: absolute;
+        z-index: 4;
+        left: 50%;
+        bottom: 10px;
+        transform: translateX(-50%);
+        -webkit-transform: translateX(-50%);
         appearance: none;
         -webkit-appearance: none;
         margin: 0;
@@ -909,10 +928,9 @@
     .gt-wx:not(.is-expanded) .gt-wx-expand-label-less { display: none; }
     @media (max-width: 480px) {
         .gt-wx {
-            padding: 14px 10px 14px 22px;
+            padding: 12px 10px 12px 22px;
             border-radius: 10px;
         }
-        .gt-wx .gt-wx-stack { gap: 6px; }
         .gt-wx .rm-weather-card {
             margin: 0 0 0 16px;
             width: calc(100% - 16px);
@@ -921,6 +939,8 @@
             column-gap: 8px;
             row-gap: 6px;
         }
+        .gt-wx.has-expand .rm-weather-card { padding-bottom: 40px; }
+        .gt-wx.has-expand.is-expanded .rm-weather-card { padding-bottom: 72px; }
         .gt-wx .rm-weather-icon {
             width: 64px;
             height: 64px;
@@ -934,7 +954,13 @@
         .gt-wx .rm-weather-temp { font-size: 15px; }
         .gt-wx .rm-weather-desc { font-size: 11px; }
         .gt-wx .gt-wx-stat-val { font-size: 12px; }
-        .gt-wx .gt-wx-detail { font-size: 10px; }
+        .gt-wx .gt-wx-detail {
+            left: 28px;
+            right: 10px;
+            bottom: 38px;
+            font-size: 10px;
+        }
+        .gt-wx .gt-wx-expand { bottom: 8px; }
     }
 
     .gt-syn { border-bottom: 1px solid #eee; padding: 6px 0; }
@@ -1800,6 +1826,7 @@ function gtWeatherHtml(d, name) {
     var emoji = gtWeatherEmoji(hueSrc);
     var hueStyle = gtWeatherHueStyle(hueSrc);
     var dayClass = gtWeatherIsSkyDay(hueSrc) ? ' is-day' : '';
+    var expandClass = showDetail ? ' has-expand' : '';
     var iconSrc = String(d.weatherIcon || '').trim();
     if (iconSrc && iconSrc.charAt(0) !== '/' && iconSrc.indexOf('http') !== 0) {
         iconSrc = '/' + iconSrc.replace(/^\/+/, '');
@@ -1808,7 +1835,7 @@ function gtWeatherHtml(d, name) {
         ? '<img src="' + gtEsc(iconSrc) + '" alt="">'
         : '<span class="rm-weather-emoji">' + emoji + '</span>';
 
-    return '<div class="gt-wx' + dayClass + '" style="' + hueStyle + '" data-gt-wx-cond="' + gtEsc(cond) + '">' +
+    return '<div class="gt-wx' + dayClass + expandClass + '" style="' + hueStyle + '" data-gt-wx-cond="' + gtEsc(cond) + '">' +
         '<div class="gt-wx-stack">' +
             '<div class="rm-weather-card">' +
                 '<div class="rm-weather-icon" aria-hidden="true">' + iconHtml + '</div>' +
