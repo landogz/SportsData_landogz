@@ -227,7 +227,6 @@
         background: transparent;
         border: 0;
         padding: 8px 6px 8px;
-        min-height: 44px;
         cursor: pointer;
         font-family: var(--gt-tab-font);
         font-style: normal;
