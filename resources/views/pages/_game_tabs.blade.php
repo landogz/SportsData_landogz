@@ -793,7 +793,7 @@
     }
     .gt-wx .gt-wx-stats {
         grid-area: stats;
-        display: grid;
+        display: none;
         grid-template-columns: 1fr 1fr;
         gap: 0;
         margin: 0;
@@ -802,6 +802,7 @@
         position: relative;
         z-index: 1;
     }
+    .gt-wx.is-expanded .gt-wx-stats { display: grid; }
     .gt-wx .gt-wx-stat {
         display: flex;
         flex-direction: column;
@@ -845,7 +846,7 @@
     .gt-wx .gt-wx-stat-ico svg { width: 100%; height: 100%; display: block; }
     .gt-wx .gt-wx-loc {
         grid-area: loc;
-        display: inline-flex;
+        display: none;
         align-items: center;
         justify-content: center;
         gap: 5px;
@@ -857,6 +858,7 @@
         position: relative;
         z-index: 1;
     }
+    .gt-wx.is-expanded .gt-wx-loc { display: inline-flex; }
     .gt-wx .gt-wx-loc-ico {
         display: inline-flex;
         width: 11px;
@@ -1851,12 +1853,10 @@ function gtWeatherHtml(d, name) {
                 (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
             '</div>' +
             '<div class="gt-wx-expand-slot">' +
-                (showDetail
-                    ? '<button type="button" class="gt-wx-expand" data-gt-wx-expand aria-expanded="false">' +
-                        '<span class="gt-wx-expand-label-more">Expand</span>' +
-                        '<span class="gt-wx-expand-label-less">Collapse</span>' +
-                      '</button>'
-                    : '') +
+                '<button type="button" class="gt-wx-expand" data-gt-wx-expand aria-expanded="false">' +
+                    '<span class="gt-wx-expand-label-more">Expand</span>' +
+                    '<span class="gt-wx-expand-label-less">Collapse</span>' +
+                '</button>' +
             '</div>' +
         '</div>' +
     '</div>';
