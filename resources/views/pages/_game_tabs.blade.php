@@ -1,12 +1,12 @@
 {{--
-    Team card tab strip: Weather | Injuries | Synopsis | Live Odds | Schedule
+    Team card tab strip: Weather (default) | Live Odds | Injuries | Synopsis | Score Buzz
     Replaces the separate _game_weather_btn + _game_insights_btn buttons.
 
     Required : $teamSlug, $teamDisplayName, $teamId
-    Optional : $injuries, $margins, $games, $accent (defaults to the Texas orange)
+    Optional : $injuries, $margins, $game, $accent (defaults to the Texas orange)
 
-    Weather is fetched lazily the first time the card scrolls into view, so a page
-    with 30 cards does not fire 30 weather requests on load.
+    Weather is the default Options view and auto-fits the box. Fetched on init
+    for cards that open on Weather (and again when the tab is clicked).
 --}}
 @php
     $slug   = $teamSlug;
@@ -21,8 +21,8 @@
     $scheduleRows   = $games   ?? [];
 
     $tabs = [
-        'odds'      => 'Live Odds',
         'weather'   => 'Weather',
+        'odds'      => 'Live Odds',
         'injuries'  => 'Injuries',
         'synopsis'  => 'Synopsis',
     ];
@@ -67,9 +67,12 @@
     // Words of synopsis shown on the card before "Continue Reading".
     $synopsisPreviewWords = 55;
 
-    // First unlocked tab is the default view.
-    $defaultTab = collect(array_keys($tabs))->first(fn ($k) => in_array($k, $unlockedTabs, true))
-        ?? array_key_first($tabs);
+    // Prefer Weather as the default Options view (Marc / Magic TLC).
+    // Fall back to the first unlocked tab if Weather is locked (guests).
+    $defaultTab = in_array('weather', $unlockedTabs, true)
+        ? 'weather'
+        : (collect(array_keys($tabs))->first(fn ($k) => in_array($k, $unlockedTabs, true))
+            ?? array_key_first($tabs));
 @endphp
 
 @once
@@ -150,11 +153,39 @@
         box-sizing: border-box;
         overflow: hidden;
     }
-    /* Options box keeps its natural size and anchors to the TOP of its column.
-       The Live Odds panel is often sparse, so forcing the box taller just made
-       an empty void; instead, when the stats column beside it is taller the
-       leftover space is plain background, not a big empty bordered box. */
-    .gt-wrap:not(.gt-series){ align-self: flex-start; }
+    /* Options box keeps natural size and top-aligns — except Weather, which
+       stretches to fill the Options column so Ian's vane isn't a tiny island. */
+    .gt-wrap:not(.gt-series){ align-self: flex-start; width: 100%; }
+    .gt-wrap:not(.gt-series).gt-on-weather {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        min-height: 240px;
+    }
+    .gt-wrap.gt-on-weather .gt-body {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+    .gt-wrap.gt-on-weather .gt-panel.is-active[data-gt-panel="weather"] {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+    }
+    .gt-wrap.gt-on-weather [id^="gt-weather-"] {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        width: 100%;
+    }
+    .gt-wrap.gt-on-weather .gt-wx,
+    .gt-wrap.gt-on-weather .gt-wx-empty {
+        flex: 1 1 auto;
+        min-height: 200px;
+    }
 
     /* Accent bar: SU • ATS • OU YTD | Season Schedule | STANDINGS.
        Belongs to the Schedule view, so it stays hidden until that tab is open. */
@@ -195,7 +226,8 @@
         -webkit-appearance: none;
         background: transparent;
         border: 0;
-        padding: 2px 4px 6px;
+        padding: 8px 6px 8px;
+        min-height: 44px;
         cursor: pointer;
         font-family: var(--gt-tab-font);
         font-style: normal;
@@ -236,6 +268,20 @@
     .gt-panel.is-active { display: block; }
 
     .gt-empty { color: #6c757d; font-size: 12px; margin: 0; padding: 10px 0; text-align: center; }
+    .gt-wx-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 16px 12px;
+        border-radius: 8px;
+        background: linear-gradient(160deg, #f2f4f7 0%, #e3e8ee 100%);
+        color: #5b6570;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+        box-sizing: border-box;
+    }
 
     .gt-row {
         display: flex;
@@ -543,8 +589,14 @@
         position: relative;
         overflow: hidden;
         border-radius: 8px;
-        padding: 12px 10px 10px;
+        padding: 14px 12px 12px;
         isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        box-sizing: border-box;
+        width: 100%;
     }
     .gt-wx > *:not(.gt-wx-sky) { position: relative; z-index: 1; }
     .gt-wx-sky {
@@ -705,10 +757,10 @@
         .gt-wx-sky::before, .gt-wx-sky::after { animation: none !important; }
     }
 
-    .gt-wx-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .gt-wx-top img { width: 46px; height: 46px; object-fit: contain; }
-    .gt-wx-temp { font-family: var(--gt-font); font-size: 22px; font-weight: 700; color: #111; line-height: 1; }
-    .gt-wx-cond { font-size: 11px; color: #555; margin-top: 2px; }
+    .gt-wx-top { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .gt-wx-top img { width: 52px; height: 52px; object-fit: contain; }
+    .gt-wx-temp { font-family: var(--gt-font); font-size: 28px; font-weight: 700; color: #111; line-height: 1; }
+    .gt-wx-cond { font-size: 12px; color: #555; margin-top: 3px; line-height: 1.25; }
     /* Hairlines give each row an edge; without them the rows blur into the
        scene. Light-on-dark so they read over any sky. */
     .gt-wx-stats {
@@ -723,8 +775,17 @@
     .gt-wx-stat small { font-size: 9px; color: #888; text-transform: uppercase; letter-spacing: .04em; }
     .gt-wx-loc { text-align: center; font-size: 10px; color: #6c757d; margin-top: 8px; }
     .gt-wx-desc {
-        font-size: 10px; color: #5a5a5a; line-height: 1.4;
-        margin: 8px 0 0; padding-top: 7px; text-align: justify;
+        margin: 6px 0 0;
+        font-size: 11px;
+        line-height: 1.35;
+        color: #4b5563;
+        text-align: center;
+        max-height: 4.2em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        padding-top: 7px;
         border-top: 1px solid rgba(255,255,255,.45);
     }
     .gt-wx--night .gt-wx-stats { border-top-color: rgba(255,255,255,.28); box-shadow: none; }
@@ -941,6 +1002,7 @@ document.addEventListener('click', function (e) {
     });
     // The accent bar is part of the Schedule view only.
     wrap.classList.toggle('gt-on-schedule', key === 'schedule');
+    wrap.classList.toggle('gt-on-weather', key === 'weather');
 
     if (key === 'weather') { gtLoadWeather(wrap); }
 });
@@ -1284,14 +1346,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-/* Weather is fetched the first time its tab is opened, so a page of 60+ cards
-   issues no weather requests until someone asks for one.
-
-   The 2025 pages define a global loadTeamWeather(); this partial does not rely
-   on it — that function lives only in those page files, so on 2026 the tab sat
-   on "Loading weather…" forever. Same endpoint, same fields, rendered to card
-   width and tolerant of the nulls the API returns when a game is beyond the
-   forecast window. */
+/* Weather loads for the default Weather tab on init (and again on tab click).
+   A page of many cards only fetches for wraps that start on weather or when
+   someone opens the tab — no blank "Loading…" forever. */
 var GT_WEATHER_URL = @json(url('api/weather'));
 
 function gtLoadWeather(wrap) {
@@ -1312,10 +1369,22 @@ function gtLoadWeather(wrap) {
         })
         .then(function (d) { box.innerHTML = gtWeatherHtml(d, name); })
         .catch(function () {
-            box.innerHTML = '<p class="gt-empty">Unable to load weather for ' + gtEsc(name) + '.</p>';
+            box.innerHTML = '<div class="gt-wx-empty">Unable to load weather for ' + gtEsc(name) + '.</div>';
             // Let a later click retry rather than latching the failure.
             wrap.removeAttribute('data-gt-weather-loaded');
         });
+}
+
+function gtInitDefaultWeather() {
+    document.querySelectorAll('.gt-wrap.gt-on-weather').forEach(function (wrap) {
+        gtLoadWeather(wrap);
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', gtInitDefaultWeather);
+} else {
+    gtInitDefaultWeather();
 }
 
 function gtEsc(v) {
@@ -1353,8 +1422,8 @@ function gtWeatherHtml(d, name) {
     var place = [d.city, d.state].filter(gtHas).join(', ');
 
     if (!gtHas(d.shortForecast) && !gtHas(d.temperature) && !gtHas(d.windSpeed)) {
-        return '<p class="gt-empty">No forecast yet for ' + gtEsc(d.team || name) +
-               (place ? ' &middot; ' + gtEsc(place) : '') + '.</p>';
+        return '<div class="gt-wx-empty">No forecast yet for ' + gtEsc(d.team || name) +
+               (place ? ' &middot; ' + gtEsc(place) : '') + '.</div>';
     }
 
     var rows = '';
@@ -1385,7 +1454,7 @@ function gtWeatherHtml(d, name) {
 </script>
 @endonce
 
-<div class="gt-wrap {{ $defaultTab === 'schedule' ? 'gt-on-schedule' : '' }}"
+<div class="gt-wrap {{ $defaultTab === 'schedule' ? 'gt-on-schedule' : '' }}{{ $defaultTab === 'weather' ? ' gt-on-weather' : '' }}"
      style="--gt-accent: {{ $accent }};"
      data-gt-team-id="{{ $teamId }}"
      data-gt-team-name="{{ $teamDisplayName }}"
@@ -1412,7 +1481,7 @@ function gtWeatherHtml(d, name) {
 
     <div class="gt-body">
 
-        {{-- Live Odds — default view. Row for this team's next upcoming game,
+        {{-- Live Odds — row for this team's next upcoming game,
              picked out of the league-wide set loaded by TeamLiveOdds. --}}
         <div class="gt-panel {{ $defaultTab === 'odds' ? 'is-active' : '' }}" data-gt-panel="odds" role="tabpanel">
             @if($isLocked('odds'))
@@ -1488,13 +1557,13 @@ function gtWeatherHtml(d, name) {
             @endif
         </div>
 
-        {{-- Weather — fetched the first time this tab is opened --}}
+        {{-- Weather — default Options view; fetched on init when active --}}
         <div class="gt-panel {{ $defaultTab === 'weather' ? 'is-active' : '' }}" data-gt-panel="weather" role="tabpanel">
             @if($isLocked('weather'))
                 <p class="gt-empty">Sign in to view weather.</p>
             @else
-                <div id="gt-weather-{{ $slug }}" class="text-center">
-                    <p class="gt-empty">Loading weather…</p>
+                <div id="gt-weather-{{ $slug }}">
+                    <div class="gt-wx-empty">Loading weather…</div>
                 </div>
             @endif
         </div>

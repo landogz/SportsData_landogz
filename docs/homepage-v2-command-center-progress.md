@@ -66,6 +66,13 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 
 ## Shipped on Lobby (Magic — this week)
 
+### Options weather vanes — default + auto-fit (2026-10-06)
+
+- Shared `_game_tabs`: **Weather** is default Options tab (signed-in)
+- Vane **auto-fits** Options box when Weather is active (`gt-on-weather`)
+- Auto-load weather on init; calmer empty/error fill states
+- Verify first on `/nfltouchdown2026` · **Dallas Cowboys · NFC East** (same partial powers CFB 2026 too)
+
 ### Game Odds — Live | Yday rotate packs (2026-10-05)
 
 - **Live Odds → Game Odds**; bigger panel; Live Picks compact
