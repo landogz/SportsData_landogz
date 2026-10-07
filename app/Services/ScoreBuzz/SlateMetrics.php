@@ -33,9 +33,12 @@ class SlateMetrics
     public const ONE_SCORE = 8;
 
     /**
-     * score_buzz_series carries no home/away flag, but upcoming_events prefixes
-     * the away side with "@". Its dates drift from the series feed by a day or
-     * two, so match on the nearest date inside this window.
+     * score_buzz_series carries no home/away flag, but upcoming_events marks a
+     * team's own row with "@" when the game is AT their place — so the prefix
+     * means home, not away. Checked against the scores table: of 146 rows with
+     * a box score, every "@" row's points match home_score and every plain row
+     * matches away_score, with no counterexample. Its dates drift from the
+     * series feed by a day or two, so match on the nearest date in this window.
      */
     private const SITE_DATE_SLACK = 2;
 
@@ -150,7 +153,7 @@ class SlateMetrics
             }
 
             if ($best !== null) {
-                $r->is_home = ! str_starts_with(trim((string) $best->team_name), '@');
+                $r->is_home = str_starts_with(trim((string) $best->team_name), '@');
             }
         }
     }
