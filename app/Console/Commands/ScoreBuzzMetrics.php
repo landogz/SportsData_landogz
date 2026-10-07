@@ -56,12 +56,24 @@ class ScoreBuzzMetrics extends Command
                         $m['su']['upsets'] . ' outright dog win' . ($m['su']['upsets'] === 1 ? '' : 's'),
                     ],
                     [
+                        'Home teams ATS',
+                        $m['home']['record'],
+                        $m['home']['pct'] . '%',
+                        $this->lean($m['home']['pct'], 'home teams', 'road teams'),
+                    ],
+                    [
                         'Over / Under',
                         $m['ou']['record'],
                         $m['ou']['pct'] . '%',
                         $this->lean($m['ou']['pct'], 'overs', 'unders'),
                     ],
                     new \Symfony\Component\Console\Helper\TableSeparator,
+                    [
+                        'One-score games',
+                        $m['oneScore']['n'] . ' of ' . $m['oneScore']['of'],
+                        $m['oneScore']['pct'] . '%',
+                        'decided by ' . SlateMetrics::ONE_SCORE . ' or less',
+                    ],
                     [
                         'Points per game',
                         $m['scoring']['avgPoints'] . ' vs ' . $m['scoring']['avgTotal'] . ' posted',
@@ -76,10 +88,36 @@ class ScoreBuzzMetrics extends Command
                     ],
                 ]
             );
+
+            if ($m['high'] !== null) {
+                $this->line(sprintf(
+                    '  <fg=gray>Highest:</> %s <fg=gray>(%d, %s)</>',
+                    $m['high']['label'], $m['high']['points'], $m['high']['date']
+                ));
+                $this->line(sprintf(
+                    '  <fg=gray>Lowest: </> %s <fg=gray>(%d, %s)</>',
+                    $m['low']['label'], $m['low']['points'], $m['low']['date']
+                ));
+            }
+
+            if (! empty($m['streak'])) {
+                $this->line(sprintf(
+                    '  <fg=gray>Longest streak alive:</> %s <fg=gray>— %d straight up, since %s</>',
+                    $m['streak']['team'], $m['streak']['n'], $m['streak']['since']
+                ));
+            }
+
+            if ($m['home']['known'] < $m['games']) {
+                $this->line(sprintf(
+                    '  <fg=yellow>Note:</> <fg=gray>home/away known for %d of %d games; the rest are left out of the home record.</>',
+                    $m['home']['known'], $m['games']
+                ));
+            }
         }
 
         $this->newLine();
         $this->line('<fg=gray>Pushes are excluded from every percentage, so records may not add to the slate size.</>');
+        $this->line('<fg=gray>The streak reads the whole game log, not the slate, and carries across seasons.</>');
 
         return self::SUCCESS;
     }

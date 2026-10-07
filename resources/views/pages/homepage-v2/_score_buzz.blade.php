@@ -9,6 +9,11 @@
     $mOu    = $pulse['ou']      ?? ['record' => '0-0', 'pct' => 0];
     $mScore = $pulse['scoring'] ?? ['avgPoints' => 0, 'avgTotal' => 0, 'edge' => 0];
     $mSprd  = $pulse['spread']  ?? ['avgMargin' => 0, 'avgLine' => 0, 'edge' => 0];
+    $mHome  = $pulse['home']     ?? ['record' => '0-0', 'pct' => 0, 'known' => 0];
+    $mOne   = $pulse['oneScore'] ?? ['n' => 0, 'of' => 0, 'pct' => 0];
+    $mHigh  = $pulse['high']   ?? null;
+    $mLow   = $pulse['low']    ?? null;
+    $mStrk  = $pulse['streak'] ?? null;
 
     $coverPct = (int) ($mAts['pct'] ?? 0);
     $overPct  = (int) ($mOu['pct'] ?? 0);
@@ -81,6 +86,9 @@
   .sbz-tile-s{display:block;font-size:.66rem;line-height:1.25;color:var(--sbz-muted);margin-top:.25rem;}
   .sbz-tile.dark .sbz-tile-s{color:rgba(255,255,255,.6);}
   .sbz-sep{color:rgba(14,21,40,.3);font-weight:700;}
+  .sbz-extremes{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.15rem 0 0;font-size:.72rem;color:var(--sbz-muted);}
+  .sbz-extremes strong{font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.62rem;color:var(--sbz-accent);margin-right:.35rem;}
+  .sbz-extremes em{font-style:normal;font-weight:700;color:var(--sbz-ink);font-variant-numeric:tabular-nums;}
   .sbz-tile.dark .sbz-sep{color:rgba(255,255,255,.35);}
   .sbz-tile.dark .sbz-tile-v{color:#fff;}
   .sbz-bar{height:7px;border-radius:999px;background:rgba(14,21,40,.1);overflow:hidden;margin-top:.55rem;}
@@ -218,6 +226,11 @@
             <span class="sbz-tile-s">{{ $mSu['upsets'] }} dog{{ $mSu['upsets'] == 1 ? '' : 's' }} won outright</span>
           </div>
           <div class="sbz-tile">
+            <span class="sbz-tile-k">Home teams ATS</span>
+            <span class="sbz-tile-v">{!! $rec($mHome['record']) !!}</span>
+            <span class="sbz-tile-s">{{ $mHome['pct'] }}% covered at home</span>
+          </div>
+          <div class="sbz-tile">
             <span class="sbz-tile-k">Over / Under</span>
             <span class="sbz-tile-v">{!! $rec($mOu['record']) !!}</span>
             <span class="sbz-tile-s">{{ $mOu['pct'] }}% over</span>
@@ -232,11 +245,29 @@
             <span class="sbz-tile-v">{{ $signed($mSprd['edge']) }}</span>
             <span class="sbz-tile-s">won by {{ number_format((float) $mSprd['avgMargin'], 1) }}, laid {{ number_format((float) $mSprd['avgLine'], 1) }}</span>
           </div>
+          <div class="sbz-tile">
+            <span class="sbz-tile-k">One-score games</span>
+            <span class="sbz-tile-v">{{ $mOne['n'] }}</span>
+            <span class="sbz-tile-s">{{ $mOne['pct'] }}% decided by 8 or less</span>
+          </div>
+          @if ($mStrk)
+          <div class="sbz-tile">
+            <span class="sbz-tile-k">Longest win streak</span>
+            <span class="sbz-tile-v">{{ $mStrk['n'] }}</span>
+            <span class="sbz-tile-s">{{ $mStrk['team'] }}, still alive</span>
+          </div>
+          @endif
           <div class="sbz-tile dark" style="grid-column:1/-1">
             <span class="sbz-tile-k">Over the total</span>
             <span class="sbz-tile-v">{{ $overPct }}%</span>
             <div class="sbz-bar green"><span style="width:{{ $overPct }}%"></span></div>
           </div>
+          @if ($mHigh && $mLow)
+          <p class="sbz-extremes" style="grid-column:1/-1">
+            <span><strong>Highest</strong> {{ $mHigh['label'] }} <em>({{ $mHigh['points'] }})</em></span>
+            <span><strong>Lowest</strong> {{ $mLow['label'] }} <em>({{ $mLow['points'] }})</em></span>
+          </p>
+          @endif
         </div>
       </div>
     @endif
