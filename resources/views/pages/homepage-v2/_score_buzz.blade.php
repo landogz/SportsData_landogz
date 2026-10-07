@@ -1,23 +1,8 @@
 {{-- Score Buzz — graphical "Slate Pulse" from the score_buzz_series feed --}}
 @php
-    $sb    = $scoreBuzz ?? ['pulse' => [], 'games' => []];
-    $pulse = $sb['pulse'] ?? [];
-    $games = $sb['games'] ?? [];
-
-    $mAts   = $pulse['ats']     ?? ['record' => '0-0', 'pct' => 0];
-    $mSu    = $pulse['su']      ?? ['record' => '0-0', 'pct' => 0, 'upsets' => 0];
-    $mOu    = $pulse['ou']      ?? ['record' => '0-0', 'pct' => 0];
-    $mScore = $pulse['scoring'] ?? ['avgPoints' => 0, 'avgTotal' => 0, 'edge' => 0];
-    $mSprd  = $pulse['spread']  ?? ['avgMargin' => 0, 'avgLine' => 0, 'edge' => 0];
-    $mHome  = $pulse['home']     ?? ['record' => '0-0', 'pct' => 0, 'known' => 0];
-    $mOne   = $pulse['oneScore'] ?? ['n' => 0, 'of' => 0, 'pct' => 0];
-    $mHigh  = $pulse['high']   ?? null;
-    $mLow   = $pulse['low']    ?? null;
-    $mStrk  = $pulse['streak'] ?? null;
-
-    $coverPct = (int) ($mAts['pct'] ?? 0);
-    $overPct  = (int) ($mOu['pct'] ?? 0);
-    $gCount   = (int) ($pulse['games'] ?? 0);
+    $sb     = $scoreBuzz ?? ['pulses' => [], 'games' => []];
+    $pulses = array_filter($sb['pulses'] ?? [], static fn ($p) => (int) ($p['games'] ?? 0) > 0);
+    $games  = $sb['games'] ?? [];
 
     // Records arrive as "19-21" / "19-20-1". Grey the separators so the
     // numbers stay the thing you read.
@@ -27,9 +12,6 @@
     $signed = static fn ($n) => abs((float) $n) < 0.05
         ? 'even'
         : ((float) $n > 0 ? '+' : '') . number_format((float) $n, 1);
-
-    // Donut geometry
-    $r = 56; $circ = 2 * M_PI * $r; $arc = $circ * $coverPct / 100;
 
     $fmtLine = static function ($n) {
         if ($n === null || (float) $n === 0.0) { return ''; }
@@ -86,6 +68,13 @@
   .sbz-tile-s{display:block;font-size:.66rem;line-height:1.25;color:var(--sbz-muted);margin-top:.25rem;}
   .sbz-tile.dark .sbz-tile-s{color:rgba(255,255,255,.6);}
   .sbz-sep{color:rgba(14,21,40,.3);font-weight:700;}
+  .sbz-switch{display:flex;justify-content:center;gap:.3rem;margin:0 0 1.25rem;}
+  .sbz-switch .sbz-swbtn{appearance:none;border:0;cursor:pointer;background:#eef0f5;color:var(--sbz-muted);
+    font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:.45rem 1.15rem;border-radius:999px;transition:background .15s,color .15s;}
+  .sbz-switch .sbz-swbtn:hover{color:var(--sbz-ink);}
+  .sbz-switch .sbz-swbtn.on{background:var(--sbz-ink);color:#fff;}
+  .sbz-pulse[hidden]{display:none;}
   .sbz-extremes{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.15rem 0 0;font-size:.72rem;color:var(--sbz-muted);}
   .sbz-extremes strong{font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.62rem;color:var(--sbz-accent);margin-right:.35rem;}
   .sbz-extremes em{font-style:normal;font-weight:700;color:var(--sbz-ink);font-variant-numeric:tabular-nums;}
@@ -187,19 +176,47 @@
       </div>
     @endif
 
-    @if($gCount === 0)
+    @if(empty($pulses))
       <p class="hv2-buzz-lead" style="text-align:center">No finals on the board yet — check back after the next slate.</p>
     @else
-      <div class="sbz-pulse">
+      @if(count($pulses) > 1)
+        <div class="sbz-switch" role="tablist" aria-label="Sport">
+          @foreach($pulses as $sport => $p)
+            <button type="button" class="sbz-swbtn{{ $loop->first ? ' on' : '' }}" role="tab"
+                    aria-selected="{{ $loop->first ? 'true' : 'false' }}"
+                    data-sbz-sport="{{ $sport }}">{{ $sport }}</button>
+          @endforeach
+        </div>
+      @endif
+
+      @foreach($pulses as $sport => $pulse)
+      @php
+        $mAts   = $pulse['ats']      ?? ['record' => '0-0', 'pct' => 0];
+        $mSu    = $pulse['su']       ?? ['record' => '0-0', 'pct' => 0, 'upsets' => 0];
+        $mOu    = $pulse['ou']       ?? ['record' => '0-0', 'pct' => 0];
+        $mScore = $pulse['scoring']  ?? ['avgPoints' => 0, 'avgTotal' => 0, 'edge' => 0];
+        $mSprd  = $pulse['spread']   ?? ['avgMargin' => 0, 'avgLine' => 0, 'edge' => 0];
+        $mHome  = $pulse['home']     ?? ['record' => '0-0', 'pct' => 0, 'known' => 0];
+        $mOne   = $pulse['oneScore'] ?? ['n' => 0, 'of' => 0, 'pct' => 0];
+        $mHigh  = $pulse['high']   ?? null;
+        $mLow   = $pulse['low']    ?? null;
+        $mStrk  = $pulse['streak'] ?? null;
+
+        $coverPct = (int) ($mAts['pct'] ?? 0);
+        $overPct  = (int) ($mOu['pct'] ?? 0);
+        $gCount   = (int) ($pulse['games'] ?? 0);
+        $r = 56; $circ = 2 * M_PI * $r; $arc = $circ * $coverPct / 100;
+      @endphp
+      <div class="sbz-pulse" data-sbz-panel="{{ $sport }}" @if(! $loop->first) hidden @endif>
         <div class="sbz-ring" role="img" aria-label="Favorites covered {{ $coverPct }} percent">
           <svg viewBox="0 0 140 140" aria-hidden="true">
             <defs>
-              <linearGradient id="sbzGrad" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="sbzGrad-{{ $sport }}" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#e83a2c"/>
               </linearGradient>
             </defs>
             <circle cx="70" cy="70" r="{{ $r }}" fill="none" stroke="#eef0f5" stroke-width="15"/>
-            <circle cx="70" cy="70" r="{{ $r }}" fill="none" stroke="url(#sbzGrad)" stroke-width="15"
+            <circle cx="70" cy="70" r="{{ $r }}" fill="none" stroke="url(#sbzGrad-{{ $sport }})" stroke-width="15"
                     stroke-linecap="round" stroke-dasharray="{{ round($arc,1) }} {{ round($circ,1) }}"/>
           </svg>
           <div class="sbz-ring-c">
@@ -270,8 +287,31 @@
           @endif
         </div>
       </div>
+      @endforeach
     @endif
 
+    @if(count($pulses) > 1)
+    <script>
+    (function () {
+      // Both sports are rendered server-side; the switch only shows one.
+      var root = document.getElementById('score-buzz');
+      if (!root) { return; }
+      root.querySelectorAll('[data-sbz-sport]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var want = btn.getAttribute('data-sbz-sport');
+          root.querySelectorAll('[data-sbz-sport]').forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          root.querySelectorAll('[data-sbz-panel]').forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-sbz-panel') !== want;
+          });
+        });
+      });
+    })();
+    </script>
+    @endif
     <div class="sbz-actions">
       <a class="prd-btn-1" href="{{ url('score-buzz') }}">
         CFB Score Buzz <i class="fa-duotone fa-arrow-right"></i>

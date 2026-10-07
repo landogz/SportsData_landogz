@@ -8,6 +8,7 @@ use App\Services\RomperLobby\RomperLobbyPageService;
 use App\Services\ScoreBuzz\SlateMetrics;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -68,18 +69,32 @@ class HomepageV2PageController extends Controller
 
     /**
      * Graphical Score Buzz block: the standard slate "pulse" metric set
-     * (favorites ATS + SU, O/U, scoring vs the total, cover margin) plus a
-     * short ticker of recent finals.
+     * (favorites ATS + SU, home teams, O/U, one-score games, scoring vs the
+     * total, cover margin, longest streak) plus a short ticker of finals.
      *
-     * CFB only — score_buzz_series also carries NFL (league 1), which the
-     * score-buzz:metrics command will report but this headline does not.
+     * One pulse per sport, never a combined one. CFB and NFL do not behave
+     * alike — on the current slates CFB favourites are 57% ATS against the
+     * NFL's 49%, and a third of CFB games finish inside one score against
+     * three fifths of NFL games — so averaging them describes neither.
      *
-     * @return array{pulse:array<string,mixed>,games:array<int,array<string,mixed>>}
+     * longestStreak() reads the whole game log, so the set is cached rather
+     * than rebuilt for every visitor; a slate only moves when games finish.
+     *
+     * @return array{pulses:array<string,array<string,mixed>>,games:array<int,array<string,mixed>>}
      */
     private function scoreBuzzBlock(): array
     {
+        $pulses = Cache::remember(
+            'homepage_v2:score_buzz_pulses',
+            now()->addMinutes(10),
+            static fn () => [
+                'CFB' => app(SlateMetrics::class)->forLeague(2, SlateMetrics::DEFAULT_SLATE),
+                'NFL' => app(SlateMetrics::class)->forLeague(1, SlateMetrics::DEFAULT_SLATE),
+            ]
+        );
+
         return [
-            'pulse' => app(SlateMetrics::class)->forLeague(2, SlateMetrics::DEFAULT_SLATE),
+            'pulses' => $pulses,
             'games' => $this->recentScoreBuzz(6),
         ];
     }
