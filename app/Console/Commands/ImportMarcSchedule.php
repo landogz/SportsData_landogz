@@ -304,6 +304,10 @@ class ImportMarcSchedule extends Command
             ];
         }
 
+        // The authored "Team" rows (with Marc's RVNG) drive the feed
+        // reconciliation below; companions never carry RVNG.
+        $authored = $rows;
+
         // Keep each team's own authored row (with its RVNG); add a companion
         // only where a side is otherwise missing — i.e. the FCS opponents.
         $have = [];
@@ -358,7 +362,45 @@ class ImportMarcSchedule extends Command
             }
         });
 
+        // Marc's codes are the authority, so a fixture the feed already carries
+        // takes his RVNG rather than the one compute:revenge-flags derived, and
+        // is marked is_manual so compute won't revert it on the next run. The
+        // card de-dupes to the feed (real) row, so without this a played game
+        // shows the feed's computed Z0 and Marc's Y/N is lost.
+        $applied = 0;
+        $conflicts = 0;
+
+        foreach ($authored as $r) {
+            if ($r['rvng'] === null) {
+                continue;   // Marc left it blank — leave the computed value.
+            }
+
+            $feed = DB::table('upcoming_events')
+                ->where('season', $season)->where('league', 2)
+                ->where('team_id', $r['team_id'])
+                ->where('event_id', '>', 0)
+                ->whereBetween('game_date', [
+                    (clone $r['game_date'])->subDays(4),
+                    (clone $r['game_date'])->addDays(4),
+                ])
+                ->first();
+
+            if (! $feed) {
+                continue;
+            }
+
+            if ($feed->rvng !== $r['rvng']) {
+                $conflicts++;
+            }
+
+            DB::table('upcoming_events')->where('id', $feed->id)
+                ->update(['rvng' => $r['rvng'], 'is_manual' => 1, 'updated_at' => now()]);
+            $applied++;
+        }
+
         $this->info(sprintf('Imported %d CFB rows for %s.', count($rows), $season));
+        $this->info(sprintf('Applied his RVNG to %d feed rows (%d differed from the computed value).',
+            $applied, $conflicts));
 
         return self::SUCCESS;
     }

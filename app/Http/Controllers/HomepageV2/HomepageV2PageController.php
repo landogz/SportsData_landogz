@@ -5,8 +5,10 @@ namespace App\Http\Controllers\HomepageV2;
 use App\Http\Controllers\Controller;
 use App\Services\HomepageV2\HomepageV2ScoreboardBarService;
 use App\Services\RomperLobby\RomperLobbyPageService;
+use App\Services\ScoreBuzz\SlateMetrics;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -66,38 +68,34 @@ class HomepageV2PageController extends Controller
     }
 
     /**
-     * Graphical Score Buzz block: a slate "pulse" (favorites ATS + O/U splits)
-     * plus a short ticker of recent finals.
+     * Graphical Score Buzz block: the standard slate "pulse" metric set
+     * (favorites ATS + SU, home teams, O/U, one-score games, scoring vs the
+     * total, cover margin, longest streak) plus a short ticker of finals.
      *
-     * @return array{pulse:array<string,int>,games:array<int,array<string,mixed>>}
+     * One pulse per sport, never a combined one. CFB and NFL do not behave
+     * alike — on the current slates CFB favourites are 57% ATS against the
+     * NFL's 49%, and a third of CFB games finish inside one score against
+     * three fifths of NFL games — so averaging them describes neither.
+     *
+     * longestStreak() reads the whole game log, so the set is cached rather
+     * than rebuilt for every visitor; a slate only moves when games finish.
+     *
+     * @return array{pulses:array<string,array<string,mixed>>,games:array<int,array<string,mixed>>}
      */
     private function scoreBuzzBlock(): array
     {
-        $slate = $this->recentScoreBuzz(40);
-
-        $favW = $favL = $ov = $un = 0;
-        foreach ($slate as $g) {
-            $ats = $g['ats'];
-            if ($ats !== '' && $ats !== 'T' && $ats !== 'Z') {
-                $teamFav = $g['line'] !== null && $g['line'] < 0;
-                if ($teamFav === $g['atsCover']) { $favW++; } else { $favL++; }
-            }
-            if ($g['ou'] === 'O') { $ov++; } elseif ($g['ou'] === 'U') { $un++; }
-        }
-        $favTot = $favW + $favL;
-        $ouTot = $ov + $un;
+        $pulses = Cache::remember(
+            'homepage_v2:score_buzz_pulses',
+            now()->addMinutes(10),
+            static fn () => [
+                'CFB' => app(SlateMetrics::class)->forLeague(2, SlateMetrics::DEFAULT_SLATE),
+                'NFL' => app(SlateMetrics::class)->forLeague(1, SlateMetrics::DEFAULT_SLATE),
+            ]
+        );
 
         return [
-            'pulse' => [
-                'games'    => count($slate),
-                'favW'     => $favW,
-                'favL'     => $favL,
-                'coverPct' => $favTot > 0 ? (int) round($favW / $favTot * 100) : 0,
-                'over'     => $ov,
-                'under'    => $un,
-                'overPct'  => $ouTot > 0 ? (int) round($ov / $ouTot * 100) : 0,
-            ],
-            'games' => array_slice($slate, 0, 6),
+            'pulses' => $pulses,
+            'games' => $this->recentScoreBuzz(6),
         ];
     }
 
@@ -179,19 +177,7 @@ class HomepageV2PageController extends Controller
 
     private function normKey(?string $s): string
     {
-        $s = strtolower(trim((string) $s));
-        $s = (string) @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $s);
-        $s = str_replace("'", '', $s);
-        $s = str_replace('&', ' and ', $s);
-        $s = preg_replace('/[^a-z0-9]+/', ' ', $s) ?? $s;
-        $s = trim($s);
-        $s = preg_replace('/\bst\b/', 'state', $s) ?? $s;
-        // Our teams table suffixes some names ("Pittsburgh U", "Minnesota U");
-        // ESPN foe names don't, so drop a standalone "u"/"university" to match.
-        $s = preg_replace('/\b(u|university)\b/', '', $s) ?? $s;
-        $s = preg_replace('/\s+/', ' ', $s) ?? $s;
-
-        return trim($s);
+        return SlateMetrics::normKey($s);
     }
 
     /**

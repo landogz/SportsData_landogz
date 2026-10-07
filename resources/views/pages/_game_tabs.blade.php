@@ -48,6 +48,11 @@
         'played' => (bool) $r->played,
     ])->values();
 
+    // Matchup strip for the Weather tab — last meeting with the next foe, or
+    // the live score once that game is on. Page-wide and keyed by team_id,
+    // like $liveOdds; absent when there is neither, and then nothing is drawn.
+    $mtg = ($matchupStrip ?? [])[$teamId] ?? ($matchupStrip ?? [])[(string) $teamId] ?? null;
+
     // Only surface the Score Buzz tab when this team carries a series.
     if ($sbBoard->isNotEmpty()) {
         $tabs['scorebuzz'] = 'Score Buzz';
@@ -698,6 +703,7 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "copy"
+            "mtg"
             "stats"
             "loc"
             "detail";
@@ -888,6 +894,60 @@
         word-break: break-word;
     }
     .gt-wx.is-expanded .gt-wx-detail { display: block; }
+
+    /* Matchup strip: last meeting, or the live score once the game starts.
+       Shown whether or not the card is expanded — it is the one line Marc
+       wants on the face of the card, not detail behind the toggle. */
+    .gt-wx .gt-mtg {
+        grid-area: mtg;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 0;
+        padding: 5px 9px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(8, 18, 40, 0.42);
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        position: relative;
+        z-index: 1;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+    .gt-wx .gt-mtg b { font-weight: 800; color: #fff; }
+    .gt-wx .gt-mtg-tag {
+        font-size: 8px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 4px; padding: 1px 4px; flex: 0 0 auto;
+    }
+    .gt-wx .gt-mtg.is-live .gt-mtg-tag {
+        color: #fff; border-color: rgba(255, 138, 128, 0.8); background: rgba(192, 57, 43, 0.55);
+    }
+    .gt-wx .gt-mtg.is-live .gt-mtg-tag::before {
+        content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 3px;
+        border-radius: 50%; background: #ff8a80; animation: gtMtgPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes gtMtgPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) {
+        .gt-wx .gt-mtg.is-live .gt-mtg-tag::before { animation: none; }
+    }
+    .gt-wx .gt-mtg-chip {
+        font-size: 9px; font-weight: 800; border-radius: 4px; padding: 1px 5px;
+        flex: 0 0 auto; text-shadow: none;
+    }
+    .gt-wx .gt-mtg-chip.w, .gt-wx .gt-mtg-chip.cov, .gt-wx .gt-mtg-chip.ov {
+        background: #e6eef7; color: #1e4e8c;
+    }
+    .gt-wx .gt-mtg-chip.l, .gt-wx .gt-mtg-chip.nocov, .gt-wx .gt-mtg-chip.un {
+        background: #f6ece3; color: #c0561f;
+    }
     @media (max-width: 480px) {
         .gt-wx {
             padding: 14px 10px 14px 22px;
@@ -1540,6 +1600,7 @@ function gtLoadWeather(wrap, force) {
     if (!force && GT_WEATHER_CACHE[id]) {
         wrap.setAttribute('data-gt-weather-loaded', '1');
         box.innerHTML = GT_WEATHER_CACHE[id];
+        gtPlaceMatchup(wrap, box);
         return;
     }
 
@@ -1563,6 +1624,7 @@ function gtLoadWeather(wrap, force) {
             var html = gtWeatherHtml(d, name);
             GT_WEATHER_CACHE[id] = html;
             box.innerHTML = html;
+            gtPlaceMatchup(wrap, box);
         })
         .catch(function () {
             delete GT_WEATHER_CACHE[id];
@@ -1763,6 +1825,28 @@ function gtWxIco(kind) {
     return '';
 }
 
+/* Move the server-rendered matchup strip into the weather card, directly under
+   the temperature and condition. The card is rebuilt on every forecast render,
+   so the strip lives in its own node rather than inside that HTML. Cards with
+   no strip have no source node and nothing happens. */
+function gtPlaceMatchup(wrap, box) {
+    var src = wrap.querySelector('.gt-mtg-src');
+    if (!src) { return; }
+
+    var strip = src.firstElementChild;
+    if (!strip) { return; }
+
+    var card = box.querySelector('.rm-weather-card');
+    if (!card) { return; }   // forecast failed; keep the strip out of the error
+
+    var copy = card.querySelector('.rm-weather-copy');
+    if (copy && copy.nextSibling) {
+        card.insertBefore(strip, copy.nextSibling);
+    } else {
+        card.appendChild(strip);
+    }
+}
+
 function gtWeatherHtml(d, name) {
     var place = [d.city, d.state].filter(gtHas).join(', ');
     var shortF = gtHas(d.shortForecast) ? String(d.shortForecast).trim() : '';
@@ -1960,6 +2044,37 @@ function gtWeatherHtml(d, name) {
                         <p class="gt-wx-empty-msg">Pulling the forecast for {{ $teamDisplayName }}.</p>
                     </div>
                 </div>
+                @if($mtg)
+                    {{-- The weather card is rebuilt client-side from the
+                         forecast fetch (and from its cache), so the strip is
+                         rendered here and moved in once that lands. A live
+                         score wins over the last meeting; with neither, there
+                         is no node and the card draws nothing. --}}
+                    <div class="gt-mtg-src" hidden aria-hidden="true">
+                        @if($mtg['live'])
+                            <div class="gt-mtg is-live">
+                                <span class="gt-mtg-tag">Live</span>
+                                <span>{{ $teamDisplayName }} <b>{{ $mtg['live']['team'] }}</b>,
+                                      {{ $mtg['foe'] }} <b>{{ $mtg['live']['foe'] }}</b></span>
+                                <span class="gt-mtg-chip w">{{ $mtg['live']['period'] }}</span>
+                            </div>
+                        @else
+                            @php $l = $mtg['last']; @endphp
+                            <div class="gt-mtg">
+                                <span class="gt-mtg-tag">Last mtg</span>
+                                <span><b>{{ $l['date'] }}</b> · {{ $teamDisplayName }} <b>{{ $l['team'] }}</b>,
+                                      {{ $mtg['foe'] }} <b>{{ $l['foe'] }}</b></span>
+                                @if($l['su'] === 'W' || $l['su'] === 'L')
+                                    <span class="gt-mtg-chip {{ strtolower($l['su']) }}">{{ $l['su'] }}</span>
+                                @endif
+                                @if($l['ats'] === 'W')<span class="gt-mtg-chip cov">Cover</span>
+                                @elseif($l['ats'] === 'L')<span class="gt-mtg-chip nocov">No cover</span>@endif
+                                @if($l['ou'] === 'O')<span class="gt-mtg-chip ov">Over</span>
+                                @elseif($l['ou'] === 'U')<span class="gt-mtg-chip un">Under</span>@endif
+                            </div>
+                        @endif
+                    </div>
+                @endif
             @endif
         </div>
 
