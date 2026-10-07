@@ -4,13 +4,24 @@
     $pulse = $sb['pulse'] ?? [];
     $games = $sb['games'] ?? [];
 
-    $coverPct = (int) ($pulse['coverPct'] ?? 0);
-    $overPct  = (int) ($pulse['overPct'] ?? 0);
-    $favW     = (int) ($pulse['favW'] ?? 0);
-    $favL     = (int) ($pulse['favL'] ?? 0);
-    $over     = (int) ($pulse['over'] ?? 0);
-    $under    = (int) ($pulse['under'] ?? 0);
+    $mAts   = $pulse['ats']     ?? ['record' => '0-0', 'pct' => 0];
+    $mSu    = $pulse['su']      ?? ['record' => '0-0', 'pct' => 0, 'upsets' => 0];
+    $mOu    = $pulse['ou']      ?? ['record' => '0-0', 'pct' => 0];
+    $mScore = $pulse['scoring'] ?? ['avgPoints' => 0, 'avgTotal' => 0, 'edge' => 0];
+    $mSprd  = $pulse['spread']  ?? ['avgMargin' => 0, 'avgLine' => 0, 'edge' => 0];
+
+    $coverPct = (int) ($mAts['pct'] ?? 0);
+    $overPct  = (int) ($mOu['pct'] ?? 0);
     $gCount   = (int) ($pulse['games'] ?? 0);
+
+    // Records arrive as "19-21" / "19-20-1". Grey the separators so the
+    // numbers stay the thing you read.
+    $rec = static fn ($r) => str_replace(
+        '-', '<span class="sbz-sep">-</span>', (string) $r
+    );
+    $signed = static fn ($n) => abs((float) $n) < 0.05
+        ? 'even'
+        : ((float) $n > 0 ? '+' : '') . number_format((float) $n, 1);
 
     // Donut geometry
     $r = 56; $circ = 2 * M_PI * $r; $arc = $circ * $coverPct / 100;
@@ -66,7 +77,11 @@
   .sbz-tile.dark{background:var(--sbz-ink);color:#fff;}
   .sbz-tile-k{font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sbz-muted);}
   .sbz-tile.dark .sbz-tile-k{color:rgba(255,255,255,.65);}
-  .sbz-tile-v{font-size:1.65rem;font-weight:800;line-height:1.05;color:var(--sbz-ink);margin-top:.2rem;font-variant-numeric:tabular-nums;}
+  .sbz-tile-v{font-size:1.45rem;font-weight:800;line-height:1.05;color:var(--sbz-ink);margin-top:.2rem;font-variant-numeric:tabular-nums;}
+  .sbz-tile-s{display:block;font-size:.66rem;line-height:1.25;color:var(--sbz-muted);margin-top:.25rem;}
+  .sbz-tile.dark .sbz-tile-s{color:rgba(255,255,255,.6);}
+  .sbz-sep{color:rgba(14,21,40,.3);font-weight:700;}
+  .sbz-tile.dark .sbz-sep{color:rgba(255,255,255,.35);}
   .sbz-tile.dark .sbz-tile-v{color:#fff;}
   .sbz-bar{height:7px;border-radius:999px;background:rgba(14,21,40,.1);overflow:hidden;margin-top:.55rem;}
   .sbz-bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sbz-warm),var(--sbz-accent));}
@@ -190,14 +205,32 @@
           <div class="sbz-tile">
             <span class="sbz-tile-k">Games graded</span>
             <span class="sbz-tile-v">{{ $gCount }}</span>
+            <span class="sbz-tile-s">most recent finals</span>
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Favorites ATS</span>
-            <span class="sbz-tile-v">{{ $favW }}<span style="color:rgba(14,21,40,.3);font-weight:700">-</span>{{ $favL }}</span>
+            <span class="sbz-tile-v">{!! $rec($mAts['record']) !!}</span>
+            <span class="sbz-tile-s">{{ $mAts['pct'] }}% covered</span>
+          </div>
+          <div class="sbz-tile">
+            <span class="sbz-tile-k">Favorites SU</span>
+            <span class="sbz-tile-v">{!! $rec($mSu['record']) !!}</span>
+            <span class="sbz-tile-s">{{ $mSu['upsets'] }} dog{{ $mSu['upsets'] == 1 ? '' : 's' }} won outright</span>
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Over / Under</span>
-            <span class="sbz-tile-v">{{ $over }}<span style="color:rgba(14,21,40,.3);font-weight:700">-</span>{{ $under }}</span>
+            <span class="sbz-tile-v">{!! $rec($mOu['record']) !!}</span>
+            <span class="sbz-tile-s">{{ $mOu['pct'] }}% over</span>
+          </div>
+          <div class="sbz-tile">
+            <span class="sbz-tile-k">Points / game</span>
+            <span class="sbz-tile-v">{{ number_format((float) $mScore['avgPoints'], 1) }}</span>
+            <span class="sbz-tile-s">{{ $signed($mScore['edge']) }} {{ $signed($mScore['edge']) === 'even' ? 'with' : 'vs' }} the {{ number_format((float) $mScore['avgTotal'], 1) }} total</span>
+          </div>
+          <div class="sbz-tile">
+            <span class="sbz-tile-k">Cover margin</span>
+            <span class="sbz-tile-v">{{ $signed($mSprd['edge']) }}</span>
+            <span class="sbz-tile-s">won by {{ number_format((float) $mSprd['avgMargin'], 1) }}, laid {{ number_format((float) $mSprd['avgLine'], 1) }}</span>
           </div>
           <div class="sbz-tile dark" style="grid-column:1/-1">
             <span class="sbz-tile-k">Over the total</span>
