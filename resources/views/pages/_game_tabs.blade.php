@@ -888,46 +888,6 @@
         word-break: break-word;
     }
     .gt-wx.is-expanded .gt-wx-detail { display: block; }
-    /* Always reserve Expand row so dome + outdoor banners share the same bottom. */
-    .gt-wx .gt-wx-expand-slot {
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 30px;
-        width: 100%;
-        box-sizing: border-box;
-    }
-    .gt-wx .gt-wx-expand {
-        position: relative;
-        z-index: 2;
-        flex: 0 0 auto;
-        appearance: none;
-        -webkit-appearance: none;
-        margin: 0;
-        min-height: 30px;
-        min-width: 44px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        background: rgba(255, 255, 255, 0.18);
-        color: #fff;
-        font-family: Inter, Arial, sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        cursor: pointer;
-        line-height: 1;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
-        -webkit-tap-highlight-color: transparent;
-    }
-    .gt-wx .gt-wx-expand:hover,
-    .gt-wx .gt-wx-expand:focus-visible {
-        background: rgba(255, 255, 255, 0.28);
-        outline: none;
-    }
-    .gt-wx.is-expanded .gt-wx-expand-label-more { display: none; }
-    .gt-wx:not(.is-expanded) .gt-wx-expand-label-less { display: none; }
     @media (max-width: 480px) {
         .gt-wx {
             padding: 14px 10px 14px 22px;
@@ -1188,11 +1148,17 @@ document.addEventListener('click', function (e) {
     var wrap = tab.closest('.gt-wrap');
     if (!wrap) return;
     var key = tab.getAttribute('data-gt-tab');
+    var prev = wrap.querySelector('.gt-tab.is-active');
+    var prevKey = prev ? prev.getAttribute('data-gt-tab') : '';
+    var silent = wrap.getAttribute('data-gt-silent-tab') === '1';
 
     wrap.querySelectorAll('.gt-tab').forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (t.getAttribute('data-gt-tab') === 'weather') {
+            if (!on) t.setAttribute('aria-expanded', 'false');
+        }
     });
     wrap.querySelectorAll('.gt-panel').forEach(function (p) {
         p.classList.toggle('is-active', p.getAttribute('data-gt-panel') === key);
@@ -1201,7 +1167,21 @@ document.addEventListener('click', function (e) {
     wrap.classList.toggle('gt-on-schedule', key === 'schedule');
     wrap.classList.toggle('gt-on-weather', key === 'weather');
 
-    if (key === 'weather') { gtLoadWeather(wrap); }
+    var wx = wrap.querySelector('.gt-wx');
+    if (key === 'weather') {
+        gtLoadWeather(wrap);
+        wx = wrap.querySelector('.gt-wx') || wx;
+        // Board restore clicks are silent — only a real re-click expands.
+        if (!silent && prevKey === 'weather' && wx) {
+            var open = wx.classList.toggle('is-expanded');
+            tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+        } else if (!silent && wx) {
+            wx.classList.remove('is-expanded');
+            tab.setAttribute('aria-expanded', 'false');
+        }
+    } else if (wx) {
+        wx.classList.remove('is-expanded');
+    }
 });
 
 /* Score Buzz board — a self-contained board inside the tab. Each card's board
@@ -1543,19 +1523,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-/* Weather loads for the default Weather tab on init (and again on tab click).
-   A page of many cards only fetches for wraps that start on weather or when
-   someone opens the tab — no blank "Loading…" forever. */
+/* Weather loads once per team after page reload (cached in memory).
+   Board poll / tab restore reuses the cache — no refetch every refresh. */
 var GT_WEATHER_URL = @json(url('api/weather'));
+var GT_WEATHER_CACHE = Object.create(null);
 
-function gtLoadWeather(wrap) {
-    if (wrap.getAttribute('data-gt-weather-loaded')) return;
-    wrap.setAttribute('data-gt-weather-loaded', '1');
-
+function gtLoadWeather(wrap, force) {
     var id   = wrap.getAttribute('data-gt-team-id');
     var name = wrap.getAttribute('data-gt-team-name') || 'this team';
     var box  = document.getElementById(wrap.getAttribute('data-gt-weather-box'));
     if (!id || !box) return;
+
+    if (!force && wrap.getAttribute('data-gt-weather-loaded')) return;
+
+    // Same page session — paint from cache, skip the network.
+    if (!force && GT_WEATHER_CACHE[id]) {
+        wrap.setAttribute('data-gt-weather-loaded', '1');
+        box.innerHTML = GT_WEATHER_CACHE[id];
+        return;
+    }
+
+    wrap.setAttribute('data-gt-weather-loaded', '1');
 
     box.innerHTML =
         '<div class="gt-wx-empty" role="status">' +
@@ -1571,8 +1559,13 @@ function gtLoadWeather(wrap) {
             if (!r.ok) { throw new Error('HTTP ' + r.status); }
             return r.json();
         })
-        .then(function (d) { box.innerHTML = gtWeatherHtml(d, name); })
+        .then(function (d) {
+            var html = gtWeatherHtml(d, name);
+            GT_WEATHER_CACHE[id] = html;
+            box.innerHTML = html;
+        })
         .catch(function () {
+            delete GT_WEATHER_CACHE[id];
             box.innerHTML =
                 '<div class="gt-wx-empty" role="alert">' +
                     '<span class="gt-wx-empty-ico" aria-hidden="true">🌫️</span>' +
@@ -1586,15 +1579,6 @@ function gtLoadWeather(wrap) {
 }
 
 document.addEventListener('click', function (e) {
-    var expand = e.target.closest('[data-gt-wx-expand]');
-    if (expand) {
-        var card = expand.closest('.gt-wx');
-        if (!card) return;
-        var on = card.classList.toggle('is-expanded');
-        expand.setAttribute('aria-expanded', on ? 'true' : 'false');
-        return;
-    }
-
     var sbbExpand = e.target.closest('[data-gt-sbb-expand]');
     if (sbbExpand) {
         var board = sbbExpand.closest('.sbb');
@@ -1608,8 +1592,10 @@ document.addEventListener('click', function (e) {
     if (!retry) return;
     var wrap = retry.closest('.gt-wrap');
     if (!wrap) return;
+    var teamId = wrap.getAttribute('data-gt-team-id');
+    if (teamId) { delete GT_WEATHER_CACHE[teamId]; }
     wrap.removeAttribute('data-gt-weather-loaded');
-    gtLoadWeather(wrap);
+    gtLoadWeather(wrap, true);
 });
 
 function gtInitDefaultWeather() {
@@ -1852,12 +1838,6 @@ function gtWeatherHtml(d, name) {
                     : '') +
                 (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
             '</div>' +
-            '<div class="gt-wx-expand-slot">' +
-                '<button type="button" class="gt-wx-expand" data-gt-wx-expand aria-expanded="false">' +
-                    '<span class="gt-wx-expand-label-more">Expand</span>' +
-                    '<span class="gt-wx-expand-label-less">Collapse</span>' +
-                '</button>' +
-            '</div>' +
         '</div>' +
     '</div>';
 }
@@ -1883,6 +1863,7 @@ function gtWeatherHtml(d, name) {
                     class="gt-tab {{ $key === $defaultTab ? 'is-active' : '' }} {{ $locked ? 'is-locked' : '' }}"
                     role="tab"
                     aria-selected="{{ $key === $defaultTab ? 'true' : 'false' }}"
+                    @if($key === 'weather') aria-expanded="false" title="Click again to expand weather details" @endif
                     @if($locked) disabled aria-disabled="true" tabindex="-1" title="Sign in to view" @endif
                     data-gt-tab="{{ $key }}">{{ $label }}</button>
             @if(! $loop->last)<span class="gt-sep" aria-hidden="true">|</span>@endif

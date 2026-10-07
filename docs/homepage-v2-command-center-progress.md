@@ -96,7 +96,8 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 
 ### Options compact Weather + flush bottom (2026-10-07)
 
-- **1A:** Weather default = compact (temp · condition); **Expand** reveals Rain/Wind · place · forecast detail
+- **1A:** Weather default = compact (temp · condition); click **Weather** tab again to expand/collapse Rain/Wind · place · forecast detail (no Expand button)
+- Weather API: **once per team after page reload** (in-memory cache); board poll restore reuses cache — no refetch
 - **2C:** Outline card is a flex column — schedule natural height, Options `flex: 1` fills leftover; board `align-items: stretch` so outline bottoms flush with tendencies
 - **Score Buzz:** same Expand/Collapse — compact = scopes + summary; expand shows foe chips + game list
 - All Options tabs fill the **same** Options box height (active panel `flex: 1` + overflow scroll)
