@@ -116,7 +116,37 @@
         }
     }
 
-    $glmRvOn = fn ($v) => ($v = strtoupper(trim((string) $v))) !== '' && $v !== 'Z0';
+    // The RVNG cell is never left empty. Z0 is a real answer in Marc's
+    // vocabulary — "zero games in the series the last three years" — and
+    // hiding it made a correct value look like missing data. It stays in
+    // his own notation, greyed so the live Y/N codes still carry the column.
+    // A row we genuinely have nothing for gets a dash, which is a different
+    // statement from Z0 and must not look the same.
+    $glmRv = function ($v) {
+        $v = strtoupper(trim((string) $v));
+
+        if ($v === '') {
+            return new \Illuminate\Support\HtmlString(
+                '<span class="glm-rv glm-rv-na" title="No revenge rating yet">&ndash;</span>'
+            );
+        }
+
+        if ($v === 'Z0') {
+            return new \Illuminate\Support\HtmlString(
+                '<span class="glm-rv glm-rv-z" title="No meeting in the last 3 years">Z0</span>'
+            );
+        }
+
+        $title = str_starts_with($v, 'Y')
+            ? 'Revenge: lost the last ' . substr($v, 1) . ' in this series'
+            : (str_starts_with($v, 'N')
+                ? 'No revenge: won the last ' . substr($v, 1) . ' in this series'
+                : '');
+
+        return new \Illuminate\Support\HtmlString(
+            '<span class="glm-rv" title="' . e($title) . '">' . e($v) . '</span>'
+        );
+    };
 @endphp
 
 {{-- Pushed to the <head> (not left inside a card) so the board's auto-refresh,
@@ -159,6 +189,8 @@
   .glm-ou{font-size:11px;white-space:nowrap;}
   .glm-ou .u{color:var(--glm-loss);} .glm-ou .o{color:var(--glm-win);}
   .glm-rv{font-size:11.5px;font-weight:800;color:var(--glm-ink);white-space:nowrap;}
+  .glm-rv-z{color:var(--glm-muted);font-weight:700;}
+  .glm-rv-na{color:var(--glm-line);font-weight:700;}
   .glm-lock{color:var(--glm-muted);font-weight:800;text-decoration:none;}
   .glm-lock:hover{color:var(--glm-accent);}
 
@@ -234,7 +266,7 @@
           @else
             <td colspan="4"><a class="glm-lock" href="{{ route('login') }}?redirect={{ urlencode(request()->url()) }}">🔒 members</a></td>
           @endauth
-          <td>@if($glmRvOn($rv))<span class="glm-rv">{{ $rv }}</span>@endif</td>
+          <td>{{ $glmRv($rv) }}</td>
         </tr>
       @endforeach
 
@@ -257,7 +289,7 @@
           <td>{{ $glmNextLine }}</td>
           <td>{{ $glmNextRole }}</td>
           <td class="glm-ou">—</td>
-          <td>@if($glmRvOn($nrv))<span class="glm-rv">{{ $nrv }}</span>@endif</td>
+          <td>{{ $glmRv($nrv) }}</td>
         </tr>
         @if ($glmLast)
           @php
@@ -294,7 +326,7 @@
           </td>
           <td>{{ \Carbon\Carbon::parse($g->_d)->format('m/d') }}</td>
           <td></td><td></td><td></td><td></td><td></td>
-          <td>@if($glmRvOn($rv))<span class="glm-rv">{{ $rv }}</span>@endif</td>
+          <td>{{ $glmRv($rv) }}</td>
         </tr>
       @endforeach
 
