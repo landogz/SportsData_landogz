@@ -73,6 +73,37 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 - Auto-load weather on init; calmer empty/error fill states
 - Verify first on `/nfltouchdown2026` · **Dallas Cowboys · NFC East** (same partial powers CFB 2026 too)
 
+### Weather vane TLC (2026-10-06)
+
+- Options Weather matches **/romper-lobby** glass card
+- Banner gradient from **romper_lobby daypart hue wheel** by condition (rain→midnight, sun→midday, storm→dusk, …)
+- Shorter-arc HSL sweep `--gt-wx-h0…h3`; lobby row + Rain/Wind · place · forecast detail
+- File: `resources/views/pages/_game_tabs.blade.php`
+
+### Daytime sky blues (2026-10-07)
+
+- Partly Cloudy / Clear / Sunny no longer map to **evening magenta**
+- Day sky uses cyan→azure sweep (~212→198) + `.gt-wx.is-day` brighter lightness stops
+- Night wording (`night` / `tonight`) still uses evening wheel
+- File: `resources/views/pages/_game_tabs.blade.php`
+
+### Weather glass align (2026-10-07)
+
+- Glass card = temp · condition · Rain/Wind · place only (same for dome + outdoor)
+- **Expand** + forecast detail sit outside the glass; **expand-slot** always reserved (30px) so dome + outdoor banners share the same bottom height
+- Banner centers the stack; icon vertically centered on the card
+- File: `resources/views/pages/_game_tabs.blade.php`
+
+### Options compact Weather + flush bottom (2026-10-07)
+
+- **1A:** Weather default = compact (temp · condition); click **Weather** tab again to expand/collapse Rain/Wind · place · forecast detail (no Expand button)
+- Weather API: **once per team after page reload** (in-memory cache); board poll restore reuses cache — no refetch
+- **2C:** Outline card is a flex column — schedule natural height, Options `flex: 1` fills leftover; board `align-items: stretch` so outline bottoms flush with tendencies
+- **Score Buzz:** same Expand/Collapse — compact = scopes + summary; expand shows foe chips + game list
+- All Options tabs fill the **same** Options box height (active panel `flex: 1` + overflow scroll)
+- Files: `_game_tabs.blade.php`, `resources/css/app.css`, `public/css/app.css`, `public/css/nfltouchdown2.css`
+- Verify: `/nfltouchdown2026` Dallas + outdoor team with detail; CFB same `_game_tabs`
+
 ### Game Odds — Live | Yday rotate packs (2026-10-05)
 
 - **Live Odds → Game Odds**; bigger panel; Live Picks compact

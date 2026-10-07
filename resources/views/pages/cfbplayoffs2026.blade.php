@@ -2661,12 +2661,18 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
      * working across a swap - but two things do not survive one. The open tab
      * resets to the server default, and the schedule table's paging is set up
      * once on DOMContentLoaded, so a fresh table would show every row at once
-     * with the wrong dots. Clicking the tab also re-triggers the weather fetch
-     * for that panel, which is loaded on demand rather than rendered.
+     * with the wrong dots. Weather is cached per team for this page load, so
+     * restoring the Weather tab reuses that paint — no refetch on board poll.
      */
     function restorePanel(bundle, gtKey) {
         if (gtKey) {
-            bundle.querySelector('.gt-tab[data-gt-tab="' + gtKey + '"]')?.click();
+            const tab = bundle.querySelector('.gt-tab[data-gt-tab="' + gtKey + '"]');
+            const wrap = tab && tab.closest('.gt-wrap');
+            if (tab && wrap) {
+                wrap.setAttribute('data-gt-silent-tab', '1');
+                try { tab.click(); }
+                finally { wrap.removeAttribute('data-gt-silent-tab'); }
+            }
         }
         if (typeof gtRenderPage === 'function') {
             bundle.querySelectorAll('.gt-sched[data-gt-page-size]')
@@ -2711,6 +2717,7 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             // default, so without this a card update would bounce them back to
             // Live Odds mid-read.
             const gtKey = mine.querySelector('.gt-tab.is-active')?.getAttribute('data-gt-tab') || null;
+            const wxExpanded = !!mine.querySelector('.gt-wx.is-expanded');
             const beforeScores = readScores(mine);
             const beforeOdds   = readOdds(mine);
 
@@ -2722,6 +2729,12 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             (tabs[tab] || tabs[0])?.click();
 
             restorePanel(mine, gtKey);
+            if (wxExpanded && gtKey === 'weather') {
+                const wx = mine.querySelector('.gt-wx');
+                const wtab = mine.querySelector('.gt-tab[data-gt-tab="weather"]');
+                if (wx) { wx.classList.add('is-expanded'); }
+                if (wtab) { wtab.setAttribute('aria-expanded', 'true'); }
+            }
             // The Score Buzz board renders its body client-side; the fresh
             // markup arrives empty, so re-init the boards in this swapped card.
             if (window.__gtSbbInit) { window.__gtSbbInit(mine); }

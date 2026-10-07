@@ -1970,6 +1970,54 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   }
 }
 
+/* Outline schedule card + Options: fill leftover height; flush with tendencies. */
+.bulk-various-color-table-wrapper.board-grid-fluid,
+.bulk-various-color-table-wrapper {
+  align-items: stretch;
+}
+
+.bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]),
+.bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .foe-merged,
+.bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) > .foe-merged {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: 447px;
+}
+
+.bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .gt-wrap,
+.bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) > .gt-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.bulk-various-color-table-wrapper [data-nfl-team-card][class*="solid-table"],
+.bulk-various-color-table-wrapper [data-cfb-team-card][class*="solid-table"] {
+  height: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]),
+  .bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]),
+  .bulk-various-color-table-wrapper [data-nfl-team-card][class*="solid-table"],
+  .bulk-various-color-table-wrapper [data-cfb-team-card][class*="solid-table"] {
+    height: auto;
+  }
+}
+
 /* Plasma thin outline utility (Marc) — prefer .gt-pager for schedule chrome */
 .plasma-outline {
   --plasma-outline-color: #d5dde5;
