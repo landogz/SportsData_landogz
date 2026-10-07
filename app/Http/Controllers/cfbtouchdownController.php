@@ -1050,11 +1050,17 @@ $teamStats[$teamName] = $baseQuery
         ->get()
         ->groupBy('team_id');
 
+    // Matchup strip on each card's Weather tab: last meeting with the next
+    // opponent, swapped for the live score once that game starts. Loaded
+    // once for the league and keyed by team_id, like $liveOdds.
+    $matchupStrip = app(\App\Services\GameCard\MatchupStripService::class)
+        ->forTeams(array_values($teamIds), 2, '2026');
+
     // Plasma Phase D — Conf scoreboard strips (chunked ×4 per conference).
     $cfbConfScoreboards = app(\App\Services\CfbPlayoffs2026\CfbConferenceScoreboardService::class)
         ->chunksByConference('2026');
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz','cfbConfScoreboards'));
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz','cfbConfScoreboards','matchupStrip'));
     }
 
     public function index2024(){

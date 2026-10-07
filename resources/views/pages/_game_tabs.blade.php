@@ -48,6 +48,11 @@
         'played' => (bool) $r->played,
     ])->values();
 
+    // Matchup strip for the Weather tab — last meeting with the next foe, or
+    // the live score once that game is on. Page-wide and keyed by team_id,
+    // like $liveOdds; absent when there is neither, and then nothing is drawn.
+    $mtg = ($matchupStrip ?? [])[$teamId] ?? ($matchupStrip ?? [])[(string) $teamId] ?? null;
+
     // Only surface the Score Buzz tab when this team carries a series.
     if ($sbBoard->isNotEmpty()) {
         $tabs['scorebuzz'] = 'Score Buzz';
@@ -774,6 +779,37 @@
     .gt-wx-stat span { display: block; font-family: var(--gt-font); font-size: 13px; font-weight: 700; color: #111; }
     .gt-wx-stat small { font-size: 9px; color: #888; text-transform: uppercase; letter-spacing: .04em; }
     .gt-wx-loc { text-align: center; font-size: 10px; color: #6c757d; margin-top: 8px; }
+
+    /* Matchup strip, slotted into the weather card under the condition. */
+    .gt-mtg {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        flex-wrap: wrap; margin: 8px 0 2px; padding: 5px 8px;
+        background: rgba(255, 255, 255, .62); border-radius: 8px;
+        font-size: 10.5px; line-height: 1.3; color: #3b4450;
+    }
+    .gt-wx--night .gt-mtg { background: rgba(255, 255, 255, .16); color: #e9eef5; }
+    .gt-mtg-tag {
+        font-size: 8px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+        color: #8a95a3; border: 1px solid rgba(138, 149, 163, .45);
+        border-radius: 4px; padding: 1px 4px;
+    }
+    .gt-wx--night .gt-mtg-tag { color: #cbd5e1; border-color: rgba(203, 213, 225, .45); }
+    .gt-mtg.is-live .gt-mtg-tag { color: #c0392b; border-color: rgba(192, 57, 43, .55); }
+    .gt-mtg.is-live .gt-mtg-tag::before {
+        content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 3px;
+        border-radius: 50%; background: #c0392b; animation: gtMtgPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes gtMtgPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) {
+        .gt-mtg.is-live .gt-mtg-tag::before { animation: none; }
+    }
+    .gt-mtg b { font-weight: 800; color: #1f2a37; }
+    .gt-wx--night .gt-mtg b { color: #fff; }
+    .gt-mtg .gt-mtg-chip {
+        font-size: 9px; font-weight: 800; border-radius: 4px; padding: 1px 5px;
+    }
+    .gt-mtg .w, .gt-mtg .cov, .gt-mtg .ov { background: #e6eef7; color: #1e4e8c; }
+    .gt-mtg .l, .gt-mtg .nocov, .gt-mtg .un { background: #f6ece3; color: #c0561f; }
     .gt-wx-desc {
         margin: 6px 0 0;
         font-size: 11px;
@@ -1367,7 +1403,10 @@ function gtLoadWeather(wrap) {
             if (!r.ok) { throw new Error('HTTP ' + r.status); }
             return r.json();
         })
-        .then(function (d) { box.innerHTML = gtWeatherHtml(d, name); })
+        .then(function (d) {
+            box.innerHTML = gtWeatherHtml(d, name);
+            gtPlaceMatchup(wrap, box);
+        })
         .catch(function () {
             box.innerHTML = '<div class="gt-wx-empty">Unable to load weather for ' + gtEsc(name) + '.</div>';
             // Let a later click retry rather than latching the failure.
@@ -1416,6 +1455,28 @@ function gtWeatherScene(forecast, icon) {
     if (/sun|clear|fair|hot/.test(s))                  return 'sunny';
 
     return 'default';
+}
+
+/* Move the server-rendered matchup strip into the weather card, under the
+   condition line. The card is rebuilt on every forecast load, so the strip is
+   kept in its own node rather than written into that HTML. Cards without a
+   strip have no source node and nothing happens. */
+function gtPlaceMatchup(wrap, box) {
+    var src = wrap.querySelector('.gt-mtg-src');
+    if (!src) { return; }
+
+    var strip = src.firstElementChild;
+    if (!strip) { return; }
+
+    var wx = box.querySelector('.gt-wx');
+    if (!wx) { return; }   // forecast failed; leave the strip out of the error
+
+    var top = wx.querySelector('.gt-wx-top');
+    if (top && top.nextSibling) {
+        wx.insertBefore(strip, top.nextSibling);
+    } else {
+        wx.appendChild(strip);
+    }
 }
 
 function gtWeatherHtml(d, name) {
@@ -1565,6 +1626,35 @@ function gtWeatherHtml(d, name) {
                 <div id="gt-weather-{{ $slug }}">
                     <div class="gt-wx-empty">Loading weather…</div>
                 </div>
+                @if($mtg)
+                    {{-- The weather card is built client-side from the forecast
+                         fetch, so the strip is rendered here and moved into it
+                         once that lands. Live score wins over the last meeting. --}}
+                    <div class="gt-mtg-src" hidden aria-hidden="true">
+                        @if($mtg['live'])
+                            <div class="gt-mtg is-live">
+                                <span class="gt-mtg-tag">Live</span>
+                                <span>{{ $teamDisplayName }} <b>{{ $mtg['live']['team'] }}</b>,
+                                      {{ $mtg['foe'] }} <b>{{ $mtg['live']['foe'] }}</b></span>
+                                <span class="gt-mtg-chip w">{{ $mtg['live']['period'] }}</span>
+                            </div>
+                        @else
+                            @php $l = $mtg['last']; @endphp
+                            <div class="gt-mtg">
+                                <span class="gt-mtg-tag">Last mtg</span>
+                                <span><b>{{ $l['date'] }}</b> · {{ $teamDisplayName }} <b>{{ $l['team'] }}</b>,
+                                      {{ $mtg['foe'] }} <b>{{ $l['foe'] }}</b></span>
+                                @if($l['su'] === 'W' || $l['su'] === 'L')
+                                    <span class="gt-mtg-chip {{ strtolower($l['su']) }}">{{ $l['su'] }}</span>
+                                @endif
+                                @if($l['ats'] === 'W')<span class="gt-mtg-chip cov">Cover</span>
+                                @elseif($l['ats'] === 'L')<span class="gt-mtg-chip nocov">No cover</span>@endif
+                                @if($l['ou'] === 'O')<span class="gt-mtg-chip ov">Over</span>
+                                @elseif($l['ou'] === 'U')<span class="gt-mtg-chip un">Under</span>@endif
+                            </div>
+                        @endif
+                    </div>
+                @endif
             @endif
         </div>
 

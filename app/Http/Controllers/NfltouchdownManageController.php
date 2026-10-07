@@ -1261,6 +1261,11 @@ $teamStats[$teamName] = $baseQuery
             ->get()
             ->groupBy('team_id');
 
+        // Matchup strip on each card's Weather tab: last meeting with the
+        // next opponent, swapped for the live score once that game starts.
+        $matchupStrip = app(\App\Services\GameCard\MatchupStripService::class)
+            ->forTeams(array_values($teamIds), 1, '2026');
+
         return view('pages.nfltouchdown2026', compact(
             'fourcorewinCount',
             'weatherData',
@@ -1279,7 +1284,8 @@ $teamStats[$teamName] = $baseQuery
             'backpageData',
             'otTallies',
             'nflDivScoreboards',
-            'scoreBuzz'
+            'scoreBuzz',
+            'matchupStrip'
         ));
     }
 
