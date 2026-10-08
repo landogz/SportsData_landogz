@@ -209,7 +209,7 @@ class AuthLoginRegisterController extends Controller
             }
 
             // Handle AJAX requests
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->expectsJson()) {
                 $jsonResponse = response()->json([
                     'success' => true,
                     'message' => 'You have successfully logged in!',
@@ -224,7 +224,7 @@ class AuthLoginRegisterController extends Controller
         }
 
         // Handle AJAX requests for failed authentication
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->expectsJson()) {
             return response()->json([
                 'errors' => [
                     'email' => ['Your provided credentials do not match in our records.']
